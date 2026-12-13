@@ -2,6 +2,8 @@ module
 
 public import FPPFluctuations.Lattice.Defs
 import FPPFluctuations.Lattice.RegAssembly
+import FPPFluctuations.Lattice.IntConnectFin
+import FPPFluctuations.Lattice.RegGain.Finishing
 
 /-! # The A-L2D provider conditional on intrinsic growth and regularity gain -/
 
@@ -42,6 +44,16 @@ theorem AsmL2D.isC1HolderOnCircle_timeConstant_of_atom_lt_half_of_inputs
   exact FPPLattice.Provider.isC1HolderOnCircle_timeConstant_of_atom_lt_half_of_inputs
     h_int_scaleR_growth_and_isC1HolderOnCircle
     h_exists_reg_scaleR_gt_quarter_of_atom_lt_half F hexp hatom P hP μ hμ
+
+theorem isC1HolderOnCircle_timeConstant_of_atom_lt_half (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F] (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ ε : ℝ, 0 < ε ∧ IsC1HolderOnCircle μ (1 / 2 + ε) := by
+  exact isC1HolderOnCircle_timeConstant_of_atom_lt_half_of_inputs
+    @int_scaleR_growth_and_isC1HolderOnCircle
+    @exists_reg_scaleR_gt_quarter_of_atom_lt_half
+    F hexp hatom P hP μ hμ
 
 end FPPLattice.Provider
 
