@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 18:07 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 18:09 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 18:09 | `80d260982` | CX-TYPB |
 | 2026-12-13 18:07 | `43e41c17a` | CF-NET-fin, CX-FREQ-fin |
 | 2026-12-13 18:05 | `348f1ca2e` | CX-VECTOR |
 | 2026-12-13 18:03 | `e9117f39d` | CM-OLD-fin, CX-FREQ, CX-PROTECT |
@@ -522,6 +523,8 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 18:07 | 204,810 | 1276 |
+| 2026-12-13 18:07 | 204,810 | 1276 |
 | 2026-12-13 18:06 | 204,810 | 1276 |
 | 2026-12-13 18:05 | 204,810 | 1276 |
 | 2026-12-13 18:03 | 204,810 | 1276 |
@@ -550,8 +553,6 @@
 | 2026-12-13 17:22 | 204,810 | 1276 |
 | 2026-12-13 17:20 | 204,810 | 1276 |
 | 2026-12-13 17:18 | 204,810 | 1276 |
-| 2026-12-13 17:16 | 204,810 | 1276 |
-| 2026-12-13 17:14 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -677,7 +678,7 @@
 | CJ-MOVE | F2 | · not started |
 | CJ-REPAIR | F2 | ✅ proved |
 | CJ-SHAPE | F2 | · not started |
-| CJ-SMOOTH | F2 | · not started |
+| CJ-SMOOTH | F2 | ⏳ in progress |
 | CJ-TILTS | F2 | ✅ proved |
 | CK-CYL | G1b | · not started |
 | CK-DEFS | G1b | ✅ proved |
@@ -700,7 +701,7 @@
 | CM-LATE | G2a | ◐ conditional (finishing packet pending) |
 | CM-LONG | G2a | ◐ conditional (finishing packet pending) |
 | CM-MASS | G2a | ⏳ in progress |
-| CM-OLD | G2a | 🟦 landed, audit pending |
+| CM-OLD | G2a | ✅ proved |
 | CM-PRESC | G2a | ✅ proved |
 | CM-PRICE | G2a | ✅ proved |
 | CM-REPAIR | G2a | ✅ proved |
@@ -730,7 +731,7 @@
 | CX-DECIDE | G2b | ✅ proved |
 | CX-EXP | G2b | ◐ conditional (finishing packet pending) |
 | CX-FREQ | G2b | 🟦 landed, audit pending |
-| CX-HIT | G2b | · not started |
+| CX-HIT | G2b | ⏳ in progress |
 | CX-INVOL | G2b | ✅ proved |
 | CX-LIST | G2b | ✅ proved |
 | CX-LOCAL | G2b | ✅ proved |
@@ -741,10 +742,10 @@
 | CX-RESP | G2b | · not started |
 | CX-RESTORE | G2b | ⏳ in progress |
 | CX-SEP | G2b | ✅ proved |
-| CX-SPLICE | G2b | ⏳ in progress |
+| CX-SPLICE | G2b | · not started |
 | CX-SWAP | G2b | ✅ proved |
 | CX-TYPA | G2b | ⏳ in progress |
-| CX-TYPB | G2b | ⏳ in progress |
+| CX-TYPB | G2b | 🟦 landed, audit pending |
 | CX-UPPER | G2b | ⏳ in progress |
 | CX-VECTOR | G2b | 🟦 landed, audit pending |
 | CX-XDEFS | G2b | ✅ proved |
