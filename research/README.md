@@ -1,11 +1,12 @@
 # Planar first-passage percolation research
 
-**43 drafts and 12 earlier versions.** Last receipt check 2026-12-13 at 16:17:10 UTC. Individual Bitcoin proofs have been checked for 55 of 55 PDFs.
+**44 drafts and 12 earlier versions.** Last receipt check 2026-12-13 at 17:51:30 UTC. Individual Bitcoin proofs have been checked for 55 of 56 PDFs.
 
 These are proposed proofs and working notes. Paper hashes establish version identity. A timestamp gives evidence of prior existence. Mathematical review and Lean verification are separate questions.
 
 - For the planar scalar upper bound begin with [growth.pdf](archive/20261213T144830Z/growth.pdf) or its [growth.tex](archive/20261213T144830Z/growth.tex) source. The [source map](GROWTH.md) compares all 21 numbered results with the earlier text. The [formalization input](../paper/growth.tex) is pinned separately in [paper/SHA256SUMS](../paper/SHA256SUMS). Its copy in this archive is [growth v2](archive/20261213T021053Z/growth.tex).
 - For the square lattice begin with [planar.pdf](archive/20261213T145302Z/planar.pdf) or its [planar.tex](archive/20261213T145302Z/planar.tex) source. This paper presents the proposed proof of one-third fluctuations and positive curvature under the useful-law and exponential moment hypotheses. The [source map for Sections 24–31](PLANAR.md) lists all 47 revisions requested for proof checking. A [note on proof simplifications](SIMPLIFICATIONS.md) gives shorter arguments for Planar v2 and v3. The [separate lattice pins](../paper/lattice/SHA256SUMS) identify the inputs to the formalization.
+- For the scaling limit see [landscape.pdf](archive/20261213T175129Z/landscape.pdf) and its [landscape.tex](archive/20261213T175129Z/landscape.tex) source. Theorem A is conditional on the estimates from Planar v3 listed in Section 7.1. The continuum criterion in Theorem B and the KPZ fixed point identities in Corollary 6.3 have separate proofs. The [proof map and self-review](LANDSCAPE.md) identify the exact inputs and checks.
 - **[Corrections to archived versions](GUIDE.md#corrections-to-the-archived-lattice-drafts)** include four repeated lines in Planar v2, the factor in (23.14) of Planar v1, the corresponding displays in Extended v1 and Response v1, and the parameter choices in Proposition 13.5 of Planar v1.
 - See the [self-review of Exchange and its inputs](AUDIT.md) and the [reading guide](GUIDE.md) for hypotheses, dependencies, and cautions. The [machine-readable index](index.json) contains both TeX and PDF digests, receipt batches and Bitcoin headers.
 - See [Bitcoin timestamps](#bitcoin-timestamps) and [verification](#verification) below. Each row links to one archived PDF, its matching TeX file, and its individual receipt. Batch IDs give the UTC submission times in the timestamp table.
@@ -21,6 +22,14 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 | [growth v3](archive/20261213T144830Z/growth.pdf) | [TeX](archive/20261213T144830Z/growth.tex) | `47906c764ba66af0183f3a880b169a4eedfdc8712cc0ff97dc5f3e9f7e8920ad` | [B23 .ots](archive/20261213T144830Z/growth.pdf.ots) | [979994](https://mempool.space/block/000000000000000000001318a8f0cb1a6f47151f0331bd5a650010067ef80947) |
 | [separating v2](archive/20261213T021053Z/separating.pdf) | [TeX](archive/20261213T021053Z/separating.tex) | `904538b5a0294b9bec22960141c2112aedc51615defc1fd3655e11c99be8491e` | [B01 .ots](archive/20261213T021053Z/separating.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
 | [overlap v1](archive/20261213T021053Z/overlap.pdf) | [TeX](archive/20261213T021053Z/overlap.tex) | `0fa7d088f2de5f12a842a7c05649e4ff6eff148fac22b8fac046f846f757950e` | [B01 .ots](archive/20261213T021053Z/overlap.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+
+## The KPZ scaling limit
+
+- [landscape](archive/20261213T175129Z/landscape.pdf) — From planar first-passage percolation to the directed landscape. A proposed Brownian criterion, a conditional limit of the four-variable passage field, and consequences for profiles, paths and directions.
+
+| Draft | Source | SHA-256 of PDF | Receipt | Bitcoin block heights |
+|---|---|---|---|---|
+| [landscape v1](archive/20261213T175129Z/landscape.pdf) | [TeX](archive/20261213T175129Z/landscape.tex) | `fa9eeb49ff2c9f8474657f5115cb0d294459c130bd689f3d9f2952956855961c` | [B25 .ots](archive/20261213T175129Z/landscape.pdf.ots) | Pending |
 
 ## Square lattice
 
@@ -169,6 +178,7 @@ Submissions used [OpenTimestamps](https://opentimestamps.org/). Only blinded com
 | [B22](archive/20261213T142141Z/) | 2026-12-13 14:21:41 | [3 / 3](archive/20261213T142141Z/report.json) | [List](archive/20261213T142141Z/SHA256SUMS) · [.ots](archive/20261213T142141Z/SHA256SUMS.ots) | [979989](https://mempool.space/block/000000000000000000007bca3f111826ec8079506c1e31561d3469f6fac2e795) |
 | [B23](archive/20261213T144830Z/) | 2026-12-13 14:48:30 | [3 / 3](archive/20261213T144830Z/report.json) | [List](archive/20261213T144830Z/SHA256SUMS) · [.ots](archive/20261213T144830Z/SHA256SUMS.ots) | [979994](https://mempool.space/block/000000000000000000001318a8f0cb1a6f47151f0331bd5a650010067ef80947) |
 | [B24](archive/20261213T145302Z/) | 2026-12-13 14:53:02 | [3 / 3](archive/20261213T145302Z/report.json) | [List](archive/20261213T145302Z/SHA256SUMS) · [.ots](archive/20261213T145302Z/SHA256SUMS.ots) | [979994](https://mempool.space/block/000000000000000000001318a8f0cb1a6f47151f0331bd5a650010067ef80947) |
+| [B25](archive/20261213T175129Z/) | 2026-12-13 17:51:29 | [0 / 3](archive/20261213T175129Z/report.json) | [List](archive/20261213T175129Z/SHA256SUMS) · [.ots](archive/20261213T175129Z/SHA256SUMS.ots) | Pending |
 
 | Height | Block header time in UTC | Bitcoin block hash |
 |---|---|---|
@@ -207,14 +217,15 @@ ots verify archive/20261213T021053Z/growth.pdf.ots
 
 Keep the original bytes for verification. A fresh LaTeX build can have a different hash due to embedded metadata. A paper revision receives its own archive entry. The root index and receipt files can be updated as calendar proofs mature.
 
-### Rebuilding Planar v3 and Growth v3
+### Rebuilding Planar v3, Growth v3 and Landscape v1
 
-Each TeX file contains all figures and references. In a clean directory, copy in the two TeX files from [B24](archive/20261213T145302Z/) and [B23](archive/20261213T144830Z/). These settings reproduce the original PDF creation times.
+Each TeX file contains all figures and references. In a clean directory, copy in the three TeX files from [B24](archive/20261213T145302Z/), [B23](archive/20261213T144830Z/) and [B25](archive/20261213T175129Z/). These settings reproduce the original PDF creation times.
 
 ```sh
 SOURCE_DATE_EPOCH=1797173549 latexmk -pdf planar.tex
 SOURCE_DATE_EPOCH=1797173302 latexmk -pdf growth.tex
-sha256sum planar.pdf growth.pdf
+SOURCE_DATE_EPOCH=1797184258 latexmk -pdf landscape.tex
+sha256sum planar.pdf growth.pdf landscape.pdf
 ```
 
-Both PDFs rebuilt byte for byte with latexmk 4.76 and pdfTeX 1.40.22 (TeX Live 2022/dev/Debian). Other TeX packages or fonts may change the output. The timestamps above apply to the archived bytes.
+All three PDFs rebuilt byte for byte with latexmk 4.76 and pdfTeX 1.40.22 (TeX Live 2022/dev/Debian). Other TeX packages or fonts may change the output. The timestamps above apply to the archived bytes.

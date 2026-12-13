@@ -1,0 +1,51 @@
+# From planar first-passage percolation to the directed landscape
+
+[Landscape v1, 28 pages](archive/20261213T175129Z/landscape.pdf) · [TeX](archive/20261213T175129Z/landscape.tex) · [Hashes and receipts](README.md#the-kpz-scaling-limit) · [Planar v3](archive/20261213T145302Z/planar.pdf)
+
+## Status and scope
+
+This is a proposed proof, checked by its drafter. It has no independent referee report or Lean certification. The earlier lattice manuscript is frozen. Its estimates are **hypotheses** in this paper. The dependence on the long-strip Brownian comparison is particularly important. The one-third exponent by itself does not give the transition law.
+
+| Result | Scope | Location |
+|---|---|---|
+| Theorem A | Conditional convergence of the four-variable reward to the directed landscape, locally uniformly in law away from equal times, along every deterministic sequence of slopes in the chart | [Statement and consequences](archive/20261213T175129Z/landscape.tex#L123-L155) · [Proof](archive/20261213T175129Z/landscape.tex#L1081-L1083) |
+| Theorem B | A characterization of the continuum metric under composition, independence of time intervals, stationarity, bounds, local approximation and two Brownian identities | [Assumptions](archive/20261213T175129Z/landscape.tex#L174-L229) · [Conclusion](archive/20261213T175129Z/landscape.tex#L710-L742) |
+| Corollary 6.3 | Determinant martingales and a tilted Airy–Brownian maximum identity for the KPZ fixed point itself, using published landscape results and no lattice input | [Statement and proof](archive/20261213T175129Z/landscape.tex#L744-L767) |
+| Corollaries 10.1–10.3 | Conditional limits of evolutions from profiles, all walks within a vanishing fraction of the fluctuation scale of the optimum, and two angular regimes | [Section 10](archive/20261213T175129Z/landscape.tex#L1084-L1184) |
+
+The lattice time coordinate is a spatial coordinate along the direction of travel. Paths can return to columns they have already visited. The height is the supporting linear functional **minus** the first-passage cost. At a fixed endpoint the opposite convention, passage time minus time constant, gives the reflected GUE Tracy–Widom law. Centering at the mean also subtracts the mean of that law. The limiting process at fixed weight law is the KPZ fixed point. There is no claim of a finite-time KPZ stochastic PDE limit.
+
+## Inputs from Planar v3
+
+All references in this table are to the [129-page version](archive/20261213T145302Z/planar.pdf). The target statements are collected in [Section 7.1 of Landscape](archive/20261213T175129Z/landscape.tex#L781-L836).
+
+| Lattice input | Where it enters |
+|---|---|
+| [Theorem A](archive/20261213T145302Z/planar.tex#L128-L144) and [(23.16)–(23.17)](archive/20261213T145302Z/planar.tex#L3424-L3444) | Shape expansion, fixed-point moment bounds, uniform conversion from the intrinsic scales to powers of the distance |
+| [Proposition 18.4](archive/20261213T145302Z/planar.tex#L2395-L2403) for walks starting or ending in a cell | Uniform bounds on rewards. The one-sided estimate is optimized over the cell size before passing to the parabolic limit |
+| [Lemmas 19.1–19.2](archive/20261213T145302Z/planar.tex#L2526-L2548) | Independent strips in the limit, simultaneous bounds in a window, and a competitor inside the tube |
+| [Proposition 19.3](archive/20261213T145302Z/planar.tex#L2578-L2595) and [Theorem 19.4](archive/20261213T145302Z/planar.tex#L2633-L2649) | Movement of a geodesic endpoint, localization at a cut, and tightness and moment control of free-terminal costs |
+| [Lengths and tilts](archive/20261213T145302Z/planar.tex#L3059-L3074), [Theorem 22.1](archive/20261213T145302Z/planar.tex#L3108-L3114), [Proposition 22.4](archive/20261213T145302Z/planar.tex#L3205-L3216) and [Proposition 23.3](archive/20261213T145302Z/planar.tex#L3326-L3337) | A common positive Gaussian coefficient for arbitrary prices, many starting points, nearby tilts and a range of strip lengths. The argument uses the ordinary strip clause of (22.15) |
+| [Lemma 22.2, (22.13)](archive/20261213T145302Z/planar.tex#L3162-L3178) | Comparing the ordinary minimum to one with a single cut. In the same weights its cost lies between the ordinary and fully layered costs |
+
+The two-site comparison determines a common variance across scales by coupling nearby long horizons. The derivative of the expected minimum against an extra price at the origin recovers joint tail probabilities, giving the functional Brownian limit in [Lemma 7.1 and Corollary 7.2](archive/20261213T175129Z/landscape.tex#L837-L890). [Section 8](archive/20261213T175129Z/landscape.tex#L891-L975) treats compactness, composition and spatial localization. [Section 9](archive/20261213T175129Z/landscape.tex#L976-L1083) inserts a short strip. A length average telescopes the unknown endpoint corrections in its mean. Brownian variance two and a parabolic coefficient of one then give the current $td^2/4$ at slope $d$.
+
+## Points to check in the identification
+
+1. **The two ends of a Brownian path.** [Lemmas 3.2 and 3.3](archive/20261213T175129Z/landscape.tex#L276-L365) localize the backward change of height, including its negative tail. In each fixed cumulant order an unused macroscopic interval separates the endpoint from the central barrier. Analytic convergence of the logarithm is proved before computing the derivative at opposite tilts in [Section 3.3](archive/20261213T175129Z/landscape.tex#L366-L391).
+2. **Vanishing survival at contact.** [Proposition 4.1](archive/20261213T175129Z/landscape.tex#L392-L502) works first with lifted starting heights. The logarithm of the ratio of two survival weights has a bound independent of the mesh. The reference parameter is strictly smaller than every other parameter, giving decay at distant contacts.
+3. **Summing the errors.** [Section 5](archive/20261213T175129Z/landscape.tex#L503-L619) clips the entire approximate output before revealing any variables. For two possible values of one variable the comparison uses the same later variables and a coefficient fixed by the past profile. The errors sum against the reference variance. Exceptional probabilities are paid once per time step. The proof takes the grid limit at fixed step size before refining the time partition.
+4. **Inversion.** [Section 6](archive/20261213T175129Z/landscape.tex#L620-L743) uses the left and right first-hit decomposition in [Matetski, Quastel and Remenik, (4.5) and (4.7)](https://arxiv.org/abs/1701.00018v3). On the chosen contour the real part of each squared parameter equals one. Stopping gives the bounds needed to integrate all minors. The series is summed while stopped, and the stop is removed using the bound by one on the resulting probability.
+5. **The coupling.** The final step uses the version of [Dauvergne and Zhang, Theorem 1.3](https://arxiv.org/abs/2412.13032v3) with one-time profile laws for all finite rational maxima of narrow wedges. This requires more information than the one-point Tracy–Widom distribution. The variational normalization is the one in [Dauvergne and Virág, Theorem 1.19](https://arxiv.org/abs/2104.08210v4). The check for the landscape itself uses the joint Brownian passage and geodesic coupling in [Dauvergne, Ortmann and Virág, Theorems 1.5–1.8](https://arxiv.org/abs/1812.00309v7).
+
+## Reproducible checks
+
+The [normalization checks](checks/landscape_normalizations.py) require Python with NumPy and mpmath. From the research directory run
+
+~~~sh
+OPENBLAS_NUM_THREADS=1 python3 checks/landscape_normalizations.py
+~~~
+
+These finite examples check the Airy contour against the diagonal Airy kernel and three shifted wedges, the free-height integral for two barrier sites, the derivative determinant, a two-variable covariance cancellation, and the constants in the Brownian current. They are diagnostics. They do not prove the limiting estimates or validate the assumptions about the lattice.
+
+The PDF was rebuilt in a clean directory and matched its SHA-256 digest. The [archive verification instructions](README.md#verification) include the creation epoch and tool versions.
