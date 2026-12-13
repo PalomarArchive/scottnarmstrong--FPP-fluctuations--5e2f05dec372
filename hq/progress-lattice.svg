@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="150" viewBox="0 0 760 150" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
 <rect width="760" height="150" rx="8" fill="#ffffff" stroke="rgba(11,11,11,0.10)"/>
-<text x="16" y="32" font-size="13" fill="#191919" font-weight="600">Lattice nodes: 39 of 72 proved (54%)</text>
-<text x="744" y="32" font-size="12" fill="#666666" text-anchor="end">13 landed awaiting audit · 15 conditional · 3 in progress</text>
+<text x="16" y="32" font-size="13" fill="#191919" font-weight="600">Lattice nodes: 41 of 72 proved (57%)</text>
+<text x="744" y="32" font-size="12" fill="#666666" text-anchor="end">11 landed awaiting audit · 15 conditional · 3 in progress</text>
 <rect x="16" y="40" width="728" height="18" rx="4" fill="#efefef"/>
-<rect x="16.0" y="40" width="392.3" height="18" rx="4" fill="#1757ac"><title>Proved (landed + audited): 39</title></rect>
-<rect x="410.3" y="40" width="129.4" height="18" rx="4" fill="#338ced"><title>Landed, audit pending: 13</title></rect>
+<rect x="16.0" y="40" width="412.6" height="18" rx="4" fill="#1757ac"><title>Proved (landed + audited): 41</title></rect>
+<rect x="430.6" y="40" width="109.2" height="18" rx="4" fill="#338ced"><title>Landed, audit pending: 11</title></rect>
 <rect x="541.8" y="40" width="149.7" height="18" rx="4" fill="#9ec5f0"><title>Conditional (proved from named inputs; finishing packet pending): 15</title></rect>
 <rect x="693.4" y="40" width="28.3" height="18" rx="4" fill="#cfe2f8"><title>In progress: 3</title></rect>
-<text x="16" y="88" font-size="13" fill="#191919" font-weight="600">Estimated effort: 48% proved, 76% landed</text>
+<text x="16" y="88" font-size="13" fill="#191919" font-weight="600">Estimated effort: 52% proved, 76% landed</text>
 <text x="744" y="88" font-size="12" fill="#666666" text-anchor="end">weights = estimated Lean lines per node (provisional)</text>
 <rect x="16" y="96" width="728" height="18" rx="4" fill="#efefef"/>
-<rect x="16.0" y="96" width="349.8" height="18" rx="4" fill="#1757ac"><title>Proved (landed + audited): 72350</title></rect>
-<rect x="367.8" y="96" width="202.2" height="18" rx="4" fill="#338ced"><title>Landed, audit pending: 42000</title></rect>
+<rect x="16.0" y="96" width="379.0" height="18" rx="4" fill="#1757ac"><title>Proved (landed + audited): 78350</title></rect>
+<rect x="397.0" y="96" width="173.1" height="18" rx="4" fill="#338ced"><title>Landed, audit pending: 36000</title></rect>
 <rect x="572.1" y="96" width="142.2" height="18" rx="4" fill="#9ec5f0"><title>Conditional (proved from named inputs; finishing packet pending): 29650</title></rect>
 <rect x="716.3" y="96" width="22.3" height="18" rx="4" fill="#cfe2f8"><title>In progress: 5000</title></rect>
 <rect x="16" y="128" width="10" height="10" rx="2" fill="#1757ac" stroke="rgba(11,11,11,0.15)"/><text x="30" y="137" font-size="11" fill="#666666">Proved (landed + audited)</text>
