@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:43 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:45 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -511,6 +511,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:43 | 204,810 | 1276 |
 | 2026-12-13 17:41 | 204,810 | 1276 |
 | 2026-12-13 17:38 | 204,810 | 1276 |
 | 2026-12-13 17:36 | 204,810 | 1276 |
@@ -540,7 +541,6 @@
 | 2026-12-13 16:53 | 204,810 | 1276 |
 | 2026-12-13 16:51 | 204,810 | 1276 |
 | 2026-12-13 16:51 | 204,810 | 1276 |
-| 2026-12-13 16:50 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -688,7 +688,7 @@
 | CM-GOOD | G2a | ⏳ in progress |
 | CM-LATE | G2a | ◐ conditional (finishing packet pending) |
 | CM-LONG | G2a | ◐ conditional (finishing packet pending) |
-| CM-MASS | G2a | ⏳ in progress |
+| CM-MASS | G2a | · not started |
 | CM-OLD | G2a | ⏳ in progress |
 | CM-PRESC | G2a | ✅ proved |
 | CM-PRICE | G2a | ◐ conditional (finishing packet pending) |
@@ -717,8 +717,8 @@
 | CX-CANCEL | G2b | ⏳ in progress |
 | CX-COUNT | G2b | ✅ proved |
 | CX-DECIDE | G2b | ✅ proved |
-| CX-EXP | G2b | · not started |
-| CX-FREQ | G2b | · not started |
+| CX-EXP | G2b | ⏳ in progress |
+| CX-FREQ | G2b | ⏳ in progress |
 | CX-HIT | G2b | ⏳ in progress |
 | CX-INVOL | G2b | ✅ proved |
 | CX-LIST | G2b | ✅ proved |
