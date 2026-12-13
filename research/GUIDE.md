@@ -67,3 +67,7 @@ Other files concern Poisson point models and a directed Gaussian action. Their a
 ## Estimates across layers
 
 [Layers v1](archive/20261213T063442Z/layers.tex) supplies geometric estimates for the strip with directed transitions between successive layers. Theorem A bounds changes of the minimum cost when the endpoints move. Theorem B treats most radii around every possible cut site simultaneously. Proposition 5.1 gives the large-scale input for a tilted terminal. These proofs use the geometry of the intrinsic scales and do not assume the response estimate (R).
+
+## Encounters at many scales
+
+[Encounters v1](archive/20261213T064350Z/encounters.tex) combines the preceding two estimates and the arguments of Ties. An encounter has two near minimizers with disjoint prefixes and specified motion bounds. The expected number of fine locations admitting such an encounter grows more slowly than any fixed positive power. Theorem A bounds the expected number of locations where near minimizers of the same problem fail to intersect or to stay close at many scales. The test only uses paths satisfying the compactness condition of Section 1. Section 5 also treats a rare event that persists when a smaller cylinder is refreshed.

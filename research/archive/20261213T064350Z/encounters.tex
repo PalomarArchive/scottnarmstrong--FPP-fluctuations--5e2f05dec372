@@ -1,0 +1,386 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false,colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Competing paths at many scales}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Competing paths at many scales}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+
+
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Qz}{\mathcal Q_z}
+\newcommand{\hatP}{\widehat P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PPi}{\mathcal P}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\slack}{\mathsf s}
+\title{Competing paths at many scales\\in planar first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent We study the locations where two nearly optimal paths can approach each other with disjoint initial pieces. We prove bounds on the expected number of these locations at a fine resolution. At most of the radii around such an approach, nearly optimal paths for each one of the problems must be close together and must intersect in specified bands. The conclusion accounts for the choice of location by the paths themselves. It uses a conditional moment estimate at a coarser scale. All results are proposed proofs using those of the companion papers, with no hypothesis of quadratic curvature or of a Brownian profile.
+
+\section{Setup and results}\label{intro}
+On the unoriented edges of the square lattice take independent nonnegative weights of common law~$\nu$ with~$\tau_*=\inf\operatorname{supp}\nu$. Assume
+\begin{equation}\label{U}\tag{U}
+ \E e^{b\tau_e}<\infty\ \text{for some }b>0,\qquad
+ \begin{cases}
+  \nu(\{0\})<p_c &\text{if }\tau_*=0,\\
+  \nu(\{\tau_*\})<\vec p_c &\text{if }\tau_*>0 .
+ \end{cases}
+\end{equation}
+The thresholds are for ordinary and oriented bond percolation. Write~$\mu$ for the time constant, set~$g(t)=\mu(1,t)$, fix~$|t|\le1$, and put
+\[
+ P(v)=v_2-tv_1,\qquad \ell(v)=g(t)v_1+g'(t)P(v).
+\]
+For a walk from~$x$ to~$y$ use the reduced cost
+\[
+ A(\pi)=\sum_{e\in\pi}\tau_e-\ell(y-x)
+\]
+with multiplicities in the sum. The estimates use the scales
+\begin{equation}\label{scales}
+ d_t(u)=\tfrac12(g(t+u)+g(t-u))-g(t),\qquad
+ s d_t(Q_s^2/s)=Q_s>0,\qquad W_s=Q_s^2 .
+\end{equation}
+We use the strict convexity and differentiability result of~\cite{use}. Constants here are uniform in the indicated slopes.
+
+\paragraph{Layers.}
+Time is the first coordinate. Divide a vertical strip of length~$N$ into layers of integer length~$L$ dividing~$N$, omitting the vertical edges on each of their faces. Walks cross the layers in order with arbitrary motion inside each one. More precisely, use separate copies of the layers, and a directed transition of cost zero from each exit site to the identical entrance site of the next layer. All ordinary edges can be traversed in either direction. A walk can visit a face in its own layer more than once. We count common edges only among ordinary edges. Subwalks can begin and end at arbitrary sites in the appropriate layer copies. The reduced cost uses the physical displacement. All transitions have zero displacement.
+
+Consider two problems~$J=1,2$ across the full strip, with values
+\begin{equation}\label{cost}
+ U_J=\inf_{\pi:a\to b}\{f_J(a)+A(\pi)+g_J(b)\},
+\end{equation}
+where~$a,b$ lie on the two outside faces. The initial and terminal functions~$f_J,g_J$ can be arbitrary real or~$+\infty$ prices. They are charged separately. We require the infima to be finite almost surely. We call a walk for problem~$J$ within~$v$ of its infimum a walk of slack~$v$. Cutting a walk at a layer boundary means cutting at its directed transition there. The two copies of a site at the cut have the same location and their connecting transition costs zero.
+
+
+Here the prices are deterministic. For a cut site~$o$ write~$P_o(v)=P(v-o)$. Take
+\[
+ n=k^{20},\qquad L=k^{19},\qquad N\le3 n^{1.01}
+\]
+as in~\cite{layers}, for large integer~$k$. Use~$d=\lfloor W_L\rfloor$. The locations we count are the points~$o=(iL,jd)$ with integer~$i,j$ and~$|jd|\le n^3$. Fix~$0<\lambda_1<\lambda_2<1/20$, $0<\upsilon<\lambda_1/2$ and~$A_0\ge1$. Let
+\begin{equation}\label{radii}
+ \RR=\{2^a L: a\in\Z,\ n^{1-\lambda_2}\le 2^a L\le n^{1-\lambda_1}\},
+ \qquad R_*=2 n^{1-\lambda_1+\upsilon}.
+\end{equation}
+Only locations at time distance at least~$R_*$ from the two ends are used. Set~$P_n^*=(\log n)^{A_0}$.
+
+\paragraph{Encounters.}
+Let~$\EE$ be the set of counted locations~$o$ admitting two walks, one for each problem, with all the following properties.
+\begin{enumerate}
+\item They have slack~$P_n^* Q_L$, and their prefixes through the cut at~$o_1$ have no common ordinary edge.
+\item Their sites at this cut have~$|P_o|\le P_n^* W_L$.
+\item At each cut at time distance~$s\le R_*$ from~$o_1$, $s\ge L$, both have~$|P_o|\le P_n^* W_s$.
+\end{enumerate}
+For witnesses with a previously fixed polylogarithmic slack factor, the last bound is available for tilted free terminals by~\cite[Proposition~5.1]{layers}, with the indicated change of slope there, taking~$A_0$ sufficiently large. It is included explicitly here. Membership is by existence, and we do not select one pair in advance.
+
+\paragraph{Near minimizers at a location.}
+Fix an integer~$T_0\ge 4$, $D_0\ge1$ and~$0<\tau<1/4$. For~$o\in\EE$, $r\in\RR$, and~$J=1,2$ consider all walks for problem~$J$ with
+\begin{equation}\label{testwalk}
+ \text{slack }\sigma Q_r,\qquad
+ |P_o|\le D_0 W_r\ \text{in the layers between }o_1-(T_0+4)r,\ o_1+(T_0+4)r .
+\end{equation}
+Here~$\sigma>0$ is a fixed small number to be chosen. Say that~$r$ passes if for each~$J$ the following hold in the central interval~$[o_1-T_0r,o_1+T_0r]$.
+\begin{enumerate}
+\item In every cut of this interval the diameter of the heights of these walks is at most~$\tau W_r$.
+\item Each two of these walks share an ordinary edge in every subinterval of whole layers of time length at least~$\tau r$ in this interval.
+\end{enumerate}
+The two paths in a comparison have the \emph{same} problem~$J$. The disjoint prefixes defining~$\EE$ are for different problems.
+
+\begin{thm}\label{many}
+Assume~\eqref{U}. Given the fixed parameters above and~$\delta>0$, there exist~$\sigma,c_1>0$ such that
+\begin{equation}\label{manyest}
+ \E\#\{o\in\EE:\ \text{more than }\delta|\RR|\text{ radii fail at }o\}
+       \le C n^{-c_1}.
+\end{equation}
+\end{thm}
+
+\begin{thm}\label{total}
+Under the same assumptions, for every~$\theta>0$,
+\begin{equation}\label{totalest}
+ \E\#\EE\le C_\theta n^\theta.
+\end{equation}
+\end{thm}
+
+These estimates are uniform over the price functions. Constants can depend on the indicated fixed parameters and the law. We also obtain a bound with a rare event attached to the count in Section~\ref{small}. The results apply to the layered setup. No assertion here requires a directedness property for lattice geodesics in the plane.
+
+\paragraph{Main issue.}
+At a deterministic location the near-minimizer test can be made arbitrarily reliable. A union bound over the fine grid can cost a large power of~$n$. Even for a fixed center, tests of nearly optimal paths at different scales have dependencies through the prices supplied by the rest of the environment. We use the approach count of~\cite{portal} to control the sum over possible finer locations, conditionally on the exterior. Only a fixed second moment is needed. Its constant will be chosen before the tolerance~$\sigma$ becomes small. This order of choices allows arbitrarily large separation between the scales used in a single nested sequence.
+
+
+\section{A test in a fixed cylinder}\label{tie}
+
+Use the scale bounds of~\cite[Section~2]{layers} with~$\rho=1/10$ and some~$\eta>0$,
+\begin{equation}\label{rat}
+ c_2 s^{1/4}\le Q_s,\qquad
+ c_2(s/l)^\rho\le Q_s/Q_l\le
+ \min\big(\sqrt{s/l},C(s/l)^{(1-\eta)/2}\big)
+ \qquad(1\le l\le s).
+\end{equation}
+All descriptions by scaled coordinates at length~$s$ use time, transverse and cost units~$s,W_s,Q_s$. Time intervals for constrained crossings start and end at cuts. A cylinder is specified by a time interval and a transverse interval about a line of slope~$t$. Its ordinary edges have both endpoints in the cylinder and belong to its layers. A walk in the cylinder stays there. We allow rounding of reference heights. Write~$Y$ for the physical transverse offset from the line.
+
+\begin{lemma}\label{min}
+Use a cylinder of time length~$s$ and transverse range~$|Y|\le D W_s$, where~$s/L\to\infty$ and~$s\le 3 n^{1.01}$. Minimize between the time faces, imposing separate or joint deterministic endpoint prices and the cylinder restriction. Fix~$M>0$, $0<b<D$ and~$0<\alpha<1/4$. Among walks with
+\[
+ |Y|\le (D-b) W_s\ \text{throughout},\qquad A(\pi)\le M Q_s
+\]
+consider all those within~$v Q_s$ of the restricted infimum, taking none if there is no finite priced crossing. Given~$\xi>0$, for all sufficiently small fixed~$v>0$ and all sufficiently large~$n,s/L$, except with probability at most~$\xi$,
+\begin{enumerate}
+\item the diameter of all cut heights at each cut in the middle half is at most~$\alpha W_s$,
+\item each pair has an ordinary edge in common in every subinterval of whole layers in the middle half of length at least~$\alpha s$.
+\end{enumerate}
+The bound is uniform over the prices, and applies conditionally on all exterior weights that determine such prices. One can use any fixed smaller margins at the ends. One can also use ranges for~$D,b,M$ in fixed compact subsets of their admissible ranges.
+\end{lemma}
+
+\begin{proof}
+We detail how to use~\cite[Sections~3,4,6]{ties} with the cylinder restriction and layer crossings. In a layer erase loops first. Extra visits to a face in the same layer cannot occur in a simple piece since the sites have only a single incident edge within that layer. The resulting walk projects to a simple ordinary strip crossing with the same cut heights. It is enough to prove the assertions for these crossings. If needed in probability estimates, extend the independent weights to the rest of the plane with fresh weights, regardless of the exterior that supplied the prices. All constrained minima still use only the cylinder.
+
+First consider a band of whole layers of length~$l$ and a box inside the cylinder in this band with~$|Y-y|\le2R W_l$ for some transverse center~$y$. Let~$U$ denote the cylinder minimum. The following comparison from~\cite[Proposition~3.2]{ties} holds with~$m$ fixed sufficiently large, $l/L$ sufficiently large after~$m$, $1\le R\le m^\gamma$ and~$\gamma>0$ fixed sufficiently small. Given all weights outside the box and any finite~$Z$ determined by them, the conditional probability of
+\begin{align}
+ &|U-Z|\le d_1,\qquad d_1=Q_l/(30\sqrt m),\nonumber\\
+ &\text{a walk within }d_1\text{ of }U\text{ has a simple band piece in }
+      |Y-y|\le R W_l\text{ of cost } A\le R Q_l \label{smallbox}
+\end{align}
+is at most~$C m^{-\gamma}$. In the second line the band piece goes from cut to cut.
+
+Here are the details of the comparison. Divide the band at cuts into~$m$ parts with lengths within~$L$ of~$l/m$, and use~$q=Q_{l/m}$, $w=W_{l/m}$. Except with conditional probability at most~$C e^{-c m}$ every such piece has, on at least half the parts,
+\begin{equation}\label{usual}
+ |\Delta Y|\le C_3 w,\qquad A\ge-C_3 q
+\end{equation}
+for a fixed~$C_3$. Indeed~\cite[Lemma~2.2]{ties} applies with the same grid proof. From a cell of width~$w$ the exponential moment of the positive part of~$-A/q+c_3|\Delta Y|/w$ maximized over that part is uniformly bounded at a small positive parameter by~\cite[Proposition~3.1]{reg}. This holds for lengths within a factor two by~\eqref{rat}. Multiplying over the independent parts for any prescribed list of cells, the probability of a large sum of absolute jumps in cells plus negative costs in units of~$q$ is bounded by
+\[
+ \exp(C m-c_4 B m-c_4\textstyle\sum |\Delta i|)
+\]
+at threshold~$B m$. In fact the sum of the positive parts bounds the negative costs and also bounds~$c_3\sum|\Delta i|-C m$, since~$R Q_l/q\le C m^{\gamma+1/2}$. Here~$i$ denotes the successive cell index. Summing from polynomially many initial cells gives~\eqref{usual} for large~$B,C_3$. The tested pieces are confined to the box, so the estimate uses only its weights.
+
+In each part a box of transverse half width~$C_4 w$ has probability at least~$p_*>0$ of supplying crossings of cost at most~$-(C_3+1)q$ for all pairs at its ends within~$(C_3+2)w$ of the center line. Take~$C_4$ sufficiently large. To verify this, use outer quarters to connect the allowed endpoints to central sites, and a large fixed number of short successive negative trials in the middle. Round times at cuts. The outer connections with bounded costs and bounded transverse ranges in units of the part have probability at least~$1/2$ by~\cite[Theorem~A]{layers}. Use~\cite[Lemma~2.1]{portal} on each short interval, and~\eqref{rat} to make the total saving as large as required. The hypotheses on~$L$ in that lemma hold for large~$n$ since~$s\le3 n^{1.01}$. All these trials can use independent successive intervals. The resulting event requiring existence of cheap crossings in the box is decreasing.
+
+
+Use an independently translated grid of transverse centers of spacing~$4 C_4 w$ on each part. Keep just the boxes that fit in the original box. Their number is bounded by~$N_0=C m R W_l/w\le C' m^{2-\eta+\gamma}$. By~\eqref{rat}, each good part of a witness chosen before the random grids has probability bounded below of having its initial point within~$w$ of a retained center. Independently with probability~$\theta=m^{-\gamma}/\sqrt{N_0}$ change the weights of each retained box to their law conditional on the cheap crossing event, using the monotone coupling of~\cite[Section~3]{portal}. The probability given a witness with~\eqref{usual} that there is no saving of at least~$q$ by replacing some part is at most~$\exp(-c_5 m\theta)$, since the crossings can be substituted at cuts. A saving of~$q$ lowers~$U$ from at least~$Z-d_1$ to strictly below~$Z-d_1$. With the grids fixed, averaging the independent choices gives a density of second moment at most
+\[
+ (1+\theta^2/p_*)^{N_0}\le \exp(m^{-2\gamma}/p_*).
+\]
+The conditional total variation is thus at most~$C m^{-\gamma}$. Since the minimum never increases, this bounds the threshold crossing probability. Take~$\gamma<\min(1/4,\eta/4)$ so that~$m\theta$ grows as a positive power. This proves~\eqref{smallbox}.
+
+Now use a large fixed~$H$ and~$M_1=\lceil H^{40}\rceil$. By~\cite[Lemma~2.1]{ties} the walks in question, after erasure, have subpiece costs at most~$C H Q_s$ and motion over time~$2s/M_1$ at most~$C H M_1^{-\rho} W_s<W_s/(100H)$, except with a probability tending to zero as~$H$ grows. Use the independent extension for this bound, taking~$H$ larger than the fixed window and cost parameters. Cover the middle interval by bands between cuts of lengths~$l$ between~$s/(2M_1)$ and~$2s/M_1$, using large~$n$. A pair separated by~$W_s/H$ at any column inside gives such a band and a box as above with
+\[
+ R W_l=W_s/(10H).
+\]
+One walk crosses in its inner part and the other avoids the box. Indeed use a transverse grid of spacing~$W_s/(100H)$ and the motion bound on all visits. The box fits inside the cylinder since the walks have margin~$b W_s$. We have~$R\ge1$ and~$R Q_l\ge C H Q_s$ for large~$H$ by~\eqref{rat}. Take~$Z$ to be the minimum for walks avoiding the box, which must be finite in the case considered. Choose~$m$ large after~$H$ to make the error in~\eqref{smallbox} small after summing over the bounded list of bands and centers. Then take~$v$ small so that~$v Q_s\le d_1$, possible by~\eqref{rat}. This bounds the failure of the diameter estimate for all visits of erased walks at all columns of the central interval. We may enlarge that interval by a fixed small amount inside the time faces.
+
+Finally take a fixed finite list of subintervals between cuts, each of length comparable to~$\alpha s$ and inside the enlarged interval, such that every interval in item~2 contains one. In one such subinterval two erased paths without a shared edge give edge-disjoint ordinary crossings. Their costs in units of its length are bounded by a fixed constant with probability arbitrarily close to one by the same path control at a fixed large parameter. Their endpoint offsets obey a fixed bound as well. Choose the integer parameter of~\cite[Theorem~C]{ties} large enough that these bounds fit that theorem and its exception is small after the finite union. Choose the diameter tolerance above sufficiently small, by increasing~$H$ after this choice, so that its closeness requirement holds on the whole subinterval. This excludes edge-disjoint crossings. The subintervals need only a fixed positive time margin, proving all the stated versions.
+\end{proof}
+
+
+\section{Geometry before and after refreshing a cylinder}\label{geometry}
+
+Fix~$T=T_0+2$. At each radius~$r$ use a grid of sites~$z=(u,y)$ with~$u$ a multiple of~$r$ and~$y$ a multiple of~$\lfloor W_r\rfloor$. Associate to~$o$ a site~$z=z_r(o)$ such that
+\begin{equation}\label{grid}
+ |u-o_1|\le r/2,\qquad |P_z(o)|\le W_r .
+\end{equation}
+Use nearest choices with fixed rounding. For a constant~$D$ chosen below let~$\BB_z$ be the cylinder of layers from~$u-Tr$ to~$u+Tr$ with~$|P_z|\le D W_r$. Refreshing it means replacing its internal weights with an independent sample, keeping all other weights. We take~$D>10T$ so the test box of~\cite[Theorem~A]{portal} at scale~$Tr$ centered at~$z$ is inside~$\BB_z$. The grid obeys the required packing bound in units~$Tr,W_{Tr}$ by~\eqref{rat}. Only sites arising from~\eqref{grid} for the allowed locations are used. The required distances from the ends hold for all large~$n$.
+
+The following argument works with any additional fixed list of polynomial scale ranges of the form~$[n^{a_1},n^{a_2}]$ with~$19/20<a_1<a_2\le 1-\lambda_1$, using dyadic multiples of~$L$ as in~\eqref{radii}. Whenever we assert that a property holds on most radii, the fraction of failures can be prescribed arbitrarily small and fixed in each range. All constants are allowed to depend on this choice. We impose the properties simultaneously at all the indicated fine locations outside probability~$C_{D'} n^{-D'}$ for any prescribed~$D'>0$. This last exponent can be fixed larger than~$30$ throughout.
+
+\subsection{The original field}
+
+At most radii we can use the estimates of~\cite[Theorem~B and Lemma~3.1]{layers}, with fixed constants. More precisely, we impose the bound on the variable of~\cite[(3.2)]{layers} using its Lemma~3.2, and the overwhelming probability estimates on end portions and larger scales used in its Section~4. We record the following consequences, first in the original environment. Here~$C$ denotes a fixed bound including the dependence on the choice of good fraction.
+
+\begin{enumerate}
+\item All encounter witnesses in the time range~$[u-30Tr,u+30Tr]$ stay in~$|P_z|\le C W_r$. Every part within this time range has absolute reduced cost at most~$C Q_r$. This follows from the motion estimate of~\cite[Theorem~B]{layers} at length comparable to~$40Tr$ on both sides, then the subwalk estimate in that paper. The large length tests there follow from the encounter definition and~\eqref{radii}. The notation~$[u-a r,u+a r]$ for visits includes all visits in those layers.
+\item In the layers of~$\BB_z$ any walk with~$|P_z|\le(D_0+2)W_r$ throughout, from the first to the last cut of the cylinder and of slack at most~$Q_r$ for its own endpoints in the unrestricted layered strip, has all subwalk costs bounded in absolute value by~$C Q_r$. Its motion between cuts at time distance~$v r\le r$ is bounded by~$C(v+L/r)^\beta W_r$ with~$\beta>0$ depending only on the law. This follows by the minimum upper bound and the walk estimates of~\cite[Theorem~A]{layers}. It applies on restriction to the cylinder time interval of every walk in~\eqref{testwalk}, since its slack bounds the gain from any replacement.
+\end{enumerate}
+
+These estimates use fixed enlargements in the scaled coordinates around~$o$. Choose~$D$ once and for all, larger than~$10T$, $D_0+10$ and ten times the bounds on the transverse coordinates in the two items. At these same radii, the estimates from~\cite{layers} apply on any further fixed enlargement, with possibly larger constants. In particular for either witness, from its site at~$u-2Tr$ there are connections to every site of~$\BB_z$, and from all these sites to its site at~$u+2Tr$, with costs at most~$C_D Q_r$ and transverse offsets at most~$C_D W_r$. Here the connections can use the entire lattice between the indicated times in layer order. These larger bounds are not used in choosing~$D$. To see the order of choices, the shell variable of~\cite[(3.2)]{layers} controls all fixed enlargements through that paper's Lemma~3.1. The estimates inside layers at all sites are imposed with overwhelming probability.
+
+\subsection{An independent refresh}
+
+For this same fixed~$D$ we can further require at most radii that the following hold with conditional probability at least~$9/10$ on refreshing~$\BB_z$, given the old sample.
+\begin{enumerate}
+\item[(i)] The same upper connection bounds between the two indicated cuts and all sites of~$\BB_z$ hold in the refreshed sample, for any starting and ending sites in the compact range of the first item above.
+\item[(ii)] Every segment in the time interval of~$\BB_z$ between two sites in~$\BB_z$, even if it leaves and returns, has reduced cost at least~$-C_D Q_r$. The same lower bound holds for segments between the two outer cuts~$u\pm 2Tr$ with endpoint offsets at most~$C W_r$.
+\end{enumerate}
+We justify the simultaneous conditional assertion. Use an extra independent field to supply fresh variables. For a fixed~$o$, denote by~$\omega_r$ the field with the replacement in~$\BB_{z_r(o)}$. It has the product law. In the independent time intervals~$I$ of~\cite[(3.1)]{layers} centered at the cut of~$o$, let~$Z_I(\omega_r)$ be the control variables of its Section~2. They satisfy uniform stretched exponential tails. Write~$h_I$ for the interval length, and~$d_*(a,b)=\max(a/b,b/a)$. If~$\lambda>0$ is the exponent in the definition of the shell variable there, take
+\[
+ V_I=\max_r d_*(h_I,r)^{-\lambda/2} Z_I(\omega_r).
+\]
+The maximum over all dyadic radii considered here still has a uniform stretched exponential tail by summation. The variables~$V_I$ are independent for distinct~$I$, since only the restrictions of the two samples to~$I$ are read. Apply the proof of~\cite[Lemma~3.2]{layers} to~$V_I$ with exponent~$\lambda/2$. This gives the required bounds in the joint sample at most radii by~\cite[Lemma~3.1 and Section~4]{layers}, using the same fixed enlargements. The overwhelming probability bounds on connections inside a layer hold in every~$\omega_r$ by the polynomial union.
+
+For a prescribed fraction~$\delta_1>0$, if in the old sample more than~$\delta_1$ of the radii have conditional failure probability greater than~$1/10$, the conditional expected fraction of failures in the joint test is greater than~$\delta_1/10$. Thus with conditional probability at least~$\delta_1/20$ their fraction exceeds~$\delta_1/20$. Apply the joint bound at this smaller fraction, and take a polynomial union over~$o$. This proves the claimed conditional statement. In particular, we have not conditioned a high probability estimate on an encounter.
+
+
+\subsection{Transferring the witnesses}
+
+Call the radii satisfying the preceding original and conditional bounds regular at~$o$. Denote the good event about the fraction of these radii by~$\FF$. We recall the variables in~\cite[Theorem~A]{portal}. At grid site~$z$ use length~$Tr$, with a fixed sufficiently large tolerance~$C_0$ to be chosen. The approach event~$E_z(C_0)$ requires two walks of slack~$C_0 Q_{Tr}$ disjoint up to~$u-4Tr$ and satisfying the following conditions.
+\begin{enumerate}
+\item They stay in~$|P_z|\le C_0 W_{Tr}$ in the layers from~$u-20Tr$ to~$u+20Tr$.
+\item Their portions between~$u-2Tr$ and~$u+2Tr$ have costs at least~$-C_0 Q_{Tr}$. From their sites at the first of these cuts there are connections to all sites of the test box of~\cite{portal}, and from the box to their sites at the second cut. These have costs at most~$C_0 Q_{Tr}$ and stay within the same transverse bound. The box uses times~$u$ to~$u+Tr$ and~$|P_z|\le4W_{Tr}$.
+\end{enumerate}
+Here disjointness means no common ordinary edge. Let~$G_z$ be the additional test of that theorem with second moment and exception~$1/10$, and put~$I_z=\one_{E_z(C_0)\cap G_z}$. For any subfamily at the same scale, the sum of the~$I_z$ has uniformly bounded second moment, even conditionally on weights outside a deterministic region containing all their test boxes. This uses~$L/(Tr)\to0$ and~$L\ge (Tr)^{9/10}$ in the stated scale ranges.
+
+\begin{lemma}\label{renew}
+Suppose~$o\in\EE$ and~$r$ is regular there. On a refresh satisfying (i)--(ii), write~$U'_J$ for the new infima. Then
+\begin{equation}\label{movement}
+ |U'_J-U_J|\le C_6 Q_r,\qquad J=1,2 .
+\end{equation}
+One can take~$C_0$ fixed so that~$E_z(C_0)$ holds in the refreshed sample. Moreover an arbitrary old walk of slack~$b$ can be restored to slack at most~$b+C_7 Q_r$ for the same problem, retaining its prefix to the first visit to the cylinder, or instead retaining its suffix from the last visit. If it does not visit the cylinder it can be kept as is. The constants here do not depend on~$\sigma$ in~\eqref{testwalk}.
+\end{lemma}
+
+\begin{proof}
+For either old encounter witness let~$l_J,r_J$ be its costs, including the respective prices, up to~$u-2Tr$ and from~$u+2Tr$. Then
+\[
+ |l_J+r_J-U_J|\le C Q_r
+\]
+by the old portion bound and~$P_n^* Q_L=o(Q_r)$. An old prefix ending at any site of the cylinder has priced cost at least~$U_J-r_J-C_D Q_r$, by the continuation from that site. Similarly every old suffix from such a site has priced cost at least~$U_J-l_J-C_D Q_r$. Here we use the original upper connections. A new walk visiting the cylinder has unchanged prefix to the first visit and unchanged suffix from the last. Its intervening part has cost at least~$-C_D Q_r$ by (ii). This proves the lower bound on~$U'_J$.
+
+For an upper bound, retain both exterior parts of each old witness and connect them through the same chosen site of the test box by (i). The new walks obey all the approach bounds with fixed~$C_0$ by (i)--(ii) and the original witness bounds. In particular disjointness persists up to~$u-4Tr$ because the old witnesses were disjoint up to~$o_1$. This proves~\eqref{movement} and the assertion about~$E_z$. Finally retain an arbitrary old prefix to the first visit and attach by (i) to the old witness at~$u+2Tr$. The new continuation costs at most~$r_J+C_D Q_r$, and the discarded continuation cost at least~$U_J-l_J-C_D Q_r$. Thus the claimed slack bound follows from~\eqref{movement}. The argument retaining a suffix is the same with the roles of the sides interchanged.
+\end{proof}
+
+Since the test box is wholly refreshed,~$G_z$ holds with conditional probability at least~$9/10$. The intersection with (i)--(ii) has conditional probability at least~$4/5$. In particular, with~$\HH_z$ the information outside~$\BB_z$, for any~$o\in\EE$ and regular radius~$r$ we have
+\begin{equation}\label{out}
+ \E[I_{z_r(o)}\mid\HH_{z_r(o)}]\ge 1/2 .
+\end{equation}
+Here and below conditional expectations over finite holes use direct integration in the product variables there. This fixes versions simultaneously.
+
+
+\section{Failures detected outside a smaller cylinder}\label{failure}
+
+We use a single exceptional event at a parent grid site~$z=z_r(o)$. Given~$\HH_z$, price a crossing of~$\BB_z$ for problem~$J$ by the arrival costs from the initial data to its first site and the continuation costs from its last site to the terminal data. These values use the layers before and after the cylinder. Since the full infima are finite and all cut heights can be connected in a positive number of layers, these prices are finite almost surely on the relevant faces. The priced infimum constrained to~$\BB_z$ is at least~$U_J$.
+
+Let~$B_z$ require a failure of one of the following tests for at least one of the two problems. Take all cylinder crossings within~$2\sigma Q_r$ of the corresponding constrained minimum, with reduced cost at most~$M_0 Q_r$ and~$|P_z|\le (D-1)W_r$. In the time interval
+\[
+ [u-(T_0+1)r,u+(T_0+1)r]
+\]
+require cut diameter at most~$\tau W_r/2$ and a common edge for each pair in every subinterval of whole layers of length at least~$\tau r/5$. Here~$M_0$ is fixed sufficiently large below, independently of~$\sigma$. For any~$\xi>0$, by Lemma~\ref{min} we may take~$0<\sigma\le1$ small enough to have
+\begin{equation}\label{prob}
+ \PP(B_z\mid\HH_z)\le\xi
+\end{equation}
+uniformly for sufficiently large~$n$. Indeed the transverse and cost units differ from those at~$2Tr$ by bounded factors by~\eqref{rat}. The tests are for a deterministic positive margin in time.
+
+\begin{lemma}\label{project}
+Choose~$M_0$ sufficiently large. After the choice of~$\sigma$, take~$B_*$ sufficiently large. Suppose~$o\in\EE$, $r$ is a regular radius failing the test in Section~\ref{intro}, and~$r'\le r/B_*$ is another regular radius. Write~$z=z_r(o)$ and~$w=z_{r'}(o)$. Then~$\BB_w\subset\BB_z$ and
+\begin{equation}\label{childtest}
+ \E[I_w\one_{B_z}\mid\HH_w]\ge 1/2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Nesting follows from~\eqref{grid} and~\eqref{rat} for large~$B_*$. A failure with two old walks of the same problem can be witnessed on one side of the time interval of~$\BB_w$. Indeed, if the cut diameter exceeds~$\tau W_r$ at a cut inside or within time~$r'$ of this smaller interval, use a cut just to the left of the smaller interval outside it, moving at most~$(2T+5)r'$. The two old walks have the motion bound in Section~\ref{geometry} on the entire parent time range by~\eqref{testwalk}, so for large~$B_*$ the separation is still greater than~$\tau W_r/2$. This cut lies within the interval of the test for~$B_z$. Other offending cuts can be kept. If instead two walks have no common edge on an interval of length~$\tau r$ or greater, there is a subinterval of whole layers of length at least~$\tau r/5$ on one side of the smaller cylinder, inside the original interval. We used~$r'/r\le1/B_*$ and~$L/r'\to0$.
+
+Refresh~$\BB_w$ and impose (i)--(ii) there and~$G_w$. For each of the two old walks use Lemma~\ref{renew} on the side that retains this failure. Their new slack is at most~$\sigma Q_r+C_7 Q_{r'}\le 2\sigma Q_r$ by~\eqref{rat} for large~$B_*$. On the parent time interval, each restored walk consists of parts of the old walk, possibly a connection in the smaller region of transverse bound~$C_D W_{r'}$ about~$w$, and a part of an old encounter witness. All these parts lie strictly within the parent range~$|P_z|\le (D-1)W_r$. This follows from the original bounds in Section~\ref{geometry}, the choice of~$D$, and taking~$B_*$ large for the new connection. The parts from the old walks have costs bounded above by a fixed multiple of~$Q_r$, by the same original bounds. The connection costs at most~$C_D Q_{r'}$. Hence~$M_0$ can be chosen independently of~$\sigma,B_*$. Restrict to the parent time interval. Minimizing the exterior costs for the fixed new endpoints can only lower the priced values. These crossings therefore violate the test for~$B_z$ in the refreshed sample. Lemma~\ref{renew} also gives~$I_w=1$. The conditional probability bound at the end of Section~\ref{geometry} proves~\eqref{childtest}.
+\end{proof}
+
+All events in~\eqref{childtest} on the left after taking conditional expectation are measurable outside the smaller cylinder. Their necessity uses actual failures on the old walks. This avoids any assumption that the failures themselves are determined by exterior data.
+
+\subsection{Sums over chains}
+
+Use the indicator~$D_z$ of the test~\eqref{out} at a first grid level. Use~$D_{z,w}$ for the indicator of~\eqref{childtest} at a pair of nested cylinders. With~$C_8$ independent of~$\sigma$ and~$B_*$, we have
+\begin{equation}\label{chain}
+ \sum_z \E D_z\le C_8,\qquad
+ \sum_{w:\,\BB_w\subset\BB_z}\E[D_{z,w}\mid\HH_z]\le C_8\sqrt{\xi}
+\end{equation}
+at any fixed first radius and any fixed smaller radius respectively. These are the expectation estimates of~\cite[Section~6]{portal}. In detail, by the tower property the second sum is bounded by
+\[
+ 2\E\left[\one_{B_z}\sum_{w:\,\BB_w\subset\BB_z} I_w\ \middle|\ \HH_z\right].
+\]
+The conditional second moment of the sum of~$I_w$ is bounded independently of the size ratio, since their test boxes are all inside~$\BB_z$ and have the same packing bound. Apply Cauchy--Schwarz and~\eqref{prob}. The first inequality uses the unconditional first moment of the sum of~$I_z$ at the first radius. Importantly, the same event~$B_z$ works for every child.
+
+For any decreasing list of radii, the expected number of nested sequences of corresponding grid sites~$z_1,\dots,z_{m+1}$ satisfying the first test at~$z_1$ and the successive pair tests is bounded by
+\begin{equation}\label{product}
+ C_8 (C_8\sqrt\xi)^m .
+\end{equation}
+Indeed, fix a prefix and condition on the exterior of its last cylinder. Every test in the prefix is measurable there. Sum over the next site and apply~\eqref{chain}, then iterate. Skipping any number of intermediate radii does not affect the argument.
+
+
+\section{Returning to the fine locations}\label{small}
+
+For~$\theta>0$ arbitrarily small let
+\[
+ \RR_*=\{2^a L:\ n^{19/20+\theta/10}\le 2^a L
+                        \le n^{19/20+\theta/5}\}.
+\]
+Take~$\theta$ small enough that the top of this range lies below~$n^{1-\lambda_2}$ by a power. Impose the geometry of Section~\ref{geometry} on this additional family, with a majority of regular radii. Use new constants if necessary and denote the corresponding grid indicators by~$I_w^*,D_w^*$. We can use a separate cylinder width here. In particular
+\begin{equation}\label{end}
+ \sum_{w:\,\BB_w\subset\BB_z}\E[D_w^*\mid\HH_z]\le C_\theta
+\end{equation}
+for any fixed last parent and any fixed radius~$r_*\in\RR_*$. This follows just as in~\eqref{chain}, without~$B_z$. All last cylinders for a given~$o$ are nested inside every one of its original cylinders, for sufficiently large~$n$ by the power separation. The new constants do not enter~$C_8$ in~\eqref{chain}.
+
+At fixed~$w$ of radius~$r_*$ the number of fine locations associated to it by~\eqref{grid} is at most
+\begin{equation}\label{terminal}
+ C(1+r_*/L)(1+W_{r_*}/W_L)\le C n^{2\theta/5}.
+\end{equation}
+This counts the possible cut times and then the transverse grid points, using~\eqref{rat}.
+
+\begin{proof}[Proof of Theorem~\ref{total}]
+Use one regular radius in~$\RR_*$ for each encountered location, on the geometry event. At that radius~$D_w^*=1$ by~\eqref{out}. Sum over all the~$O(\log n)$ choices, using~\eqref{terminal} and the unconditional first moment of~$\sum D_w^*$ bounded as in~\eqref{end}. The geometry exception costs less than~$n^{-10}$ in expectation by taking~$D'$ large, since the total number of fine locations is polynomial of fixed degree. This gives~\eqref{totalest}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{many}]
+It suffices to take~$0<\delta<1$. Use Section~\ref{geometry} on~$\RR$ with less than~$\delta/4$ of the radii irregular. This fixes the constants in~\eqref{chain}, independently of the terminal range. Choose~$\xi>0$ small enough that
+\[
+ 2(C_8\sqrt\xi)^{\delta/4}<1/2.
+\]
+Then choose~$\sigma$ by~\eqref{prob}, followed by~$B_*$ of Lemma~\ref{project}. Divide the dyadic indices of~$\RR$ into residue classes modulo a fixed positive integer~$b$ with~$2^b\ge B_*$. At an encounter counted in~\eqref{manyest}, some class of length~$j$ has at least~$\delta j/2$ regular failing radii, where~$j\ge c_b\log n$ for large~$n$. The choices of positions of this subsequence number at most~$2^j$. Every such actual subsequence, ordered from largest radius to smallest, yields the first and successive tests in~\eqref{product}, with~$m\ge \delta j/4$ for large~$n$. The union here only counts the choices of positions in the fixed class. The conditional expectation handles the spatial locations.
+
+Append any regular terminal level in~$\RR_*$. By~\eqref{end} this multiplies the expected count of sequences by at most~$C_\theta$ at that level. By~\eqref{terminal} the expected number of fine locations in question on the geometry event is thus at most
+\[
+ C_\theta n^{2\theta/5}(\log n)
+       \sum_{\text{residue classes}}2^j(C_8\sqrt\xi)^{\delta j/4}
+ \le C_\theta n^{2\theta/5}(\log n)b\,2^{-c_b\log n}.
+\]
+Choose~$\theta>0$ sufficiently small after~$b$. The right side decays as a power, and the geometry exceptions are negligible as in the proof of Theorem~\ref{total}. This is~\eqref{manyest}.
+\end{proof}
+
+\subsection{An additional rare event}
+
+We spell out the variant with another test because a count times a small probability cannot in general be estimated by multiplying expectations.
+
+\begin{cor}\label{rare}
+Let~$\EE'\subset\EE$ be random and~$B$ an event in the original problem with~$\PP(B)\le C n^{-b_1}$, $b_1>0$. Suppose that for each sufficiently small~$\theta>0$, on the geometry event in the terminal range, each~$o\in\EE'$ has a regular terminal radius~$r_*$ with the following property. Refreshing~$\BB_w$ for~$w=z_{r_*}(o)$ on (i)--(ii) forces~$B$ in the new field. Then for some~$c_1>0$,
+\begin{equation}\label{weighted}
+ \E\#\EE'\le C n^{-c_1}.
+\end{equation}
+\end{cor}
+
+\begin{proof}
+Use~$\E[I_w^*\one_B\mid\HH_w]\ge 1/2$ in place of~\eqref{out} by the refresh hypothesis and Lemma~\ref{renew}. Summing the probabilities of these new tests at one terminal radius gives at most~$C_\theta n^{-b_1/2}$ by the second moment in~\cite[Theorem~A]{portal}. Multiply by the bound in~\eqref{terminal} and sum over terminal levels, choosing~$\theta$ sufficiently small compared with~$b_1$. The geometry exception is negligible.
+\end{proof}
+
+\paragraph{Scope.}
+The near-minimizer comparisons allow all the data used to choose the walks to come from the full field. They do require the compactness in~\eqref{testwalk}, and the reference encounter needs the motion bounds in its definition. In particular the estimates leave a separate question of how to compare the weights carried by encounters from two different sets of initial data.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{reg} \emph{Curvature and conditional crossings in planar first-passage percolation}, companion research draft.
+\bibitem{use} \emph{Shape regularity for useful laws in planar first-passage percolation}, companion research draft.
+\bibitem{ties} \emph{Near ties and disjoint crossings in planar first-passage percolation}, companion research draft.
+\bibitem{portal} \emph{Counting approaches of two paths in planar first-passage percolation}, companion research draft.
+\bibitem{layers} \emph{Passage costs across layers in planar first-passage percolation}, companion research draft.
+\end{thebibliography}
+\end{document}
