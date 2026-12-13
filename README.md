@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 07:10 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 07:12 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -70,15 +70,17 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (5)
+### Workers now (7)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| P-CONTACT-b | Sol medium | codex-2 | 0 min |
-| P-EXPL | Sol medium | codex-2 | 1 min |
-| P-LOC | Sol medium | codex-2 | 28 min |
-| arch-LATP2 | Sol medium | codex-3 | 28 min |
-| audit-AUD-36 | Opus | claude-3 | 2 min |
+| P-CONTACT-b | Sol medium | codex-2 | 2 min |
+| P-EXPL | Sol medium | codex-2 | 3 min |
+| P-LOC | Sol medium | codex-2 | 31 min |
+| POW-PINCORE | Sol medium | codex-2 | 1 min |
+| POW-RAY | Sol medium | codex-2 | 0 min |
+| arch-LATP2 | Sol medium | codex-3 | 30 min |
+| audit-AUD-36 | Opus | claude-3 | 4 min |
 
 ### Recent landings
 
