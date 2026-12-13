@@ -7,6 +7,7 @@ public import FPPFluctuations.Lattice.Defs
 import FPPFluctuations.Lattice.Classical.Passage
 import FPPFluctuations.Lattice.Classical.Paths
 import FPPFluctuations.Lattice.Curv
+import FPPFluctuations.Lattice.Tails.BlockFin
 import FPPFluctuations.Lattice.ThmD
 import CurvatureVariance.Infra.FPP.ConcentrationScale
 import CurvatureVariance.Infra.FPP.ConcentrationTails
@@ -400,5 +401,24 @@ theorem measure_abs_passageTime_sub_gt_le_of_bounds_of_atom_lt_half_of_inputs
   · exact (prob_le_one (μ := P)).trans (htrivial
       ((min_le_right _ _).trans (huH.trans ((le_of_not_ge hhigh).trans
         (le_add_of_nonneg_left (Real.rpow_nonneg hB.le _))))))
+
+/-- The optimized two-sided aperture tail (aperture.tex, Theorem tails). -/
+theorem measure_abs_passageTime_sub_gt_le_of_bounds_of_atom_lt_half (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
+    (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1) (hr : 0 < r)
+    (hG : ∀ v : ℝ, |v| ≤ r →
+      d₀ * v ^ 2 ≤ slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ∧
+        slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ≤ D₀ * |v| ^ (1 + δ)) :
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ n : ℕ, 1 ≤ n → ∀ y : ℤ, |(y : ℝ)| ≤ 2 * n → ∀ u : ℝ, 1 ≤ u →
+      P {ω | C * n * ((y : ℝ) / n - t₀) ^ 2 + u * (n : ℝ) ^ ((1 : ℝ) / 3) <
+          |(passageTime ω 0 (vtx n y) : ℝ) - n * slopeCost μ ((y : ℝ) / n)|} ≤
+        ENNReal.ofReal
+          (C * Real.exp (-(c * min (u ^ ((3 : ℝ) / 2)) (u * (n : ℝ) ^ ((1 : ℝ) / 3))))) :=
+  measure_abs_passageTime_sub_gt_le_of_bounds_of_atom_lt_half_of_inputs
+    exists_measure_abs_passageTime_sub_gt_le_block F hexp hatom P hP μ hμ t₀ ht₀
+    d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
 
 end FPPLattice.Provider
