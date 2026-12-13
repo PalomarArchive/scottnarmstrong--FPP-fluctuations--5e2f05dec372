@@ -31,7 +31,7 @@ Two campaigns run in this repository.
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 39 of 40 nodes proved |
-| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 proposed, statement audits passed, **awaiting your approval**: [exact Lean](hq/LATTICE-ROOTS.md) | 4 of 72 nodes proved · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 4 of 72 nodes proved · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -54,21 +54,21 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 4 of 72 nodes proved · 0 landed, audit pending · 0 in progress · 68 not started · 1,605 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 152,450).**
+**Progress: 4 of 72 nodes proved · 0 landed, audit pending · 0 in progress · 68 not started · 1,559 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 152,450).**
 
-### Proposed root theorems (not yet frozen: statement audits, then author approval)
+### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
-Exact Lean text of every proposed root and definition, with plain readings: [hq/LATTICE-ROOTS.md](hq/LATTICE-ROOTS.md).
+Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-ROOTS.md](hq/LATTICE-ROOTS.md); frozen files in `lean/FPPFluctuations/Frozen/Lattice/`.
 
 | Root | Target | Source | State |
 |---|---|---|---|
-| A-L2D | 1. the shape is C^{1,1/2+ε}: μ restricted to the unit circle | regularity.tex Thm main (1.4) | statement audit PASS (AUD-29); awaiting approval |
-| A-L1D | 2–3. c\|z\|^{1/4+ε} ≤ sd T(0,z) ≤ C\|z\|^{1/2−ε} | regularity.tex Thm main (1.3) | statement audit PASS (AUD-29); awaiting approval |
-| A-L3D | 4. sd T ≍ R(n,t) from the second differences, tail P(\|T−ng\| > Cx²R) ≤ e^{−x}, negative deviations | intrinsic.tex Thm main | statement faithful (AUD-29); the scale R(s,t) is proved well defined and unique (LD-R, proof audit AUD-31 PASS); awaiting approval |
-| A-L4aD | 4. d_t(u) ≍ u^p ⇒ sd T ≍ n^{(p−1)/(2p−1)} (p = 2: n^{1/3}) | intrinsic.tex Cor power | statement audit PASS (AUD-29); awaiting approval |
-| A-L4bD | 4. converse: sd T ≤ Cn^{1/3} ⇒ d_t(u) ≥ cu² | intrinsic.tex Cor power | statement audit PASS (AUD-29); awaiting approval |
-| A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | statement audit PASS (AUD-30); awaiting approval |
-| A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | statement audit PASS (AUD-30); awaiting approval |
+| A-L2D | 1. the shape is C^{1,1/2+ε}: μ restricted to the unit circle | regularity.tex Thm main (1.4) | frozen, proof pending (`by sorry`) |
+| A-L1D | 2–3. c\|z\|^{1/4+ε} ≤ sd T(0,z) ≤ C\|z\|^{1/2−ε} | regularity.tex Thm main (1.3) | frozen, proof pending (`by sorry`) |
+| A-L3D | 4. sd T ≍ R(n,t) from the second differences, tail P(\|T−ng\| > Cx²R) ≤ e^{−x}, negative deviations | intrinsic.tex Thm main | frozen, proof pending (`by sorry`) |
+| A-L4aD | 4. d_t(u) ≍ u^p ⇒ sd T ≍ n^{(p−1)/(2p−1)} (p = 2: n^{1/3}) | intrinsic.tex Cor power | frozen, proof pending (`by sorry`) |
+| A-L4bD | 4. converse: sd T ≤ Cn^{1/3} ⇒ d_t(u) ≥ cu² | intrinsic.tex Cor power | frozen, proof pending (`by sorry`) |
+| A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
+| A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
 ### Workers now (0)
 
@@ -78,6 +78,7 @@ None running.
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 05:28 | FREEZE-LAT | Scott approved the seven lattice roots (D-17: &quot;approve all seven&quot;): A-L1D..A-L6D frozen DRAFT_SORRY; the seven definitions frozen SEALED; scaleR_spec, scaleR_unique frozen and SEALED from LD-R (AUD-31 PASS) |
 | 05:19 | LD-C1 | Hölder slope-chart derivative ⇒ IsC1HolderOnCircle; IsC1HolderOnCircle ⇔ angular C^{1,α} (node D-C1, AUD-29 note 3) |
 | 05:13 | LD-R | scale R(s,t) well defined for every norm (scaleR_spec, scaleR_unique), monotone, R(s)/R(r) ≤ (s/r)^{1/2} (node D-R; unblocks A-L3D) |
 | 05:13 | LD-SYM | the lattice time constant is invariant under the coordinate swap and reflection |
@@ -86,7 +87,6 @@ None running.
 | 05:08 | LD-UC | lattice slope-chart homogeneity μ(n,y)=n g(y/n); (G) δ=1 ⇔ two-sided quadratic d_t bounds (node D-UC) |
 | 05:06 | LAT-DEFS2 | minWeight takes [IsProbabilityMeasure F], definitionally FPP-Geodesics weightEssInf (AUD-30 note 4) |
 | 05:04 | PAPER-LAT | pinned lattice drafts of the FPP agent (13 tex+pdf, SHA256SUMS, PIN.md) for the lattice campaign |
-| 04:58 | LAT-DEFS | lattice definitions (slope chart g, d_t, R(s,t), minimum weight, C^{1,α} on the circle); admit CurvatureVariance.* imports (narrow modules; umbrella refused) for the lattice campaign — guard, unit test, mutation, AGENTS.md |
 
 ### Audits
 
@@ -104,10 +104,10 @@ None running.
 ![Lean lines](hq/lines.svg)
 
 ```text
-DRAFT_ANCHORS: 0
+DRAFT_ANCHORS: 7 (EvariancePassageTimeRpowBoundsOfAtomLtHalf, IsC1HolderOnCircleTimeConstantOfAtomLtHalf, PassageTimeScaleRBoundsOfAtomLtHalf, EvariancePassageTimeAsympOfSecondDiffOfAtomLtHalf, SecondDiffGeOfEvarianceLeOfAtomLtHalf, MeasureAbsPassageTimeSubGtLeOfBoundsOfAtomLtHalf, PassageTimeOneThirdOfCurvatureBoundsOfAtomLtHalf)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0 (enforced by the landing guard)
-SEALED: 4
+SEALED: 13
 ```
 
 Full node table: [hq/DETAILS.md](hq/DETAILS.md).

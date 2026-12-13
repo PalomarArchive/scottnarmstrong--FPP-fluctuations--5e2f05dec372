@@ -1,6 +1,6 @@
-# Lattice campaign: root theorems proposed for freezing
+# Lattice campaign: root theorems (frozen)
 
-*Prepared 2026-12-13 for Scott's approval. Exact Lean text, namespace `FPPLattice`, vocabulary of Armstrong–Bou-Rabee's `CurvatureVariance` (planar case `m = 1`).*
+*Approved by Scott on 2026-12-13 05:24 UTC ("approve all seven", ruling D-17) and frozen in `lean/FPPFluctuations/Frozen/Lattice/` (roots `DRAFT_SORRY`; definitions and the two characterization theorems of `scaleR` sealed). Exact Lean text, namespace `FPPLattice`, vocabulary of Armstrong–Bou-Rabee's `CurvatureVariance` (planar case `m = 1`).*
 
 **What approval does.** Each approved theorem is frozen with its proof body `by sorry` (state `DRAFT_SORRY`) and its statement can no longer change; the campaign then proves it. The definitions below are frozen with the roots. Changing a frozen statement later needs your ruling and a new version.
 
