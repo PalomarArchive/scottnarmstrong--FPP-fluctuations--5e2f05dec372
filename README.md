@@ -24,16 +24,50 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 14:27 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 14:30 UTC (refreshed every few minutes).*
 
-Two campaigns run in this repository.
+Three campaigns run in this repository; the planar campaign works on its own branch.
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
 | **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 71 of 72 nodes proved · 0 conditional · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 0 of 49 packets proved (landed and audited) · 0 landed, audit pending · 0 conditional (finishing packet pending) · 2 in progress · 47 not started |
 
 ![lattice progress](hq/progress-lattice.svg)
+
+## Planar campaign (branch `planar`, started 2026-12-13 14:00 UTC) — active
+
+Third formalization in this repository, on its own branch `planar`, merged into `main` only when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
+
+**Progress: 0 of 49 packets proved (landed and audited) · 0 landed, audit pending · 0 conditional (finishing packet pending) · 2 in progress · 47 not started · 324 Lean lines on `planar` (tip `7a3c484`) · block architects: 3 of 14 done, running: A, B, C, D, E, F1, F2, G1a, G1b, G2a, G2b.**
+
+![planar progress](hq/progress-planar.svg)
+
+### Root theorems (frozen 2026-12-13, author-approved: D-24)
+
+Frozen files in `lean/FPPFluctuations/Frozen/Curvature/` on `planar`; exact Lean in `notes/plan/planar/ROOTS-DRAFT.lean` (campaign home). Definitions frozen with them: `orientedOpenStep`, `orientedPercolationProb`, `orientedCriticalProb`.
+
+| Root | Statement (plain reading) | Source | State |
+|---|---|---|---|
+| A-P1 | sd T(0,z) and E T(0,z) − μ(z) are both of order \|z\|^{1/3} (upper and lower bounds) | Thm 1.1 (main:size) | frozen, proof pending (`by sorry`) |
+| A-P2 | P(\|T(0,z) − μ(z)\| > C v² \|z\|^{1/3}) ≤ e^{−v} for v ≥ 1 | Thm 1.1 (main:tail) | frozen, proof pending (`by sorry`) |
+| A-P3 | the slope cost is C² with second derivative between two positive constants and Hölder on [−1,1] | Thm 1.1 (main:shape), §23 | frozen, proof pending (`by sorry`) |
+| A-P4 | the limit-shape boundary is C² with positive, Hölder curvature (chart \|t\| ≤ 1; the rest by symmetry) | Thm 1.1, §23 | frozen, proof pending (`by sorry`) |
+
+### Recent planar landings
+
+| Time (UTC) | Packet | What |
+|---|---|---|
+| 14:25 | FREEZE-PL | Freeze the planar roots A-P1..A-P4 (DRAFT_SORRY) and the oriented-percolation definitions (SEALED), D-24 |
+| 14:13 | CZ-PIN | Pin planar.tex v1 (paper/planar), open the planar ledgers, record D-22/D-23 |
+
+```text
+DRAFT_ANCHORS (planar): 4 (evariance_and_mean_passageTime_oneThird_of_useful, measure_abs_passageTime_sub_gt_le_of_useful, contDiff_two_slopeCost_of_useful, curvature_limitShape_pos_holder_of_useful)
+UNREGISTERED_SORRIES (planar): 0 (enforced by the landing guard)
+DRAFT_IMPORT_VIOLATIONS (planar): 0 (enforced by the landing guard)
+SEALED (planar roots): 0
+```
 
 ## Continuum campaign
 
@@ -70,11 +104,12 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT3 e66f76c, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 
-### Workers now (1)
+### Workers now (2)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| audit-AUD-P2-opus | Opus | claude-13 | 1 min |
+| CU-DEF | Sol medium | codex-2 | 0 min |
+| CZ-DEFS | Sol medium | codex-2 | 0 min |
 
 ### Recent landings
 
@@ -93,6 +128,7 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-P2-opus | PASS | 14:28 |
 | audit-AUD-P1-sol | PASS | 14:13 |
 | audit-AUD-P1-opus | PASS | 14:10 |
 | audit-AUD-78 | PASS | 11:57 |
@@ -100,7 +136,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-76 | FAIL | 11:51 |
 | audit-AUD-75 | PASS | 11:44 |
 | audit-AUD-74 | PASS | 11:42 |
-| audit-AUD-73 | PASS | 11:33 |
 
 ![Lean lines](hq/lines.svg)
 
