@@ -1,0 +1,1228 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools,bm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,patterns}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr,needspace}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{lowerline}{RGB}{23,73,125}
+\definecolor{upperline}{RGB}{169,68,31}
+\definecolor{guide}{RGB}{100,106,115}
+\definecolor{saving}{RGB}{0,104,89}
+\definecolor{window}{RGB}{214,231,236}
+\tikzset{flow/.style={-{Stealth[length=2.1mm]},line width=.73pt},
+ pathA/.style={draw=lowerline,line width=1.25pt,line join=round},
+ pathB/.style={draw=upperline,line width=1.25pt,line join=round,dash pattern=on 5pt off 1.8pt},
+ trace/.style={draw=guide,densely dashed},markpoint/.style={fill=black,circle,inner sep=1.25pt}}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,bookmarksopen=true,bookmarksopenlevel=1,
+ pdftitle={Two sources and the fluctuation scale in planar first-passage percolation},
+ pdfsubject={Fluctuations of passage times in a planar isotropic random metric.}}
+\usepackage{bookmark}
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=.25em,topsep=.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\rightmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{\thesection\enspace #1}}
+\renewcommand{\subsectionmark}[1]{}
+\renewcommand{\headrulewidth}{.35pt}
+\allowdisplaybreaks[1]
+\interfootnotelinepenalty=10000
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=4000
+\raggedbottom
+\newcommand{\step}[1]{\smallskip\noindent\emph{#1.}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cS}{\mathcal S}
+
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cK}{\mathcal K}
+
+\date{}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE Two sources and the fluctuation scale\\[3pt] in planar first-passage percolation\par}
+\end{center}
+
+\begin{abstract}
+In a planar random metric, we bound the fluctuations of passage times over distance~$s$ on the scale~$s^{1/3}$, with a stretched exponential tail of exponent~$3/2$. The bound includes the error in the mean. The metric comes from integrating a density bounded above and away from zero. The density is a local function of Gaussian white noise or Poisson noise, equivariant under translations and rotations. We compare growth from two sources with different starting times. To bound the cost of moving one source, we count sites where a nearly optimal route approaches the interface. We change the metric near one such site to put its arrival time within a short interval of the last such arrival.
+\end{abstract}
+
+\section{The fluctuation bound}\label{firstsec}
+
+Let~$\omega$ be Gaussian white noise or a homogeneous Poisson process on~$\R^2$. A scalar density~$\varrho(\omega,z)$ assigns a time per unit length at~$z$. We make the following assumptions, as in Armstrong and Bou-Rabee~\cite[Assumption~A]{AB}.
+\begin{enumerate}
+\item The density is jointly Borel and takes values between two fixed strictly positive finite constants.
+\item Its value at~$z$ depends only on the noise in the closed unit ball about~$z$.
+\item For every composition~$g$ of a translation and a rotation,~$\varrho(\omega\circ g^{-1},gz)=\varrho(\omega,z)$.
+\end{enumerate}
+Define the passage time by taking the infimum over rectifiable curves,
+\begin{equation*}
+ T(v,w)=\inf_{\pi:v\to w}\int_\pi\varrho(\omega,z)\,|\diff z|\,.
+\end{equation*}
+By invariance this has the law of~$T_s=T(0,se_1)$ for~$s=|v-w|$. Subadditivity gives a positive finite time constant~$\mu=\lim_{s\to\infty}s^{-1}\E[T_s]$.
+
+\begin{thm}\label{main}
+There is a constant~$C>0$ such that for every~$s\ge1$,
+\begin{equation}\label{goal}
+ \E\left[\exp\left(\left(\frac{|T_s-\mu s|}{C s^{1/3}}\right)^{3/2}\right)\right]\le2\,.
+\end{equation}
+In particular~$\Var[T_s]\le4 C^2s^{2/3}$.
+\end{thm}
+
+For the variance use~$x^2\le2\exp(x^{3/2})$ for~$x\ge0$ and bound~$\Var[T_s]$ by~$\E[(T_s-\mu s)^2]$. The proof requires neither monotonicity in the underlying noise nor uniqueness of geodesics. A matching lower bound would require a further hypothesis since the density can be constant.
+
+\subsection{Why two sources?}
+
+Armstrong and Bou-Rabee~\cite[Theorem~1.2]{AB} obtain an exponential bound at scale~$s^{1/2-\epsilon}$ for some~$\epsilon>0$ in every dimension~$d\ge2$. We adapt their method for estimating costs between small sets of endpoints. Our use of spatial covariance for passage times to a line was motivated by Rassoul-Agha, Shen, Zhang and Zheng~\cite{RSZZ}. Planarity enters through the geometry of the competition between two sources.
+
+Here is the calculation behind the exponent. Let~$F(a)$ be the cost from~$(0,a)$ across a strip of width~$n$ to any point of its opposite face. Suppose the size of the fluctuations is~$q$. The extra Euclidean cost of a transverse displacement~$w$ is of order~$w^2/n$, suggesting the width~$w=\sqrt{nq}$. At a separation of several such widths, the two costs should be nearly independent. We seek the estimate
+\begin{equation*}
+ \E[(F(a)-F(b))^2]\le C(1+|a-b|)\,.
+\end{equation*}
+If the variance of~$F$ is comparable to~$q^2$, taking~$|a-b|$ of order~$w$ gives
+\begin{equation*}
+ q^2\le C\sqrt{nq}\,,\qquad\text{hence}\qquad q\le C' n^{1/3}\,.
+\end{equation*}
+We need this comparison only at lengths where the ratio of the fluctuation scale to~$n^{1/3}$ reaches a new maximum.
+
+To estimate the increment, start the two sources at times~$0$ and~$c$, and integrate the earlier terminal time over~$c$. Moving the lower source one unit upwards gives a difference of two squared increments. We move the noise with the winning path by deciding the destination of each square before seeing its contents. A conflict that affects the cost must occur near a \emph{contact}, where a nearly optimal route comes close to both regions of growth.
+
+Section~\ref{contacts} shows that contacts with similar arrival times are close in space. To count all contacts we need to locate one of their arrival times. In Section~\ref{change} we put a fast crossing ahead of a given contact. There are two possible positions for the crossing. At one of them only one source can reach it cheaply. We show that this prevents further contacts after a controlled time, while retaining the original one with a larger allowance.
+
+Sections~\ref{recordsec} and~\ref{finite} provide the passage-time estimates needed to make this change. Sections~\ref{tests} and~\ref{finishcount} find a suitable scale and close the counting argument. If the metric admits no saving in a fixed rectangle, the estimates of Section~\ref{finite} already suffice.
+
+\subsection{Distances and lengths}
+
+Divide the density and all times by~$\mu$, keeping the same notation. Thus~$\E[T_s]\ge s$. Denote the bounds on the new density by~$m,M>0$, so that
+\begin{equation}\label{ell}
+ m |z-z'|\le T(z,z')\le M |z-z'|\,.
+\end{equation}
+Use~$C,c_0,c_1,\ldots$ for positive constants which may change, and reserve~$c$ for the difference between starting times. We write
+\begin{equation*}
+ \ps X=\inf\{a>0:\E[\exp(|X|/a)]\le2\}\,.
+\end{equation*}
+The maximum of the absolute values of~$k$ variables of norms at most~$a$ has norm at most~$C a\log(2k)$, by the union bound.
+
+In the strip~$\Sigma_n=[0,n]\times\R$, $n\ge1$, set the density equal to~$M$ within distance one of either face, including the boundary of this layer. Keep the original density elsewhere. Write~$d$ for the distance using curves in~$\Sigma_n$ and this density. It depends only on the noise in the strip and satisfies~\eqref{ell} there. Put
+\begin{equation*}
+ V(x)=\inf_{b\in\R}d(x,(n,b))\,,\qquad F(a)=V((0,a))\,.
+\end{equation*}
+
+We use completed sigma fields. The distances are continuous in their endpoints. Strict sublevel events for the cost in a closed region are universally measurable by projection from the space of Lipschitz curves of bounded speed. Indeed a cost bound bounds arclength, and in a constant speed parametrization the integral is Borel by difference quotients for the speed. The same argument applies to a free endpoint on a closed face. All uniform estimates over curves below hold on measurable events specified by distance comparisons. For costs with varying endpoints in the plane, a strip or a rectangle, continuity reduces the comparisons to countable dense sets.
+
+We distinguish two ways of using a path. To compare densities by integration we take curves arbitrarily close to the infimum. To compare distances we can take geodesics for~$T$ or~$d$. Indeed a sequence of curves with costs tending to the distance has a uniformly convergent subsequence after parametrization with bounded speed. Each partition sum of distances on the limit curve is bounded by the limiting cost. Thus it realizes the distance in metric length, and so does every subpath between its own ends. Parametrize by metric length. Euclidean length is bounded by~$1/m$ times this length. The integral of the Borel density along the limit curve need not be used.
+
+If two densities agree off a closed set, the corresponding lengths agree on path portions in the open complement. This follows locally from~\eqref{ell} by using sufficiently short connections, and extends up to first and from last contact by continuity of lengths. Changing the noise in a ball of radius~$R\ge1$ changes every point or line cost by at most~$C R$. Join the first and last visits to the enlarged ball by a segment, which stays in the strip for the strip problem.
+
+\section{Contacts and spatial increments}\label{contacts}
+
+Fix~$a<b$. Write~$A(x)=d((0,a),x)$ and~$B(x)=d((0,b),x)$. Start the first source at time zero and the second at time~$c\in\R$. The arrival time at~$x$ and the first arrival at the terminal line are
+\begin{equation}\label{arrival}
+ D(x)=\min(A(x),B(x)+c)\,,\qquad U=\min(F(a),F(b)+c)\,.
+\end{equation}
+Give~$x$ type~$A$ if~$A(x)<B(x)+c$, type~$B$ for the reverse strict inequality, and neither type in case of equality. A distance geodesic from the preferred source to a point of strict type has that type throughout. Otherwise using the other source up to an intermediate point would contradict strictness at the endpoint. Also~$D$ is 1-Lipschitz in~$d$ and~$D+V\ge U$.
+
+For~$p\in\Sigma_n\cap\Z^2$ and~$h\ge1$ call~$p$ a \emph{contact} on the event~$E_p(h,c)$ defined by
+\begin{align}
+ &D(p)+V(p)\le U+h\,,\label{near}\\
+ &\text{the closed ball of radius~$h$ about~$p$ in~$\Sigma_n$ contains both strict types}\,.\label{both}
+\end{align}
+All balls are Euclidean unless otherwise stated. The quantity we will estimate is
+\begin{equation}\label{count}
+ J(h)=\int_\R \E\Big[\sum_p\one_{E_p(h,c)}\Big]\,\diff c\,.
+\end{equation}
+We suppress~$a,b,n$, which stay fixed as~$h$ changes. Continuity and a countable dense subset of the closed ball intersected with the strip suffice for~\eqref{both}.
+
+At a witness~$x$ of either type in~\eqref{both}, the sum~$D(x)+V(x)$ is at most~$U+C_0 h$, with~$C_0=1+2M$. Each source therefore reaches the terminal line within~$C_0 h$ of the earlier arrival. In particular
+\begin{equation}\label{band}
+ |F(a)-F(b)-c|\le C_0 h\,.
+\end{equation}
+By a type~$A$ witness, $A(p)\le D(p)+2Mh$, so~$A(p)+V(p)\le F(a)+C_0 h$. The same holds for~$B$. Since~$F(a)\le Mn$, all contacts lie within distance~$C(n+h)$ of~$(0,a)$. Count integer points there and integrate over the band in~\eqref{band} for each realization to get~$J(h)\le C h(1+n+h)^2$.
+
+\subsection{Moving one source}
+
+\begin{prop}\label{shift}
+There are~$h_0,C$ depending only on~$m,M$ such that
+\begin{equation}\label{increment}
+ \frac12\E\big[(F(a)-F(b))^2-(F(a+1)-F(b))^2\big]\le C J(h_0)\,.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+The reason for integrating in~$c$ is the identity
+\begin{equation*}
+ \int_{-L}^L\min(f,g+c)\,\diff c=2Lf-\tfrac12(L+f-g)^2
+ \qquad(|f-g|\le L)\,.
+\end{equation*}
+Let~$\widetilde U$ be the first terminal time with starts at~$a+1,b$ in a new field of the same law. Take~$L$ larger than the deterministic bounds for both differences. By vertical stationarity the constant and linear terms cancel in expectation, so the left side of~\eqref{increment} is the integral of~$\E[\widetilde U]-\E[U]$ over~$[-L,L]$. We may couple the fields separately at each fixed~$c$.
+
+\step{Deciding where each square goes}
+We want to move the noise upwards by one unit near a winning path from~$a$ and leave it fixed near a winning path from~$b$. Divide the noise into half-open unit squares with integer corners. For a square~$S$ let~$K_S$ be its closed two-neighborhood intersected with~$\Sigma_n$. Ignore squares for which~$K_S$ is empty. We explore the others in order of the first arrival of either source at~$K_S$.
+
+At each step let~$\cK$ be the union of the~$K_S$ for unexplored squares. This union is locally finite and closed. Off~$\cK$ the explored noise determines the density. Set the density equal to~$M$ on~$\cK$ for the search. The minimum arrival time on~$\cK$ is unchanged. Indeed increasing the density can only delay arrival, while stopping a near-minimizing curve at its first hit of~$\cK$ incurs no increase. This includes a source already in the set.
+
+Choose the first pair of a square and a source attaining this minimum in the search metric, in a fixed enumeration. The pair also attains the true minimum by the upper modification. The search uses only revealed noise. For measurability, minimize each source's arrival time on a countable dense subset of each~$K_S$ by taking the infimum. Compactness gives attainment on~$K_S$, and~\eqref{ell} leaves only finitely many squares below a given time. Thus the search eventually visits every relevant square. For each fixed realization and square the two true source minima on~$K_S$ tie at just one~$c$. By Fubini, for almost every~$c$ almost surely every selected square has a point of its chosen strict type in~$K_S$.
+
+\step{Copying the noise}
+Give the square this source label. Before revealing it prescribe its destination to be~$S+e_2$ for label~$A$ and~$S$ for label~$B$. Copy to the destination if unused, discarding the old contents otherwise. The first square assigned to a destination keeps it. Fill unused destinations independently.
+
+To verify the law, take an array of independent prospective new squares and an independent reserve of squares. Identify vertically translated squares by translation. Each time the next old square and destination have been decided, read that destination in the prospective array as the old contents if still unused. Otherwise read a fresh reserve square. Conditional on the previous choices and readings, the next reading has the required law. By induction every finite sequence of choices and readings has the law of the same exploration on an old array sampled in advance. By exhaustion this determines the joint law of all the old squares. The prospective new array already has the desired product law.
+
+For white noise the square variables are random distributions, obtained by restricting test functions to the square in the white-noise integral. Their supports lie in the closed squares and their sum is locally finite. The grid lines are null for the control measure. Copying all squares meeting a ball of radius~$3/2$ gives agreement on an open neighborhood of the closed unit ball. This works simultaneously at all points where the copying condition holds.
+
+\step{The cost of conflicting destinations}
+For almost every~$c$ the earlier terminal arrival is strict almost surely. Take a curve whose integral gives a time within~$\delta<1$ of~$U$, with~$\delta$ smaller than the difference of the terminal times. Every point on the curve has the winning strict type, by testing its suffix for the other source. Move the curve up by~$e_2$ if~$A$ wins, and keep it fixed otherwise.
+
+The density is copied correctly at the corresponding point unless some old square within~$3/2$ of the curve point has failed to move as required. Either that square has the opposite label, or a square one vertical step away with the opposite label took its destination first. We thus have a witness of the opposite type within a fixed distance. The coordinatewise integer floor~$p$ of the old point lies in the strip and satisfies~\eqref{near} and~\eqref{both} with~$h_0=20+10M$, by~\eqref{ell} and the tolerance on the curve.
+
+For each such~$p$ the length spent in its unit cell is bounded by a constant. Indeed join the first and last visits to the closed cell by a segment and use near-minimality. Thus, letting~$\delta$ tend to zero and taking expectations, we obtain
+\begin{equation*}
+ \E[\widetilde U]-\E[U]\le C\,\E\Big[\sum_p\one_{E_p(h_0,c)}\Big]\,.
+\end{equation*}
+Integration proves~\eqref{increment}.
+\end{proof}
+
+\subsection{How far apart can two contacts be?}
+
+The arrival time orders the contacts up to a bounded spatial error. The interval in the next lemma can be chosen after observing the metric.
+
+\begin{lemma}\label{top}
+In every realization any two contacts~$p,q$ at~$h,c$ satisfy
+\begin{equation}\label{diam}
+ |p-q|\le C\big(h+|D(p)-D(q)|\big)\,.
+\end{equation}
+Consequently at most~$C(1+h+\ell)^2$ contacts have arrival times in any interval of length~$\ell$.
+\end{lemma}
+
+\begin{proof}
+Put~$r_p=D(p)$ and~$r_q=D(q)$. At each contact take a distance geodesic from each source to a witness of its type and a minimizing tail from the contact to the terminal line. Figure~\ref{fig:arms} shows these three arms. The prefixes of one type are disjoint from all prefixes of the other type. On the tail from~$p$, using~$V(p)=d(p,x)+V(x)$ and~\eqref{near}, we have
+\begin{equation}\label{rank}
+ D(x)\ge r_p+d(p,x)-h\,.
+\end{equation}
+On a prefix to a witness at~$q$ we have~$D(x)\le r_q+2Mh-d(q,x)$ by the triangle inequality. These estimates apply also with the same contact in both roles. Thus an intersection of a prefix and a tail lies within distance~$C(h+|r_p-r_q|)$ of the contact at the tail's origin.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \draw[thin,guide] (0,-1.34)--(0,1.34) (5.7,-1.34)--(5.7,1.34);
+ \filldraw[fill=window!68,draw=guide] (3.04,0) circle (.91);
+ \draw[pathA] (0,-.96)--(.56,-.92)--(1.02,-.64)--(1.51,-.69)--(2.06,-.4)--(2.49,-.47)--(2.85,-.27);
+ \draw[pathB] (0,1.03)--(.71,.71)--(1.22,.91)--(1.68,.56)--(2.06,.62)--(2.46,.21)--(2.87,.29);
+ \draw[saving,line width=1.2pt] (3.04,0)--(3.55,-.11)--(4.05,.17)--(4.8,.06)--(5.12,.27)--(5.7,.19);
+ \foreach \x/\y in {0/1.03,0/-.96,2.85/-.27,2.87/.29,3.04/0,5.7/.19}{\node[markpoint] at (\x,\y) {};}
+ \node[upperline,left] at (0,1.03) {$B$};
+ \node[lowerline,left] at (0,-.96) {$A$};
+ \node[above right,inner sep=2pt] at (3.04,0) {$p$};
+ \node[saving,above] at (4.83,.41) {tail};
+ \node at (2.85,-1.65) {One contact};
+ \foreach \y/\c in {1.06/upperline,0/lowerline,-1.06/saving}{
+  \foreach \z in {1.06,0,-1.06}{\draw[\c,line width=.78pt] (8.45,\y)--(11.62,\z);}}
+ \foreach \y/\l/\r in {1.06/{$B$ prefixes}/{disk at~$p$},0/{$A$ prefixes}/{disk at~$q$},-1.06/{tails}/{exterior}}{
+  \node[markpoint] at (8.45,\y) {};
+  \node[markpoint] at (11.62,\y) {};
+  \node[left] at (8.45,\y) {\l};
+  \node[right] at (11.62,\y) {\r};}
+ \node at (10.02,-1.65) {The forbidden minor};
+\end{tikzpicture}
+\caption{At one contact the two prefixes end at witnesses and the tail starts at the contact itself. Two widely separated contacts at similar times would give three disjoint connected sets, each incident to both disks and accessible from outside. The graph on the right shows these incidences. Only dots are vertices.}\label{fig:arms}
+\end{figure}
+
+Take~$R=C_1(h+|r_p-r_q|)$ strictly larger than this bound and than~$h$. Suppose~$|p-q|>C_2 R$ with~$C_2$ large. Each arm avoids the other closed disk of radius~$R$. Indeed, if a prefix to~$p$ comes within~$R$ of~$q$ then at that point
+\begin{equation*}
+ r_q-MR\le D(x)\le r_p+2Mh-m(|p-q|-R)\,,
+\end{equation*}
+a contradiction. For a tail from~$p$ use~\eqref{rank} and~$D(x)\le r_q+MR$.
+
+Extend both sources horizontally to a remote line on the left. Similarly extend both tail endpoints to a remote line on the right and join them there. Each horizontal extension moves away from both disk centers, and the joining segment lies beyond the disks. Going inwards from the remote lines, stop each arm on first hitting its own disk. The two groups of prefixes and the joined tails now form three disjoint compact connected sets. All their possible mutual intersections lay strictly inside the disks. Each set reaches both disks and the boundary of a large rectangle with the remote lines as sides.
+
+Join an exterior vertex to the three sets in the exterior of the rectangle. Contracting the sets and the two disks would give~$K_{3,3}$. To see this in a finite planar graph, approximate the truncated arms by polygonal arcs, preserving the remote connections and the endpoints on the circles. Distinct groups of arms have positive separation, and each arm has positive separation from the other disk. Hence the approximations can be made in disjoint neighborhoods of the groups and away from the wrong disk. Stop them again at first hit, join the three distinct tips inside each disk to its center, and subdivide at intersections within each group. Contract a tree in each group, leaving the connections to the two centers and the exterior vertex. This contradicts nonplanarity of~$K_{3,3}$. Counting labels in the disk given by~\eqref{diam} proves the last assertion.
+\end{proof}
+
+We will bound~$J(h)$ whenever a fixed rectangle admits a saving. We next develop estimates for the free metric, independently of the contact argument.
+
+\section{Estimates at a record length}\label{recordsec}
+
+Put~$q(s)=\ps{T_s-s}$. Our first task is to find lengths at which this norm is also the size of a \emph{saving}. A large norm alone would allow the passage time to be systematically too high. We will use the definition of the time constant to rule this out at record lengths.
+
+First, $q(s)=o(s)$. By~\eqref{ell}, only unit squares in a ball of radius~$C(s+1)$ are needed for~$T_s$. Replacing one square increases the cost by at most a constant by the bypass argument. For a curve within~$\delta$ of optimal the increase is at most~$\delta$ unless the enlargement of the square meets the curve. Covering its image at unit steps of arclength gives at most~$C(s+1)$ such squares. Testing this same curve for every single replacement and letting~$\delta\downarrow0$ bounds the sum of squared positive increases by~$C(s+1)$. The Efron--Stein inequality gives~$\Var[T_s]\le C(s+1)$. Thus~$T_s/s\to1$ in probability. Its deterministic boundedness gives the assertion by bounded convergence at each fixed exponential parameter.
+
+Fix~$\rho=1/100$ and set
+\begin{equation}\label{env}
+ R(t)=t^\rho\max\left(1,\max_{1\le u\le t}\frac{q(u)}{u^\rho}\right)
+ \qquad(t\ge1)\,.
+\end{equation}
+The maximum is attained since~\eqref{ell} makes~$q$ Lipschitz. Splitting the maximum at a large fixed length gives~$R(t)=o(t)$. A \emph{record} is a length~$L$ with~$q(L)=R(L)$. We make statements about diverging records only when such a sequence exists.
+
+\subsection{Uniform costs between cells}\label{trialsec}
+
+For the next two lemmas we can take any reference length~$L\to\infty$ and a number~$A_L\ge L^\rho$ with~$A_L/L\to0$ satisfying
+\begin{equation}\label{first}
+ Q_s=(s/L)^\rho A_L\,,\qquad W_s=\sqrt{s Q_s}\,,\qquad
+ q(s)\le Q_s\quad(1\le s\le L)\,.
+\end{equation}
+The choice~$A_L=R(L)$ always works. At a record we also have~$q(L)=Q_L$ for this choice. We allow any fixed~$0<\rho\le1/3$ in these two lemmas provided~\eqref{first} holds. This will let us use them again at the end of the proof.
+
+We give the cell and exponential moment estimates following~\cite[Sections~3--5]{AB}. Fix a finite upper bound on~$s/L$. We write~$s\asymp L$ when the ratio is also bounded below by a fixed positive number. Constants in these two lemmas can depend on the upper bound and~$\rho$. They are independent of the lower bound, although the threshold on~$L$ can depend on both bounds and on the rate at which~$A_L/L$ tends to zero.
+
+\begin{lemma}\label{cells}
+For~$s\asymp L$ take intervals~$I,J$ of length at most~$W_s$ on two vertical lines a distance~$s$ apart. Suppose their centers differ vertically by at most~$B s$, with~$B$ fixed. For every fixed~$\lambda>0$,
+\begin{equation}\label{allmom}
+ Z(I,J)=\sup_{v\in I,w\in J}\big|T(v,w)-|v-w|\big|\,,\qquad
+ \E[\exp(\lambda Z(I,J)/Q_s)]\le C_{B,\lambda}\,.
+\end{equation}
+For some~$\lambda>0$ the same bound holds for two rectangles of diameter at most~$s/128$ about the same centers, each within distance~$C_0 W_s$ of the line of the centers. The constants may then depend on~$C_0$ too.
+\end{lemma}
+
+\begin{proof}
+\step{Short connections}
+Let~$e$ be a unit vector. Take a rectangle centered at~$te$ of diameter at most~$t/8$ and within transverse distance~$D W_t$ of the axis, where~$16\le t\le L$. We claim that over this rectangle
+\begin{equation}\label{connect}
+ \sup_z(T(0,z)-e\cdot z)\le C D^2 Q_t+U\,,\qquad \ps{U}\le C Q_t\,.
+\end{equation}
+In particular the random error bound is independent of~$D$.
+
+Bisect each side successively. Move every center of generation~$j$ back by~$2^{-j}te$, so the generation-zero center is the origin. A step from parent to child is~$2^{-j-1}$ times a vertex of the original rectangle. Its length lies between~$2^{-j}t/3$ and~$2^{-j}t$ and its excess over its projection is at most~$C D^2 2^{-j}Q_t$. The maximum error above Euclidean length for the~$O(4^j)$ possible steps has norm at most~$C(j+1)2^{-j\rho}Q_t$ by~\eqref{first}. Stop before~$2^{-j}t<4$, using~\eqref{ell} for a last bounded connection. Both series converge. The first two steps appear in Figure~\ref{fig:dyadic}.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.92cm,font=\small]
+ \draw[trace] (-.15,0)--(12.56,0);
+ \draw[guide,thin,<->,>=Stealth] (0,-1.62)--(5.6,-1.62) node[midway,below] {$t/2$};
+ \draw[guide,thin,<->,>=Stealth] (5.6,-1.62)--(8.4,-1.62) node[midway,below] {$t/4$};
+ \draw[guide,thin,<->,>=Stealth] (8.4,-1.62)--(11.2,-1.62) node[midway,below] {$t/4$};
+ \foreach \x in {0,5.6,8.4,11.2}{\draw[guide,densely dotted] (\x,-1.68)--(\x,0);}
+ \fill[window!45] (10.56,-1.28) rectangle (11.84,1.28);
+ \fill[window] (10.56,0) rectangle (11.2,1.28);
+ \fill[lowerline!30] (10.88,.64) rectangle (11.2,1.28);
+ \foreach \x in {10.88,11.2,11.52}{\draw[guide,thin] (\x,-1.28)--(\x,1.28);}
+ \foreach \y in {-.64,0,.64}{\draw[guide,thin] (10.56,\y)--(11.84,\y);}
+ \draw[guide] (10.56,-1.28) rectangle (11.84,1.28);
+ \foreach \a in {-1,1}{\foreach \b in {-1,1}{
+    \draw[guide!73,thin] (0,0)--({5.6+.32*\a},{.64*\b});
+    \foreach \c in {-1,1}{\foreach \d in {-1,1}{
+      \draw[guide!73,thin] ({5.6+.32*\a},{.64*\b})--({8.4+.32*\a+.16*\c},{.64*\b+.32*\d});
+      \fill[guide] ({8.4+.32*\a+.16*\c},{.64*\b+.32*\d}) circle (1.05pt);
+    }}
+    \fill[guide] ({5.6+.32*\a},{.64*\b}) circle (1.1pt);
+ }}
+ \draw[pathA] (0,0)--(5.28,.64)--(8.24,.96);
+ \draw[lowerline,line width=1.1pt,densely dashed] (8.24,.96)--(11.04,.96);
+ \foreach \x/\y in {0/0,5.28/.64,8.24/.96,11.04/.96}{\node[markpoint] at (\x,\y) {};}
+ \node[left] at (0,0) {$0$};
+ \node[above,lowerline] at (5.28,.7) {$j=1$};
+ \node[above,lowerline] at (8.24,1.02) {$j=2$};
+ \draw[flow,guide] (12.52,0)--(12.86,0) node[right] {$e$};
+ \node[above] at (11.2,1.29) {target};
+\end{tikzpicture}
+\caption{Short connections in~\eqref{connect}, with the transverse direction enlarged. The first two generations of centers are translated back by~$t/2$ and~$t/4$ along the axis. The solid blue path leads to one translated center. The dashed segment shows the translation back to its position in the target rectangle.}\label{fig:dyadic}
+\end{figure}
+
+\step{A first estimate}
+Extend the chord of the centers by~$s/16$ at each end. The extended cost minus the two connecting costs bounds the desired cost from below. Shorten by~$s/16$ instead and add the two connections for an upper bound. Apply~\eqref{connect} along the chord to the connections. The projections telescope, and the difference between projected and actual endpoint distance is at most~$C Q_s$. For~$s\le c_B L$ both fixed long costs are covered by~\eqref{first}. This gives~$\ps{Z(I,J)}\le C Q_s$ for cells and rectangles in this range.
+
+\step{Increasing the exponential parameter}
+Consider two fixed points at distance~$\ell\asymp L$. Divide the chord into~$k$ equal steps of length~$a=\ell/k$ for a large fixed integer~$k$. On cuts perpendicular to the chord use closed cells of width~$W_a$ centered at~$jW_a$, $j\in\Z$. For step~$i$ from cell~$j$ to cell~$j'$ write~$d=j'-j$. If~$|d|W_a\le B_0 a$ for a fixed large~$B_0$, let~$Y_i(j,j')$ be the infimum of free costs between the cells. For~$a\le c_{B_0} L$ the first estimate and the Euclidean chord length give
+\begin{equation}\label{slow}
+ Y_i(j,j')\ge a+c_0 Q_a d^2-C Q_a-Z_i(j,j')\,,\qquad
+ \ps{Z_i(j,j')}\le C Q_a\,.
+\end{equation}
+Otherwise, when~$|d|W_a>B_0 a$, use~$Y_i(j,j')=a+c_0 |d|W_a$, a deterministic lower bound by~\eqref{ell} if~$B_0$ is large depending on~$m$.
+
+For a prescribed list of cells, the variables are independent within each residue class of~$i$ modulo a fixed integer~$b_0$. Indeed in the random case all endpoint pairs admit a direct segment of cost at most~$C_{B_0}a$. Thus a deterministic ball of radius~$C'_{B_0}a$ about the first cell center contains all relevant curves and their unit neighborhoods. Choose~$b_0>2 C'_{B_0}+2$. By H\"older's inequality, for small fixed~$\theta>0$,
+\begin{equation}\label{holder}
+ \E\left[\exp\left(\theta\sum_i(a-Y_i)/Q_a\right)\right]
+ \le\prod_i\left(\E[\exp(b_0\theta(a-Y_i)/Q_a)]\right)^{1/b_0}
+ \le\prod_i C\exp(-c_0|d_i|)\,.
+\end{equation}
+Cut a near-optimal curve at successive first hits of the internal cuts, using the given endpoint at the last cut. Sum the bound over lists starting in cell zero, allowing all choices at cell boundaries. For the upper tail use the fixed list of point costs on the axis and the same residue classes. This gives
+\begin{equation}\label{amp}
+ \E[\exp(\theta |T_\ell-\ell|/Q_a)]\le C^k\,.
+\end{equation}
+Since~$Q_a=k^{-\rho}Q_\ell$, choosing~$k$ sufficiently large proves the point bound for every fixed parameter. Only the upper bound on~$\ell/L$ enters the choice of~$k$.
+
+\step{Returning to the sets of endpoints}
+For cells repeat the chord argument with connections of length~$\tau s$ for a small fixed~$\tau>0$. Now~$W_s=o(\tau s)$. The deterministic cost in~\eqref{connect} may increase as~$\tau$ decreases, but its random error has norm at most~$C\tau^\rho Q_s$. Thus we can choose~$\tau$ so small that these errors admit the desired parameter even after H\"older's inequality. Use~\eqref{amp} for the long chords. For rectangles keep connections of length~$s/16$ and take a fixed small parameter. If this connection length exceeds~$L$, use the improved point bound for the finitely many early generations of~\eqref{connect} above~$L$, then~\eqref{first} for the remaining generations.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\begin{lemma}\label{tube}
+For the cells of Lemma~\ref{cells} with~$B=1$, outside an event of probability at most~$C\exp(-c_0 H^2)$ every curve of cost within one of optimal for any endpoint pair lies within distance~$H W_s$ of the line of the centers. In particular its longitudinal distance from the first face is at most~$C s$, and its vertical distance from the center of the initial cell is at most
+\begin{equation}\label{tube2}
+ C\big(|y_1-y_0|+H W_s\big)\,,
+\end{equation}
+where~$y_0,y_1$ are the vertical coordinates of the centers.
+\end{lemma}
+
+\begin{proof}
+Use coordinates along the center chord. By~\eqref{ell} all the curves in question lie in a fixed ball of radius~$C s$. Take~$v,w$ on the axis so far to either side that the projections of this ball lie between them at distances comparable to~$s$ from either end. Extend each curve to~$v,w$. By Lemma~\ref{cells} the total cost is at most~$|w-v|+C Q_s+U$ with~$\ps U\le C Q_s$, since the Euclidean excess at the two joins is bounded by~$C W_s^2/s$.
+
+Cover the ball by rows of rectangles of transverse width~$W_s$, centered at height~$jW_s$. Take their longitudinal sizes of order~$c_0 s/(1+|j|)$. There are~$O(1+|j|)$ rectangles per row. The length factor~$(1+|j|)^{-1}$ keeps each rectangle within~$C W_s$ of both lines from its center to~$v,w$. After rotation the rectangle estimate applies throughout each rectangle, giving
+\begin{equation*}
+ T(v,z)+T(z,w)\ge |w-v|+c_0 j^2 Q_s-C Q_s-U_j\,,\qquad \ps{U_j}\le C Q_s\,,
+\end{equation*}
+with one variable per rectangle. The positive term is the Euclidean excess at~$z$. A visit to this rectangle forces~$U+U_j\ge(c_0j^2-C)Q_s$. Summing over~$|j|\ge H-1$ gives the bound. The proof uses only comparisons at visits and applies also to distance geodesics.
+\end{proof}
+
+\subsection{Finite lists of cuts and the time constant}\label{array}
+
+Take any sequence of diverging records and use~$Q=R(L)$ and~$W=\sqrt{LQ}$. For rational~$u<v$ put
+\begin{align}
+ \cD^L_{u,v}(x,y)&=Q^{-1}\big(T((uL,xW),(vL,yW))-(v-u)L\big)\,,\label{DL}\\
+ K_r(x,y)&=\frac{(y-x)^2}{2r}\,.\nonumber
+\end{align}
+We use the limit to compare costs on finitely many intervals. Two features matter. Costs on adjacent intervals become independent even though a minimizing curve can cross a cut many times. The inequality~\eqref{pressure} below expresses the restriction imposed by the time constant on the distribution of a single crossing.
+
+\begin{lemma}\label{arr}
+Along a subsequence~\eqref{DL} converges jointly in law, locally uniformly in space for each rational time pair, to continuous fields~$\cD_{u,v}$ with these properties.
+\begin{enumerate}
+\item The law is stationary in time. Intervals with disjoint interiors give independent fields, and
+\begin{equation}\label{comp}
+ \cD_{u,v}(x,y)=\min_z\big(\cD_{u,w}(x,z)+\cD_{w,v}(z,y)\big)\qquad(u<w<v)\,.
+\end{equation}
+\item Write~$\cS_{u,v}=\cD_{u,v}-K_{v-u}$. At any fixed~$x,y$, $\cS_{u,v}(x,y)$ has the law of~$\cD_{0,v-u}(0,0)$. At fixed duration the supremum of~$|\cS_{u,v}|$ on any pair of unit intervals has exponential moments of every order, uniformly in the pair. Moreover
+\begin{equation}\label{unity}
+ \E[\exp(|\cD_{0,1}(0,0)|)]=2\,.
+\end{equation}
+\item For rational~$r>0$ and~$h,\lambda>0$ put
+\begin{equation*}
+ I_j=h[j-1/2,j+1/2]\,,\qquad
+ Y_j=\min_{x\in I_0,\,y\in I_j}\cD_{0,r}(x,y)\,.
+\end{equation*}
+With~$b_0$ from~\eqref{holder},
+\begin{equation}\label{pressure}
+ \sum_{j\in\Z}\big(\E[\exp(-\lambda Y_j)]\big)^{1/b_0}\ge1\,.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\step{Spatial and time comparisons}
+The Euclidean cost after the subtraction and division in~\eqref{DL}, for duration~$t$ and transverse increment~$b$, is
+\begin{equation}\label{chord}
+ \varphi_L(t,b)=\frac{b^2}{\sqrt{t^2+(Q/L)b^2}+t}\,.
+\end{equation}
+It converges locally uniformly for~$t>0$ to~$b^2/(2t)$. By Lemma~\ref{cells} the random error is tight pointwise and has uniformly bounded exponential moments on each compact spatial set. For given duration, a pair of unit intervals requires a bounded number of cell pairs. The resulting limit bound is independent of their fixed separation since the physical slope tends to zero.
+
+Keep the endpoints in a compact spatial set and durations bounded above and away from zero. To compare two terminal points, cut at a common line~$\tau L$ before the first terminal line, with~$\tau>0$ small and fixed. Allow a change~$\Delta t$ in terminal time with~$|\Delta t|\le\tau/2$ and a transverse change~$\Delta b$ in the scaled coordinates. By Lemma~\ref{tube}, with probability arbitrarily close to one all needed crossing heights are in~$[-H W,H W]$ for large~$H$. This is simultaneous for the spatial endpoints at the two specified time pairs.
+
+At the crossing of the first curve replace its last piece by a free connection to the other endpoint. Compare in the reverse direction using the crossing of the other curve. Their longitudinal lengths are between~$\tau L/2$ and~$2\tau L$. Use~\eqref{first} at reference length~$\tau L$ with~$A_{\tau L}=\tau^\rho Q$. The scaled heights can be covered by at most~$C_H\tau^{-C}$ cell pairs, since~$W_{\tau L}/W=\tau^{(1+\rho)/2}$. The random error in the comparison, divided by~$Q$, has norm at most~$C_H\tau^\rho\log(2/\tau)$. Differentiating~\eqref{chord} in both variables bounds the deterministic change by
+\begin{equation*}
+ C_H\big(|\Delta b|/\tau+|\Delta t|/\tau^2\big)\,.
+\end{equation*}
+Reverse the curves for a change at the initial end.
+
+For a prescribed error probability choose~$H$ large, then~$\tau$ small and finally the endpoint change small. This gives spatial tightness on compact sets and allows comparison of any two deterministic argument sequences with the same limit. In particular the time comparison holds in the iterated limit of large~$L$ followed by vanishing change in time.
+
+\step{The limiting fields}
+Extract jointly for the countably many time pairs. For the one-point law rotate the chord to the axis. Its scaled length differs from its duration by~$O(Q/L)$, so the time comparison proves the asserted marginal law after subtracting~$K$. At a record the exponential expectation in~\eqref{unity} equals two before taking the limit by continuity in the denominator of the norm. Uniform integrability follows from the estimate at a larger parameter.
+
+Composition is exact before taking limits by cutting at the intermediate line and by concatenation. Restrict its infimum first to a large compact set by Lemma~\ref{tube}. In the limit the suprema of the corrections on pairs of integer unit intervals grow at most logarithmically in their indices almost surely, by summing exponential tails. Thus the quadratic term makes the intermediate minimum coercive locally uniformly in the outer endpoints. Exhaustion and continuity give~\eqref{comp} for all spatial arguments.
+
+For independence first take finitely many intervals at positive distances from each other. Subdivide them into sufficiently short rational steps. For each fixed finite collection of spatial arguments the step costs, for large~$L$, use only noise within longitudinal distance~$C$ times the step length of the initial cut, by~\eqref{ell}. Choose the steps so short that these neighborhoods are disjoint between groups. Independence between the groups passes to the limit at all rational spatial arguments, hence to the step fields and by composition to the whole intervals. For intervals touching at an endpoint, shorten through rational times, use this independence, then let the shortening tend to zero by the time comparison above. Time stationarity follows directly.
+
+\step{The test from the time constant}
+Fix~$r,h,\lambda$ in~\eqref{pressure}. For original steps of length~$rL$ use cells of width~$hW$. Take the free infimum for center differences at most~$B_0 rL$, and beyond that cutoff the deterministic lower bound~$rL+c_0|j|hW$ for index difference~$j$. Denote these bounds after subtraction of~$rL$ and division by~$Q$ by~$Y_j^L$ for initial cell zero. Since~$hW=o(rL)$ the same~$b_0$ works for all large~$L$. Sum the first inequality of~\eqref{holder} over lists of~$k$ steps from cell zero, now at parameter~$\lambda/b_0$ in the new units. This gives
+\begin{equation*}
+ \E\left[\exp\left(\frac{\lambda}{b_0 Q}(krL-T_{krL})\right)\right]
+ \le\left(\sum_j\big(\E[\exp(-\lambda Y_j^L)]\big)^{1/b_0}\right)^k\,.
+\end{equation*}
+First keep~$L$ fixed. The~$k$th root of the left side is at least
+\begin{equation*}
+ \exp\left(\frac{\lambda rL}{b_0 Q}
+       \left(1-\frac{\E[T_{krL}]}{krL}\right)\right)\longrightarrow1\,.
+\end{equation*}
+Thus the sum is at least one. Now let~$L$ tend to infinity. For fixed~$j$ we have convergence of each summand by the field convergence and Lemma~\ref{cells}. A summable majorant~$C\exp(-c_0|j|)$ follows from the quadratic chord penalty for bounded slopes and the deterministic linear bound otherwise. This proves~\eqref{pressure}.
+\end{proof}
+
+\begin{lemma}\label{negative}
+There are~$p_*,c_*>0$ such that at every sufficiently large record~$L$,
+\begin{equation}\label{neg}
+ \PP(T_L\le L-c_*R(L))\ge p_*\,.
+\end{equation}
+Every limit in Lemma~\ref{arr} satisfies~$\Var[\cD_{0,1}(0,0)]\ge c_1>0$, uniformly.
+\end{lemma}
+
+\begin{proof}
+Otherwise take diverging records on which the negative part of~$(T_L-L)/R(L)$ tends to zero in probability. In the limit~$\cS_{0,1}\ge0$ everywhere by the marginal laws and continuity. By~\eqref{unity} its value at zero is positive with positive probability. For some~$d,p_0>0$ the field is therefore strictly positive on~$[-2d,2d]^2$ with probability at least~$p_0$.
+
+Use~\eqref{pressure} with cell width~$d$ and duration a positive integer~$k$. By composition and nonnegativity of the corrections,
+\begin{equation*}
+ Y_j\ge d^2(|j|-1)_+^2/(2k)\,.
+\end{equation*}
+For~$Y_j=0$ every step in a minimizing list must have both zero displacement and zero corrected cost. This is impossible if any of the~$k$ independent unit-time fields is strictly positive on the specified square. Let~$\lambda\to\infty$ in~\eqref{pressure}, using the displayed bound to sum the tails. Only the three cells meeting~$I_0$ can contribute, giving
+\begin{equation*}
+ 1\le 3(1-p_0)^{k/b_0}\,.
+\end{equation*}
+This fails for large~$k$, proving~\eqref{neg}. Since~$\E[T_L]\ge L$, the variance bound follows by uniform integrability.
+\end{proof}
+
+\subsection{Growth of the unknown scale}\label{growthsec}
+
+\begin{prop}\label{ratio}
+With~$\beta=7/10$ one has
+\begin{equation}\label{growth}
+ (t/s)^\rho\le R(t)/R(s)\le C(t/s)^\beta\qquad(1\le s\le t)\,.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+The lower bound follows from~\eqref{env}. For the upper bound we use independence of the steps in the limit to compare their fluctuation scale to that of the full passage.
+
+\step{A fixed ratio}
+Let~$L$ run through diverging records, with~$s\le L$ and~$s/L\to a\in(0,1]$. Extract a subsequence giving the limit fields of Lemma~\ref{arr} and~$R(s)/R(L)\to B\in[0,1]$. We claim that
+\begin{equation}\label{fixed}
+ 1\le C B a^{-1/2}\log(2/a)\,,
+\end{equation}
+with~$C$ independent of~$a$ and the subsequence.
+
+Divide the unit interval into~$n=\lceil4/a\rceil$ equal steps. Each original duration~$L/n$ lies between~$s/6$ and~$s/2$ for large~$L$. By~\eqref{env} and the marginal law, the correction on each limiting step at any fixed pair of spatial points has norm at most~$B$. If~$B=0$ then all steps equal their deterministic quadratic costs by continuity, contradicting Lemma~\ref{negative} by composition.
+
+Take closed cells of width~$\sqrt{B/n}$ centered at integer multiples of this width in the limit. Write~$U_i(j,k)$ for the supremum of the absolute correction divided by~$B$ on cells~$j,k$ for step~$i$. These variables have uniformly bounded norm. Indeed use Lemma~\ref{cells} at reference length~$s$ with~$A_s=R(s)$. The required physical width is comparable to~$\sqrt{(L/n)R(s)}$ by the choice of subsequence. A bounded number of cells suffices.
+
+\step{The positions of a minimizing list}
+Use~\eqref{comp} with zero outer endpoints and the~$n$ steps above. If the largest absolute height in a list is~$R_*$, the sum of the quadratic costs is at least~$R_*^2/2$ by Cauchy--Schwarz. For this fixed~$n$, the total correction is bounded in absolute value by a finite random constant times~$\log(2+R_*)$, by the unit interval bounds in Lemma~\ref{arr}. Thus the minimum is attained on a compact set. Enumerate the lists of cell indices with~$j_0=j_n=0$. Choose the first whose minimum over the intermediate positions in the indicated closed cells equals the global minimum. The outer positions stay fixed at zero. Each such minimum is measurable by continuity and a countable dense set. For the next argument we need only these indices.
+
+Set~$P=\sum_i(j_i-j_{i-1})^2$. The quadratic lower bound gives
+\begin{equation*}
+ c_0 P\le C n+\cD_{0,1}(0,0)/B+\sum_i U_i(j_{i-1},j_i)\,.
+\end{equation*}
+The list with all heights zero bounds the middle term in expectation by~$C n$. The supremum over all lists starting from zero of the sum of the~$U_i$ minus~$c_0P/2$ has expectation at most~$C n$. Indeed exponentiate at a small fixed parameter and sum over lists. Independence across steps bounds the exponential moment by~$(C\sum_j\exp(-c_1 j^2))^n$. Hence~$\E[P]\le C n$.
+
+\step{Resampling one step}
+In the Efron--Stein inequality replace the field of step~$i$ by an independent copy, writing~$U'_i$ for its suprema. Testing the old positions bounds the positive increase by~$B(U_i+U'_i)(j_{i-1},j_i)$. By a union bound,
+\begin{equation*}
+ \E\left[\left(\sup_{i,j,k}\frac{(U_i+U'_i)(j,k)}{\log(2+n+|j|+|k|)}\right)^4\right]\le C\,.
+\end{equation*}
+The chosen labels have size at most~$\sqrt{nP}$. By~$\E[P]\le C n$ and Markov's inequality,~$\log(2+n+P)$ has fourth moment at most~$C\log^4(2+n)$. Cauchy--Schwarz in the sum of expected squares now gives
+\begin{equation*}
+ \Var[\cD_{0,1}(0,0)]\le C n\log^2(2+n) B^2\,.
+\end{equation*}
+Lemma~\ref{negative} proves~\eqref{fixed}.
+
+\step{Iteration}
+Fix a sufficiently large number~$b>1$. If~$R(bt)>b^\beta R(t)$ along~$t\to\infty$, a maximizer in~\eqref{env} for~$bt$ is a record~$L\in(t,bt]$. Pass to a subsequence with~$t/L\to a\in[1/b,1]$ and a limit for~$R(t)/R(L)$. Since~$R(bt)=(bt/L)^\rho R(L)$,~\eqref{fixed} gives
+\begin{equation*}
+ b^\beta\le\limsup R(bt)/R(t)\le C(ba)^\rho a^{-1/2}\log(2/a)
+ \le C b^{1/2}\log(2b)\,,
+\end{equation*}
+impossible by the choice of~$b$. Iterate the resulting bound for this fixed factor and use monotonicity on the last partial factor. Enlarging the constant on the initial bounded range gives~\eqref{growth}.
+\end{proof}
+
+\section{Consequences at finite lengths}\label{finite}
+
+Put~$w(s)=\sqrt{s R(s)}$. We now use the estimates at reference lengths for two different purposes. At a record we want to realize the saving in~\eqref{neg} using only the noise of one rectangle. Conversely, a saving in a single fixed rectangle will force many records. All upper estimates in this section are independent of any lower bound on~$q$.
+
+\begin{lemma}\label{exp}
+For small fixed~$\theta>0$ and all integers~$k\ge1$ with~$\ell/k$ sufficiently large,
+\begin{equation}\label{moment}
+ \E\left[\exp\left(\theta |T_\ell-\ell|/R(\ell/k)\right)\right]\le C^k\,.
+\end{equation}
+In particular for every fixed~$B,\nu>0$ there is~$c_{B,\nu}>0$ such that for~$0\le d_0\le B \ell$, $u\ge\nu$, and~$\ell/k$ sufficiently large depending on~$B,\nu$,
+\begin{equation}\label{tail}
+ \PP\big(|T_{d_0}-d_0|>u k R(\ell/k)\big)\le C_{B,\nu}\exp(-c_{B,\nu} u k)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\step{Subdivision}
+Put~$s=\ell/k$ and use Lemma~\ref{cells} at reference length~$s$ with~$Q_s=R(s)$. Its constants at unit ratio are uniform for all large~$s$ since~$R(s)/s\to0$. Use cells of width~$w(s)$ and repeat~\eqref{slow}--\eqref{amp} for~$k$ steps of length~$s$. Independence within the residue classes and all the bounds there are uniform in the number of steps. This proves~\eqref{moment}.
+
+\step{A prescribed deviation}
+For~\eqref{tail}, take~$j=\lfloor\gamma k\rfloor$ with~$\gamma>0$ small depending on~$B,\nu$. When~$k\ge2/\gamma$, the event requires~$d_0\ge c_0 \nu k R(\ell/k)$ by~\eqref{ell}, so~$d_0/j$ is sufficiently large. Also~$R(d_0/j)\le C_B\gamma^{-\beta} R(\ell/k)$ by~\eqref{growth}. Markov's inequality and~\eqref{moment} bound the probability by
+\begin{equation*}
+ \exp(C\gamma k-c_1\gamma^\beta u k)\,,
+\end{equation*}
+which suffices since~$\beta<1$. Bounded~$k$ follows directly from~\eqref{env} and~\eqref{growth}.
+\end{proof}
+
+\subsection{Directions at the ends and the effect of the strip}
+
+We record the coarse direction estimates used below. In what follows a bound of the form~$C\exp(-c_0 r^\sigma)$ always has~$\sigma>0$ fixed. The exponent may decrease at different occurrences.
+
+\begin{lemma}\label{shape}
+Fix~$C_1<\infty$. Except on an event of probability at most~$C\exp(-c_0 r^\sigma)$, all free point costs in a fixed ball of radius~$C_1 r$ differ from Euclidean distance by at most~$r^{0.9}$, for~$r$ sufficiently large. For~$n\ge r/C_1$ the same assertion holds with error~$C r^{0.96}$ for all strip costs between points of the ball in~$\Sigma_n$.
+\end{lemma}
+
+\begin{proof}
+The first estimate follows on a unit net by~$q(s)\le C s^{0.7}$ from~\eqref{growth}, and extends by~\eqref{ell}. For the strip, move the endpoints inward if necessary to leave a margin~$r^{0.95}$ from the faces. Divide the new chord into at most~$C r^{0.05}$ steps of length at most~$c_0 r^{0.95}$, with~$c_0$ small enough that free near-minimizers stay in the interior at distance at least two from the faces. Use the first assertion on a slightly enlarged ball for each step, paying the uniform error~$r^{0.9}$ per step. The two connections to the original endpoints cost~$O(r^{0.95})$. The free cost already gives the lower bound.
+\end{proof}
+
+\begin{lemma}\label{direction}
+The following estimates hold for large~$R_0$, uniformly in~$n\ge1$.
+\begin{enumerate}
+\item From a fixed source~$z=(0,a)$ in the strip, outside an event of probability~$C\exp(-c_0 R_0^\sigma)$, every point~$x$ on a route within~$R_0^{1/2}$ of~$F(a)$ with~$|x-z|\ge R_0$ satisfies
+\begin{equation}\label{cone}
+ (x-z)\cdot e_1\ge |x-z|/2\,.
+\end{equation}
+\item The same holds for free routes from zero to~$ne_1$ within one of optimal, at either end with the direction toward the opposite endpoint.
+\end{enumerate}
+The estimates apply to routes measured by metric length or by the scalar integral.
+\end{lemma}
+
+\begin{proof}
+All relevant curves have length at most~$C(n+R_0^{1/2})$. If they can reach radius~$R_0$ we have~$n\ge c_0 R_0$. Use Lemma~\ref{shape} about the start at all dyadic radii from~$R_0$ up to a sufficiently large multiple of~$n$, with a fixed enlargement. This costs the stated error probability. The terminal displacement in the strip has length at most~$n+C n^{0.96}$ by comparison with the horizontal endpoint, hence its angle with~$e_1$ is~$O(n^{-0.02})$. At fixed free endpoints the direction is prescribed.
+
+For any two points in order with distances from the start comparable to~$d_0\ge R_0$, say~$x,y$ on a route from~$z$, we have
+\begin{equation*}
+ |x-z|+|y-x|-|y-z|\le C d_0^{0.96}\,.
+\end{equation*}
+Indeed a subpath of the route is within the same tolerance of optimal as the entire route. Use Lemma~\ref{shape} in a ball of comparable radius and the tolerance bound. By the cosine law the directions from the start to the two points differ by~$O(d_0^{-0.02})$. Starting at the point in question, double the distance to the start at successive later hits until the terminal distance is within a factor two, then compare directly with the terminal displacement. If the starting radius is larger than the terminal distance the two are already comparable by the length bound. The errors sum geometrically, proving~\eqref{cone}. Reverse the free routes for the other end.
+\end{proof}
+
+\begin{cor}\label{slab}
+At every sufficiently large record~$s$ there is an event of probability at least~$p_1>0$, determined by the noise in
+\begin{equation}\label{corr}
+ [0,s]\times[-B_1w(s),B_1w(s)]\,,
+\end{equation}
+on which a path from~$0$ to~$se_1$ in this rectangle costs at most~$s-c_1 R(s)$ even with the density set to~$M$ on its inner boundary layer of width one. The constants~$B_1,c_1,p_1$ are independent of the record.
+\end{cor}
+
+\begin{proof}
+Use~\eqref{neg} and Lemma~\ref{tube} with~$B_1$ large. In Lemma~\ref{direction} take~$R_0=(\log s)^{C_2}$ with~$C_2$ large enough that the exceptional probability is smaller than every inverse power of~$s$. A free near-minimizer is away from the boundary layer once it is outside the two endpoint balls of radius~$R_0$, on the indicated events. Replace its beginning through the last visit to the first ball and its end from the first visit to the other ball by straight connections. The two cutting points are in the strip by the endpoint cones. These portions are disjoint for large~$s$, since returning to the first ball after reaching the second would admit a bypass of cost~$O(R_0)$ in place of a portion costing at least~$m(s-2R_0)$. The increase costs at most~$C R_0=o(R(s))$. Take~$B_1$ with enough room in the transverse bound for the boundary layer as well. The resulting restricted cost with a strict threshold slightly above this bound gives the required local event.
+\end{proof}
+
+\begin{lemma}\label{flat}
+For all~$n\ge1$,~$\E[F(0)]\ge n$. Along diverging records~$n$ one has~$\norm{F(0)-n}_{L^4}\le C R(n)$. For~$H$ sufficiently large, except on events of probability at most~$C\exp(-c_0 H^2)+o_n(1)$ along these records, all paths within one of optimal for~$F(0)$ stay in~$|x_2|\le H w(n)$.
+\end{lemma}
+
+\begin{proof}
+\step{The mean}
+Concatenate routes in independent successive strips of width~$n$, starting each from the previous endpoint. Take the lowest minimizing terminal height. This is measurable by continuity and the deterministic bound on all relevant heights. The conditional expectation of the next distance is~$\E[F(0)]$ by transverse stationarity. The free cost to the line at distance~$kn$ is bounded above by the sum of strip distances, by the upper boundary modification. Its expectation divided by~$kn$ tends to one by Lemma~\ref{shape} and the deterministic length bound. This proves the first assertion.
+
+\step{The two tails}
+Put~$Q=R(n)$ and~$W=w(n)$. By the endpoint comparison in Corollary~\ref{slab},
+\begin{equation*}
+ F(0)\le d(0,ne_1)\le T_n+C(\log n)^{C_2}\,,
+\end{equation*}
+except on an event of probability smaller than every inverse power of~$n$. Since~$q(n)=Q$ at a record, for~$u\ge1$ and any~$D>0$ we have
+\begin{equation*}
+ \PP(F(0)>n+uQ)\le C\exp(-c_0 u)+C_D n^{-D}\,.
+\end{equation*}
+On the exceptional event use~$F(0)\le Mn$ for the moment estimate.
+
+For the other tail divide the target line into cells of width~$W$ centered at~$jW$. Every endpoint of a route within one of optimal lies in~$|x_2|\le C n$ by~\eqref{ell} and the horizontal competitor. Thus Lemma~\ref{cells} applies with a fixed slope bound~$B$ depending only on~$m,M$. By the Euclidean chord penalty, the free cost to any point of a relevant cell is at least
+\begin{equation*}
+ n+c_0 j^2 R(n)-C R(n)-Z_j\,,\qquad \ps{Z_j}\le C R(n)\,.
+\end{equation*}
+Summing~$C\exp(-c_0(u+j^2))$ over~$j$ bounds the lower tail at~$n-uQ$ and proves the fourth moment estimate. For~$|j|\ge H$ take the upper competitor at~$u=c_0 H^2/4$, decreasing~$c_0$ if necessary. A visit at the terminal line in any such cell then requires an error of order~$j^2Q$. Summation restricts the endpoints to~$|x_2|\le (H+1)W$ outside a probability~$C\exp(-c_0 H^2)+o_n(1)$.
+
+\step{The whole route}
+Extend at both ends to distant points on the axis as in the proof of Lemma~\ref{tube}. The two connecting costs for all these endpoints exceed their longitudinal projections by at most~$C H^2 R(n)$ outside a further probability~$C\exp(-c_0 H^2)$, by Lemma~\ref{cells} on~$O(1+H)$ cells, with~$H$ fixed and~$n$ large. The middle cost is bounded by the strip competitor to~$ne_1$ plus one, and the lower bounds after cutting the extended curve use free costs. The rectangle summation of Lemma~\ref{tube} now gives confinement to~$C H w(n)$, which proves the assertion by rescaling~$H$.
+\end{proof}
+
+\subsection{A lower bound by a power}\label{fastballsec}
+
+Consider the following condition, with the normalization~$\mu=1$.
+\begin{description}
+\item[(S)] For some fixed~$s_0,w_0,\kappa_0>0$, there is positive probability that the cost from~$0$ to~$s_0e_1$ in~$[0,s_0]\times[-w_0,w_0]$, with the density set to~$M$ on its inner boundary layer of width one, is strictly below~$(1-\kappa_0)s_0$.
+\end{description}
+If~\textup{(S)} fails, Corollary~\ref{slab} precludes unbounded records. Then~$R(t)\le C t^\rho$ by~\eqref{env}, already sufficient for the power upper bound. In the rest of this subsection and in Sections~\ref{change}--\ref{finishcount}, suppose~\textup{(S)} holds. We show that it supplies many record lengths by a change of measure in large \emph{fixed} balls.
+
+\begin{lemma}\label{fast}
+There is~$\kappa>0$ such that for every~$\delta>0$ and all sufficiently large fixed~$r$, there is an event of positive probability determined by the noise in~$B(0,r)$ on which every extension outside the ball satisfies
+\begin{equation}\label{fastball}
+ T(x,y)\le (1-\kappa)|x-y|+\delta r\qquad (|x|,|y|\le r+2)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a rectangle from~\textup{(S)}, write~$s=s_0$ and take~$0<\kappa<\min(\kappa_0,1/2)$. Along a prescribed line segment one can travel at cost at most~$(1-\kappa)$ times its length plus~$C_s$ on an event of positive probability. Indeed repeat the rectangle from~\textup{(S)} along the segment, rotated by its direction, and connect the final remainder of length less than~$s$ by ordinary travel. The events use disjoint interiors, and the density used on their boundaries dominates the actual density. The width needed is a fixed constant.
+
+Take a finite~$\eta$-net of the unit disk with points strictly inside and no three collinear, and draw the finitely many segments between them. Dilate by~$r$. On each segment remove constant-length neighborhoods of its endpoints and its intersections with the other segments. The constants can be chosen, depending on the net and~$s$, so that the retained pieces admit disjoint rectangles of the required width inside~$B(0,r)$, for large~$r$. Indeed the nonzero intersection angles are fixed, and disjoint compact segments before dilation have positive distance. Require the favorable events along all retained pieces. This has positive probability and gives the proposed bound between net points with an additive constant depending on~$\eta,s$. Connecting arbitrary endpoints to the net costs at most~$2M(\eta r+2)$ and changes their Euclidean distance by at most~$2(\eta r+2)$. Choose~$\eta$ small in terms of~$\delta$, then~$r$ large. This proves~\eqref{fastball}.
+\end{proof}
+
+\begin{prop}\label{polylower}
+Under~\textup{(S)}, for all sufficiently large~$n$,
+\begin{equation}\label{lower}
+ q(n)\ge c_0 n^{1/20}\,.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Use a grid of centers of spacing~$r/10$, with~$r$ large and fixed. At each center~$z$ let~$G_z$ be the translated event of Lemma~\ref{fast}. Its probability~$p_r$ is positive. Write~$T_n^z$ for the cost after replacing the noise in~$B(z,r)$ with a sample conditioned on~$G_z$, independently of everything else. Then
+\begin{equation}\label{cov}
+ \Cov[T_n,\one_{G_z}]=p_r \E[T_n^z-T_n]\,.
+\end{equation}
+Indeed, the law after replacement is the product law conditioned on~$G_z$. We will sum these identities over a deterministic set of centers.
+
+Consider any minimizing distance path from zero to~$ne_1$. Call a center bad if~$T(x,y)<|x-y|-\delta r$ for some pair in~$B(z,r+2)$. The probability tends to zero as~$r\to\infty$ by Lemma~\ref{shape}, and these events are independent for centers spaced by more than~$C r$ by~\eqref{ell}. For a good center compare between the first and last visits of the path to the closed ball of radius~$r+2$, using~\eqref{fastball} after replacement. With~$x,y$ the visiting points, the increase is at most
+\begin{equation}\label{costsave}
+ 2\delta r-\kappa |x-y|\,.
+\end{equation}
+If the path misses the ball there is no positive increase. If it passes within~$r/4$ of the center and both endpoints lie outside the ball, the portion between visits has length at least~$r$ and cost at least~$mr$. Thus~$|x-y|\ge mr/M$. For bad centers use the deterministic upper bound~$C r$ on increases for visited balls.
+
+\step{The number of useful replacements}
+At most~$C_2 n/r$ enlarged balls are visited, for~$n\ge r$, by covering the path along arclength. At least~$c_2 n/r$ centers have the stated close passages with endpoints outside, for~$n/r$ large, by taking successive longitudinal cuts spaced by~$4r$ away from the endpoints and using nearest centers. The following two exceptional events have probabilities tending to zero as~$n\to\infty$.
+\begin{enumerate}
+\item Some minimizing path leaves~$|x_2|\le n^{9/10}$. This follows from Lemma~\ref{tube} at reference length~$n$, since~$w(n)\le C n^{0.85}$ by~\eqref{growth}. The same proof applies to distance paths by cutting their distance lengths.
+\item Some minimizing path visits enlarged balls of more than~$\eps n/r$ bad centers, where~$\eps>0$ is fixed and~$r$ is sufficiently large depending on~$\eps,\delta$. To see this, the centers of visited balls belong to a connected grid set containing the origin of size at most~$C n/r$, allowing nearest and diagonal neighbors. Use the grid cells meeting the path and a fixed enlargement. There are at most~$\exp(C'n/r)$ such sets by traversing spanning trees. If at least~$\eps n/r$ centers are bad, in one of a fixed number of residue classes a set of at least~$c_3\eps n/r$ of them is bad independently. A union bound over subsets, using the vanishing bad probability, proves the assertion.
+\end{enumerate}
+\step{The variance}
+Let~$\mathcal Z$ be the grid centers in~$[-C_4 n,C_4 n]\times[-2n^{9/10},2n^{9/10}]$ with~$C_4$ large. Off the two exceptional events the sum of the increases over~$\mathcal Z$ is bounded above by
+\begin{equation*}
+ 2 C_2\delta n+C\eps n-\kappa(m/M)(c_2-\eps)n\le-c_4 n\,.
+\end{equation*}
+Choose first~$\delta$ small compared with~$\kappa$, then~$\eps$ small and~$r$ sufficiently large. On the exceptions the sum is still at most~$C n$. Each comparison uses the same old geodesic and holds for every allowed replacement.
+
+For~$Z=\sum_{z\in\mathcal Z}\one_{G_z}$ the sum of~\eqref{cov} and finite dependence give
+\begin{equation}\label{vargrid}
+ \Cov[T_n,Z]\le-c_5 p_r n\,,\qquad \Var[Z]\le C_r n^{1+9/10}\,.
+\end{equation}
+Cauchy--Schwarz gives~$\Var[T_n]\ge c_r n^{1/10}$, since~$p_r>0$ is fixed. Now use~$\Var[T_n]\le\E[(T_n-n)^2]\le C q(n)^2$.
+\end{proof}
+
+\begin{cor}\label{many}
+Under~\textup{(S)}, for all large~$h$ there are at least~$c_0\log h$ distinct dyadic intervals contained in~$[h^{100},h^{4000}]$ that contain a record. In particular at the selected records~$R(s)/h\to\infty$ uniformly as~$h\to\infty$.
+\end{cor}
+
+\begin{proof}
+The sequence~$b_j=\log_2(R(2^j)2^{-j\rho})$ is nondecreasing with bounded increments by~\eqref{growth}. Each strictly positive increment requires a record in~$(2^j,2^{j+1}]$. By~\eqref{lower} and~\eqref{growth},
+\begin{equation*}
+ (1/20-\rho)j-C\le b_j\le(\beta-\rho)j+C\,.
+\end{equation*}
+Since~$4000(1/20-\rho)>100(\beta-\rho)$, the increase over the indicated range is at least~$c_0\log h$ for large~$h$. This proves the assertion, including the last claim by~\eqref{lower}.
+\end{proof}
+
+\section{The local change near a contact}\label{change}
+
+The count in Lemma~\ref{top} becomes useful if we can place a contact in a short interval of arrival times. We will make a given contact one of the last, allowing some error. Put a fast crossing ahead of it. Nearly optimal routes must then use the crossing. We arrange that on their way in they pass through a region of strict type~$A$. A witness of type~$B$ on any such route must occur earlier.
+
+The argument in this section is deterministic. We choose where to make the change using the old field. Section~\ref{tests} estimates the probability of achieving it with fresh noise.
+
+Fix a large allowance~$h$ and one of the record lengths~$s$ in Corollary~\ref{many}. Write
+\begin{equation}\label{units}
+ k=\lceil A_*\log h\rceil\,,\quad \ell=k s\,,\quad H=k R(s)\,,\quad w=\sqrt{\ell H}=k w(s)\,.
+\end{equation}
+Here~$A_*\ge1$ is a fixed constant that will be chosen large at the end of Section~\ref{tests}. In particular~$h=o(H)$, $H=o(\ell)$, $w=o(\ell)$, uniformly as~$h\to\infty$. Fix constants
+\begin{equation}\label{savingconstants}
+ 0<g\le\min(1,c_1)\,,\qquad 0<\vartheta<g/(100 C_0)\,,
+\end{equation}
+where~$c_1$ is the saving in Corollary~\ref{slab} and~$C_0$ is from~\eqref{band}. A successful change will lead to an estimate at allowance
+\begin{equation}\label{newh}
+ h'=\vartheta H\,.
+\end{equation}
+
+Take a contact~$p$ at~$h,c$ at distance greater than~$h^{6000}$ from both strip faces. Put~$r=D(p)$ and fix witnesses~$p_A,p_B$ in~\eqref{both}. Let~$B_2\ge1$ control the possible saving in the modified region, as specified in Lemma~\ref{fresh}. After~$g,\vartheta,B_2$ we choose two large constants~$K,P$, a small~$\gamma>0$, a large~$\Lambda$ and finally a small~$\delta>0$, in that order. The choices use only the law and the preceding constants. We require in the old field
+\begin{equation}\label{regular}
+ |d(x,y)-|x-y||\le\delta H\qquad
+ (x,y\in B(p,2\Lambda\ell))\,.
+\end{equation}
+Within this ball the free and strip costs agree for large~$h$ by the distance to the faces and~\eqref{ell}.
+
+For each~$s$ fix a deterministic net of unit vectors of mesh~$\ell^{-2}$ with at most~$C\ell^2$ points. For a direction~$e$ in the net use the coordinates
+\begin{equation*}
+ \xi(x)=(x-p)\cdot e\,,\qquad \eta(x)=(x-p)\cdot e^\perp\,,
+\end{equation*}
+where~$e^\perp$ is the positive quarter turn of~$e$. For either sign~$\sigma\in\{-1,1\}$ consider the rectangle
+\begin{equation}\label{box}
+ \cR=\{P\ell\le\xi\le(P+1)\ell,\ |\eta-\sigma K w|\le w\}\,.
+\end{equation}
+Write~$z_-,z_+$ for the two face centers in increasing longitudinal order. Let~$\cB$ be the closed two-neighborhood of~$\cR$. Change the noise only in~$\cR$, marking all new quantities by a prime. In particular the metric lengths of path portions outside~$\cB$ are unchanged.
+
+\begin{prop}\label{gate}
+Suppose~\eqref{regular} holds. There are a direction in the net and a choice of sign such that the following is true for \emph{every} change in~$\cR$ satisfying
+\begin{align}
+ d'(z_-,z_+)&\le\ell-gH\,,\label{goodlow}\\
+ d'(x,y)&\ge |x-y|-B_2 H\qquad(x,y\in\cB)\,.\label{goodlower}
+\end{align}
+The label~$p$ is a contact in the new field at~$h',c$. Moreover every such new contact~$q$ satisfies
+\begin{equation}\label{last}
+ D'(q)\le D'(p)+C\ell\,.
+\end{equation}
+\end{prop}
+
+All first and last visits in this proof refer to the enlarged rectangle~$\cB$. The extra two units ensure that the noise determining an unaltered path portion lies entirely outside~$\cR$.
+
+\subsection{Approximate linear profiles in the old field}
+
+Let~$x_+$ be the first point on the circle about~$p$ of radius~$E=\Lambda\ell$ on an old minimizing tail from~$p$. Take~$e$ nearest to~$(x_+-p)/E$ in the net. We can work first in the exact direction since the coordinate error on the whole ball of~\eqref{regular} is~$O(\Lambda/\ell)=o(1)$.
+
+Near~$p$ the two incoming distances are almost the same affine function, and the remaining distance has the opposite slope. More precisely, for~$|x-p|\le E/3$ and~$J=A,B+c$ or~$D$,
+\begin{equation}\label{aff}
+ |J(x)-r-\xi(x)|+|V(x)-V(p)+\xi(x)|
+ \le C_2\left(h+\delta H+\frac{\eta(x)^2}{E}\right)\,,
+\end{equation}
+with~$C_2$ independent of~$K,P,\Lambda,\delta$. To bound~$V(x)$ from above, connect to~$x_+$ and use~\eqref{regular} and~$V(p)=d(p,x_+)+V(x_+)$. The lower estimate on both incoming distances follows since~$J(x)+V(x)\ge U\ge r+V(p)-h$.
+
+For the other estimates take the minimizing prefix from its preferred source to~$p_A$ or~$p_B$, and let~$x_-$ be a point of that prefix on the same circle. Join to~$p$ from the witness, at cost~$O(h)$. Thus for the corresponding~$J=A$ or~$B+c$,
+\begin{equation*}
+ J(x_-)+d(x_-,p)\le r+C h\,,\qquad
+ J(x_-)+d(x_-,x_+)+V(x_+)\ge U\,.
+\end{equation*}
+Consequently~$2E-|x_--x_+|\le C(h+\delta H)$, by~\eqref{regular}. In the exact coordinates this implies~$|\eta(x_-)|\le C\sqrt{E(h+\delta H)}$ and~$\xi(x_-)=-E+O(h+\delta H)$. Hence
+\begin{equation*}
+ |x-x_-|\le E+\xi(x)+C(h+\delta H+\eta(x)^2/E)\,.
+\end{equation*}
+Use the route through~$x_-$ to bound~$J(x)$ from above, and~$D(x)+V(x)\ge U$ again to bound~$V(x)$ from below. This proves~\eqref{aff}.
+
+Take~$P\ge20$ and~$\Lambda\ge100P$. Throughout~$|\xi|\le(P+10)\ell$, $|\eta|\le2K w$ we want the error in~\eqref{aff} to be at most~$\gamma H$, where
+\begin{equation}\label{smallgamma}
+ 0<\gamma<\min\left(\vartheta/100,\ K^2/(1000P),\ g/(1000(1+M))\right)\,.
+\end{equation}
+Indeed, $\eta^2/E\le4K^2 H/\Lambda$. With~$K,P,\gamma$ fixed take~$\Lambda$ sufficiently large and~$\delta$ small, and use~$h=o(H)$.
+
+\subsection{Which side to use}\label{side}
+
+Consider the two segments
+\begin{equation}\label{offset}
+ \xi(y)=(P-2)\ell\,,\qquad
+ |\eta(y)-\sigma K w|\le K w/2\qquad(\sigma=\pm1)\,.
+\end{equation}
+We claim that \emph{one whole segment has strict type~$A$}. The two segments lie on opposite sides of the old tail, as shown in Figure~\ref{fig:side}. We will rule out minimizing arrivals from the second source at both segments, allowing ties.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=.94cm,font=\small]
+ \fill[window!45] (0,-.32) rectangle (11.72,.32);
+ \draw[trace] (-.7,0)--(12.05,0);
+ \draw[flow,guide] (12.05,0)--(12.62,0) node[above] {$\xi$};
+ \draw[flow,guide] (0,-1.98)--(0,2.38) node[right] {$\eta$};
+ \foreach \a in {-1,1}{
+    \filldraw[draw=guide,fill=window] (8.2,{\a*1.3-.26}) rectangle (10.08,{\a*1.3+.26});
+    \draw[trace] (0,{\a*1.3})--(8.2,{\a*1.3});
+    \draw[guide,densely dotted] (5.0,{\a*.65})--(5.0,0);
+    \draw[upperline,line width=1.5pt] (5.0,{\a*.65})--(5.0,{\a*1.95});
+    \foreach \x in {8.2,10.08}{\node[markpoint] at (\x,{\a*1.3}) {};}
+ }
+ \node[left] at (0,1.3) {$Kw$};
+ \node[left] at (0,-1.3) {$-Kw$};
+ \node[above] at (5,1.97) {entrance segments};
+ \draw[pathA] (0,0)--(.93,.08)--(1.63,-.12)--(2.42,.09)--(3.21,.04)--(4.2,-.11)--(5,.12)--(5.97,.05)--(6.6,-.13)--(7.43,0)--(8.2,.1)--(9.14,-.07)--(10.03,.11)--(10.94,-.04)--(11.72,0);
+ \node[markpoint] at (0,0) {};
+ \node[markpoint] at (11.72,0) {};
+ \node[below left] at (0,0) {$p$};
+ \node[below] at (11.72,-.06) {$x_+$};
+ \node[below,lowerline] at (2.65,-.3) {old tail};
+ \draw[flow,saving] (2.36,.74)--(3.26,.91)--(4.24,.82)--(5,1.13)--(6.13,1.05)--(7.12,1.36)--(8.14,1.3);
+ \node[markpoint] at (5,1.13) {};
+ \node[above left] at (5,1.13) {$y$};
+ \draw[flow,saving,line width=1.2pt] (8.23,1.3)--(8.81,1.41)--(9.48,1.24)--(10.03,1.3);
+ \node[above] at (8.2,1.56) {$z_-$};
+ \node[above] at (10.08,1.56) {$z_+$};
+ \node[below] at (5,-1.98) {$(P-2)\ell$};
+ \node[below] at (8.2,-1.98) {$P\ell$};
+ \node[below] at (10.08,-1.98) {$(P+1)\ell$};
+ \foreach \x in {8.2,10.08}{\draw[guide,thin] (\x,-1.56)--(\x,-1.95);}
+\end{tikzpicture}
+\caption{The two possible changes, with the transverse scale enlarged. The old tail passes between the two entrance segments. The parity argument gives strict type~$A$ on one entire segment. If it is the upper one, we change the upper rectangle only. Every route of total time at most~$U'+C_0h'$ must then pass through this segment on its way in.}\label{fig:side}
+\end{figure}
+
+Let~$\alpha$ be the strict~$A$ prefix to~$p_A$, followed by the straight connection to~$p$ and the chosen tail to the terminal line. Consider an old path from the second source realizing~$D(y)$ for a point~$y$ of~\eqref{offset}. Along this path~$B+c\le A$, since a cheaper prefix would improve the arrival at~$y$. It cannot intersect the strict~$A$ prefix. By~\eqref{rank} and the length of the connector, at each point~$x$ on the connector or the tail,
+\begin{equation*}
+ D(x)\ge r+d(p,x)-C h\,.
+\end{equation*}
+Thus an intersection there would imply
+\begin{equation*}
+ D(y)\ge r+d(p,y)-C h
+ \ge r+\xi(y)+K^2 H/(12P)-\delta H-C h\,,
+\end{equation*}
+using~\eqref{regular} and~$|\eta(y)|\ge K w/2$. This contradicts~\eqref{aff} and~\eqref{smallgamma}, with~$\delta$ small. The entire arrival path avoids~$\alpha$.
+
+Suppose there were such a second-source path to one point of each sign. Join their endpoints along the transverse line in~\eqref{offset}. The two paths, one reversed, and this segment make a closed curve in the strip. Its intersection number modulo two with~$\alpha$ is odd. Indeed the prefix and connector of~$\alpha$ have~$D\le r+C h$, while on the joining segment~$D\ge r+(P-2)\ell-\gamma H$. On the tail after~$x_+$ we have~$D\ge r+E-\delta H-h$, also excluding this segment. Between~$p$ and~$x_+$ the tail stays within~$C\sqrt{\delta E H}+o(1)$ of the axis by cutting at each point, using~\eqref{regular} and the Euclidean excess. This is less than~$K w/4$ on taking~$\delta$ sufficiently small after~$\Lambda$. The tail therefore crosses the transverse segment from one side to the other with odd parity.
+
+For precision one may take polygonal approximations in the strip. The disjoint compact sets in these avoidance assertions have positive separation. The approximations can preserve these separations and the bounds on the transverse positions of the middle portion with a small margin. Perturb to have transverse intersections with the joining segment, retaining the endpoints of~$\alpha$ on the strip faces. The middle portion starts and ends on opposite sides of its supporting line and every crossing lies inside the segment. But both endpoints of~$\alpha$ are in the unbounded complement of the closed polygonal curve, since they are on the strip boundary and disjoint from the curve. The parity must be even, for example by the change of winding number modulo two. This contradiction proves the assertion. Fix a sign for which the segment is strictly of type~$A$.
+
+\subsection{Access to the fast crossing}
+
+Suppose now that~\eqref{goodlow} and~\eqref{goodlower} hold with the direction and sign just chosen. The old arrival time of any first visit to~$\cB$ is at least~$r+P\ell-2-\gamma H$ by~\eqref{aff}. This lower bound holds for every new route up to its first visit as well. In particular
+\begin{equation}\label{oldkeep}
+ D'(p)=r\,,\qquad p_A,p_B\ \text{retain their strict types}\,.
+\end{equation}
+Both old incoming times near~$p$ are within~$O(h)$ of~$r$ by the witnesses, and a route to them via a first visit cannot compete. At every~$y$ of~\eqref{offset} the same first-visit bound gives~$D'(y)=D(y)$ and preservation of its strict type for the chosen sign. Moreover
+\begin{equation}\label{join}
+ d'(p,y)\le d(p,y)\le \xi(y)+C K^2 H/P+\delta H\,.
+\end{equation}
+Indeed a minimizing old connection cannot visit~$\cB$, as even the free distance from~$p$ to a first visit is at least~$P\ell-2-\delta H$ by~\eqref{regular}.
+
+To join the fast crossing to the two old profiles, first use the points
+\begin{equation*}
+ v_-=z_--4\gamma H e\,,\qquad v_+=z_++4\gamma H e\,.
+\end{equation*}
+Indeed the old arrival at~$v_-$ is at most~$r+P\ell-3\gamma H$, whereas any first visit to~$\cB$ costs at least~$r+P\ell-2-\gamma H$. Similarly
+\begin{equation*}
+ V(v_+)\le V(p)-(P+1)\ell-3\gamma H\,,\qquad
+ \inf_{\cB} V\ge V(p)-(P+1)\ell-2-\gamma H\,.
+\end{equation*}
+Since~$2\gamma H>2$ for large~$h$, a minimizing arrival at~$v_-$ and a minimizing tail from~$v_+$ both avoid~$\cB$. Use these same pieces in the new metric, join to~$z_-,z_+$ by segments of length~$4\gamma H$ and use~\eqref{goodlow} in between. We obtain
+\begin{equation}\label{save}
+ U'\le U+h-gH+(2+8M)\gamma H
+ \le U-3gH/4\,.
+\end{equation}
+In particular every new route with total time at most~$U'+C_0 h'$ visits~$\cB$.
+
+Take any such route. Denote the first and last visit points by~$z,z'$, and its time at the first visit by~$t_z$, including the starting time. Its last portion costs at least~$V(z')\ge V(p)-\xi(z')-\gamma H$, and its middle costs at least~$\xi(z')-\xi(z)-B_2 H$ by~\eqref{goodlower}. Hence
+\begin{equation}\label{upperfirst}
+ t_z\le r+\xi(z)+(B_2+1)H\,.
+\end{equation}
+For a point~$u$ on the entering prefix within~$5\ell$ of~$z$, the old cost bound up to the first visit gives
+\begin{equation*}
+ t_z\ge D(u)+d(u,z)
+ \ge r+\xi(u)+|z-u|-C_2(h+\delta H+\eta(u)^2/E)-\delta H\,.
+\end{equation*}
+This uses the general form of~\eqref{aff}. Thus
+\begin{equation}\label{deviation}
+ |z-u|-(\xi(z)-\xi(u))\le C_3 H+C_2\eta(u)^2/E\,,
+\end{equation}
+with~$C_3$ independent of~$K,P,\Lambda$ for~$\delta\le1$. Multiply by~$|z-u|+\xi(z)-\xi(u)\le10\ell$ and use~$\eta(u)^2\le2|\eta(u)-\eta(z)|^2+2\eta(z)^2$, $|\eta(z)|\le2K w$. Thus, with~$X=|\eta(u)-\eta(z)|$,
+\begin{equation*}
+ X^2\le 10C_3 w^2+(20 C_2/\Lambda)X^2+(80 C_2 K^2/\Lambda)w^2\,.
+\end{equation*}
+Taking~$\Lambda$ sufficiently large compared with~$K^2$ and~$C_2$, we get
+\begin{equation}\label{across}
+ |\eta(u)-\eta(z)|\le C_4 w\,,
+\end{equation}
+with~$C_4$ independent of the three large constants. At distance~$5\ell$ the right side of~\eqref{deviation} is now~$O(H)=o(\ell)$. The sources are farther than~$5\ell$ from~$z$, so the prefix after the last such distance passes through a point~$y$ on the line~$\xi=(P-2)\ell$. Its position satisfies~\eqref{offset} for the chosen sign if~$K>4(C_4+2)$. This proves that every such entering prefix visits a point which has strict type~$A$ in the new field.
+
+\subsection{Location of the last contact}
+
+Use a new optimal route for~$U'$ and take~$y$ on its prefix as just proved. Its arrival there equals~$D'(y)$. Keep the suffix after~$y$ and join from~$p$ using~\eqref{join}. We have
+\begin{equation*}
+ D'(p)+V'(p)\le U'+r+d'(p,y)-D'(y)
+ \le U'+(C K^2/P+\delta+\gamma)H\le U'+h'\,.
+\end{equation*}
+We choose~$P$ sufficiently large after~$K$ to ensure the last inequality. Together with~\eqref{oldkeep} and~$h=o(h')$ this proves that~$p$ is still a contact.
+
+For any new contact~$q$ at~$h',c$, take its strict~$B$ witness~$x$. A minimizing prefix from the second source to~$x$ followed by its minimizing tail has total time at most~$U'+C_0h'$. It must visit~$\cB$ by~\eqref{save}. Its first visit cannot precede or equal the visit to~$x$, because the prefix to~$x$ is strictly of type~$B$ throughout whereas the entrance passes through a point of strict type~$A$. Hence~$D'(x)\le t_z$, where~$t_z$ is the time of first entry to~$\cB$. By~\eqref{upperfirst},
+\begin{equation*}
+ D'(q)\le D'(x)+M h'\le r+(P+1)\ell+2+(B_2+1)H+M h'\,.
+\end{equation*}
+This proves~\eqref{last}.
+
+\step{Order of the choices}
+The constants~$C_2,C_3,C_4$ depend only on the metric bounds and~$B_2$. Choose~$K$ as required by~\eqref{across}, then~$P$ large for the comparison at~$p$ and the localization in Lemma~\ref{fresh}. Take~$\gamma$ by~\eqref{smallgamma}. Increase~$\Lambda$ for~\eqref{across} and the affine estimates, then take~$\delta$ small for those estimates, the parity argument and the comparison at~$p$. The estimates hold for any fixed~$A_*\ge1$ and sufficiently large~$h$ depending on it. Section~\ref{tests} fixes~$A_*$ after its annular parameters. This proves Proposition~\ref{gate}.
+
+\section{Choosing the scale of the change}\label{tests}
+
+Fix a label~$p$ at distance greater than~$h^{6000}$ from both faces. We need two facts at the \emph{same} length. Old costs near~$p$ must satisfy~\eqref{regular}, and we must have a chance of producing the two new bounds~\eqref{goodlow} and~\eqref{goodlower}. Since the old field decides where to make the change, we test this chance separately for \emph{every} candidate rectangle.
+
+Choose a deterministic record~$s$ in each of the dyadic intervals from Corollary~\ref{many}. As in~\eqref{units}, put~$\ell=ks$ with~$k=\lceil A_*\log h\rceil$. Index the lengths by~$i$ where~$2^i<\ell\le2^{i+1}$, keeping only one record per index. Since multiplication by the common factor~$k$ can send at most two of the chosen lengths into the same dyadic interval, the set~$\cI$ of indices satisfies
+\begin{equation*}
+ c_0\log h\le|\cI|\le C\log h\,.
+\end{equation*}
+For each~$i$ we use~$s,\ell,H,w$ for the corresponding parameters.
+
+\subsection{The cost of a new crossing}
+
+For a fixed rectangle~$\cR$ in~\eqref{box} let~$\pi_{\cR}$ denote the conditional probability of~\eqref{goodlow} and~\eqref{goodlower} after replacement. More precisely, keep the old noise outside~$\cR$ and integrate the indicator of the two bounds over independent noise in~$\cR$. The test on all point pairs in~$\cB$ reduces to a countable dense set by continuity. This integral defines a measurable function of the exterior, with the convention on completions in Section~\ref{firstsec}.
+
+\begin{lemma}\label{fresh}
+Choose~$B_2$ sufficiently large depending only on the cost estimates and~$p_1$, then~$A_*$ sufficiently large. At each~$i\in\cI$, except on an event of probability at most~$\exp(-c_0 k)$,
+\begin{equation}\label{conditional}
+ \pi_{\cR}\ge p_1^k/2\qquad\text{for all candidate rectangles at~$i$}\,.
+\end{equation}
+For~$P$ sufficiently large the test uses only the old noise at distances between~$P\ell/2$ and~$2P\ell$ from~$p$. This choice of~$P$ is independent of~$\Lambda,\delta$.
+\end{lemma}
+
+\begin{proof}
+Place~$k$ consecutive copies of the rectangle in Corollary~\ref{slab} along the central segment of~$\cR$. They fit since~$w=k w(s)$ and~$k\to\infty$. Their interiors are disjoint. The~$k$ crossings concatenate to give~\eqref{goodlow} with probability at least~$p_1^k$ for every exterior, since~$g\le c_1$.
+
+Let~$f_{\cR}$ be the conditional probability that~\eqref{goodlower} fails. After averaging over the exterior the new metric has its original law. The diameter of~$\cB$ is at most~$2\ell$ for large~$h$. On a unit net of~$\cB$ use~\eqref{tail} with~$\nu=1$ and~$u=B_2/2$. By~\eqref{ell} the remaining~$B_2 H/2$ covers the error in using the net. Hence
+\begin{equation*}
+ \E[f_{\cR}]\le C\ell^C\exp(-c_0 B_2 k)\,,\qquad
+ \PP(f_{\cR}>p_1^k/2)\le 2C\ell^C\exp\big(-(c_0B_2-|\log p_1|)k\big)\,.
+\end{equation*}
+Here~$c_0$ is independent of~$B_2$. Choose~$c_0B_2>2+|\log p_1|$ and sum over at most~$C\ell^2$ choices. Since~$\ell\le h^{4001}$ for large~$h$ at fixed~$A_*$, we can absorb all powers of~$\ell$ by taking~$A_*$ large. Now use~$\pi_{\cR}\ge p_1^k-f_{\cR}$.
+
+By~\eqref{ell}, all costs in the two tests are determined within distance~$C\ell$ of~$\cB$, with~$C$ independent of~$P$. Integration over the new noise leaves only the old noise in this neighborhood outside~$\cR$. This proves the last assertion.
+\end{proof}
+
+\subsection{Testing old costs in annuli}
+
+The balls in~\eqref{regular} are nested. A large error near~$p$ might cause many of the tests to fail at once. We will measure the error on each annulus and bound the number of lengths it can exclude.
+
+\begin{lemma}\label{usable}
+For~$A_*$ sufficiently large and all sufficiently large~$h$, there is an event~$\cX_p$ determined by the noise in~$B(p,h^{5000})$ with
+\begin{equation}\label{rare}
+ \PP(\cX_p)\le\exp(-c_0(\log h)^2)\,.
+\end{equation}
+Off~$\cX_p$ there is an index~$i\in\cI$ for which both~\eqref{regular} and~\eqref{conditional} hold.
+\end{lemma}
+
+\begin{proof}
+\step{Short connections}
+Let~$r_j=2^j$ with~$h\le r_j$ and~$j\le\max\cI+C_5$, where the integer~$C_5$ will depend only on~$\Lambda,m,M$. Set
+\begin{equation}\label{Zj}
+ Z_j=\sup_{\substack{r_j\le |x-p|\le2r_j\\ |x-y|\le c_1 r_j}}
+ \frac{\big|T(x,y)-|x-y|\big|}{k R(r_j/k)}\,.
+\end{equation}
+Take~$c_1>0$ so small that each distance here is determined by the noise at radii in~$[r_j/2,4r_j]$ about~$p$. This is possible by~\eqref{ell}, since a curve within one of optimal has length at most~$(M c_1 r_j+1)/m$.
+
+For each fixed~$\nu>0$, if~$A_*$ is sufficiently large depending on~$\nu$, then
+\begin{equation}\label{Ztail}
+ \PP(Z_j>u)\le \exp(-c_\nu u k)\qquad (u\ge\nu)\,.
+\end{equation}
+Indeed~$r_j/k\ge h/k\to\infty$. Apply~\eqref{tail} at~$\ell=r_j$ on a unit net of the compact set of pairs in~\eqref{Zj}, allowing~$u/2$ in place of~$u$. The number of pairs is at most a fixed power of~$h$, independent of~$A_*$ for large enough~$h$. Absorb it into half the exponential rate as in Lemma~\ref{fresh}.
+
+\step{From short connections to the whole ball}
+For index~$i$ require
+\begin{equation}\label{ann}
+ Z_j\le\nu\,2^{(\rho/2)(i+C_5-j)}
+ \qquad (r_j\ge h,\ j\le i+C_5)\,.
+\end{equation}
+We claim that this implies~\eqref{regular} for~$\nu$ sufficiently small. Take any two points in~$B(p,2\Lambda\ell)$. For the upper bound cut the straight chord between them, and for the lower bound cut a distance geodesic. Both stay in~$B(p,C\Lambda\ell)$, which fixes a sufficient~$C_5$. All the free and strip costs used here agree.
+
+On either path keep the portion from the first to the last visit to the central ball of radius~$2^{\lceil\log_2 h\rceil}$ as a single piece, if there is such a visit. Its cost and displacement are~$O(h)$. On the remaining portions, starting at a point in the annulus~$[r_j,2r_j)$, cut at the first displacement~$c_1 r_j$ or at the end of the portion, whichever comes first. Repeat from the cut point. Only a bounded number of pieces start in any one annulus. Indeed each full piece uses at least~$c_1 r_j$ of length and stays within~$3r_j$ of~$p$. Between first and last visits to this larger ball either path has length at most~$6M r_j/m$. There are at most two short final pieces.
+
+Sum the distances between consecutive cuts. On the chord the displacements add to the original distance in the Euclidean metric. On the geodesic the costs add to the original passage time. In the corresponding upper and lower bounds the total error is at most
+\begin{equation}\label{annsum}
+ C h+C\nu k\sum_{\substack{j\le i+C_5\\r_j\ge h}}
+ R(r_j/k)2^{(\rho/2)(i+C_5-j)}
+ \le C h+C_\Lambda\nu k R(s)\,.
+\end{equation}
+Indeed, for~$j\le i$ we have~$R(r_j/k)\le 2^{-\rho(i-j)}R(s)$ by~\eqref{growth}. The remaining~$C_5$ terms use its upper bound. Since~$h=o(H)$ and~$H=kR(s)$, take~$\nu$ small enough for~\eqref{regular}, then fix~$A_*$ large enough for Lemma~\ref{fresh} and~\eqref{Ztail}.
+
+\step{How many lengths can one annulus exclude?}
+Define~$\cX_p$ to be the event that \emph{no} index passes both~\eqref{ann} and~\eqref{conditional}. Figure~\ref{fig:annuli} illustrates the tests in~\eqref{ann}. Let~$N_j$ count the indices~$i$ for which the inequality in~\eqref{ann} at~$j$ fails. Add one to~$N_j$ if~$j\in\cI$ and~\eqref{conditional} fails at~$j$. The noise determining~$N_j$ lies at radii between~$c_2 r_j$ and~$C_6 r_j$ from~$p$, with fixed constants. All these annuli lie in~$B(p,h^{5000})$, and within each residue class modulo a fixed large integer~$b_1$ they are disjoint.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=1cm,font=\small]
+ \fill[window!45,even odd rule] (0,0) circle (2.12) (0,0) circle (.265);
+ \fill[window,even odd rule] (0,0) circle (1.06) (0,0) circle (.53);
+ \foreach \r in {.265,2.12}{\draw[trace] (0,0) circle (\r);}
+ \foreach \r in {.53,1.06}{\draw[guide,thin] (0,0) circle (\r);}
+ \draw[thin,guide] (-.23,-.1325)--(-1.32,-1.23)--(-2.01,-1.23)
+    node[left,text=black] {$r_j/2$};
+ \draw[thin,guide] (.375,-.375)--(1.48,-1.54)--(1.95,-1.54) node[right,text=black] {$r_j$};
+ \draw[thin,guide] (.918,.53)--(1.78,1.3)--(2.08,1.3) node[right,text=black] {$2r_j$};
+ \draw[thin,guide] (2.12,0)--(2.56,0) node[right,text=black] {$4r_j$};
+ \node[inner sep=0pt] at (0,0) {$p$};
+ \filldraw[draw=lowerline,fill=lowerline!30,line width=.6pt] (-.61,.52) circle (.132);
+ \node[markpoint] at (-.61,.52) {};
+ \draw[thin,lowerline] (-.61,.52)--(-1.49,1.26)--(-1.97,1.26) node[left] {$x$};
+ \begin{scope}[shift={(4.95,1.33)},x=.68cm,y=-.53cm]
+   \node at (2.5,-1.34) {candidate lengths};
+   \fill[saving!11] (2.52,-.47) rectangle (3.48,3.47);
+   \foreach \j in {0,...,5}{
+     \node at (\j,-.62) {$\j$};
+     \node at (-.79,\j) {$\j$};
+     \foreach \i in {\j,...,5}{
+        \fill[guide] (\i,\j) circle (1.08pt);}}
+   \foreach \j/\f in {0/3,1/0,2/1,3/0,4/2,5/0}{
+     \node at (6.59,\j) {$\f$};}
+   \foreach \j/\i in {0/0,0/1,0/2,2/2,4/4,4/5}{
+      \fill[white] (\i,\j) circle (1.45pt);
+      \draw[upperline,line width=1.2pt] (\i-.11,\j-.135)--(\i+.11,\j+.135) (\i-.11,\j+.135)--(\i+.11,\j-.135);}
+   \draw[guide,thin] (-.42,-.34)--(5.43,-.34) (-.42,-.34)--(-.42,5.47) (5.66,-.34)--(5.66,5.47);
+   \node at (6.59,-.62) {failures};
+   \node[rotate=90] at (-1.84,2.5) {annuli};
+ \end{scope}
+\end{tikzpicture}
+\caption{At left,~$x$ ranges over the darker annulus in~\eqref{Zj}. The enlarged annulus from~$r_j/2$ to~$4r_j$ contains all the noise needed for connections from~$x$ to nearby points. At right, six consecutive indices in~\eqref{ann}, renumbered from zero so the diagonal is~$j=i+C_5$. Failures in a row form an initial segment of the applicable tests. The shaded column passes every annular test. It still has to pass~\eqref{conditional}.}\label{fig:annuli}
+\end{figure}
+
+For~$m_0\ge2$, if~$N_j\ge m_0$ then some failed inequality in~\eqref{ann} has~$i+C_5-j\ge m_0-2$. Hence
+\begin{equation*}
+ \PP(N_j\ge m_0)\le \exp\big(-c_3 k\,2^{(\rho/2)(m_0-2)}\big)\,.
+\end{equation*}
+For~$m_0=1$ the probability is at most~$C\exp(-c_4 k)$ by~\eqref{Ztail} and Lemma~\ref{fresh}. Since~$2^{\rho m_0/2}/m_0$ is bounded below away from zero, summation gives~$\E[\exp(\theta k N_j)]\le1+\exp(-c_5 k)$ for small fixed~$\theta>0$.
+
+On~$\cX_p$ the sum of the~$N_j$ in at least one residue class is at least~$|\cI|/b_1$. There are~$O(\log h)$ annuli. By independence within each class,
+\begin{equation*}
+ \PP(\cX_p)\le b_1\exp(-\theta k|\cI|/b_1)
+ \big(1+\exp(-c_5 k)\big)^{C\log h}\,.
+\end{equation*}
+Both~$k$ and~$|\cI|$ are at least a constant times~$\log h$, giving~\eqref{rare}.
+\end{proof}
+
+\section{Counting contacts}\label{finishcount}
+
+We return to the integral~$J(h)$ in~\eqref{count}. The cost of the local change is polynomial in~$h$, since it prescribes only~$k=\lceil A_*\log h\rceil$ independent crossings. The probability in~\eqref{rare} is smaller than any inverse power of~$h$. This difference lets us increase the allowance substantially when all the tests fail.
+
+\begin{prop}\label{boundJ}
+Under~\textup{(S)} there are constants~$C,h_1$ independent of~$a,b,n$ such that
+\begin{equation}\label{Jexp}
+ J(h)\le C h^C\qquad(h\ge h_1)\,.
+\end{equation}
+In particular~$J(h_0)$ in Proposition~\ref{shift} is bounded uniformly in~$a,b,n$.
+\end{prop}
+
+\begin{proof}
+We will show that for all sufficiently large~$h$,
+\begin{equation}\label{rec}
+ J(h)\le h^{C_7}+\exp\big(-c_7(\log h)^2\big)\,J(h^{6000})\,.
+\end{equation}
+All polynomial bounds below are uniform in~$a,b,n$.
+
+\step{Near the strip faces}
+Within~$h^{6000}$ of the terminal face we have~$V(p)\le M h^{6000}$. All such contacts therefore have~$D(p)$ in~$[U-Mh^{6000},U+h]$. Lemma~\ref{top} bounds their number by a polynomial in~$h$. In each realization the set of~$c$ allowing even one contact has length at most~$2C_0h$ by~\eqref{band}.
+
+Within~$h^{6000}$ of the initial face, count the labels with~$d_0=|p-(0,a)|\le4h^{6000}$ directly. For the others a contact implies~$A(p)+V(p)\le F(a)+C_0 h$. This event is independent of the choice of~$c$. On it, joining minimizing paths at~$p$ gives a route within~$C_0 h\le d_0^{1/2}$ of optimal which violates~\eqref{cone} at~$p$. Its probability is at most~$C\exp(-c_0 d_0^\sigma)$ by Lemma~\ref{direction}. Multiply by the same bound~$2C_0 h$ on the length of the band and sum over labels. This proves the polynomial bound near both faces.
+
+\step{Interior contacts when the tests succeed}
+Fix~$p,c$ with~$p$ in the interior range. For~$i\in\cI$ let~$L_{p,i}(c)$ be the event
+\begin{equation}\label{endwindow}
+ E_p(h',c)\ \text{holds and}\quad
+ D(p)\ge \max_{q:\,E_q(h',c)}D(q)-C\ell\,.
+\end{equation}
+Here~$\ell$ and~$h'=\vartheta H$ depend only on~$i,h$, and~$C$ is from~\eqref{last}. Both parts of the event refer to the same field. On the first event the maximum is over a nonempty finite set by the bound following~\eqref{band}.
+
+On~$E_p(h,c)\setminus\cX_p$, Lemma~\ref{usable} gives an index~$i$ and Proposition~\ref{gate} a candidate rectangle at~$i$ such that replacing its noise gives~$L_{p,i}(c)$ with conditional probability at least~$p_1^k/2$. Sum the conditional probabilities over \emph{all} candidates before taking expectations. This avoids any measurable choice of a rectangle. Each fixed replacement preserves the law and there are at most~$C\ell^2$ choices at index~$i$. Consequently
+\begin{equation*}
+ \PP(E_p(h,c)\setminus\cX_p)
+ \le C p_1^{-k}\sum_{i\in\cI}\ell^2\,\PP(L_{p,i}(c))\,.
+\end{equation*}
+We can now count the labels on the right in a single realization. At fixed~$i,c$ all their arrival times lie in the same interval of length~$C\ell$ ending at the last contact time. Lemma~\ref{top} bounds their number by~$C(1+h'+\ell)^2$. Integrating over the band in~\eqref{band} at allowance~$h'$ gives
+\begin{equation*}
+ \int_\R\sum_p\PP(L_{p,i}(c))\,\diff c
+ \le C h'(1+h'+\ell)^2\,.
+\end{equation*}
+This suffices since~$h'\le\ell\le h^{4001}$ for large~$h$, $|\cI|\le C\log h$ and~$p_1^{-k}$ is polynomial in~$h$.
+
+\step{Interior contacts when the tests fail}
+Fix an interior label~$p$ and replace the old noise in~$B(p,R_0)$, $R_0=h^{5000}$, by an independent copy. For \emph{every} such replacement we claim
+\begin{equation}\label{erase}
+ E_p(h,c)\text{ in the old field}\quad\Longrightarrow\quad
+ E_p(h^{6000},c)\text{ in the new field}\,.
+\end{equation}
+The bypass comparison for point and line costs gives~\eqref{near} with allowance~$h+C R_0$. To recover the two strict types, go back along the two old minimizing prefixes to their witnesses.
+
+Indeed put~$r=D(p)$ in the old field. Every first visit to the closed ball of radius~$R_0+2$ has arrival time at least~$r-M(R_0+2)$ in either field. This follows from~\eqref{ell} in the old metric and from equality of lengths up to the first visit. Stop both old prefixes at time
+\begin{equation*}
+ t=r-(4M+4)R_0\,.
+\end{equation*}
+Each witness time differs from~$r$ by at most~$M h$, and each prefix has duration at least~$m(h^{6000}-h)$ since the sources are on the initial face. Thus both prefixes have begun and neither has ended at~$t$.
+
+The two stopped points retain their old arrivals and strict types. In fact no path reaching either point by time~$t$, even in case of a tie, can have entered the enlarged ball. Such a path would have the same length in the old metric. The portions from the stopped points to the witnesses have length at most~$((4M+4)R_0+Mh)/m$, so both points are within~$C R_0$ of~$p$. This proves~\eqref{erase}.
+
+The event~$\cX_p$ depends only on the discarded noise. The entire new field is independent of that event and has the original law. Thus~\eqref{rare} and~\eqref{erase} give
+\begin{equation*}
+ \PP(E_p(h,c)\cap\cX_p)\le
+ \exp\big(-c_7(\log h)^2\big)\,\PP(E_p(h^{6000},c))\,.
+\end{equation*}
+Summing over interior labels and integrating in~$c$ gives the second term of~\eqref{rec}.
+
+\step{Iteration}
+Fix~$d_*>C_7+4$ and put~$j(h)=J(h)/h^{d_*}$. For all sufficiently large~$h$,
+\begin{equation*}
+ j(h)\le h^{C_7-d_*}+h^{5999 d_*}\exp\big(-c_7(\log h)^2\big)j(h^{6000})
+ \le\tfrac12+\tfrac12 j(h^{6000})\,.
+\end{equation*}
+Iterate with~$a,b,n$ fixed. The bound~$J(u)\le C u(1+n+u)^2$ following~\eqref{band} makes the remainder tend to zero. We get~$j(h)\le1$ uniformly in those parameters. Monotonicity in~$h$ gives the assertion at~$h_0$.
+\end{proof}
+
+\section{From spatial increments to fluctuations}\label{conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We first prove~$q(s)\le C s^{1/3}$ for all~$s\ge1$. If~\textup{(S)} fails, this follows from Corollary~\ref{slab} and~\eqref{env}, as observed in Section~\ref{fastballsec}. Suppose then that~\textup{(S)} holds.
+
+\step{An increment bound}
+Move the lower source towards the upper one by unit steps until their separation is at most one. Sum~\eqref{increment} over the steps and use the uniform bound of Proposition~\ref{boundJ}. The squared increments telescope in expectation. The last increment is bounded by~$M$ in absolute value, so for every strip width and all~$a,b$,
+\begin{equation}\label{flatinc}
+ \E[(F(a)-F(b))^2]\le C(1+|a-b|)\,.
+\end{equation}
+
+Suppose~$q(s)/s^{1/3}$ is unbounded. By continuity we can take lengths~$n\to\infty$ at which this ratio attains a new maximum tending to infinity. Since~$\rho<1/3$ these are also records in~\eqref{env} for all large~$n$. Set~$Q=q(n)=R(n)$ and~$W=\sqrt{nQ}$. We claim that along this sequence
+\begin{equation}\label{little}
+ \Var[F(0)]=o(Q^2)\,.
+\end{equation}
+
+\step{Separation of the two sources}
+Fix a large~$H$ and put~$b=4H W$. For~$a=0,b$ set~$X_a=(F(a)-n)/Q$. Define~$Y_a$ by first restricting the paths for~$F(a)$ to~$|x_2-a|\le H W$, then centering and dividing as for~$X_a$ and clipping to~$[-H,H]$. For fixed~$H$ the two enlarged tubes are disjoint for all large~$n$, so~$Y_0,Y_b$ are independent.
+
+Lemma~\ref{flat} gives~$\norm{X_a}_{L^4}\le C$. Thus clipping~$X_a$ costs at most~$C/H$ in~$L^2$. The clipped values agree with~$Y_a$ on the confinement event in that lemma and differ by at most~$2H$ otherwise. Consequently
+\begin{equation*}
+ \limsup_{n\to\infty}\norm{X_a-Y_a}_{L^2}
+ \le C/H+C H\exp(-c_0 H^2)\,.
+\end{equation*}
+This also bounds~$\limsup_n\norm{Y_a}_{L^2}$ by a constant uniformly in large~$H$. Subtracting~$\Cov[Y_0,Y_b]=0$ and using Cauchy--Schwarz gives
+\begin{equation*}
+ \lim_{H\to\infty}\limsup_{n\to\infty}|\Cov[X_0,X_b]|=0\,.
+\end{equation*}
+By stationarity and~\eqref{flatinc},
+\begin{equation*}
+ \frac{2\Var[F(0)]}{Q^2}
+ =\E[(X_0-X_b)^2]+2\Cov[X_0,X_b]
+ \le C\frac{1+4H W}{Q^2}+2|\Cov[X_0,X_b]|\,.
+\end{equation*}
+For fixed~$H$ the first term tends to zero since~$W/Q^2=(q(n)/n^{1/3})^{-3/2}$. Let~$n\to\infty$ first and then~$H\to\infty$. This proves~\eqref{little}.
+
+On the other hand~$\E[F(0)]\ge n$ by Lemma~\ref{flat}, and the crossing in Corollary~\ref{slab} gives~$F(0)\le n-c_1 Q$ with probability at least~$p_1$. Thus~$\Var[F(0)]\ge p_1 c_1^2 Q^2$, contradicting~\eqref{little}. This proves the claimed bound for~$q$.
+
+\step{The exponent in the tail}
+Use Lemma~\ref{cells} again, now with~$\rho=1/3$ and~$A_L=C L^{1/3}$ in~\eqref{first}. The bound just proved verifies its hypothesis. At step length~$L=s/k$ the subdivision in the proof of~\eqref{moment} gives, with fixed~$\theta>0$,
+\begin{equation*}
+ \E\left[\exp\left(\theta\frac{|T_s-s|}{(s/k)^{1/3}}\right)\right]\le C^k
+ \qquad(s/k\ \text{sufficiently large})\,.
+\end{equation*}
+For large~$u$ take~$k=\lfloor\delta u^{3/2}\rfloor$. By~\eqref{ell} the event~$|T_s-s|>u s^{1/3}$ is empty unless~$u\le C_0' s^{2/3}$. Thus choosing~$\delta$ small makes~$s/k$ sufficiently large whenever the event is possible. Markov's inequality then yields
+\begin{equation*}
+ \PP\big(|T_s-s|>u s^{1/3}\big)
+ \le\exp(C' k-\theta u k^{1/3})
+ \le C\exp(-c_0 u^{3/2})\,,
+\end{equation*}
+since~$k^{2/3}/u\le\delta^{2/3}$. Increase~$C$ to cover all~$u\ge0$. For~$Z=(|T_s-s|/s^{1/3})^{3/2}$ this gives
+\begin{equation*}
+ \E[\exp(\lambda Z)]=1+\int_0^\infty \lambda\exp(\lambda t)\PP(Z>t)\,\diff t
+ \le 1+\frac{C\lambda}{c_0-\lambda}\,,
+\end{equation*}
+for~$0<\lambda<c_0$. Choose~$\lambda$ small enough to make this at most two and restore~$\mu$ to obtain~\eqref{goal}.
+\end{proof}
+
+\section{The role of a local saving}\label{other}
+
+We finish by recording what the proof gives in each of the two cases of Section~\ref{fastballsec}. Under~\textup{(S)} the upper bound just proved lets us count the useful replacements in a narrower region. The resulting lower bound for the variance still leaves a difference between the two powers.
+
+\begin{cor}\label{extracor}
+If~\textup{(S)} holds, the spatial increment estimate~\eqref{flatinc} holds for every strip width and, for all sufficiently large~$n$,
+\begin{equation*}
+ \Var[T_n]\ge c_0 n^{1/3}\,.
+\end{equation*}
+If~\textup{(S)} fails, then~$q(s)\le C_\alpha s^\alpha$ for every~$\alpha>0$.
+\end{cor}
+
+\begin{proof}
+Assume~\textup{(S)}. We proved~\eqref{flatinc} in Section~\ref{conclusion}. Repeat the proof of Proposition~\ref{polylower} with the tube~$|x_2|\le B n^{2/3}$, counting centers in the twice wider tube. By Lemma~\ref{tube} with~$A_n=C n^{1/3}$ the probability that a minimizing path leaves the tube is at most~$C\exp(-c_0 B^2)$. On this event the sum of the increases is at most~$C n$. Choose~$B$ large enough that its contribution in expectation is at most~$c_4 n/4$, where~$-c_4 n$ is the upper bound on the good event in that proof. The probability of too many bad centers still tends to zero. Thus the same sum of covariances as in~\eqref{vargrid} gives
+\begin{equation*}
+ \Cov[T_n,Z]\le-c_5 p_r n\,,\qquad \Var[Z]\le C_{B,r} n^{5/3}\,,
+\end{equation*}
+since there are now only~$O_{B,r}(n^{5/3})$ centers. Cauchy--Schwarz gives the lower bound.
+
+Suppose~\textup{(S)} fails. Use any fixed~$0<\rho\le1/100$ in~\eqref{env}. All estimates through Corollary~\ref{slab} still apply. The dyadic series in Lemma~\ref{cells} converge for every positive~$\rho$, the number of subdivisions there can depend on~$\rho$, and the comparison of scales in Proposition~\ref{ratio} only requires~$\rho<1/2$. At records the logarithmic cost of changing the ends is still~$o(R(s))$. Corollary~\ref{slab} therefore precludes arbitrarily large records for this choice of~$\rho$. Taking~$\rho\le\alpha$ in~\eqref{env} gives the assertion.
+\end{proof}
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}, also \href{https://arxiv.org/abs/2610.42124}{arXiv:2610.42124} (2026).
+
+\bibitem{RSZZ} F.~Rassoul-Agha, X.~Shen, R.~Zhang and G.~Zheng, \emph{Coalescence and fluctuations of O'Connell--Yor polymers via the free-energy correlation profile}, \href{https://arxiv.org/abs/2609.02064}{arXiv:2609.02064} (2026).
+\end{thebibliography}
+\end{document}
+

@@ -710,6 +710,17 @@
       "tex_sha256": "38d30309893b76e49fe9add798027dc4ff3597a5752c5e2e26df0ff66bdf3ef7",
       "block_heights": [],
       "historical_digest": false
+    },
+    {
+      "paper": "growth",
+      "version": 3,
+      "batch": "B23",
+      "pdf": "archive/20261213T144830Z/growth.pdf",
+      "tex": "archive/20261213T144830Z/growth.tex",
+      "pdf_sha256": "47906c764ba66af0183f3a880b169a4eedfdc8712cc0ff97dc5f3e9f7e8920ad",
+      "tex_sha256": "3d38cdf2d0d7f03530233eeb9685bd13b2ae8b6297509e7011b15750a281d355",
+      "block_heights": [],
+      "historical_digest": false
     }
   ],
   "batches": {
@@ -949,7 +960,16 @@
       "folder": "archive/20261213T142141Z",
       "submitted_utc": "2026-12-13 14:21:41",
       "manifest_sha256": "736e7c5c7acef38067a9eb70b26d1926f5ac862af21fc796f5f8ad9bf5c48e3d",
-      "last_check_utc": "2026-12-13T14:21:42+00:00",
+      "last_check_utc": "2026-12-13T14:42:41+00:00",
+      "files": 3,
+      "confirmed": 0,
+      "heights": []
+    },
+    "B23": {
+      "folder": "archive/20261213T144830Z",
+      "submitted_utc": "2026-12-13 14:48:30",
+      "manifest_sha256": "6b9e5672393d44aa161fd16a00cf82d185f277e05fa9a2588ec2e5d7a4f9e0b3",
+      "last_check_utc": "2026-12-13T14:48:32+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []

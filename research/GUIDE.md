@@ -21,13 +21,13 @@ The archive preserves the originally stamped files. The following corrections co
 
 The starting point is [Armstrong and Bou-Rabee, Assumption A](https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf) in dimension two. The density is bounded above and bounded away from zero. It is local in Gaussian white noise or Poisson noise and equivariant under translations and rotations.
 
-1. [Growth v2](archive/20261213T021053Z/growth.tex) contains the proposed upper bound. The cost is centered at the time constant times length. The claim includes a stretched exponential of order $3/2$ at scale $s^{1/3}$.
+1. [Growth v3](archive/20261213T144830Z/growth.pdf) is the 28-page rewrite of the proposed upper bound. The [source](archive/20261213T144830Z/growth.tex) retains the nine sections of the pinned version and adds four figures. Theorem A bounds deviations from $\mu s$ on the scale $s^{1/3}$ with a stretched exponential tail of exponent $3/2$. This includes the error in the mean.
 2. [Separating v2](archive/20261213T021053Z/separating.tex) uses the estimates in Growth and additionally assumes a favorable fixed crossing, denoted by (S). It proposes the matching lower variance bound. The upper bound allows a constant density.
 3. [Overlap v1](archive/20261213T021053Z/overlap.tex) uses the two preceding papers. It treats two copies with the first $i$ slabs shared and subsequent slabs independent. The claim concerns a **mean over slab indices**, at each fixed $K$ and then sufficiently large slab length depending on $K$. It applies to both entrances and exits at the specified cell scale.
 
 ### Reading Growth v2 for formalization
 
-The [pinned source](../paper/growth.tex) and [input map](../docs/INPUT-MAP.md) are separate from this research collection. The following order separates lemmas using a hypothetical sequence of bad scales from unconditional statements.
+The [pinned source](../paper/growth.tex) and [input map](../docs/INPUT-MAP.md) continue to use [Growth v2](archive/20261213T021053Z/growth.tex). The [comparison table](GROWTH.md) links to the corresponding passages in v3. The following order separates lemmas using a hypothetical sequence of bad scales from unconditional statements.
 
 | Sections | Role | Point to check |
 |---|---|---|
