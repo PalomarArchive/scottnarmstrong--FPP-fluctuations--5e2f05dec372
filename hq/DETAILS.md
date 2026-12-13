@@ -1,40 +1,55 @@
 # HQ details
 
-*Updated 2026-12-13 01:56 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 01:58 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
-| I-K33 | Planar obstruction: no three disjoint arms (K₃,₃) | used in Lemma top, 151–174 | TOP-a (landed), TOP-b (landed), TOP-c (landed) | ✅ proved |
-| I-VAR | Tail bound ⇒ variance bound | Theorem A, line 70 | VAR (landed) | ✅ proved |
-| I-STRIP | Strip metric d, point-to-line costs V, F, distance geodesics | §1 conventions, 84–97 | STRIP-0 (landed), STRIP-1 (landed) | 🟦 landed, audit pending |
-| I-EXPLORE | Square-array noise and adaptive exploration preserve the law | Prop shift, 133–140 | EXPLORE-1b (running) | ⏳ in progress |
-| G-contacts | Two-source arrival times, types, contacts, J(h), band estimate | §2, 99–120 | STRIP-1 (landed) | 🟦 landed, audit pending |
-| G-shift | Prop shift: increments of E(F(a)−F(b))² ≤ C J(h₀) | 122–150 | — | · not started |
-| G-top | Lemma top: contacts at close times are close | 152–174 | TOP-d (landed), TOPL (running) | ⏳ in progress |
-| G-cells | Lemma cells | 195–232 | — | · not started |
-| G-tube | Lemma tube | 234–259 | — | · not started |
-| G-arr | Lemma arr | 261–294 | — | · not started |
-| G-negative | Lemma negative | 296–314 | — | · not started |
-| G-ratio | Prop ratio | 316–354 | — | · not started |
-| G-exp | Lemma exp | 360–383 | — | · not started |
-| G-shape | Lemma shape | 385–391 | — | · not started |
-| G-direction | Lemma direction | 393–409 | — | · not started |
-| G-slab | Corollary slab | 411–421 | — | · not started |
-| G-flat | Lemma flat | 423–445 | — | · not started |
-| G-fast | Lemma fast | 447–459 | — | · not started |
-| G-polylower | Prop polylower | 461–487 | — | · not started |
-| G-many | Corollary many | 489–499 | — | · not started |
-| G-gate | Prop gate: local change near a contact | 535–662 | — | · not started |
-| G-fresh | Lemma fresh | 670–689 | — | · not started |
-| G-usable | Lemma usable | 691–728 | — | · not started |
-| G-boundJ | Prop boundJ: J(h) ≤ h^C + e^{−c(log h)²} J(h^6000) | 732–786 | — | · not started |
-| G-final | From spatial increments to the fluctuation scale (flatinc, records, dichotomy) | 788–814 | — | · not started |
-| A-roots | Seal the four root anchors A1–A4 | Theorem main, 53–71 | — | · not started |
+| I-K33 | Planar obstruction: no three disjoint arms (K₃,₃), bounded and unbounded forms | Lemma top, 151–174 | TOP-a (landed), TOP-b (landed), TOP-c (landed), TOP-d (landed) | 🟦 landed, audit pending |
+| I-VAR | Tail bound ⇒ variance bound (root deduction) | main theorem, 70 | VAR (landed) | ✅ proved |
+| G-strip | Strip metric d, V, F, two sources, types, contacts, band, crude count | 86–120 | STRIP-0 (landed), STRIP-1 (landed) | 🟦 landed, audit pending |
+| I-EXPLORE | Predictable reading of an i.i.d. array; copy coupling | shift proof, 132–136 | EXPLORE-1b (planned) | · not started |
+| G-array | Square-array presentation: locality and covariance | 136–138 | ARR-DEF (running) | ⏳ in progress |
+| G-array-P | Poisson square array (constructed) | 136–138 | ARR-P (planned) | · not started |
+| G-array-W | White-noise square array (constructed) | 136–138 | ARR-W (running) | ⏳ in progress |
+| G-shift-transport | Shift: deterministic copy transport, U′ ≤ U + C·#contacts | 139–143 | SHIFT-b (running) | ⏳ in progress |
+| G-shift-explore | Shift: exploration, labels, ties, coupling | 132–138 | SHIFT-a (planned) | · not started |
+| G-shift | Prop shift: ½E[(F(a)−F(b))² − (F(a+1)−F(b))²] ≤ C J(h₀) | 122–150 | SHIFT-c (planned) | · not started |
+| G-top | Lemma top: |p−q| ≤ C(h+|D(p)−D(q)|), window count | 152–174 | TOPL (running) | ⏳ in progress |
+| G-env | ψ₁ scale q, envelope R, records, trial scales | 176–192 | REC-1 (running) | ⏳ in progress |
+| G-rot | Rotation invariance of passage-time laws | §§3–5 | CELL-ROT (running) | ⏳ in progress |
+| G-connect | Dyadic connection at a trial scale | 201–210 | CELL-1 (running) | ⏳ in progress |
+| G-cellpair | Two cells at ψ₁ level | 211 | CELL-2a (planned) | · not started |
+| G-amp | slow / holder / amp at points; k-step moment | 213–227 | CELL-2b (planned) | · not started |
+| G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (planned) | · not started |
+| G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (planned) | · not started |
+| G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-SPIKE (planned) | · not started |
+| G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1 (planned) | · not started |
+| G-ratio | Prop ratio: (t/s)^ρ ≤ R(t)/R(s) ≤ C(t/s)^{7/10} | 316–354 | RATIO-1 (planned), RATIO-2 (planned) | · not started |
+| G-exp | Lemma exp: moment and tail at finite lengths | 360–379 | EXP-1 (planned) | · not started |
+| G-shape | Lemma shape | 385–391 | SHAPE-1 (planned) | · not started |
+| G-direction | Lemma direction: cone condition | 393–409 | DIR-1 (planned) | · not started |
+| G-slab | Corollary slab | 411–421 | SLAB-1 (planned) | · not started |
+| G-flat | Lemma flat: E F(0) ≥ n, L⁴ bound, confinement | 423–437 | FLAT-1 (planned) | · not started |
+| G-S | Dichotomy (S) | 441–445 | SFAIL-1 (planned) | · not started |
+| G-fast | Lemma fast: fast balls | 447–459 | FAST-1 (planned) | · not started |
+| G-polylower | Prop polylower: q(n) ≥ c n^{1/20} under (S) | 461–487 | POLY-1 (planned) | · not started |
+| G-many | Corollary many: many record scales | 489–499 | MANY-1 (planned) | · not started |
+| G-parity | Planar parity (side-crossing) lemma | 597–599 | GATE-a (running) | ⏳ in progress |
+| G-gate | Prop gate: local change makes p a contact (aff, side, access, last) | 501–663 | GATE-b (planned), GATE-c (planned), GATE-d (planned), GATE-e (planned) | · not started |
+| G-fresh | Lemma fresh | 670–687 | FRESH-1 (planned) | · not started |
+| G-usable | Lemma usable: P(𝒳_p) ≤ exp(−c(log h)²) | 689–728 | USABLE-1 (planned) | · not started |
+| G-boundJ | Prop boundJ: J(h) ≤ C h^C under (S) | 730–786 | BOUNDJ-1 (planned), BOUNDJ-2 (planned), BOUNDJ-3 (planned) | · not started |
+| G-flatinc | E(F(a)−F(b))² ≤ C(1+|a−b|); new maxima are records | 792–796 | FINAL-1 (planned) | · not started |
+| G-little | Var F(0) = o(Q²) along new maxima; contradiction | 797–806 | FINAL-2 (planned) | · not started |
+| G-tailup | Tail upgrade to (|T−μs|/(Cs^{1/3}))^{3/2} | 808–812 | FINAL-3 (planned) | · not started |
+| G-final | Abstract main theorem; bridges to white noise and Poisson | 788–813 | FINAL-4 (planned) | · not started |
+| A-roots | Seal the four frozen roots A1–A4 | 53–71 | — | · not started |
 
 ## All landings
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 01:56 | `707621a56` | DEFS-1 |
 | 2026-12-13 01:52 | `22a76ad1d` | STRIP-1 |
 | 2026-12-13 01:47 | `f34dbd383` | STRIP-0 |
 | 2026-12-13 01:47 | `9fc5d720d` | TOP-d |
@@ -48,6 +63,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 01:56 | 3,420 | 31 |
+| 2026-12-13 01:56 | 3,420 | 31 |
+| 2026-12-13 01:56 | 3,212 | 27 |
 | 2026-12-13 01:54 | 3,212 | 27 |
 | 2026-12-13 01:52 | 3,212 | 27 |
 | 2026-12-13 01:52 | 3,212 | 27 |
@@ -75,6 +93,3 @@
 | 2026-12-13 01:28 | 1,468 | 9 |
 | 2026-12-13 01:27 | 153 | 3 |
 | 2026-12-13 01:26 | 153 | 3 |
-| 2026-12-13 01:26 | 52 | 2 |
-| 2026-12-13 01:18 | 52 | 2 |
-| 2026-12-13 01:16 | 5 | 1 |

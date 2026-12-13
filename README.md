@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 01:56 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 01:58 UTC (refreshed every few minutes).*
 
-**Progress: 2 of 26 graph nodes proved (8%) · 2 landed and awaiting audit · 2 in progress · 20 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. The node list is provisional until the blueprint lands.
+**Progress: 1 of 40 graph nodes proved (2%) · 2 landed and awaiting audit · 8 in progress · 29 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. The node list is provisional until the blueprint lands.
 
 ![progress](hq/progress.svg)
 
@@ -34,17 +34,24 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (2)
+### Workers now (8)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| EXPLORE-1b | Sol medium | codex-2 | 7 min |
-| TOPL | Sol medium | codex-2 | 8 min |
+| ARR-DEF | Sol medium | codex-2 | 1 min |
+| ARR-W | Sol medium | codex-2 | 0 min |
+| CELL-1 | Sol medium | codex-2 | 0 min |
+| CELL-ROT | Sol medium | codex-2 | 1 min |
+| GATE-a | Sol medium | codex-2 | 0 min |
+| REC-1 | Sol medium | codex-2 | 1 min |
+| SHIFT-b | Sol medium | codex-2 | 1 min |
+| TOPL | Sol medium | codex-2 | 10 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 01:56 | DEFS-1 | shared definitions from the blueprint (SquareArray, records and trial scales, vertical segments and cell deviations, shift frames and copy predicates) |
 | 01:52 | STRIP-1 | strip metric bounds, triangle inequality, V bounds, type propagation, band estimate, crude contact count |
 | 01:47 | STRIP-0 | strip metric, V, F, two sources and contacts: definitions (shared API, from STRIP-1) |
 | 01:47 | TOP-d | three-arms obstruction with unbounded arms (form used by Lemma top) |
@@ -52,7 +59,6 @@ Gaussian white noise or Poisson noise):
 | 01:33 | TOP-b | continuum three-arms lemma from the lattice one (grid sampling) |
 | 01:33 | freeze1 | Freeze A1-A4 (D-1) |
 | 01:28 | TOP-a | lattice non-planarity of K3,3 (LatticeNoThreeArms), with the FPP-Geodesics lattice Jordan theorem ported |
-| 01:27 | VAR | variance bound from the 3/2 stretched-exponential tail (Theorem A, line 70) |
 
 ### Audits
 
