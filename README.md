@@ -92,7 +92,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-13 18:26 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 18:28 UTC (refreshed every few minutes).*
 
 Three campaigns run in this repository; the planar campaign works on its own branch.
 
@@ -100,7 +100,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
 | **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 71 of 72 nodes proved · 0 conditional · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
-| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 171 of 202 packets proved (landed and audited) · 0 landed, audit pending · 11 conditional (finishing packet pending) · 14 in progress · 6 not started |
+| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 171 of 202 packets proved (landed and audited) · 0 landed, audit pending · 11 conditional (finishing packet pending) · 11 in progress · 9 not started |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -108,7 +108,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 
 Third formalization in this repository, on its own branch `planar`, merged into `main` only when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
 
-**Progress: 171 of 202 packets proved (landed and audited) · 0 landed, audit pending · 11 conditional (finishing packet pending) · 14 in progress · 6 not started · 177,254 Lean lines on `planar` (tip `e71e138`) · block architects: 30 of 14 done.**
+**Progress: 171 of 202 packets proved (landed and audited) · 0 landed, audit pending · 11 conditional (finishing packet pending) · 11 in progress · 9 not started · 177,254 Lean lines on `planar` (tip `e71e138`) · block architects: 30 of 14 done.**
 
 ![planar progress](hq/progress-planar.svg)
 
@@ -178,24 +178,21 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT3 e66f76c, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 
-### Workers now (14)
+### Workers now (11)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CF-TWIN | Sol medium | codex-2 | 21 min |
-| CJ-ASM-SIZE | Sol medium | codex-2 | 3 min |
-| CJ-BM | Sol medium | codex-2 | 11 min |
-| CJ-ITER | Sol medium | codex-2 | 10 min |
-| CJ-KAPPA | Sol medium | codex-2 | 8 min |
-| CJ-MATCH | Sol medium | codex-2 | 18 min |
-| CJ-MOVE | Sol medium | codex-2 | 7 min |
-| CJ-SMOOTH | Sol medium | codex-2 | 16 min |
-| CK-RESAMPLE | Sol medium | codex-2 | 51 min |
-| CX-HIT | Sol medium | codex-2 | 17 min |
-| CX-RESTORE | Sol medium | codex-2 | 0 min |
-| CX-SPLICE | Sol medium | codex-2 | 15 min |
-| CX-TYPA | Sol medium | codex-2 | 20 min |
-| CX-YMAIN | Sol medium | codex-2 | 19 min |
+| CJ-ASM-SIZE | Sol medium | codex-2 | 5 min |
+| CJ-BM | Sol medium | codex-2 | 13 min |
+| CJ-MATCH | Sol medium | codex-2 | 20 min |
+| CJ-MOVE | Sol medium | codex-2 | 9 min |
+| CJ-SMOOTH | Sol medium | codex-2 | 18 min |
+| CK-RESAMPLE | Sol medium | codex-2 | 53 min |
+| CX-HIT | Sol medium | codex-2 | 19 min |
+| CX-RESTORE | Sol medium | codex-2 | 2 min |
+| CX-SPLICE | Sol medium | codex-2 | 17 min |
+| CX-TYPA | Sol medium | codex-2 | 22 min |
+| CX-YMAIN | Sol medium | codex-2 | 21 min |
 
 ### Recent landings
 

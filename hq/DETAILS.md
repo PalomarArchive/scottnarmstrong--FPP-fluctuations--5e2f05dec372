@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 18:26 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 18:28 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -531,6 +531,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 18:26 | 204,810 | 1276 |
 | 2026-12-13 18:24 | 204,810 | 1276 |
 | 2026-12-13 18:24 | 204,810 | 1276 |
 | 2026-12-13 18:22 | 204,810 | 1276 |
@@ -560,7 +561,6 @@
 | 2026-12-13 17:41 | 204,810 | 1276 |
 | 2026-12-13 17:38 | 204,810 | 1276 |
 | 2026-12-13 17:36 | 204,810 | 1276 |
-| 2026-12-13 17:34 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -652,7 +652,7 @@
 | CF-GWALK | F1 | ✅ proved |
 | CF-NET | F1 | ✅ proved |
 | CF-SEPARATE | F1 | ✅ proved |
-| CF-TWIN | F1 | ⏳ in progress |
+| CF-TWIN | F1 | · not started |
 | CG-ATTAIN | G1a | ✅ proved |
 | CG-CENTER | G1a | ✅ proved |
 | CG-CENTERU | G2b | ✅ proved |
@@ -677,9 +677,9 @@
 | CJ-CRUDE | F2 | ✅ proved |
 | CJ-DEFS | F2 | ✅ proved |
 | CJ-GAUSS | F2 | · not started |
-| CJ-ITER | F2 | ⏳ in progress |
+| CJ-ITER | F2 | · not started |
 | CJ-JOIN | F2 | ✅ proved |
-| CJ-KAPPA | F2 | ⏳ in progress |
+| CJ-KAPPA | F2 | · not started |
 | CJ-LAYER | F2 | ✅ proved |
 | CJ-LOC | F2 | ✅ proved |
 | CJ-MATCH | F2 | ⏳ in progress |
