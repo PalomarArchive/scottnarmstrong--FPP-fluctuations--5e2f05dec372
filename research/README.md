@@ -1,11 +1,11 @@
 # Planar first-passage percolation research
 
-**40 drafts and 9 earlier versions.** Last receipt check 2026-12-13 at 07:14:22 UTC. Individual Bitcoin proofs have been checked for 43 of 49 PDFs.
+**41 drafts and 9 earlier versions.** Last receipt check 2026-12-13 at 07:22:03 UTC. Individual Bitcoin proofs have been checked for 43 of 50 PDFs.
 
 These are proposed proofs and working notes. Paper hashes establish version identity. A timestamp gives evidence of prior existence. Mathematical review and Lean verification are separate questions.
 
 - For the planar scalar upper bound begin with [growth.pdf](archive/20261213T021053Z/growth.pdf). The [formalization input](../paper/growth.tex) is pinned separately in [paper/SHA256SUMS](../paper/SHA256SUMS). Its copy in this archive is [growth v2](archive/20261213T021053Z/growth.tex).
-- For the square lattice begin with [intrinsic.pdf](archive/20261213T030608Z/intrinsic.pdf). The proposed scale is determined by the symmetric second difference of the shape. A two-sided quadratic estimate would give the one-third power in every direction. Establishing that estimate for all useful laws remains open. See the [separate lattice pins](../paper/lattice/SHA256SUMS) for the subset used in the formalization.
+- For the square lattice see [exchange.pdf](archive/20261213T072200Z/exchange.pdf) for a proposed proof of positive curvature and one-third fluctuations in every direction under the useful-law and exponential moment hypotheses. The key new claim is Theorem B. It still needs scrutiny along with the dependencies in the [guide](GUIDE.md). See [intrinsic.pdf](archive/20261213T030608Z/intrinsic.pdf) for the earlier estimate in terms of second differences. See the [separate lattice pins](../paper/lattice/SHA256SUMS) for the subset used in the formalization.
 - See the [reading guide](GUIDE.md) for hypotheses, dependencies, and cautions. The [machine-readable index](index.json) contains both TeX and PDF digests, receipt batches and Bitcoin headers.
 - See [Bitcoin timestamps](#bitcoin-timestamps) and [verification](#verification) below. Each row links to one archived PDF, its matching TeX file, and its individual receipt. Batch IDs give the UTC submission times in the timestamp table.
 
@@ -39,8 +39,9 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 - [layers](archive/20261213T063442Z/layers.pdf) — Uniform motion and endpoint estimates at most scales around every cut site.
 - [encounters](archive/20261213T064350Z/encounters.pdf) — A count of close approaches and a near-minimizer estimate at most scales around them.
 - [marks](archive/20261213T065129Z/marks.pdf) — Localize the two-group response and reduce it to comparison with the first common cut.
-- [channels](archive/20261213T065822Z/channels.pdf) — Prescribing crossing costs along separated curves by local changes of weights
+- [channels](archive/20261213T065822Z/channels.pdf) — Prescribing crossing costs along separated curves by local changes of weights.
 - [gates](archive/20261213T071420Z/gates.pdf) — Exact matching of arrival and continuation values near two encounters.
+- [exchange](archive/20261213T072200Z/exchange.pdf) — Proposed proof of positive curvature and all-direction one-third fluctuations for useful laws with a finite exponential moment.
 - [peano](archive/20261213T021053Z/peano.pdf) — Two-sided bounds at a point of positive quadratic expansion.
 - [support](archive/20261213T021053Z/support.pdf) — Upper bound under a quadratic lower bound on symmetric second differences.
 - [aperture](archive/20261213T021053Z/aperture.pdf) — Endpoint penalties and an upper bound under two different one-sided power estimates.
@@ -67,6 +68,7 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 | [marks v1](archive/20261213T065129Z/marks.pdf) | [TeX](archive/20261213T065129Z/marks.tex) | `de9cb1506a5e6c65eef14e7bfc5c9d7ae12f29b2e78a40fa188c2a8686fc9240` | [B16 .ots](archive/20261213T065129Z/marks.pdf.ots) | Pending |
 | [channels v1](archive/20261213T065822Z/channels.pdf) | [TeX](archive/20261213T065822Z/channels.tex) | `34d5c8f643afdf3686ae0c5759b799290d976475ff2bcd6e7b8dbf3740f0d500` | [B17 .ots](archive/20261213T065822Z/channels.pdf.ots) | Pending |
 | [gates v1](archive/20261213T071420Z/gates.pdf) | [TeX](archive/20261213T071420Z/gates.tex) | `d9fa0ffeeb2042f116716c4e9600167bdc14ebf0311bbc123a3473b3db8d59e5` | [B18 .ots](archive/20261213T071420Z/gates.pdf.ots) | Pending |
+| [exchange v1](archive/20261213T072200Z/exchange.pdf) | [TeX](archive/20261213T072200Z/exchange.tex) | `e41fab8624ef88dabd881a3e91de467c4bcd0b0d0091e9326f73d3fa4e09ab16` | [B19 .ots](archive/20261213T072200Z/exchange.pdf.ots) | Pending |
 | [peano v1](archive/20261213T021053Z/peano.pdf) | [TeX](archive/20261213T021053Z/peano.tex) | `081064efe473b7acd7857daf47eb2ee9cb923fd0e5baebeb9e160f0b48ea555b` | [B01 .ots](archive/20261213T021053Z/peano.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
 | [support v1](archive/20261213T021053Z/support.pdf) | [TeX](archive/20261213T021053Z/support.tex) | `c805b2d2e81dead613e8d9c3a7d36f1d6e3efb14b638279824bf081ca476525a` | [B01 .ots](archive/20261213T021053Z/support.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
 | [aperture v2](archive/20261213T021053Z/aperture.pdf) | [TeX](archive/20261213T021053Z/aperture.tex) | `cc8101507032873ee118c23028e86325e478a3caf4b5950e030c978d5a86095d` | [B01 .ots](archive/20261213T021053Z/aperture.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
@@ -153,6 +155,7 @@ Submissions used [OpenTimestamps](https://opentimestamps.org/). Only blinded com
 | [B16](archive/20261213T065129Z/) | 2026-12-13 06:51:29 | [0 / 3](archive/20261213T065129Z/report.json) | [List](archive/20261213T065129Z/SHA256SUMS) · [.ots](archive/20261213T065129Z/SHA256SUMS.ots) | Pending |
 | [B17](archive/20261213T065822Z/) | 2026-12-13 06:58:22 | [0 / 3](archive/20261213T065822Z/report.json) | [List](archive/20261213T065822Z/SHA256SUMS) · [.ots](archive/20261213T065822Z/SHA256SUMS.ots) | Pending |
 | [B18](archive/20261213T071420Z/) | 2026-12-13 07:14:20 | [0 / 3](archive/20261213T071420Z/report.json) | [List](archive/20261213T071420Z/SHA256SUMS) · [.ots](archive/20261213T071420Z/SHA256SUMS.ots) | Pending |
+| [B19](archive/20261213T072200Z/) | 2026-12-13 07:22:00 | [0 / 3](archive/20261213T072200Z/report.json) | [List](archive/20261213T072200Z/SHA256SUMS) · [.ots](archive/20261213T072200Z/SHA256SUMS.ots) | Pending |
 
 | Height | Block header time in UTC | Bitcoin block hash |
 |---|---|---|

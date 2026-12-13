@@ -1,0 +1,501 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false,colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Exchanging the regions where paths meet}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Exchanging the regions where paths meet}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sd}{\operatorname{sd}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\newcommand{\Bw}{\mathcal B}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\HS}{\mathsf H}
+\newcommand{\LK}{\mathsf K}
+\newcommand{\DW}{\mathsf d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cost}{\operatorname{val}}
+\newcommand{\sign}{\operatorname{sgn}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\MM}{\mathfrak m}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\AAa}{\mathcal A}
+\title{Exchanging the regions where paths meet\\in planar first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent We propose a proof of the response estimate of~\cite{resp} for useful laws with an exponential moment. It gives positive H\"older continuous curvature of the limit shape and two-sided bounds of order~$|z|^{1/3}$ for the standard deviation of passage time. The argument compares independent samples, interchanging a region where paths from two groups of starts approach one another. We give an involution for selecting the region and a weighted estimate for the exceptional cases. The proof relies on the companion research drafts, in particular on~\cite{marks,gates}. The results stated here are proposals for checking and the dependencies are essential.
+
+\section{Results and proof strategy}\label{intro}
+Take independent nonnegative weights of common law~$\nu$ on the unoriented edges of the square lattice, and let~$m_*=\inf\operatorname{supp}\nu$. Assume
+\begin{equation}\label{use}\tag{U}
+ \E e^{b_*\tau_e}<\infty\quad\text{for some }b_*>0,\qquad
+ \begin{cases}
+  \nu(\{0\})<p_c &\text{if }m_*=0,\\
+  \nu(\{m_*\})<\vec p_c &\text{if }m_*>0.
+ \end{cases}
+\end{equation}
+The thresholds are for ordinary and oriented bond percolation. Write~$T$ for passage time, $\mu$ for the time constant and $g(t)=\mu(1,t)$. 
+
+\begin{thm}\label{main}
+Assume~\eqref{use}. For some~$\gamma>0$ the time constant satisfies
+\begin{equation}\label{strong}
+ g\in C^{2,\gamma}([-1,1]),\qquad 0<c\le g''(t)\le C,\quad |t|\le1 .
+\end{equation}
+The regularity extends across the endpoints by the square symmetries. Uniformly for~$z\in\Z^2\setminus\{0\}$ and~$v\ge1$,
+\begin{align}
+ c |z|^{1/3}\le \sd T(0,z)&\le C|z|^{1/3},\label{sd}\\
+ \PP\big(|T(0,z)-\mu(z)|>C v^2 |z|^{1/3}\big)&\le e^{-v}.\label{tail}
+\end{align}
+\end{thm}
+
+In particular the variance is comparable to~$|z|^{2/3}$. The assumptions do not include an a priori curvature condition. The restriction on the mass at the minimum matters, as discussed at the end of the paper.
+
+\subsection{The response estimate}
+
+We use strict convexity and differentiability from~\cite{use}. Given~$|t|\le1$ let~$p=g'(t)$ and put, for~$s\ge1$,
+\[
+ d_t(u)=\tfrac12(g(t+u)+g(t-u))-g(t),\qquad
+ s d_t(Q_s^2/s)=Q_s>0,\qquad W_s=Q_s^2 .
+\]
+When necessary we write~$Q_s(t)$ and~$W_s(t)$.
+
+\paragraph{Scales and tilts.}
+Let~$k$ be a large integer. Set
+\begin{equation}\label{sizes}
+ n=k^{20},\qquad L=k^{19},\qquad Q=Q_n,\qquad W=W_n,
+ \qquad d=\lfloor W_L\rfloor .
+\end{equation}
+The displacement of a group of starts will be~$d$. Fix~$0<\zeta<1/100$ and take
+\begin{equation}\label{length}
+ N=mL,\qquad M=\lceil n^{1+\zeta}/L\rceil,\qquad M\le m<2M.
+\end{equation}
+We will use the tilt window
+\begin{equation}\label{window}
+ q=p+x/Q,\qquad 0\le \iota x\le1,\qquad
+ \iota=\begin{cases}-1 & p\ge0,\\1 & p<0.\end{cases}
+\end{equation}
+Strict convexity and the inward choice for~$x$ give a unique~$t_q\in[-1,1]$ with~$g'(t_q)=q$ for all large~$n$, also for the diagonals.
+
+\paragraph{Strip profile.}
+In a vertical strip of integer length~$s$ omit the vertical edges on its two faces, and let~$d_s(y,z)$ be the minimum cost from height~$y$ on its initial face to height~$z$ on the other. The argument list distinguishes the distance from the earlier second difference. Set
+\[
+ F_{s,q}(y)=\min_z\{d_s(y,z)-q(z-y)\}.
+\]
+Unless indicated otherwise face heights are integers. To form a layered profile~$F$ at length~$N$, use~$m$ independent such strips of length~$L$ and take
+\begin{equation}\label{layer}
+ F(y)=\min_{y_0=y,\,y_1,\dots,y_m}
+ \ \sum_{i=0}^{m-1}\big(d_L^{(i)}(y_i,y_{i+1})-q(y_{i+1}-y_i)\big).
+\end{equation}
+The path may backtrack in each strip. It crosses the joining columns exactly once. Both profiles are stationary under integer translations of their argument.
+
+\paragraph{Initial data.}
+Fix an exponent $a>0$. Take nonempty sets $I_A,I_B$ of integers in $[-n^aW,n^aW]$ with
+\begin{equation}\label{gap}
+ \min I_B-\max I_A\ge n^{-a}W.
+\end{equation}
+Take any real functions~$f_A,f_B$ on these sets. Put
+\begin{align*}
+ U_A&=\min_{y\in I_A}\{f_A(y)+F(y)\},
+ &U_B&=\min_{y\in I_B}\{f_B(y)+F(y)\},\\
+ U_A^d&=\min_{y\in I_A}\{f_A(y)+F(y-d)\},
+ &\Delta&=U_A-U_B .
+\end{align*}
+For a real lag~$c$ define
+\[
+ V_0(c)=\E\min(U_A,U_B+c),\qquad V_d(c)=\E\min(U_A^d,U_B+c).
+\]
+Expectations here are at fixed length~$N$. Define
+\begin{equation}\label{resp}
+ \mathcal R(\phi)=\frac1d\int_\R \phi(c/Q)\big(V_0(c)-V_d(c)\big)\diff c
+\end{equation}
+for real functions~$\phi$ with $|\phi|\le1$ and $\Lip(\phi)\le1$. Absolute convergence is checked in~\cite[Section~2]{resp}.
+
+\begin{thm}\label{response}
+Assume~\eqref{use}. There are~$\zeta,a,\theta>0$ with~$\zeta<1/100$ and numbers~$\kappa_{n,t}$ such that
+\begin{equation}\tag{R}\label{R}
+ \left|\mathcal R(\phi)-\kappa_{n,t}\E\phi(\Delta/Q)\right|\le C n^{-\theta}
+\end{equation}
+for all the data, lag tests, lengths and tilts above.
+\end{thm}
+
+By~\cite[Theorem~A]{resp}, Theorem~\ref{response} implies Theorem~\ref{main}. In particular we need the \emph{same} $\kappa_{n,t}$ for all tilts and all prices on this range. The displacement is always computed at~$t$.
+
+\paragraph{Strategy.}
+The paper~\cite{marks} supplies two local quantities. One records the contribution of a layer to the response. The other records where two selected paths first join. It suffices to compare one quantity in one sample with the other in an independent sample, using their product as a weight. We will exchange the environments around the two locations, with the following requirements.
+\begin{enumerate}
+\item The exchange must preserve the law, swap both quantities and change~$\Delta/Q$ by at most a negative power of~$n$.
+\item The weight on pairs where an exchange fails is bounded by a negative power of~$n$.
+\end{enumerate}
+For the first requirement we test nested regions from the outside inward. We define a success test using only exterior information and an invariant condition on the smaller region. For the second, we use the changes of~\cite{gates} to pass from a failure to a success with exactly the same weight. These changes have bounded density cost. We count the opportunities before the first success with a geometric weight. The changes used to count failures are separate from the law-preserving exchange.
+
+\section{Comparison to be proved}\label{marks}
+
+We specify the inputs from earlier papers. Choose the fixed small~$h_0>0$ of~\cite[Section~2]{marks} and put~$\zeta=h_0/100$, $0<a<\zeta/100$. We can assume~$\min f_A=\min f_B=0$ by translating the lag and the test. Use sites and radii
+\begin{align}
+ \OO&=\{o=(iL,jd): n^{1-h_0/16}\le iL<N/2,\quad |jd|\le n^3/2\},\label{sites}\\
+ \RR_*&=\{r=2^l L:n^{1-h_0/4}\le r\le n^{1-h_0/8}\},\label{rr}
+\end{align}
+with integer indices. We use physical cost units in this paper unless explicitly scaled.
+
+For each~$o$ take~$X_o,X_o^{\rm abs},Y_o,\Lambda_o$ defined in~\cite[Section~2]{marks}. These are functions of the product edge weights including the independent secondary and auxiliary fields. To recall the definitions,~$Y_o$ indicates a first common cut at~$i+1$ for the lexicographically selected paths, with the lower class path at a height in~$[jd,(j+1)d)$ at cut~$i$. The variable~$X_o$ is the signed integral in~\cite[(2.3)]{marks} of a filtered difference of minima with a displacement at the adjacent cuts, and~$X_o^{\rm abs}$ uses the absolute value inside this integral. Only their properties below are used. In particular
+\begin{equation}\label{control}
+ |X_o|+Y_o\le \Lambda_o=X_o^{\rm abs}+Y_o\le C(\log n)^C,\qquad
+ \sum_{o\in\OO}\E\Lambda_o\le C_\epsilon n^\epsilon
+ \quad\text{for every }\epsilon>0
+\end{equation}
+by~\cite[Theorem~A]{marks} and the deterministic bound there.
+
+Take two independent samples of these problems. Use bars for the second, a reference with~$q=p$, $m=M$, two singletons~$0,\lfloor W\rfloor$ of price zero. The first can have any of the data above. In sums over~$o,\bar o$ use the site sets of the respective samples. Use
+\begin{equation}\label{measure}
+ \MM(F)=\sum_{o,\bar o}\E[\Lambda_o\bar\Lambda_{\bar o} F(o,\bar o,\text{samples})],
+ \qquad \MM(1)\le C_\epsilon n^\epsilon
+\end{equation}
+for nonnegative functions, using~\eqref{control} at half the indicated exponent. We write~$\MM(E)$ also for the measure of an event. By~\cite[(7.2)]{marks} it suffices to prove
+\begin{equation}\label{goal}
+ \left|\sum_{o,\bar o}\E\left[\phi(\Delta/Q)
+       \big(X_o\bar Y_{\bar o}-Y_o\bar X_{\bar o}\big)\right]\right|
+       \le C n^{-\theta}
+\end{equation}
+for some~$\theta>0$. Indeed one uses~$\kappa_{n,t}=\sum_{\bar o}\E\bar X_{\bar o}$ in~\eqref{R}. Theorem~A of that paper represents~$\RR(\phi)$ and~$\E\phi(\Delta/Q)$ by the sums with~$X_o$ and~$Y_o$ respectively, with negative power errors that remain of this type when multiplied by the bounds~\eqref{control}.
+
+
+\subsection{Local data and matching}\label{match}
+
+Fix a site pair, identify the two origins by integer translation, and let
+\[
+ u=(v_1-o_1)/r,\qquad y=P(v-o)/W_r,\qquad P(v)=v_2-tv_1
+\]
+in each sample, using its own origin. All the remaining definitions can depend on the pair. Use the layer copies and reduced costs of~\cite[Section~1]{gates}. In particular the linear form subtracted on each ordinary edge in its direction of travel is~$g(t)v_1+p P(v)$ on a displacement~$v$. The initial prices are~$f_J(y_0)+(q-p)y_0$ and the common terminal price is~$-(q-p)y_m$, using physical heights. These changes of convention leave the difference~$\Delta$ of the two minima unchanged. We write~$D^J,H$ for the arrival and continuation arrays with those prices, including their secondary coordinates. Use~$M_J$ for the ordinary reduced minimum for class~$J$.
+
+The walks to be tested are all ordinary walks and the options of~\cite[Section~1]{gates}, for both classes, of priced value at most
+\begin{equation}\label{walk}
+ M_J+4 b_L,\qquad b_L=(\log n)^{B_0}Q_L
+\end{equation}
+with the fixed exponent of~\cite{marks}. Options allow a jump of~$-d$ at cut~$i+1$ or the modification of layer~$i$ for any cutoff of the cell with an optional jump of~$-d$ at cut~$i$. No label restrictions are imposed. The modified layer uses the same auxiliary field throughout each cell. The displacement itself has zero cost.
+
+For constants~$D>4$, $0<b<1/4$ and dyadic~$0<h<1/16$, put
+\[
+ \CC_r=\{|u|\le1,\ |y|\le D\},\qquad
+ \HH_r=\{|u|\le h,\ |y|\le D\},\qquad
+ \WW_\pm=\{u=\pm h,\ |y|\le b\}.
+\]
+Use midpoints for membership of edges. Say a problem pair within a sample is \emph{confined} if every walk in~\eqref{walk} uses both windows at the cuts and stays in~$|y|<D/2$ between them. Say two sets of exterior arrays \emph{match} if on~$\WW_-$ each of the arrivals~$D^J$ is the same up to an additive constant in each cost coordinate and on~$\WW_+$ the continuations~$H$ are the same in this sense. Constants can differ between the three arrays.
+
+We will use the following conclusion of~\cite[Proposition~7.1]{marks}. When two samples are confined, their exterior arrays match, and all their edge data agree in~$\HH_r$, their quantities
+\begin{equation}\label{vector}
+ (X_o,X_o^{\rm abs},Y_o,\Lambda_o)
+\end{equation}
+are identical at the two sites. Indeed the layers between the windows agree on the restricted walks, including the modified options since~$d/W_r=o(1)$ and the origins differ by a multiple of~$d$ in height. This use of that proposition includes the case of two samples with the same exterior problem data. All uniqueness statements about selected walks hold almost surely in each fixed arrangement below by continuous secondary costs. We use only finitely many swaps and assignments for each fixed problem.
+
+\paragraph{Two kinds of changes.}
+Let~$\sigma_r$ interchange all edge variables in~$\CC_r$ between the samples. This is a fixed permutation preserving product law and its own inverse. The four assignments~$(e,f)$ with~$e,f\in\{1,2\}$ refer to sample~$e$ with data from~$f$ in~$\CC_r$. A swap interchanges the second indices. In contrast let~$T_r$ denote a random change using the uniform list in~\cite[Theorem~A]{gates}. It only affects primary coordinates of the two samples in~$|y|<D-1$ on the four time intervals
+\begin{equation}\label{four}
+ [-2,-1],\ [-1,-1/2],\ [1/2,1],\ [1,2].
+\end{equation}
+In particular it acts outside~$\HH_r$. Its randomization is independent of the inputs. For any event~$B$ in the two samples,
+\begin{equation}\label{dens}
+ \PP(T_r\in B)\le C_T\PP(B)
+\end{equation}
+under product law, writing~$T_r$ for the output. This follows by averaging the bounded density statements for the fixed list members. The constants for these constructions are set below.
+
+\section{Simultaneous energy tests}\label{energy}
+
+To preserve an earlier decision under a later swap we use bounds even for arrangements which may never be used by the rule. Extend both samples to independent layers beyond their outside cuts. Write~$I$ for a time interval of whole layers in the list of~\cite[Section~3]{layers} with physical distances
+\[
+ [0,L],\ [L,2L],\ [2L,4L],\dots
+\]
+from the center on either side, covering distances through~$4 n^{1.01}$. The identifications of the two samples always preserve these intervals. Let~$s_I$ be its length, $d(s,r)=\max(s/r,r/s)$, distinguishing this function from the displacement~$d$. Take the variables~$Z_I$ and exponent~$\lambda>0$ of~\cite[(2.1)]{gates}. Each variable uses only its interval. On an ordinary product input in this interval,
+\begin{equation}\label{tailZ}
+ \PP(Z_I>z)\le C\exp(-c z^\alpha)\qquad(z\ge1)
+\end{equation}
+for fixed~$\alpha>0$, by~\cite[Section~2]{layers}. The constants are uniform in the locations.
+
+For each~$r\in\RR_*$ and interval~$I$, let~$E(I,r)$ be the following test. For both samples, after applying any subset of the swaps~$\sigma_l$ with~$l\in\RR_*$ and~$l\le r$, require
+\begin{equation}\label{energyI}
+ Z_I\le Z d(s_I,r)^\lambda .
+\end{equation}
+Include the empty subset. For the single layer from the central cut to the next, impose this also on every modified version used in~\eqref{walk}, computed in each such arrangement. Write~$E_r=\bigcap_I E(I,r)$ and split it as
+\begin{equation}\label{split}
+ E_r=A_r\cap B_r
+\end{equation}
+where~$A_r$ uses the intervals in~$|u|\le h$ and~$B_r$ the others. The boundaries~$\pm h$ are endpoints of intervals on the list for all large~$n$. The test~$A_r$ on these time intervals uses all heights. It is invariant under every indicated swap since the swaps commute and have order two, and the set of arrangements is closed under toggling any one of them.
+
+\begin{lemma}\label{freqZ}
+For every~$\delta,P_0>0$ there is~$Z$ such that with probability at least~$1-C n^{-P_0}$ every pair of sites in~\eqref{sites} passes~$E_r$ on at least a fraction~$1-\delta$ of~\eqref{rr}. The choice of~$Z$ is independent of the fixed transverse bound~$D$.
+\end{lemma}
+
+\begin{proof}
+Fix a pair. For a given~$I,r$ there are at most~$C(1+r/s_I)$ distinct arrangements restricted to~$I$. For intervals at distances~$[s_I,2s_I]$ only dyadic radii at least~$s_I$ can matter, and the same count holds for the two intervals at distances~$[0,L]$. Thus the number of subsets of the relevant radii has the stated bound. Each fixed arrangement has product law. For the moment omit the modified layer tests and put
+\[
+ U_I=\sup_{r\in\RR_*}d(s_I,r)^{-\lambda/2}
+      \max_{\text{arrangements for }r,\ \text{both samples}} Z_I .
+\]
+By~\eqref{tailZ} and the count just made this variable has a uniform stretched exponential tail. Indeed the sum of~$C(1+r/s_I)\exp(-c z^\alpha d(s_I,r)^{\lambda\alpha/2})$ over the dyadic radii is bounded by~$C'\exp(-c' z^\alpha)$ for~$z\ge1$. The~$U_I$ for different~$I$ are independent.
+
+Each~$I$ can cause at most
+\[
+ V_I=\one_{\{U_I>Z\}}\big(2+4\lambda^{-1}\log_2(U_I/Z)\big)
+\]
+failures, since any failure requires~$U_I>Z d(s_I,r)^{\lambda/2}$. For any fixed~$a_1>0$, $\E e^{a_1 V_I}\to1$ uniformly as~$Z\to\infty$. There are at most~$C\log n$ intervals and at least~$c(h_0)\log n$ radii. Apply the exponential moment bound to the sum, choosing~$a_1$ large first and then~$Z$. This gives an arbitrarily high negative power at one pair and hence the indicated estimate by a polynomial union.
+
+For~$s_I=L$ the threshold in~\eqref{energyI} is at least~$n^{\lambda(1/20-h_0/4)}$. The number of modifications, arrangements and sites under consideration is polynomial, and each modified version in a fixed arrangement has product law. The extra failures are thus excluded with overwhelming probability by~\eqref{tailZ}. No tail constant used the value of~$D$.
+\end{proof}
+
+
+\subsection{Choice of constants and typical pairs}\label{constants}
+
+We fix a small exceptional fraction, say~$\delta=1/200$, using smaller fractions for intersections of tests when needed. Take~$P_0$ large enough that an event of probability~$C n^{-P_0}$ has~$\MM$ measure at most~$C n^{-2}$ if imposed for all site pairs simultaneously. This is possible by~\eqref{sites} and the deterministic bound in~\eqref{control}. Choose~$Z$ by Lemma~\ref{freqZ}. With~$Z$ fixed take~$R,D_0,D$ of~\cite[Theorem~A]{gates}. Use~\cite[Theorem~B]{marks} for test (a) of~\cite[Section~2]{gates}, obtaining~$\xi$. This uses time parameter~4, confinement~$D_0$ and band length~$1/16$ in~\cite[Section~1]{enc}. Next choose~$b$ by the theorem of~\cite{gates}, and use the theorem of~\cite{marks} for the diameter test (b) at~$b/10$, obtaining~$\xi'$. Take~$h$ sufficiently small as in~\cite{gates}. We may decrease it further in the next lemma, using the construction there at this smaller value. Finally choose the input test failure parameter~$\eta$ of~\cite{gates} as small as needed below. This fixes the law of~$T_r$ and a lower bound~$p_*>0$ for its stated conditional success probability.
+
+\begin{lemma}\label{typical}
+There is a set~$\UU$ of sample and site pairs with
+\begin{equation}\label{good}
+ \MM(\UU^c)\le C n^{-c_1}
+\end{equation}
+for some~$c_1>0$, with the following properties.
+\begin{enumerate}
+\item On~$\UU$, both original samples are confined at \emph{every} radius where~$E_r$ passes.
+\item On~$\UU$, at a fraction at least~$1-4\delta$ of all radii,~$E_r$ passes and all hypotheses and extra input tests of~\cite[Theorem~A]{gates} hold in the original sample pair.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We restrict to pairs of positive weight in~\eqref{measure}. By the two applications of~\cite[Theorem~B]{marks}, the existence of the two approaching walks and tests (a),(b) hold in each sample with an arbitrarily small fixed exceptional fraction of radii, after discarding a negative power of the expected single-sample weight. We take their combined exceptional fraction in the two samples at most~$\delta$. We can also require the second item of that theorem, including for all options in~\eqref{walk}. Independence and~\eqref{control}, with a sufficiently small exponent, turn the discarded single-sample weights into a negative power in~\eqref{measure}. Use the overwhelming probability estimates of~\cite[Lemma~3.2]{gates}, including the stated variant for visits near the center, and~\cite[Lemma~3.1]{marks}. These require only the input~\eqref{energyI} for the ordinary samples at the radius in question in addition to the events of overwhelming probability.
+
+We check the first assertion. In the original samples the second item of~\cite[Theorem~B]{marks} places all walks under consideration within~$n^{-h_0/2}$ in scaled transverse coordinates of the center at its cut. The ordinary walks have slack at most~$4 b_L=o(Q_r)$. At every passing radius the global estimates with~$R=1$ of~\cite[Section~2]{gates} give bounded motion from this visit, uniformly for those walks. An optional walk can be repaired into an ordinary walk of slack at most a fixed polylogarithmic multiple of~$Q_L$, retaining the height just before any displacement at the central cut, by~\cite[Lemma~3.1]{marks}. The repaired walk has the same exterior portions. The single changed layer has transverse motion bounded by a polylogarithmic multiple of~$W_L$, hence~$o(W_r)$, on these events. Consequently the original walks have heights at most
+\[
+ n^{-h_0/2}+C(2h+L/r)^\alpha+o(1)
+\]
+in absolute value throughout~$|u|\le h$, for constants depending on~$Z$ and the law. This is less than~$b$ on choosing~$h$ sufficiently small. This proof uses neither of the tests (a),(b) at the radius in question.
+
+Lemma~\ref{freqZ} excludes a further fraction~$\delta$ of radii with the stated exception. For the input tests on~\eqref{four}, separate the dyadic exponents into even and odd. For each fixed pair, tests within a parity use disjoint intervals of layers, so are independent. If the total exceptional fraction exceeds~$\delta$, one parity has at least~$\delta|\RR_*|/2$ failures. The probability is at most~$2\cdot 2^{|\RR_*|}\eta^{\delta|\RR_*|/2}$. Choose~$\eta$ sufficiently small for the union over all pairs with the required exponent~$P_0$. This proves both properties with room in the indicated fraction.
+\end{proof}
+
+\section{The success test}\label{success}
+
+For the fixed pair of locations let~$\FF_r$ be the sigma field of all edge data outside the two holes~$\HH_r$, including the two samples at the same times as the holes but at heights outside them. It includes the data needed for all exterior arrays of Section~\ref{match}. Let~$J_r$ be the following event for the actual pair.
+\begin{enumerate}
+\item All four assignments~$(e,f)$ are confined.
+\item The exterior arrays match for the two assignments with each fixed second index~$f$.
+\item At each fixed first index~$e$, the values of~$\Delta$ for the two choices of~$f$ differ by at most~$4 Q_r$.
+\end{enumerate}
+Define
+\begin{equation}\label{G}
+ G_r^0=\left\{\PP(A_r\cap J_r^c\mid\FF_r)=0\right\},
+ \qquad G_r=A_r\cap G_r^0 .
+\end{equation}
+Thus~$G_r^0$ is an exterior test. One can perform the conditional integration against fresh independent variables in the holes. Only almost sure statements under this conditional law are needed. All tests are measurable, since paths are finite and countable and comparisons between values, including the secondary ones, can be made with infima over countable sets. In particular~$G_r$ implies~$J_r$ up to a null set. The tests of~\cite{gates} with arbitrary admissible completions are used to verify a conditional probability equality, avoiding any measurability requirement on a universal quantification over completions.
+
+\begin{lemma}\label{decision}
+Up to null sets,~$G_r$ is invariant under~$\sigma_r$. It is invariant also under~$\sigma_l$ for~$l\in\RR_*$ and~$l\le h r$. On~$G_r$, applying~$\sigma_r$ interchanges the two vectors in~\eqref{vector}, preserves their product weight and changes~$\Delta$ of the first sample by at most~$4 Q_r$.
+\end{lemma}
+
+\begin{proof}
+The event~$J_r$ is invariant under~$\sigma_r$ because the assignments are just permuted within each first index by the same permutation of the second indices. The inner condition~$A_r$ is invariant by construction, and~$\sigma_r$ maps the exterior sigma field to itself. This proves invariance of the conditional test and hence of~$G_r$. For a smaller swap as specified, the exterior data are unchanged since~$W_l\le W_r$, and~$A_r$ is again invariant. On~$J_r$ the agreement of all data in~$\HH_r$ for the two assignments with the same second index gives the vector equality by Section~\ref{match}. The last assertion follows directly from the third condition of~$J_r$.
+\end{proof}
+
+It follows already that testing a fixed list of sufficiently separated radii in decreasing order, swapping at the first~$G_r$ and doing nothing if there is none, gives a law-preserving involution. Indeed the event of first success at a given member is invariant under its own swap. We must still bound the weight of the last case.
+
+\section{Opportunities for a first success}\label{opport}
+
+We define another test~$L_r$ to count the places where the change~$T_r$ can produce a success. The test must have two features. Its value for an earlier radius should be preserved by a later change, and its use at the current radius should preserve the original product weight in~\eqref{measure} when producing a success. Both are needed to count without loss depending on the number of earlier radii.
+
+
+Choose a positive integer~$B$ sufficiently large, in particular~$2^{1-B}\le h$. This choice is after fixing all parameters above. For~$r\in\RR_*$ let~$P_r$ require that
+\begin{equation}\label{guard}
+ E(I,s)\quad\text{holds for all }s\in\RR_*,\ s\ge2^B r,
+ \quad I\text{ one of the four intervals in \eqref{four} at }r.
+\end{equation}
+These four intervals are exact members of the list used in Section~\ref{energy}. In particular~$P_r$ depends only on their data. We require this test before and after the change. It concerns only the part of the earlier inner conditions that the change can affect.
+
+\begin{lemma}\label{protect}
+Given any~$\eta_1>0$, for sufficiently large fixed~$B$ the following two tests pass jointly with probability at least~$1-\eta_1$ for any fixed site pair and~$r$:
+\begin{equation}\label{safe}
+ P_r,\qquad
+ \PP_T(P_r\text{ fails after }T_r)\le p_*/2 .
+\end{equation}
+Here~$\PP_T$ uses only the fresh randomness, conditional on the input. These tests are functions only of the four intervals at~$r$.
+\end{lemma}
+
+\begin{proof}
+For these intervals~$s_I\in\{r/2,r\}>L$ for large~$n$. A failure of~\eqref{guard} implies~$U_I>Z 2^{B\lambda/2}$ for at least one of them, in the notation of Lemma~\ref{freqZ}. Its probability tends to zero uniformly as~$B$ grows. By~\eqref{dens} the mean conditional probability of a failure after the change is at most~$C_T\PP(P_r^c)$. Use Markov's inequality. All variables in~\eqref{safe} are computed within the stated intervals, including the restricted arrangements needed for~$E(I,s)$.
+\end{proof}
+
+Define an event on the input and the fresh randomness by requiring
+\begin{enumerate}
+\item[(a)] after~$T_r$ the tests~$G_r^0$ and~$P_r$ hold,
+\item[(b)] in each individual sample the exterior arrays after~$T_r$ match its exterior arrays before the change.
+\end{enumerate}
+Denote the event by~$K_r$. Its conditional probability~$\PP_T(K_r)$ is~$\FF_r$-measurable. Indeed the action of~$T_r$ depends on data in~\eqref{four} only, and the exterior arrays at the two cuts use no layers strictly between them. Put
+\begin{equation}\label{op}
+ L_r=A_r\cap B_r\cap P_r\cap\{\PP_T(K_r)\ge p_*/2\}.
+\end{equation}
+All parts of this test except~$A_r$ depend only on~$\FF_r$. We do not include the existence of the two original approaching walks in this test.
+
+\begin{prop}\label{many}
+Increasing~$B$ if necessary, there is~$c_2>0$ such that
+\begin{equation}\label{manyop}
+ \MM\big(\#\{r\in\RR_*: L_r\}<0.9|\RR_*|\big)\le C n^{-c_2}.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Take~$\eta_1$ small enough to apply the independent parity argument of Lemma~\ref{typical} to~\eqref{safe}, with exceptional fraction~$\delta$ and the same polynomial union. Choose~$B$ by Lemma~\ref{protect}. This step does not enlarge any parameter of~$T_r$. It suffices to check~$L_r$ at a radius satisfying item~2 of Lemma~\ref{typical} and~\eqref{safe}.
+
+Theorem~A of~\cite{gates} applies. The original and crossed energy hypotheses there follow from~$E_r$ by the empty subset and the subset consisting of~$r$. With probability at least~$p_*$ the changed pair has both of the properties (i),(ii) in Section~1 of that paper for every admissible completion. In particular the arrays in each original assignment after the change match those before it. This is condition (b) in~$K_r$. Any configuration of the two holes satisfying~$A_r$ after the change is admissible for the energy tests, by those same two subsets. For almost every such completion the required minima and selections exist. To make this last point precise, for the four assignments, failure of attainment or of the almost sure uniqueness requirements has probability zero under product law, since each assignment uses product data. The conditional probability of such a failure given the exterior is zero for almost every exterior. The same exceptional exteriors are null after~$T_r$ by~\eqref{dens}. We may discard null inputs throughout the argument.
+
+Consequently on the indicated successful changes, confinement holds for the four assignments and the two arrays with a common second index match by comparison to the same original arrays. The drop estimate~\cite[(1.5)]{gates} bounds the change in each~$\Delta$ across assignments of the same first index by~$4 Q_r$. These conclusions imply~$G_r^0$ for the changed pair, since they give~$J_r$ for almost every completion with~$A_r$. By~\eqref{safe} at most~$p_*/2$ of the probability can be lost when requiring~$P_r$ afterwards as well. This proves~\eqref{op} at every such radius. The allowed fractions sum to less than~$0.1$, proving~\eqref{manyop}.
+\end{proof}
+
+\begin{prop}\label{preserve}
+On~$\UU\cap L_r$, conditional on the input, with probability at least~$p_*/2$ the change~$T_r$ has the following consequences, up to null sets.
+\begin{enumerate}
+\item $G_r$ holds after the change.
+\item The two vectors~\eqref{vector} in the original assignments are individually preserved.
+\item For every~$s\in\RR_*$ with~$s\ge 2^B r$, both~$L_s$ and~$G_s$ have their original truth values.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Use~$K_r$. The change does not touch the intervals of~$A_r$, so the first conclusion follows from~$G_r^0$ and~\eqref{G}. By~\eqref{dens}, the implication of~$J_r$ by~$G_r$ holds almost surely after the change. Thus the original assignments after it are confined. They were confined before the change by~$\UU$ and~$E_r$. The fields in the holes have not changed. The matching in (b) of~$K_r$ and Section~\ref{match} give the second assertion.
+
+For the third, the changes are in the two holes~$\HH_s$ by the choice of~$B$ and monotonicity of~$W_r$. They leave the full exterior~$\FF_s$ unchanged. Each interval test in~$A_s$ is either untouched, or has its interval among the four in~\eqref{four} at~$r$. Indeed these are disjoint members of the same list of time intervals. In the latter case the test was true and remains true by~$P_r$ before and after the change. This preserves even a negative decision of~$A_s$, so proves the claim by~\eqref{G} and~\eqref{op}. In particular no condition on the original approaching paths at radius~$s$ is needed here.
+\end{proof}
+
+
+\section{Counting before the first success}\label{count}
+
+Consider any fixed list~$r_1>\dots>r_J$ from~$\RR_*$ with consecutive ratios at least~$2^B$. Let~$j_*$ be the first~$j$ with~$G_{r_j}$, or~$J+1$ for none. Write
+\[
+ a_j=\sum_{i<j}\one_{L_{r_i}},\qquad T=a_{j_*}.
+\]
+In this section~$T$ without arguments is a count. The following holds uniformly in the chosen list.
+
+\begin{lemma}\label{exponential}
+There exists~$w>1$ such that
+\begin{equation}\label{exp}
+ \MM(w^T)\le 2\MM(1)+C n^{-c_1/2}
+\end{equation}
+where~$c_1$ is from~\eqref{good}.
+\end{lemma}
+
+\begin{proof}
+For each~$j$ the changes in Proposition~\ref{preserve} give
+\begin{equation}\label{charge}
+ \MM\big(\one_\UU\one_{\{j_*>j\}}\one_{L_{r_j}} w^{a_j}\big)
+ \le (2C_T/p_*)\MM\big(\one_{\{j_*=j\}}w^{a_j}\big).
+\end{equation}
+Indeed, for each fixed site pair, on the event on the left the conditional probability of producing first success at~$j$ with the same~$a_j$ and the same product weight is at least~$p_*/2$. Take the conditional expectation of the right-hand integrand, including the product weight, on the output of~$T_{r_j}$. Its unconditional expectation is bounded by the density bound~\eqref{dens}. Sum over pairs to obtain~\eqref{charge}. No preservation of~$\UU$ by the change is required.
+
+Summing on the left gives~$\MM(\one_\UU(w^T-1))/(w-1)$. The events on the right are disjoint, and there~$a_j=T$. Hence
+\[
+ \MM(w^T)\le\MM(1)+(w-1)(2C_T/p_*)\MM(w^T)+w^J\MM(\UU^c).
+\]
+Choose~$w$ close enough to one that the coefficient of~$\MM(w^T)$ on the right is at most~$1/2$ and~$w^{|\RR_*|}\le n^{c_1/2}$. The latter is possible since~$|\RR_*|\le C\log n$. Use~\eqref{good} and absorb to prove~\eqref{exp}.
+\end{proof}
+
+\paragraph{Sampling a separated list.}
+The allowed spacing~$B$ may be very large compared with the reciprocal of the exceptional fraction in~\eqref{manyop}. To avoid any dependence of that fraction on the final spacing, divide the full decreasing sequence~$\RR_*$ into successive blocks of~$2B$ radii, ignoring the last incomplete block. Draw one of the first~$B$ entries uniformly and independently in each block. This list is independent of the two samples. It has the required spacing, and its length~$J$ satisfies~$J\ge c_B\log n$ for large~$n$. Denote averaging over the list by~$\E_*$. For any fixed sample and site pair outside the event in~\eqref{manyop}, the expected number of failed~$L$ tests on the list is at most
+\[
+ 0.1|\RR_*|/B\le J/4
+\]
+for large~$n$. The choices in distinct blocks are independent, with no equality of success probabilities required. The probability of at least~$J/2$ failures is at most~$C e^{-cJ}$ by the elementary exponential bound for sums of independent indicators. Therefore
+\[
+ \E_*\MM\big(a_{J+1}< J/2\big)
+       \le C n^{-c_2}+ C e^{-cJ}\MM(1).
+\]
+On~$\{j_*=J+1,\ a_{J+1}\ge J/2\}$ we have~$T\ge J/2$. Apply Lemma~\ref{exponential} for each list. We obtain
+\begin{equation}\label{nosuccess}
+ \E_*\MM(j_*=J+1)\le C n^{-c_3}
+\end{equation}
+for some~$c_3>0$, using~\eqref{measure} with an exponent sufficiently small compared with~$c_B\log w$ and~$c_B c$. This deduction uses the subpower bound for every positive exponent, since neither the spacing nor~$w-1$ needs to have a useful numerical size.
+
+\section{Cancellation and the fluctuation bound}\label{conclude}
+
+\begin{proof}[Proof of Theorem~\ref{response}]
+Fix a sampled list for now. For each fixed pair of sites separately, use the law-preserving involution of Lemma~\ref{decision} on~$\{j_*\le J\}$. With
+\[
+ Z_{o,\bar o}=X_o\bar Y_{\bar o}-Y_o\bar X_{\bar o}
+\]
+we have~$|Z_{o,\bar o}|\le\Lambda_o\bar\Lambda_{\bar o}$. The involution reverses its sign and preserves this bound exactly. Denote by~$\Delta'$ the value of the first sample's difference after the involution. Since~$| \Delta'-\Delta|\le4 Q_{r_{j_*}}$ on the success event, the expectation on that event equals
+\begin{align*}
+ &\E\big[\one_{\{j_*\le J\}} Z_{o,\bar o}\phi(\Delta/Q)\big]\\
+ &\hspace{12mm}
+ =\tfrac12\E\big[\one_{\{j_*\le J\}}Z_{o,\bar o}
+                 \big(\phi(\Delta/Q)-\phi(\Delta'/Q)\big)\big].
+\end{align*}
+By~\cite[(2.1)]{layers} and~\eqref{rr},
+\[
+ Q_r/Q\le C (r/n)^{1/10}\le C n^{-h_0/80}.
+\]
+Using the Lipschitz bound, summing the estimates over site pairs and bounding the remaining terms by their absolute weights gives
+\[
+ \left|\sum_{o,\bar o}\E\left[Z_{o,\bar o}\phi(\Delta/Q)\right]\right|
+ \le C n^{-h_0/80}\MM(1)+\MM(j_*=J+1).
+\]
+The left side does not depend on the sampled list. Average the right side, and use~\eqref{nosuccess} and~\eqref{measure}. This proves~\eqref{goal}, hence~\eqref{R} by Section~\ref{marks}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Theorem~\ref{response} gives the hypothesis of~\cite[Theorem~A]{resp} for the full range of prices and tilts there. That theorem gives~\eqref{strong}--\eqref{tail}. To recall the last implication, positive bounded second derivative gives~$d_t(v)\asymp v^2$ for uniformly small~$v$. The scale equation then reads~$Q_s\asymp Q_s^4/s$, since~$Q_s^2/s$ tends uniformly to zero by the scale estimates. Thus~$Q_s\asymp s^{1/3}$ and the two-sided intrinsic estimates of~\cite{int} give the asserted fluctuation bounds.
+\end{proof}
+
+\paragraph{Scope and dependencies.}
+The argument addresses the magnitude of the fluctuations. It does not identify their rescaled limiting law. The proof of~\eqref{R} here uses the representation and geometric restrictions from~\cite{marks}, the conditional change from~\cite{gates} and the geometric estimates of~\cite{layers}. These rely in turn on the encounter estimates of~\cite{enc} and the earlier papers. The implication of~\eqref{R} for the shape uses the comparison with Brownian motion of~\cite{prof,resp}. In particular the statements of the two theorems depend on the validity of that entire chain.
+
+
+\subsection{A different order for a flat edge}
+
+Without the second restriction of~\eqref{use} there are nonconstant laws with positive minimum and bounded variance along a ray. Take weights~$1,2$ with probabilities~$\pi,1-\pi$ for~$\vec p_c<\pi<1$. The positive diagonal lies in the interior of the oriented percolation cone, where the shape has a flat edge. The known interior variance estimate, recalled in~\cite[(1.11)]{zhang}, gives
+\[
+ \sup_{j\ge1}\operatorname{Var} T(0,(j,j))<\infty .
+\]
+Rounding the distance on the diagonal by a bounded amount does not affect the bound, by bounded weights and the triangle inequality. The variance is also bounded below by~$\pi^4(1-\pi)^4$. Indeed condition on all edges except the four incident to the origin. Setting all four to two instead of all four to one increases the cost of every simple path from the origin to a different site by exactly one. The conditional variance formula using two independent copies gives the assertion. Thus in this example the order is exactly constant. The argument of the present paper makes no assertion at equality in the threshold in~\eqref{use}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{use} \emph{Shape regularity for useful laws in planar first-passage percolation}, companion research draft.
+\bibitem{int} \emph{The fluctuation scale from a single second difference in planar first-passage percolation}, companion research draft.
+\bibitem{prof} \emph{Tilted profiles and curvature in planar first-passage percolation}, companion research draft.
+\bibitem{resp} \emph{Changing a gap between starts in planar first-passage percolation}, companion research draft.
+\bibitem{layers} \emph{Passage costs across layers in planar first-passage percolation}, companion research draft.
+\bibitem{enc} \emph{Competing paths at many scales in planar first-passage percolation}, companion research draft.
+\bibitem{marks} \emph{A comparison at the first common cut in planar first-passage percolation}, companion research draft.
+\bibitem{gates} \emph{Matching arrival values around two encounters in planar first-passage percolation}, companion research draft.
+\bibitem{zhang} Y.~Zhang, \emph{Shape fluctuations are different in different directions}, Ann.\ Probab.\ \textbf{36} (2008), 331--362, \href{https://arxiv.org/abs/math/0512537}{arXiv:math/0512537}.
+\end{thebibliography}
+\end{document}

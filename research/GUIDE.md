@@ -2,6 +2,12 @@
 
 The [catalogue](README.md) links to the full papers and source files. These are working manuscripts with proposed proofs. This guide distinguishes the models and the most important dependencies for proof checking. No assertion here certifies an independent review or a completed Lean proof.
 
+## The current lattice claim
+
+[Exchange v1](archive/20261213T072200Z/exchange.pdf) is a proposed proof for checking. It assumes the useful-law condition below and a finite exponential moment. It claims that $g(t)=\mu(1,t)$ has a positive Hölder continuous second derivative and that the standard deviation of $T(0,z)$ has order $|z|^{1/3}$ uniformly. The key claim is Theorem B on the response to moving a group of starts. [Response](archive/20261213T055914Z/response.tex) supplies the implication from that estimate to the curvature and fluctuation bounds. The proof also depends on the earlier regularity, competition and intersection drafts. The full chain needs review.
+
+The scope of the law assumption is significant. For example, take weights 1 and 2, with mass at 1 strictly between the oriented threshold and one. The diagonal is inside a flat edge. The known upper estimate [recalled by Zhang, (1.11)](https://arxiv.org/pdf/math/0512537#page=5) and an elementary lower bound in Exchange §7.1 give order-one standard deviation there. The proposed argument leaves out equality at the oriented threshold.
+
 ## Planar isotropic scalar metric
 
 The starting point is [Armstrong and Bou-Rabee, Assumption A](https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf) in dimension two. The density is bounded above and bounded away from zero. It is local in Gaussian white noise or Poisson noise and equivariant under translations and rotations.
@@ -40,7 +46,7 @@ Intrinsic proposes standard deviation comparable to $Q$ uniformly on the slope c
 Two later drafts describe separate ways to continue.
 
 - [Microscopic](archive/20261213T040629Z/microscopic.tex) uses first hits and conditions on the entire edge past through the column. For a fixed bulk fraction of the columns, the sum of the probabilities of an exact height match is proposed to be comparable to $Q^2$. A mean collision bound of order $1/Q$ would give the desired upper bound.
-- [Profiles](archive/20261213T042020Z/profiles.tex) gives a proposed square-root increment estimate for tilted strips and a sufficient Brownian approximation criterion. A common diffusion parameter on the local tilt window is essential in that argument. The approximation is an open step.
+- [Profiles](archive/20261213T042020Z/profiles.tex) gives a proposed square-root increment estimate for tilted strips and a sufficient Brownian approximation criterion. A common diffusion parameter on the local tilt window is essential in that argument. The later drafts pursue a related estimate for an expected minimum.
 
 Other files concern Poisson point models and a directed Gaussian action. Their assumptions on motion, independence or rotation differ from those of the square lattice. Check the model before transferring any theorem.
 
@@ -58,7 +64,7 @@ Other files concern Poisson point models and a directed Gaussian action. Their a
 
 ## Changing the gap
 
-[Response v1](archive/20261213T055914Z/response.tex) introduces condition (R) on the expected minimum over two groups of starts with arbitrary initial costs. Proposition 2.1 gives a sum over layers with an explicit terminal error. Assuming (R), Proposition 4.2 replaces individual gaps by independent Gaussian increments. This suffices for the variational formula of Profiles and leads to $C^{2,\gamma}$ shape regularity with positive curvature and two-sided $n^{1/3}$ bounds. Theorem A is conditional. This draft leaves (R) open.
+[Response v1](archive/20261213T055914Z/response.tex) introduces condition (R) on the expected minimum over two groups of starts with arbitrary initial costs. Proposition 2.1 gives a sum over layers with an explicit terminal error. Assuming (R), Proposition 4.2 replaces individual gaps by independent Gaussian increments. This suffices for the variational formula of Profiles and leads to $C^{2,\gamma}$ shape regularity with positive curvature and two-sided $n^{1/3}$ bounds. Theorem A is conditional. Exchange v1 addresses (R).
 
 ## Counting possible approaches
 
@@ -74,7 +80,7 @@ Other files concern Poisson point models and a directed Gaussian action. Their a
 
 ## The response and the first common cut
 
-[Marks v1](archive/20261213T065129Z/marks.tex) compares two quantities associated to a layer and a transverse interval. One records the contribution to the change in expected minimum. The other records the first common cut of two selected paths. Theorem A gives the representation and total mass bounds, and Theorem B isolates the near minimizers that must be considered. Proposition 7.1 gives exact equality under stated matching conditions on the arrival and continuation values. Estimate (7.2) is still needed in this draft to deduce (R) of Response.
+[Marks v1](archive/20261213T065129Z/marks.tex) compares two quantities associated to a layer and a transverse interval. One records the contribution to the change in expected minimum. The other records the first common cut of two selected paths. Theorem A gives the representation and total mass bounds, and Theorem B isolates the near minimizers that must be considered. Proposition 7.1 gives exact equality under stated matching conditions on the arrival and continuation values. Estimate (7.2) is the target of Exchange v1.
 
 ## Prescribed crossing costs
 
@@ -83,3 +89,7 @@ Other files concern Poisson point models and a directed Gaussian action. Their a
 ## Matching the arrival values
 
 [Gates v1](archive/20261213T071420Z/gates.tex) gives a way to make the two assignments of a central region agree in the sense required by Marks. The hypotheses include the original intersection and diameter tests at this radius. The change has bounded density and the conclusion persists under completions of the smaller region satisfying explicit bounds. Equation (6.4) compares a competitor to a walk in the original sample providing the inside region. The proof of exact agreement uses shared edges in two unchanged bands. This addresses one radius.
+
+## Selecting the radius and exchanging the two samples
+
+[Exchange v1](archive/20261213T072200Z/exchange.tex) proposes a proof of (7.2) of Marks. The law-preserving swap is selected by the first success test in Section 4. The randomized changes in Gates are used only to estimate the weight of an unsuccessful search. Proposition 5.3 checks that these changes preserve both the local quantities and all earlier decisions. Lemma 6.1 counts opportunities before the first success. Section 7 then uses the sign change under the swap. These steps and the dependencies need detailed proof checks.
