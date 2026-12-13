@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 11:27 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 11:28 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -74,9 +74,9 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| FINW-04 | Sol medium | codex-2 | 1 min |
-| FINW-05 | Sol medium | codex-2 | 0 min |
-| audit-AUD-73 | Opus | claude-13 | 0 min |
+| FINW-04 | Sol medium | codex-2 | 2 min |
+| FINW-05 | Sol medium | codex-2 | 1 min |
+| audit-AUD-73 | Opus | claude-13 | 1 min |
 
 ### Recent landings
 
