@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Comparator.PoissonVariance.Challenge",
+  "solution_module": "Comparator.PoissonVariance.Solution",
+  "theorem_names": ["FPPFluctuationsChallenge.variance_passageTime_le_rpow_of_isPoissonProcess"],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

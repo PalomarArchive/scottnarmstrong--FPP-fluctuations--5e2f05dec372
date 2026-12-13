@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Comparator.LatticeL4a.Challenge",
+  "solution_module": "Comparator.LatticeL4a.Solution",
+  "theorem_names": [
+    "FPPFluctuationsChallenge.evariance_passageTime_asymp_of_secondDiff_of_atom_lt_half"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

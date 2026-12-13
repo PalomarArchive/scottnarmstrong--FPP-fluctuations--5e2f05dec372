@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Comparator.PlanarP1.Challenge",
+  "solution_module": "Comparator.PlanarP1.Solution",
+  "theorem_names": [
+    "FPPFluctuationsChallenge.evariance_and_mean_passageTime_oneThird_of_useful"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
