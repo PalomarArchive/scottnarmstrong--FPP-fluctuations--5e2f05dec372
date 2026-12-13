@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 03:07 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 03:09 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -22,9 +22,9 @@
 | G-amp | slow / holder / amp at points; k-step moment | 213–227 | CELL-2b (landed), EPS-POS (landed) | 🟦 landed, audit pending |
 | G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (landed), CELL-3b (landed), CELL-4 (landed), EPS-POS (landed) | 🟦 landed, audit pending |
 | G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (landed), TUBE-F (landed), EPS-POS (landed) | 🟦 landed, audit pending |
-| G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-0 (landed), RATIO-EXT (planned), ARR-A (landed), ARR-B (planned), ARR-C (landed), ARR-E (landed), ARR-H (planned), ARR-LA (running), ARR-1 (running), ARR-2 (running), ARR-3 (planned), ARR-4 (running), ARR-L (planned) | ⏳ in progress |
+| G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-0 (landed), RATIO-EXT (planned), ARR-A (landed), ARR-B (landed), ARR-C (landed), ARR-E (landed), ARR-LA (running), ARR-1 (planned), ARR-2 (running), ARR-3 (planned), ARR-4 (running), ARR-L (planned) | ⏳ in progress |
 | G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1a (running), NEG-1b (planned) | ⏳ in progress |
-| G-ratio | Prop ratio: (t/s)^ρ ≤ R(t)/R(s) ≤ C(t/s)^{7/10} | 316–354 | RATIO-1a (planned), RATIO-1b (running), RATIO-2a (planned), RATIO-1c (planned) | ⏳ in progress |
+| G-ratio | Prop ratio: (t/s)^ρ ≤ R(t)/R(s) ≤ C(t/s)^{7/10} | 316–354 | RATIO-1a (planned), RATIO-1b (running), RATIO-2a (landed), RATIO-1c (planned) | ⏳ in progress |
 | G-exp | Lemma exp: moment and tail at finite lengths | 360–379 | EXP-1 (landed), EXP-2 (planned) | ⏳ in progress |
 | G-shape | Lemma shape | 385–391 | SHAPE-1 (landed) | 🟦 landed, audit pending |
 | G-direction | Lemma direction: cone condition | 393–409 | DIR-1 (landed), DIR-F (landed) | 🟦 landed, audit pending |
@@ -32,7 +32,7 @@
 | G-flat | Lemma flat: E F(0) ≥ n, L⁴ bound, confinement | 423–437 | FLAT-0 (landed), FLAT-1 (running) | ⏳ in progress |
 | G-S | Dichotomy (S) | 441–445 | SLAB-1b (planned) | · not started |
 | G-fast | Lemma fast: fast balls | 447–459 | FAST-1 (landed) | 🟦 landed, audit pending |
-| G-polylower | Prop polylower: q(n) ≥ c n^{1/20} under (S) | 461–487 | POLY-1 (running) | ⏳ in progress |
+| G-polylower | Prop polylower: q(n) ≥ c n^{1/20} under (S) | 461–487 | POLY-1 (planned) | · not started |
 | G-many | Corollary many: many record scales | 489–499 | MANY-1 (landed), MANY-2 (planned) | ⏳ in progress |
 | G-parity | Planar parity (side-crossing) lemma | 597–599 | GATE-a (landed) | ✅ proved |
 | G-gate | Prop gate: local change makes p a contact (aff, side, access, last) | 501–663 | GATE-0d (landed), GATE-0 (landed), GATE-b (landed), GATE-c (landed), GATE-d1 (landed), GATE-d2 (landed), GATE-d2F (landed), GATE-e (landed), GATE-F (landed) | 🟦 landed, audit pending |
@@ -49,6 +49,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 03:09 | `6dacf81ed` | RATIO-2a |
+| 2026-12-13 03:08 | `dabfb2750` | ARR-B |
 | 2026-12-13 03:05 | `4c88bfc2a` | ARR-A |
 | 2026-12-13 03:04 | `5e396958f` | ARR-C |
 | 2026-12-13 03:03 | `b4edd69c4` | GATE-F |
@@ -107,6 +109,11 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 03:09 | 25,462 | 174 |
+| 2026-12-13 03:08 | 25,462 | 174 |
+| 2026-12-13 03:08 | 25,163 | 173 |
+| 2026-12-13 03:08 | 25,163 | 173 |
+| 2026-12-13 03:07 | 24,884 | 171 |
 | 2026-12-13 03:05 | 24,884 | 171 |
 | 2026-12-13 03:05 | 24,884 | 171 |
 | 2026-12-13 03:04 | 24,884 | 171 |
@@ -132,8 +139,3 @@
 | 2026-12-13 02:56 | 22,005 | 154 |
 | 2026-12-13 02:56 | 21,233 | 149 |
 | 2026-12-13 02:56 | 21,233 | 149 |
-| 2026-12-13 02:55 | 20,490 | 145 |
-| 2026-12-13 02:55 | 20,490 | 145 |
-| 2026-12-13 02:55 | 20,490 | 145 |
-| 2026-12-13 02:53 | 20,235 | 143 |
-| 2026-12-13 02:53 | 20,235 | 143 |
