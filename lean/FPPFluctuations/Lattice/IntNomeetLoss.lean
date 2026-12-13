@@ -255,10 +255,11 @@ private theorem int_nomeet_integral_window_le {q δ B : ℝ} (hq : 0 < q) (hδ :
 /-- Integrated endpoint loss with the domain finiteness and integrability theorem
 supplied as the conditional packet input. -/
 theorem int_nomeet_integrated_loss_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
     (h_int_nomeet_minima_integrable :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
         (n : ℕ+) (t γ h ξ M : ℝ) (m : ℕ) (I J Y : Set ℝ)
@@ -276,7 +277,7 @@ theorem int_nomeet_integrated_loss_of_inputs
           Integrable (fun ω => (V c ω).toReal) P)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (n : ℕ+) (t γ h ξ M δ : ℝ) (m : ℕ) (I J Y : Set ℝ)

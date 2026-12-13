@@ -47,7 +47,8 @@ theorem int_zero_soft_samples_converge
         (intZeroSoftSample μ ⟨n j, hnpos j⟩ (t j) γ ξ M true I Y hneI hneY (hq j) ω,
          intZeroSoftSample μ ⟨n j, hnpos j⟩ (t j) γ ξ M false J Y hneJ hneY (hq j) ω))) ∧
       Tendsto Vdisc atTop (𝓝 V) := by
-  exact int_zero_soft_samples_converge_of_inputs @int_cell_deficit F hexp hatom P hP μ hμ n t hn ht
+  exact int_zero_soft_samples_converge_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @int_cell_deficit F hexp hatom P hP μ hμ n t hn ht
     hq K hK hcmp L Ldisc hmap hlim γ hγ hsupport M ξ hM hξ hξ' hnpos hcutoff I J Y hI hJ hY hneI
     hneJ hneY
 

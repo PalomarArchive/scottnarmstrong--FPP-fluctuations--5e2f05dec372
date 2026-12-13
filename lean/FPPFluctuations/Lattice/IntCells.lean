@@ -4,6 +4,7 @@ public import FPPFluctuations.Lattice.IntCells.Strip
 public import FPPFluctuations.Lattice.IntCoordinates
 public import FPPFluctuations.Lattice.ScScale.Defs
 public import CurvatureVariance.Statements.TimeConstant.IsTimeConstant
+public import CurvatureVariance.Statements.Weights.AssumptionW
 import FPPFluctuations.Lattice.IntCells.Far
 import FPPFluctuations.Lattice.IntCells.NearCell
 import FPPFluctuations.Lattice.IntCells.NearSum
@@ -24,10 +25,19 @@ open scoped NNReal ENNReal Topology
 /-- The uniform free-cell deficit of `intrinsic.tex`, lines 238–260, given the intrinsic
 pair and cap estimates. -/
 theorem int_cell_deficit_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_strictConvex : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F)
     (h_int_free_connect :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
         ∀ K : ℝ, 1 ≤ K → ∃ C θ : ℝ, 0 < C ∧ 0 < θ ∧ θ ≤ 1 / 32 ∧
@@ -45,7 +55,7 @@ theorem int_cell_deficit_of_inputs
     (h_int_pair_tail :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
         ∀ K : ℝ, 1 ≤ K → ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 1 →
@@ -58,7 +68,7 @@ theorem int_cell_deficit_of_inputs
                 m * slopeCost μ ((j : ℝ) / m)|} ≤ ENNReal.ofReal (Real.exp (-v)))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∀ K H : ℝ, 1 ≤ K → 0 < H → ∃ c A b θ : ℝ, 0 < c ∧ 0 < A ∧ 0 < b ∧ 0 < θ ∧
@@ -82,9 +92,9 @@ theorem int_cell_deficit_of_inputs
   obtain ⟨A₁, β₁, L, hA₁, hβ₁, hL, hnear⟩ := intCell_near_sum P B C hB hC
   obtain ⟨k, hk, hlow⟩ := intCell_scale_lower μ K hK
   obtain ⟨c₂, A₂, β₂, ε, N₂, hc₂, hA₂, hβ₂, hε, _, hfar⟩ :=
-    intCell_far_tail F hexp hatom P hP μ hμ H (1 / 4) k hH (by norm_num) hk
+    intCell_far_tail (Adm := Adm) h_strictConvex h_assumptionW F hexp hatom P hP μ hμ H (1 / 4) k hH (by norm_num) hk
   obtain ⟨N₃, _, hupper⟩ :=
-    intCell_scale_upper μ (strictConvex_timeConstant_of_atom_lt_half F hexp hatom P hP μ hμ)
+    intCell_scale_upper μ (h_strictConvex F hexp hatom P hP μ hμ)
       K ε hK hε
   obtain ⟨N₄, _, hmesh⟩ := intCell_scale_mesh_threshold k θ hk hθ
   obtain ⟨N, hN⟩ := exists_nat_ge (max N₂ (max N₃ N₄))

@@ -9,6 +9,7 @@ import FPPFluctuations.Lattice.IntPinSwitch
 import FPPFluctuations.Lattice.PowEndpoint.Finishing
 import FPPFluctuations.Lattice.PowFluc.Finishing
 import FPPFluctuations.Lattice.ScRegular.Finishing
+import FPPFluctuations.Lattice.ThmD
 
 /-! The displaced-pin switch estimate from the common-endpoint and scale bounds. -/
 
@@ -42,7 +43,9 @@ theorem int_pin_switch_lag_mass
           intPinSmallEvent μ N (t j) p lam (H j) 0 a
         (volume.prod P) {s : ℝ × Config 1 | s ∈ intNomeetLagWitness C E ∧
           ¬ PowSwitch N (4 * m : ℝ) s.2 C.I₁ C.I₂ C.G₁ C.G₂ C.F s.1} ≤ ENNReal.ofReal ε := by
-  exact int_pin_switch_lag_mass_of_inputs @pow_common_endpoint_of_atom_lt_half
+  exact int_pin_switch_lag_mass_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @strictConvex_timeConstant_of_atom_lt_half @assumptionW_of_atom_lt_half
+    @pow_common_endpoint_of_atom_lt_half
     @pow_scaleR_le_rpow_of_atom_lt_half @secondDiff_le_rpow_of_atom_lt_half
     @slopeCost_deriv_holder_of_atom_lt_half F hexp hatom P hP μ hμ
 

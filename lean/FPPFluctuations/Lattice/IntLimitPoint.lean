@@ -14,9 +14,15 @@ open CurvatureVariance Filter MeasureTheory ProbabilityTheory Set
 open scoped NNReal ENNReal Topology
 
 theorem int_limit_point_integrable_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_strictConvex : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
     (h_int_pair_tail : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2)
+      (_hatom : Adm F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∀ K : ℝ, 1 ≤ K → ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 1 →
@@ -29,7 +35,7 @@ theorem int_limit_point_integrable_of_inputs
               m * slopeCost μ ((j : ℝ) / m)|} ≤ ENNReal.ofReal (Real.exp (-v)))
     (h_int_strip_compare_on_window : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2)
+      (_hatom : Adm F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
       (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop) (_ht : ∀ j, |t j| ≤ 1)
@@ -48,7 +54,7 @@ theorem int_limit_point_integrable_of_inputs
             stripTime (a j) b ω (vtx (a j) u) (vtx b v)}) atTop (𝓝 0))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop) (ht : ∀ j, |t j| ≤ 1)
@@ -69,7 +75,7 @@ theorem int_limit_point_integrable_of_inputs
       (∀ᵐ E ∂(L h : Measure intEpiSpace), ∃ z : ℝ, intEpiCost E 0 y = (z : EReal)) ∧
         Integrable (fun E => (intEpiCost E 0 y).toReal) (L h : Measure intEpiSpace) := by
   obtain ⟨C, hC, htail⟩ :=
-    int_limit_point_upper_tail_of_inputs h_int_pair_tail h_int_strip_compare_on_window
+    int_limit_point_upper_tail_of_inputs (Adm := Adm) h_strictConvex h_int_pair_tail h_int_strip_compare_on_window
       F hexp hatom P hP μ hμ n t hn ht hq K hK hcmp L Ldisc hmap hlim
   intro y hy h
   have hh : (h.1 : ℝ) = 1 := by norm_num [h]

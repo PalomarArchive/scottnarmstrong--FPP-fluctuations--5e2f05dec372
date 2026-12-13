@@ -7,6 +7,7 @@ public import FPPFluctuations.Lattice.Convex.Defs
 public import FPPFluctuations.Lattice.IntCoordinates.Frame
 public import CurvatureVariance.Statements.TimeConstant.IsTimeConstant
 public import CurvatureVariance.Statements.Weights.IsIIDWeights
+public import CurvatureVariance.Statements.Weights.AssumptionW
 import FPPFluctuations.Lattice.IntCuts.Walks
 import FPPFluctuations.Lattice.IntCuts.Counting
 import FPPFluctuations.Lattice.IntCuts.Scales
@@ -35,10 +36,19 @@ open scoped NNReal ENNReal Topology BigOperators
 
 /-- At least half the pieces are eligible on an event of probability at least one half. -/
 theorem int_measure_good_cuts_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_strictConvex : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F)
     (h_int_cell_deficit :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
         ∀ K H : ℝ, 1 ≤ K → 0 < H → ∃ c A b θ : ℝ, 0 < c ∧ 0 < A ∧ 0 < b ∧ 0 < θ ∧
@@ -58,7 +68,7 @@ theorem int_measure_good_cuts_of_inputs
       ∀ (F : Measure ℝ≥0)
         [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+        (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ρ : ℝ) (_hρ : 0 < ρ)
         (_hρ' : ρ < 1 / 2),
         ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 2 → ∀ n : ℕ, 1 ≤ n → ∀ x : ℝ, 1 ≤ x →
@@ -68,12 +78,12 @@ theorem int_measure_good_cuts_of_inputs
     (h_isC1HolderOnCircle_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+        (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
         (_hε' : ε < 1 / 2), IsC1HolderOnCircle μ (1 / 2 - ε))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop) (ht : ∀ j, |t j| ≤ 1)
@@ -91,8 +101,8 @@ theorem int_measure_good_cuts_of_inputs
   let ρ : ℝ := 1 / 10
   have hρ : 0 < ρ := by norm_num [ρ]
   have hρ' : ρ < 1 / 2 := by norm_num [ρ]
-  have hS := strictConvex_timeConstant_of_atom_lt_half F hexp hatom P hP μ hμ
-  have hW := assumptionW_of_atom_lt_half F hexp hatom
+  have hS := h_strictConvex F hexp hatom P hP μ hμ
+  have hW := h_assumptionW F hexp hatom
   have hreg : IsC1HolderOnCircle μ (1 / 4) := by
     convert h_isC1HolderOnCircle_of_atom_lt_half F hexp hatom P hP μ hμ
       (1 / 4) (by norm_num) (by norm_num) using 1
@@ -261,7 +271,7 @@ theorem int_measure_good_cuts_of_inputs
   have hTb := (htime s (hs.trans (by norm_num)) m (by omega) 8 (by norm_num)).trans
     (ENNReal.ofReal_le_ofReal hex8)
   have hCb := hcompare s w Q hw hs hLow.1 hWin
-  obtain ⟨γ, _, hγ⟩ := exists_reg_measurable_geodesic_of_atom_lt_half F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP 0 y
+  obtain ⟨γ, _, hγ⟩ := exists_reg_measurable_geodesic_of_atom_lt_half F hexp ((h_assumptionW F hexp hatom).2) P hP 0 y
   refine ⟨hw, intCut_measure_half_of_cover P hTb (hXb.trans hδ) hCb hSb ?_⟩
   filter_upwards [hfinite, hγ] with ω hfin hγ
   rw [Set.mem_union, or_iff_not_imp_right]

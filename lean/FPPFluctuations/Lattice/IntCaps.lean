@@ -28,10 +28,16 @@ open scoped NNReal ENNReal Topology BigOperators
 
 /-- The intrinsic cap estimate conditional on the published intrinsic pair tail. -/
 theorem int_free_connect_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_strictConvex : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
     (h_int_pair_tail :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
         ∀ K : ℝ, 1 ≤ K → ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 1 →
@@ -45,7 +51,7 @@ theorem int_free_connect_of_inputs
                 m * slopeCost μ ((j : ℝ) / m)|} ≤ ENNReal.ofReal (Real.exp (-v)))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∀ K : ℝ, 1 ≤ K → ∃ C θ : ℝ, 0 < C ∧ 0 < θ ∧ θ ≤ 1 / 32 ∧
@@ -70,7 +76,7 @@ theorem int_free_connect_of_inputs
     (show 0 < 2 * D by positivity)
   obtain ⟨C, hC, hsum⟩ := scCell_sum_thresholds hρ hL
   have hC₀ := zero_lt_one.trans_le hC
-  have hS := strictConvex_timeConstant_of_atom_lt_half F hexp hatom P hP μ hμ
+  have hS := h_strictConvex F hexp hatom P hP μ hμ
   obtain ⟨s₀, _, hwidth⟩ := envelopeB_le_mul_sqrt μ hS hρ hρ' (inv_pos.mpr hK₀)
   let θ : ℝ := 1 / 32
   have hθ : 0 < θ := by norm_num [θ]

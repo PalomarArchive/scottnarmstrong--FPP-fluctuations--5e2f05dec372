@@ -5,6 +5,7 @@ public import FPPFluctuations.Lattice.ScScale.Defs
 import FPPFluctuations.Lattice.IntNomeetScale
 import FPPFluctuations.Lattice.ScRegular.Finishing
 import FPPFluctuations.Lattice.PowFluc.Finishing
+import FPPFluctuations.Lattice.ThmD
 
 /-! Unconditional exports for INT-NOMEET-SCALE. -/
 
@@ -25,7 +26,8 @@ theorem int_nomeet_scale_bounds_of_atom_lt_half
       ∀ n : ℕ+, ∀ t : ℝ, |t| ≤ 1 →
         c * ((n : ℕ) : ℝ) ^ (1 / 6 : ℝ) ≤ scaleR μ (n : ℕ) t ∧
         scaleR μ (n : ℕ) t ≤ C * ((n : ℕ) : ℝ) ^ (1 / 2 - ξ) := by
-  exact int_nomeet_scale_bounds_of_atom_lt_half_of_inputs @secondDiff_le_rpow_of_atom_lt_half
+  exact int_nomeet_scale_bounds_of_atom_lt_half_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @secondDiff_le_rpow_of_atom_lt_half
     @pow_scaleB_le_rpow_of_atom_lt_half F hexp hatom P hP μ hμ
 
 theorem int_nomeet_ordered_offers_of_atom_lt_half
@@ -45,7 +47,8 @@ theorem int_nomeet_ordered_offers_of_atom_lt_half
         |p - deriv (slopeCost μ) t| ≤ η ∧
         (∀ i j : ℤ, |(K.F i + p * i) - (K.F j + p * j)| ≤ η * |(i : ℝ) - j|) ∧
         PowOrderedOffers μ κ K.I₁ K.I₂ K.G₁ K.G₂ K.F := by
-  exact int_nomeet_ordered_offers_of_atom_lt_half_of_inputs @secondDiff_le_rpow_of_atom_lt_half
+  exact int_nomeet_ordered_offers_of_atom_lt_half_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @strictConvex_timeConstant_of_atom_lt_half @secondDiff_le_rpow_of_atom_lt_half
     @slopeCost_deriv_holder_of_atom_lt_half F hexp hatom P hP μ hμ
 
 end FPPLattice

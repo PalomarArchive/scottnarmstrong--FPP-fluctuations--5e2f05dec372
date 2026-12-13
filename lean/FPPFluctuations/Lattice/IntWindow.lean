@@ -4,6 +4,7 @@ public import FPPFluctuations.Lattice.IntLocalEvent
 public import FPPFluctuations.Lattice.IntCoordinates
 public import FPPFluctuations.Lattice.ScScale.Defs
 public import CurvatureVariance.Statements.TimeConstant.IsTimeConstant
+public import CurvatureVariance.Statements.Weights.AssumptionW
 import FPPFluctuations.Lattice.IntCells.Localization
 import FPPFluctuations.Lattice.StripCompare
 import FPPFluctuations.Lattice.Classical.Paths
@@ -446,10 +447,19 @@ private theorem intWindow_eventually_log_bound {h : ℚ} (hh : 0 < h) {n : ℕ �
 
 /-- A central cheap crossing yields a uniform chance of a windowed link at rounded endpoints. -/
 theorem int_measure_windowed_cheap_crossing_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_strictConvex : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F)
     (h_int_cell_deficit :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2)
+      (_hatom : Adm F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∀ K H : ℝ, 1 ≤ K → 0 < H → ∃ c A b θ : ℝ, 0 < c ∧ 0 < A ∧ 0 < b ∧ 0 < θ ∧
@@ -468,12 +478,12 @@ theorem int_measure_windowed_cheap_crossing_of_inputs
     (h_isC1HolderOnCircle_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
       (_hε' : ε < 1 / 2), IsC1HolderOnCircle μ (1 / 2 - ε))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop) (ht : ∀ j, |t j| ≤ 1)
@@ -498,8 +508,8 @@ theorem int_measure_windowed_cheap_crossing_of_inputs
     simpa only [show (1 : ℝ) / 2 - 1 / 4 = 1 / 4 by norm_num] using
       h_isC1HolderOnCircle_of_atom_lt_half F hexp hatom P hP μ hμ (1 / 4) (by norm_num) (by norm_num)
   obtain ⟨C, hC, hstrip⟩ := measure_stripTime_gt_passageTime_add_le_of_isC1HolderOnCircle
-    F (assumptionW_of_atom_lt_half F hexp hatom) P hP μ hμ
-    (strictConvex_timeConstant_of_atom_lt_half F hexp hatom P hP μ hμ)
+    F (h_assumptionW F hexp hatom) P hP μ hμ
+    (h_strictConvex F hexp hatom P hP μ hμ)
     (by norm_num) (by norm_num) hC1 2 (by norm_num)
   obtain ⟨Cp, _, hpstrip⟩ := hstrip 1
   obtain ⟨D, d, hD, hd, hwalk⟩ := measure_walkCost_gt_le F hexp

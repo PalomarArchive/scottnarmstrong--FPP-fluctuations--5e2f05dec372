@@ -48,7 +48,8 @@ theorem int_support_point_connection
         let u := vtx a i
         let v := vtx (a + m) (i + round ((m : ℝ) * t j + (y - x) * w))
         ENNReal.ofReal p ≤ P {ω | intFreeCost μ (t j) b q (hq j) ω u v ≤ z + ε} := by
-  exact int_support_point_connection_of_inputs @int_free_connect @int_limit_epi_symmetries
+  exact int_support_point_connection_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @int_free_connect @int_limit_epi_symmetries
     @int_tendsto_translated_strip_law F hexp hatom P hP μ hμ n t hn ht hq K hK hcmp L Ldisc hmap
     hlim h E hE x y z hreach ε hε
 

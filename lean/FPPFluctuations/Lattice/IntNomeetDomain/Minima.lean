@@ -193,9 +193,13 @@ private theorem int_nomeet_min_integrable {Ω : Type*} [MeasurableSpace Ω]
     rfl
 
 theorem int_nomeet_minima_integrable
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (n : ℕ+) (t γ h ξ M : ℝ) (m : ℕ) (I J Y : Set ℝ)
@@ -229,7 +233,7 @@ theorem int_nomeet_minima_integrable
     exact Finset.mem_Icc.mpr ⟨neg_nonpos.mpr hA, hA⟩
   have hI (r : ℕ) : (H r).I₂ = (H r).I₁ := rfl
   have hFam := int_nomeet_famMin_integrable_of_affine F
-    (assumptionW_of_atom_lt_half F hexp hatom) P hP μ hμ hN
+    (h_assumptionW F hexp hatom) P hP μ hμ hN
   have hK (r : ℕ) :
       (∀ᵐ ω ∂P, (((H r).U ω c).toReal : EReal) = (H r).U ω c) ∧
       Integrable (fun ω => ((H r).U ω c).toReal) P := by

@@ -9,6 +9,7 @@ public import Mathlib.Probability.Moments.Variance
 import FPPFluctuations.Lattice.IntMain
 import FPPFluctuations.Lattice.ScMain.Finishing
 import FPPFluctuations.Lattice.ScRegular.Finishing
+import FPPFluctuations.Lattice.ThmD
 
 /-! Unconditional exports for INT-MAIN-ASSEMBLY. -/
 
@@ -44,7 +45,8 @@ theorem int_passageTime_scaleR_bounds_of_envelope_comparison_of_negative_deviati
       ENNReal.ofReal c ≤
         P {ω | (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) <
             n * slopeCost μ t - c * scaleR μ n t} := by
-  exact int_passageTime_scaleR_bounds_of_envelope_comparison_of_negative_deviation_of_inputs
+  exact int_passageTime_scaleR_bounds_of_envelope_comparison_of_negative_deviation_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @assumptionW_of_atom_lt_half
     @measure_abs_passageTime_round_sub_gt_le_envelopeB_of_atom_lt_half
     @secondDiff_le_rpow_of_atom_lt_half F hexp hatom P hP μ hμ hcompare hnegative
 

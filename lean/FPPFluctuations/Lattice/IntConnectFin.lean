@@ -11,6 +11,7 @@ import FPPFluctuations.Lattice.IntConnect
 import FPPFluctuations.Lattice.IntRegularFinal
 import FPPFluctuations.Lattice.ScForce.Finishing
 import FPPFluctuations.Lattice.ScRegular.Finishing
+import FPPFluctuations.Lattice.ThmD
 
 /-! Unconditional exports for INT-GROWTH. -/
 
@@ -33,7 +34,8 @@ theorem int_scaleR_growth_and_isC1HolderOnCircle
         c * (s / r) ^ (1 / 10 : ℝ) * scaleR μ r t ≤ scaleR μ s t ∧
         scaleR μ s t ≤ Real.sqrt (s / r) * scaleR μ r t ∧
         c * s ^ (1 / 4 : ℝ) ≤ scaleR μ s t := by
-  exact int_scaleR_growth_and_isC1HolderOnCircle_of_inputs
+  exact int_scaleR_growth_and_isC1HolderOnCircle_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @strictConvex_timeConstant_of_atom_lt_half
     @scaleR_mul_envelopeB_pow_three_ge_of_atom_lt_half @slopeCost_deriv_holder_of_atom_lt_half
     @int_envelope_le_scaleR F hexp hatom P hP μ hμ
 
@@ -56,7 +58,7 @@ theorem int_free_connect_at_scaleR
               C * a ^ (1 / 10 : ℝ) * v ^ 2 * q <
                 (passageTime ω (x - d) x : ℝ) - scLinear μ t b d)} ≤
             ENNReal.ofReal (C * Real.exp (-v)) := by
-  exact int_free_connect_at_scaleR_of_inputs
+  exact int_free_connect_at_scaleR_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
     @int_free_connect @int_envelope_le_scaleR F hexp hatom P hP μ hμ
 
 end FPPLattice

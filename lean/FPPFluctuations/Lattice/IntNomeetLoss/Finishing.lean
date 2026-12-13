@@ -3,6 +3,7 @@ module
 public import FPPFluctuations.Lattice.IntNomeetFrame
 import FPPFluctuations.Lattice.IntNomeetLoss
 import FPPFluctuations.Lattice.IntNomeetDomain.Minima
+import FPPFluctuations.Lattice.ThmD
 
 /-! Unconditional exports for INT-NOMEET-LOSS. -/
 
@@ -32,7 +33,9 @@ theorem int_nomeet_integrated_loss
     IntegrableOn D L ∧
       (∫ c in L, (ℓ c).toReal + D c) ≤ (∫⁻ c, ℓ c).toReal +
         12 * M * m * δ + 6 * δ * q * m * intNomeetPerturbation n := by
-  exact int_nomeet_integrated_loss_of_inputs @int_nomeet_minima_integrable F hexp hatom P hP μ hμ n
-    t γ h ξ M δ m I J Y hN hM hδ hb ℓ hℓ hfinite
+  exact int_nomeet_integrated_loss_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    (int_nomeet_minima_integrable (Adm := fun F _ => F {minWeight F} < 1 / 2)
+      @assumptionW_of_atom_lt_half)
+    F hexp hatom P hP μ hμ n t γ h ξ M δ m I J Y hN hM hδ hb ℓ hℓ hfinite
 
 end FPPLattice

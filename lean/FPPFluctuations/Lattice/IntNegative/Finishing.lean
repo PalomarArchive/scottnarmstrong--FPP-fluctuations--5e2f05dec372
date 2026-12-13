@@ -32,7 +32,7 @@ theorem int_exists_finite_cheap_durations
       ∃ η : ℝ, 0 < η ∧ ∃ n₀ : ℕ, 1 ≤ n₀ ∧
         ∀ t : ℝ, |t| ≤ 1 → ∀ n : ℕ, n₀ ≤ n →
           ∃ h ∈ H, ENNReal.ofReal η ≤ P (intCheapEvent μ n t h η) := by
-  exact int_exists_finite_cheap_durations_of_inputs
+  exact int_exists_finite_cheap_durations_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
     @int_cheap_subseq_of_envelope_le F hexp hatom P hP μ hμ hcompare
 
 theorem int_negative_deviation
@@ -44,7 +44,7 @@ theorem int_negative_deviation
     ∃ c : ℝ, 0 < c ∧ ∃ n₀ : ℕ, 1 ≤ n₀ ∧ ∀ t : ℝ, |t| ≤ 1 → ∀ n : ℕ, n₀ ≤ n →
       ENNReal.ofReal c ≤ P {ω | (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) <
         n * slopeCost μ t - c * scaleR μ n t} := by
-  exact int_negative_deviation_of_inputs
+  exact int_negative_deviation_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
     @int_envelope_le_scaleR @int_cheap_subseq_of_envelope_le
     @measure_abs_passageTime_round_sub_gt_le_envelopeB_of_atom_lt_half F hexp hatom P hP μ hμ
 

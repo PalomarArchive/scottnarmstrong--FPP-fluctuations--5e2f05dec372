@@ -10,6 +10,7 @@ public import FPPFluctuations.Lattice.IntEpiProps
 import FPPFluctuations.Lattice.IntPair.Finishing
 import FPPFluctuations.Lattice.IntStripWindow.Finishing
 import FPPFluctuations.Lattice.IntLimitPoint
+import FPPFluctuations.Lattice.ThmD
 
 /-! Unconditional exports for INT-LIMIT-POINT. -/
 
@@ -42,7 +43,8 @@ theorem int_limit_point_upper_tail
           (L h : Measure intEpiSpace)
             {E | intEpiReach E 0 d ((h.1 : ℝ) +
               C * u ^ 2 * (intTimeFactor (h.1 : ℝ) + Real.sqrt |d|))} := by
-  exact int_limit_point_upper_tail_of_inputs @int_pair_tail @int_strip_compare_on_window F hexp
+  exact int_limit_point_upper_tail_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @strictConvex_timeConstant_of_atom_lt_half @int_pair_tail @int_strip_compare_on_window F hexp
     hatom P hP μ hμ n t hn ht hq K hK hcmp L Ldisc hmap hlim
 
 theorem int_limit_point_integrable
@@ -68,7 +70,8 @@ theorem int_limit_point_integrable
       let h : {h : ℚ // 0 < h} := ⟨1, zero_lt_one⟩
       (∀ᵐ E ∂(L h : Measure intEpiSpace), ∃ z : ℝ, intEpiCost E 0 y = (z : EReal)) ∧
         Integrable (fun E => (intEpiCost E 0 y).toReal) (L h : Measure intEpiSpace) := by
-  exact int_limit_point_integrable_of_inputs @int_pair_tail @int_strip_compare_on_window F hexp
+  exact int_limit_point_integrable_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @strictConvex_timeConstant_of_atom_lt_half @int_pair_tail @int_strip_compare_on_window F hexp
     hatom P hP μ hμ n t hn ht hq K hK hcmp L Ldisc hmap hlim γ hsupport
 
 end FPPLattice

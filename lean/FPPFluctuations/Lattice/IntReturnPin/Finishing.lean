@@ -59,7 +59,8 @@ theorem int_return_pin_profile
       ∀ i a : ℤ, (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ →
         ENNReal.ofReal (0.95 : ℝ) ≤
           P {ω | Fpin i a ω ∈ Icc ((-(C₂ * r * q) : ℝ) : EReal) ((C₂ * r * q : ℝ) : EReal)} := by
-  exact int_return_pin_profile_of_inputs @int_free_connect @int_tendsto_translated_strip_law
+  exact int_return_pin_profile_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @int_free_connect @int_tendsto_translated_strip_law
     @int_strip_compare_on_window @int_return_pin_lower_tail F hexp hatom P hP μ hμ n t hn ht hq K hK
     hcmp L Ldisc hmap hlim γ v σ C r₀ hγ hσ hC hr₀ hsupport hmean
 

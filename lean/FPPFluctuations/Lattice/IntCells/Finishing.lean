@@ -7,6 +7,7 @@ public import CurvatureVariance.Statements.TimeConstant.IsTimeConstant
 import FPPFluctuations.Lattice.IntCells
 import FPPFluctuations.Lattice.IntCaps.Finishing
 import FPPFluctuations.Lattice.IntPair.Finishing
+import FPPFluctuations.Lattice.ThmD
 
 /-! Unconditional exports for INT-CELL. -/
 
@@ -36,6 +37,8 @@ theorem int_cell_deficit
           intFreeCost μ t p q hq ω x y <
             c * |intSpace t w hw y.1 (y.2 0) - intSpace t w hw a (x.2 0)| - v} ≤
           ENNReal.ofReal (A * Real.exp (-(b * v ^ θ))) := by
-  exact int_cell_deficit_of_inputs @int_free_connect @int_pair_tail F hexp hatom P hP μ hμ
+  exact int_cell_deficit_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @strictConvex_timeConstant_of_atom_lt_half @assumptionW_of_atom_lt_half @int_free_connect
+    @int_pair_tail F hexp hatom P hP μ hμ
 
 end FPPLattice
