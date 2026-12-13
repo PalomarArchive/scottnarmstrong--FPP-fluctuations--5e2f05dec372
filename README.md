@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 09:45 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 09:46 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -75,24 +75,24 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | Job | Engine | Account | Running for |
 |---|---|---|---|
 | COR-MAIN | Sol medium | codex-2 | 8 min |
-| INT-LOCAL-CAPS | Sol medium | codex-2 | 9 min |
+| INT-LOCAL-CAPS | Sol medium | codex-2 | 10 min |
 | INT-VARIANCE | Sol medium | codex-2 | 5 min |
-| P-DROP-b | Sol medium | codex-2 | 5 min |
-| POW-ALLC | Sol medium | codex-2 | 8 min |
-| POW-CONTACT | Sol medium | codex-2 | 6 min |
+| P-DROP-b | Sol medium | codex-2 | 6 min |
+| POW-ALLC | Sol medium | codex-2 | 9 min |
+| POW-CONTACT | Sol medium | codex-2 | 7 min |
 | POW-OBSTRUCT | Sol medium | codex-2 | 9 min |
-| POW-SAVE | Sol medium | codex-2 | 7 min |
+| POW-SAVE | Sol medium | codex-2 | 8 min |
 | REG-FLATMEAN | Sol medium | codex-2 | 7 min |
 | audit-AUD-47 | Opus | claude-3 | 6 min |
 | audit-AUD-48 | Opus | claude-13 | 4 min |
 | audit-AUD-50 | Opus | claude-14 | 6 min |
 | audit-AUD-51 | Opus | claude-5 | 6 min |
 | audit-AUD-52 | Opus | claude-2 | 6 min |
-| audit-AUD-53 | Opus | claude-3 | 4 min |
+| audit-AUD-53 | Opus | claude-3 | 5 min |
 | audit-AUD-54 | Opus | claude-5 | 4 min |
-| audit-AUD-55 | Opus | claude-13 | 4 min |
-| audit-AUD-56 | Opus | claude-14 | 4 min |
-| audit-AUD-57 | Opus | claude-5 | 4 min |
+| audit-AUD-55 | Opus | claude-13 | 5 min |
+| audit-AUD-56 | Opus | claude-14 | 5 min |
+| audit-AUD-57 | Opus | claude-5 | 5 min |
 | audit-AUD-58 | Opus | claude-3 | 4 min |
 
 ### Recent landings
