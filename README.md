@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 03:38 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 03:40 UTC (refreshed every few minutes).*
 
 **Progress: 27 of 40 graph nodes proved (68%) · 8 landed and awaiting audit · 1 in progress · 4 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -34,11 +34,9 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (1)
+### Workers now (0)
 
-| Job | Engine | Account | Running for |
-|---|---|---|---|
-| audit-AUD-23 | Opus | claude-14 | 4 min |
+None running.
 
 ### Recent landings
 
@@ -59,6 +57,7 @@ Gaussian white noise or Poisson noise):
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-23 | PASS | 03:40 |
 | audit-AUD-22 | PASS | 03:33 |
 | audit-AUD-19 | PASS | 03:26 |
 | audit-AUD-20 | PASS | 03:26 |
@@ -66,7 +65,6 @@ Gaussian white noise or Poisson noise):
 | audit-AUD-17 | PASS | 03:23 |
 | audit-AUD-18 | PASS | 03:22 |
 | audit-AUD-16 | PASS | 03:10 |
-| audit-AUD-15 | PASS | 03:09 |
 
 ![Lean lines](hq/lines.svg)
 
