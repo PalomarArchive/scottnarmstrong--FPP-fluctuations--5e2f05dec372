@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:16 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:18 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -463,6 +463,8 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:17 | 204,810 | 1276 |
+| 2026-12-13 16:16 | 204,810 | 1276 |
 | 2026-12-13 16:14 | 204,810 | 1276 |
 | 2026-12-13 16:12 | 204,810 | 1276 |
 | 2026-12-13 16:10 | 204,810 | 1276 |
@@ -491,8 +493,6 @@
 | 2026-12-13 15:23 | 204,810 | 1276 |
 | 2026-12-13 15:21 | 204,810 | 1276 |
 | 2026-12-13 15:19 | 204,810 | 1276 |
-| 2026-12-13 15:17 | 204,810 | 1276 |
-| 2026-12-13 15:15 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -588,7 +588,7 @@
 | CG-ATTAIN | G1a | ◐ conditional (finishing packet pending) |
 | CG-CENTER | G1a | ⏳ in progress |
 | CG-COMPACT | G1a | ⏳ in progress |
-| CG-CONTRACT | G1a | · not started |
+| CG-CONTRACT | G1a | ⏳ in progress |
 | CG-DEFS | G1a | ◐ conditional (finishing packet pending) |
 | CG-ENDS | G1a | ◐ conditional (finishing packet pending) |
 | CG-EQUAL | G1a | · not started |
@@ -612,7 +612,7 @@
 | CJ-JOIN | F2 | · not started |
 | CJ-KAPPA | F2 | · not started |
 | CJ-LAYER | F2 | ◐ conditional (finishing packet pending) |
-| CJ-LOC | F2 | ⏳ in progress |
+| CJ-LOC | F2 | · not started |
 | CJ-MATCH | F2 | · not started |
 | CJ-MOVE | F2 | · not started |
 | CJ-REPAIR | F2 | · not started |
@@ -621,7 +621,7 @@
 | CJ-TILTS | F2 | ◐ conditional (finishing packet pending) |
 | CK-CYL | G1b | · not started |
 | CK-DEFS | G1b | ✅ proved |
-| CK-EFFECT | G1b | 🟦 landed, audit pending |
+| CK-EFFECT | G1b | ✅ proved |
 | CK-LBOX | G1b | · not started |
 | CK-MAKE | G1b | · not started |
 | CK-MANY | G1b | · not started |
@@ -665,11 +665,11 @@
 | CV-RENORM | U2 | ✅ proved |
 | CV-STRICT | U2 | ✅ proved |
 | CX-CANCEL | G2b | · not started |
-| CX-COUNT | G2b | 🟦 landed, audit pending |
+| CX-COUNT | G2b | ✅ proved |
 | CX-DECIDE | G2b | ✅ proved |
 | CX-EXP | G2b | · not started |
 | CX-FREQ | G2b | · not started |
-| CX-HIT | G2b | ⏳ in progress |
+| CX-HIT | G2b | · not started |
 | CX-INVOL | G2b | ✅ proved |
 | CX-LIST | G2b | ✅ proved |
 | CX-NONE | G2b | · not started |
