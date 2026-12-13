@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 10:59 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 11:01 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@
 | L-POW-7 | improved contacts; Lemma rate, Prop allC | power.tex 669–742 | 2,500 | POW-ALLC (landed), POW-MINLAW (landed), POW-RATE (landed), POW-TUBE (landed) | ✅ proved |
 | L-POW-8 | Thm shape (A), Thm fluc (B) (= A-L7) | power.tex 743–760 | 1,000 | POW-DEDUCE (landed), POW-FLUC (landed), POW-SHAPE (landed) | 🟦 landed, audit pending |
 | L-INT-2 | coordinates; Lemma cell (connections, cell lower bounds with stretched-exponential `Z_i`, localization) | intrinsic.tex 156–262 | 3,500 | INT-CAPS (landed), INT-CELL (landed), INT-COORD (landed), INT-PAIR (landed), INT-COORD-b (landed) | ✅ proved |
-| L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), POW-ENDPOINT (landed), POW-MOVE (landed), POW-SAVE (landed), INT-SOFT (landed), INT-NOMEET-FRAME (landed), INT-NOMEET-SCALE (landed), INT-NOMEET-DOMAIN (landed), INT-NOMEET-SEPARATION (landed), INT-NOMEET-LOSS (landed), INT-NOMEET-SAVE (landed), INT-NOMEET-FINAL (landed), INT-PIN (landed), INT-STRIP-WINDOW (landed), INT-PIN-SWITCH (landed), INT-PIN-GAIN (running) | ⏳ in progress |
+| L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), POW-ENDPOINT (landed), POW-MOVE (landed), POW-SAVE (landed), INT-SOFT (landed), INT-NOMEET-FRAME (landed), INT-NOMEET-SCALE (landed), INT-NOMEET-DOMAIN (landed), INT-NOMEET-SEPARATION (landed), INT-NOMEET-LOSS (landed), INT-NOMEET-SAVE (landed), INT-NOMEET-FINAL (landed), INT-PIN (landed), INT-STRIP-WINDOW (landed), INT-PIN-SWITCH (landed), INT-PIN-GAIN (landed) | ◐ conditional (finishing packet pending) |
 | L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | INT-EPI (landed), INT-EPIPROPS (landed), INT-LAWS (landed), INT-LIMIT-LOGIC (landed), INT-SUPPORT (landed), INT-ZERO-IND (landed), INT-LIMIT-GEOM (landed), INT-LIMIT-ASSOC (landed), INT-LIMIT-POINT (landed), INT-LIMIT-MONGE (landed), INT-SUPPORT-JOIN (landed), INT-ZERO-SOFT (landed), INT-ZERO-OPT (landed) | 🟦 landed, audit pending |
 | L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed), INT-CHAIN (landed), INT-FIXED-ZERO (landed), INT-NEAR-DIAG (landed), INT-RETURN (landed), INT-CHAIN-DISCRETE (landed), INT-ZERO-LOCAL (landed), INT-RETURN-LOWER (landed), INT-RETURN-PIN (landed) | ◐ conditional (finishing packet pending) |
 | L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (landed), INT-MOMENTS (landed), INT-RECORD (landed), INT-WINDOW (landed), INT-LOCAL-CAPS (landed), INT-CUTS (landed), INT-LOCAL-TESTS (landed), INT-VARIANCE (landed), INT-COMPARE (landed), INT-MOMENTS-b (landed) | ◐ conditional (finishing packet pending) |
@@ -114,7 +114,7 @@
 | L-APE-4 | cells; Lemma connect | aperture.tex 393–426 | 1,250 | P-CELLS (landed) | ✅ proved |
 | L-APE-5 | large values of the tail parameter | aperture.tex 427–479 | 1,750 | P-SUMTAIL (landed), P-LARGE-UPPER (landed), P-LARGE (landed) | ✅ proved |
 | L-APE-6 | penalties; Lemma tight | aperture.tex 480–531 | 1,750 | P-TIGHT-LOC (landed), P-TIGHT (landed) | ✅ proved |
-| L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | P-LIM (landed), P-BAL-a (landed), P-BAL-b (running) | ⏳ in progress |
+| L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | P-LIM (landed), P-BAL-a (landed), P-BAL-b (planned) | ⏳ in progress |
 | L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | P-CENTRAL (planned), P-TAILS-BLOCK (landed) | ⏳ in progress |
 | L-APE-9 | Thm tails (= A-L5) | aperture.tex 653–695 | 1,250 | P-TAILS (landed) | ◐ conditional (finishing packet pending) |
 | L-ASM-1 | A-L1, A-L2 from REG-9 (plus small `z` by positivity of the variance, l.524) | assembly | 750 | ASM-L1D (landed), ASM-L2D (landed) | ◐ conditional (finishing packet pending) |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 11:01 | `8a93012da` | INT-PIN-GAIN |
 | 2026-12-13 10:58 | `853f60b62` | FINW-01 |
 | 2026-12-13 10:51 | `51b043935` | INT-PIN-SWITCH |
 | 2026-12-13 10:50 | `1d5c6d618` | REG-HISTORY |
@@ -368,6 +369,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 11:01 | 198,588 | 1230 |
+| 2026-12-13 11:01 | 198,588 | 1230 |
+| 2026-12-13 10:59 | 198,006 | 1227 |
 | 2026-12-13 10:58 | 198,006 | 1227 |
 | 2026-12-13 10:57 | 198,006 | 1227 |
 | 2026-12-13 10:57 | 195,573 | 1180 |
@@ -395,6 +399,3 @@
 | 2026-12-13 10:35 | 190,916 | 1153 |
 | 2026-12-13 10:34 | 190,916 | 1153 |
 | 2026-12-13 10:33 | 190,874 | 1152 |
-| 2026-12-13 10:32 | 190,874 | 1152 |
-| 2026-12-13 10:32 | 190,732 | 1151 |
-| 2026-12-13 10:32 | 190,874 | 1152 |
