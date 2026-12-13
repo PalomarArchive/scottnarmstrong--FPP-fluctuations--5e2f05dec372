@@ -31,7 +31,7 @@ Two campaigns run in this repository.
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
-| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 63 of 72 nodes proved · 0 conditional · 7 landed, audit pending · 1 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 63 of 72 nodes proved · 0 conditional · 8 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 63 of 72 nodes proved · 7 landed, audit pending · 0 conditional (finishing packet pending) · 1 in progress · 1 not started · 159,256 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 63 of 72 nodes proved · 8 landed, audit pending · 0 conditional (finishing packet pending) · 0 in progress · 1 not started · 159,256 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -81,6 +81,7 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 11:42 | ASM-L6D | Packet ASM-L6D (Quadratic direction variance and stretched-exponential tail) (1 theorems) |
 | 11:39 | SEAL-LAT2 | bodies by exact FPPLattice.Provider.&lt;export&gt; binders (providers unconditional since FINW-05 5a97167 and FINW-04); manifest DRAFT_SORRY -&gt; SEALED |
 | 11:33 | FINW-05 | the deferred deliverables of 5 conditional packets, in order) (8 theorems) |
 | 11:30 | FINW-04 | the deferred deliverables of 2 conditional packets, in order) (5 theorems) |
@@ -88,7 +89,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 11:25 | P-CENTRAL | Packet P-CENTRAL (central cost and contradiction of the records) (3 theorems) |
 | 11:19 | REG-CANCEL-fin | prove the deferred deliverables of REG-CANCEL) (3 theorems) |
 | 11:17 | SEAL-LAT1 | bodies by exact FPPLattice.Provider.&lt;export&gt; binders (providers unconditional since FINW-02, main b9d4671); manifest DRAFT_SORRY -&gt; SEALED |
-| 11:15 | REG-CANCEL | Packet REG-CANCEL (REG-7 localization and cancellation) (0 theorems) |
 
 ### Audits
 
