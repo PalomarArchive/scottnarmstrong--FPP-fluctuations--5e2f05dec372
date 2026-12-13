@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 07:22 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 07:23 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -64,12 +64,12 @@
 | L-X-EXPL | Dijkstra exploration with predictable labels; translated-field coupling preserving the law; relative entropy of predictable lowering | infrastructure lat l.265–287, 323–354; ape l.269, 288; intr l.273 | 4,000 | P-LIK (landed), P-EXPL (running) | ⏳ in progress |
 | L-X-LOC | local tests `𝒳(p,R)`, regularity above `l`, Lemma directions, Cor freeapprox, erasure | infrastructure lat l.164–222; pow §3; cor §§5–6 | 4,000 | P-LOC (landed) | 🟦 landed, audit pending |
 | L-X-LIM | random closed sets in the compactification: convergence in law, Skorokhod, positive association in the limit | infrastructure intr l.389–417 | 4,500 | P-LIM (landed), INT-HYPER (landed) | 🟦 landed, audit pending |
-| L-LAT-2 | standard estimates, strict comparison (via X-SC), curvature consequences (only for aperture), local tests, Lemma directions, Cor freeapprox | lattice.tex 120–222 | 2,500 | — | · not started |
-| L-LAT-3 | competition of two sources; Lemma planar (3.1); Prop shift (3.2) | lattice.tex 223–287 | 2,500 | — | · not started |
-| L-LAT-4 | Lemma erase | lattice.tex 288–320 | 1,500 | — | · not started |
-| L-LAT-5 | Lemmas likelihood, nouse, drop; Prop last | lattice.tex 321–427 | 3,500 | — | · not started |
-| L-LAT-6 | Prop poly ⇒ Thm increments (spatial second moments) | lattice.tex 428–481 | 1,750 | — | · not started |
-| L-LAT-7 | exponential estimate by disjoint paths | lattice.tex 482–503 | 1,000 | — | · not started |
+| L-LAT-2 | standard estimates, strict comparison (via X-SC), curvature consequences (only for aperture), local tests, Lemma directions, Cor freeapprox | lattice.tex 120–222 | 2,500 | P-LOC (landed), P-CRUDE (planned) | ⏳ in progress |
+| L-LAT-3 | competition of two sources; Lemma planar (3.1); Prop shift (3.2) | lattice.tex 223–287 | 2,500 | P-CONTACT (landed), P-CONTACT-b (planned), P-EXPL (running), P-MOVE-TRACE (planned), P-MOVE-COPY (planned) | ⏳ in progress |
+| L-LAT-4 | Lemma erase | lattice.tex 288–320 | 1,500 | P-ERASE (planned) | · not started |
+| L-LAT-5 | Lemmas likelihood, nouse, drop; Prop last | lattice.tex 321–427 | 3,500 | P-LIK (landed), P-DROP-READER (planned), P-DROP-a (planned), P-DROP-b (planned) | ⏳ in progress |
+| L-LAT-6 | Prop poly ⇒ Thm increments (spatial second moments) | lattice.tex 428–481 | 1,750 | P-JPOLY (planned) | · not started |
+| L-LAT-7 | exponential estimate by disjoint paths | lattice.tex 482–503 | 1,000 | X-BKFKG (landed) | 🟦 landed, audit pending |
 | L-COR-2 | inputs: ordinary bounds by entropy tensorization (via aperture §3), strict comparison, BK | corridors.tex 133–157 | 1,000 | X-STRIP-a (landed), X-STRIP-b (landed), X-STRIP-c (landed), X-CLASS (landed) | 🟦 landed, audit pending |
 | L-COR-3 | uniform rate function for small savings; Prop rates, Lemma covers | corridors.tex 158–231 | 2,500 | COR-COVER (planned), COR-RATE (planned), COR-SAVINGS (planned), COR-THIN (running) | ⏳ in progress |
 | L-COR-4 | Lemma finitelower; Prop onevstwo (one fast crossing against two disjoint ones) | corridors.tex 232–308 | 2,500 | COR-CROSS (planned), COR-TUBE (planned) | · not started |
@@ -109,17 +109,17 @@
 | L-REG-7 | cancellation on a geodesic; the direction fact (l.428); smallhistory | regularity.tex 409–446 | 2,500 | REG-CANCEL (planned), REG-DIRECTION (planned), REG-PATHS (running) | ⏳ in progress |
 | L-REG-8 | Thm collision (entropy/Jensen) | regularity.tex 448–467 | 1,250 | REG-COLLISION (planned), REG-PATHS (running) | ⏳ in progress |
 | L-REG-9 | variance test with a predictable multiplier ⇒ Thm main (= A-L1, A-L2) | regularity.tex 470–532 | 2,500 | REG-GAIN (planned), REG-PREDICTABLE (planned) | · not started |
-| L-APE-2 | comparison for two families (Prop move), local directions (Lemma dirs), contacts for ordered families (modifies lat §§3–6) | aperture.tex 119–295 | 6,000 | — | · not started |
-| L-APE-3 | scales for a contradiction; Lemma sizes; the symmetric width under (G) | aperture.tex 296–392 | 1,750 | P-GEOM (landed), P-RECORD (landed) | 🟦 landed, audit pending |
-| L-APE-4 | cells; Lemma connect | aperture.tex 393–426 | 1,250 | — | · not started |
-| L-APE-5 | large values of the tail parameter | aperture.tex 427–479 | 1,750 | — | · not started |
-| L-APE-6 | penalties; Lemma tight | aperture.tex 480–531 | 1,750 | — | · not started |
-| L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | — | · not started |
-| L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | — | · not started |
-| L-APE-9 | Thm tails (= A-L5) | aperture.tex 653–695 | 1,250 | — | · not started |
+| L-APE-2 | comparison for two families (Prop move), local directions (Lemma dirs), contacts for ordered families (modifies lat §§3–6) | aperture.tex 119–295 | 6,000 | P-MOVE (planned), P-DIRS (planned) | · not started |
+| L-APE-3 | scales for a contradiction; Lemma sizes; the symmetric width under (G) | aperture.tex 296–392 | 1,750 | P-GEOM (landed), P-RECORD (landed), P-CELLS-SIZE (running) | ⏳ in progress |
+| L-APE-4 | cells; Lemma connect | aperture.tex 393–426 | 1,250 | P-CELLS (planned) | · not started |
+| L-APE-5 | large values of the tail parameter | aperture.tex 427–479 | 1,750 | P-SUMTAIL (landed), P-LARGE-UPPER (planned), P-LARGE (planned) | ⏳ in progress |
+| L-APE-6 | penalties; Lemma tight | aperture.tex 480–531 | 1,750 | P-TIGHT-LOC (planned), P-TIGHT (planned) | · not started |
+| L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | P-LIM (landed), P-BAL-a (planned), P-BAL-b (planned) | ⏳ in progress |
+| L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | P-CENTRAL (planned), P-TAILS-BLOCK (planned) | · not started |
+| L-APE-9 | Thm tails (= A-L5) | aperture.tex 653–695 | 1,250 | P-TAILS (planned) | · not started |
 | L-ASM-1 | A-L1, A-L2 from REG-9 (plus small `z` by positivity of the variance, l.524) | assembly | 750 | — | · not started |
 | L-ASM-3 | A-L3, A-L4a, A-L4b from INT-7 | assembly | 500 | — | · not started |
-| L-ASM-5 | A-L5 from APE-9; A-L6 = A-L4a (p=2) + A-L5 + D-UC | assembly | 400 | — | · not started |
+| L-ASM-5 | A-L5 from APE-9; A-L6 = A-L4a (p=2) + A-L5 + D-UC | assembly | 400 | P-TAILS (planned) | · not started |
 | L-ASM-D | `…D` forms: build `LatticeSetting` from `hatom` | assembly | 500 | — | · not started |
 
 ## All landings
@@ -237,6 +237,7 @@
 |---|---|---|
 | 2026-12-13 07:22 | 58,388 | 406 |
 | 2026-12-13 07:22 | 58,388 | 406 |
+| 2026-12-13 07:22 | 58,388 | 406 |
 | 2026-12-13 07:21 | 58,388 | 406 |
 | 2026-12-13 07:21 | 58,044 | 403 |
 | 2026-12-13 07:21 | 57,821 | 401 |
@@ -264,4 +265,3 @@
 | 2026-12-13 07:06 | 54,410 | 375 |
 | 2026-12-13 07:06 | 55,145 | 381 |
 | 2026-12-13 07:05 | 53,212 | 367 |
-| 2026-12-13 07:05 | 52,934 | 366 |
