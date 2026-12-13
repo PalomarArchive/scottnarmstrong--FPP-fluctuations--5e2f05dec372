@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:14 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:16 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,9 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 17:16 | `621612b7f` | CF-COMPARE |
+| 2026-12-13 17:15 | `0b298ca39` | CM-STRICT |
+| 2026-12-13 17:14 | `6c1db4ed2` | CD-NEGFIN, CM-LATE |
 | 2026-12-13 17:13 | `6d6036897` | CK-MAKE, CM-REPAIR, CX-YDEFS2 |
 | 2026-12-13 17:13 | `7d391647d` | CC-SHRINK, CE-POSLEM |
 | 2026-12-13 17:11 | `d138c8730` | CC-LOSS |
@@ -490,6 +493,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:14 | 204,810 | 1276 |
 | 2026-12-13 17:13 | 204,810 | 1276 |
 | 2026-12-13 17:12 | 204,810 | 1276 |
 | 2026-12-13 17:10 | 204,810 | 1276 |
@@ -519,7 +523,6 @@
 | 2026-12-13 16:29 | 204,810 | 1276 |
 | 2026-12-13 16:27 | 204,810 | 1276 |
 | 2026-12-13 16:24 | 204,810 | 1276 |
-| 2026-12-13 16:22 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -573,13 +576,13 @@
 | CC-SHRINK | C | ◐ conditional (finishing packet pending) |
 | CC-SIDE | C | ✅ proved |
 | CC-STRIP | C | ◐ conditional (finishing packet pending) |
-| CC-TWO | C | · not started |
+| CC-TWO | C | ⏳ in progress |
 | CC-WIDTH | C | ◐ conditional (finishing packet pending) |
 | CD-ADM | D | ✅ proved |
 | CD-COUPLE | D | ✅ proved |
 | CD-INPUTS | D | ◐ conditional (finishing packet pending) |
 | CD-NATFIN | D | ◐ conditional (finishing packet pending) |
-| CD-NEGFIN | D | · not started |
+| CD-NEGFIN | D | ◐ conditional (finishing packet pending) |
 | CD-SMALLN | D | ✅ proved |
 | CD-SWAP | D | ◐ conditional (finishing packet pending) |
 | CD-WINFIN | D | ◐ conditional (finishing packet pending) |
@@ -602,7 +605,7 @@
 | CE-STRIP | E | ◐ conditional (finishing packet pending) |
 | CE-VARIATION | E | ◐ conditional (finishing packet pending) |
 | CF-BOX | F1 | ◐ conditional (finishing packet pending) |
-| CF-COMPARE | F1 | ⏳ in progress |
+| CF-COMPARE | F1 | ◐ conditional (finishing packet pending) |
 | CF-CONTROL | F1 | ◐ conditional (finishing packet pending) |
 | CF-DECOUPLE | F1 | ✅ proved |
 | CF-GCOV | F1 | ✅ proved |
@@ -610,7 +613,7 @@
 | CF-GSHIFT | F1 | ✅ proved |
 | CF-GWALK | F1 | ✅ proved |
 | CF-NET | F1 | · not started |
-| CF-SEPARATE | F1 | · not started |
+| CF-SEPARATE | F1 | ⏳ in progress |
 | CF-TWIN | F1 | · not started |
 | CG-ATTAIN | G1a | ◐ conditional (finishing packet pending) |
 | CG-CENTER | G1a | ◐ conditional (finishing packet pending) |
@@ -656,7 +659,7 @@
 | CK-ODEFS | G1b | ✅ proved |
 | CK-PROJECT | G1b | · not started |
 | CK-RATE | G1b | ⏳ in progress |
-| CK-RENEW | G1b | ⏳ in progress |
+| CK-RENEW | G1b | · not started |
 | CK-RESAMPLE | G1b | · not started |
 | CK-TOTAL | G1b | ⏳ in progress |
 | CK-TRIAL | G1b | ◐ conditional (finishing packet pending) |
@@ -664,7 +667,7 @@
 | CM-ENDS | G2a | ◐ conditional (finishing packet pending) |
 | CM-GLUE | G2a | ✅ proved |
 | CM-GOOD | G2a | · not started |
-| CM-LATE | G2a | · not started |
+| CM-LATE | G2a | ◐ conditional (finishing packet pending) |
 | CM-LONG | G2a | ◐ conditional (finishing packet pending) |
 | CM-MASS | G2a | · not started |
 | CM-OLD | G2a | · not started |
@@ -672,7 +675,7 @@
 | CM-PRICE | G2a | · not started |
 | CM-REPAIR | G2a | ◐ conditional (finishing packet pending) |
 | CM-RUNS | G2a | · not started |
-| CM-STRICT | G2a | · not started |
+| CM-STRICT | G2a | ◐ conditional (finishing packet pending) |
 | CM-TUBES | G2a | ⏳ in progress |
 | CM-UNITS | G2a | ◐ conditional (finishing packet pending) |
 | CM-VMAIN | G2a | · not started |
@@ -701,7 +704,7 @@
 | CX-LIST | G2b | ✅ proved |
 | CX-LOCAL | G2b | ⏳ in progress |
 | CX-NONE | G2b | · not started |
-| CX-OUTSIDE | G2b | · not started |
+| CX-OUTSIDE | G2b | ⏳ in progress |
 | CX-PRESERVE | G2b | · not started |
 | CX-PROTECT | G2b | · not started |
 | CX-RESP | G2b | · not started |
