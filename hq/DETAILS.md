@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 14:38 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 14:40 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 14:39 | `a7064050e` | CB-SHAPE |
 | 2026-12-13 14:38 | `44f0922d6` | CV-BASE, LEDGER-PL1 |
 | 2026-12-13 14:37 | `66e0ea476` | CE-DEFS |
 | 2026-12-13 14:34 | `e8d0a6fe5` | CZ-USEFUL |
@@ -388,6 +389,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 14:38 | 204,810 | 1276 |
 | 2026-12-13 14:36 | 204,810 | 1276 |
 | 2026-12-13 14:34 | 204,810 | 1276 |
 | 2026-12-13 14:32 | 204,810 | 1276 |
@@ -417,7 +419,6 @@
 | 2026-12-13 13:43 | 204,810 | 1276 |
 | 2026-12-13 13:41 | 204,810 | 1276 |
 | 2026-12-13 13:39 | 204,810 | 1276 |
-| 2026-12-13 13:37 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -443,8 +444,8 @@
 | CB-PAIR | B | · not started |
 | CB-POSVANISH | B | · not started |
 | CB-RECORD | B | · not started |
-| CB-SCALES | B | ⏳ in progress |
-| CB-SHAPE | B | ⏳ in progress |
+| CB-SCALES | B | · not started |
+| CB-SHAPE | B | 🟦 landed, audit pending |
 | CB-SMOOTH | B | · not started |
 | CB-TIGHT | B | · not started |
 | CB-TRIM | B | · not started |
@@ -516,16 +517,40 @@
 | CU-SUPER | U1 | · not started |
 | CU-VDBK | U1 | · not started |
 | CV-BASE | U2 | 🟦 landed, audit pending |
-| CV-BOX | U2 | · not started |
+| CV-BOX | U2 | ⏳ in progress |
 | CV-COUNT | U2 | · not started |
 | CV-HALF | U2 | ⏳ in progress |
-| CV-HIGHWAY | U2 | · not started |
+| CV-HIGHWAY | U2 | ⏳ in progress |
 | CV-MODB | U2 | · not started |
 | CV-MODU | U2 | · not started |
-| CV-RENORM | U2 | · not started |
+| CV-RENORM | U2 | ⏳ in progress |
 | CV-STRICT | U2 | · not started |
+| CX-CANCEL | G2b | · not started |
+| CX-COUNT | G2b | · not started |
+| CX-DECIDE | G2b | · not started |
+| CX-EXP | G2b | · not started |
+| CX-FREQ | G2b | · not started |
+| CX-HIT | G2b | · not started |
+| CX-INVOL | G2b | · not started |
+| CX-LIST | G2b | · not started |
+| CX-NONE | G2b | · not started |
+| CX-OUTSIDE | G2b | · not started |
+| CX-PRESERVE | G2b | · not started |
+| CX-PROTECT | G2b | · not started |
+| CX-RESP | G2b | · not started |
+| CX-RESTORE | G2b | · not started |
+| CX-SEP | G2b | · not started |
+| CX-SPLICE | G2b | · not started |
+| CX-SWAP | G2b | · not started |
+| CX-TYPA | G2b | · not started |
+| CX-TYPB | G2b | · not started |
+| CX-UPPER | G2b | · not started |
+| CX-VECTOR | G2b | · not started |
+| CX-XDEFS | G2b | · not started |
+| CX-YDEFS | G2b | · not started |
+| CX-YMAIN | G2b | · not started |
 | CZ-CHANGE | FOUND | · not started |
-| CZ-COND | FOUND | ⏳ in progress |
+| CZ-COND | FOUND | · not started |
 | CZ-DEFS | FOUND | 🟦 landed, audit pending |
 | CZ-LAYER | FOUND | · not started |
 | CZ-PRED | FOUND | · not started |
