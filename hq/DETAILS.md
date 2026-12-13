@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 18:17 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 18:19 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 18:19 | `d903be391` | CM-VMAIN-fin |
 | 2026-12-13 18:16 | `74ca55d04` | CM-RUNS-fin |
 | 2026-12-13 18:15 | `3e49444df` | CX-RESP, CX-UPPER |
 | 2026-12-13 18:14 | `700688b0c` | CM-GOOD, CX-PRESERVE |
@@ -529,6 +530,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 18:17 | 204,810 | 1276 |
 | 2026-12-13 18:15 | 204,810 | 1276 |
 | 2026-12-13 18:13 | 204,810 | 1276 |
 | 2026-12-13 18:11 | 204,810 | 1276 |
@@ -558,7 +560,6 @@
 | 2026-12-13 17:32 | 204,810 | 1276 |
 | 2026-12-13 17:30 | 204,810 | 1276 |
 | 2026-12-13 17:28 | 204,810 | 1276 |
-| 2026-12-13 17:26 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -677,11 +678,11 @@
 | CJ-GAUSS | F2 | · not started |
 | CJ-ITER | F2 | ⏳ in progress |
 | CJ-JOIN | F2 | ✅ proved |
-| CJ-KAPPA | F2 | · not started |
+| CJ-KAPPA | F2 | ⏳ in progress |
 | CJ-LAYER | F2 | ✅ proved |
 | CJ-LOC | F2 | ✅ proved |
 | CJ-MATCH | F2 | ⏳ in progress |
-| CJ-MOVE | F2 | · not started |
+| CJ-MOVE | F2 | ⏳ in progress |
 | CJ-REPAIR | F2 | ✅ proved |
 | CJ-SHAPE | F2 | · not started |
 | CJ-SMOOTH | F2 | ⏳ in progress |
@@ -715,7 +716,7 @@
 | CM-STRICT | G2a | ✅ proved |
 | CM-TUBES | G2a | ✅ proved |
 | CM-UNITS | G2a | ✅ proved |
-| CM-VMAIN | G2a | ◐ conditional (finishing packet pending) |
+| CM-VMAIN | G2a | 🟦 landed, audit pending |
 | CU-DEF | U1 | ✅ proved |
 | CU-EXPLORE | U1 | ✅ proved |
 | CU-RUNS | U1 | ✅ proved |
