@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 14:44 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 14:46 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 14:46 | `f83b0010c` | CC-DUAL |
 | 2026-12-13 14:44 | `b15d8e13e` | CZ-USEFUL-fin |
 | 2026-12-13 14:42 | `439107f9b` | CV-HALF |
 | 2026-12-13 14:41 | `a99d29ca8` | CZ-COND |
@@ -394,6 +395,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 14:44 | 204,810 | 1276 |
 | 2026-12-13 14:42 | 204,810 | 1276 |
 | 2026-12-13 14:40 | 204,810 | 1276 |
 | 2026-12-13 14:38 | 204,810 | 1276 |
@@ -423,7 +425,6 @@
 | 2026-12-13 13:49 | 204,810 | 1276 |
 | 2026-12-13 13:47 | 204,810 | 1276 |
 | 2026-12-13 13:45 | 204,810 | 1276 |
-| 2026-12-13 13:43 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -463,7 +464,7 @@
 | CC-CONE | C | · not started |
 | CC-DEFS | C | ⏳ in progress |
 | CC-DETOUR | C | · not started |
-| CC-DUAL | C | ⏳ in progress |
+| CC-DUAL | C | 🟦 landed, audit pending |
 | CC-FINAL | C | · not started |
 | CC-ITER | C | · not started |
 | CC-LOSS | C | · not started |
@@ -493,7 +494,7 @@
 | CE-DEFS | E | 🟦 landed, audit pending |
 | CE-DOUBLE | E | · not started |
 | CE-FLOW | E | · not started |
-| CE-LPDUAL | E | ⏳ in progress |
+| CE-LPDUAL | E | · not started |
 | CE-MANY | E | · not started |
 | CE-MASS | E | · not started |
 | CE-MEANEXCESS | E | · not started |
@@ -557,7 +558,7 @@
 | CV-BOX | U2 | ⏳ in progress |
 | CV-COUNT | U2 | · not started |
 | CV-HALF | U2 | 🟦 landed, audit pending |
-| CV-HIGHWAY | U2 | ⏳ in progress |
+| CV-HIGHWAY | U2 | · not started |
 | CV-MODB | U2 | · not started |
 | CV-MODU | U2 | · not started |
 | CV-RENORM | U2 | ⏳ in progress |
@@ -586,10 +587,10 @@
 | CX-XDEFS | G2b | · not started |
 | CX-YDEFS | G2b | · not started |
 | CX-YMAIN | G2b | · not started |
-| CZ-CHANGE | FOUND | · not started |
+| CZ-CHANGE | FOUND | ⏳ in progress |
 | CZ-COND | FOUND | 🟦 landed, audit pending |
 | CZ-DEFS | FOUND | 🟦 landed, audit pending |
-| CZ-LAYER | FOUND | · not started |
+| CZ-LAYER | FOUND | ⏳ in progress |
 | CZ-PRED | FOUND | · not started |
 | CZ-SAMPLE | FOUND | · not started |
 | CZ-USEFUL | FOUND | 🟦 landed, audit pending |
