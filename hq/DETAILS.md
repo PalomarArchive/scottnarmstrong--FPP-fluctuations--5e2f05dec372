@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 15:08 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 15:11 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,9 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 15:10 | `6a77512b8` | CX-INVOL, CX-SWAP |
+| 2026-12-13 15:09 | `4982e92c3` | CF-GCOV, CM-GLUE, CU-SHARP |
+| 2026-12-13 15:09 | `d3d84b915` | CB-FRAME |
 | 2026-12-13 15:08 | `92427fb2c` | CZ-PRED |
 | 2026-12-13 15:06 | `9a28edf77` | CB-PAIR, CV-MODB |
 | 2026-12-13 15:03 | `14e16716f` | CZ-LAYER |
@@ -410,6 +413,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 15:09 | 204,810 | 1276 |
 | 2026-12-13 15:06 | 204,810 | 1276 |
 | 2026-12-13 15:04 | 204,810 | 1276 |
 | 2026-12-13 15:02 | 204,810 | 1276 |
@@ -439,7 +443,6 @@
 | 2026-12-13 14:19 | 204,810 | 1276 |
 | 2026-12-13 14:17 | 204,810 | 1276 |
 | 2026-12-13 14:15 | 204,810 | 1276 |
-| 2026-12-13 14:13 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -447,7 +450,7 @@
 |---|---|---|
 | CA-BASIC | A | · not started |
 | CA-DEFS | A | ✅ proved |
-| CA-HATOM | A | ⏳ in progress |
+| CA-HATOM | A | · not started |
 | CA-INIT | A | · not started |
 | CA-ITER | A | · not started |
 | CA-MAIN | A | · not started |
@@ -458,7 +461,7 @@
 | CB-CENTRAL | B | · not started |
 | CB-DET | B | · not started |
 | CB-FORCE | B | · not started |
-| CB-FRAME | B | · not started |
+| CB-FRAME | B | 🟦 landed, audit pending |
 | CB-LARGE | B | ⏳ in progress |
 | CB-LOCAL | B | · not started |
 | CB-LOWER | B | · not started |
@@ -467,9 +470,9 @@
 | CB-RECORD | B | 🟦 landed, audit pending |
 | CB-SCALES | B | ✅ proved |
 | CB-SHAPE | B | ✅ proved |
-| CB-SMOOTH | B | · not started |
+| CB-SMOOTH | B | ⏳ in progress |
 | CB-TIGHT | B | · not started |
-| CB-TRIM | B | · not started |
+| CB-TRIM | B | ⏳ in progress |
 | CB-TUBE | B | · not started |
 | CB-UPPER | B | · not started |
 | CB-ZERO | B | · not started |
@@ -524,7 +527,7 @@
 | CF-COMPARE | F1 | · not started |
 | CF-CONTROL | F1 | · not started |
 | CF-DECOUPLE | F1 | 🟦 landed, audit pending |
-| CF-GCOV | F1 | · not started |
+| CF-GCOV | F1 | 🟦 landed, audit pending |
 | CF-GDENS | F1 | 🟦 landed, audit pending |
 | CF-GSHIFT | F1 | 🟦 landed, audit pending |
 | CF-GWALK | F1 | ✅ proved |
@@ -580,7 +583,7 @@
 | CK-TRIAL | G1b | · not started |
 | CM-DEFS | G2a | ✅ proved |
 | CM-ENDS | G2a | · not started |
-| CM-GLUE | G2a | · not started |
+| CM-GLUE | G2a | 🟦 landed, audit pending |
 | CM-GOOD | G2a | · not started |
 | CM-LATE | G2a | · not started |
 | CM-LONG | G2a | · not started |
@@ -596,9 +599,9 @@
 | CU-DEF | U1 | ✅ proved |
 | CU-EXPLORE | U1 | 🟦 landed, audit pending |
 | CU-RUNS | U1 | ✅ proved |
-| CU-SHARP | U1 | · not started |
+| CU-SHARP | U1 | 🟦 landed, audit pending |
 | CU-SUPER | U1 | · not started |
-| CU-VDBK | U1 | · not started |
+| CU-VDBK | U1 | ⏳ in progress |
 | CV-BASE | U2 | ✅ proved |
 | CV-BOX | U2 | ✅ proved |
 | CV-COUNT | U2 | · not started |
@@ -614,7 +617,7 @@
 | CX-EXP | G2b | · not started |
 | CX-FREQ | G2b | · not started |
 | CX-HIT | G2b | · not started |
-| CX-INVOL | G2b | · not started |
+| CX-INVOL | G2b | 🟦 landed, audit pending |
 | CX-LIST | G2b | ⏳ in progress |
 | CX-NONE | G2b | · not started |
 | CX-OUTSIDE | G2b | · not started |
@@ -624,7 +627,7 @@
 | CX-RESTORE | G2b | · not started |
 | CX-SEP | G2b | · not started |
 | CX-SPLICE | G2b | · not started |
-| CX-SWAP | G2b | ⏳ in progress |
+| CX-SWAP | G2b | 🟦 landed, audit pending |
 | CX-TYPA | G2b | · not started |
 | CX-TYPB | G2b | · not started |
 | CX-UPPER | G2b | · not started |
