@@ -55,10 +55,11 @@ private theorem intPair_sqrt_le {w q d : ℝ} (hw : 0 < w) (hq : 0 < q) (hwq : w
 
 /-- The intrinsic pair estimate, given Theorem A's central tail at lattice slopes. -/
 theorem int_pair_tail_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
     (h_measure_abs_passageTime_sub_gt_le_envelopeB_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P]
+      (_hatom : Adm F) (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ρ : ℝ) (_hρ : 0 < ρ)
       (_hρ' : ρ < 1 / 2),
       ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 1 ≤ n → ∀ y : ℤ, |(y : ℝ)| ≤ 2 * n → ∀ x : ℝ, 1 ≤ x →
@@ -67,7 +68,7 @@ theorem int_pair_tail_of_inputs
           ENNReal.ofReal (Real.exp (-x)))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (_hatom : F {minWeight F} < 1 / 2)
+    (_hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) :
     ∀ K : ℝ, 1 ≤ K → ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 1 →

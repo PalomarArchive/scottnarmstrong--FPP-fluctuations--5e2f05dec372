@@ -9,6 +9,7 @@ import FPPFluctuations.Lattice.IntCaps.Finishing
 import FPPFluctuations.Lattice.IntPair.Finishing
 import FPPFluctuations.Lattice.IntCells.Finishing
 import FPPFluctuations.Lattice.ScRegular.Finishing
+import FPPFluctuations.Lattice.ThmD
 
 /-! Unconditional exports for INT-LOCAL-CAPS. -/
 
@@ -41,7 +42,9 @@ theorem int_measure_windowed_caps
           (|intSpace t w hw a u - s| ≤ 1 →
             ENNReal.ofReal p ≤ P (intWindowLinks μ t b w hw a (a + m) s R (C * D * q)
               {u} {i | |intSpace t w hw (a + m) i - s| ≤ D / 4})) := by
-  exact int_measure_windowed_caps_of_inputs @int_free_connect @int_pair_tail @int_cell_deficit
+  exact int_measure_windowed_caps_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @strictConvex_timeConstant_of_atom_lt_half @assumptionW_of_atom_lt_half @int_free_connect
+    @int_pair_tail @int_cell_deficit
     @isC1HolderOnCircle_of_atom_lt_half F hexp hatom P hP μ hμ K hK
 
 end FPPLattice

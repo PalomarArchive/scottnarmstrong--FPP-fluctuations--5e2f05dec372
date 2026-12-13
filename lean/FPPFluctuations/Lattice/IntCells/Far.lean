@@ -3,6 +3,7 @@ module
 public import FPPFluctuations.Lattice.IntCoordinates
 public import CurvatureVariance.Statements.TimeConstant.IsTimeConstant
 public import CurvatureVariance.Statements.Weights.IsIIDWeights
+public import CurvatureVariance.Statements.Weights.AssumptionW
 import FPPFluctuations.Lattice.Classical.Passage
 import FPPFluctuations.Lattice.ScPen.Gap
 import FPPFluctuations.Lattice.ScCell.Geometry
@@ -21,9 +22,19 @@ namespace FPPLattice
 open CurvatureVariance CurvatureVariance.Infra.FPP MeasureTheory Set
 open scoped NNReal ENNReal
 
-theorem intCell_far_pair_tail (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+theorem intCell_far_pair_tail
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_strictConvex : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (H d k₀ : ℝ) (hH : 0 < H) (hd : 0 < d)
     (hk₀ : 0 < k₀) :
@@ -36,13 +47,13 @@ theorem intCell_far_pair_tail (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         P {ω | intFreeCost μ t (symmSecant μ t (w / n)) q hq ω x y <
           c * |(b - t * a) / w| - v} ≤
           ENNReal.ofReal (Real.exp (-(δ * (n + |a| + |b| + v)))) := by
-  have hW := assumptionW_of_atom_lt_half F hexp hatom
+  have hW := h_assumptionW F hexp hatom
   obtain ⟨C, hC, hconc⟩ := measure_abs_passageTime_sub_integral_gt_le F hW
   obtain ⟨_, _, hmean⟩ := integral_passageTime_sub_timeConstant_bounds F hW
   let η := (1 + 2 * H / d)⁻¹
   have hη : 0 < η := by dsimp [η]; positivity
   obtain ⟨κ, ε, hκ, hε, hgap⟩ := sc_exists_shape_gap μ
-    (strictConvex_timeConstant_of_atom_lt_half F hexp hatom P hP μ hμ) η hη
+    (h_strictConvex F hexp hatom P hP μ hμ) η hη
   let α := min (κ / (3 * (1 + 1 / d))) (k₀ / 2)
   have hα : 0 < α := lt_min (by positivity) (by positivity)
   obtain ⟨δ, hδ, hscale⟩ := sc_tight_loc_concentration_scale hC hα
@@ -147,9 +158,19 @@ private theorem intCell_cell_offset {w t : ℝ} (hw : 0 < w) (a i u : ℤ)
     (u : ℝ) - (round (t * a + w * i) : ℤ) by ring] at h
   linarith only [h, h₁, abs_sub_round (t * a + w * i)]
 
-theorem intCell_far_tail (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+theorem intCell_far_tail
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_strictConvex : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (H d k₀ : ℝ) (hH : 0 < H) (hd : 0 < d)
     (hk₀ : 0 < k₀) :
@@ -163,7 +184,7 @@ theorem intCell_far_tail (F : Measure ℝ≥0) [IsProbabilityMeasure F]
             c * |intSpace t w hw y.1 (y.2 0) - intSpace t w hw a (x.2 0)| - v} ≤
           ENNReal.ofReal (A * Real.exp (-(β * v))) := by
   obtain ⟨c, δ, ε, M, hc, hδ, hε, hM, hpair⟩ :=
-    intCell_far_pair_tail F hexp hatom P hP μ hμ H d k₀ hH hd hk₀
+    intCell_far_pair_tail (Adm := Adm) h_strictConvex h_assumptionW F hexp hatom P hP μ hμ H d k₀ hH hd hk₀
   let β := δ / 2
   have hβ : 0 < β := half_pos hδ
   let g (j : ℤ) := Real.exp (-(β * |(j : ℝ)|))

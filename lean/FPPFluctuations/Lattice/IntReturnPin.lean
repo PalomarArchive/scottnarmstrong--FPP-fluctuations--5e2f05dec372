@@ -28,10 +28,11 @@ namespace FPPLattice
 
 /-- The uniform return-pin estimate conditional on the published cap, strip, phase, and lower-tail inputs. -/
 theorem int_return_pin_profile_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
     (h_int_free_connect :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
         ∀ K : ℝ, 1 ≤ K → ∃ C θ : ℝ, 0 < C ∧ 0 < θ ∧ θ ≤ 1 / 32 ∧
@@ -65,7 +66,7 @@ theorem int_return_pin_profile_of_inputs
     (h_int_strip_compare_on_window :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
         (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop) (_ht : ∀ j, |t j| ≤ 1)
@@ -85,7 +86,7 @@ theorem int_return_pin_profile_of_inputs
     (h_int_return_pin_lower_tail :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
         (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop) (_ht : ∀ j, |t j| ≤ 1)
@@ -111,7 +112,7 @@ theorem int_return_pin_profile_of_inputs
           atTop (𝓝 0))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop) (ht : ∀ j, |t j| ≤ 1)

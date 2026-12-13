@@ -37,7 +37,8 @@ theorem int_zero_hits_indep
       let A := {E : intEpiSpace | intEpiHit E (Icc a b) (Icc e f) γ 0}
       let B := {E : intEpiSpace | intEpiHit E (Icc c d) (Icc e f) γ 0}
       (L : Measure intEpiSpace) (A ∩ B) = (L : Measure intEpiSpace) A * (L : Measure intEpiSpace) B := by
-  exact int_zero_hits_indep_of_inputs @int_nomeet_of_atom_lt_half @int_zero_soft_optimizer_error
+  exact int_zero_hits_indep_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @int_nomeet_of_atom_lt_half @int_zero_soft_optimizer_error
     @int_zero_soft_samples_converge F hexp hatom P hP μ hμ K hK n t hn ht hq hcmp L Ldisc hmap hlim
     γ hγ hsupport
 

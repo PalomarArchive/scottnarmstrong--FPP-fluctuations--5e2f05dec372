@@ -45,7 +45,8 @@ theorem int_return_pin_lower_tail
       P {ω | ∃ i a : ℤ, (i, a) ∈ intPinBox (n j) N μ (t j) r v₀ ∧
         powPinCost μ N (t j) p lam i a ω < ((-r * q : ℝ) : EReal)})
       atTop (𝓝 0) := by
-  exact int_return_pin_lower_tail_of_inputs @int_cell_deficit F hexp hatom P hP μ hμ n t hn ht hq K
+  exact int_return_pin_lower_tail_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @int_cell_deficit F hexp hatom P hP μ hμ n t hn ht hq K
     hK hcmp L Ldisc hmap hlim h γ v₀ lam r hγ hlam hr hs
 
 end FPPLattice

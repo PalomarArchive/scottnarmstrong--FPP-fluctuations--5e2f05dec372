@@ -199,10 +199,11 @@ private theorem int_nomeet_save_eventually_length (h : ℝ) (hh : 0 < h) (N₀ :
 /-- The unit witness yields a positive integrated saving after the two exceptional
 sets have been removed. The four upstream estimates enter as explicit premises. -/
 theorem int_nomeet_integrated_saving_of_atom_lt_half_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
     (h_pow_move_save_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
         (κ : ℝ) (_hκ : 0 < κ),
@@ -234,7 +235,7 @@ theorem int_nomeet_integrated_saving_of_atom_lt_half_of_inputs
     (h_int_nomeet_ordered_offers_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
         ∃ κ : ℝ, 0 < κ ∧ ∀ η : ℝ, 0 < η →
@@ -251,7 +252,7 @@ theorem int_nomeet_integrated_saving_of_atom_lt_half_of_inputs
     (h_int_nomeet_minima_integrable :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
         (n : ℕ+) (t γ h ξ M : ℝ) (m : ℕ) (I J Y : Set ℝ)
@@ -270,7 +271,7 @@ theorem int_nomeet_integrated_saving_of_atom_lt_half_of_inputs
     (h_int_nomeet_switch_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
         (ξ h M a b d e u v : ℝ) (_hξ : 0 < ξ) (_hh : 0 < h) (_hM : 10 ≤ M)
@@ -288,7 +289,7 @@ theorem int_nomeet_integrated_saving_of_atom_lt_half_of_inputs
               ∀ z ∈ W \ H, PowSwitch N (4 * m : ℝ) z.2 K.I₁ K.I₂ K.G₁ K.G₂ K.F z.1)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (ξ h M a b d e u v : ℝ) (hξ : 0 < ξ) (hh : 0 < h) (hM : 10 ≤ M)

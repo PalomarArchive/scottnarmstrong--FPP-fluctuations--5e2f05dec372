@@ -36,7 +36,8 @@ theorem int_local_variance_tests
             (N : ℝ) * secondDiff μ (t j) (w / N) = Q ∧
             ENNReal.ofReal p ≤ P (intLocalTest μ (t j)
               (symmSecant μ (t j) (w / N)) Q w M R hw a (a + N) i) := by
-  exact int_local_variance_tests_of_inputs @int_measure_windowed_cheap_crossing
+  exact int_local_variance_tests_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @int_measure_windowed_cheap_crossing
     @int_measure_windowed_caps F hexp hatom P hP μ hμ n t hn ht hplateau hnear h hh η hη hcheap M hM
 
 end FPPLattice

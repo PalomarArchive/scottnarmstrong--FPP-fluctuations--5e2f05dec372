@@ -4,6 +4,7 @@ public import FPPFluctuations.Lattice.IntPinSwitch.Costs
 public import FPPFluctuations.Lattice.IntCoordinates
 public import FPPFluctuations.Lattice.IntNomeetFrame
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+public import CurvatureVariance.Statements.Weights.AssumptionW
 import FPPFluctuations.Lattice.IntPinSwitch.Chart
 import FPPFluctuations.Lattice.IntPinSwitch.Endpoint
 import FPPFluctuations.Lattice.IntPinSwitch.Mass
@@ -34,10 +35,19 @@ private structure PinData where
   pin : ℤ
 
 theorem int_pin_switch_lag_mass_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_strictConvex : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F)
     (h_pow_common_endpoint_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
           (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-          (_hatom : F {minWeight F} < 1 / 2)
+          (_hatom : Adm F)
           (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
           (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
           (κ : ℝ) (_hκ : 0 < κ),
@@ -61,7 +71,7 @@ theorem int_pin_switch_lag_mass_of_inputs
     (h_pow_scaleR_le_rpow_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
           (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-          (_hatom : F {minWeight F} < 1 / 2)
+          (_hatom : Adm F)
           (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
           (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
         ∃ C ξ : ℝ, 0 < C ∧ 0 < ξ ∧ ξ ≤ 1 / 6 ∧
@@ -70,7 +80,7 @@ theorem int_pin_switch_lag_mass_of_inputs
     (h_secondDiff_le_rpow_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
           (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-          (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+          (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
           (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
           (_hε' : ε < 1 / 2),
         ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 2 → ∀ u : ℝ, 0 < u → u ≤ 1 →
@@ -78,7 +88,7 @@ theorem int_pin_switch_lag_mass_of_inputs
     (h_slopeCost_deriv_holder_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
           (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-          (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+          (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
           (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
           (_hε' : ε < 1 / 2),
         (∀ t : ℝ, |t| ≤ 2 → DifferentiableAt ℝ (slopeCost μ) t) ∧
@@ -86,7 +96,7 @@ theorem int_pin_switch_lag_mass_of_inputs
             |deriv (slopeCost μ) s - deriv (slopeCost μ) t| ≤ C * |s - t| ^ ((1 : ℝ) / 2 - ε))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ Λ : ℝ, 0 < Λ ∧ ∀ lam : ℝ, 0 < lam → lam ≤ Λ →
@@ -117,7 +127,7 @@ theorem int_pin_switch_lag_mass_of_inputs
       |deriv (slopeCost μ) s - deriv (slopeCost μ) t| ≤ A * |s - t| ^ (1 / 4 : ℝ) := by
     simpa only [show (1 : ℝ) / 2 - 1 / 4 = 1 / 4 by norm_num] using hholder₀
   obtain ⟨C, ξ, _, hξ, _, hupper⟩ := h_pow_scaleR_le_rpow_of_atom_lt_half F hexp hatom P hP μ hμ
-  have hstrict := strictConvex_timeConstant_of_atom_lt_half F hexp hatom P hP μ hμ
+  have hstrict := h_strictConvex F hexp hatom P hP μ hμ
   obtain ⟨gap, hgap, hsub⟩ := exists_abs_subgradient_le_of_strictConvex μ hstrict 1
   let κ := gap / 5
   have hκ : 0 < κ := by positivity
@@ -260,7 +270,7 @@ theorem int_pin_switch_lag_mass_of_inputs
       exact hendpoint (1 / 20) (by norm_num) (fun k => (d k).slope) (fun k => (d k).width)
         (fun k => (d k).tilt) (fun _ => lam) (fun k => (d k).entrance) (fun _ => 0)
         (fun k => (d k).pin) hr hd
-  have hW := assumptionW_of_atom_lt_half F hexp hatom
+  have hW := h_assumptionW F hexp hatom
   obtain ⟨D, _, hvert⟩ := int_pin_vertical_failure_bound F hW P hP μ hμ hκ
     (show 0 < ε / 2 by positivity)
   have hgeo := ae_exists_isStripWalk_isPath_walkCost_eq_stripTime F hW.2 P hP

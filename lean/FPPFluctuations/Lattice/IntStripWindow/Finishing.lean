@@ -8,6 +8,7 @@ public import FPPFluctuations.Lattice.Strip.Defs
 import FPPFluctuations.Lattice.IntStripWindow
 import FPPFluctuations.Lattice.ScRegular.Finishing
 import FPPFluctuations.Lattice.PowFluc.Finishing
+import FPPFluctuations.Lattice.ThmD
 
 /-! Unconditional exports for INT-STRIP-WINDOW. -/
 
@@ -38,7 +39,9 @@ theorem int_strip_compare_on_window
         |intSpace (t j) w hw b v| ≤ B ∧
         (passageTime ω (vtx (a j) u) (vtx b v) : ℝ≥0∞) + ENNReal.ofReal (ε * q) <
           stripTime (a j) b ω (vtx (a j) u) (vtx b v)}) atTop (𝓝 0) := by
-  exact int_strip_compare_on_window_of_inputs @secondDiff_le_rpow_of_atom_lt_half
+  exact int_strip_compare_on_window_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @strictConvex_timeConstant_of_atom_lt_half @assumptionW_of_atom_lt_half
+    @secondDiff_le_rpow_of_atom_lt_half
     @pow_scaleB_le_rpow_of_atom_lt_half F hexp hatom P hP μ hμ n t hn ht hq a m α β hα hm B ε hB hε
 
 end FPPLattice

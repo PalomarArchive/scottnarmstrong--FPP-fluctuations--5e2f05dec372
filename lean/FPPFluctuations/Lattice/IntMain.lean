@@ -6,6 +6,7 @@ public import CurvatureVariance.Statements.Weights.IsIIDWeights
 public import FPPFluctuations.Lattice.ScScale.Defs
 public import Mathlib.Algebra.Order.Round
 public import Mathlib.Probability.Moments.Variance
+public import CurvatureVariance.Statements.Weights.AssumptionW
 import CurvatureVariance.Infra.FPP.Walks
 import FPPFluctuations.Lattice.Classical.Passage
 import FPPFluctuations.Lattice.Convex.Basic
@@ -62,11 +63,15 @@ private theorem intMain_rounded_shape_error (μ : PtNorm 1) (n : ℕ) (hn : 1 �
 /-- The intrinsic fluctuation estimates, conditional on the rounded form of
 the scales tail and the second-difference estimate from Theorem B. -/
 theorem int_passageTime_scaleR_bounds_of_envelope_comparison_of_negative_deviation_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F)
     (h_measure_abs_passageTime_round_sub_gt_le_envelopeB_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0)
         [_instF : IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P]
+        (_hatom : Adm F) (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ρ : ℝ) (_hρ : 0 < ρ)
         (_hρ' : ρ < 1 / 2),
         ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 2 → ∀ n : ℕ, 1 ≤ n → ∀ x : ℝ, 1 ≤ x →
@@ -76,14 +81,14 @@ theorem int_passageTime_scaleR_bounds_of_envelope_comparison_of_negative_deviati
     (h_secondDiff_le_rpow_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [_instF : IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P]
+        (_hatom : Adm F) (P : Measure (Config 1)) [_instP : IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
         (_hε' : ε < 1 / 2),
         ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 2 → ∀ u : ℝ, 0 < u → u ≤ 1 →
           secondDiff μ t u ≤ C * u ^ ((3 : ℝ) / 2 - ε))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (hcompare :
       ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 1 → ∀ s : ℝ, 1 ≤ s →
@@ -128,7 +133,7 @@ theorem int_passageTime_scaleR_bounds_of_envelope_comparison_of_negative_deviati
     (((tendsto_rpow_atTop (show (0 : ℝ) < 1 / 6 by norm_num)).comp
       tendsto_natCast_atTop_atTop).eventually_ge_atTop (D / (η / 2 * k)))
   obtain ⟨_, _, hmean⟩ := integral_passageTime_sub_timeConstant_bounds F
-    (assumptionW_of_atom_lt_half F hexp hatom)
+    (h_assumptionW F hexp hatom)
   let K := A * B
   have hK : 0 < K := mul_pos hA hB
   let C := max K (M * K)

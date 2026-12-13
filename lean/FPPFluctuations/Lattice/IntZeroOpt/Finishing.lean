@@ -6,6 +6,7 @@ public import FPPFluctuations.Lattice.ScScale.Defs
 import FPPFluctuations.Lattice.IntZeroOpt
 import FPPFluctuations.Lattice.IntCells.Finishing
 import FPPFluctuations.Lattice.IntZeroSoft.Finishing
+import FPPFluctuations.Lattice.ThmD
 
 /-! Unconditional exports for INT-ZERO-OPT. -/
 
@@ -60,7 +61,8 @@ theorem int_zero_soft_optimizer_error
               p.IsPath ∧ IsStripWalk 0 N p ∧
               (intSoftPathCost μ (t j) b q w M e (hq j) hw N I Y hneI hneY ω p : EReal) = f)})
         atTop ≤ ENNReal.ofReal ε := by
-  exact int_zero_soft_optimizer_error_of_inputs @int_cell_deficit @int_zero_soft_samples_converge F
+  exact int_zero_soft_optimizer_error_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @assumptionW_of_atom_lt_half @int_cell_deficit @int_zero_soft_samples_converge F
     hexp hatom P hP μ hμ n t hn ht hq K hK hcmp L Ldisc hmap hlim γ hγ hsupport M ξ hM hξ hξ' hnpos
     hcutoff I Y hI hY hneI hneY positive g hg ε hε
 

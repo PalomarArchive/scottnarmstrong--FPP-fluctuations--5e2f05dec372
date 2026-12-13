@@ -18,16 +18,25 @@ open scoped ENNReal NNReal Topology
 namespace FPPLattice
 
 theorem int_nomeet_domain_comparison_of_atom_lt_half_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_strictConvex : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F)
     (h_isC1HolderOnCircle_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+        (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
         (_hε' : ε < 1 / 2), IsC1HolderOnCircle μ (1 / 2 - ε))
     (h_int_nomeet_ordered_offers_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∃ κ : ℝ, 0 < κ ∧ ∀ η : ℝ, 0 < η →
@@ -43,7 +52,7 @@ theorem int_nomeet_domain_comparison_of_atom_lt_half_of_inputs
           PowOrderedOffers μ κ K.I₁ K.I₂ K.G₁ K.G₂ K.F)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (C ξ : ℝ) (hC : 0 < C) (hξ : 0 < ξ) (hξ' : ξ ≤ 1 / 6)
@@ -63,8 +72,8 @@ theorem int_nomeet_domain_comparison_of_atom_lt_half_of_inputs
     rw [← show (1 / 2 - 1 / 4 : ℝ) = 1 / 4 by norm_num]
     exact h_isC1HolderOnCircle_of_atom_lt_half F hexp hatom P hP μ hμ (1 / 4)
       (by norm_num) (by norm_num)
-  have hW := assumptionW_of_atom_lt_half F hexp hatom
-  have hS := strictConvex_timeConstant_of_atom_lt_half F hexp hatom P hP μ hμ
+  have hW := h_assumptionW F hexp hatom
+  have hS := h_strictConvex F hexp hatom P hP μ hμ
   have hM₀ : 0 ≤ M := by linarith
   let p : ℝ := 2 * ((k : ℝ) + 2)
   have heq := int_nomeet_domain_eventually_eq F hW P hP μ hμ hS hc1 hC hξ hξ' hκ hupper
@@ -78,7 +87,7 @@ theorem int_nomeet_domain_comparison_of_atom_lt_half_of_inputs
   obtain ⟨hN, htilt, _⟩ := hn t γ ξ ht hγ (Icc u v) a b d e hab hbd hde
   have hb : |intNomeetTilt μ n t γ| < μ.1 (pt2 0 1) := by linarith only [htilt, hκ]
   obtain ⟨E, hE, hprob, hpoint⟩ := heq' t γ ht hγ htilt
-  obtain ⟨_, hi, hi', _⟩ := int_nomeet_minima_integrable F hexp hatom P hP μ hμ n t γ h ξ M
+  obtain ⟨_, hi, hi', _⟩ := int_nomeet_minima_integrable (Adm := Adm) h_assumptionW F hexp hatom P hP μ hμ n t γ h ξ M
     m (Icc a b) (Icc d e) (Icc u v) hN hM₀ hb c
   let s : ℝ := (n : ℕ)
   have hs : 1 ≤ s := by change (1 : ℝ) ≤ (n : ℕ); exact_mod_cast n.pos

@@ -38,7 +38,8 @@ theorem int_limit_supporting_slope
     (hlim : ∀ h, Tendsto (fun j => Ldisc j h) atTop (𝓝 (L h))) :
     ∃ γ : ℝ, |γ| ≤ 1 ∧ ∀ h, ∀ᵐ E ∂(L h : Measure intEpiSpace),
       ∀ x y z : ℝ, intEpiReach E x y z → γ * (y - x) ≤ z := by
-  exact int_limit_supporting_slope_of_inputs @int_support_point_connection
+  exact int_limit_supporting_slope_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @int_support_point_connection
     @int_limit_point_upper_tail @int_pair_tail F hexp hatom P hP μ hμ K hK n t hn ht hq hcmp hneg L
     Ldisc hmap hlim
 

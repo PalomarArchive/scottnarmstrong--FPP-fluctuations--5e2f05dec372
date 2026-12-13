@@ -3,6 +3,7 @@ module
 public import FPPFluctuations.Lattice.IntWindow
 import FPPFluctuations.Lattice.IntCells.Finishing
 import FPPFluctuations.Lattice.ScRegular.Finishing
+import FPPFluctuations.Lattice.ThmD
 
 /-! Unconditional exports for INT-WINDOW. -/
 
@@ -31,7 +32,8 @@ theorem int_measure_windowed_cheap_crossing
         |v - i - round ((m : ℝ) * t j)| ≤ 1 →
         ENNReal.ofReal p ≤ P (intWindowLinks μ (t j) (symmSecant μ (t j) (w / n j)) w hw
           a (a + m) (intSpace (t j) w hw a i) R (-(η / 4) * q) {i} {v}) := by
-  exact int_measure_windowed_cheap_crossing_of_inputs @int_cell_deficit
+  exact int_measure_windowed_cheap_crossing_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @strictConvex_timeConstant_of_atom_lt_half @assumptionW_of_atom_lt_half @int_cell_deficit
     @isC1HolderOnCircle_of_atom_lt_half F hexp hatom P hP μ hμ n t hn ht hnear h hh η hη hcheap
 
 end FPPLattice

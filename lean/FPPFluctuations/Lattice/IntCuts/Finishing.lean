@@ -11,6 +11,7 @@ import FPPFluctuations.Lattice.IntCuts
 import FPPFluctuations.Lattice.IntCells.Finishing
 import FPPFluctuations.Lattice.ScMain.Finishing
 import FPPFluctuations.Lattice.ScRegular.Finishing
+import FPPFluctuations.Lattice.ThmD
 
 /-! Unconditional exports for INT-CUTS. -/
 
@@ -39,7 +40,8 @@ theorem int_measure_good_cuts
           let w := scWidth μ N (t j) Q
           ∃ hw : 0 < w, ENNReal.ofReal (1 / 2 : ℝ) ≤
             P (intGoodCuts μ (t j) (symmSecant μ (t j) (w / N)) Q w M A hw N k) := by
-  exact int_measure_good_cuts_of_inputs @int_cell_deficit
+  exact int_measure_good_cuts_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @strictConvex_timeConstant_of_atom_lt_half @assumptionW_of_atom_lt_half @int_cell_deficit
     @measure_abs_passageTime_round_sub_gt_le_envelopeB_of_atom_lt_half
     @isC1HolderOnCircle_of_atom_lt_half F hexp hatom P hP μ hμ n t hn ht hplateau hnear
 

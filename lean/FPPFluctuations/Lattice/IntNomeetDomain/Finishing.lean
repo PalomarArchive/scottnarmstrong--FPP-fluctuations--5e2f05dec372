@@ -5,6 +5,7 @@ public import FPPFluctuations.Lattice.IntNomeetDomain.Minima
 import FPPFluctuations.Lattice.IntNomeetDomain
 import FPPFluctuations.Lattice.ScRegular.Finishing
 import FPPFluctuations.Lattice.IntNomeetScale.Finishing
+import FPPFluctuations.Lattice.ThmD
 
 /-! Unconditional exports for INT-NOMEET-DOMAIN. -/
 
@@ -33,7 +34,9 @@ theorem int_nomeet_domain_comparison_of_atom_lt_half
       let K' := intNomeetCompetition μ n t γ h ξ M m (Icc a b) (Icc d e) (Icc u v)
       ∀ c ∈ intNomeetLagWindow q δ,
         |intNomeetMean P K' c - intNomeetMean P K c| ≤ (((n : ℕ) : ℝ) ^ k)⁻¹ := by
-  exact int_nomeet_domain_comparison_of_atom_lt_half_of_inputs @isC1HolderOnCircle_of_atom_lt_half
+  exact int_nomeet_domain_comparison_of_atom_lt_half_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @strictConvex_timeConstant_of_atom_lt_half @assumptionW_of_atom_lt_half
+    @isC1HolderOnCircle_of_atom_lt_half
     @int_nomeet_ordered_offers_of_atom_lt_half F hexp hatom P hP μ hμ C ξ hC hξ hξ' hupper h M a b d
     e u v hh hM hab hbd hde huv m k
 

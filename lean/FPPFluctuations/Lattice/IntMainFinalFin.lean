@@ -11,6 +11,7 @@ import FPPFluctuations.Lattice.IntMainFinal
 import FPPFluctuations.Lattice.IntNegative.Finishing
 import FPPFluctuations.Lattice.ScMain.Finishing
 import FPPFluctuations.Lattice.ScRegular.Finishing
+import FPPFluctuations.Lattice.ThmD
 
 /-! Unconditional exports for INT-MAIN. -/
 
@@ -39,7 +40,8 @@ theorem int_passageTime_scaleR_bounds_of_atom_lt_half (F : Measure ℝ≥0) [IsP
       ENNReal.ofReal c ≤
         P {ω | (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) <
             n * slopeCost μ t - c * scaleR μ n t} := by
-  exact int_passageTime_scaleR_bounds_of_atom_lt_half_of_inputs
+  exact int_passageTime_scaleR_bounds_of_atom_lt_half_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @assumptionW_of_atom_lt_half
     @measure_abs_passageTime_round_sub_gt_le_envelopeB_of_atom_lt_half
     @secondDiff_le_rpow_of_atom_lt_half @int_envelope_le_scaleR @int_negative_deviation F hexp hatom
     P hP μ hμ

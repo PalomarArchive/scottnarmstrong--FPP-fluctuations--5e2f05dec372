@@ -38,10 +38,19 @@ private theorem intCaps_tail_threshold {A b θ e : ℝ} (hb : 0 < b) (hθ : 0 < 
 /-- Uniform windowed caps, conditional on the published free-cost, pair,
 cell deficit and circle regularity estimates. -/
 theorem int_measure_windowed_caps_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_strictConvex : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F)
     (h_int_free_connect :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2)
+      (_hatom : Adm F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∀ K : ℝ, 1 ≤ K → ∃ C θ : ℝ, 0 < C ∧ 0 < θ ∧ θ ≤ 1 / 32 ∧
@@ -59,7 +68,7 @@ theorem int_measure_windowed_caps_of_inputs
     (h_int_pair_tail :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2)
+      (_hatom : Adm F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∀ K : ℝ, 1 ≤ K → ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 1 →
@@ -73,7 +82,7 @@ theorem int_measure_windowed_caps_of_inputs
     (h_int_cell_deficit :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2)
+      (_hatom : Adm F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∀ K H : ℝ, 1 ≤ K → 0 < H → ∃ c A b θ : ℝ, 0 < c ∧ 0 < A ∧ 0 < b ∧ 0 < θ ∧
@@ -92,12 +101,12 @@ theorem int_measure_windowed_caps_of_inputs
     (h_isC1HolderOnCircle_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
       (_hε' : ε < 1 / 2), IsC1HolderOnCircle μ (1 / 2 - ε))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (K : ℝ) (hK : 1 ≤ K) :
@@ -129,12 +138,12 @@ theorem int_measure_windowed_caps_of_inputs
   let Cl := 2 * (1 + 2 * Ac * (3 : ℝ) ^ 2) + 2
   have hCs : 0 < Cs := by dsimp [Cs]; positivity
   have hCl : 0 < Cl := by dsimp [Cl]; positivity
-  have hS := strictConvex_timeConstant_of_atom_lt_half F hexp hatom P hP μ hμ
+  have hS := h_strictConvex F hexp hatom P hP μ hμ
   have hC1 : IsC1HolderOnCircle μ (1 / 4) := by
     simpa only [show (1 : ℝ) / 2 - 1 / 4 = 1 / 4 by norm_num] using
       h_isC1HolderOnCircle_of_atom_lt_half F hexp hatom P hP μ hμ (1 / 4) (by norm_num) (by norm_num)
   obtain ⟨Ccmp, hCcmp, hcmp⟩ := measure_stripTime_gt_passageTime_add_le_of_isC1HolderOnCircle
-    F (assumptionW_of_atom_lt_half F hexp hatom) P hP μ hμ hS
+    F (h_assumptionW F hexp hatom) P hP μ hμ hS
     (by norm_num) (by norm_num) hC1 2 (by norm_num)
   obtain ⟨Cp, hCp, hcmp'⟩ := hcmp 2
   obtain ⟨s₀, _, hw_bound⟩ := envelopeB_le_mul_sqrt μ hS

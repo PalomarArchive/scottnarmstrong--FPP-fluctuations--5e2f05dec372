@@ -33,7 +33,8 @@ theorem int_nomeet_of_atom_lt_half
           Filter.limsup
             (fun n => P (intNomeetMeet μ n (t n) (γ n) h ξ M δ a b d e u v hab hde huv))
             atTop ≤ ENNReal.ofReal ε := by
-  exact int_nomeet_of_atom_lt_half_of_inputs @int_nomeet_scale_bounds_of_atom_lt_half
+  exact int_nomeet_of_atom_lt_half_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @int_nomeet_scale_bounds_of_atom_lt_half
     @int_nomeet_ordered_offers_of_atom_lt_half @int_nomeet_domain_comparison_of_atom_lt_half
     @int_nomeet_integrated_loss @int_nomeet_integrated_saving_of_atom_lt_half F hexp hatom P hP μ hμ
 

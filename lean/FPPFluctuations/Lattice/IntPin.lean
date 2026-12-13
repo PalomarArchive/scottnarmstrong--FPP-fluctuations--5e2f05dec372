@@ -3,6 +3,7 @@ module
 public import FPPFluctuations.Lattice.IntPinLogic
 public import CurvatureVariance.Statements.TimeConstant.IsTimeConstant
 public import CurvatureVariance.Statements.Weights.IsIIDWeights
+public import CurvatureVariance.Statements.Weights.AssumptionW
 import FPPFluctuations.Lattice.Convex.Secant
 import FPPFluctuations.Lattice.Convex.Strict
 import FPPFluctuations.Lattice.IntLimitPoint.Chord
@@ -139,16 +140,21 @@ private theorem intPin_abs_tilt_le (μ : PtNorm 1) {n : ℝ} (hn : 0 < n)
     _ = _ := by ring
 
 /-- Attainment for each pair of integer heights gives simultaneous finiteness. -/
-private theorem intPin_ae_finite (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+private theorem intPin_ae_finite
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F)
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (κ : ℝ≥0) (hκ : 0 < κ)
     (N : ℕ) (hN : 2 ≤ N) (t p lam : ℝ)
     (hgap : |p| + |lam| ≤ μ.1 (pt2 0 1) - κ) :
     ∀ᵐ ω ∂P, ∀ i a : ℤ, ∃ x : ℝ, powPinCost μ N t p lam i a ω = (x : EReal) := by
   obtain ⟨_, _, _, _, hattain⟩ :=
-    pow_ae_terminalMin_attained_of_atom_lt_half F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ hκ
+    pow_ae_terminalMin_attained_of_atom_lt_half F hexp ((h_assumptionW F hexp hatom).2) P hP μ hμ κ hκ
   refine ae_all_iff.2 fun i => ae_all_iff.2 fun a => ?_
   let b := -(N * slopeCost μ t) + p * (i + N * t)
   let f (y : ℤ) := -p * (y : ℝ) + (b + lam * |(y : ℝ) - a|)
@@ -225,10 +231,19 @@ private theorem intPin_width_le_of_gain
 
 /-- The source pin estimate, conditional on the clipped gain and second-difference inputs. -/
 theorem int_pin_of_atom_lt_half_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_strictConvex : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F)
     (h_int_pin_clipped_gain :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
         (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
         ∃ m : ℕ, 0 < m ∧ ∃ bGain Λ : ℝ, 0 < bGain ∧ 0 < Λ ∧
@@ -259,14 +274,14 @@ theorem int_pin_of_atom_lt_half_of_inputs
     (h_secondDiff_le_rpow_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
           (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-          (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+          (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
           (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
           (ε : ℝ) (_hε : 0 < ε) (_hε' : ε < 1 / 2),
           ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 2 → ∀ u : ℝ, 0 < u → u ≤ 1 →
             secondDiff μ t u ≤ C * u ^ ((3 : ℝ) / 2 - ε))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ lam c : ℝ, 0 < lam ∧ 0 < c ∧
@@ -290,7 +305,7 @@ theorem int_pin_of_atom_lt_half_of_inputs
   obtain ⟨C, hC, hsecond⟩ :=
     h_secondDiff_le_rpow_of_atom_lt_half F hexp hatom P hP μ hμ (1 / 4)
       (by norm_num) (by norm_num)
-  have hS := strictConvex_timeConstant_of_atom_lt_half F hexp hatom P hP μ hμ
+  have hS := h_strictConvex F hexp hatom P hP μ hμ
   obtain ⟨κ, hκ, hgap⟩ := exists_abs_subgradient_le_of_strictConvex μ hS 1
   have hm₀ : (0 : ℝ) < m := by exact_mod_cast hm
   -- Reserve part of the gap for the pin penalty and part for the tilt error.
@@ -341,7 +356,7 @@ theorem int_pin_of_atom_lt_half_of_inputs
     rw [abs_of_pos hlam]
     change |p| + lam ≤ μ.1 (pt2 0 1) - κ / 4
     linarith only [hp, htiltj, hlamκ, hκ]
-  have hfinite := intPin_ae_finite F hexp hatom P hP μ hμ gap hgap_pos N hN (t j) p lam hpgap
+  have hfinite := intPin_ae_finite (Adm := Adm) h_assumptionW F hexp hatom P hP μ hμ gap hgap_pos N hN (t j) p lam hpgap
   -- The grid uses absolute terminal heights with the two center terms combined.
   have hwidth := intPin_width_le_of_gain P μ N hN (t j) p lam hlam.le hHj
     (t j * N + v₀ * q j ^ 2) m hm hRj hsmall hfinite (fun i a ha hi₁ hi₂ =>

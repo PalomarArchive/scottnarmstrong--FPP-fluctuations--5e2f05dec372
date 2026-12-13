@@ -26,10 +26,33 @@ namespace FPPLattice
 
 /-- The clipped gain with the switch mass and movement estimates supplied explicitly. -/
 theorem int_pin_clipped_gain_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_strictConvex : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
+      StrictConvex ℝ {x : Pt 1 | μ.1 x ≤ 1})
+    (h_secondDiff_le_rpow_of_atom_lt_half :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+        (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+        (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
+        (_hε' : ε < 1 / 2),
+      ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, |t| ≤ 2 → ∀ u : ℝ, 0 < u → u ≤ 1 →
+        secondDiff μ t u ≤ C * u ^ ((3 : ℝ) / 2 - ε))
+    (h_slopeCost_deriv_holder_of_atom_lt_half :
+      ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+        (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+        (_hatom : Adm F) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+        (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (ε : ℝ) (_hε : 0 < ε)
+        (_hε' : ε < 1 / 2),
+      (∀ t : ℝ, |t| ≤ 2 → DifferentiableAt ℝ (slopeCost μ) t) ∧
+        ∃ C : ℝ, 0 < C ∧ ∀ s ∈ Icc (-2 : ℝ) 2, ∀ t ∈ Icc (-2 : ℝ) 2,
+          |deriv (slopeCost μ) s - deriv (slopeCost μ) t| ≤ C * |s - t| ^ ((1 : ℝ) / 2 - ε))
     (h_int_pin_switch_lag_mass :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2)
+      (_hatom : Adm F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∃ Λ : ℝ, 0 < Λ ∧ ∀ lam : ℝ, 0 < lam → lam ≤ Λ →
@@ -52,7 +75,7 @@ theorem int_pin_clipped_gain_of_inputs
     (h_pow_move_save_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2)
+      (_hatom : Adm F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
       (κ : ℝ) (_hκ : 0 < κ),
@@ -83,7 +106,7 @@ theorem int_pin_clipped_gain_of_inputs
                       (powCompetition n I₁ I₂ g₁ g₂ f).U ω lag + (L (lag, ω) : EReal)}))))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ m : ℕ, 0 < m ∧ ∃ bGain Λ : ℝ, 0 < bGain ∧ 0 < Λ ∧
@@ -112,14 +135,14 @@ theorem int_pin_clipped_gain_of_inputs
         (∫ ω, intLagCost (H j) (Fpin (i - (m : ℤ)) (a - (m : ℤ)) ω) (Fpin 0 a ω) ∂P) +
           bGain ≤ ∫ ω, intLagCost (H j) (Fpin i a ω) (Fpin 0 a ω) ∂P := by
   obtain ⟨A, _, hshape⟩ :=
-    secondDiff_le_rpow_of_atom_lt_half F hexp hatom P hP μ hμ (1 / 4) (by norm_num) (by norm_num)
+    h_secondDiff_le_rpow_of_atom_lt_half F hexp hatom P hP μ hμ (1 / 4) (by norm_num) (by norm_num)
   have hshape' : ∀ t : ℝ, |t| ≤ 2 → ∀ u : ℝ, 0 < u → u ≤ 1 →
       secondDiff μ t u ≤ A * u ^ (5 / 4 : ℝ) := by
     simpa only [show (3 : ℝ) / 2 - 1 / 4 = 5 / 4 by norm_num] using hshape
-  have hdiff := (slopeCost_deriv_holder_of_atom_lt_half F hexp hatom P hP μ hμ
+  have hdiff := (h_slopeCost_deriv_holder_of_atom_lt_half F hexp hatom P hP μ hμ
       (1 / 4) (by norm_num) (by norm_num)).1
   obtain ⟨gap, hgap, hvertical⟩ := exists_abs_subgradient_le_of_strictConvex μ
-    (strictConvex_timeConstant_of_atom_lt_half F hexp hatom P hP μ hμ) 1
+    (h_strictConvex F hexp hatom P hP μ hμ) 1
   let κ := gap / 4
   have hκ : 0 < κ := by positivity
   obtain ⟨Λs, hΛs, hswitch⟩ := h_int_pin_switch_lag_mass F hexp hatom P hP μ hμ
