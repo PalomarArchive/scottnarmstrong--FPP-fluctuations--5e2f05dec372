@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:49 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:51 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 17:50 | `5fe4bdbf4` | CX-CANCEL |
 | 2026-12-13 17:47 | `a0a9dc4c4` | CX-ATTAIN |
 | 2026-12-13 17:47 | `c57f3db94` | FINW-08 |
 | 2026-12-13 17:42 | `11bf6322d` | CM-PRICE |
@@ -513,6 +514,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:49 | 204,810 | 1276 |
 | 2026-12-13 17:47 | 204,810 | 1276 |
 | 2026-12-13 17:45 | 204,810 | 1276 |
 | 2026-12-13 17:43 | 204,810 | 1276 |
@@ -541,7 +543,6 @@
 | 2026-12-13 16:59 | 204,810 | 1276 |
 | 2026-12-13 16:57 | 204,810 | 1276 |
 | 2026-12-13 16:55 | 204,810 | 1276 |
-| 2026-12-13 16:53 | 204,810 | 1276 |
 | 2026-12-13 16:53 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
@@ -675,7 +676,7 @@
 | CK-EFFECT | G1b | ✅ proved |
 | CK-LBOX | G1b | ◐ conditional (finishing packet pending) |
 | CK-MAKE | G1b | ◐ conditional (finishing packet pending) |
-| CK-MANY | G1b | ⏳ in progress |
+| CK-MANY | G1b | · not started |
 | CK-MOMENT | G1b | ◐ conditional (finishing packet pending) |
 | CK-ODEFS | G1b | ✅ proved |
 | CK-PROJECT | G1b | · not started |
@@ -716,7 +717,7 @@
 | CV-RENORM | U2 | ✅ proved |
 | CV-STRICT | U2 | ✅ proved |
 | CX-ATTAIN | G2b | ◐ conditional (finishing packet pending) |
-| CX-CANCEL | G2b | ⏳ in progress |
+| CX-CANCEL | G2b | ◐ conditional (finishing packet pending) |
 | CX-COUNT | G2b | ✅ proved |
 | CX-DECIDE | G2b | ✅ proved |
 | CX-EXP | G2b | ⏳ in progress |
@@ -728,7 +729,7 @@
 | CX-NONE | G2b | · not started |
 | CX-OUTSIDE | G2b | ⏳ in progress |
 | CX-PRESERVE | G2b | · not started |
-| CX-PROTECT | G2b | · not started |
+| CX-PROTECT | G2b | ⏳ in progress |
 | CX-RESP | G2b | · not started |
 | CX-RESTORE | G2b | · not started |
 | CX-SEP | G2b | ◐ conditional (finishing packet pending) |
