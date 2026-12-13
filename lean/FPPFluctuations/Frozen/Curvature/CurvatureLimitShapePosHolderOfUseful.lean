@@ -46,7 +46,7 @@ theorem curvature_limitShape_pos_holder_of_useful (F : Measure ℝ≥0)
     ∃ c : ℝ, 0 < c ∧ (∀ t ∈ Set.Icc (-1 : ℝ) 1, c ≤ κ t) ∧
       ∃ γ K : ℝ≥0, 0 < γ ∧ HolderOnWith K γ κ (Set.Icc (-1) 1) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPCurvature.Provider.curvature_limitShape_pos_holder_of_useful F hexp huse₀ huse P hP μ hμ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
