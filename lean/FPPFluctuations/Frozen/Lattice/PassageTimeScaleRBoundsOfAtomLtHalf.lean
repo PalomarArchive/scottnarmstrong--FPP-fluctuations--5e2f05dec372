@@ -43,7 +43,7 @@ theorem passageTime_scaleR_bounds_of_atom_lt_half (F : Measure ℝ≥0) [IsProba
         P {ω | (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ) <
             n * slopeCost μ t - c * scaleR μ n t} :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPLattice.Provider.passageTime_scaleR_bounds_of_atom_lt_half F hexp hatom P hP μ hμ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

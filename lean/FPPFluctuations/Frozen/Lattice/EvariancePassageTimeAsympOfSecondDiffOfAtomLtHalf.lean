@@ -38,7 +38,7 @@ theorem evariance_passageTime_asymp_of_secondDiff_of_atom_lt_half (F : Measure �
           evariance (fun ω => (passageTime ω 0 (vtx n (round ((n : ℝ) * t))) : ℝ)) P ≤
             ENNReal.ofReal ((C * (n : ℝ) ^ ((p - 1) / (2 * p - 1))) ^ 2) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPLattice.Provider.evariance_passageTime_asymp_of_secondDiff_of_atom_lt_half F hexp hatom P hP μ hμ p a b u₀ hp ha hb hu₀
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

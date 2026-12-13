@@ -34,7 +34,7 @@ theorem secondDiff_ge_of_evariance_le_of_atom_lt_half (F : Measure ℝ≥0) [IsP
           ENNReal.ofReal ((C * (n : ℝ) ^ ((1 : ℝ) / 3)) ^ 2)) →
       ∀ u : ℝ, 0 < u → u ≤ u₀ → c * u ^ 2 ≤ secondDiff μ t u :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPLattice.Provider.secondDiff_ge_of_evariance_le_of_atom_lt_half F hexp hatom P hP μ hμ C n₀
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
