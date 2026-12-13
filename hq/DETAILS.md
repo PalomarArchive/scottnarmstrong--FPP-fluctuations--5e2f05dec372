@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 11:24 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 11:26 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -76,7 +76,7 @@
 | L-COR-5/6 | regular squares, fresh fillings; Lemma top, eraselemma | corridors.tex 309–404 | 2,500 | COR-CHART (landed), COR-COARSE (landed), COR-CONTACT (landed), COR-ERASE (landed), COR-FILL (landed), COR-PLANAR (landed) | ✅ proved |
 | L-COR-7 | Lemma activation | corridors.tex 405–458 | 1,750 | COR-ACTIVATE (landed), COR-ACTIVATE-b (landed) | ✅ proved |
 | L-COR-8 | counting and iteration ⇒ Thm main `J(h) ≤ C_ε e^{εh}` (l.118–123) | corridors.tex 459–521 | 1,750 | COR-COUNT (landed), COR-MAIN (landed) | ✅ proved |
-| L-COR-9 | Cor move, Cor oblique (the vertical-shift comparisons used by sc/pow/int) | corridors.tex 522–570 | 1,250 | COR-CHARGE (landed), COR-CHART (landed), COR-INCREMENT (landed), COR-MOVE (landed) | ✅ proved |
+| L-COR-9 | Cor move, Cor oblique (the vertical-shift comparisons used by sc/pow/int) | corridors.tex 522–570 | 1,250 | COR-CHARGE (landed), COR-CHART (landed), COR-INCREMENT (landed), COR-MOVE (landed), COR-MOVE-b (landed) | 🟦 landed, audit pending |
 | L-SC-2 | Lemma scalelem, Lemma swap (deterministic scale comparisons, `B`, shift `B(s,t&#x27;) ≤ C(B + √(s | scales.tex 132–176 | 1,250 | SC-SCALE (landed), SC-SWAP (landed) | ✅ proved |
 | L-SC-3 | records for a contradiction; symmetric transverse width | scales.tex 177–260 | 1,750 | SC-TAIL (landed), SC-WIDTH (landed) | ✅ proved |
 | L-SC-4 | uniform estimates on small cells; Lemma connect | scales.tex 261–303 | 1,750 | SC-PAIR (landed), SC-CONNECT (landed), SC-EXTEND (landed) | ✅ proved |
@@ -86,7 +86,7 @@
 | L-SC-8 | Prop balance (penalty derivatives in the limit; Monge ⇒ convex) | scales.tex 461–542 | 3,500 | SC-BAL-SHIFT (landed), SC-BAL-LIMIT (landed), SC-BAL (landed), SC-BAL-SHIFT-b (landed) | ✅ proved |
 | L-SC-9 | identifying the central cost ⇒ Thm main (A) | scales.tex 543–590 | 1,750 | SC-CENTRAL (landed), SC-UPPER (landed), SC-CLOSE (landed), SC-CORE (landed), SC-ASM-A (landed), SC-COR (landed) | ✅ proved |
 | L-SC-10 | Thm regular (B): `d_t(u) ≤ C_ε u^{3/2−ε}`, `R B³ ≥ c n` | scales.tex 595–652 | 1,750 | SC-REGDET (landed), SC-TUBE (landed), SC-FORCE-COV (landed), SC-FORCE (landed), SC-ASM-B (landed) | ✅ proved |
-| L-POW-2 | the upper bound in second differences; contact estimate; Lemma firstC | power.tex 120–219 | 2,500 | POW-CONTACT (landed), POW-MAJORANT (landed), POW-PINCORE (landed), POW-MAJORANT-b (landed) | 🟦 landed, audit pending |
+| L-POW-2 | the upper bound in second differences; contact estimate; Lemma firstC | power.tex 120–219 | 2,500 | POW-CONTACT (landed), POW-MAJORANT (landed), POW-PINCORE (landed), POW-MAJORANT-b (landed) | ✅ proved |
 | L-POW-3 | direction control at a contact; Lemma orient | power.tex 220–329 | 3,500 | POW-DIRECT (landed), POW-PINCORE (landed), POW-RARE (landed), POW-TEST (landed), POW-DIRECT-b (landed), POW-DIRECT-c (landed) | ✅ proved |
 | L-POW-4 | gain on separating pinned routes; Prop gain, Lemmas loss, patch | power.tex 330–483 | 5,000 | POW-COPY (landed), POW-ENDPOINT (landed), POW-GAIN (landed), POW-MONGE (landed), POW-MOVE (landed), POW-PATCH (landed), POW-PINCORE (landed), POW-RAY (landed), POW-SAVE (landed), POW-TRANSFER (landed), POW-TRANSFER-b (landed) | ✅ proved |
 | L-POW-5 | lower bound for errors on an interval of slopes; Prop obstruction, Lemma binary | power.tex 484–571 | 2,500 | POW-MONGE (landed), POW-OBSTRUCT (landed), POW-TREE (landed) | ✅ proved |
@@ -107,7 +107,7 @@
 | L-REG-5 | Prop mean (`EX_s ≥ c Q_s`); deficits `Z_s`; Lemma soft | regularity.tex 321–372 | 2,500 | REG-CONNECTION (landed), REG-MEAN (landed), REG-SOFT (landed) | 🟦 landed, audit pending |
 | L-REG-6 | the history inequality; mgf bound | regularity.tex 374–406 | 1,250 | REG-HISTORY (landed) | ✅ proved |
 | L-REG-7 | cancellation on a geodesic; the direction fact (l.428); smallhistory | regularity.tex 409–446 | 2,500 | REG-CANCEL (landed), REG-DIRECTION (landed), REG-PATHS (landed) | 🟦 landed, audit pending |
-| L-REG-8 | Thm collision (entropy/Jensen) | regularity.tex 448–467 | 1,250 | REG-COLLISION (running), REG-PATHS (landed) | ⏳ in progress |
+| L-REG-8 | Thm collision (entropy/Jensen) | regularity.tex 448–467 | 1,250 | REG-COLLISION (planned), REG-PATHS (landed) | ⏳ in progress |
 | L-REG-9 | variance test with a predictable multiplier ⇒ Thm main (= A-L1, A-L2) | regularity.tex 470–532 | 2,500 | REG-GAIN (landed), REG-PREDICTABLE (landed) | ◐ conditional (finishing packet pending) |
 | L-APE-2 | comparison for two families (Prop move), local directions (Lemma dirs), contacts for ordered families (modifies lat §§3–6) | aperture.tex 119–295 | 6,000 | P-MOVE (landed), P-DIRS (landed) | ✅ proved |
 | L-APE-3 | scales for a contradiction; Lemma sizes; the symmetric width under (G) | aperture.tex 296–392 | 1,750 | P-GEOM (landed), P-RECORD (landed), P-CELLS-SIZE (landed) | ✅ proved |
@@ -115,7 +115,7 @@
 | L-APE-5 | large values of the tail parameter | aperture.tex 427–479 | 1,750 | P-SUMTAIL (landed), P-LARGE-UPPER (landed), P-LARGE (landed) | ✅ proved |
 | L-APE-6 | penalties; Lemma tight | aperture.tex 480–531 | 1,750 | P-TIGHT-LOC (landed), P-TIGHT (landed) | ✅ proved |
 | L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | P-LIM (landed), P-BAL-a (landed), P-BAL-b (landed) | ✅ proved |
-| L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | P-CENTRAL (running), P-TAILS-BLOCK (landed) | ⏳ in progress |
+| L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | P-CENTRAL (landed), P-TAILS-BLOCK (landed) | ◐ conditional (finishing packet pending) |
 | L-APE-9 | Thm tails (= A-L5) | aperture.tex 653–695 | 1,250 | P-TAILS (landed) | ◐ conditional (finishing packet pending) |
 | L-ASM-1 | A-L1, A-L2 from REG-9 (plus small `z` by positivity of the variance, l.524) | assembly | 750 | ASM-L1D (landed), ASM-L2D (landed) | ◐ conditional (finishing packet pending) |
 | L-ASM-3 | A-L3, A-L4a, A-L4b from INT-7 | assembly | 500 | ASM-L3D (landed), ASM-L4aD (landed), ASM-L4bD (landed) | 🟦 landed, audit pending |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 11:25 | `d13ebe2ef` | P-CENTRAL |
 | 2026-12-13 11:19 | `86ec8e9ad` | REG-CANCEL-fin |
 | 2026-12-13 11:17 | `97978439b` | SEAL-LAT1 |
 | 2026-12-13 11:15 | `2034544bc` | REG-CANCEL |
@@ -375,6 +376,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 11:25 | 203,664 | 1267 |
+| 2026-12-13 11:25 | 203,664 | 1267 |
+| 2026-12-13 11:24 | 202,380 | 1264 |
 | 2026-12-13 11:24 | 202,380 | 1264 |
 | 2026-12-13 11:22 | 202,380 | 1264 |
 | 2026-12-13 11:20 | 202,380 | 1264 |
@@ -402,6 +406,3 @@
 | 2026-12-13 11:03 | 199,486 | 1234 |
 | 2026-12-13 11:02 | 199,486 | 1234 |
 | 2026-12-13 11:02 | 198,637 | 1231 |
-| 2026-12-13 11:02 | 198,637 | 1231 |
-| 2026-12-13 11:01 | 198,588 | 1230 |
-| 2026-12-13 11:01 | 198,588 | 1230 |
