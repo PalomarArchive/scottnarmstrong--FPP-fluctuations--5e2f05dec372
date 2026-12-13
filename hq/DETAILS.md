@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 02:26 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 02:29 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -20,8 +20,8 @@
 | G-connect | Dyadic connection at a trial scale | 201–210 | CELL-1 (landed) | ✅ proved |
 | G-cellpair | Two cells at ψ₁ level | 211 | CELL-2a (landed) | ✅ proved |
 | G-amp | slow / holder / amp at points; k-step moment | 213–227 | CELL-2b (landed) | 🟦 landed, audit pending |
-| G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (planned), CELL-4 (planned) | · not started |
-| G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (planned) | · not started |
+| G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (landed), CELL-4 (landed) | 🟦 landed, audit pending |
+| G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (landed) | 🟦 landed, audit pending |
 | G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-SPIKE (planned) | · not started |
 | G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1 (planned) | · not started |
 | G-ratio | Prop ratio: (t/s)^ρ ≤ R(t)/R(s) ≤ C(t/s)^{7/10} | 316–354 | RATIO-1 (planned), RATIO-2 (planned) | · not started |
@@ -49,6 +49,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 02:28 | `21b549efa` | CELL-4 |
+| 2026-12-13 02:28 | `1a4b4f828` | TUBE-1, CELL-3 |
 | 2026-12-13 02:26 | `2738051f2` | CELL-2b |
 | 2026-12-13 02:23 | `cc4a6f61a` | CDEV |
 | 2026-12-13 02:22 | `41a2044f3` | SHIFT-c |
@@ -78,6 +80,12 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 02:28 | 14,653 | 97 |
+| 2026-12-13 02:28 | 14,653 | 97 |
+| 2026-12-13 02:28 | 14,153 | 94 |
+| 2026-12-13 02:28 | 13,656 | 93 |
+| 2026-12-13 02:28 | 14,153 | 94 |
+| 2026-12-13 02:26 | 12,331 | 83 |
 | 2026-12-13 02:26 | 12,331 | 83 |
 | 2026-12-13 02:26 | 12,331 | 83 |
 | 2026-12-13 02:24 | 11,188 | 77 |
@@ -102,9 +110,3 @@
 | 2026-12-13 02:12 | 8,393 | 60 |
 | 2026-12-13 02:10 | 8,393 | 60 |
 | 2026-12-13 02:10 | 8,393 | 60 |
-| 2026-12-13 02:09 | 8,393 | 60 |
-| 2026-12-13 02:09 | 7,729 | 58 |
-| 2026-12-13 02:09 | 6,965 | 53 |
-| 2026-12-13 02:09 | 7,729 | 58 |
-| 2026-12-13 02:08 | 6,377 | 48 |
-| 2026-12-13 02:07 | 6,377 | 48 |

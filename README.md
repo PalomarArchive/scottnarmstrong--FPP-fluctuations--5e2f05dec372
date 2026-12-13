@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 02:26 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 02:29 UTC (refreshed every few minutes).*
 
-**Progress: 14 of 40 graph nodes proved (35%) · 3 landed and awaiting audit · 1 in progress · 22 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 14 of 40 graph nodes proved (35%) · 5 landed and awaiting audit · 1 in progress · 20 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -34,16 +34,17 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (1)
+### Workers now (0)
 
-| Job | Engine | Account | Running for |
-|---|---|---|---|
-| audit-AUD-9 | Opus | claude-13 | 4 min |
+None running.
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 02:28 | CELL-4 | rectangle estimate at every fixed length ratio (R2-1), conditional + assembled with CELL-2b chain |
+| 02:28 | TUBE-1 | Lemma tube and corollary tube2, conditional on the cell and rectangle estimates (*_of_cells); inputs Tube/Inputs |
+| 02:28 | CELL-3 | Lemma cells for cells at every lambda (conditional *_of_chain + orchestrator assembly with CELL-2b chain) |
 | 02:26 | CELL-2b | slow/holder/amp: point bound at every fixed parameter; k-step chain moment |
 | 02:23 | CDEV | cellDev boundedness, attainment bounds and a.e.-measurability for arbitrary endpoint sets |
 | 02:22 | SHIFT-c | Proposition shift (eq. increment): assembly |
@@ -51,13 +52,12 @@ Gaussian white noise or Poisson noise):
 | 02:15 | LEDGER-1 | decisions D-4..D-9, deviations DV-1/2 RV-1/2, audit source notes |
 | 02:14 | CELL-2a | two cells at psi1 level at a trial scale (Lemma cells, l.211) |
 | 02:14 | FINAL-4a | bridges from the abstract main theorem to the four frozen roots (conditional, distinct names) |
-| 02:13 | SHIFT-c1 | shift without the coupling: measurability of F, integrated crude bound, integrated minimum, stationarity |
-| 02:10 | CELL-1 | dyadic connection estimate at a trial scale (Lemma cells, connect) |
 
 ### Audits
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-9 | PASS | 02:28 |
 | audit-AUD-8 | PASS | 02:21 |
 | audit-AUD-6 | PASS | 02:17 |
 | audit-AUD-7 | PASS | 02:16 |
@@ -65,7 +65,6 @@ Gaussian white noise or Poisson noise):
 | audit-AUD-4 | PASS | 02:06 |
 | audit-AUD-3 | PASS | 01:54 |
 | audit-AUD-2 | PASS | 01:40 |
-| audit-AUD-1 | PASS | 01:33 |
 
 ![Lean lines](hq/lines.svg)
 
