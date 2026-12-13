@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 14:50 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 14:52 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 14:51 | `89a214738` | CM-DEFS |
+| 2026-12-13 14:50 | `514871164` | CV-BOX, CV-RENORM |
 | 2026-12-13 14:50 | `5ecc064a1` | CC-DEFS, CF-GWALK |
 | 2026-12-13 14:46 | `db5116182` | CE-LPDUAL, CV-HIGHWAY |
 | 2026-12-13 14:46 | `f83b0010c` | CC-DUAL |
@@ -397,6 +399,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 14:50 | 204,810 | 1276 |
 | 2026-12-13 14:49 | 204,810 | 1276 |
 | 2026-12-13 14:48 | 204,810 | 1276 |
 | 2026-12-13 14:46 | 204,810 | 1276 |
@@ -426,7 +429,6 @@
 | 2026-12-13 13:57 | 204,810 | 1276 |
 | 2026-12-13 13:55 | 204,810 | 1276 |
 | 2026-12-13 13:53 | 204,810 | 1276 |
-| 2026-12-13 13:51 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -535,7 +537,7 @@
 | CJ-SHAPE | F2 | · not started |
 | CJ-SMOOTH | F2 | · not started |
 | CJ-TILTS | F2 | · not started |
-| CM-DEFS | G2a | ⏳ in progress |
+| CM-DEFS | G2a | 🟦 landed, audit pending |
 | CM-ENDS | G2a | · not started |
 | CM-GLUE | G2a | · not started |
 | CM-GOOD | G2a | · not started |
@@ -551,19 +553,19 @@
 | CM-UNITS | G2a | · not started |
 | CM-VMAIN | G2a | · not started |
 | CU-DEF | U1 | 🟦 landed, audit pending |
-| CU-EXPLORE | U1 | · not started |
-| CU-RUNS | U1 | ⏳ in progress |
+| CU-EXPLORE | U1 | ⏳ in progress |
+| CU-RUNS | U1 | · not started |
 | CU-SHARP | U1 | · not started |
 | CU-SUPER | U1 | · not started |
 | CU-VDBK | U1 | · not started |
 | CV-BASE | U2 | 🟦 landed, audit pending |
-| CV-BOX | U2 | · not started |
+| CV-BOX | U2 | 🟦 landed, audit pending |
 | CV-COUNT | U2 | · not started |
 | CV-HALF | U2 | 🟦 landed, audit pending |
 | CV-HIGHWAY | U2 | 🟦 landed, audit pending |
 | CV-MODB | U2 | · not started |
 | CV-MODU | U2 | · not started |
-| CV-RENORM | U2 | · not started |
+| CV-RENORM | U2 | 🟦 landed, audit pending |
 | CV-STRICT | U2 | · not started |
 | CX-CANCEL | G2b | · not started |
 | CX-COUNT | G2b | · not started |
@@ -592,7 +594,7 @@
 | CZ-CHANGE | FOUND | ⏳ in progress |
 | CZ-COND | FOUND | 🟦 landed, audit pending |
 | CZ-DEFS | FOUND | 🟦 landed, audit pending |
-| CZ-LAYER | FOUND | · not started |
+| CZ-LAYER | FOUND | ⏳ in progress |
 | CZ-PRED | FOUND | · not started |
 | CZ-SAMPLE | FOUND | ⏳ in progress |
 | CZ-USEFUL | FOUND | 🟦 landed, audit pending |
