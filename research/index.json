@@ -637,6 +637,17 @@
       "tex_sha256": "bbeff5cc60a5a0a939945cb6514e39b276d7e507a8121bb51c29e33a8a680829",
       "block_heights": [],
       "historical_digest": false
+    },
+    {
+      "paper": "gates",
+      "version": 1,
+      "batch": "B18",
+      "pdf": "archive/20261213T071420Z/gates.pdf",
+      "tex": "archive/20261213T071420Z/gates.tex",
+      "pdf_sha256": "d9fa0ffeeb2042f116716c4e9600167bdc14ebf0311bbc123a3473b3db8d59e5",
+      "tex_sha256": "7c53488689c0415d324a8a7fc3ad2706c60cdd68dbe0962d4889c71178dfb54d",
+      "block_heights": [],
+      "historical_digest": false
     }
   ],
   "batches": {
@@ -814,6 +825,15 @@
       "submitted_utc": "2026-12-13 06:58:22",
       "manifest_sha256": "4bae1d7525e3baae08dfbc655d7b50cfdbf103ab5b7b4c72f7f5cceb1f130f6d",
       "last_check_utc": "2026-12-13T06:58:25+00:00",
+      "files": 3,
+      "confirmed": 0,
+      "heights": []
+    },
+    "B18": {
+      "folder": "archive/20261213T071420Z",
+      "submitted_utc": "2026-12-13 07:14:20",
+      "manifest_sha256": "3f82c8287c483d71b034752d4f5bd04b53e96558c70325af120d14e393e0c868",
+      "last_check_utc": "2026-12-13T07:14:22+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []

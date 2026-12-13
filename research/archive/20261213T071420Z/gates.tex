@@ -1,0 +1,428 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.07in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false,colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Matching arrival values}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Matching arrival values}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+
+
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Qz}{\mathcal Q_z}
+\newcommand{\hatP}{\widehat P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\Lamb}{\Lambda}
+\newcommand{\ov}{\overline}
+\newcommand{\area}{\mathcal D}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\pair}{\mathcal P}
+\title{Matching arrival values around two encounters\\in planar first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent We consider two samples in layered strips. In each, paths from two groups of starts approach one another near a specified site. We give a change of weights in four intervals around each site. After this change the central regions can be interchanged, preserving the local quantities of~\cite{marks}. The change is made using information in the whole sample. The conclusion about interchange holds even with further changes in a smaller region, subject to bounds on the costs there. We prove exact identities for differences of arrival values, including the secondary costs used in the presence of ties. The proof uses the proposed estimates of the companion papers, in particular~\cite{layers,enc,marks,chan}. This paper concerns one radius. A separate argument is needed to show that an interchange is available with sufficiently high probability under the original laws.
+
+\section{Setting}\label{intro}
+On the unoriented edges of the square lattice take independent nonnegative weights of common law~$\nu$ with~$\tau_*=\inf\operatorname{supp}\nu$. Assume
+\begin{equation}\label{U}\tag{U}
+ \E e^{b\tau_e}<\infty\ \text{for some }b>0,\qquad
+ \begin{cases}
+  \nu(\{0\})<p_c &\text{if }\tau_*=0,\\
+  \nu(\{\tau_*\})<\vec p_c &\text{if }\tau_*>0 .
+ \end{cases}
+\end{equation}
+The thresholds are for ordinary and oriented bond percolation. Write~$\mu$ for the time constant, set~$g(t)=\mu(1,t)$, fix~$|t|\le1$, and put
+\[
+ P(v)=v_2-tv_1,\qquad \ell(v)=g(t)v_1+g'(t)P(v).
+\]
+For a walk from~$x$ to~$y$ use the reduced cost
+\[
+ A(\pi)=\sum_{e\in\pi}\tau_e-\ell(y-x)
+\]
+with multiplicities in the sum. The estimates use the scales
+\begin{equation}\label{scales}
+ d_t(u)=\tfrac12(g(t+u)+g(t-u))-g(t),\qquad
+ s d_t(Q_s^2/s)=Q_s>0,\qquad W_s=Q_s^2 .
+\end{equation}
+We use the strict convexity and differentiability result of~\cite{use}. Constants here are uniform in the indicated slopes.
+
+\paragraph{Layers.}
+Time is the first coordinate. Divide a vertical strip of length~$N$ into layers of integer length~$L$ dividing~$N$, omitting the vertical edges on each of their faces. Walks cross the layers in order with arbitrary motion inside each one. More precisely, use separate copies of the layers, and a directed transition of cost zero from each exit site to the identical entrance site of the next layer. All ordinary edges can be traversed in either direction. A walk can visit a face in its own layer more than once. We count common edges only among ordinary edges. Subwalks can begin and end at arbitrary sites in the appropriate layer copies. The reduced cost uses the physical displacement. All transitions have zero displacement.
+
+\subsection{Two samples}
+
+Use the data of~\cite[Sections~1--2]{marks}. We recall what we need. For a large integer~$k$ put
+\[
+ n=k^{20},\qquad L=k^{19},\qquad d=\lfloor W_L\rfloor,\qquad
+ N=mL,\qquad n^{1+\zeta}\le N\le 3 n^{1+\zeta}.
+\]
+Take~$0<h_0<10^{-4}$ as there, $\zeta=h_0/100$, $0<a<\zeta/100$, and a tilt~$q$ with~$|q-p|\le 1/Q_n$ and~$q=g'(t')$ for~$|t'|\le1$. In each sample there are two problems~$J=A,B$. Use separate initial prices~$f_J(y)+(q-p)y$ and common terminal price~$-(q-p)y$ at height~$y$. The initial prices are finite on nonempty subsets of~$[-n^a W_n,n^a W_n]\cap\Z$ with all starts of~$A$ below those of~$B$ and a gap of at least~$n^{-a}W_n$. Use infinite initial prices elsewhere. Add these prices to the reduced cost~$A(\pi)$, using the letter~$A$ with an argument for costs.
+
+Write~$D^J$ for the minimum arrival values, including initial price, and~$H$ for the minimum continuation values including terminal price. Write~$M_J$ for the full minimum and~$\Delta=M_A-M_B$. Ordinary edges have additional independent continuous secondary costs uniform on~$[1,2]$, with no secondary prices. Use lexicographic minimization when specifying both coordinates of a value. Conditions on sizes and slacks always concern primary costs. Initial sets, prices, $N$ and~$q$ may differ in the two samples. The same~$n,t$ are used throughout.
+
+In each sample specify one site
+\[
+ o=(iL,jd),\qquad n^{1-h_0/16}\le iL<N/2,\qquad |jd|\le n^3/2 .
+\]
+An \emph{option} is one of the following choices from~\cite{marks}, made without any restriction by class labels.
+\begin{enumerate}
+\item Keep the ordinary walks.
+\item Allow a downward displacement of~$d$ at cut~$i+1$.
+\item Allow a downward displacement of~$d$ at cut~$i$, and use the modified layer between cuts~$i,i+1$ with any integer cutoff~$z\in[jd,(j+1)d)$. Translate down by~$d$ the edges of this layer with midpoint~$v$ satisfying~$P(v-o)\le z-jd+1/2$. Keep the other edges and fill the gap from an auxiliary independent field.
+\end{enumerate}
+In the third choice one can also omit the displacement while using the modified layer. The displacement itself has zero cost. Subtract~$\ell$ on each actual edge, excluding this displacement. Use the same auxiliary field for every cutoff. We need the following class of walks, with~$B_0$ as in~\cite{marks},
+\begin{equation}\label{short}
+ \text{any option for }J,\qquad
+ \text{priced cost at most }M_J+4 b_L,\qquad b_L=(\log n)^{B_0}Q_L .
+\end{equation}
+The comparison level~$M_J$ is always ordinary in the environment in question.
+
+\paragraph{Coordinates.}
+Use a common radius
+\begin{equation}\label{radii}
+ r=2^{m'} L\in[n^{1-h_0/4},n^{1-h_0/8}]
+\end{equation}
+with an integer~$m'$. Identify the two samples by integer translation sending one specified site to the other. From now on use coordinates
+\[
+ u=(v_1-o_1)/r,\qquad y=P(v-o)/W_r .
+\]
+A height on a cut is given in these coordinates unless otherwise indicated. \emph{All primary costs and prices below, including~$M_J,D^J,H,\Delta$, are divided by~$Q_r$}, except when physical units are explicit. Use a smaller fixed dyadic number~$h=2^{-l}<1/16$, a large number~$D$, and windows
+\begin{equation}\label{win}
+ \mathcal W_\pm=\{u=\pm h,\ |y|\le b\},\qquad 0<b<1/4 .
+\end{equation}
+All fixed dyadic times in this proof are cuts for sufficiently large~$n$. A site specified by a real transverse coordinate uses nearest-integer rounding in physical units.
+
+\paragraph{Assignments.}
+Use indices~$e,f\in\{1,2\}$. In assignment~$(e,f)$ keep sample~$e$ with its problems, taking from sample~$f$ the weights with midpoint in
+\[
+ \mathcal C=\{|u|\le1,\ |y|\le D\}.
+\]
+This includes primary, secondary and auxiliary weights. No midpoint ambiguity at a time boundary occurs since vertical edges there have been omitted. The \emph{hole} is~$\mathcal H=\mathcal C\cap\{|u|\le h\}$. We allow replacement of the data in the two holes before making the assignments. Such replacements will be called completions. Precise energy conditions on these completions are given below. The entire two original samples are available in making an initial change of weights, which is outside the holes.
+
+\subsection{What has to agree}
+
+For an assignment~$(e,f)$ made after the change, require the following two properties.
+\begin{enumerate}
+\item[(i)] All walks in~\eqref{short} visit~$\mathcal W_-,\mathcal W_+$ at their transitions and stay in~$|y|<D/2$ between them. The primary minima in this assignment satisfy
+\begin{equation}\label{drop}
+ |M_J^{ef}-(M_J^e-S_*)|\le 1
+\end{equation}
+for a common~$S_*$, using the original values on the right, before any changes or completions.
+\item[(ii)] On~$\mathcal W_-$ the function~$D^J$ equals the original one of~$f$ plus a constant, for each~$J$ separately. On~$\mathcal W_+$ the function~$H$ equals the original one of~$f$ plus a constant. These equalities hold also for lexicographic values, with additional secondary constants.
+\end{enumerate}
+The arrays in (ii) do not use weights in the time interval between the two windows. For the assignments with the same second index the fields there agree within~$|y|\le D$, including any completion. For the optional changes of a layer this gives agreement on walks staying in~$|y|<D/2$ since~$d/W_r=o(1)$. Thus (i)--(ii) give the conditions of~\cite[Proposition~7.1]{marks} for comparing such assignments. Formula~\eqref{drop} also bounds the change in~$\Delta$ at fixed first index by four in scaled units.
+
+
+\section{Hypotheses for the change}\label{inputs}
+
+Extend the environments beyond their end cuts by independent layers as needed for geometric tests. In each sample center these tests at~$o$ with slope~$t$.
+
+\paragraph{Energy bounds.}
+Use the intervals of layers~$I$ of~\cite[Section~3]{layers} with physical time distances
+\[
+ [0,L],\ [L,2L],\ [2L,4L],\ \ldots
+\]
+on either side, covering distances through~$4n^{1.01}$. For a fixed~$Z\ge1$ use the condition
+\begin{equation}\label{Z}
+ Z_I\le Z\max(s/r,r/s)^\lambda,\qquad s=\text{length of }I,
+\end{equation}
+where~$Z_I$ is the variable of~\cite[(2.9)]{layers} and~$\lambda$ is chosen as in its Sections~3--4. It controls costs in all subintervals of~$I$. For the layer at cut~$i$, require this also in every modified layer of the options. Use~\eqref{Z} on the original samples throughout, and on the assignments before the change at least in~$|u|\le1$. In these last tests use the original holes. Conditions at the other times for the assignments are automatic from those of the original samples.
+
+A completion is admissible if~\eqref{Z} holds in~$|u|\le h$ for all assignments, including the modified layers. These are conditions on whole intervals~$I$, including the weights at~$|y|>D$. We only need completions for which the relevant minima are attained and the stated secondary minimizations are available. These conditions hold almost surely under product laws, also for each fixed interchange. Our arguments apply pointwise when they hold.
+
+\paragraph{Global estimates on the originals.}
+Use the following extra conditions only on the two original samples.
+\begin{enumerate}
+\item All options have minima at least~$M_J-o(1)$ for the corresponding class.
+\item The estimates for end portions inside a layer of~\cite[Section~4.3]{layers} hold throughout the polynomial location range there, both on ordinary and on the specified modified layers.
+\item Every ordinary walk of slack one or less for either problem which visits~$|y|\le R$ at the central transition stays within~$|y|\le D_0$ in~$|u|\le 8$. On this part all its subwalks have absolute reduced costs at most~$D_0$ and its transverse changes over time differences at most~$v\le 1$ are at most
+\begin{equation}\label{motion}
+ D_0(v+L/r)^\alpha
+\end{equation}
+for a fixed~$\alpha>0$.
+\end{enumerate}
+Require item~3 also for a visit to~$|y|\le1$ at any one cut in~$|u|\le1/16$, with a separate constant~$D_1$ depending only on~$Z$ and the law. The fixed~$R,D_0$ will be specified in the proof. We explain below why the last condition follows from~\eqref{Z} and estimates with overwhelming probability, for every fixed~$R$ on taking~$D_0$ sufficiently large. The first is supplied by~\cite[Lemma~3.1]{marks}. Throughout the paper an~$o(1)$ in an input estimate can be taken to be a fixed polylogarithmic multiple of~$Q_L/Q_r$ or~$W_L/W_r$ as appropriate, tending to zero uniformly in~\eqref{radii}.
+
+\paragraph{Approaching paths.}
+In each original sample there are two ordinary walks~$\pi_A,\pi_B$, one for each problem, of slack~$o(1)$, with~$|y|=o(1)$ at the central transition and no common ordinary edge before that transition. Use also two tests in the original sample, with~$0<\xi,\xi'\le1$.
+\begin{enumerate}
+\item[(a)] Any two ordinary walks for the same problem of slack at most~$\xi$, staying in~$|y|\le D_0$ in~$|u|\le8$, share an ordinary edge in every interval of whole layers of length at least~$1/16$ in~$|u|\le4$.
+\item[(b)] Among the same walks with slack at most~$\xi'$ the heights at the central transition have diameter at most~$b/10$.
+\end{enumerate}
+These are instances of the tests of~\cite[Section~1]{enc}. We choose~$b$ after~$\xi$ and before~$\xi'$. In particular no relation between the size of the slack for a test and its requested accuracy is presumed.
+
+\begin{thm}\label{main}
+Assume~\eqref{U}. Given~$Z$ there are~$R,D_0,D$ as above. For any~$\xi$ there is~$b$ as in~\eqref{win}. For any~$\xi'$ there is a dyadic~$h$ as above. Given also~$\eta>0$, there are tests on the four intervals
+\begin{equation}\label{four}
+ [-2,-1],\quad [-1,-1/2],\quad [1/2,1],\quad [1,2]
+\end{equation}
+and a random change of primary weights within these intervals in~$|y|<D-1$ with the following conclusions.
+\begin{enumerate}
+\item In the original product law for two independent samples the extra tests on~\eqref{four} pass with probability at least~$1-\eta$. There is a fixed finite list of random changes depending only on the weights in those intervals and fresh randomness. For each change the output law has density at most a fixed constant with respect to the input product law.
+\item For every pair satisfying the hypotheses of this section and the extra tests, a uniformly chosen member of the list, with its fresh randomness, gives (i)--(ii) simultaneously for every admissible completion and all four assignments with probability at least~$p_*>0$.
+\end{enumerate}
+The constants, including the length of the list, are uniform in the data for large~$n$. The quantity~$S_*$ is deterministic given~$r,t$ and the fixed parameters. All members of the list touch only a common fixed bounded range of scaled heights. The tests and changes on each interval can use the weights in both samples there.
+\end{thm}
+
+\paragraph{Why exact equalities are possible.}
+First we prescribe costs with a small fixed error along two incoming curves and one outgoing curve. After this change the portions away from those curves can be compared to the original paths in the sample supplying the central region. The errors allow the intersection test (a) to be used in unchanged layers. By interchanging portions of walks at actual intersections we then obtain the exact equalities on the two windows. The smaller tolerance of (b) is needed only for showing that the windows suffice for the minimization in~\eqref{short}.
+
+\section{Consequences of the geometric bounds}\label{geometry}
+
+We record details to keep track of which estimates are needed on completions. We use \cite[(2.1)]{layers} in the form
+\begin{equation}\label{rat}
+ c(s/l)^\rho\le Q_s/Q_l\le \sqrt{s/l},\qquad \rho=1/10,\qquad
+ 1\le l\le s,\qquad Q_s\ge c s^{1/4}.
+\end{equation}
+
+\begin{lemma}\label{compact}
+Consider an assignment before changing the four intervals, with any admissible completion. In a bounded range of scaled times the following hold with constants depending on the specified bounds and~$Z$.
+\begin{enumerate}
+\item Every walk with bounded endpoint heights has reduced cost bounded below. If the time difference is at most~$v\le 1$, its lower bound can be taken to be~$-C(v+L/r)^\alpha$. Here and below a displacement is included with its prescribed zero cost if an option is used.
+\item With bounded endpoints and bounded upper cost all visits and absolute subwalk costs are bounded. The transverse change between visits of time difference at most~$v\le1$ is at most~$C(v+L/r)^\alpha$.
+\item For ordinary minimum costs between cuts with bounded endpoints and time difference bounded below by a fixed positive number, the absolute value is bounded. An endpoint change of size~$v\le1$ at the same time changes the value by at most~$C(v+L/r)^\alpha$. Between the cuts~$-h,h$ at equal bounded transverse coordinates there is an ordinary crossing costing at most~$C(h+L/r)^\alpha$, uniformly as~$h$ decreases with~$hr\ge L$.
+\end{enumerate}
+One can take~$\alpha>0$ depending only on the law. If time is restricted to an interval of unaltered layers, the estimates on that interval apply also after arbitrary changes in other layers.
+\end{lemma}
+
+\begin{proof}
+Use~\cite[Lemma~3.1]{layers}, a deterministic consequence of~\eqref{Z}. Its lower bound for a subwalk with endpoints~$x,z$ in the scaled coordinates in a fixed time range, for~$l$ the physical length of a time interval of whole layers containing the piece, gives
+\begin{align}
+ A(\pi)&\ge c |y(z)-y(x)| Q_r/Q_l \notag\\
+ &\hspace{1.5em}
+ -C(1+\log(2+|y(x)|+|y(z)|))^C(1+r/l)^\gamma Q_l/Q_r ,
+ \label{linear}
+\end{align}
+in scaled units, where~$\gamma<\rho/4$. We can use~$L\le l\le (v+2L/r)r$ when the time difference is at most~$v$. For a modified layer the proof by joining intervals is identical. If a displacement is used, split at it. To verify the first two conclusions, one can first take~$l$ comparable to~$r$ with an appropriate fixed enlargement, splitting also at a visit of maximum absolute height. The sum of the positive terms controls this maximum up to a constant by the triangle inequality, since~$d/W_r=o(1)$. The logarithmic errors can be absorbed into half that linear bound plus a constant. This gives a constant lower bound and, under the upper budget, bounded heights. In the latter case apply the same inequalities before, on and after a subwalk for its absolute cost, then~\eqref{linear} on short pieces for the motion. If the displacement occurs in a short piece, its size~$d/W_r\le C(L/r)^{2\rho}$ is absorbed. For the lower bound on short pieces without an upper budget we may assume the cost is nonpositive to obtain the height bound first. This gives the first two items by~\eqref{rat}.
+
+The third item follows from the proof of~\cite[Theorem~A]{layers} with bounded~\eqref{Z}, and the upper cost bound of its Lemma~3.1 at length~$2hr$ for the last assertion. In that case the rounding error in physical cost is bounded and the remaining additive error in scaled units is at most~$C h^{-\gamma}Q_{2hr}/Q_r$. One can decrease~$\alpha$ throughout. All estimates on a given piece refer to the unaltered environment in that time interval, so they persist as stated.
+\end{proof}
+
+In what follows a constant depending on a bound for time separation can increase when that separation decreases. We use item~3 for endpoint changes only at time separations bounded away from zero independently of~$h$. An endpoint inside a layer in an original sample can be connected to the appropriate cut at the end of that layer by the end portion hypothesis in Section~\ref{inputs}, costing~$o(1)$ and changing height by~$o(1)$. We can also make the incoming connection from the cut at the start of its layer.
+
+\begin{lemma}\label{global}
+For the original samples the global estimates in Section~\ref{inputs} hold on~\eqref{Z} outside an event of overwhelming probability, with~$D_1$ depending only on the law and~$Z$, and~$D_0$ depending also on~$R$. The exceptional event can be taken common to all locations and radii of the two samples.
+\end{lemma}
+
+\begin{proof}
+Only item~3 requires further explanation. We give the slack modification in the proof of~\cite[Proposition~5.1 and Section~4.4]{layers}. A walk of priced slack~$Q_r$ in physical units is within that much of the optimum with its prescribed start and the same tilted free terminal. Work first in the primed units of~$t'$. With overwhelming probability the interval estimate~\cite[(2.9)]{layers} with polylogarithmic parameters holds for each possible start and each required location. This follows by polynomial unions. We have~$Q'_r\asymp Q_r$ and similarly at all lengths up to~$n$, by the comparison at the end of that paper. Thus on lengths~$l\ge r$ the slack divided by~$Q_l'$ is bounded. At the full length the argument of that proposition bounds all positions in units of~$W_N'$ and subwalk costs in units of~$Q_N'$ by polylogarithmic factors. In particular every cut portion has small relative slope, since~$L\gg(\log n)^C Q_N'$ for each fixed~$C$. More explicitly the lower shape estimate on a portion of length at least~$L$ with relative slope outside a fixed neighborhood would give a cost at least~$c L$ minus a polylogarithmic multiple of~$Q_N'$. This also places every cut in the polynomial range of the upper tests.
+
+For a portion of duration~$s\ge r$, double its length within the walk at either end until its duration exceeds a third of the whole length, or is equal to a third. The recurrence~\cite[(4.2)]{layers} applies in reverse order with additive errors divided by the unit at each step bounded polylogarithmically, including the slack term. Thus displacements from the central visit at distances~$s\in[r n^{h_0/32},2r n^{h_0/32}]$ are bounded by polylogarithmic multiples of~$W_s'$. This range fits on both sides by the location and radius conditions. Translate back to~$t$ using~$|t'-t|\le C W_n/n$, $W_s'\asymp W_s$ and~$s\le n$.
+
+Now apply the same recurrence along the doubling chain from~$8r$ to that range, in unprimed units, with the errors from~\eqref{Z} as in~\cite[Section~4.4]{layers}. The starting offset divided by~$W_l$ is at most~$R$ for every length~$l$ in the chain, and the added slack term~$Q_r/Q_l$ is bounded. In the notation~$X_l$ for the absolute displacement divided by~$W_l$, that proof gives
+\[
+ X_l\le\rho_3 X_{2l}+C_{R,Z}(l/r)^{2\gamma},
+ \qquad 0<\rho_3<1,\quad 2^{2\gamma}\rho_3<1 .
+\]
+Indeed the logarithms in the errors there now have argument at most~$C_R(2+X_l+X_{2l})$, and are absorbed exactly as there. The polylogarithmic bound at the largest length enters with a negative power of~$n$. Summing gives bounded heights at~$\pm8$, and the ordinary upper estimate and replacement give a bounded cost on the interval. Use Lemma~\ref{compact} to finish. All preliminary events used here hold with overwhelming probability uniformly by polynomial unions. This proves the claimed choices of constants.
+\end{proof}
+
+
+\section{Choosing the curves and the target costs}\label{assign}
+
+Work in each original sample, suppressing the sample index at first. Write~$y_J(u)$ for the height of~$\pi_J$ at a cut. Let~$c_0$ be the cost of the suffix of~$\pi_A$ from time zero with terminal price. Define on the witnesses
+\begin{align*}
+ x_J(u)&=\text{prefix cost to }u\text{ including price} - M_J+c_0,\\
+ z_J(u)&=\text{suffix cost from }u\text{ including price} - c_0 .
+\end{align*}
+Then~$0\le x_J(u)+z_J(u)=o(1)$. Moreover~$z_B(0)=o(1)$. To see this, one can exchange the suffix of either witness for that of the other from~$1/2$ onwards, adjusting the starting height of the interval~$[0,1/2]$. This costs at most the reduced cost of the corresponding part of the other witness plus~$o(1)$, by the endpoint estimate and~$|y_J(0)|=o(1)$. Optimality to within~$o(1)$ proves the assertion. Consequently
+\begin{equation}\label{bounded}
+ |y_J(u)|+|x_J(u)|+|z_J(u)|\le C_1\quad (|u|\le3)
+\end{equation}
+at all cuts, by the global estimates with~$R=1$. The constant~$C_1$ depends only on~$Z$ and the law.
+
+\begin{lemma}\label{sep}
+For each~$u=-2,-1/2$ we have
+\[
+ y_B(u)-y_A(u)\ge \delta_1>0,
+\]
+where~$\delta_1$ can depend also on~$\xi$.
+\end{lemma}
+
+\begin{proof}
+Suppose the order is reversed or the sites agree. The two prefixes meet in a layer copy by planarity and the order at the start. In detail the paths between two consecutive cuts are crossings of a planar strip. A reversal there gives a common vertex, and equality at a transition gives a common site in the preceding layer. Interchanging the remaining walks from a meeting gives two competitors with the same total cost and hence each with slack~$o(1)$. One follows~$\pi_B$ after the meeting while competing with~$\pi_A$ in problem~$A$. Both have bounded height at zero and satisfy the required confinement by the global estimates. They share no ordinary edge in~$[-1/4,-1/8]$, contradicting test (a).
+
+For small positive separation~$v$ keep the two prefixes through~$u$ and exchange the suffixes from~$u+1/8$ onwards. Adjust the starting heights on the intervening interval by Lemma~\ref{compact}, giving total extra cost at most~$C(v+L/r)^\alpha$. Each new competitor has slack at most that extra cost plus~$o(1)$, and passes near zero. For small enough fixed~$\delta_1$ the same contradiction follows whenever~$v<\delta_1$.
+\end{proof}
+
+\paragraph{Four prescribed crossings.}
+In each sample prescribe curves and offsets for~\cite[Theorem~A]{chan} as follows. In the first two intervals take two linear curves, indexed by~$J=A,B$. Put~$s_A=-1$, $s_B=1$. In the last two take one linear curve. The height pairs in the table are the two end heights.
+\[
+\begin{array}{c|c|c}
+ \text{interval}& \text{end heights}&\text{offset}\\ \hline
+ {[-2,-1]}&(y_J(-2),s_J)&-x_J(-2)\\
+ {[-1,-1/2]}&(s_J,y_J(-1/2))&x_J(-1/2)\\
+ {[1/2,1]}&(y_A(1/2),0)&z_A(1/2)\\
+ {[1,2]}&(0,y_A(2))&-z_A(2)
+\end{array}
+\]
+The bounds on the data in that theorem may be taken to be a constant~$D_c$ depending only on~$C_1$, independent of the separation parameter~$\min(\delta_1,1/2)$. In the coordinates based at the start of an interval, the nearest integer to the reference line may introduce a common shift at most~$1/W_r$. Adjust the curve by this shift to use the same physical anchors. At both joining cuts~$\pm1$ the rounding is identical across the two samples under their identification.
+
+Choose~$D>D_c+5$, to be enlarged below. On each interval the two environments to which the same change is applied consist of the original sample, and the assignment sharing its weights in~$|y|\le D$ on that interval. For the two outside intervals these are identical. In the two inside intervals, when the sample furnishing the common region is~$f$, the other environment has the weights of the other sample outside it. Thus the product hypotheses for the common region of~\cite{chan} hold. Every assignment~$(e,f)$ uses the first and fourth rows for~$e$, and the second and third for~$f$.
+
+Write~$S_1,\ldots,S_4$ for the four deterministic gains there and put~$S_*=\sum_i S_i$. Use the same parameters for both samples in each row. Let~$H_*$ denote the permitted excess in part (b) of that theorem and~$\eps$ the accuracy, so that~$S_i\ge10 H_*$. For now suppose all the conclusions of the theorem hold. In particular for each row and each curve there is a crossing between its anchors costing at most~$-S_i$ plus its offset plus~$\eps$. The changes are confined to the specified boxes of that theorem. Every walk segment in the interval visiting a box costs at least~$-S_i-D_c-1$. If it costs at most~$-S_i+H_*$, it stays within~$\eps$ of just one of the curves, its starting and ending times are within~$\eps$ of the ends of the interval and it costs at least~$-S_i$ plus the corresponding offset minus~$\eps$.
+
+\paragraph{Convention on small errors.}
+In Sections~\ref{bounds}--\ref{identities} write~$\omega$ for bounds tending to zero as~$h,\eps$ decrease and then~$n$ increases. They can be taken to have the form
+\[
+ C(h+\eps+L/r)^\beta+o(1)
+\]
+for a fixed~$\beta>0$, decreased as necessary, using Lemma~\ref{compact} and~\eqref{motion}. The constants in the errors and in bounds~$C b^\beta$ use fixed geometric bounds. They are independent of~$H_*,S_i$ and of the choice of completion. We give the order of the choices in Section~\ref{choices}.
+
+
+\section{Which crossings must a competitor use?}\label{bounds}
+
+Fix an assignment~$(e,f)$ with any admissible completion. Use a superscript for the original sample, including on~$c_0^e$. Below, a normalized prefix in sample~$e$ subtracts~$M_J^e-c_0^e$ and a normalized suffix subtracts~$c_0^e$. The two subtractions together amount to subtracting~$M_J^e$. All costs under discussion are scaled.
+
+\begin{lemma}\label{upper}
+For either~$J$ there is an ordinary competitor of priced cost at most
+\begin{equation}\label{top}
+ M_J^e-S_*+\omega .
+\end{equation}
+For an ordinary competitor required to use one given site of either window in~\eqref{win}, the same holds with error~$C b^\beta+\omega$.
+\end{lemma}
+
+\begin{proof}
+Use~$\pi_J^e$ to~$-2$, the two incoming prescribed crossings for~$J$, the two outgoing ones, and~$\pi_A^e$ from~2. By the offsets it suffices to join the two inside anchors with cost at most
+\begin{equation}\label{coreup}
+ -x_J^f(-1/2)-z_A^f(1/2)+C b^\beta+\omega .
+\end{equation}
+Take the same prescribed scaled height~$y$ at~$-h,h$, within rounding, or use zero for both in the first assertion. In sample~$f$ the two portions of~$\pi_J^f$ from~$-1/2$ to zero and~$\pi_A^f$ from zero to~$1/2$ cost in total~$-x_J^f(-1/2)-z_A^f(1/2)+o(1)$ by the definitions and the suffix comparison at zero. Omission of the parts in~$[-h,h]$ increases that cost by at most~$\omega$ by Lemma~\ref{compact}. The endpoints at~$-h,h$ are within~$b+\omega$ of the prescribed ones. Make those adjustments by the endpoint estimate on the two remaining intervals. The adjusted walks stay bounded by a constant depending only on the bound for the witnesses and~$Z$, by the same lemma. For large enough~$D$ they work unchanged in the assignment. In the completed center use the last crossing estimate of Lemma~\ref{compact}, giving~\eqref{coreup}. This proves both conclusions.
+\end{proof}
+
+We study every walk for a fixed class~$J$ in any of the options whose priced value is at most
+\begin{equation}\label{comp}
+ M_J^e-S_*+1 .
+\end{equation}
+The extra one permits using walks with a prescribed site as well as unconstrained walks.
+
+\begin{lemma}\label{hit}
+For sufficiently large~$H_*$ depending on~$D$ and the geometric bounds, each walk in~\eqref{comp} visits a box in every row. In each row take the segment from its first to its last box visit in that row. The four segment costs are at most~$-S_i+H_*$. Each segment follows one prescribed curve as in Section~\ref{assign}, and the two incoming indices are the same.
+\end{lemma}
+
+\begin{proof}
+The following comparisons concern visits to vertices, including the endpoints of any affected edge. Use as distinguished visits all visits in the chosen boxes and all visits in the central layers~$|u|\le1$ with~$|y|\le D+2$. Use the layer copy to decide the interval, counting either side of an optional displacement in the central layers. Outside these visits all edges are unchanged from the corresponding original option in~$e$. Indeed the enlargement by two covers the midpoint convention, the movement of edges by~$d$, and the filling from the auxiliary field. With no distinguished visits the first global estimate excludes~\eqref{comp} as soon as~$S_*>2$.
+
+Let~$v,w$ be the first and last distinguished visits. The normalized prefix to~$v$ and normalized suffix from~$w$ have lower bounds~$-C_D$. For the prefix, keep its original option if that option has already been used, connect to~$\pi_J^e$ at time~3 at cost at most~$C_D$, and continue on the witness. The connection is made in the original sample. Use the end portion hypothesis and Lemma~\ref{compact}. If the first visit is inside the optional layer, its partial crossing might be in that modified layer. We detail this case below. The resulting priced value is at least~$M_J^e-o(1)$ even for the option. The suffix of the witness at~3 costs~$c_0^e+O(1)$ by~\eqref{bounded}. The reverse construction for the suffix uses~$\pi_J^e$ until~$-3$. This proves the claimed bounds.
+
+Here are details on options in those connections. We use the end portion hypothesis of Section~\ref{inputs} on the original modified layers, with the same type of~$o(1)$ error. It follows with overwhelming probability by the same polynomial union, since each specified modified layer has the product law. In finishing or entering a modified layer use that version of its end portions. For a required displacement at a transition use the indicated height on the specified side, accounting for the shift on the other side. The two sides differ by~$o(1)$. If the remaining connection contains the whole modified layer or a displacement, one can retain the prescribed option. Indeed translating the cuts after the displacement vertically by~$d$ removes it. Alternatively, split at the layer, using equal scaled heights across it up to that shift and rounding. To avoid a short steep connection, for a prefix ending before this layer take the height at its entrance on the line from that endpoint in direction~$t$ and make the transverse adjustment on the long remaining interval to time~3. The reverse rule works for the suffix. Straight connections over a short interval of whole layers cost at most~$C_D$ by the upper bound in~\cite[Lemma~3.1]{layers}, as does a single-layer displacement correction of size at most~$d+2\le C W_L$. The bound also covers a visit at a transition itself. This justifies the comparisons for all options.
+
+
+Between~$v,w$ remove the first-to-last box segments for the rows that are visited. The complementary pieces are in the assignment before the changes in~\eqref{four}, with its admissible completion. Each has bounded endpoints depending on~$D$, so has cost at least~$-C_D$ by Lemma~\ref{compact}, including any option. There are at most five such pieces. Each removed segment costs at least~$-S_i-D_c-1$. Thus if any row is missed the loss of its~$S_i\ge10 H_*$ contradicts~\eqref{comp} on choosing~$H_*$ sufficiently large. With all rows visited the same estimates show that every removed segment has cost at most~$-S_i+H_*$. Section~\ref{assign} applies.
+
+For clarity, the first and last distinguished visits are now the first box visit in the first row and the last box visit in the fourth. All ends of the segments have height bounded in terms of~$D_c$ alone. The prefix and suffix bounds therefore hold with constants independent of~$D$, as do the lower bounds for the three intervening pieces. By~\eqref{comp} and the four lower bounds~$-S_i-D_c-1$, each intervening piece has bounded upper cost independently of~$D,H_*,S_i$. In particular the pieces across the two joining cuts have transverse changes at most~$\omega$ and costs at least~$-\omega$ by Lemma~\ref{compact}, since their time spans are at most~$2\eps$. The heights near the two incoming ends at~$-1$ must then correspond to the same~$s_J$ for small enough~$\eps$. This proves the assertion.
+\end{proof}
+
+Denote that incoming index by~$l$, which might provisionally differ from~$J$. Denote the four segments by~$B_1,\dots,B_4$ and the piece between~$B_2$ and~$B_3$ by~$P_0$. The proof shows that on~$P_0$ all heights and all absolute subwalk costs are bounded by a fixed~$C_2$ independent of~$D,H_*,S_i$, and~\eqref{motion} holds there with a corresponding constant. All these estimates are uniform over admissible completions. We take~$D>4C_2+10$ in addition to the earlier requirements. This use of~$C_2$ is legitimate since the argument for the bounds applies with any initial~$D>D_c+5$ once~$H_*$ is large enough in terms of that~$D$.
+
+\section{Comparison with the original walks}\label{old}
+
+\begin{lemma}\label{outside}
+The normalized prefix before~$B_1$ and suffix after~$B_4$ have respective costs at least
+\begin{equation}\label{outerbound}
+ x_l^e(-2)+(\xi/2)\one_{\{l\ne J\}}-\omega,\qquad
+ z_A^e(2)-\omega .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The prefix uses original edges of~$e$. Its end site~$v$ is within time~$\eps$ and transverse distance~$C\eps+o(1)$ of the chosen anchor of~$\pi_l^e$ at~$-2$. In the original sample connect~$v$ to~$\pi_l^e$ at~$-3/2$. This costs at most the cost of the old witness between~$-2,-3/2$ plus~$\omega$. Indeed complete its layer by the end portion hypothesis. At the resulting cut,~$\pi_l^e$ is within~$\omega$ in height by~\eqref{motion}. Compare the minimum up to~$-3/2$ by the endpoint estimate and use the lower bound~$-\omega$ for the omitted initial part of~$\pi_l^e$. The same comparison works for a visit on the face of a layer.
+
+Continue on~$\pi_l^e$ from~$-3/2$. This is an ordinary competitor in problem~$J$, so its cost is at least~$M_J^e$. If~$l\ne J$, its cost is greater than~$M_J^e+\xi$. Otherwise it would be in the range of test (a), by the global estimates from its visit at time zero. It has no common ordinary edge with~$\pi_J^e$ in~$[-5/4,-1]$, contrary to that test. Subtract the cost of the connection and continuation to get the first bound of~\eqref{outerbound}, using the slack of~$\pi_l^e$. For the suffix use the prefix of~$\pi_A^e$ to~$3/2$ followed by the corresponding connection to the last site of~$B_4$, then use the suffix in question. Ordinary optimality for~$A$ gives the second bound. The common terminal price is essential here. No restriction on the height at which a competitor first entered the outside interval was imposed.
+\end{proof}
+
+\begin{lemma}\label{restore}
+In the original sample~$f$ there is an ordinary walk from the site of~$\pi_l^f$ at~$-1/2$ to the site of~$\pi_A^f$ at~$1/2$ costing at most~$A(P_0)+\omega$. It coincides with~$P_0$ in the two bands
+\begin{equation}\label{bands}
+ [-3/8,-1/4],\qquad [1/4,3/8],
+\end{equation}
+and at the cut~$-h$. It has height at zero within~$\omega$ of the heights of~$P_0$ at both~$-h,h$.
+\end{lemma}
+
+\begin{proof}
+The last visit of~$B_2$ can be slightly earlier than~$-1/2$ and the first visit of~$B_3$ slightly later than~$1/2$. Drop the corresponding parts of~$P_0$ at cost increase at most~$\omega$. The remaining endpoints are within~$\omega$ of the indicated anchors by the curve bounds and the motion estimate for~$P_0$. Between the cuts~$-1/2,-h$ and between~$h,1/2$, the retained portions of~$P_0$ use the original sample~$f$, by the height bound~$C_2$ and the time support of the changes. Correct the first endpoint using the minimum to the same site at~$-7/16$ and the last endpoint using the minimum from the same site at~$7/16$. The increase is at most~$\omega$ by Lemma~\ref{compact}.
+
+Between~$-h,h$ the old piece of~$P_0$ in the completed assignment costs at least~$-\omega$, and its endpoint heights differ by at most~$\omega$, even with an option. In the original sample~$f$ use an ordinary minimum between the same starting height and the rounded equal transverse height at~$h$. This costs at most~$\omega$. Its height at zero is within~$\omega$ of that height by Lemma~\ref{compact}. Finally adjust the piece from~$h$ to~$1/8$ to reach the original site of~$P_0$ there starting from the new height at~$h$. Its increase in cost is at most~$\omega$ by the endpoint estimate. This gives all the asserted agreements.
+\end{proof}
+
+Attach the original prefix of~$\pi_l^f$ and suffix of~$\pi_A^f$ to the walk in Lemma~\ref{restore}. Write~$s_f\ge0$ for the resulting slack for~$l$ in sample~$f$. We have
+\begin{equation}\label{slackcore}
+ s_f\le x_l^f(-1/2)+A(P_0)+z_A^f(1/2)+\omega .
+\end{equation}
+All visits of the resulting walk have bounded height in~$|u|\le8$. Indeed outside~$[-1/2,1/2]$ these are witness visits, and the changed portions inside have bounded costs and endpoints, so Lemma~\ref{compact} applies. Increase~$D_0$ to include them. The combination of~\eqref{outerbound}, the four lower bounds with their individual offsets, the joining piece bounds of Lemma~\ref{hit} and~\eqref{slackcore} gives, for the full priced value~$V$ in the changed assignment,
+\begin{equation}\label{key}
+ V-(M_J^e-S_*)\ \ge\ s_f+(\xi/2)\one_{\{l\ne J\}}-\omega .
+\end{equation}
+The cancellation uses~$-x_l^e(-2)$ and~$-z_A^e(2)$ from the outside rows. The remaining two offsets are precisely the two terms added to~$A(P_0)$ in~\eqref{slackcore}. This is why the inside rows are prescribed from the second sample of an assignment even when the initial and terminal prices are from the first.
+
+
+\section{Localization and exact identities}\label{identities}
+
+Lemmas~\ref{upper}--\ref{restore} give~\eqref{drop} with~$\omega$ on the right, since the ordinary minimum is attained and is in~\eqref{comp}. For every walk of~\eqref{short} in the changed assignment the error from this level is at most~$\omega$ from above, because~$4b_L/Q_r=o(1)$. Choose the errors so small that~\eqref{key} implies~$l=J$ and~$s_f\le \xi'$. The restored walk therefore has height at zero within~$b/10$ of the height of~$\pi_J^f$ there, by test (b). By Lemma~\ref{restore} the two window heights of the walk in the assignment have absolute value at most~$b/10+\omega$. Taking~$\omega$ small enough gives membership in the windows. The bound~$C_2<D/2$ gives the rest of (i).
+
+\paragraph{Minima through prescribed sites.}
+Take any site~$w$ of the earlier window. The minimum priced cost through it in the assignment, using ordinary walks for~$J$, is at most the right hand side of~\eqref{top} plus~$C b^\beta$. Concatenate its lexicographically minimal prefix with a minimizing continuation. For~$C b^\beta+\omega$ sufficiently small relative to~$\xi$, Lemmas~\ref{hit}--\ref{restore} and~\eqref{key} apply, give~$l=J$, and give a restored walk of slack at most~$\xi$ in the original sample~$f$. In particular the prefix in the assignment agrees with this restored walk on the first band in~\eqref{bands}, and stays within~$|y|<D/2$ from there through the earlier window. The same assertions hold with the later window, a lexicographically minimal suffix and the second band, using any minimizing prefix in that case.
+
+We also need the original minima in~$f$ through sites of these windows. Each is at most~$M_J^f+C b^\beta+\omega$. Indeed replace the part of~$\pi_J^f$ between~$-1/2,1/2$ with a walk through the prescribed window site. The old witness height at that cut is within~$\omega$ of zero. Apply Lemma~\ref{compact} to the two intervals on either side of the site. This proves the bound, simultaneously for every prescribed height in the window. All minimizing walks through the site stay within a fixed height range between the indicated band and the window, and satisfy the condition~$|y|\le D_0$ in~$|u|\le8$. To see this, their heights at zero need not be known in advance. The variant of Lemma~\ref{global} with the visit \emph{at the window cut} instead of the central cut gives the assertion as explained just below. Increase~$D$ so that the fixed height range in question lies in~$|y|<D/2$.
+
+For that variant, in the proof of Lemma~\ref{global} start the chain from the prescribed site at~$\pm h$ with~$|y|\le1$. Use an initial length~$10r$ and the same large-length bound for displacements of the walk. The available margin in time is sufficient. With the center for~\eqref{Z} unchanged, use time radius~$3l$ instead of~$2l$ in the joined estimates at any step of length~$l$. The starting transverse offset is still at most~$W_l$. Thus the recurrence and its proof are unchanged up to constants independent of~$h$. This gives the desired bound from~$-8$ to~8. This proves the variant required in the global estimates of Section~\ref{inputs}, for all cuts at time distance at most~$r/16$ from~$o$ simultaneously.
+
+\paragraph{Splicing.}
+For a fixed~$J$, every such lexicographically minimal prefix in the assignment to a site~$w$ of~$\mathcal W_-$ has a common ordinary edge in the first band of~\eqref{bands} with every original lexicographically minimal prefix in~$f$ to any site~$w'$ of~$\mathcal W_-$. Indeed the corresponding restored walk and the original walk in~$f$ pass test (a), and the band agrees with the original prefix of the assignment in the restoration. From a shared vertex in that band to the window both pieces use the same environment in the two systems. We may therefore interchange them, even if the common edge was traversed in different directions. This gives
+\[
+ D_{ef}^J(w')+D_f^J(w)
+ \ \le_{\rm lex}\ D_{ef}^J(w)+D_f^J(w')
+\]
+with both cost coordinates. The two new prefixes are valid since the two portions meet in corresponding layer copies at the same physical site after identification. Interchanging~$w,w'$ proves equality. This is the first assertion of (ii), without requiring a single site common to all the paths. Apply the same argument to the suffixes from the later window, using~$J=A$ to supply the full walks and the common terminal price for both problems. This proves (ii).
+
+\section{Choices and the law of the changes}\label{choices}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We summarize the choices to make explicit the dependence of constants.
+\begin{enumerate}
+\item From~$Z$ obtain the bounds with~$R=1$ in the global estimates and their window variant, then~$C_1,D_c$ and the bounds for the original adjusted paths in Lemma~\ref{upper}. All can be taken uniform over~$h,b<1/4$ in their stated ranges. The upper cost budget for Lemma~\ref{hit} is one above the nominal adjusted minimum. The bounds after all four hits in its proof, including~$C_2$, use only~$Z,C_1,D_c$. In that part of the proof the first and last visits are in the prescribed boxes, even if the larger cylinder is very wide. Thus we can fix~$D$ as large as required, then~$H_*$ to ensure all four hits. Take~$R$ large enough to include the central offsets in Lemma~\ref{restore}, and~$D_0$ large enough for the global estimates and the bounds following~\eqref{slackcore}. These constants are fixed before the choice of~$\xi$.
+\item With~$\xi$ fixed obtain the separation in Lemma~\ref{sep}. Take~$b$ so small that all the errors~$C b^\beta$ in Section~\ref{identities} together are at most~$\xi/10$. With~$\xi'$ fixed take~$h,\eps$ small and~$n$ large, so all the errors denoted by~$\omega$ in the comparisons are in total smaller than~$\min(\xi,\xi',b)/20$. Also take~$\eps$ small relative to the separation. All constants for this purpose are independent of the gains~$S_i$ once the stated thresholds in~\cite{chan} are used.
+\item Apply~\cite[Theorem~A]{chan} on the four intervals for the two samples, eight applications in total. The input tests use only the indicated intervals and pass with probability at least~$1-\eta$ by taking the individual failure tolerances smaller than~$\eta/8$. Given the inputs, the auxiliary random choices for the eight constructions are independent. The desired conclusions for the data from our witnesses hold together with probability at least~$2^{-8}$. They concern only these intervals, and the proof from Section~\ref{bounds} onwards is valid with the same changes for all admissible completions.
+\end{enumerate}
+
+We specify the list in the theorem to separate the choice of data from the probability of a change. In the proof of~\cite[Theorem~A]{chan}, all possible changes are obtained from finitely many possible boxes and strengths in each slot by using the preassigned independent auxiliary variables of that construction. The bound for the number of choices is uniform in~$n,r,t$ and in the anchors and offsets. For each fixed list of disjoint chosen boxes and their strengths, the unconditional change has bounded density by the product conditioning argument of~\cite[Section~3]{chan}. Use all such lists for the eight constructions in their respective samples, including the empty change. These act on disjoint sets of coordinates across the constructions. Pre-sample the auxiliary variables. If the adaptive procedure for the eight specified data succeeds, some member of the resulting finite list gives exactly that output. Thus uniform choice from this list, independently of the pre-sampling, succeeds with probability at least~$2^{-8}$ divided by an upper bound for its size. This argument only needs existence of witnesses, since for fixed inputs any one pair of witnesses in each sample gives the lower bound. It also proves the bounded density assertion for each member. This completes the proof.
+\end{proof}
+
+\paragraph{Scope.}
+The original walks are tested in their own samples. No analogue of the intersection estimate is assumed after a change or for arbitrary completions. Additional probability estimates are needed to select a radius for an exchange without biasing the law. This issue is distinct from the bounded density of the changes used here to produce a favorable configuration.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{use} \emph{Shape regularity for useful laws in planar first-passage percolation}, companion research draft.
+\bibitem{layers} \emph{Passage costs across layers in planar first-passage percolation}, companion research draft.
+\bibitem{enc} \emph{Competing paths at many scales in planar first-passage percolation}, companion research draft.
+\bibitem{marks} \emph{A comparison at the first common cut in planar first-passage percolation}, companion research draft.
+\bibitem{chan} \emph{Prescribing crossing costs along separated curves in planar first-passage percolation}, companion research draft.
+\end{thebibliography}
+\end{document}

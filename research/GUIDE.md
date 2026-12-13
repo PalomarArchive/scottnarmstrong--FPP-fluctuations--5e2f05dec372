@@ -79,3 +79,7 @@ Other files concern Poisson point models and a directed Gaussian action. Their a
 ## Prescribed crossing costs
 
 [Channels v1](archive/20261213T065822Z/channels.tex) describes a random local change of weights with bounded density relative to the original law. It prescribes the crossing costs up to a small error along one or two separated curves. A walk that visits the changed boxes and competes with the prescribed cost has to follow a single curve. The targets may depend on the input. The test on the input and the conditional probability of success are part of Theorem A.
+
+## Matching the arrival values
+
+[Gates v1](archive/20261213T071420Z/gates.tex) gives a way to make the two assignments of a central region agree in the sense required by Marks. The hypotheses include the original intersection and diameter tests at this radius. The change has bounded density and the conclusion persists under completions of the smaller region satisfying explicit bounds. Equation (6.4) compares a competitor to a walk in the original sample providing the inside region. The proof of exact agreement uses shared edges in two unchanged bands. This addresses one radius.
