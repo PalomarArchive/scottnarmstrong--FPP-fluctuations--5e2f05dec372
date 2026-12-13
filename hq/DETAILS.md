@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:18 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:20 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 16:19 | `f9ebafb68` | CJ-LOC |
 | 2026-12-13 16:16 | `01d66e72d` | CE-POSITIVE |
 | 2026-12-13 16:15 | `a7b3a8240` | CC-ALLC, CJ-CRUDE |
 | 2026-12-13 16:13 | `1f997fe90` | CK-TRIAL, CX-YDEFS |
@@ -463,6 +464,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:18 | 204,810 | 1276 |
 | 2026-12-13 16:17 | 204,810 | 1276 |
 | 2026-12-13 16:16 | 204,810 | 1276 |
 | 2026-12-13 16:14 | 204,810 | 1276 |
@@ -492,7 +494,6 @@
 | 2026-12-13 15:25 | 204,810 | 1276 |
 | 2026-12-13 15:23 | 204,810 | 1276 |
 | 2026-12-13 15:21 | 204,810 | 1276 |
-| 2026-12-13 15:19 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -594,10 +595,10 @@
 | CG-EQUAL | G1a | · not started |
 | CG-FREQ | G1a | ◐ conditional (finishing packet pending) |
 | CG-GOAL | G1a | · not started |
-| CG-JOINED | G1a | · not started |
+| CG-JOINED | G1a | ⏳ in progress |
 | CG-LABELS | G1a | ◐ conditional (finishing packet pending) |
 | CG-ONE | G1a | · not started |
-| CG-OPTIONS | G1a | ⏳ in progress |
+| CG-OPTIONS | G1a | · not started |
 | CG-SHORT | G1a | ◐ conditional (finishing packet pending) |
 | CG-TEL | G1a | ⏳ in progress |
 | CG-TRANSFER | G1a | · not started |
@@ -612,7 +613,7 @@
 | CJ-JOIN | F2 | · not started |
 | CJ-KAPPA | F2 | · not started |
 | CJ-LAYER | F2 | ◐ conditional (finishing packet pending) |
-| CJ-LOC | F2 | · not started |
+| CJ-LOC | F2 | ◐ conditional (finishing packet pending) |
 | CJ-MATCH | F2 | · not started |
 | CJ-MOVE | F2 | · not started |
 | CJ-REPAIR | F2 | · not started |
