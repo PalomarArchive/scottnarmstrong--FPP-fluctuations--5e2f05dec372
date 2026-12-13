@@ -48,6 +48,16 @@ noncomputable def channelRegion (μ : PtNorm 1) (t r : ℝ) (L : ℕ) (i₀ : �
 def edgesWithin (L : ℕ) (V : Set (Vertex 1)) : Set (Edge 1) :=
   {e | ¬ IsJoiningVertical L e ∧ ∀ v ∈ (e : Sym2 (Vertex 1)), v ∈ V}
 
+/-- A walk visits the vertex set `box` (pl:4441: "A visit is to a vertex in its layer copy"): one of
+its layer edges, in a layer `λ`, is incident to a vertex `z ∈ box` that is an endpoint of a changeable
+edge of `box` (`edgesWithin`) in the same layer `λ`, i.e. the walk meets `z` in a layer copy of the
+box. Walks may start or stop in a box. -/
+def VisitsBox (L : ℕ) (box : Set (Vertex 1)) {u v : Vertex 1} (p : (latticeGraph 1).Walk u v) :
+    Prop :=
+  ∃ d ∈ p.darts, ∃ e ∈ edgesWithin L box,
+    ¬ IsJoiningVertical L ⟨d.edge, d.edge_mem⟩ ∧ layerOf L ⟨d.edge, d.edge_mem⟩ = layerOf L e ∧
+    ∃ z ∈ d.edge, z ∈ (e : Sym2 (Vertex 1)) ∧ z ∈ box
+
 /-- The anchor at scaled time `a` and scaled height `f`: the site of column `i₀L + [ar]` nearest
 to height `f` (pl:4429, "round each end height to the nearest site"). -/
 noncomputable def channelAnchor (μ : PtNorm 1) (t r : ℝ) (L : ℕ) (i₀ y₀ : ℤ) (a f : ℝ) :
@@ -63,9 +73,12 @@ def IsChannelData (D δ₀ α : ℝ) {c : ℕ} (f : Fin c → ℝ → ℝ) (b : 
     (∀ l l' : Fin c, l < l' → ∀ a ∈ Set.Icc (0 : ℝ) α, δ₀ ≤ f l' a - f l a) ∧
     (∀ l, |b l| ≤ D)
 
-/-- Conclusions (a)–(b) of v:sec (pl:4436–4441) for the field `ω` (after the change), the box
+/-- Conclusions (a)–(b) of v:sec (pl:4436–4442) for the field `ω` (after the change), the box
 sites `box`, the data `(f, b)`, the level `S`, tolerance `ε` and cap `H`. Costs are scaled reduced
-costs `𝒜(π) = A(π)/Q_r` (v:coord), walks are layered walks of the interval `i₀ ≤ ι < i₀ + ℓ`. -/
+costs `𝒜(π) = A(π)/Q_r` (v:coord), walks are layered walks of the interval `i₀ ≤ ι < i₀ + ℓ`.
+(b): every such walk that VISITS a box (`VisitsBox`, layer-copy incidence) with scaled cost at most
+`−S + H` starts by time `ε`, ends after `α − ε`, and for one curve `l` stays within `ε` of `f_l` at
+EVERY vertex and costs at least `−S + b_l − ε` (AUD-P3 P15). -/
 def ChannelPrescribes (μ : PtNorm 1) (t r α S H ε : ℝ) (L : ℕ) (i₀ : ℤ) (ℓ : ℕ) (y₀ : ℤ)
     {c : ℕ} (f : Fin c → ℝ → ℝ) (b : Fin c → ℝ) (box : Set (Vertex 1)) (ω : Config 1) :
     Prop :=
@@ -75,11 +88,10 @@ def ChannelPrescribes (μ : PtNorm 1) (t r α S H ε : ℝ) (L : ℕ) (i₀ : �
       (∀ v ∈ p.support, |channelHeight μ t r L i₀ y₀ v - f l (channelTime L r i₀ v)| ≤ ε) ∧
       reducedCost μ t (deriv (slopeCost μ) t) ω p / scaleR μ r t ≤ -S + b l + ε) ∧
   (∀ (u v : Vertex 1) (p : (latticeGraph 1).Walk u v), IsLayeredWalk L i₀ (i₀ + ℓ) p →
-      (∃ z ∈ p.support, z ∈ box) →
+      VisitsBox L box p →
       reducedCost μ t (deriv (slopeCost μ) t) ω p / scaleR μ r t ≤ -S + H →
       channelTime L r i₀ u ≤ ε ∧ α - ε ≤ channelTime L r i₀ v ∧
-      ∃ l, (∀ z ∈ p.support, z ∈ box →
-          |channelHeight μ t r L i₀ y₀ z - f l (channelTime L r i₀ z)| ≤ ε) ∧
+      ∃ l, (∀ z ∈ p.support, |channelHeight μ t r L i₀ y₀ z - f l (channelTime L r i₀ z)| ≤ ε) ∧
         -S + b l - ε ≤ reducedCost μ t (deriv (slopeCost μ) t) ω p / scaleR μ r t)
 
 end FPPCurvature
