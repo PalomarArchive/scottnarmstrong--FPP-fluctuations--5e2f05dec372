@@ -73,7 +73,7 @@ theorem lintegral_exp_rpow_passageTime_le_of_isPoissonProcess {lam : ℝ≥0} (h
               ((|passageTime (ρ (η ω)) 0 (s • e₁) - μ * s| / (C * s ^ ((1 : ℝ) / 3))) ^
                 ((3 : ℝ) / 2))) ∂P ≤ 2 :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPFluctuations.Provider.lintegral_exp_rpow_passageTime_le_of_isPoissonProcess hlam hη hρ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 

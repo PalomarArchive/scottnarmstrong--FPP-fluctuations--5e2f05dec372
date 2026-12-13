@@ -71,7 +71,7 @@ theorem variance_passageTime_le_rpow_of_isWhiteNoise {Ω : Type*}
         evariance (fun ω => passageTime (ρ (W ω)) 0 (s • e₁)) P ≤
           ENNReal.ofReal (C * s ^ ((2 : ℝ) / 3)) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPFluctuations.Provider.variance_passageTime_le_rpow_of_isWhiteNoise hW hρ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
