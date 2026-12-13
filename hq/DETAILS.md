@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 20:03 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 20:05 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -555,6 +555,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 20:03 | 204,810 | 1276 |
 | 2026-12-13 20:01 | 204,810 | 1276 |
 | 2026-12-13 19:59 | 204,810 | 1276 |
 | 2026-12-13 19:57 | 204,810 | 1276 |
@@ -584,7 +585,6 @@
 | 2026-12-13 19:10 | 204,810 | 1276 |
 | 2026-12-13 19:08 | 204,810 | 1276 |
 | 2026-12-13 19:07 | 204,810 | 1276 |
-| 2026-12-13 19:05 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -772,7 +772,7 @@
 | CX-PRESERVE | G2b | ✅ proved |
 | CX-PROTECT | G2b | ✅ proved |
 | CX-RESP | G2b | ◐ conditional (finishing packet pending) |
-| CX-RESTORE | G2b | · not started |
+| CX-RESTORE | G2b | ⏳ in progress |
 | CX-SEP | G2b | ✅ proved |
 | CX-SPLICE | G2b | ◐ conditional (finishing packet pending) |
 | CX-SWAP | G2b | ✅ proved |
