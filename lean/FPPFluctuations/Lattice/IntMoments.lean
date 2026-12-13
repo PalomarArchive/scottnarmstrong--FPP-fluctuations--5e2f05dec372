@@ -178,4 +178,47 @@ theorem int_evariance_ge_of_lower_deviation {Ω : Type*} [MeasurableSpace Ω]
       · rw [indicator_of_notMem hw]
         exact zero_le
 
+/-- The stretched exponential tail bound gives a variance constant uniform over
+the probability space and random variable. -/
+theorem int_memLp_evariance_of_tail_uniform :
+    ∃ C : ℝ, 0 < C ∧ ∀ {Ω : Type u} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
+      {T : Ω → ℝ}, Measurable T → ∀ a q : ℝ, 0 < q →
+      (∀ v : ℝ, 1 ≤ v →
+        P {ω | v ^ 2 * q < |T ω - a|} ≤ ENNReal.ofReal (Real.exp (-v))) →
+      MemLp T 2 P ∧ evariance T P ≤ ENNReal.ofReal ((C * q) ^ 2) := by
+  obtain ⟨K, hK, hmoment⟩ := int_normalized_second_moment_bound
+  refine ⟨Real.sqrt K, Real.sqrt_pos.2 hK, ?_⟩
+  intro Ω _ P _ T hT a q hq htail
+  let X (ω : Ω) := (T ω - a) / q
+  have hX : Measurable X := (hT.sub_const a).div_const q
+  have hbound := hmoment P hX (by
+    intro j
+    simpa only [X, abs_div, abs_of_pos hq, lt_div_iff₀ hq] using
+      htail ((j : ℝ) + 1) (le_add_of_nonneg_left (Nat.cast_nonneg j)))
+  have hsq_meas : AEStronglyMeasurable (fun ω ↦ X ω ^ 2) P :=
+    (hX.pow_const 2).aestronglyMeasurable
+  have hsq : Integrable (fun ω ↦ X ω ^ 2) P :=
+    (lintegral_ofReal_ne_top_iff_integrable hsq_meas
+      (ae_of_all _ fun ω ↦ sq_nonneg (X ω))).1 (ne_top_of_le_ne_top ENNReal.ofReal_ne_top hbound)
+  have hXp : MemLp X 2 P := (memLp_two_iff_integrable_sq hX.aestronglyMeasurable).2 hsq
+  have hcenter : (fun ω ↦ T ω - a) = fun ω ↦ q * X ω := by
+    ext ω
+    change T ω - a = q * ((T ω - a) / q)
+    rw [mul_comm q, div_mul_cancel₀ _ hq.ne']
+  have hrestore : T = (fun ω ↦ q * X ω) + (fun _ ↦ a) := by
+    ext ω
+    rw [Pi.add_apply, ← congrFun hcenter]
+    exact (sub_add_cancel _ _).symm
+  have hTp : MemLp T 2 P := hrestore ▸ (hXp.const_mul q).add (memLp_const a)
+  have hXmoment : (∫ ω, X ω ^ 2 ∂P) ≤ K := by
+    rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ fun ω ↦ sq_nonneg (X ω)) hsq_meas]
+    simpa only [ENNReal.toReal_ofReal hK.le] using
+      ENNReal.toReal_mono ENNReal.ofReal_ne_top hbound
+  refine ⟨hTp, ?_⟩
+  rw [← ofReal_variance hTp, ← variance_sub_const hT.aestronglyMeasurable a, hcenter,
+    variance_const_mul, mul_pow, Real.sq_sqrt hK.le, mul_comm K]
+  exact ENNReal.ofReal_le_ofReal
+    (mul_le_mul_of_nonneg_left ((variance_le_expectation_sq hX.aestronglyMeasurable).trans
+      hXmoment) (sq_nonneg q))
+
 end FPPLattice
