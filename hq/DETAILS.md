@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:12 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:14 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 16:13 | `1f997fe90` | CK-TRIAL, CX-YDEFS |
+| 2026-12-13 16:13 | `651812a48` | CB-ZERO |
 | 2026-12-13 16:12 | `6ce56f954` | CC-WIDTH |
 | 2026-12-13 16:11 | `f46cc2e49` | CK-EFFECT |
 | 2026-12-13 16:10 | `4d2dba485` | CC-SHAPE |
@@ -459,6 +461,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:12 | 204,810 | 1276 |
 | 2026-12-13 16:10 | 204,810 | 1276 |
 | 2026-12-13 16:08 | 204,810 | 1276 |
 | 2026-12-13 16:06 | 204,810 | 1276 |
@@ -488,7 +491,6 @@
 | 2026-12-13 15:17 | 204,810 | 1276 |
 | 2026-12-13 15:15 | 204,810 | 1276 |
 | 2026-12-13 15:13 | 204,810 | 1276 |
-| 2026-12-13 15:12 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -505,7 +507,7 @@
 | CA-TILT | A | ✅ proved |
 | CB-CELL | B | ✅ proved |
 | CB-CENTRAL | B | · not started |
-| CB-DET | B | · not started |
+| CB-DET | B | ⏳ in progress |
 | CB-FORCE | B | ◐ conditional (finishing packet pending) |
 | CB-FRAME | B | ✅ proved |
 | CB-LARGE | B | ✅ proved |
@@ -522,8 +524,8 @@
 | CB-TRIM | B | ✅ proved |
 | CB-TUBE | B | · not started |
 | CB-UPPER | B | ◐ conditional (finishing packet pending) |
-| CB-ZERO | B | ⏳ in progress |
-| CC-ALLC | C | ⏳ in progress |
+| CB-ZERO | B | 🟦 landed, audit pending |
+| CC-ALLC | C | · not started |
 | CC-ANGLE | C | ◐ conditional (finishing packet pending) |
 | CC-CLIP | C | · not started |
 | CC-CONE | C | ✅ proved |
@@ -570,7 +572,7 @@
 | CE-SCALE | E | ◐ conditional (finishing packet pending) |
 | CE-STRIP | E | ◐ conditional (finishing packet pending) |
 | CE-VARIATION | E | · not started |
-| CF-BOX | F1 | · not started |
+| CF-BOX | F1 | ⏳ in progress |
 | CF-COMPARE | F1 | · not started |
 | CF-CONTROL | F1 | ◐ conditional (finishing packet pending) |
 | CF-DECOUPLE | F1 | ✅ proved |
@@ -601,7 +603,7 @@
 | CJ-ASM-SHAPE | F2 | · not started |
 | CJ-ASM-SIZE | F2 | · not started |
 | CJ-BM | F2 | · not started |
-| CJ-CRUDE | F2 | ⏳ in progress |
+| CJ-CRUDE | F2 | · not started |
 | CJ-DEFS | F2 | ✅ proved |
 | CJ-GAUSS | F2 | · not started |
 | CJ-ITER | F2 | · not started |
@@ -628,7 +630,7 @@
 | CK-RENEW | G1b | · not started |
 | CK-RESAMPLE | G1b | · not started |
 | CK-TOTAL | G1b | · not started |
-| CK-TRIAL | G1b | · not started |
+| CK-TRIAL | G1b | ◐ conditional (finishing packet pending) |
 | CM-DEFS | G2a | ✅ proved |
 | CM-ENDS | G2a | · not started |
 | CM-GLUE | G2a | ✅ proved |
@@ -681,8 +683,8 @@
 | CX-TYPB | G2b | · not started |
 | CX-UPPER | G2b | · not started |
 | CX-VECTOR | G2b | · not started |
-| CX-XDEFS | G2b | · not started |
-| CX-YDEFS | G2b | ⏳ in progress |
+| CX-XDEFS | G2b | ⏳ in progress |
+| CX-YDEFS | G2b | ◐ conditional (finishing packet pending) |
 | CX-YMAIN | G2b | · not started |
 | CZ-CHANGE | FOUND | ✅ proved |
 | CZ-COND | FOUND | ✅ proved |
