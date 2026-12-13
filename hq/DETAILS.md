@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 09:40 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 09:42 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -97,7 +97,7 @@
 | L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), POW-ENDPOINT (running), POW-MOVE (planned), POW-SAVE (running), INT-SOFT (landed), INT-NOMEET-FRAME (landed), INT-NOMEET-SCALE (landed), INT-NOMEET-DOMAIN (landed), INT-NOMEET-SEPARATION (landed), INT-NOMEET-LOSS (landed), INT-NOMEET-SAVE (landed), INT-NOMEET-FINAL (landed), INT-PIN (planned) | ⏳ in progress |
 | L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | INT-EPI (landed), INT-EPIPROPS (landed), INT-LAWS (landed), INT-LIMIT-LOGIC (landed), INT-SUPPORT (planned), INT-ZERO-IND (planned) | ⏳ in progress |
 | L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed), INT-CHAIN (planned), INT-FIXED-ZERO (planned), INT-NEAR-DIAG (planned), INT-RETURN (planned) | ⏳ in progress |
-| L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (landed), INT-MOMENTS (landed), INT-RECORD (landed), INT-WINDOW (landed), INT-LOCAL-CAPS (running), INT-CUTS (landed), INT-LOCAL-TESTS (planned), INT-VARIANCE (planned), INT-COMPARE (planned), INT-MOMENTS-b (landed) | ⏳ in progress |
+| L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (landed), INT-MOMENTS (landed), INT-RECORD (landed), INT-WINDOW (landed), INT-LOCAL-CAPS (running), INT-CUTS (landed), INT-LOCAL-TESTS (planned), INT-VARIANCE (running), INT-COMPARE (planned), INT-MOMENTS-b (landed) | ⏳ in progress |
 | L-INT-7 | Thm main (A), Thm regular (B), Cor power (= A-L3, A-L4a/b) | intrinsic.tex 618–640 | 1,250 | INT-MOMENTS (landed), INT-POWERSCALE (landed), INT-REGULAR (landed), INT-GROWTH (landed), INT-NEGATIVE (planned), INT-MAIN (landed), INT-MAIN-ASSEMBLY (landed), INT-POWER-ASSEMBLY (landed) | ⏳ in progress |
 | L-REG-1 | inputs; extension to ` | regularity.tex 149–174 | 1,000 | REG-INPUTS (landed) | 🟦 landed, audit pending |
 | L-REG-2 | the flat minimum `X_n`: existence, `0 ≤ EX_n`, `E(X_n)_+ ≤ CQ_n` (LLN/Borel–Cantelli) | regularity.tex 176–192 | 1,250 | REG-FLAT (landed), REG-FLATMEAN (running), REG-GREEDY (landed) | ⏳ in progress |
@@ -328,6 +328,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 09:40 | 161,458 | 999 |
 | 2026-12-13 09:39 | 161,458 | 999 |
 | 2026-12-13 09:39 | 161,458 | 999 |
 | 2026-12-13 09:38 | 160,404 | 991 |
@@ -355,6 +356,5 @@
 | 2026-12-13 09:28 | 150,860 | 941 |
 | 2026-12-13 09:28 | 150,905 | 941 |
 | 2026-12-13 09:28 | 150,956 | 941 |
-| 2026-12-13 09:27 | 148,279 | 929 |
 | 2026-12-13 09:27 | 148,279 | 929 |
 | 2026-12-13 09:27 | 148,279 | 929 |

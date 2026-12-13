@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 09:40 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 09:42 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -70,26 +70,33 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (16)
+### Workers now (23)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| COR-MAIN | Sol medium | codex-2 | 2 min |
-| INT-LOCAL-CAPS | Sol medium | codex-2 | 4 min |
-| P-DROP-a-fin | Sol medium | codex-2 | 0 min |
-| P-DROP-b | Sol medium | codex-2 | 0 min |
-| POW-ALLC | Sol medium | codex-2 | 3 min |
-| POW-CONTACT | Sol medium | codex-2 | 1 min |
-| POW-ENDPOINT | Sol medium | codex-2 | 25 min |
-| POW-OBSTRUCT | Sol medium | codex-2 | 3 min |
-| POW-SAVE | Sol medium | codex-2 | 2 min |
-| REG-FLATMEAN | Sol medium | codex-2 | 1 min |
-| audit-AUD-46 | Opus | claude-2 | 0 min |
-| audit-AUD-47 | Opus | claude-3 | 0 min |
-| audit-AUD-49 | Opus | claude-13 | 0 min |
-| audit-AUD-50 | Opus | claude-14 | 0 min |
-| audit-AUD-51 | Opus | claude-5 | 0 min |
-| audit-AUD-52 | Opus | claude-2 | 0 min |
+| COR-MAIN | Sol medium | codex-2 | 4 min |
+| INT-LOCAL-CAPS | Sol medium | codex-2 | 6 min |
+| INT-VARIANCE | Sol medium | codex-2 | 1 min |
+| P-DROP-b | Sol medium | codex-2 | 2 min |
+| POW-ALLC | Sol medium | codex-2 | 5 min |
+| POW-CONTACT | Sol medium | codex-2 | 3 min |
+| POW-ENDPOINT | Sol medium | codex-2 | 27 min |
+| POW-OBSTRUCT | Sol medium | codex-2 | 5 min |
+| POW-SAVE | Sol medium | codex-2 | 4 min |
+| REG-FLATMEAN | Sol medium | codex-2 | 3 min |
+| audit-AUD-46 | Opus | claude-2 | 2 min |
+| audit-AUD-47 | Opus | claude-3 | 2 min |
+| audit-AUD-48 | Opus | claude-13 | 0 min |
+| audit-AUD-49 | Opus | claude-13 | 2 min |
+| audit-AUD-50 | Opus | claude-14 | 2 min |
+| audit-AUD-51 | Opus | claude-5 | 2 min |
+| audit-AUD-52 | Opus | claude-2 | 2 min |
+| audit-AUD-53 | Opus | claude-3 | 1 min |
+| audit-AUD-54 | Opus | claude-5 | 0 min |
+| audit-AUD-55 | Opus | claude-13 | 1 min |
+| audit-AUD-56 | Opus | claude-14 | 0 min |
+| audit-AUD-57 | Opus | claude-5 | 0 min |
+| audit-AUD-58 | Opus | claude-3 | 0 min |
 
 ### Recent landings
 
@@ -114,7 +121,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Audit | Verdict | Finished |
 |---|---|---|
-| audit-AUD-48 | no verdict | 09:39 |
 | audit-AUD-45 | PASS | 08:46 |
 | audit-AUD-43 | FAIL | 08:46 |
 | audit-AUD-42 | FAIL | 08:44 |
@@ -122,6 +128,7 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-44 | FAIL | 08:36 |
 | audit-AUD-41 | PASS | 08:35 |
 | audit-AUD-40 | PASS | 08:34 |
+| audit-AUD-37 | PASS | 07:23 |
 
 ![Lean lines](hq/lines.svg)
 
