@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 15:45 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 15:48 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 15:46 | `22555e0c6` | CK-DEFS |
 | 2026-12-13 15:45 | `9ea2268c2` | CA-TILT |
 | 2026-12-13 15:43 | `f88e4e6dc` | CE-MANY |
 | 2026-12-13 15:42 | `9cf5f80f0` | CA-RATE |
@@ -439,6 +440,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 15:45 | 204,810 | 1276 |
 | 2026-12-13 15:43 | 204,810 | 1276 |
 | 2026-12-13 15:41 | 204,810 | 1276 |
 | 2026-12-13 15:39 | 204,810 | 1276 |
@@ -468,7 +470,6 @@
 | 2026-12-13 14:54 | 204,810 | 1276 |
 | 2026-12-13 14:53 | 204,810 | 1276 |
 | 2026-12-13 14:52 | 204,810 | 1276 |
-| 2026-12-13 14:50 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -523,12 +524,12 @@
 | CC-STRIP | C | ⏳ in progress |
 | CC-TWO | C | · not started |
 | CC-WIDTH | C | · not started |
-| CD-ADM | D | ⏳ in progress |
-| CD-COUPLE | D | 🟦 landed, audit pending |
+| CD-ADM | D | · not started |
+| CD-COUPLE | D | ✅ proved |
 | CD-INPUTS | D | · not started |
 | CD-NATFIN | D | ◐ conditional (finishing packet pending) |
 | CD-NEGFIN | D | · not started |
-| CD-SMALLN | D | 🟦 landed, audit pending |
+| CD-SMALLN | D | ✅ proved |
 | CD-SWAP | D | ◐ conditional (finishing packet pending) |
 | CD-WINFIN | D | · not started |
 | CE-ALLWALK | E | ◐ conditional (finishing packet pending) |
@@ -537,7 +538,7 @@
 | CE-CROWD | E | · not started |
 | CE-DEFS | E | ✅ proved |
 | CE-DOUBLE | E | ◐ conditional (finishing packet pending) |
-| CE-FLOW | E | 🟦 landed, audit pending |
+| CE-FLOW | E | ✅ proved |
 | CE-LPDUAL | E | ✅ proved |
 | CE-MANY | E | ◐ conditional (finishing packet pending) |
 | CE-MASS | E | · not started |
@@ -545,17 +546,17 @@
 | CE-POSITIVE | E | · not started |
 | CE-POSLEM | E | · not started |
 | CE-ROOT | E | · not started |
-| CE-ROUGH | E | ⏳ in progress |
+| CE-ROUGH | E | · not started |
 | CE-SCALE | E | ◐ conditional (finishing packet pending) |
 | CE-STRIP | E | ◐ conditional (finishing packet pending) |
 | CE-VARIATION | E | · not started |
 | CF-BOX | F1 | · not started |
 | CF-COMPARE | F1 | · not started |
 | CF-CONTROL | F1 | ◐ conditional (finishing packet pending) |
-| CF-DECOUPLE | F1 | 🟦 landed, audit pending |
-| CF-GCOV | F1 | 🟦 landed, audit pending |
-| CF-GDENS | F1 | 🟦 landed, audit pending |
-| CF-GSHIFT | F1 | 🟦 landed, audit pending |
+| CF-DECOUPLE | F1 | ✅ proved |
+| CF-GCOV | F1 | ✅ proved |
+| CF-GDENS | F1 | ✅ proved |
+| CF-GSHIFT | F1 | ✅ proved |
 | CF-GWALK | F1 | ✅ proved |
 | CF-NET | F1 | · not started |
 | CF-SEPARATE | F1 | · not started |
@@ -595,8 +596,8 @@
 | CJ-SMOOTH | F2 | · not started |
 | CJ-TILTS | F2 | ◐ conditional (finishing packet pending) |
 | CK-CYL | G1b | · not started |
-| CK-DEFS | G1b | · not started |
-| CK-EFFECT | G1b | · not started |
+| CK-DEFS | G1b | 🟦 landed, audit pending |
+| CK-EFFECT | G1b | ⏳ in progress |
 | CK-LBOX | G1b | · not started |
 | CK-MAKE | G1b | · not started |
 | CK-MANY | G1b | · not started |
@@ -610,7 +611,7 @@
 | CK-TRIAL | G1b | · not started |
 | CM-DEFS | G2a | ✅ proved |
 | CM-ENDS | G2a | · not started |
-| CM-GLUE | G2a | 🟦 landed, audit pending |
+| CM-GLUE | G2a | ✅ proved |
 | CM-GOOD | G2a | · not started |
 | CM-LATE | G2a | · not started |
 | CM-LONG | G2a | · not started |
@@ -644,8 +645,8 @@
 | CX-EXP | G2b | · not started |
 | CX-FREQ | G2b | · not started |
 | CX-HIT | G2b | · not started |
-| CX-INVOL | G2b | 🟦 landed, audit pending |
-| CX-LIST | G2b | 🟦 landed, audit pending |
+| CX-INVOL | G2b | ✅ proved |
+| CX-LIST | G2b | ✅ proved |
 | CX-NONE | G2b | · not started |
 | CX-OUTSIDE | G2b | · not started |
 | CX-PRESERVE | G2b | · not started |
@@ -654,7 +655,7 @@
 | CX-RESTORE | G2b | · not started |
 | CX-SEP | G2b | · not started |
 | CX-SPLICE | G2b | · not started |
-| CX-SWAP | G2b | 🟦 landed, audit pending |
+| CX-SWAP | G2b | ✅ proved |
 | CX-TYPA | G2b | · not started |
 | CX-TYPB | G2b | · not started |
 | CX-UPPER | G2b | · not started |
