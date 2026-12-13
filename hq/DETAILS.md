@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 15:48 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 15:50 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 15:49 | `b2c0101f8` | CA-INIT, CE-ROUGH |
+| 2026-12-13 15:48 | `f75b80ea6` | CD-ADM |
 | 2026-12-13 15:46 | `22555e0c6` | CK-DEFS |
 | 2026-12-13 15:45 | `9ea2268c2` | CA-TILT |
 | 2026-12-13 15:43 | `f88e4e6dc` | CE-MANY |
@@ -440,6 +442,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 15:48 | 204,810 | 1276 |
 | 2026-12-13 15:45 | 204,810 | 1276 |
 | 2026-12-13 15:43 | 204,810 | 1276 |
 | 2026-12-13 15:41 | 204,810 | 1276 |
@@ -469,19 +472,18 @@
 | 2026-12-13 14:56 | 204,810 | 1276 |
 | 2026-12-13 14:54 | 204,810 | 1276 |
 | 2026-12-13 14:53 | 204,810 | 1276 |
-| 2026-12-13 14:52 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
 | Packet | Block | Status |
 |---|---|---|
-| CA-BASIC | A | 🟦 landed, audit pending |
+| CA-BASIC | A | ✅ proved |
 | CA-DEFS | A | ✅ proved |
-| CA-HATOM | A | 🟦 landed, audit pending |
-| CA-INIT | A | ⏳ in progress |
-| CA-ITER | A | ⏳ in progress |
+| CA-HATOM | A | ✅ proved |
+| CA-INIT | A | 🟦 landed, audit pending |
+| CA-ITER | A | · not started |
 | CA-MAIN | A | ◐ conditional (finishing packet pending) |
-| CA-MONGE | A | 🟦 landed, audit pending |
+| CA-MONGE | A | ✅ proved |
 | CA-RATE | A | 🟦 landed, audit pending |
 | CA-TILT | A | 🟦 landed, audit pending |
 | CB-CELL | B | ✅ proved |
@@ -491,7 +493,7 @@
 | CB-FRAME | B | ✅ proved |
 | CB-LARGE | B | ✅ proved |
 | CB-LOCAL | B | 🟦 landed, audit pending |
-| CB-LOWER | B | 🟦 landed, audit pending |
+| CB-LOWER | B | ✅ proved |
 | CB-PAIR | B | ✅ proved |
 | CB-POSVANISH | B | · not started |
 | CB-RECORD | B | ✅ proved |
@@ -506,7 +508,7 @@
 | CC-ALLC | C | · not started |
 | CC-ANGLE | C | ◐ conditional (finishing packet pending) |
 | CC-CLIP | C | · not started |
-| CC-CONE | C | 🟦 landed, audit pending |
+| CC-CONE | C | ✅ proved |
 | CC-DEFS | C | ✅ proved |
 | CC-DETOUR | C | · not started |
 | CC-DUAL | C | ✅ proved |
@@ -521,10 +523,10 @@
 | CC-SHAPE | C | · not started |
 | CC-SHRINK | C | · not started |
 | CC-SIDE | C | ⏳ in progress |
-| CC-STRIP | C | ⏳ in progress |
+| CC-STRIP | C | · not started |
 | CC-TWO | C | · not started |
 | CC-WIDTH | C | · not started |
-| CD-ADM | D | · not started |
+| CD-ADM | D | 🟦 landed, audit pending |
 | CD-COUPLE | D | ✅ proved |
 | CD-INPUTS | D | · not started |
 | CD-NATFIN | D | ◐ conditional (finishing packet pending) |
@@ -546,7 +548,7 @@
 | CE-POSITIVE | E | · not started |
 | CE-POSLEM | E | · not started |
 | CE-ROOT | E | · not started |
-| CE-ROUGH | E | · not started |
+| CE-ROUGH | E | ◐ conditional (finishing packet pending) |
 | CE-SCALE | E | ◐ conditional (finishing packet pending) |
 | CE-STRIP | E | ◐ conditional (finishing packet pending) |
 | CE-VARIATION | E | · not started |
@@ -571,7 +573,7 @@
 | CG-FREQ | G1a | ⏳ in progress |
 | CG-GOAL | G1a | · not started |
 | CG-JOINED | G1a | · not started |
-| CG-LABELS | G1a | · not started |
+| CG-LABELS | G1a | ⏳ in progress |
 | CG-ONE | G1a | · not started |
 | CG-OPTIONS | G1a | · not started |
 | CG-SHORT | G1a | ⏳ in progress |
@@ -582,7 +584,7 @@
 | CJ-ASM-SIZE | F2 | · not started |
 | CJ-BM | F2 | · not started |
 | CJ-CRUDE | F2 | · not started |
-| CJ-DEFS | F2 | 🟦 landed, audit pending |
+| CJ-DEFS | F2 | ✅ proved |
 | CJ-GAUSS | F2 | · not started |
 | CJ-ITER | F2 | · not started |
 | CJ-JOIN | F2 | · not started |
@@ -602,7 +604,7 @@
 | CK-MAKE | G1b | · not started |
 | CK-MANY | G1b | · not started |
 | CK-MOMENT | G1b | · not started |
-| CK-ODEFS | G1b | · not started |
+| CK-ODEFS | G1b | ⏳ in progress |
 | CK-PROJECT | G1b | · not started |
 | CK-RATE | G1b | · not started |
 | CK-RENEW | G1b | · not started |
