@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 01:44 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 01:46 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -10,7 +10,7 @@
 | I-EXPLORE | Square-array noise and adaptive exploration preserve the law | Prop shift, 133–140 | EXPLORE-1 (running) | ⏳ in progress |
 | G-contacts | Two-source arrival times, types, contacts, J(h), band estimate | §2, 99–120 | STRIP-1 (running) | ⏳ in progress |
 | G-shift | Prop shift: increments of E(F(a)−F(b))² ≤ C J(h₀) | 122–150 | — | · not started |
-| G-top | Lemma top: contacts at close times are close | 152–174 | TOP-d (running) | ⏳ in progress |
+| G-top | Lemma top: contacts at close times are close | 152–174 | TOP-d (planned) | · not started |
 | G-cells | Lemma cells | 195–232 | — | · not started |
 | G-tube | Lemma tube | 234–259 | — | · not started |
 | G-arr | Lemma arr | 261–294 | — | · not started |
@@ -45,6 +45,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 01:44 | 2,554 | 21 |
 | 2026-12-13 01:42 | 2,554 | 21 |
 | 2026-12-13 01:40 | 2,554 | 21 |
 | 2026-12-13 01:38 | 2,554 | 21 |
