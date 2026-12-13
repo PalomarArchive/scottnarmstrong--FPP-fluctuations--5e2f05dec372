@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 02:35 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 02:37 UTC (refreshed every few minutes).*
 
-**Progress: 14 of 40 graph nodes proved (35%) · 5 landed and awaiting audit · 8 in progress · 13 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 16 of 40 graph nodes proved (40%) · 3 landed and awaiting audit · 10 in progress · 11 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -34,20 +34,21 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (10)
+### Workers now (11)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| DIR-1 | Sol medium | codex-2 | 0 min |
-| EXP-1 | Sol medium | codex-2 | 0 min |
-| FAST-1 | Sol medium | codex-2 | 0 min |
-| FINAL-1a | Sol medium | codex-2 | 0 min |
-| FINAL-3 | Sol medium | codex-2 | 0 min |
-| FLAT-0 | Sol medium | codex-2 | 0 min |
-| MANY-1 | Sol medium | codex-2 | 0 min |
-| POLY-1 | Sol medium | codex-2 | 0 min |
-| SHAPE-1 | Sol medium | codex-2 | 0 min |
-| SLAB-1a | Sol medium | codex-2 | 0 min |
+| DIR-1 | Sol medium | codex-2 | 2 min |
+| EXP-1 | Sol medium | codex-2 | 2 min |
+| FAST-1 | Sol medium | codex-2 | 2 min |
+| FINAL-1a | Sol medium | codex-2 | 2 min |
+| FINAL-3 | Sol medium | codex-2 | 2 min |
+| FLAT-0 | Sol medium | codex-2 | 2 min |
+| MANY-1 | Sol medium | codex-2 | 2 min |
+| POLY-1 | Sol medium | codex-2 | 2 min |
+| SHAPE-1 | Sol medium | codex-2 | 2 min |
+| audit-AUD-10 | Opus | claude-14 | 1 min |
+| audit-AUD-11 | Opus | claude-3 | 1 min |
 
 ### Recent landings
 
