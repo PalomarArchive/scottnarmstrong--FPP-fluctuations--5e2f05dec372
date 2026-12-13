@@ -4,6 +4,8 @@ The [129-page manuscript](archive/20261213T145302Z/planar.pdf) and [source](arch
 
 The two tables compare the passages that prompted the 47 comments with the revised arguments. Each table follows the order of the corresponding reading notes. Page numbers refer to the printed pages of v3 and include the additional references in the last column. The [archive](README.md) records the digests and timestamp receipts. The formalization pins are separate.
 
+The [simplification note](SIMPLIFICATIONS.md) proposes shorter arguments for choosing boxes in Section 29 and radii in Section 31.
+
 Start with [the two estimates](archive/20261213T145302Z/planar.tex#L3765-L3793) for the response. The first is a statement about one sample. The second uses a pair of samples and an exchange. In checking the latter, keep the following operations separate.
 
 * The auxiliary change $\Xi_r$ has bounded density. It is used to count available radii.
