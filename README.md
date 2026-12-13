@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 03:11 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 03:13 UTC (refreshed every few minutes).*
 
 **Progress: 23 of 40 graph nodes proved (58%) · 2 landed and awaiting audit · 8 in progress · 7 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -34,18 +34,18 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (3)
+### Workers now (2)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| ARR-4 | Sol medium | codex-2 | 13 min |
-| ARR-LA | Sol medium | codex-2 | 6 min |
-| RATIO-1b | Sol medium | codex-2 | 16 min |
+| ARR-4 | Sol medium | codex-2 | 15 min |
+| ARR-LA | Sol medium | codex-2 | 8 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 03:12 | ARR-1 | unit-cell exponential moments of the prelimit fields (unconditional via RATIO-EXT) and the record unity identity |
 | 03:11 | ARR-3 | stationarity, confinement, locality/independence, rotation of the prelimit fields |
 | 03:10 | RATIO-EXT | Lemmas cells and tube at every fixed ratio s/L ≤ c₂ (R-ARR-1 extension) |
 | 03:09 | RATIO-2a | Proposition ratio iteration (envelope lower comparison; growth bound from (fixed)) |
@@ -53,7 +53,6 @@ Gaussian white noise or Poisson noise):
 | 03:05 | ARR-A | compactness of modulus sets, continuity of functionals, tightness ⇒ convergent subsequence, Portmanteau wrappers |
 | 03:04 | ARR-C | composition (IsComposable.iter, passage time as an infimum over a line, crossing of 1-optimal curves, prelimReal_comp; R1-03) |
 | 03:03 | GATE-F | Proposition gate and eq. last, unconditional (assembly of the landed sub-statements) |
-| 03:02 | GATE-e | eq. last and Proposition gate, conditional on the sub-statements (*_of_subs) |
 
 ### Audits
 
