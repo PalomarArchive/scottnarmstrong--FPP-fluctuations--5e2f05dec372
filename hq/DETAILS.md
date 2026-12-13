@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 19:32 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 19:34 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 19:33 | `196e8c6e2` | CX-HIT |
 | 2026-12-13 19:23 | `329cfa365` | FINW-11 |
 | 2026-12-13 19:17 | `105b3622e` | CX-SPLICE |
 | 2026-12-13 19:14 | `fd91650da` | CK-CYL |
@@ -553,6 +554,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 19:32 | 204,810 | 1276 |
 | 2026-12-13 19:30 | 204,810 | 1276 |
 | 2026-12-13 19:28 | 204,810 | 1276 |
 | 2026-12-13 19:26 | 204,810 | 1276 |
@@ -582,7 +584,6 @@
 | 2026-12-13 18:54 | 204,810 | 1276 |
 | 2026-12-13 18:54 | 204,810 | 1276 |
 | 2026-12-13 18:54 | 204,810 | 1276 |
-| 2026-12-13 18:52 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -761,7 +762,7 @@
 | CX-DECIDE | G2b | ✅ proved |
 | CX-EXP | G2b | ✅ proved |
 | CX-FREQ | G2b | ✅ proved |
-| CX-HIT | G2b | · not started |
+| CX-HIT | G2b | 🟦 landed, audit pending |
 | CX-INVOL | G2b | ✅ proved |
 | CX-LIST | G2b | ✅ proved |
 | CX-LOCAL | G2b | ✅ proved |
