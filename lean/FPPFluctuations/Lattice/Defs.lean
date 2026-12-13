@@ -44,8 +44,8 @@ noncomputable def secondDiff (μ : PtNorm 1) (t u : ℝ) : ℝ :=
 
 /-- The fluctuation scale `R(s,t)`, the positive solution of `s d_t(R²/s) = R` (intrinsic.tex
 l.101–106, scales.tex l.85–89). It is defined as the largest `R > 0` with `s d_t(R²/s) ≤ R`;
-for every norm and `s > 0` this `R` solves the equation (`scaleR_spec`), and under strict
-convexity it is the only positive solution (`scaleR_unique`). -/
+for every norm and `s > 0` this `R` solves the equation (`scaleR_spec`) and is its only positive
+solution (`scaleR_unique`). -/
 noncomputable def scaleR (μ : PtNorm 1) (s t : ℝ) : ℝ :=
   sSup {R : ℝ | 0 < R ∧ s * secondDiff μ t (R ^ 2 / s) ≤ R}
 
