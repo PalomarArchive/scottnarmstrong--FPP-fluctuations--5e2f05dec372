@@ -5,6 +5,7 @@ import FPPFluctuations.Lattice.PowGain.Costs
 import FPPFluctuations.Lattice.PowPinCore.Huber
 import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Finiteness of pinned costs and their lag-mass estimate (power.tex, line 540). -/
 
@@ -20,7 +21,7 @@ open CurvatureVariance
 theorem pow_obstruct_pin_integrable_and_finite
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) {κ : ℝ} (hκ : 0 < κ) :
     ∀ {n : ℕ}, 2 ≤ n → ∀ {t p lam : ℝ}, |p| + |lam| ≤ μ.1 (pt2 0 1) - κ →
@@ -29,7 +30,7 @@ theorem pow_obstruct_pin_integrable_and_finite
   let kNN : ℝ≥0 := ⟨κ, hκ.le⟩
   have hkNN : 0 < kNN := hκ
   obtain ⟨C, c, hC, hc, hpin⟩ :=
-    pow_ae_terminalMin_attained_of_atom_lt_half F hexp hatom P hP μ hμ kNN hkNN
+    pow_ae_terminalMin_attained_of_atom_lt_half F hexp hzero P hP μ hμ kNN hkNN
   intro n hn t p lam hgap
   let f (k a y : ℤ) := -(n * slopeCost μ t) - p * ((y : ℝ) - k - n * t) + lam * |(y : ℝ) - a|
   have hcore (k a : ℤ) := hpin n hn (f k a) (by

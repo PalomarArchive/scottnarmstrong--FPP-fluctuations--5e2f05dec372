@@ -10,6 +10,7 @@ import FPPFluctuations.Lattice.Exploration.Rule
 import FPPFluctuations.Lattice.ThmD
 import CurvatureVariance.Infra.FPP.Model
 import CurvatureVariance.Infra.FPP.Walks
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Predictable exploration in an integer corridor chart. Each requested destination
 receives the old weight of its earliest requester (lattice.tex, Proposition `shift`). -/
@@ -453,8 +454,8 @@ end Exploration
 
 /-- Every requested destination takes the old weight of the first edge requesting it. -/
 theorem exists_cor_shift_donor_coupling (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (k N σ : ℤ) (_hk : |k| ≤ 1) (hN : 2 ≤ N) (_hσ : |σ| = 1)
     (S T : Finset ℤ) (G H : ℤ → ℝ) (c : ℝ) :
     ∃ Q : Measure (Config 1 × Config 1),
@@ -476,7 +477,7 @@ theorem exists_cor_shift_donor_coupling (F : Measure ℝ≥0) [IsProbabilityMeas
   rw [← IsIIDWeights.eq_infinitePi hP] at hfst hsnd
   refine ⟨Q, hfst, hsnd, ?_⟩
   have hgood := ae_cor_cost_ball_finite_and_timeIn_attained F
-    (assumptionW_of_atom_lt_half F hexp hatom).2 P hP
+    hzero P hP
   rw [← hfst] at hgood
   filter_upwards [hcopy, ae_of_ae_map measurable_fst.aemeasurable hgood] with q hq hω htie e he
   have hgeo (u v : Vertex 1) (ht : corTime k 0 N q.1 u v < ⊤) :

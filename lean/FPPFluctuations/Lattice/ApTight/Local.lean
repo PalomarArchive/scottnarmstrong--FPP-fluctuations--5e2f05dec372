@@ -8,6 +8,7 @@ import FPPFluctuations.Lattice.ApTight.Global
 import CurvatureVariance.Infra.FPP.Walks
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Tactic.Linarith
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! Uniform strip approximation on compact endpoint windows (aperture.tex, lines 482–487). -/
 
@@ -67,10 +68,10 @@ theorem apertureRecord_stripKernel_close_of_inputs
   have hM : Tendsto (fun j => (N j : ℝ)) atTop atTop :=
     tendsto_atTop_mono' _ (hscale.mono fun _ hj => hj.1) (hn.const_mul_atTop hℓ)
   obtain ⟨_, _, hsizes⟩ :=
-    apertureRecord_sizes_of_bounds F hexp hatom P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
+    apertureRecord_sizes_of_bounds F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨_, _, _, _, _, _, _, _, hpower⟩ := hsizes S hQ
   obtain ⟨σ, hσ, hpoly⟩ := hpower
-    (bddAbove_apertureRecord_x F hexp hatom P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG S)
+    (bddAbove_apertureRecord_x F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG S)
   let L := (1 + 2 * B / ℓ) * H ^ σ
   have hL : 0 < L := by dsimp [L]; positivity
   obtain ⟨C, hC, htail⟩ := h_exists_measure_stripTime_gt_passageTime_add_le_of_bounds

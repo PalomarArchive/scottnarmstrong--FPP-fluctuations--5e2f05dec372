@@ -11,6 +11,7 @@ import FPPFluctuations.Lattice.LocTest.FreeTest
 import FPPFluctuations.Lattice.ThmD
 import CurvatureVariance.Statements.Inputs.AeExistsIsPathWalkCostEqPassageTime
 import CurvatureVariance.Infra.FPP.Walks
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Pairwise upper-tail tests for connectors and short confined free paths. -/
 
@@ -57,7 +58,7 @@ theorem corFill_measure_not_connector_le (F : Measure ℝ≥0) [IsProbabilityMea
 
 theorem corFill_measure_not_short_path_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ a B c : ℝ, 0 < a ∧ 0 < B ∧ 0 < c ∧
       ∀ {k N : ℤ} {p x y : Vertex 1} {r m : ℕ} {v δ d : ℝ},
@@ -66,7 +67,7 @@ theorem corFill_measure_not_short_path_le (F : Measure ℝ≥0) [IsProbabilityMe
         B * (Real.sqrt (d * v) + v + (1 + d) ^ (3 / 4 : ℝ)) ≤ δ →
         P (corCheapPath (corFillEdges k N p r) x y (μ.1 (point (y - x)) + δ))ᶜ ≤
           ENNReal.ofReal (Real.exp (-v)) + ENNReal.ofReal (B * Real.exp (-(c * m))) := by
-  have hW := assumptionW_of_atom_lt_half F hexp hatom
+  have hW := (⟨hexp, hzero⟩ : AssumptionW 1 F)
   obtain ⟨a, c, K, ha, hc, hK, hkesten⟩ :=
     measure_exists_isPath_walkCost_le_mul_length_le F hW.2
   obtain ⟨A, hA, hconc⟩ := measure_abs_passageTime_sub_integral_gt_le F hW

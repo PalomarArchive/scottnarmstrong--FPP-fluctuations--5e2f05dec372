@@ -3,6 +3,7 @@ module
 public import FPPFluctuations.Lattice.Move.Repair
 public import FPPFluctuations.Frozen.Lattice.Defs.SlopeCost
 import FPPFluctuations.Lattice.ApGeom.Bounds
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! Aperture Proposition move, aperture.tex lines 134–159 and 287–294. -/
 
@@ -100,6 +101,6 @@ theorem exists_aperture_move_of_inputs
     (by simpa only [Int.cast_sub] using hf)
   obtain ⟨hI₁, hI₂⟩ := apertureOrderedStarts_nonempty hstarts
   exact ⟨K.measurable_moveCharge, hcharge K a b hN₂ hstarts hvert₁ hvert₂ hvertF hmass,
-    fun σ hσ => ae_exists_apertureMove_coupling F hexp hatom P hP K hN₂ hI₁ hI₂ σ hσ⟩
+    fun σ hσ => ae_exists_apertureMove_coupling F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP K hN₂ hI₁ hI₂ σ hσ⟩
 
 end FPPLattice

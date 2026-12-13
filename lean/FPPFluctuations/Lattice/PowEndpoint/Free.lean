@@ -10,6 +10,7 @@ import FPPFluctuations.Lattice.StripCompare
 import FPPFluctuations.Lattice.ThmD
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Classical concentration controls all free costs to a prescribed pin
 and produces upper strip-cost estimates for individual competitors. -/
@@ -58,7 +59,7 @@ including those at distance larger than any prescribed bounded slope range. -/
 theorem pow_endpoint_uniform_lower
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ᶠ n : ℕ in atTop, 2 ≤ n ∧ ∀ a : ℤ,
@@ -66,7 +67,7 @@ theorem pow_endpoint_uniform_lower
         n * slopeCost μ (((a : ℝ) - k) / n) - (n + |(a : ℝ) - k|) ^ (4 / 5 : ℝ)} ≤
         ENNReal.ofReal (B * (n : ℝ)⁻¹ ^ (2 : ℕ)) := by
   obtain ⟨c, R, hc, hR, htail⟩ :=
-    pow_measure_free_pair_bad F (assumptionW_of_atom_lt_half F hexp hatom)
+    pow_measure_free_pair_bad F ⟨hexp, hzero⟩
   obtain ⟨S, hS⟩ := eventually_atTop.mp (pow_endpoint_eventually_exp_le hc)
   let f (d : ℤ) := (1 + |(d : ℝ)|)⁻¹ ^ (2 : ℕ)
   let B := ∑' d, f d

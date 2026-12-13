@@ -12,6 +12,7 @@ import AhlbergHoffman.Strict.MI.Shape.Radial
 import AhlbergHoffman.Strict.Statements.Main.StrictConvexShapeNorm
 import CurvatureVariance.Statements.Companions.ExistsIsTimeConstant
 import CurvatureVariance.Statements.Companions.IsTimeConstantUnique
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-!
 # The lattice time constant below the half-atom threshold
@@ -101,9 +102,9 @@ theorem assumptionW_of_atom_lt_half (F : Measure ℝ≥0) [IsProbabilityMeasure 
 
 theorem exists_isTimeConstant_of_atom_lt_half (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) : ∃ μ : PtNorm 1, IsTimeConstant P μ :=
-  CurvatureVariance.exists_isTimeConstant le_rfl F (assumptionW_of_atom_lt_half F hexp hatom) P hP
+  CurvatureVariance.exists_isTimeConstant le_rfl F ⟨hexp, hzero⟩ P hP
 
 /-- **ABG Theorem D** for the CurvatureVariance time constant (regularity.tex l.105): the unit ball
 of `μ` is strictly convex (assumption (S) of the drafts). -/

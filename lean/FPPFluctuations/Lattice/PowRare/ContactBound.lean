@@ -7,6 +7,7 @@ public import CurvatureVariance.Statements.Weights.IsIIDWeights
 public import CurvatureVariance.Statements.TimeConstant.IsTimeConstant
 import FPPFluctuations.Lattice.PowRare
 import FPPFluctuations.Lattice.CorErase
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Rare contacts and large movement charges from power.tex, lines 234–248, 381–387 and 427. -/
 
@@ -22,7 +23,7 @@ open CurvatureVariance
 theorem pow_rare_contact_of_contactBound
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ a : ℝ) (hκ : 0 < κ) (ha : 0 < a)
@@ -47,6 +48,6 @@ theorem pow_rare_contact_of_contactBound
             ENNReal.ofReal (powMoveCharge n m x ω) else 0 ∂P) ≤
           ENNReal.ofReal (C * Real.exp (-(c * l / (Real.log l) ^ (4 * a / 10))))) :=
   pow_rare_contact_of_contactBound_of_inputs cor_lintegral_erase_le
-    F hexp hatom P hP μ hμ κ a hκ ha hcontact
+    F hexp hzero P hP μ hμ κ a hκ ha hcontact
 
 end FPPLattice

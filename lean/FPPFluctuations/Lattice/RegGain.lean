@@ -5,6 +5,7 @@ public import Mathlib.Probability.Moments.Variance
 import FPPFluctuations.Lattice.RegGain.Moments
 import FPPFluctuations.Lattice.RegGain.ScalePower
 import FPPFluctuations.Lattice.RegPredictable
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-!
 # The regularity gain
@@ -102,7 +103,7 @@ theorem exists_reg_scaleR_gt_quarter_of_atom_lt_half_of_inputs
     reg_measure_heavy_box_failure_le_of_inputs h_reg_measure_geodesic_direction_failure_le
       F hexp hatom P hP μ hμ
   obtain ⟨a, ha, hcolumn⟩ :=
-    reg_covariance_variance_test_ge_of_minWeight_lt F hexp hatom P hP μ hμ v hv
+    reg_covariance_variance_test_ge_of_minWeight_lt F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ v hv
   obtain ⟨η, θ, d, _, hθ, hd, Ncol, hNcol, hcollision⟩ :=
     h_exists_reg_truncated_collision_of_atom_lt_half F hexp hatom P hP μ hμ
   obtain ⟨_, C, _, hC, Nvar, hvariance⟩ :=
@@ -146,7 +147,7 @@ theorem exists_reg_scaleR_gt_quarter_of_atom_lt_half_of_inputs
     have hbpos : 0 < (b : ℝ) := Nat.cast_pos.mpr (by omega)
     have hQr := hscale t ht n hnR
     have hQ : 0 < Q := hr.trans_le hQr.1
-    obtain ⟨γ, hγ, hgeo⟩ := exists_reg_measurable_geodesic_of_atom_lt_half F hexp hatom P hP
+    obtain ⟨γ, hγ, hgeo⟩ := exists_reg_measurable_geodesic_of_atom_lt_half F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP
       0 (regTarget n t)
     let S := ∑ i ∈ regMiddle n, ∑ y ∈ regHeights μ η n t i,
       ∫ ω, regPosterior P γ i y ω ^ 2 ∂P

@@ -14,6 +14,7 @@ import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 public import FPPFluctuations.Lattice.StripCompare.Boxes
 import FPPFluctuations.Lattice.PowTransfer.Measurable
 import FPPFluctuations.Lattice.StripCompare.Crossing
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! The local one-step repair charge from aperture.tex, lines 287–294. -/
 
@@ -362,7 +363,7 @@ theorem exists_apertureMoveCharge_integral_bound (F : Measure ℝ≥0) [IsProbab
   obtain ⟨v, _, θ, A, c₁, Cs, c, ξ, Rtest, hθ, hA, hc₁, hCs, hc, hξ, _, htest⟩ :=
     exists_measure_not_locGood_le F hexp hatom aS haS haS₁
   obtain ⟨B, Rerase, hB, hRerase, herase⟩ :=
-    lintegral_apertureErase_le F hexp hatom P hP μ hμ κ hκ v θ aS A c₁ Cs hθ haS haS₁ hA hc₁ hCs
+    lintegral_apertureErase_le F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ hκ v θ aS A c₁ Cs hθ haS haS₁ hA hc₁ hCs
   obtain ⟨D, d, Rweight, hD, hd, hweight⟩ := apertureMoveCost_tail F hexp P hP
   let k := max 3 ⌈M⌉₊
   obtain ⟨R₁, hR₁⟩ := eventually_atTop.mp (locTest_eventually_power_mul_exp_le hξ hc (k + 2))

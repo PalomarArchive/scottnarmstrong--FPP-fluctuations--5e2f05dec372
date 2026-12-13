@@ -10,6 +10,7 @@ import FPPFluctuations.Lattice.StrictCmp.Geodesic
 import FPPFluctuations.Lattice.StrictCmp.Passage
 import Mathlib.Analysis.Convex.Continuous
 import Mathlib.Topology.Algebra.Order.Archimedean
+import FPPFluctuations.Lattice.StrictCmp.Gap
 
 /-!
 # Strict comparison and the uniform gap in the D regime
@@ -185,9 +186,6 @@ theorem minWeight_mul_lt_slopeCost_of_atom_lt_half (F : Measure ℝ≥0) [IsProb
     (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) :
     (minWeight F : ℝ) * (1 + |t₀|) < slopeCost μ t₀ := by
-  obtain ⟨c, hc, h⟩ := exists_gap_of_atom_lt_half F hatom
-  have hgap := h P hP μ hμ 1 t₀
-  rw [abs_one] at hgap
-  exact (mul_lt_mul_of_pos_right (lt_add_of_pos_right _ hc) (by positivity)).trans_le hgap
+  exact minWeight_mul_lt_slopeCost_of_gap F (exists_gap_of_atom_lt_half F hatom) P hP μ hμ t₀
 
 end FPPLattice

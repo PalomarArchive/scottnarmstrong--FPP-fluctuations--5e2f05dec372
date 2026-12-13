@@ -11,6 +11,11 @@ import FPPFluctuations.Lattice.CorTube
 import CurvatureVariance.Infra.FPP.Lattice
 import CurvatureVariance.Infra.FPP.TimeConstantNorm
 import Mathlib.Topology.Order.IntermediateValue
+import FPPFluctuations.Lattice.CorRate.Positive
+import FPPFluctuations.Lattice.CorRate.Events
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
+import FPPFluctuations.Lattice.StrictCmp
 
 /-!
 # One fast crossing versus two edge-disjoint crossings
@@ -38,24 +43,88 @@ private theorem corCross_real_secant {u v : EReal} {d : ℝ} (hu : 0 ≤ u) (hv 
 
 private theorem corCross_exists_small_window (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
+    (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+      ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) {r : ℝ} (hr : 0 < r) :
     ∃ B : ℝ, 0 < B ∧ ∀ k : ℤ, |k| ≤ 1 → ∀ z : {z : Vertex 1 // z ≠ 0},
       ∀ a ∈ Ioo 0 B, corRate P μ k z a ≤ (r : EReal) := by
-  obtain ⟨A, d₀, _, hd₀, hsec⟩ := corRate_small_secants F hexp hatom P hP μ hμ
-  obtain ⟨_, _, _, _, hprops⟩ := corRate_properties F hexp hatom P hP μ hμ
-  let d := min (d₀ / 2) r
-  let W := Real.exp (-(d ^ (-A)))
-  have hd : d ∈ Ioo 0 d₀ := ⟨lt_min (by positivity) hr,
-    (min_le_left _ _).trans_lt (by linarith)⟩
-  refine ⟨min 1 W, lt_min zero_lt_one (Real.exp_pos _), ?_⟩
+  obtain ⟨A, hA, q, hq, hprob⟩ := corRate_exists_positive_budget F hgap P hP μ hμ
+  obtain ⟨A', _, hA', _, hprops⟩ := corRate_properties F hexp hzero hgap P hP μ hμ
+  let aMax := min A A'
+  have haMax : 0 < aMax := lt_min hA hA'
+  have hmid : aMax / 2 < aMax := by linarith
+  let p := min q 1
+  have hp : 0 < p := lt_min hq zero_lt_one
+  have hp₁ : p ≤ 1 := min_le_right _ _
+  have hpTop : p ≠ ⊤ := ne_top_of_le_ne_top ENNReal.one_ne_top hp₁
+  let Λ : ℝ := 3 * (-Real.log p.toReal)
+  have hΛ : 0 ≤ Λ := mul_nonneg (by norm_num)
+    (neg_nonneg.mpr (Real.log_nonpos ENNReal.toReal_nonneg
+      (by simpa only [ENNReal.toReal_one] using ENNReal.toReal_mono ENNReal.one_ne_top hp₁)))
+  let B := min (aMax / 2) (r * aMax / (2 * Λ + 1))
+  have hden : 0 < 2 * Λ + 1 := by linarith
+  refine ⟨B, lt_min (by positivity) (div_pos (mul_pos hr haMax) hden), ?_⟩
   intro k hk z a ha
-  have haW : a ≤ W := ha.2.le.trans (min_le_right _ _)
-  have ha₁ : a ≤ 1 := ha.2.le.trans (min_le_left _ _)
-  have hh := (hsec d hd k hk z 0 a le_rfl ha.1.le haW).2.2.2
-  rw [(hprops k hk z).2.2.2.2.1 0 le_rfl, zero_add, sub_zero] at hh
-  exact hh.trans (EReal.coe_le_coe_iff.mpr
-    ((mul_le_of_le_one_right hd.1.le ha₁).trans (min_le_right _ _)))
+  have hA₁ : aMax / 2 < A := hmid.trans_le (min_le_left _ _)
+  have hA₂ : aMax / 2 < A' := hmid.trans_le (min_le_right _ _)
+  have hboundTerm (n : ℕ) : corRateTerm P μ k z (aMax / 2) n ≤ (Λ : EReal) := by
+    let d : ℝ := (n + 1 : ℝ) * corRadius k z.1
+    have hd : 0 < d := mul_pos (by positivity) (Nat.cast_pos.mpr (corRadius_pos k z.2))
+    have hpow : p ^ (3 * corRadius k z.1 * (n + 1)) ≤
+        P (corFreeEvent 0 ((n + 1) • z.1)
+          (((n + 1 : ℕ) : ℝ) * (μ.1 (point z.1) - (aMax / 2) * corRadius k z.1))) :=
+      (pow_le_pow_left' (min_le_left q 1) _).trans (hprob k hk z.1 _ hA₁ (n + 1))
+    have hlog := ENNReal.log_monotone hpow
+    rw [ENNReal.log_pow, ENNReal.log_pos_real hp.ne' hpTop] at hlog
+    have hcost : corFreeCost P z.1 (μ.1 (point z.1) - (aMax / 2) * corRadius k z.1)
+        (n + 1) ≤ ((Λ * d : ℝ) : EReal) := by
+      have h := EReal.neg_le_neg_iff.mpr hlog
+      rw [← EReal.coe_coe_eq_natCast, ← EReal.coe_mul, ← EReal.coe_neg] at h
+      rw [corFreeCost]
+      refine h.trans_eq (congrArg (fun x : ℝ => (x : EReal)) ?_)
+      push_cast
+      dsimp [Λ, d]
+      ring
+    rw [corRateTerm_eq_freeCost]
+    change _ / (d : EReal) ≤ _
+    calc
+      _ ≤ ((Λ * d : ℝ) : EReal) / (d : EReal) :=
+        EReal.div_le_div_right_of_nonneg (EReal.coe_nonneg.mpr hd.le) hcost
+      _ = (Λ : EReal) := by rw [← EReal.coe_div, mul_div_cancel_right₀ _ hd.ne']
+  have hbound : corRate P μ k z (aMax / 2) ≤ (Λ : EReal) :=
+    (iInf_le (fun n => corRateTerm P μ k z (aMax / 2) n) 0).trans (hboundTerm 0)
+  obtain ⟨hf, _, hconv, _, hrateZero, _⟩ := hprops k hk z
+  have hmidBound := EReal.toReal_le_toReal hbound
+    ((EReal.bot_lt_coe 0).trans_le (hf _ hA₂).1).ne' (EReal.coe_ne_top Λ)
+  rw [EReal.toReal_coe] at hmidBound
+  have haMid : a ≤ aMax / 2 := ha.2.le.trans (min_le_left _ _)
+  have haA : a < A' := haMid.trans_lt hA₂
+  let t := 2 * a / aMax
+  have ht : 0 ≤ t := div_nonneg (mul_nonneg (by norm_num) ha.1.le) haMax.le
+  have ht₁ : t ≤ 1 := (div_le_iff₀ haMax).mpr (by linarith)
+  have hsum : (1 - t) + t = 1 := sub_add_cancel _ _
+  have hcv := hconv.2 (show 0 ∈ Iio A' from hA') hA₂ (sub_nonneg.mpr ht₁) ht hsum
+  have hcoord : (1 - t) • (0 : ℝ) + t • (aMax / 2) = a := by
+    simp only [smul_eq_mul, mul_zero, zero_add]
+    dsimp [t]
+    field_simp
+  rw [hcoord] at hcv
+  dsimp only at hcv
+  rw [hrateZero 0 le_rfl, EReal.toReal_zero] at hcv
+  simp only [smul_eq_mul, mul_zero, zero_add] at hcv
+  have hsmall : a * (2 * Λ + 1) ≤ r * aMax :=
+    (le_div_iff₀ hden).mp (ha.2.le.trans (min_le_right _ _))
+  have htΛ : t * Λ ≤ r := by
+    dsimp [t]
+    rw [div_mul_eq_mul_div]
+    apply (div_le_iff₀ haMax).mpr
+    nlinarith only [hsmall, ha.1]
+  have hreal := hcv.trans ((mul_le_mul_of_nonneg_left hmidBound ht).trans htΛ)
+  rw [← EReal.coe_toReal (hf a haA).2.1.ne
+    ((EReal.bot_lt_coe 0).trans_le (hf a haA).1).ne']
+  exact EReal.coe_le_coe_iff.mpr hreal
 
 private theorem corCross_endpoint_bound {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     {P : Measure (Config 1)} [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
@@ -99,7 +168,10 @@ private theorem corCross_endpoint_bound {F : Measure ℝ≥0} [IsProbabilityMeas
 
 theorem cor_one_vs_two_of_rate_witness (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
+    (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+      ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ D : ℝ, 1 ≤ D ∧ ∀ M₀ : ℝ, 1 ≤ M₀ →
     ∃ aMax C M : ℝ, 0 < aMax ∧ 2 ≤ C ∧ M₀ ≤ M ∧
@@ -119,9 +191,9 @@ theorem cor_one_vs_two_of_rate_witness (F : Measure ℝ≥0) [IsProbabilityMeasu
         P (corCheapPair μ univ (corTube k z.1 h) (S - M₀ * h)) ≤
           ENNReal.ofReal (Real.exp (-((17 / 10 : ℝ) * b * h))) := by
   obtain ⟨At, rMax, Ct, Dt, hAt, hrMax, _, _, htube⟩ :=
-    corCheapPath_tube_lower F hexp hatom P hP μ hμ
-  obtain ⟨Aw, hAw, hwindow⟩ := corCross_exists_small_window F hexp hatom P hP μ hμ hrMax
-  obtain ⟨Ar, _, hAr, _, hprops⟩ := corRate_properties F hexp hatom P hP μ hμ
+    corCheapPath_tube_lower F hexp hzero hgap P hP μ hμ
+  obtain ⟨Aw, hAw, hwindow⟩ := corCross_exists_small_window F hexp hzero hgap P hP μ hμ hrMax
+  obtain ⟨Ar, _, hAr, _, hprops⟩ := corRate_properties F hexp hzero hgap P hP μ hμ
   obtain ⟨lo, B, hlo, hB, hnorm⟩ := CurvatureVariance.Infra.FPP.PtNorm.exists_bounds μ
   let D := max 2 Dt
   let C := max 40000 (Ct * 100 ^ Dt)
@@ -260,8 +332,8 @@ theorem cor_exists_one_vs_two (F : Measure ℝ≥0) [IsProbabilityMeasure F]
             P (corCheapPair μ univ (corTube k z h) (S - M * h)) ≤
               ENNReal.ofReal (Real.exp (-((17 / 10 : ℝ) * b * h))) := by
   obtain ⟨A, d₀, hA, hd₀, hsec⟩ := corRate_small_secants F hexp hatom P hP μ hμ
-  obtain ⟨Ar, c, hAr, hc, hproperties⟩ := corRate_properties F hexp hatom P hP μ hμ
-  obtain ⟨Dc, hDc, hcompare⟩ := cor_one_vs_two_of_rate_witness F hexp hatom P hP μ hμ
+  obtain ⟨Ar, c, hAr, hc, hproperties⟩ := corRate_properties F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) (exists_gap_of_atom_lt_half F hatom) P hP μ hμ
+  obtain ⟨Dc, hDc, hcompare⟩ := cor_one_vs_two_of_rate_witness F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) (exists_gap_of_atom_lt_half F hatom) P hP μ hμ
   refine ⟨A + 1, 2 * Dc + 1, by linarith, by linarith, ?_⟩
   intro M₀ hM₀
   obtain ⟨aMax, C, M, haMax, hC, hM, hcross⟩ := hcompare M₀ hM₀

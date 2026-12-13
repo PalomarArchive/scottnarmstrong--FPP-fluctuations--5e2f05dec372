@@ -12,6 +12,7 @@ import FPPFluctuations.Lattice.CorErase.Geometry
 import FPPFluctuations.Lattice.CorCoarse.Geometry
 import FPPFluctuations.Lattice.CorContact.Measurable
 import CurvatureVariance.Infra.FPP.TimeConstantNorm
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! The contact-mass recurrence with a prescribed rate witness (corridors.tex, lines 459–512). -/
 
@@ -53,7 +54,10 @@ theorem corContactMass_le_recurrence_of_rate_witness_of_inputs
     (h_ae_cor_exists_activation_with_badChain_tail :
     ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
+      (_hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+        ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
+          ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
     (κ : ℝ) (_hκ : 0 < κ),
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ (ε C₀ : ℝ), 0 < ε → ε ≤ ε₀ → 0 < C₀ →
@@ -93,7 +97,10 @@ theorem corContactMass_le_recurrence_of_rate_witness_of_inputs
           P A ≤ ENNReal.ofReal (Cb * Real.exp (-(cb * R / L ^ Db)))))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
+    (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+      ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) :
     ∃ aMax C c D M : ℝ, 0 < aMax ∧ 2 ≤ C ∧ 0 < c ∧ 1 ≤ D ∧ 1 ≤ M ∧
@@ -129,8 +136,8 @@ theorem corContactMass_le_recurrence_of_rate_witness_of_inputs
     rw [show l / 2 * (2 * ‖point z‖) = l * ‖point z‖ by ring]
     exact (hnorm (point z)).1
   obtain ⟨εa, hεa, hactivation⟩ :=
-    h_ae_cor_exists_activation_with_badChain_tail F hexp hatom P hP μ hμ κ hκ
-  obtain ⟨εe, hεe, herase⟩ := cor_lintegral_erase_le F hexp hatom P hP μ hμ κ hκ
+    h_ae_cor_exists_activation_with_badChain_tail F hexp hzero hgap P hP μ hμ κ hκ
+  obtain ⟨εe, hεe, herase⟩ := cor_lintegral_erase_le F hexp hzero P hP μ hμ κ hκ
   let ε := min (min εa εe) (min (a / 4) (κ / 4))
   have hε : 0 < ε := lt_min (lt_min hεa hεe) (lt_min (by positivity) (by positivity))
   have hεa' : ε ≤ εa := (min_le_left _ _).trans (min_le_left _ _)
@@ -140,7 +147,7 @@ theorem corContactMass_le_recurrence_of_rate_witness_of_inputs
   have hεκ : 2 * ε ≤ κ / 2 := by
     linarith only [(min_le_right (min εa εe) (min (a / 4) (κ / 4))).trans (min_le_right _ _)]
   obtain ⟨Bc, cc, C₀, K₀, r₀, hBc, hcc, hC₀, hK₀, _, hcoarse⟩ :=
-    corCoarse_measure_compl_le F hexp hatom P hP μ hμ ε hε
+    corCoarse_measure_compl_le F hexp hzero P hP μ hμ ε hε
   obtain ⟨K, K', U, aMax, Ca, Da, M, Cb, cb, Db, _, _, _, haMax, hCa, hDa, hM, hCb, hcb, hDb,
     hactivation, hchain⟩ := hactivation ε C₀ hε hεa' hC₀ K₀ hK₀
   let Ke := max K₀ (K' + 2)
@@ -153,9 +160,9 @@ theorem corContactMass_le_recurrence_of_rate_witness_of_inputs
     have hm : (W : ℝ) ≤ C₃ := Nat.cast_le.mpr (le_max_right _ _)
     linarith only [(div_lt_iff₀ (show 0 < a / 2 by positivity)).mp hW,
       mul_le_mul_of_nonneg_left hm (show 0 ≤ a / 2 by positivity)]
-  obtain ⟨Cg, hCg, hgood⟩ := corCount_lintegral_activated_le F hexp hatom P hP μ hμ κ hκ ε C₀
+  obtain ⟨Cg, hCg, hgood⟩ := corCount_lintegral_activated_le F hexp hzero P hP μ hμ κ hκ ε C₀
     a Ca C₂ K₀ K C₃ hK₀ hC₀.le hε.le ha hεnorm hμa hCa le_rfl (le_max_left _ _) hbox
-  obtain ⟨Ct, hCt, hterm⟩ := corCount_lintegral_terminal_le F hexp hatom P hP μ hμ κ hκ
+  obtain ⟨Ct, hCt, hterm⟩ := corCount_lintegral_terminal_le F hexp hzero P hP μ hμ κ hκ
     ε C₀ K₀ hε.le hεκ hC₀.le hK₀
   let C := 100 + Ca + Cb + Ce + Cg + Ct + Ce * Bc + Ce * Cb + (r₀ : ℝ) + (re : ℝ)
   let D := max Da Db

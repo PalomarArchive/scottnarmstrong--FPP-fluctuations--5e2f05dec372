@@ -4,6 +4,7 @@ public import FPPFluctuations.Lattice.CorCoarse.Probability
 import FPPFluctuations.Lattice.CorCoarse.Bounds
 import FPPFluctuations.Lattice.CorCoarse.Geometry
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Finite edge support and dyadic regularity for the coarse corridor tests. -/
 
@@ -52,14 +53,14 @@ theorem corRegularAbove_finite_failures {μ : PtNorm 1} {k N : ℤ} {ε C : ℝ}
 /-- Almost surely, each center in the strip passes the certificates from some dyadic scale onward. -/
 theorem corCoarse_ae_exists_regularAbove (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (ε : ℝ) (hε : 0 < ε) :
     ∃ (C : ℝ) (K : ℕ), 0 < C ∧ 2 ≤ K ∧
       ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
         ∀ᵐ ω ∂P, ∀ p : Vertex 1, corInStrip k 0 N p →
           ∃ j : ℕ, corRegularAbove μ k N ε C K ω p (2 ^ j) := by
   obtain ⟨D, c, C, K, r₀, hD, hc, hC, hK, _, htail⟩ :=
-    corCoarse_measure_compl_le F hexp hatom P hP μ hμ ε hε
+    corCoarse_measure_compl_le F hexp hzero P hP μ hμ ε hε
   refine ⟨C, K, hC, hK, fun k N hk hN => ae_all_iff.mpr ?_⟩
   intro p
   by_cases hp : corInStrip k 0 N p

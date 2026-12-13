@@ -11,6 +11,7 @@ import FPPFluctuations.Lattice.PowAllContact.Majorize
 import FPPFluctuations.Lattice.PowAllContact.Parameters
 import FPPFluctuations.Lattice.PowMajorant.Uniform
 import Mathlib.Topology.Order.IntermediateValue
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-!
 For every positive logarithmic exponent, the improved secants yield the
@@ -60,7 +61,10 @@ theorem pow_all_contact_of_rate_of_inputs
     (h_corContactMass_le_recurrence_of_rate_witness :
       ∀ (F : Measure ℝ≥0) [_iF : IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [_iP : IsProbabilityMeasure P]
+      (_hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
+      (_hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+        ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
+          ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1)) [_iP : IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
       (κ : ℝ) (_hκ : 0 < κ),
       ∃ aMax C c D M : ℝ, 0 < aMax ∧ 2 ≤ C ∧ 0 < c ∧ 1 ≤ D ∧ 1 ≤ M ∧
@@ -87,7 +91,10 @@ theorem pow_all_contact_of_rate_of_inputs
                   corContactMass P k N S T G H f (C * (2 : ℝ) ^ (j + i))))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
+    (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+      ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b))
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ)
@@ -106,8 +113,8 @@ theorem pow_all_contact_of_rate_of_inputs
             ENNReal.ofReal (C * Real.exp (C * h / (Real.log (2 + h)) ^ (a))) := by
   intro a ha
   obtain ⟨A', C, c, D, M, hA', hC, hc, hD, hM, hrec⟩ :=
-    h_corContactMass_le_recurrence_of_rate_witness F hexp hatom P hP μ hμ κ hκ
-  obtain ⟨A, q, hA, hq, hprops⟩ := corRate_properties F hexp hatom P hP μ hμ
+    h_corContactMass_le_recurrence_of_rate_witness F hexp hzero hgap P hP μ hμ κ hκ
+  obtain ⟨A, q, hA, hq, hprops⟩ := corRate_properties F hexp hzero hgap P hP μ hμ
   obtain ⟨s₀, _, hsec⟩ := hrate (a + 2) (by linarith)
   let B := max 9 (max C D)
   have hB : 9 ≤ B := le_max_left _ _
@@ -156,7 +163,7 @@ theorem pow_all_contact_of_rate_of_inputs
   have hmono : MonotoneOn J (Ici 1) := (corContactMass_mono P k N S T G H f).monotoneOn _
   have hpoly : ∃ U d : ℝ, 0 < U ∧ 0 < d ∧ ∀ h : ℝ, 1 ≤ h →
       J h ≤ ENNReal.ofReal (U * h ^ d) := by
-    obtain ⟨U, hU, hpre⟩ := corContactMass_le_poly F hexp hatom P hP μ hμ κ hκ
+    obtain ⟨U, hU, hpre⟩ := corContactMass_le_poly F hexp hzero P hP μ hμ κ hκ
       k N hk hN S T G H f hST hf
     refine ⟨8 * U, 3, by positivity, by norm_num, fun h hh => (hpre h hh).trans ?_⟩
     apply ENNReal.ofReal_le_ofReal

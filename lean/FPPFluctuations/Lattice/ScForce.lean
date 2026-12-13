@@ -10,6 +10,7 @@ import FPPFluctuations.Lattice.ScWidth.Spec
 import FPPFluctuations.Lattice.Convex.Basic
 import FPPFluctuations.Lattice.StrictCmp
 import FPPFluctuations.Lattice.RegPredictable.Heavy
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-!
 # The product bound from heavy tube coordinates
@@ -109,7 +110,7 @@ theorem scaleR_mul_envelopeB_pow_three_ge_of_atom_lt_half_of_inputs
     rw [← ofReal_variance hT] at hvar
     have h := ENNReal.toReal_le_of_le_ofReal (sq_nonneg (D * Q)) hvar
     simpa only [ENNReal.toReal_ofReal (variance_nonneg _ _)] using h
-  have hvarLower := scForce_sq_count_le_card_mul_variance F hexp hatom P hP v hv z E
+  have hvarLower := scForce_sq_count_le_card_mul_variance F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP v hv z E
     (b * n) (mul_nonneg hb.le (Nat.cast_nonneg _)) hT hcount
   change (k * (b * n / 2)) ^ 2 ≤ (E.card : ℝ) * variance T P at hvarLower
   have h : (a * n) ^ 2 ≤ C * n * w * (D * Q) ^ 2 := calc

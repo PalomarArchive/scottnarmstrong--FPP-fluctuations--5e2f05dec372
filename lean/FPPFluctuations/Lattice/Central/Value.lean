@@ -20,6 +20,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-!
 # The value of a convex aperture limit
@@ -177,7 +178,7 @@ theorem apertureCentral_coords_zero (c : ApertureChart) (μ : PtNorm 1) :
 
 private theorem apertureCentral_long_chord_tail (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
     (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1)
     (hr : 0 < r)
@@ -190,9 +191,9 @@ private theorem apertureCentral_long_chord_tail (F : Measure ℝ≥0) [IsProbabi
       ∀ᶠ j in atTop, let c := S.chart hQ j
         P {ω | C * s ^ ((17 : ℝ) / 24) + 1 <
           c.freeKernel μ (N j) ω 0 (round (c.slope * N j))} ≤ ENNReal.ofReal (Real.exp (-4)) := by
-  obtain ⟨C, hC, hpair⟩ := exists_measure_aperture_pair_le F hexp hatom P hP μ hμ t₀ ht₀
+  obtain ⟨C, hC, hpair⟩ := exists_measure_aperture_pair_le F hexp hzero P hP μ hμ t₀ ht₀
     d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
-  obtain ⟨_, _, hsize⟩ := apertureRecord_sizes_of_bounds F hexp hatom P hP μ hμ t₀ ht₀
+  obtain ⟨_, _, hsize⟩ := apertureRecord_sizes_of_bounds F hexp hzero P hP μ hμ t₀ ht₀
     d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨_, _, ht, _, hw, _, _, _, _⟩ := hsize S hQ
   let c := S.chart hQ
@@ -504,7 +505,7 @@ theorem aperturePenalty_H_zero_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   have hε : 0 < ε := by dsimp [ε]; linarith only [hg]
   have hD : 0 < D := by dsimp [D, ε]; linarith only [hg]
   obtain ⟨b, hb⟩ := apertureCentral_support H hconv
-  obtain ⟨C, _, htail⟩ := apertureCentral_long_chord_tail F hexp hatom P hP μ hμ t₀ ht₀
+  obtain ⟨C, _, htail⟩ := apertureCentral_long_chord_tail F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ t₀ ht₀
     d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG S hQ
   obtain ⟨k, hk, hkh, hkD⟩ := apertureCentral_exists_count h C D hh hD
   let n (j : ℕ) := (k : ℤ) * N j
@@ -512,7 +513,7 @@ theorem aperturePenalty_H_zero_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   let v (j : ℕ) := vtx (n j) (round ((c j).slope * n j))
   have hn : Tendsto (fun j => (n j : ℝ) / S.n j) atTop (𝓝 ((k : ℝ) * h)) := by
     simpa only [n, Int.cast_mul, Int.cast_natCast, mul_div_assoc] using hN.const_mul (k : ℝ)
-  obtain ⟨_, _, hsize⟩ := apertureRecord_sizes_of_bounds F hexp hatom P hP μ hμ t₀ ht₀
+  obtain ⟨_, _, hsize⟩ := apertureRecord_sizes_of_bounds F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ t₀ ht₀
     d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨_, _, _, _, hw, _, _, _, _⟩ := hsize S hQ
   obtain ⟨L, hL, hpath⟩ := apertureRecord_path_window F hexp hatom P hP μ hμ t₀ ht₀

@@ -14,6 +14,7 @@ import FPPFluctuations.Lattice.CorChart.Coordinates
 import FPPFluctuations.Lattice.ThmD
 import CurvatureVariance.Infra.FPP.TimeConstantNorm
 import Mathlib.MeasureTheory.Measure.Prod
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Erasing a lag-independent local event at regular corridor contacts
 (corridors.tex, lines 375–403). -/
@@ -69,7 +70,7 @@ private theorem corErase_sum_lag_bounds (P : Measure (Config 1)) [IsProbabilityM
 
 theorem cor_lintegral_erase_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ (ε C₀ : ℝ), 0 < ε → ε ≤ ε₀ → 0 < C₀ →
@@ -185,8 +186,8 @@ theorem cor_lintegral_erase_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     · exact (le_max_left _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
     · exact (le_max_right _ _).trans ((le_max_right _ _).trans (le_max_right _ _))
   have hgeod := (ae_cor_cost_ball_finite_and_timeIn_attained F
-    (assumptionW_of_atom_lt_half F hexp hatom).2 P hP).mono fun _ hw => hw.2
-  have hband := ae_corContact_band F hexp hatom P hP μ hμ κ hκ k N hk hN S T G H f hST hf
+    hzero P hP).mono fun _ hw => hw.2
+  have hband := ae_corContact_band F hexp hzero P hP μ hμ κ hκ k N hk hN S T G H f hST hf
   let E (p : Vertex 1) := {z : ℝ × Config 1 |
     corContact k N S T G H f h z.1 z.2 p ∧ corRegularAbove μ k N ε C₀ K₀ z.2 p (2 * r) ∧ z.2 ∈ A p}
   have hE (p) : MeasurableSet (E p) :=

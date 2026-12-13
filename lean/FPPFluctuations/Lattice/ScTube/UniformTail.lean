@@ -8,6 +8,7 @@ import FPPFluctuations.Lattice.ScTail.Param
 import FPPFluctuations.Lattice.ScTail.Record
 import FPPFluctuations.Lattice.ScScale.Envelope
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-!
 # Uniform tail amplitudes for geodesic confinement
@@ -70,7 +71,7 @@ private theorem scTube_trial_ratio_tendsto_zero (a : ℕ → ℝ) {ρ C : ℝ} (
 theorem sc_exists_uniform_scTailAt_of_scCore (F : Measure ℝ≥0)
     [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (ρ : ℝ) (hρ : 0 < ρ)
     (hρ' : ρ < 1 / 2)
     (hcore : ∃ A₀ : ℝ, 1 ≤ A₀ ∧ ∀ (n : ℕ) (A : ℝ), 1 ≤ n → A₀ ≤ A → ScRecordTail P μ ρ n A →
@@ -79,7 +80,7 @@ theorem sc_exists_uniform_scTailAt_of_scCore (F : Measure ℝ≥0)
             |(passageTime ω 0 (vtx n y) : ℝ) - n * slopeCost μ ((y : ℝ) / n)|} ≤
           ENNReal.ofReal (Real.exp (-x))) :
     ∃ A : ℝ, 1 ≤ A ∧ ∀ s : ℕ, 1 ≤ s → ScTailAt P μ ρ s A := by
-  obtain ⟨C, hC, hspec⟩ := scTailParam_spec_of_atom_lt_half F hexp hatom P hP μ hμ ρ hρ hρ'
+  obtain ⟨C, hC, hspec⟩ := scTailParam_spec_of_atom_lt_half F hexp hzero P hP μ hμ ρ hρ hρ'
   let a := scTailParam P μ ρ
   have hpos (s : ℕ) (hs : 1 ≤ s) : 0 < a s := zero_lt_one.trans_le (hspec s hs).1
   have hbounded : ∃ K : ℝ, ∀ s : ℕ, 1 ≤ s → a s ≤ K := by

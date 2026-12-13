@@ -12,6 +12,7 @@ import FPPFluctuations.Lattice.RegGreedy.Probability
 import FPPFluctuations.Lattice.Strip.Fields
 import FPPFluctuations.Lattice.Strip.Geodesic
 import FPPFluctuations.Lattice.StrictCmp.HighEdges
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Greedy crossings of consecutive strips have independent and identically distributed
 reduced costs and displacements. Their concatenation provides the two pathwise bounds used
@@ -45,7 +46,7 @@ private theorem regGreedy_ae_flat_bot_lt (F : Measure ℝ≥0) [IsProbabilityMea
   · exact Filter.Eventually.of_forall fun _ h => (ha h).elim
 
 private theorem regGreedy_ae_walk_comparisons (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (t b : ℝ) (n : ℤ) (hn : 2 ≤ n)
     (Y : ℕ → Config 1 → ℤ) (hY : ∀ ω, Y 0 ω = 0)
     (hflat : ∀ᵐ ω ∂P, ∀ a : ℤ, 2 ≤ a → ⊥ < regFlat μ t b 0 a 0 ω) :
@@ -55,7 +56,6 @@ private theorem regGreedy_ae_walk_comparisons (F : Measure ℝ≥0) [IsProbabili
       (regFlat μ t b 0 (n * k) 0 ω).toReal ≤ S ∧
         (passageTime ω 0 (vtx (n * k) (Y k ω)) : ℝ) -
           regLinear μ t b 0 (vtx (n * k) (Y k ω)) ≤ S := by
-  have hzero := zero_atom_lt_bondCriticalProb_of_minWeight hatom
   filter_upwards [ae_exists_isStripWalk_isPath_walkCost_eq_stripTime F hzero P hP,
     hflat] with ω hgeo hbot
   intro k hk
@@ -222,7 +222,7 @@ theorem exists_reg_greedy_strip_crossings_of_atom_lt_half (F : Measure ℝ≥0) 
     have hh' := (integrable_norm_iff (hsnd j).aemeasurable_snd.aestronglyMeasurable).mp
       (by simpa only [Real.norm_eq_abs, Function.comp_apply, Prod.snd] using hh)
     exact ⟨(hfst j).symm.integrable_snd hc', (hsnd j).symm.integrable_snd hh'⟩
-  · exact regGreedy_ae_walk_comparisons F hatom P hP μ t b n hn' Y hY0
+  · exact regGreedy_ae_walk_comparisons F (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ t b n hn' Y hY0
       (regGreedy_ae_flat_bot_lt F hexp hatom P hP μ hμ t b ht' hb)
 
 end FPPLattice

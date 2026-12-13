@@ -14,6 +14,7 @@ import FPPFluctuations.Lattice.Strip.PassageTime
 import FPPFluctuations.Lattice.ThmD
 import CurvatureVariance.Infra.FPP.TimeConstantNorm
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Pointwise erasure at a regular center, allowing lag-dependent exceptions. -/
 
@@ -59,7 +60,7 @@ theorem exists_measure_apertureErase_le_of_inputs
             |(stripTime 0 N ω x y).toReal - μ.1 (point y - point x)| ≤ A * R ^ (0.85 : ℝ))))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (v : ℝ≥0) (θ aS C c₁ Cs : ℝ)
     (hθ : 0 < θ) (haS : 1 / 2 < aS) (haS₁ : aS < 0.6)
@@ -107,7 +108,7 @@ theorem exists_measure_apertureErase_le_of_inputs
   have hRone : 1 ≤ R := (hR₁.trans (le_max_left _ _)).trans hR
   by_cases hp : InStrip 0 K.N p
   · have hgeo := ae_exists_isStripWalk_isPath_walkCost_eq_stripTime F
-        (assumptionW_of_atom_lt_half F hexp hatom).2 P hP
+        hzero P hP
     obtain ⟨Z, hZsub, hZm, hZnull⟩ := exists_measurable_superset_of_null (ae_iff.mp hgeo)
     let T : Set (Config 1) := {ω | K.IsContact ω c h p ∧
       RegAbove μ v θ aS C c₁ Cs K.N p (2 * R) ω ∧ ω ∉ Z}

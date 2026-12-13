@@ -123,7 +123,7 @@ theorem sc_central_profile_upper
   obtain ⟨κ, _, _, hκ, _, _, hderiv⟩ :=
     sc_penalty_estimates μ hstrict c ht hw d hd mode lam hlam hlam₁ hmode
   obtain ⟨Dtrim, hDtrim, htrim⟩ :=
-    sc_measure_trim_bad_le_of_atom_lt_half F hexp hatom P hP μ hμ κ hκ 3 (by decide)
+    sc_measure_trim_bad_le_of_atom_lt_half F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ hκ 3 (by decide)
   have herror := sc_central_trim_error_small c hn hq hρ (fun j => (hscale j).1) hDtrim hη
   let ε : ℝ := 1 / 8
   have hε : 0 < ε := by norm_num [ε]

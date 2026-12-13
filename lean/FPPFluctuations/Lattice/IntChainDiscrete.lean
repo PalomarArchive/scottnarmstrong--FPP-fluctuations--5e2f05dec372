@@ -21,6 +21,7 @@ import FPPFluctuations.Lattice.ScScale.Testing
 import FPPFluctuations.Frozen.Lattice.ScaleRSpec
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Tactic.Linarith
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! Discrete signed-cost chains between the rounded central endpoints of successive strips. -/
 
@@ -273,7 +274,7 @@ theorem int_discrete_low_cost_chains_of_inputs
     dsimp only [ηlocal]
     rw [mul_one_div, div_le_iff₀ (by positivity)]
     linarith
-  obtain ⟨p, _, hp⟩ := exists_reg_measurable_geodesic_of_atom_lt_half F hexp hatom P hP 0 y
+  obtain ⟨p, _, hp⟩ := exists_reg_measurable_geodesic_of_atom_lt_half F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP 0 y
   refine int_chain_measure_of_cover P h₁ h₂ h₃ h₄ h₅ ?_
   filter_upwards [hfinite, hp] with ω hfin hpmin
   rw [Set.mem_union, or_iff_not_imp_right]

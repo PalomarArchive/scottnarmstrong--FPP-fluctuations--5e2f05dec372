@@ -8,6 +8,7 @@ import FPPFluctuations.Lattice.ScTail.Param
 import FPPFluctuations.Lattice.ScTail.Record
 import FPPFluctuations.Lattice.ScScale.Envelope
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-!
 # The lattice fluctuation bound from the core estimate
@@ -84,7 +85,7 @@ theorem measure_abs_passageTime_sub_gt_le_envelopeB_of_scCore (F : Measure ℝ�
       P {ω | C * x ^ 2 * envelopeB μ ρ 1 n ((y : ℝ) / n) <
           |(passageTime ω 0 (vtx n y) : ℝ) - n * slopeCost μ ((y : ℝ) / n)|} ≤
         ENNReal.ofReal (Real.exp (-x)) := by
-  obtain ⟨C, hC, hspec⟩ := scTailParam_spec_of_atom_lt_half F hexp hatom P hP μ hμ ρ hρ hρ'
+  obtain ⟨C, hC, hspec⟩ := scTailParam_spec_of_atom_lt_half F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ ρ hρ hρ'
   let a := scTailParam P μ ρ
   have hpos (s : ℕ) (hs : 1 ≤ s) : 0 < a s := zero_lt_one.trans_le (hspec s hs).1
   have hbounded : ∃ K : ℝ, ∀ s : ℕ, 1 ≤ s → a s ≤ K := by

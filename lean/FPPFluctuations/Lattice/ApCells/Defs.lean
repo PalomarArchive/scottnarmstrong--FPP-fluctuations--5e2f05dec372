@@ -18,6 +18,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-!
 # Aperture chart and record normalization
@@ -85,10 +86,10 @@ noncomputable def ApertureRecordSeq.Q {P : Measure (Config 1)} {μ : PtNorm 1} {
 
 theorem apertureRecordQ_pos (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ)
     (S : ApertureRecordSeq P μ t₀) (j : ℕ) : 0 < S.Q j := by
-  obtain ⟨C, _, htrial⟩ := exists_apertureA_le F (assumptionW_of_atom_lt_half F hexp hatom)
+  obtain ⟨C, _, htrial⟩ := exists_apertureA_le F ⟨hexp, hzero⟩
   have hA := (isApertureAdmissible_apertureA P μ t₀ (S.n j) (S.one_le j)
     ⟨_, htrial P hP μ hμ t₀ (S.n j) (S.one_le j)⟩).1
   have hn : 0 < (S.n j : ℝ) := by exact_mod_cast (S.one_le j)

@@ -14,6 +14,7 @@ import FPPFluctuations.Lattice.PowTest
 import FPPFluctuations.Lattice.CorContact.Axis
 import FPPFluctuations.Lattice.CorCoarse.Geometry
 import FPPFluctuations.Lattice.ThmD
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Rare contacts and large movement charges, power.tex lines 234–248, 381–387 and 427. -/
 
@@ -30,7 +31,7 @@ open CurvatureVariance
 theorem pow_rare_contact_of_contactBound_of_inputs
     (h_cor_lintegral_erase_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+        (_hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
         (κ : ℝ) (_hκ : 0 < κ),
         ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ (ε C₀ : ℝ), 0 < ε → ε ≤ ε₀ → 0 < C₀ →
@@ -55,7 +56,7 @@ theorem pow_rare_contact_of_contactBound_of_inputs
                     ((r : ℝ≥0∞) ^ 3 + corContactMass P k N S T G H f (C * r)))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ a : ℝ) (hκ : 0 < κ) (ha : 0 < a)
@@ -80,10 +81,10 @@ theorem pow_rare_contact_of_contactBound_of_inputs
             ENNReal.ofReal (powMoveCharge n m x ω) else 0 ∂P) ≤
           ENNReal.ofReal (C * Real.exp (-(c * l / (Real.log l) ^ (4 * a / 10))))) := by
   obtain ⟨K, Rf, A, df, Df, δ₀, hK, _, hA, hdf, hDf, hδ₀, _, hf, _⟩ :=
-    pow_measure_localTest_fail_of_exp F hexp (assumptionW_of_atom_lt_half F hexp hatom) P hP μ hμ
-  obtain ⟨ε, hε, herase⟩ := h_cor_lintegral_erase_le F hexp hatom P hP μ hμ κ hκ
+    pow_measure_localTest_fail_of_exp F hexp ⟨hexp, hzero⟩ P hP μ hμ
+  obtain ⟨ε, hε, herase⟩ := h_cor_lintegral_erase_le F hexp hzero P hP μ hμ κ hκ
   obtain ⟨Dc, dc, Bc, Kc, Rc, hDc, hdc, hBc, hKc, _, hc⟩ :=
-    corCoarse_measure_compl_le F hexp hatom P hP μ hμ ε hε
+    corCoarse_measure_compl_le F hexp hzero P hP μ hμ ε hε
   obtain ⟨L, Dw, dw, hL, hDw, hdw, hw⟩ := powRare_measure_moveCharge F hexp P hP
   obtain ⟨Jc, hJc, hcontact⟩ := hcontact
   let W := max Kc (K + 1)
@@ -120,7 +121,7 @@ theorem pow_rare_contact_of_contactBound_of_inputs
   intro n hn I₁ I₂ g₁ g₂ f ho l hl
   have hN : 2 ≤ (n : ℤ) := by exact_mod_cast hn
   obtain ⟨hI₁, hI₂, hord, hterm⟩ := powRare_orderedOffers ho
-  have hchart := ae_corContact_zero_chart_iff F hexp hatom P hP μ hμ κ hκ
+  have hchart := ae_corContact_zero_chart_iff F hexp hzero P hP μ hμ κ hκ
     (powCompetition n I₁ I₂ g₁ g₂ f) hN hI₁ hI₂ hterm
   change ∀ᵐ ω ∂P, ∀ h c : ℝ, 0 ≤ h → ∀ x : Vertex 1,
     corContact 0 n I₁ I₂ g₁ g₂ f h c ω x ↔
@@ -248,7 +249,7 @@ theorem pow_rare_contact_of_contactBound_of_inputs
   have hmass (i : ℕ) :
       corContactMass P 0 n I₁ I₂ g₁ g₂ f (B * r i) ≤
         ENNReal.ofReal (E * Real.exp (E * (E * (r i : ℝ)) / Real.log (r i : ℝ) ^ a)) := by
-    have heq := corContactMass_zero_chart_eq F hexp hatom P hP μ hμ κ hκ
+    have heq := corContactMass_zero_chart_eq F hexp hzero P hP μ hμ κ hκ
       (powCompetition n I₁ I₂ g₁ g₂ f) hN hI₁ hI₂ hterm (B * r i) (by linarith only [hm₀ i])
     change corContactMass P 0 n I₁ I₂ g₁ g₂ f (B * r i) =
       (powCompetition n I₁ I₂ g₁ g₂ f).contactMass P (B * r i) at heq

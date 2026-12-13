@@ -10,6 +10,7 @@ import FPPFluctuations.Lattice.Strip.Fields
 import FPPFluctuations.Lattice.ThmD
 import CurvatureVariance.Infra.FPP.Model
 import Mathlib.MeasureTheory.Integral.Prod
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! The two-regime gain from separating the pinned routes (power.tex, lines 330–355 and 419–481). -/
 
@@ -164,7 +165,7 @@ theorem pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs
     filter_upwards [hdata, hepos] with n hn hpos
     obtain ⟨ht, hw, hp, hi, hj, _, hy, hlo, hhi, _, hs⟩ := hn
     exact ⟨ht, hw, hp, hlo, hhi.trans (min_le_left _ _), hi, hj, hpos.2, hy, hs.2⟩
-  have hvertical := pow_gain_eventually_vertical_lower F hexp hatom P hP μ hμ hκ hc₀ i j (by
+  have hvertical := pow_gain_eventually_vertical_lower F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ hκ hc₀ i j (by
     filter_upwards [hdata] with n hn
     exact (div_le_div_of_nonneg_right hn.2.1 (by norm_num)).trans hn.2.2.2.2.2.1)
   have hmove := pow_gain_eventually_movement_le (a := a) hc₀ constant (by
@@ -176,7 +177,7 @@ theorem pow_pin_gain_of_contactBound_of_predictableCopy_of_inputs
   obtain ⟨n₀, hn₀, hsave⟩ := hsave constant hconstant
   let kNN : ℝ≥0 := ⟨κ, hκ.le⟩
   obtain ⟨C, c, hC, hc, hpin⟩ :=
-    pow_ae_terminalMin_attained_of_atom_lt_half F hexp hatom P hP μ hμ kNN hκ
+    pow_ae_terminalMin_attained_of_atom_lt_half F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ kNN hκ
   have hgeo := ae_exists_isStripWalk_isPath_walkCost_eq_stripTime F
     (assumptionW_of_atom_lt_half F hexp hatom).2 P hP
   filter_upwards [hdata, hepos, hmass, hvertical, hmove, hEnd, eventually_ge_atTop n₀,

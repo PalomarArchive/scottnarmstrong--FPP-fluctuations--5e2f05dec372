@@ -8,6 +8,7 @@ import FPPFluctuations.Lattice.CorChart.Geodesic
 import FPPFluctuations.Lattice.CorChart.Rectangle
 import FPPFluctuations.Lattice.ThmD
 import CurvatureVariance.Infra.FPP.Walks
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Best routes and the lag band forced by strict witnesses. -/
 
@@ -22,7 +23,7 @@ open CurvatureVariance CurvatureVariance.Infra.FPP SimpleGraph
 
 theorem ae_corContact_exits (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (k N : ℤ) (hk : |k| ≤ 1) (hN : 2 ≤ N)
     (f : ℤ → ℝ) (hf : ∀ x y : ℤ, |f x - f y| ≤ (corVertical μ k - κ) * |(x : ℝ) - y|) :
@@ -33,13 +34,13 @@ theorem ae_corContact_exits (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   apply ae_all_iff.mpr
   intro p
   by_cases hp : corInStrip k 0 N p
-  · exact (ae_corExit_eq_min_and_integrable_pow F hexp hatom P hP μ hμ κ hκ
+  · exact (ae_corExit_eq_min_and_integrable_pow F hexp hzero P hP μ hμ κ hκ
       k N hk hN f hf p hp).1.mono fun _ hw _ => hw
   · exact ae_of_all _ fun _ h => (hp h).elim
 
 theorem ae_corBest_eq_route_min (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (k N : ℤ) (hk : |k| ≤ 1) (hN : 2 ≤ N)
     (S T : Finset ℤ) (hST : S.Nonempty ∨ T.Nonempty) (G H f : ℤ → ℝ)
@@ -49,7 +50,7 @@ theorem ae_corBest_eq_route_min (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (if a then i ∈ S else i ∈ T) ∧ γ.IsPath ∧ corWalkIn (corStripEdges k 0 N) γ ∧
         corBest k N (↑S) (↑T) G H f c ω =
           (((if a then G i else H i + c) + (walkCost ω γ : ℝ) + f j : ℝ) : EReal) := by
-  filter_upwards [ae_corContact_exits F hexp hatom P hP μ hμ κ hκ k N hk hN f hf]
+  filter_upwards [ae_corContact_exits F hexp hzero P hP μ hμ κ hκ k N hk hN f hf]
     with ω hExit c
   have hN₀ : 0 ≤ N := by omega
   rw [corBest_eq_min_familyBest k N hN₀ S T G H f c ω (fun x hx => by
@@ -182,7 +183,7 @@ theorem corContact_band_of_familyBest {k N : ℤ} (hN : 0 ≤ N) (ω : Config 1)
 
 theorem ae_corContact_band (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (k N : ℤ) (hk : |k| ≤ 1) (hN : 2 ≤ N)
     (S T : Finset ℤ) (G H f : ℤ → ℝ)
@@ -195,8 +196,8 @@ theorem ae_corContact_band (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         |u - v - c| ≤ 3 * h := by
   have hN₀ : 0 ≤ N := by omega
   obtain ⟨hS, hT⟩ := corOrderedOffers_nonempty hST
-  filter_upwards [ae_corContact_exits F hexp hatom P hP μ hμ κ hκ k N hk hN f hf,
-    ae_cor_cost_ball_finite_and_timeIn_attained F (assumptionW_of_atom_lt_half F hexp hatom).2 P hP]
+  filter_upwards [ae_corContact_exits F hexp hzero P hP μ hμ κ hκ k N hk hN f hf,
+    ae_cor_cost_ball_finite_and_timeIn_attained F hzero P hP]
     with ω ht hg
   obtain ⟨i, _, j, γ, _, _, h₁⟩ := exists_corFamilyBest_eq_route ω hS G f 0
     (fun t _ => ht _ (cor_contact_inStrip_left hN₀ t))

@@ -11,6 +11,7 @@ import FPPFluctuations.Lattice.CorChart.Coordinates
 import CurvatureVariance.Infra.FPP.MeanBasic
 import CurvatureVariance.Infra.FPP.ConcentrationTails
 import CurvatureVariance.Infra.Geodesics.Basic
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Probability of bounded-length witnesses along arbitrarily long multiples of a lattice ray. -/
 
@@ -95,7 +96,10 @@ private theorem corTube_short_measure {F : Measure ℝ≥0} [IsProbabilityMeasur
 exponential cost. The length constant and cost bound are uniform over all three charts. -/
 theorem corTube_eventually_short (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
+    (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+      ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ (A M : ℝ) (K : ℕ), 0 < A ∧ 0 < M ∧ 0 < K ∧
       ∀ (k : ℤ), |k| ≤ 1 → ∀ (z : {z : Vertex 1 // z ≠ 0}) (a : ℝ), 0 ≤ a → a < A →
@@ -106,10 +110,10 @@ theorem corTube_eventually_short (F : Measure ℝ≥0) [IsProbabilityMeasure F]
             ENNReal.ofReal (Real.exp (-((n : ℝ) * corRadius k z.1) *
               ((corRate P μ k z a).toReal + ε))) ≤
               P (corTubeShortEvent (n • z.1) (K * (n * corRadius k z.1)) ((n : ℝ) * b)) := by
-  have h0 := zero_atom_lt_bondCriticalProb_of_minWeight hatom
+  have h0 := hzero
   obtain ⟨c, d, C, hc, hd, hC, htail⟩ :=
     measure_exists_isPath_walkCost_le_mul_length_le F h0
-  obtain ⟨A, hA, q, hq, hpos⟩ := corRate_exists_positive_budget F hatom P hP μ hμ
+  obtain ⟨A, hA, q, hq, hpos⟩ := corRate_exists_positive_budget F hgap P hP μ hμ
   let M := 3 * weightMean F + 1
   have hM : 0 < M := by linarith only [weightMean_nonneg F]
   obtain ⟨K, hK⟩ := exists_nat_gt (max (M / c) (3 / d))

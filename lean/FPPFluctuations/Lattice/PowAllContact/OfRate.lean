@@ -6,6 +6,7 @@ public import FPPFluctuations.Lattice.Defs
 public import CurvatureVariance.Statements.TimeConstant.IsTimeConstant
 import FPPFluctuations.Lattice.CorCount.Recurrence
 import FPPFluctuations.Lattice.PowAllContact
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! The uniform contact bound from the improved rate secants in power.tex, lines 718–741. -/
 
@@ -21,7 +22,10 @@ open CurvatureVariance
 theorem pow_all_contact_of_rate
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
+    (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+      ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b))
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ)
@@ -39,6 +43,6 @@ theorem pow_all_contact_of_rate
           corContactMass P k N S T G H f h ≤
             ENNReal.ofReal (C * Real.exp (C * h / (Real.log (2 + h)) ^ (a))) :=
   pow_all_contact_of_rate_of_inputs corContactMass_le_recurrence_of_rate_witness
-    F hexp hatom P hP μ hμ κ hκ hrate
+    F hexp hzero hgap P hP μ hμ κ hκ hrate
 
 end FPPLattice

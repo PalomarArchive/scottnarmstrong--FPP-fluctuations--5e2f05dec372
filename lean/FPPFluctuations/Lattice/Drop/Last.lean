@@ -16,6 +16,7 @@ import CurvatureVariance.Infra.FPP.Walks
 import CurvatureVariance.Infra.FPP.TimeConstantNorm
 import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Last-arrival labels after a successful drop (lattice.tex, lines 398–425). -/
 
@@ -285,7 +286,7 @@ private theorem drop_last_allowance {d v u u' h M : ℝ} (hh : 1 ≤ h)
 /-- A successful drop places its center within a bounded time of the last contact. -/
 theorem exists_isLastContact_of_apertureDrop_gain (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (v : ℝ≥0) (θ aS C c₁ Cs A : ℝ)
     (hθ : 0 < θ) (haS : 1 / 2 < aS) (haS₁ : aS < 0.6)
@@ -327,8 +328,8 @@ theorem exists_isLastContact_of_apertureDrop_gain (F : Measure ℝ≥0) [IsProba
     linarith only [h]
   refine ⟨B, L, l₀, hB, hL, hl₁.trans (le_max_left _ _), ?_⟩
   intro K hN h₁ h₂ hF
-  filter_upwards [ae_finite_stripBall F hexp hatom P hP,
-    ae_exists_termCost_eq_of_vertical_gap F hexp hatom P hP μ hμ κ hκ] with ω hball hterm
+  filter_upwards [ae_finite_stripBall F hexp hzero P hP,
+    ae_exists_termCost_eq_of_vertical_gap F hexp hzero P hP μ hμ κ hκ] with ω hball hterm
   intro c h l p hl hh hhl hp hgood hno S ε typ q hS
   dsimp only
   intro hD hw hU hb hg

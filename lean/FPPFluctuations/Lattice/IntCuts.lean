@@ -22,6 +22,7 @@ import FPPFluctuations.Lattice.StripCompare
 import FPPFluctuations.Lattice.ThmD
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Tactic.Linarith
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! Bounded and eligible cuts of a minimum-cost free walk, from intrinsic.tex 575–588. -/
 
@@ -260,7 +261,7 @@ theorem int_measure_good_cuts_of_inputs
   have hTb := (htime s (hs.trans (by norm_num)) m (by omega) 8 (by norm_num)).trans
     (ENNReal.ofReal_le_ofReal hex8)
   have hCb := hcompare s w Q hw hs hLow.1 hWin
-  obtain ⟨γ, _, hγ⟩ := exists_reg_measurable_geodesic_of_atom_lt_half F hexp hatom P hP 0 y
+  obtain ⟨γ, _, hγ⟩ := exists_reg_measurable_geodesic_of_atom_lt_half F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP 0 y
   refine ⟨hw, intCut_measure_half_of_cover P hTb (hXb.trans hδ) hCb hSb ?_⟩
   filter_upwards [hfinite, hγ] with ω hfin hγ
   rw [Set.mem_union, or_iff_not_imp_right]

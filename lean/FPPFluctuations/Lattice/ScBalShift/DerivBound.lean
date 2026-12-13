@@ -229,7 +229,9 @@ theorem sc_exists_two_offer_avgshift_derivBound_of_atom_lt_half
                 deriv (φ 1) (b.endHeight μ (N j) a.2.2 - z 1) else 0 ∂P| ≤
                 C * (1 / b.width μ + b.width μ / (ξ j * b.Q ^ 2)) :=
   sc_exists_two_offer_avgshift_derivBound_of_atom_lt_half_of_inputs
-    corShiftCharge_lintegral_le exists_coupling_corBest_le_add_corShiftCharge
+    corShiftCharge_lintegral_le
+    (fun F _ hexp hmin => exists_coupling_corBest_le_add_corShiftCharge F hexp
+      (zero_atom_lt_bondCriticalProb_of_minWeight hmin))
     F hexp hatom P hP μ hμ ρ hρ hρ' X₀ hX₀ c A x ht hA hx hreg hQ hn hw N h hh hN
     d hd mode lam hlam hlam₁ hmode ξ hξ
 

@@ -18,6 +18,7 @@ import Mathlib.Order.Filter.AtTopBot.Archimedean
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-!
 # Pinning in probability for the intrinsic strip
@@ -147,7 +148,7 @@ private theorem intPin_ae_finite (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hgap : |p| + |lam| ≤ μ.1 (pt2 0 1) - κ) :
     ∀ᵐ ω ∂P, ∀ i a : ℤ, ∃ x : ℝ, powPinCost μ N t p lam i a ω = (x : EReal) := by
   obtain ⟨_, _, _, _, hattain⟩ :=
-    pow_ae_terminalMin_attained_of_atom_lt_half F hexp hatom P hP μ hμ κ hκ
+    pow_ae_terminalMin_attained_of_atom_lt_half F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ hκ
   refine ae_all_iff.2 fun i => ae_all_iff.2 fun a => ?_
   let b := -(N * slopeCost μ t) + p * (i + N * t)
   let f (y : ℤ) := -p * (y : ℝ) + (b + lam * |(y : ℝ) - a|)

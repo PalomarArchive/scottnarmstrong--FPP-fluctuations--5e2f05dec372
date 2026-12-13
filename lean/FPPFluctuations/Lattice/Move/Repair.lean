@@ -13,6 +13,7 @@ import FPPFluctuations.Lattice.Strip.Geometry
 import FPPFluctuations.Lattice.Strip.PassageTime
 import FPPFluctuations.Lattice.ThmD
 import CurvatureVariance.Infra.FPP.ConcentrationRestricted
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Shift the winning path and charge each edge with a different donor to its
 initial vertex (lattice.tex, lines 265–278, and aperture.tex, lines 287–294). -/
@@ -345,8 +346,8 @@ private theorem apertureMove_offer_eq (N : ℤ) (ω : Config 1) (I : Finset ℤ)
 /-- At almost every lag the copied field pays at most the charge to test any old
 minimizer in the new field. -/
 theorem ae_exists_apertureMove_coupling (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (K : StripCompetition) (hN : 2 ≤ K.N)
     (hI₁ : K.I₁.Nonempty) (hI₂ : K.I₂.Nonempty) (σ : ℤ) (hσ : σ = 1 ∨ σ = -1) :
     ∀ᵐ c : ℝ,
@@ -370,7 +371,7 @@ theorem ae_exists_apertureMove_coupling (F : Measure ℝ≥0) [IsProbabilityMeas
     exact ⟨le_rfl, by change 0 ≤ K.N; omega⟩
   have hab : (0 : ℤ) + 2 ≤ K.N := by simpa only [zero_add] using hN
   have hntAE := ae_ae_offerNoTies P hab SA SB (hI₁.image _) (hI₂.image _) hSA hSB oA oB
-  have h0 := (assumptionW_of_atom_lt_half F hexp hatom).2
+  have h0 := hzero
   filter_upwards [hntAE] with c hnt
   obtain ⟨π, hfst, hsnd, hcopy⟩ := exists_shift_coupling_eq_of_claim F h0 P hP
     hab SA SB (hI₁.image _) (hI₂.image _) hSA hSB oA (fun x => oB x + c) hσ

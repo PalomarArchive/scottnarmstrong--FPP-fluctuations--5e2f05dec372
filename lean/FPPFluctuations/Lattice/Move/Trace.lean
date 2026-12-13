@@ -56,8 +56,8 @@ theorem exists_strip_predictable_readTrace (F : Measure ℝ≥0) [IsProbabilityM
 /-- Specialization consumed verbatim by LAT-W. -/
 theorem pow_source_readTrace_of_atom_lt_half
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F) :
     ∀ n : ℕ, 2 ≤ n → ∀ (I₁ I₂ : Finset ℤ), I₁.Nonempty → I₂.Nonempty →
       ∀ (g₁ g₂ : ℤ → ℝ), ∀ᵐ lag : ℝ ∂volume,
@@ -81,7 +81,7 @@ theorem pow_source_readTrace_of_atom_lt_half
     (hI₁.image _) (hI₂.image _) (hface _) (hface _) (fun x => g₁ (x.2 0)) (fun x => g₂ (x.2 0))
   filter_upwards [hTie] with lag hLag
   obtain ⟨R, label, hm, hTrace⟩ := exists_strip_predictable_readTrace F
-    (assumptionW_of_atom_lt_half F hexp hatom).2 P hP hab
+    hzero P hP hab
     (I₁.image (vtx 0)) (I₂.image (vtx 0)) (hI₁.image _) (hI₂.image _)
     (hface _) (hface _) (fun x => g₁ (x.2 0)) (fun x => g₂ (x.2 0) + lag)
   refine ⟨R, label, hm, ?_⟩
