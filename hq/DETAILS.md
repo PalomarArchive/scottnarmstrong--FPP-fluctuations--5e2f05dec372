@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 15:31 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 15:33 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 15:33 | `86a95122a` | CE-COMPACT |
+| 2026-12-13 15:31 | `a8ab98432` | CV-COUNT, CV-STRICT |
 | 2026-12-13 15:31 | `3e9b1c06b` | CC-ANGLE, CE-SCALE |
 | 2026-12-13 15:29 | `28fdc8070` | CE-DOUBLE |
 | 2026-12-13 15:28 | `9acb0addb` | CJ-DEFS |
@@ -428,6 +430,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 15:31 | 204,810 | 1276 |
 | 2026-12-13 15:29 | 204,810 | 1276 |
 | 2026-12-13 15:27 | 204,810 | 1276 |
 | 2026-12-13 15:25 | 204,810 | 1276 |
@@ -457,7 +460,6 @@
 | 2026-12-13 14:44 | 204,810 | 1276 |
 | 2026-12-13 14:42 | 204,810 | 1276 |
 | 2026-12-13 14:40 | 204,810 | 1276 |
-| 2026-12-13 14:38 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -478,7 +480,7 @@
 | CB-FORCE | B | ◐ conditional (finishing packet pending) |
 | CB-FRAME | B | 🟦 landed, audit pending |
 | CB-LARGE | B | 🟦 landed, audit pending |
-| CB-LOCAL | B | ⏳ in progress |
+| CB-LOCAL | B | · not started |
 | CB-LOWER | B | ⏳ in progress |
 | CB-PAIR | B | 🟦 landed, audit pending |
 | CB-POSVANISH | B | · not started |
@@ -512,7 +514,7 @@
 | CC-STRIP | C | ⏳ in progress |
 | CC-TWO | C | · not started |
 | CC-WIDTH | C | · not started |
-| CD-ADM | D | ⏳ in progress |
+| CD-ADM | D | · not started |
 | CD-COUPLE | D | 🟦 landed, audit pending |
 | CD-INPUTS | D | · not started |
 | CD-NATFIN | D | ◐ conditional (finishing packet pending) |
@@ -521,14 +523,14 @@
 | CD-SWAP | D | ◐ conditional (finishing packet pending) |
 | CD-WINFIN | D | · not started |
 | CE-ALLWALK | E | ⏳ in progress |
-| CE-COMPACT | E | ⏳ in progress |
-| CE-COST | E | · not started |
+| CE-COMPACT | E | ◐ conditional (finishing packet pending) |
+| CE-COST | E | ⏳ in progress |
 | CE-CROWD | E | · not started |
 | CE-DEFS | E | ✅ proved |
 | CE-DOUBLE | E | ◐ conditional (finishing packet pending) |
 | CE-FLOW | E | 🟦 landed, audit pending |
 | CE-LPDUAL | E | ✅ proved |
-| CE-MANY | E | · not started |
+| CE-MANY | E | ⏳ in progress |
 | CE-MASS | E | · not started |
 | CE-MEANEXCESS | E | · not started |
 | CE-POSITIVE | E | · not started |
@@ -620,13 +622,13 @@
 | CU-VDBK | U1 | 🟦 landed, audit pending |
 | CV-BASE | U2 | ✅ proved |
 | CV-BOX | U2 | ✅ proved |
-| CV-COUNT | U2 | · not started |
+| CV-COUNT | U2 | 🟦 landed, audit pending |
 | CV-HALF | U2 | ✅ proved |
 | CV-HIGHWAY | U2 | ✅ proved |
 | CV-MODB | U2 | 🟦 landed, audit pending |
 | CV-MODU | U2 | 🟦 landed, audit pending |
 | CV-RENORM | U2 | ✅ proved |
-| CV-STRICT | U2 | · not started |
+| CV-STRICT | U2 | ◐ conditional (finishing packet pending) |
 | CX-CANCEL | G2b | · not started |
 | CX-COUNT | G2b | · not started |
 | CX-DECIDE | G2b | · not started |
