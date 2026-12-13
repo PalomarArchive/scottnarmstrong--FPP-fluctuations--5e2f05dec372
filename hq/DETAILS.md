@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:16 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:18 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 17:16 | `fb8cf3573` | FINW-06 |
 | 2026-12-13 17:16 | `621612b7f` | CF-COMPARE |
 | 2026-12-13 17:15 | `0b298ca39` | CM-STRICT |
 | 2026-12-13 17:14 | `6c1db4ed2` | CD-NEGFIN, CM-LATE |
@@ -493,6 +494,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:16 | 204,810 | 1276 |
 | 2026-12-13 17:14 | 204,810 | 1276 |
 | 2026-12-13 17:13 | 204,810 | 1276 |
 | 2026-12-13 17:12 | 204,810 | 1276 |
@@ -522,7 +524,6 @@
 | 2026-12-13 16:31 | 204,810 | 1276 |
 | 2026-12-13 16:29 | 204,810 | 1276 |
 | 2026-12-13 16:27 | 204,810 | 1276 |
-| 2026-12-13 16:24 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -540,44 +541,44 @@
 | CB-CELL | B | ✅ proved |
 | CB-CENTRAL | B | ✅ proved |
 | CB-DET | B | ✅ proved |
-| CB-FORCE | B | ◐ conditional (finishing packet pending) |
+| CB-FORCE | B | ✅ proved |
 | CB-FRAME | B | ✅ proved |
 | CB-LARGE | B | ✅ proved |
 | CB-LOCAL | B | ✅ proved |
 | CB-LOCALFIX | B | ✅ proved |
 | CB-LOWER | B | ✅ proved |
 | CB-PAIR | B | ✅ proved |
-| CB-POSVANISH | B | 🟦 landed, audit pending |
+| CB-POSVANISH | B | ✅ proved |
 | CB-RECORD | B | ✅ proved |
 | CB-SCALES | B | ✅ proved |
 | CB-SHAPE | B | ✅ proved |
-| CB-SMOOTH | B | ◐ conditional (finishing packet pending) |
+| CB-SMOOTH | B | ✅ proved |
 | CB-TIGHT | B | ✅ proved |
 | CB-TRIM | B | ✅ proved |
-| CB-TUBE | B | ◐ conditional (finishing packet pending) |
-| CB-UPPER | B | ◐ conditional (finishing packet pending) |
+| CB-TUBE | B | ✅ proved |
+| CB-UPPER | B | ✅ proved |
 | CB-ZERO | B | ✅ proved |
 | CC-ALLC | C | ◐ conditional (finishing packet pending) |
 | CC-ANGLE | C | ◐ conditional (finishing packet pending) |
 | CC-CLIP | C | ◐ conditional (finishing packet pending) |
 | CC-CONE | C | ✅ proved |
 | CC-DEFS | C | ✅ proved |
-| CC-DETOUR | C | ◐ conditional (finishing packet pending) |
+| CC-DETOUR | C | ✅ proved |
 | CC-DUAL | C | ✅ proved |
 | CC-FINAL | C | ◐ conditional (finishing packet pending) |
 | CC-ITER | C | ◐ conditional (finishing packet pending) |
 | CC-LOSS | C | ◐ conditional (finishing packet pending) |
 | CC-OBST | C | ⏳ in progress |
-| CC-ORIENT | C | ◐ conditional (finishing packet pending) |
+| CC-ORIENT | C | ✅ proved |
 | CC-PIN | C | ◐ conditional (finishing packet pending) |
-| CC-SAME | C | ◐ conditional (finishing packet pending) |
+| CC-SAME | C | ✅ proved |
 | CC-SAVE | C | ◐ conditional (finishing packet pending) |
 | CC-SHAPE | C | ◐ conditional (finishing packet pending) |
 | CC-SHRINK | C | ◐ conditional (finishing packet pending) |
 | CC-SIDE | C | ✅ proved |
-| CC-STRIP | C | ◐ conditional (finishing packet pending) |
+| CC-STRIP | C | ✅ proved |
 | CC-TWO | C | ⏳ in progress |
-| CC-WIDTH | C | ◐ conditional (finishing packet pending) |
+| CC-WIDTH | C | ✅ proved |
 | CD-ADM | D | ✅ proved |
 | CD-COUPLE | D | ✅ proved |
 | CD-INPUTS | D | ◐ conditional (finishing packet pending) |
@@ -619,7 +620,7 @@
 | CG-CENTER | G1a | ◐ conditional (finishing packet pending) |
 | CG-COMPACT | G1a | ◐ conditional (finishing packet pending) |
 | CG-CONTRACT | G1a | ◐ conditional (finishing packet pending) |
-| CG-DEFS | G1a | ◐ conditional (finishing packet pending) |
+| CG-DEFS | G1a | ✅ proved |
 | CG-ENDS | G1a | ◐ conditional (finishing packet pending) |
 | CG-EQUAL | G1a | ⏳ in progress |
 | CG-FREQ | G1a | ◐ conditional (finishing packet pending) |
@@ -630,7 +631,7 @@
 | CG-OPTIONS | G1a | ✅ proved |
 | CG-SHORT | G1a | ◐ conditional (finishing packet pending) |
 | CG-TEL | G1a | ◐ conditional (finishing packet pending) |
-| CG-TRANSFER | G1a | · not started |
+| CG-TRANSFER | G1a | ⏳ in progress |
 | CG-WHOLE | G1a | ◐ conditional (finishing packet pending) |
 | CJ-ASM-SHAPE | F2 | · not started |
 | CJ-ASM-SIZE | F2 | · not started |
@@ -717,7 +718,7 @@
 | CX-UPPER | G2b | ⏳ in progress |
 | CX-VECTOR | G2b | · not started |
 | CX-XDEFS | G2b | ◐ conditional (finishing packet pending) |
-| CX-YDEFS | G2b | ◐ conditional (finishing packet pending) |
+| CX-YDEFS | G2b | ✅ proved |
 | CX-YDEFS2 | G2b | 🟦 landed, audit pending |
 | CX-YMAIN | G2b | · not started |
 | CZ-CHANGE | FOUND | ✅ proved |
