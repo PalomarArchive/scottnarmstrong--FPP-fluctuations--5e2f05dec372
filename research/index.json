@@ -682,7 +682,9 @@
       "tex": "archive/20261213T115242Z/extended.tex",
       "pdf_sha256": "97cbd3b4f4b44bf4b07e9b7ab157aedc95a6cc711e359d7138be6b7ef19654c5",
       "tex_sha256": "c1531e80548724bd552f46a5a3715cba906640ccf637f489252a43ed5c145a60",
-      "block_heights": [],
+      "block_heights": [
+        979973
+      ],
       "historical_digest": false
     },
     {
@@ -912,16 +914,18 @@
       "folder": "archive/20261213T115242Z",
       "submitted_utc": "2026-12-13 11:52:42",
       "manifest_sha256": "cef6fe62eeac9ed9539e26fc2416db07bef39194bd13252b6b0e4e624e93e808",
-      "last_check_utc": "2026-12-13T12:05:14+00:00",
+      "last_check_utc": "2026-12-13T12:56:27+00:00",
       "files": 3,
-      "confirmed": 0,
-      "heights": []
+      "confirmed": 3,
+      "heights": [
+        979973
+      ]
     },
     "B21": {
       "folder": "archive/20261213T124127Z",
       "submitted_utc": "2026-12-13 12:41:27",
       "manifest_sha256": "f171ea95bab7c805b7a087748b46ca6d461906f7f5596fa382e53b794722fd07",
-      "last_check_utc": "2026-12-13T12:41:32+00:00",
+      "last_check_utc": "2026-12-13T12:52:23+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []
@@ -1004,6 +1008,13 @@
       "block_time_utc": "2026-12-13T07:43:19+00:00",
       "merkle_root": "8fea3319a4f392d3934030ea05e534653757c03bc0a5999909c64992a254504f",
       "header_hex": "0080be382d79fb418055b35b4e4dfa56c68793d12b179225d77d000000000000000000004f5054a29249c6099999a5c03bc057376534e505ea304093d392f3a41933ea8f974c1e6b0917021778ab39bb"
+    },
+    "979973": {
+      "height": 979973,
+      "block_hash": "0000000000000000000154676a720e61560aaeeed6f3fa87bf714940a80625c3",
+      "block_time_utc": "2026-12-13T12:04:07+00:00",
+      "merkle_root": "76497efc419712eec89db35530f9796df0f3d5d23452044f09df4902ff9237f6",
+      "header_hex": "00202e311a67bc4e01e0d77c2348f6e4ec8b0a83fdcf95ba0bc300000000000000000000f63792ff0249df094f045234d2d5f3f06d79f93055b39dc8ee129741fc7e4976b7891e6b09170217cda733db"
     }
   }
 }
