@@ -8,6 +8,13 @@ The [catalogue](README.md) links to the full papers and source files. These are 
 
 The scope of the law assumption is significant. For example, take weights 1 and 2, with mass at 1 strictly between the oriented threshold and one. The diagonal is inside a flat edge. The known upper estimate [recalled by Zhang, (1.11)](https://arxiv.org/pdf/math/0512537#page=5) and an elementary lower bound in Exchange §7.1 give order-one standard deviation there. The proposed argument leaves out equality at the oriented threshold.
 
+### Corrections to the archived lattice drafts
+
+The archive preserves the originally stamped files. The following corrections concern the proof text.
+
+* In [Portal v1, Lemma 2.2](archive/20261213T062625Z/portal.tex#L150), the stopping argument first gives $|P(z)|\le j(D_1+1)W_s$ for the **displacement** $z$ of the path. A single piece can visit both sides of its starting height. First use the cost inequality with displacement for simple paths and extend it to walks by loop erasure. Split a walk at the two visits realizing its transverse extremes, in traversal order. Apply the displacement estimate to the middle piece and the uniform lower bound to the two outer pieces. This gives the stated range estimate on the same event, with $3C$ in place of $C$.
+* In [Ties v1, §2, passage-time estimates, item 3](archive/20261213T052836Z/ties.tex#L141), take integer strip lengths $s\ge 2$. At length one, deleting the vertical edges on both faces leaves only horizontal bonds. The applications use large strips.
+
 ## Planar isotropic scalar metric
 
 The starting point is [Armstrong and Bou-Rabee, Assumption A](https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf) in dimension two. The density is bounded above and bounded away from zero. It is local in Gaussian white noise or Poisson noise and equivariant under translations and rotations.
