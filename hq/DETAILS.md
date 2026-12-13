@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 19:14 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 19:16 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 19:14 | `fd91650da` | CK-CYL |
 | 2026-12-13 19:14 | `8f8b573a9` | CX-TYPA |
 | 2026-12-13 19:13 | `d4809457f` | CK-PROJECT |
 | 2026-12-13 18:56 | `99a7b049f` | CK-RESAMPLE-fin |
@@ -550,6 +551,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 19:14 | 204,810 | 1276 |
 | 2026-12-13 19:12 | 204,810 | 1276 |
 | 2026-12-13 19:10 | 204,810 | 1276 |
 | 2026-12-13 19:08 | 204,810 | 1276 |
@@ -579,7 +581,6 @@
 | 2026-12-13 18:46 | 204,810 | 1276 |
 | 2026-12-13 18:46 | 204,810 | 1276 |
 | 2026-12-13 18:46 | 204,810 | 1276 |
-| 2026-12-13 18:44 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -707,7 +708,7 @@
 | CJ-SHAPE | F2 | ◐ conditional (finishing packet pending) |
 | CJ-SMOOTH | F2 | ✅ proved |
 | CJ-TILTS | F2 | ✅ proved |
-| CK-CYL | G1b | · not started |
+| CK-CYL | G1b | ◐ conditional (finishing packet pending) |
 | CK-DEFS | G1b | ✅ proved |
 | CK-EFFECT | G1b | ✅ proved |
 | CK-LBOX | G1b | ✅ proved |
@@ -769,7 +770,7 @@
 | CX-RESP | G2b | ◐ conditional (finishing packet pending) |
 | CX-RESTORE | G2b | ⏳ in progress |
 | CX-SEP | G2b | ✅ proved |
-| CX-SPLICE | G2b | ⏳ in progress |
+| CX-SPLICE | G2b | · not started |
 | CX-SWAP | G2b | ✅ proved |
 | CX-TYPA | G2b | ◐ conditional (finishing packet pending) |
 | CX-TYPB | G2b | ✅ proved |
