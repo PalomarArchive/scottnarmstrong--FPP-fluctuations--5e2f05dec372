@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 08:14 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 08:16 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 12 of 72 nodes proved · 13 landed, audit pending · 28 in progress · 19 not started · 41,910 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 12 of 72 nodes proved · 13 landed, audit pending · 28 in progress · 19 not started · 42,677 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -74,21 +74,22 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| COR-FILL | Sol medium | codex-2 | 19 min |
-| COR-SAVINGS | Sol medium | codex-2 | 14 min |
-| COR-TUBE | Sol medium | codex-2 | 17 min |
-| INT-EPIPROPS | Sol medium | codex-2 | 5 min |
-| POW-PATCH | Sol medium | codex-2 | 38 min |
-| REG-GREEDY | Sol medium | codex-2 | 6 min |
-| SC-LARGE-LOW | Sol medium | codex-2 | 7 min |
-| SC-TIGHT-GLOBAL | Sol medium | codex-2 | 4 min |
-| SC-TIGHT-LOC | Sol medium | codex-2 | 3 min |
-| SC-TRIM | Sol medium | codex-2 | 3 min |
+| COR-FILL | Sol medium | codex-2 | 21 min |
+| COR-SAVINGS | Sol medium | codex-2 | 16 min |
+| COR-TUBE | Sol medium | codex-2 | 19 min |
+| P-LARGE | Sol medium | codex-2 | 1 min |
+| POW-PATCH | Sol medium | codex-2 | 40 min |
+| REG-GREEDY | Sol medium | codex-2 | 8 min |
+| SC-LARGE-LOW | Sol medium | codex-2 | 9 min |
+| SC-TIGHT-GLOBAL | Sol medium | codex-2 | 6 min |
+| SC-TIGHT-LOC | Sol medium | codex-2 | 5 min |
+| SC-TRIM | Sol medium | codex-2 | 5 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 08:14 | P-LARGE-UPPER | Packet P-LARGE-UPPER (large-x upper deviation) (1 theorems) |
 | 08:13 | INT-LAWS | Packet INT-LAWS (subsequential strip laws) (1 theorems) |
 | 08:12 | SC-LARGE-UP | Packet SC-LARGE-UP (large positive deviations by independent chord classes) (1 theorems) |
 | 08:09 | INT-LOCAL-EVENT | Packet INT-LOCAL-EVENT (finite-window cheap tests) (1 theorems) |
@@ -98,7 +99,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 08:07 | REG-FLAT | Packet REG-FLAT (REG-2 objects and integrability) (2 theorems) |
 | 08:06 | SC-EXTEND | Packet SC-EXTEND (uniform lower extension between cells) (2 theorems) |
 | 08:04 | REG-PREDICTABLE | Packet REG-PREDICTABLE (REG-9 predictable multiplier) (2 theorems) |
-| 08:02 | SC-LARGE-CUT | Packet SC-LARGE-CUT (capped displacement cuts and strict path witnesses) (2 theorems) |
 
 ### Audits
 
