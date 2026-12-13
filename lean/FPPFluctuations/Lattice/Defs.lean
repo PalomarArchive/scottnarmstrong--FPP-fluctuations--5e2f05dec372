@@ -50,8 +50,8 @@ noncomputable def scaleR (μ : PtNorm 1) (s t : ℝ) : ℝ :=
   sSup {R : ℝ | 0 < R ∧ s * secondDiff μ t (R ^ 2 / s) ≤ R}
 
 /-- The essential infimum `τ_* = inf supp ν` of the weight law (same body as
-`AhlbergHoffman.Strict.weightEssInf` of FPP-Geodesics). -/
-noncomputable def minWeight (F : Measure ℝ≥0) : ℝ≥0 :=
+`AhlbergHoffman.Strict.weightEssInf` of FPP-Geodesics, with the same binders). -/
+noncomputable def minWeight (F : Measure ℝ≥0) [IsProbabilityMeasure F] : ℝ≥0 :=
   sSup {a : ℝ≥0 | F (Iio a) = 0}
 
 /-- `μ|_{S¹} ∈ C^{1,α}`: `μ` is differentiable away from the origin and its derivative is
