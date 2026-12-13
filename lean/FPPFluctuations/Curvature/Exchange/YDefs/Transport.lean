@@ -99,11 +99,12 @@ on the hole shells (modifications included) in its four assignments. -/
 theorem ae_ae_admissibleCompletion_of_shellTest (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (μ : PtNorm 1) (t : ℝ) (k : ℕ) (h₀ : ℝ) (pr : LayerProblem) (c₁ uStar ε Cε lam Z D h : ℝ)
     (r : ℕ) (o ō : Site)
-    (hatt : ∀ e : Bool, ∀ᵐ ω ∂sampleLaw F, ∀ J : Cls,
+    (hatt : ∀ e : Bool, ∀ᵐ ω ∂sampleLaw F, (∀ J : Cls,
       (∃! W : FullWalk (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) e).m,
         IsLexOptimal μ t (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) e) J ω W) ∧
       levelMin μ t (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) e) J (primaryField ω) ≠ ⊥ ∧
-      levelMin μ t (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) e) J (primaryField ω) ≠ ⊤)
+      levelMin μ t (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) e) J (primaryField ω) ≠ ⊤) ∧
+      ArraysAttained μ t (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) e) ω)
     {Sc : Set (Bool × RCoord)} {C : ℝ≥0∞} (hC : C ≠ ⊤)
     (T : LocalChange (fun c : Bool × RCoord => coordLaw F c.2.1) Sc C) :
     ∀ᵐ q ∂(pairLaw F).prod freshLaw, ∀ᵐ ζ ∂pairLaw F,
@@ -131,11 +132,12 @@ conclusion to the sampled pair (CX-TYPB, CX-PRESERVE). -/
 theorem ae_admissibleCompletion_change (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (μ : PtNorm 1) (t : ℝ) (k : ℕ) (h₀ : ℝ) (pr : LayerProblem) (c₁ uStar ε Cε lam Z D h : ℝ)
     (r : ℕ) (o ō : Site)
-    (hatt : ∀ e : Bool, ∀ᵐ ω ∂sampleLaw F, ∀ J : Cls,
+    (hatt : ∀ e : Bool, ∀ᵐ ω ∂sampleLaw F, (∀ J : Cls,
       (∃! W : FullWalk (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) e).m,
         IsLexOptimal μ t (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) e) J ω W) ∧
       levelMin μ t (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) e) J (primaryField ω) ≠ ⊥ ∧
-      levelMin μ t (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) e) J (primaryField ω) ≠ ⊤)
+      levelMin μ t (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) e) J (primaryField ω) ≠ ⊤) ∧
+      ArraysAttained μ t (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) e) ω)
     {Sc : Set (Bool × RCoord)} {C : ℝ≥0∞} (hC : C ≠ ⊤)
     (T : LocalChange (fun c : Bool × RCoord => coordLaw F c.2.1) Sc C) :
     ∀ᵐ q ∂(pairLaw F).prod freshLaw,
