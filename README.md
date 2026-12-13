@@ -74,8 +74,8 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| P-CENTRAL | Sol medium | codex-2 | 20 min |
-| REG-COLLISION | Sol medium | codex-2 | 7 min |
+| P-CENTRAL | Sol medium | codex-2 | 21 min |
+| REG-COLLISION | Sol medium | codex-2 | 8 min |
 | audit-AUD-72 | Opus | claude-13 | 5 min |
 
 ### Recent landings
