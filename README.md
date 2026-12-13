@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 03:05 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 03:07 UTC (refreshed every few minutes).*
 
 **Progress: 17 of 40 graph nodes proved (42%) · 8 landed and awaiting audit · 10 in progress · 5 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -38,16 +38,16 @@ Gaussian white noise or Poisson noise):
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| ARR-1 | Sol medium | codex-2 | 6 min |
-| ARR-2 | Sol medium | codex-2 | 10 min |
-| ARR-4 | Sol medium | codex-2 | 7 min |
-| ARR-LA | Sol medium | codex-2 | 0 min |
-| FLAT-1 | Sol medium | codex-2 | 25 min |
-| NEG-1a | Sol medium | codex-2 | 2 min |
-| POLY-1 | Sol medium | codex-2 | 31 min |
-| RATIO-1b | Sol medium | codex-2 | 10 min |
-| audit-AUD-15 | Opus | claude-13 | 2 min |
-| audit-AUD-16 | Opus | claude-3 | 2 min |
+| ARR-1 | Sol medium | codex-2 | 8 min |
+| ARR-2 | Sol medium | codex-2 | 12 min |
+| ARR-4 | Sol medium | codex-2 | 9 min |
+| ARR-LA | Sol medium | codex-2 | 2 min |
+| FLAT-1 | Sol medium | codex-2 | 27 min |
+| NEG-1a | Sol medium | codex-2 | 4 min |
+| POLY-1 | Sol medium | codex-2 | 33 min |
+| RATIO-1b | Sol medium | codex-2 | 12 min |
+| audit-AUD-15 | Opus | claude-13 | 4 min |
+| audit-AUD-16 | Opus | claude-3 | 4 min |
 
 ### Recent landings
 
