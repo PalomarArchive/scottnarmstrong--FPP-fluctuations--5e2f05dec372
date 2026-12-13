@@ -92,7 +92,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-13 18:28 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 18:30 UTC (refreshed every few minutes).*
 
 Three campaigns run in this repository; the planar campaign works on its own branch.
 
@@ -100,7 +100,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
 | **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 71 of 72 nodes proved · 0 conditional · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
-| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 171 of 202 packets proved (landed and audited) · 0 landed, audit pending · 11 conditional (finishing packet pending) · 11 in progress · 9 not started |
+| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 171 of 202 packets proved (landed and audited) · 0 landed, audit pending · 13 conditional (finishing packet pending) · 10 in progress · 8 not started |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -108,7 +108,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 
 Third formalization in this repository, on its own branch `planar`, merged into `main` only when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
 
-**Progress: 171 of 202 packets proved (landed and audited) · 0 landed, audit pending · 11 conditional (finishing packet pending) · 11 in progress · 9 not started · 177,254 Lean lines on `planar` (tip `e71e138`) · block architects: 30 of 14 done.**
+**Progress: 171 of 202 packets proved (landed and audited) · 0 landed, audit pending · 13 conditional (finishing packet pending) · 10 in progress · 8 not started · 178,330 Lean lines on `planar` (tip `dfc0a0d`) · block architects: 30 of 14 done.**
 
 ![planar progress](hq/progress-planar.svg)
 
@@ -127,14 +127,14 @@ Frozen files in `lean/FPPFluctuations/Frozen/Curvature/` on `planar`; exact Lean
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 18:29 | CJ-ITER | Packet CJ-ITER (j:iterate (A, A₀), j:error, j:dyadic, j:log) (0 theorems) |
+| 18:28 | CJ-KAPPA | Packet CJ-KAPPA (h:kappa) (0 theorems) |
 | 18:23 | CM-MASS | Packet CM-MASS (m:mass, i:mass, i:sumX) (0 theorems) |
 | 18:19 | CM-VMAIN-fin | prove the deferred deliverables of CM-VMAIN) (2 theorems) |
 | 18:16 | CM-RUNS-fin | prove the deferred deliverables of CM-RUNS) (1 theorems) |
 | 18:15 | CX-UPPER | Packet CX-UPPER (y:omega, y:upper, y:top, y:coreup; pl:4772–4805) (0 theorems) |
 | 18:15 | CX-RESP | Packet CX-RESP (h:response = (R); pl:3034–3040, closed at pl:5166–5167) (0 theorems) |
 | 18:14 | CX-PRESERVE | Packet CX-PRESERVE (x:preserve, fig:nested; pl:5053–5070) (1 theorems) |
-| 18:14 | CM-GOOD | Packet CM-GOOD (m:measure, m:good, m:close, m:window) (0 theorems) |
-| 18:13 | CM-VMAIN | Packet CM-VMAIN (v:main) (0 theorems) |
 
 ```text
 DRAFT_ANCHORS (planar): 4 (evariance_and_mean_passageTime_oneThird_of_useful, measure_abs_passageTime_sub_gt_le_of_useful, contDiff_two_slopeCost_of_useful, curvature_limitShape_pos_holder_of_useful)
@@ -178,26 +178,27 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT3 e66f76c, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 
-### Workers now (11)
+### Workers now (10)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CJ-ASM-SIZE | Sol medium | codex-2 | 5 min |
-| CJ-BM | Sol medium | codex-2 | 13 min |
-| CJ-MATCH | Sol medium | codex-2 | 20 min |
-| CJ-MOVE | Sol medium | codex-2 | 9 min |
-| CJ-SMOOTH | Sol medium | codex-2 | 18 min |
-| CK-RESAMPLE | Sol medium | codex-2 | 53 min |
-| CX-HIT | Sol medium | codex-2 | 19 min |
-| CX-RESTORE | Sol medium | codex-2 | 2 min |
-| CX-SPLICE | Sol medium | codex-2 | 17 min |
-| CX-TYPA | Sol medium | codex-2 | 22 min |
-| CX-YMAIN | Sol medium | codex-2 | 21 min |
+| CJ-BM | Sol medium | codex-2 | 15 min |
+| CJ-MATCH | Sol medium | codex-2 | 22 min |
+| CJ-SHAPE | Sol medium | codex-2 | 0 min |
+| CJ-SMOOTH | Sol medium | codex-2 | 20 min |
+| CK-RESAMPLE | Sol medium | codex-2 | 55 min |
+| CX-HIT | Sol medium | codex-2 | 21 min |
+| CX-RESTORE | Sol medium | codex-2 | 4 min |
+| CX-SPLICE | Sol medium | codex-2 | 19 min |
+| CX-TYPA | Sol medium | codex-2 | 24 min |
+| CX-YMAIN | Sol medium | codex-2 | 23 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 18:29 | CJ-ITER | Packet CJ-ITER (j:iterate (A, A₀), j:error, j:dyadic, j:log) (0 theorems) |
+| 18:28 | CJ-KAPPA | Packet CJ-KAPPA (h:kappa) (0 theorems) |
 | 18:23 | CM-MASS | Packet CM-MASS (m:mass, i:mass, i:sumX) (0 theorems) |
 | 18:19 | CM-VMAIN-fin | prove the deferred deliverables of CM-VMAIN) (2 theorems) |
 | 18:16 | CM-RUNS-fin | prove the deferred deliverables of CM-RUNS) (1 theorems) |
@@ -206,8 +207,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 18:14 | CM-GOOD | Packet CM-GOOD (m:measure, m:good, m:close, m:window) (0 theorems) |
 | 18:14 | CX-PRESERVE | Packet CX-PRESERVE (x:preserve, fig:nested; pl:5053–5070) (1 theorems) |
 | 18:13 | CM-VMAIN | Packet CM-VMAIN (v:main) (0 theorems) |
-| 18:12 | CX-NONE | Packet CX-NONE (list selection, x:none; pl:5132–5142) (0 theorems) |
-| 18:11 | CM-RUNS | Packet CM-RUNS (v:run, v:lengths, v:bridge, v:switch, v:total, v:one, (b)) (0 theorems) |
 
 ### Audits
 
