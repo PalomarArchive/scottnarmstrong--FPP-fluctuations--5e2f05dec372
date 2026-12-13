@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 02:39 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 02:41 UTC (refreshed every few minutes).*
 
-**Progress: 16 of 40 graph nodes proved (40%) · 0 landed and awaiting audit · 11 in progress · 13 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 16 of 40 graph nodes proved (40%) · 1 landed and awaiting audit · 12 in progress · 11 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -34,25 +34,28 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (10)
+### Workers now (11)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| DIR-1 | Sol medium | codex-2 | 4 min |
-| EPS-POS | Sol medium | codex-2 | 0 min |
-| FAST-1 | Sol medium | codex-2 | 4 min |
-| FINAL-3 | Sol medium | codex-2 | 4 min |
-| MANY-1 | Sol medium | codex-2 | 4 min |
-| POLY-1 | Sol medium | codex-2 | 4 min |
-| SHAPE-1 | Sol medium | codex-2 | 4 min |
-| SLAB-1a2 | Sol medium | codex-2 | 0 min |
-| audit-AUD-10 | Opus | claude-14 | 4 min |
-| audit-AUD-11 | Opus | claude-3 | 4 min |
+| DIR-1 | Sol medium | codex-2 | 6 min |
+| EPS-POS | Sol medium | codex-2 | 3 min |
+| FAST-1 | Sol medium | codex-2 | 6 min |
+| FINAL-2 | Sol medium | codex-2 | 0 min |
+| FINAL-3 | Sol medium | codex-2 | 6 min |
+| FLAT-1 | Sol medium | codex-2 | 0 min |
+| POLY-1 | Sol medium | codex-2 | 6 min |
+| SHAPE-1 | Sol medium | codex-2 | 6 min |
+| SLAB-1a2 | Sol medium | codex-2 | 2 min |
+| audit-AUD-10 | Opus | claude-14 | 6 min |
+| audit-AUD-11 | Opus | claude-3 | 6 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 02:41 | EXP-1 | Lemma exp (moment, trial and envelope forms; tail conditional on the growth bound), envelope monotone |
+| 02:40 | FLAT-0 | transverse stationarity of F in law; rectangle as strip competitor (Lemma flat inputs) |
 | 02:33 | S4-DEFS | §4 definitions (rectE1, CondS, wScale, EnvelopeGrowth, IsStripRoute, IsFreeRoute, flatEscape, IsFastEvent), text of notes/plan/SEC4.md §2 |
 | 02:31 | CELL-3b | Lemma cells for cells, unconditional (assembly of CELL-3 with the CELL-2b chain moment) |
 | 02:31 | TUBE-F | Lemma tube and corollary tube2, unconditional (assembly) |
@@ -61,8 +64,6 @@ Gaussian white noise or Poisson noise):
 | 02:28 | CELL-3 | Lemma cells for cells at every lambda (conditional *_of_chain + orchestrator assembly with CELL-2b chain) |
 | 02:26 | CELL-2b | slow/holder/amp: point bound at every fixed parameter; k-step chain moment |
 | 02:23 | CDEV | cellDev boundedness, attainment bounds and a.e.-measurability for arbitrary endpoint sets |
-| 02:22 | SHIFT-c | Proposition shift (eq. increment): assembly |
-| 02:18 | SHIFT-a | first-arrival exploration, labels, ties (Fubini), copy coupling for Proposition shift |
 
 ### Audits
 
