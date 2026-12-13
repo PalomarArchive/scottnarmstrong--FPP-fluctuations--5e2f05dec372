@@ -357,7 +357,9 @@
       "tex": "archive/20261213T030608Z/intrinsic.tex",
       "pdf_sha256": "6055bf11ab5de997e344c28a74f59b64c9c0e9e041b030e1d801f04e8d82f00d",
       "tex_sha256": "12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
-      "block_heights": [],
+      "block_heights": [
+        979914
+      ],
       "historical_digest": false
     },
     {
@@ -554,16 +556,18 @@
       "folder": "archive/20261213T030608Z",
       "submitted_utc": "2026-12-13 03:06:08",
       "manifest_sha256": "b6a984beb70dbd098475cd3681aca1fc34d3dc27a89f770d251e5e27d3ae232c",
-      "last_check_utc": "2026-12-13T04:21:44+00:00",
+      "last_check_utc": "2026-12-13T05:09:55+00:00",
       "files": 3,
-      "confirmed": 0,
-      "heights": []
+      "confirmed": 3,
+      "heights": [
+        979914
+      ]
     },
     "B04": {
       "folder": "archive/20261213T032255Z",
       "submitted_utc": "2026-12-13 03:22:55",
       "manifest_sha256": "ed91da4bd3f87dff8ea5510b264b4325052dfb3f3ffc3c2b1aca5b2de19621f6",
-      "last_check_utc": "2026-12-13T04:21:45+00:00",
+      "last_check_utc": "2026-12-13T05:09:55+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []
@@ -572,7 +576,7 @@
       "folder": "archive/20261213T034728Z",
       "submitted_utc": "2026-12-13 03:47:28",
       "manifest_sha256": "c5273f175329ea728ade32daa58e93d52d807179b98075570c0dcbe94993e8b9",
-      "last_check_utc": "2026-12-13T04:21:46+00:00",
+      "last_check_utc": "2026-12-13T05:09:56+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []
@@ -581,7 +585,7 @@
       "folder": "archive/20261213T040629Z",
       "submitted_utc": "2026-12-13 04:06:29",
       "manifest_sha256": "ca4a86a6da8f3c3790158d3ead722071240e66e9dd1f8a02a5397f3b47ca483a",
-      "last_check_utc": "2026-12-13T04:06:31+00:00",
+      "last_check_utc": "2026-12-13T05:09:57+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []
@@ -590,7 +594,7 @@
       "folder": "archive/20261213T042020Z",
       "submitted_utc": "2026-12-13 04:20:20",
       "manifest_sha256": "b59d533b7ba4a13600df13a990b1798b67f9d62fc345cc92cb3b20026f452658",
-      "last_check_utc": "2026-12-13T04:20:22+00:00",
+      "last_check_utc": "2026-12-13T05:09:58+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []
@@ -599,7 +603,7 @@
       "folder": "archive/20261213T042706Z",
       "submitted_utc": "2026-12-13 04:27:06",
       "manifest_sha256": "e629563db844d78988b1870b5261859d4a93abe1e0d26a6ead80c7874fce6610",
-      "last_check_utc": "2026-12-13T04:27:10+00:00",
+      "last_check_utc": "2026-12-13T05:10:00+00:00",
       "files": 19,
       "confirmed": 0,
       "heights": []
@@ -608,7 +612,7 @@
       "folder": "archive/20261213T044444Z",
       "submitted_utc": "2026-12-13 04:44:44",
       "manifest_sha256": "021f569198a256d85c051c5cbc95e20aa96fddf7285d01ed7ebba62e22237190",
-      "last_check_utc": "2026-12-13T04:44:46+00:00",
+      "last_check_utc": "2026-12-13T05:10:01+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []
@@ -617,7 +621,7 @@
       "folder": "archive/20261213T050134Z",
       "submitted_utc": "2026-12-13 05:01:34",
       "manifest_sha256": "5c5c7f9ad65dbed80c8f0e9da73b19c883be5a2960fadf8ae41d40f216052167",
-      "last_check_utc": "2026-12-13T05:01:35+00:00",
+      "last_check_utc": "2026-12-13T05:10:02+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []
@@ -644,6 +648,13 @@
       "block_time_utc": "2026-12-13T02:37:45+00:00",
       "merkle_root": "0b6f8cae3e30cd2e9bb23fdbb256eedbeebc995c8f2dd53e65a94d7c17af06dd",
       "header_hex": "000010208c421fe4688f8e832ed117c9f5fb2d5462e67287ca2f00000000000000000000dd06af177c4da9653ed52d8f5c99bceedbee56b2db3fb29b2ecd303eae8c6f0bf9041e6b09170217c2b1a872"
+    },
+    "979914": {
+      "height": 979914,
+      "block_hash": "00000000000000000000a8ca0056930bcc8a380ff3190341040504787be881f0",
+      "block_time_utc": "2026-12-13T03:11:24+00:00",
+      "merkle_root": "7236326a1ea2cbf1c8eef668544354ac7809ba84d0590d067df46fa4e9fd5e56",
+      "header_hex": "00206125443c2bd23a79327a81ddd7d78e6c38706e31526df91a01000000000000000000565efde9a46ff47d060d59d084ba0978ac54435468f6eec8f1cba21e6a323672dc0c1e6b09170217110d4e09"
     }
   }
 }
