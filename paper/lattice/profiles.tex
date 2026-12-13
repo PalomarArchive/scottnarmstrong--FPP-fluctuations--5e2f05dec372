@@ -1,0 +1,482 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false,colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Tilted profiles and curvature}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Tilted profiles and curvature}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sd}{\operatorname{sd}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\newcommand{\Bw}{\mathcal B}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\HS}{\mathsf H}
+\newcommand{\LK}{\mathsf K}
+\newcommand{\DW}{\mathsf d}
+\title{Tilted profiles and curvature\\in planar first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This draft gives a reduction of the all-direction fluctuation question to a finite-strip estimate in one spatial variable. First we bound increments of the passage cost to a free endpoint with a linear tilt. The estimates hold at the square-root scale uniformly in the length of the strip. A second result uses a further hypothesis on the law of this profile. Under a Brownian approximation on fixed windows the fluctuation exponent is~$1/3$. With a summable quantitative error as specified below, the two-sided bounds hold without a loss. The Brownian approximation is an open step. The other inputs are the estimates proposed in the preceding drafts.
+
+\section{Setup and results}\label{intro}
+
+Take independent nonnegative weights of common law~$\nu$ on the unoriented edges of the square lattice, and let~$m=\inf\operatorname{supp}\nu$. Assume
+\begin{equation}\label{use}\tag{U}
+ \E e^{b\tau_e}<\infty\quad\text{for some }b>0,\qquad
+ \begin{cases}
+  \nu(\{0\})<p_c &\text{if }m=0,\\
+  \nu(\{m\})<\vec p_c &\text{if }m>0,
+ \end{cases}
+\end{equation}
+where the thresholds are for ordinary and oriented bond percolation. Write~$T$ for passage time, $\mu$ for the norm and~$g(t)=\mu(1,t)$. We use strict convexity and differentiability from~\cite{use}, with the proofs there extending~\cite{ABG}. For~$p=g'(t)$ put
+\[
+ t_p=t,\qquad h(p)=\min_a\{g(a)-pa\}=g(t)-pt,\qquad
+ \ell_t(z)=h(p) z_1+p z_2 .
+\]
+Thus~$h$ is concave with~$h'(p)=-t_p$. On bounded slope ranges~$|p|<\mu(e_2)$ with a uniform gap, by strict convexity.
+
+In a vertical strip of integer length~$N$ omit the vertical edges on its two faces. Let~$d_N(x,y)$ be the resulting passage distance between height~$x$ on the initial face and height~$y$ on the other, taking~$+\infty$ for disconnected pairs at~$N=1$. Define the random profile
+\begin{equation}\label{F}
+ F_{N,p}(x)=\min_{y\in\Z}\{d_N(x,y)-p(y-x)\}\qquad(x\in\Z).
+\end{equation}
+It is stationary under integer translations of~$x$. We use linear interpolation between integers. Constants in all estimates are uniform on the indicated slope ranges and can depend on the law. Write~$[v]$ for nearest integer rounding.
+
+\begin{thm}\label{root}
+Under~\eqref{use}, there are~$C,c,\omega>0$ such that, uniformly for~$|t_p|\le5/4$, $N\ge1$ and integers~$x\ne y$,
+\begin{equation}\label{rough}
+ \PP\big(|F_{N,p}(x)-F_{N,p}(y)|>v\sqrt{|x-y|}\big)
+       \le C e^{-c v^\omega}\qquad (v\ge1).
+\end{equation}
+\end{thm}
+
+In particular the bound on second moments in~\cite[Section~9]{cor} extends to all moments. We will also obtain uniform bounds on the location of the first hit of an intermediate column by a minimizing path in~\eqref{F}, including when~$N$ is much longer than the distance to the column.
+
+\subsection{The profile test}
+
+Use the deterministic scales of~\cite{int}
+\begin{equation}\label{scale}
+ d_t(u)=\tfrac12(g(t+u)+g(t-u))-g(t),\qquad
+ s d_t(R(s,t)^2/s)=R(s,t)>0,\quad s\ge1 .
+\end{equation}
+Fix~$|t|\le1$, $p=g'(t)$ and a large integer~$n$. Set
+\[
+ Q=R(n,t),\qquad W=Q^2,\qquad p_x=p+x/Q\quad(|x|\le1).
+\]
+Sample~$N$ uniformly from the integers~$n^4,\ldots,2n^4-1$, independently of the weights. This averaging avoids the need to take an infinite-strip limit. Consider, for each~$x$, the continuous process
+\begin{equation}\label{profile}
+ B_{n,t,x}(Y)=Q^{-1}\big(F_{N,p_x}(WY)-F_{N,p_x}(0)\big)
+      \qquad(Y\in\R).
+\end{equation}
+We use upper-case~$Y$ for a spatial coordinate here. The parameter~$x$ changes the tilt. All these tilts are in the range of Theorem~\ref{root} for large~$n$ by the continuity of the inverse of~$g'$.
+
+Let~$\Bw$ be standard two-sided Brownian motion starting at zero, with independent halves. For continuous processes define
+\[
+ \DW_L(A,B)=
+ \sup_{\Lip(f)\le1}\left|\E f(A)-\E f(B)\right|
+\]
+where the functions on~$C([-L,L])$ use the uniform norm. The distance uses only the laws on this interval. In the following test fix~$0<c_*<C_*<\infty$ and set
+\begin{equation}\label{test}
+ a_n(L)=\sup_{|t|\le1}\ \inf_{c_*\le\sigma\le C_*}\
+        \sup_{|x|\le1}\DW_L(B_{n,t,x},\sigma\Bw).
+\end{equation}
+The same variance parameter must work on one tilt window, but it can depend on~$n,t$. Only the separate laws are tested. There is no hypothesis on a coupling across the different tilts.
+
+\begin{thm}\label{reduction}
+Assume~\eqref{use}.
+\begin{enumerate}
+\item If for some~$c_*,C_*$ one has~$a_n(L)\to0$ for every fixed~$L$, then uniformly over~$|t|\le1$,
+\begin{equation}\label{exponent}
+ \sd T(0,(n,[nt]))=n^{1/3+o(1)} .
+\end{equation}
+\item Suppose for some~$c_*,C_*$ and every fixed~$A>0$,
+\begin{equation}\label{rate}
+ a_n((\log n)^A)\le C_A(\log n)^{-5}
+        \quad\text{for all sufficiently large } n.
+\end{equation}
+Then uniformly for~$|t|\le1$ and all sufficiently small~$u>0$,
+\begin{equation}\label{quadratic}
+ c u^2\le d_t(u)\le C u^2 .
+\end{equation}
+Consequently~$\sd T(0,z)\asymp |z|^{1/3}$ uniformly over nonzero lattice displacements, and~$\mu$ on the unit circle is~$C^{1,1}$.
+\end{enumerate}
+\end{thm}
+
+In part~2 one sufficiently large fixed~$A$ suffices, depending on the localization constants below. The profile test is a sufficient condition. We do not infer it from the moment bounds in Theorem~\ref{root}.
+
+\paragraph{Strategy.}
+A uniform geometric bound near one end of a much longer crossing gives Theorem~\ref{root}. To prove Theorem~\ref{reduction}, append a long independent tilted strip to the strip of length~$n$. Taking means and averaging the long length gives the dual shape on the tilt window up to a power error. With Brownian data on the joining column the resulting expected minimum is smooth in the tilt by an elementary Gaussian change of measure. It has a strict second derivative of the appropriate sign. In fact changing a single Gaussian coordinate can force the minimizer to either side. Taylor expansion on a smaller window compares the two second differences of the dual shape on successive dyadic scales.
+
+
+\section{Input estimates}\label{inputs}
+
+For this section and the next fix~$|t|\le5/4$, $p=g'(t)$ and put
+\[
+ Q_s=R(s,t),\qquad W_s=Q_s^2,\qquad u_s=W_s/s,\qquad
+ e_t(v)=g(t+v)-g(t)-pv .
+\]
+By~\cite[Theorems~A and~B]{int}, \cite[Theorem~A and Section~2]{reg} and~\cite{use}, there exist~$\xi>0$, $1<p_0\le P_0<\infty$ and~$u_0>0$ such that
+\begin{align}
+ c_1 s^{1/4}\le Q_s&\le C s^{1/2-\xi},
+     &Q_r\le Q_s&\le\sqrt{s/r}\,Q_r\quad(1\le r\le s),\label{ratio}\\
+ Q_r&\le C (r/s)^{1/10}Q_s\quad(1\le r\le s),\label{ratio2}\\
+ c_1 d_t(u)\le e_t(\pm u)&\le2d_t(u)
+     &&(0<u\le u_0),\label{both}\\
+ c_1(v/u)^{p_0}\le d_t(v)/d_t(u)&\le C(v/u)^{P_0}
+     &&(0<u\le v\le u_0).\label{doubling}
+\end{align}
+Indeed~$\diff g'$ has comparable masses on adjacent equal intervals in~$[-3/2,3/2]$. Thus~$d_t(u)$ is comparable to~$u$ times the mass of~$[t-u,t+u]$ for small~$u$. The proof of~\cite[Corollary~2.2]{reg} applies on our slightly enlarged chart. We use also the uniform slope comparison of~\cite[Section~2]{sc}
+\begin{equation}\label{shift}
+ R(s,t')\le C\big(Q_s+\sqrt{s|t'-t|}\big)\qquad(|t'|\le2).
+\end{equation}
+For~$|t'|\le2$ and integer~$s\ge1$,
+\begin{equation}\label{point}
+ \PP\big(|T(0,(s,[st']))-sg(t')|>C v^2 R(s,t')\big)
+       \le e^{-v}\quad(v\ge1).
+\end{equation}
+The chart extension for~\eqref{ratio}--\eqref{ratio2} and~\eqref{point} uses the interchange of axes in~\cite[Section~2]{reg}. Bounded lengths in~\eqref{point} follow by increasing~$C$.
+
+We record two uniform consequences. First, for large~$s$ there is~$\rho<1$ with
+\begin{equation}\label{shrink}
+ u_{s'}/u_s\le\rho\qquad(s'\ge2s).
+\end{equation}
+Indeed this ratio is at most one by~\eqref{ratio}, and~$d_t(u_{s'})/d_t(u_s)\le1/\sqrt2$. On~$[0,u_s]$ the derivative of~$d_t$ is at most~$d_t(2u_s)/u_s\le C d_t(u_s)/u_s$. This proves~\eqref{shrink}. Second, put
+\[
+ E_s(A)=s\,d_t(Au_s)\qquad(A\ge1,\ Au_s\le u_0).
+\]
+Then~$c_1 A^{p_0} Q_s\le E_s(A)\le C A^{P_0} Q_s$. For~$s/2\le l\le5s$, $|z|\le C_0 A W_s$ and~$C_0$ fixed, set
+\[
+ K(l,z)=l e_t(z/l).
+\]
+For~$Au_s$ sufficiently small depending on~$C_0$, the absolute value of~$K$ is at most~$C E_s(A)$ and its change under shifts~$|\Delta l|\le\delta s$, $|\Delta z|\le\delta A W_s$ is at most~$C\delta E_s(A)$ for~$0<\delta<1/10$. This follows by the same derivative estimate on~$e_t$ on the enlarged interval, using~\eqref{both}--\eqref{doubling}.
+
+
+\subsection{Coarse direction control}
+
+We recall a local comparison argument from~\cite[Section~3]{pow}. All exponents denoted~$\omega$ in the proof may be decreased to positive constants depending on the law. In particular for two prescribed vertices on opposite faces of a strip of length~$s\ge2$ at absolute slope at most two,
+\begin{equation}\label{strip}
+ \PP(d_s-T>C s^{1/64})\le C e^{-c_1 s^\omega}.
+\end{equation}
+Here and below~$T$ between face heights uses the corresponding physical vertices. We will also use
+\begin{equation}\label{coarse}
+ \PP\left(\begin{array}{c}
+ \text{some displacement of length at least~$l$ from the start to a vertex}\\
+ \text{of a minimizing path in~\eqref{F} makes angle~$>\delta$ with~$(1,t)$}
+ \end{array}\right)\le C_\delta e^{-c_\delta l^\omega}.
+\end{equation}
+The start is fixed, $l\ge1$ and~$\delta>0$ is fixed. The estimate is uniform in~$N$. We give the details to justify the strength of the exceptions.
+
+Use the ordinary estimates of~\cite[Section~2]{pow}, namely the mean error~$O(\sqrt r\log(2+r))$ for displacement length~$r\ge1$, and the tail~$e^{-v}$ at~$C(\sqrt{rv}+v)$ about the mean, for~$v\ge1$. We use also the exponential bound for simple paths of length at least~$r$ and cost at most~$c_1 r$ from a deterministic vertex, and the prescribed path upper tail. In the strip at a fixed root, at every sufficiently large dyadic radius~$r$ with~$N\ge10 r^{9/10}$ we can test all pairs in its ball of radius~$r$ to have distance within~$C r^{9/10}$ of the norm, except with probability~$C e^{-c_2 r^\omega}$. This is the local estimate of~\cite[Section~3]{pow} with tolerance~$r^{-1/10}$. For the upper test, move endpoints away from the faces by~$O(r^{9/10})$ and divide the chord into~$O(r^{1/10})$ short steps of length at most~$c_3 r^{9/10}$. Free errors of size at most~$r^{8/10}$ and confinement on each step follow by the ordinary tests and the length bound for small~$c_3$. The short endpoint connections use prescribed paths. Free tests have the same form without the width restriction. The conclusions apply also to any fixed enlargement of the tested radius, changing the width restriction accordingly.
+
+For~\eqref{strip}, in the plane apply the tests at both endpoints above radii~$s^{1/128}$ and require the free geodesic to have length at most~$C s$. For~\eqref{coarse}, its minimizing paths have length at most~$C N$ except with probability~$C e^{-c_4 N}$. More generally the probability of length above~$C N+w$ is at most~$C e^{-c_5(N+w)}$ for~$w\ge0$. Indeed compare with a prescribed central path, use the lower free bound for remote exits with~$|p|<\mu(e_2)$ uniformly, and use the length bound with the resulting raw cost budget. This proves existence of the minima as well. If~$l>C N$ the length estimate suffices. Otherwise impose the strip tests at the initial vertex from radii~$c_6 l$ through radii~$C_7 N$ large enough to contain the paths. The width restriction holds there for large~$N$. The full displacement has direction tending uniformly to~$(1,t)/|(1,t)|$ on this event as~$N$ grows. Indeed the central competitor costs its shape value up to~$O(N^{9/10})$ by the tests. The norm minus~$\ell_t$ is bounded below by a positive multiple of length away from the given direction, by strict convexity and compactness.
+
+For both comparisons, a displacement from the endpoint in question of length at least a third of the longitudinal length is close in direction to the full chord by its triangle with the remaining part, using the tests at the largest radius. For smaller distances follow the path to successively doubled radii up to this range. At comparable radii~$r$ the triangle has excess~$O(r^{9/10})$. The corresponding supporting vectors differ by~$O(r^{-1/50})$ by~\cite[Section~3]{pow}, which uses~$C^{1,1/4}$ regularity. Indeed a supporting plane whose deficit on a unit vector is~$u$ has gradient within~$C u^{1/5}$ of the support there, by testing at distance~$u^{4/5}$ opposite the gradient of the deficit. The errors along doubled radii are summable, and the inverse of the support map on the circle is uniformly continuous. This gives~\eqref{coarse}.
+
+For~\eqref{strip}, all vertices outside the two endpoint balls of radius~$s^{1/128}$ are thus in the open strip. The last departure from the first ball precedes the first arrival in the second, by comparing the cost of a return after such a long excursion to the cost between two nearby vertices with the tests at radius comparable to~$s$. Retain the middle path and use prescribed strip connections at the ends. Their costs are at most~$C s^{1/64}$ except with probability~$C e^{-c_1 s^\omega}$, also after a union bound over possible endpoints. This proves~\eqref{strip}.
+
+\subsection{Simultaneous point estimates}
+
+\begin{lemma}\label{cells}
+Fix~$\eta>0$. For an integer length~$s\le l\le4s$, allow both endpoints on the two faces at distance~$l$ to range within vertical distance~$10 A W_s$ of a fixed line of slope~$t$ there. Suppose~$A\ge1$, $Au_s\le c_0$ for a sufficiently small fixed~$c_0$ and~$s$ is sufficiently large depending on~$\eta$. Outside probability
+\[
+ C_\eta A^2\big(e^{-v}+ e^{-c_1 s^\omega}\big)
+\]
+for~$v\ge1$, every such pair, with displacement~$z$, satisfies
+\begin{equation}\label{cellsest}
+ \mu(z)-H\le T\le d_l\le\mu(z)+H,\qquad
+ H=\eta E_s(A)+C_\eta v^2\sqrt A\,Q_s .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use time and transverse units~$s,W_s$ along the reference line and cost unit~$Q_s$. Subtract~$\ell_t$ of the actual displacement in all comparisons. From~\cite[Lemma~2.1]{int} and~\eqref{strip}, for fixed small~$a>0$ one may join a prescribed anchor to every site on a face~$[as]$ columns away within~$\theta a W_s$ transversely of its projection along slope~$t$, with cost after subtraction at most~$C_a v^2 Q_s$. This holds in the strip between them except with probability~$C e^{-v}+C e^{-c_a s^\omega}$, and applies in either orientation, with all linear subtractions in the forward orientation. The change from the central secant to~$g'(t)$ costs~$O(a Q_s+1)$ there. For clarity the same construction applies on the enlarged slope chart. Cover the target interval by nested dyadic intervals, and place the corresponding anchors at remaining time comparable to~$a2^{-j}$. With~$\theta$ small, the slope changes relative to~$t$ are bounded by~$C u_s$ before rounding, so the sum of reduced norm costs is~$O(Q_s)$. The bounds~\eqref{point}, \eqref{shift} and~\eqref{ratio2} on the~$O(2^j)$ joining pairs at each level, at parameter~$v+C_1(j+1)$, sum to~$C_a v^2 Q_s$. One stops at bounded physical step lengths. Rounding and the final prescribed costs are absorbed by~\eqref{ratio} and the exponential moment. Use the resulting free estimates and~\eqref{strip} on the original face pairs.
+
+Cover each of the two allowed intervals by~$O_a(A)$ such small intervals. For the upper bound put the anchors inside the original strip, and for the lower bound outside. Join a pair of anchors by a chord of time~$l\pm 2[as]$. For this chord~\eqref{point}, \eqref{shift} and~\eqref{ratio} give an error at most~$C v^2\sqrt A\,Q_s$. The slope lies in the range of~\eqref{point} for~$c_0$ sufficiently small. Use also~\eqref{strip} for the inside chord. By the estimate on~$K$ after~\eqref{shrink}, the reduced norm cost of this chord differs from that of the desired pair by at most~$C a E_s(A)$ for large~$s$. Take~$a$ sufficiently small depending on~$\eta$. Concatenate for the upper estimate and extend any free path for the lower one. Summing the exceptions proves the lemma.
+\end{proof}
+
+\section{The initial part of a crossing}\label{tube}
+
+For a minimizing path in~\eqref{F} from~$x=0$ let~$Y_s$ be its height at the first hit of column~$s$. Its only visit to the final column is at its endpoint, for a simple minimizer. We always use such paths.
+
+\begin{prop}\label{rootloc}
+For~$s\le N/2$ or~$s=N$ and~$A\ge1$,
+\begin{equation}\label{rootlocest}
+ \PP\big(\text{some minimizing path has }|Y_s-st|>A W_s\big)
+           \le C e^{-c_1 A^\omega}.
+\end{equation}
+In addition
+\begin{equation}\label{flat}
+ \PP\big(|F_{N,p}(0)-Nh(p)|>A Q_N\big)\le C e^{-c_1 A^\omega}.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+We first prove~\eqref{rootlocest}. In a bin
+\begin{equation}\label{bin}
+ B W_s<|Y_s-st|\le2B W_s
+\end{equation}
+with~$B u_s$ larger than a small fixed~$c_0$, the displacement has length at least~$c_2 B W_s$ and makes an angle bounded away from zero with~$(1,t)$. This case costs at most~$C e^{-c_3 B^\omega}$ by~\eqref{coarse}. Below take~$B u_s\le c_0$, with~$c_0$ sufficiently small for all applications of Lemma~\ref{cells}. We take~$B$ sufficiently large. This also ensures~$s$ is sufficiently large, by~\eqref{ratio}.
+
+For~$s=N$ the reduced shape cost in the bin is at least~$c_4 E_N(B)$ by~\eqref{both}. The analogous cost of the rounded central displacement is bounded. Apply Lemma~\ref{cells} with~$\eta<c_4/4$ and~$v=B^\gamma$, where~$2\gamma+1/2<p_0$. Outside probability~$C e^{-c_5 B^\omega}$ the central displacement is cheaper. We used~$B\le Cs$ and the lower bound on~$E_s(B)$. This treats the final column, on summing over~$B=2^j A$, $j\ge0$.
+
+For~$s\le N/2$ use columns
+\[
+ s=s_0<s_1<\cdots<s_k=N
+\]
+with consecutive ratios between two and four. Double until the last step. Fix~$\lambda>1$ with~$\lambda\rho<1$ in~\eqref{shrink}. If the initial bound fails, take the largest~$j$ with
+\[
+ |Y_{s_j}-t s_j|>A\lambda^j W_{s_j}.
+\]
+The case~$j=k$ was just treated. Write~$l=s_j$, $l'=s_{j+1}$ and~$B=2^i A\lambda^j$ with~$i\ge0$ chosen as in~\eqref{bin} for~$l$. In the remaining regime~$B u_l\le c_0$,
+\[
+ \left|Y_{l'} / l'-t\right|\le \rho\lambda B u_l,
+ \qquad |Y_l/l-t|>B u_l .
+\]
+Thus the two successive chord slopes~$a=Y_l/l$ and~$b=(Y_{l'}-Y_l)/(l'-l)$ differ by at least~$(1-\lambda\rho) B u_l$, with each within~$C B u_l$ of~$t$. They satisfy
+\begin{equation}\label{jensen}
+ l g(a)+(l'-l)g(b)-l'g(Y_{l'}/l')\ge c_6 E_l(B).
+\end{equation}
+Indeed after division by~$l'$ the difference is the integral against~$\diff g'$ of a triangular function with base between~$a,b$ and vertex at the weighted average. It has height at least~$c_7 B u_l$ throughout the middle third. The mass of this third is at least a fixed proportion of the mass of~$[t-B u_l,t+B u_l]$ by adjacent-interval comparability.
+
+The cost of the two consecutive path pieces is bounded below by the sum of the two free times. It is at most~$d_{l'}(0,Y_{l'})$, since a cheaper prefix would replace it, erasing loops if necessary. Lemma~\ref{cells} with base length~$l$ applies to all three comparisons, using the same line of slope~$t$. Take~$\eta<c_6/6$ and~$v=B^\gamma$ as above. The estimates contradict~\eqref{jensen} outside probability~$C e^{-c_8 B^\omega}$. Summing first in~$i$, then in~$j$ gives~\eqref{rootlocest} uniformly in~$N$. Bounded~$A$ are absorbed by the constants.
+
+For~\eqref{flat}, first suppose~$A\le N$, and take~$N$ large. Set~$B=A^\gamma$ for a possibly smaller~$\gamma>0$. By~\eqref{ratio} we can require~$B u_N\le c_0$. Outside probability~$C e^{-c_1 A^\omega}$ the endpoint is within~$B W_N$ of its central location. Apply Lemma~\ref{cells} with~$\eta=1$ and~$v=B$ on this range. The reduced norm is nonnegative, and bounded for the central choice. Since~$E_N(B)\le C B^{P_0}Q_N$, both errors are at most~$C A Q_N$ for small enough~$\gamma$. For~$A>N$, the length tail in the proof of~\eqref{coarse} and the cost of a prescribed path to height zero give the required bound at threshold~$C A Q_N$. Rescaling~$A$ gives~\eqref{flat} in the stated form.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{root}]
+By translation take the two starting points at~$0,w$, $w>0$. If~$w\ge W_N$ use~\eqref{flat} twice. For~$N\ge2$ there is also a direct comparison, using the two initial edges and the vertical segment in column one. In either direction one can replace the first edge of the path by such a detour, adding at most its cost plus~$|p|w$ to the tilted cost. Thus
+\begin{equation}\label{detour}
+ \PP\big(|F_{N,p}(0)-F_{N,p}(w)|>C(w+a)\big)\le C e^{-c_1 a}
+ \qquad(a\ge1)
+\end{equation}
+by the exponential moment. For~$N=1$ the two values are horizontal edge weights and the same bound holds.
+
+It remains to consider~$w<W_N$ with~$w$ sufficiently large. Choose~$s\le N/2$ with~$c_2 W_s\le w\le C W_s$, by~\eqref{ratio} and monotonicity. For~$v\ge1$, put~$A=Dv$ with~$D$ a large fixed constant. When~$A u_s\le c_0$, use~\eqref{rootlocest} for both starts and Lemma~\ref{cells} at length~$s$ with~$\eta=1$. Outside probability~$C e^{-c_3 v^\omega}$ the hit from~$0$ is in the range of the lemma, as is the hit from~$w$. From the second start take a strip connection to the hit of the first path, then use its suffix. Compare this with the free lower bound for the old prefix. The linear part cancels exactly, including the tilt correction in~\eqref{F}. All reduced norm costs are at most~$C E_s(A)$. Applying the reverse comparison as well gives
+\[
+ |F_{N,p}(0)-F_{N,p}(w)|\le C(A^{P_0}+v^2\sqrt A)Q_s
+                    \le C v^{P_0+3}\sqrt w .
+\]
+When~$A u_s>c_0$ we have~$v\ge c_4 s^{2\xi}$ by~\eqref{ratio}. Then~$w\le C v^{1/(4\xi)}\sqrt w$, so~\eqref{detour} again gives a bound of the form~$C v^{C_5}\sqrt w$ with the required exception. This proves~\eqref{rough} after changing the exponent and constants.
+\end{proof}
+
+A consequence for the profile in~\eqref{profile}, for each~$0<\alpha<1/2$, is
+\begin{equation}\label{holder}
+ \PP\left(
+  \sup_{Y\ne Z\in[-L,L]}
+    \frac{|B_{n,t,x}(Y)-B_{n,t,x}(Z)|}{|Y-Z|^\alpha}
+     >v L^{1/2-\alpha}\right)\le C_\alpha e^{-c_\alpha v^\omega}
+       \qquad(L>0,\ v\ge1).
+\end{equation}
+Indeed linear interpolation preserves the increment estimate up to constants, including on intervals of length below one lattice mesh, since~$\sqrt W=Q$. On the dyadic grid at level~$j$ of~$[-L,L]$, bound increments by~$C v\sqrt L\,2^{-j\alpha}$. Apply~\eqref{rough}, sum the resulting exceptions over~$O(2^j)$ intervals and all~$j$, and use the usual dyadic decomposition of any interval. The bound also holds for~$\sigma\Bw$ for~$\sigma\le C_*$. In particular the unconditioned profile laws are tight on compact intervals.
+
+\section{A variational formula for the tilt window}\label{pressure}
+
+Return to~$|t|\le1$ and the notation of~\eqref{profile}. For~$|x|\le1$ put
+\[
+ \HS(x)=\frac{n}{Q}\left(h(p)-h(p+x/Q)-\frac{t x}{Q}\right).
+\]
+On the grid~$\GG=W^{-1}\Z$, set
+\begin{equation}\label{K}
+ \LK(Y)=Q^{-1}\big(d_n(0,y)-n h(p)-p y\big),
+      \qquad y=[nt]+WY.
+\end{equation}
+The processes in the following functionals are always independent of~$\LK$. For~$L\in[1,\infty]$ define
+\[
+ J_L(x,B)=-\E\min_{Y\in\GG,\ |Y|\le L}
+         \{\LK(Y)-xY+B(Y)\}.
+\]
+
+
+\begin{lemma}\label{local}
+Consider~$B=B_{n,t,x}$ or~$B=\sigma\Bw$ for~$\sigma\in[c_*,C_*]$. For any~$|a|\le2$, write~$V(Y)=\LK(Y)-aY+B(Y)$. For~$n$ sufficiently large, $r<\infty$, $r\ge1$ and~$L\ge1$,
+\begin{align}
+ \|\LK(0)\|_{L^r}+\left\|\min_{\GG\cap[-L,L]}V\right\|_{L^r}
+    &\le C_r,\label{V}\\
+ \left\|\min_{\GG\cap[-L,L]}V-\min_{\GG}V\right\|_{L^r}
+ +\PP\big(\text{some minimizer lies outside }[-L,L]\big)
+    &\le C_r e^{-c_r L^\omega}.\label{V2}
+\end{align}
+The same holds for any centered process starting at zero satisfying~\eqref{holder} with fixed constants.
+\end{lemma}
+
+\begin{proof}
+The first term follows by~\eqref{point}, \eqref{strip}, and prescribed path moments on exceptions. We give bounds on~$A\le |Y|\le2A$, with~$A$ larger than a fixed constant. When~$A u_n\le c_0$, the reduced norm in~\eqref{K} divided by~$Q$ is at least~$c_1 E_n(A)/Q\ge c_2 A^{p_0}$ throughout the annulus. By Lemma~\ref{cells} with small~$\eta$ and~$v=A^\gamma$, $2\gamma+1/2<p_0$, with probability at least~$1-C e^{-c_3 A^\omega}$ we have
+\[
+  \inf_{A\le |Y|\le2A} V(Y)\ge c_4 A^{p_0}.
+\]
+Here we used~\eqref{holder} to control~$\sup |B|$, and~$p_0>1$. The negative part of the infimum has~$L^{2r}$ norm at most~$C_r (1+A)^{C_r}$. For example, integrate the estimate of Lemma~\ref{cells} for~$v$ from~$1+C\log(2+A)$ to~$n$. The term~$e^{-c_1 n^\omega}$ contributes a bounded amount. On the final exception use~$d_n\ge0$, giving a deterministic polynomial bound in~$n$ on the negative part of~$\inf\LK$. Use~\eqref{holder} separately for~$B$.
+
+If~$A u_n>c_0$, the displacement length is comparable to~$A W$, and its direction stays away from~$(1,t)$, so the reduced norm divided by~$Q$ is at least~$c_5 A Q$. The ordinary free lower bound, a union over~$O(A W)$ choices, and~\eqref{holder} give~$\inf V\ge c_6 A Q$ outside probability~$C e^{-c_7 A^\omega}$ for large~$n$. The crude negative bound in this case has norm at most~$C_r A Q$. To use it for the tail estimate one can retain the stronger exceptional probability~$C e^{-c_8(AQ)^\omega}$ here, by the very same bounds.
+
+In the moderate range we must also control the upper tail of~$\LK(0)$ at~$c_4 A^{p_0}$. Its probability is bounded by~$C e^{-c_9 A^\omega}$ from~\eqref{point} and~\eqref{strip} since~$A\le C n$. In the remote range the analogous bound at~$c_6 A Q$ follows as well. If~$A W\le C_0 n$ use the same estimates with~$A Q\le C_0 n$. For~$A W>C_0 n$ and~$C_0$ sufficiently large use a prescribed path with the exponential moment. In both cases the bound in this range is~$C e^{-c_{10}(AQ)^\omega}$. Hölder's inequality and summation over dyadic annuli starting at~$L$ now give~\eqref{V2}. The bounded central region in~\eqref{V} follows directly by Lemma~\ref{cells} with fixed large~$A$ and the same integration argument. These bounds also ensure existence of the global minimum.
+\end{proof}
+
+
+\begin{prop}\label{press}
+There are~$c,C>0$ such that uniformly for~$|x|\le1$,
+\begin{equation}\label{pressest}
+ \big|\HS(x)-J_\infty(x,B_{n,t,x})\big|\le C n^{-c}.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Write~$q=p_x$, and first fix~$N$ in the range of~\eqref{profile}. For strip lengths~$s$ let~$m_s(q)=\E F_{s,q}(0)$. Concatenate the length~$n$ strip and an independent length~$N$ strip, with the latter producing the field~$F_{N,q}$ in
+\[
+ V_N^*=\min_{y\in\Z}\{d_n(0,y)-q y+F_{N,q}(y)\}.
+\]
+In the full strip, which permits additional paths, we have
+\begin{equation}\label{join}
+ m_{n+N}(q)\le \E V_N^*\le m_{n+N}(q)+ C n^{1/16}.
+\end{equation}
+For the second inequality use an optimizer in the full strip. Its height~$y$ at first hit of column~$n$ differs from~$n t_q$ by at most~$n/8$, and its endpoint~$z$ is within~$(n+N)/8$ of~$(n+N)t_q$, outside probability~$C e^{-c_1 n^\omega}$ by~\eqref{coarse}. In particular the chords of the two pieces have slopes of absolute value below two. For both, compare the cost from below by the free cost and then use~\eqref{strip} simultaneously for all pairs with~$|y|,|z|\le C N$ in this range. The price is at most~$C(n^{1/64}+N^{1/64})\le C' n^{1/16}$. The exceptions have negligible contribution by~\eqref{flat} and testing~$y=0$ in~$V_N^*$. This proves~\eqref{join}.
+
+Now average over~$N$, putting~$M=n^4$. By~\eqref{flat},
+\begin{align*}
+ \E_N[m_{n+N}(q)-m_N(q)]
+  &=\frac1M\sum_{j=0}^{n-1}(m_{2M+j}(q)-m_{M+j}(q))\\
+  &=n h(q)+O(n M^{-1/2}).
+\end{align*}
+Subtract~$F_{N,q}([nt])$ inside the minimum. The differences of this field divided by~$Q$ have the law of~$B_{n,t,x}$ on~$\GG$, by stationarity. By~\eqref{K},
+\[
+ \E[V_N^*-F_{N,q}([nt])]
+       =n h(p)-x[nt]/Q-Q J_\infty(x,B_{n,t,x}),
+\]
+where the expectation includes~$N$. Combine these estimates and use~$Q\ge c_2 n^{1/4}$, noting the rounding error~$O(Q^{-2})$ after division by~$Q$. This proves~\eqref{pressest}.
+\end{proof}
+
+
+\section{Smoothing with Brownian data}\label{gaussian}
+
+\begin{prop}\label{CM}
+For~$\sigma\in[c_*,C_*]$, let~$J(x)=J_\infty(x,\sigma\Bw)$. Uniformly for sufficiently large~$n$, $|t|\le1$, and~$|x|\le1$,
+\begin{equation}\label{cm}
+ 0<c\le J''(x)\le C,\qquad |J'''(x)|\le C .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+First work on~$[-L,L]$, $L\ge2$, and write~$J_L(x)=J_L(x,\sigma\Bw)$. Realize~$\Bw(Y)=\int_0^Y\diff W_0$ with real white noise~$\diff W_0$ on the line. In terms of
+\[
+  Z_L=-\sigma^{-1}\int_{-L}^L\diff W_0,\qquad
+  D_L(x)=-\min_{\GG\cap[-L,L]}(\LK(Y)-xY+\sigma\Bw(Y))
+\]
+the elementary Gaussian shift formula gives
+\[
+ J_L(x+b)=\E[D_L(x)\exp(b Z_L-b^2 L/\sigma^2)] .
+\]
+This follows by shifting the scalar normal coordinate on the constant function on~$[-L,L]$, leaving the orthogonal coordinates fixed. Thus derivatives exist to every order and at order~$j$ are obtained by multiplying~$D_L$ by a polynomial in~$Z_L$ with~$L^2$ norm at most~$C_j L^{j/2}$. These formulas hold on using~$Z_{2L}$ and the corresponding compensator for both~$L$ and~$2L$. By~\eqref{V2}, all derivatives through order three of~$J_{2L}-J_L$ are bounded on~$[-2,2]$ by
+\[
+ C(1+L)^{3/2} e^{-c_1 L^\omega}.
+\]
+Summing along dyadic lengths gives the claimed upper bounds and smoothness, by~\eqref{V} for the first length.
+
+The maximizing location in~$D_L(x)$ is almost surely unique for each fixed~$x$, since the grid is finite and all Brownian differences between distinct sites have continuous distributions independent of~$\LK$. Call it~$U$. Then~$J_L'(x)=\E U$ by bounded convergence at fixed~$L$. Using the same shift of the constant coordinate for this expectation yields
+\[
+ J_L''(x)=\E[U Z_L].
+\]
+Split the integration set for~$Z_L$ into~$[-1,1]$ and its complement in~$[-L,L]$. Each term in the expectation is nonnegative. Indeed let~$I$ denote either set and let~$G_I=-|I|^{-1/2}\int_I\diff W_0$. With the other coordinates fixed, increasing~$G_I$ adds to the objective being maximized a positive multiple of
+\[
+ f_I(Y)=\int_0^Y\one_I(s)\diff s .
+\]
+This is nondecreasing. Taking the largest maximizer in ties, $U$ is nondecreasing in~$G_I$, as follows by comparing the two optimizers. The conditional covariance with~$G_I$ is therefore nonnegative.
+
+For~$I=[-1,1]$ the independent coefficient~$G_I$ multiplies~$\sigma \clip(Y,-1,1)/\sqrt2$. Remove this term from the objective and denote the remainder by~$V_0(Y)$. With probability at least~$1/2$ over the remaining variables, uniformly in all parameters, one has
+\[
+ \sup_{\GG\cap[-L,L]} V_0\le C_0,\qquad
+ V_0(Y_+),\,V_0(Y_-)\ge-C_0
+\]
+where~$Y_\pm$ are nearest grid points to~$\pm1$. The upper bound follows from~\eqref{V} and the bounded-in-moments removed term. For the lower bounds use~\eqref{point}, \eqref{shift}, \eqref{strip}, and~\eqref{doubling} at the two fixed displacements, and the bounded Gaussian moments. For large~$n$, $\pm Y_\pm\ge 3/4$. On this event a sufficiently large fixed~$M_0$ gives~$U>1/2$ for~$G_I\ge M_0$ and~$U<-1/2$ for~$G_I\le-M_0$. Consequently the conditional covariance is bounded below by a positive constant there, by writing it as half the expectation of the product of differences using two independent values of~$G_I$. This gives~$J_L''(x)\ge c_2$ uniformly, since the coefficient of~$G_I$ in~$Z_L$ is~$\sqrt2/\sigma$. Let~$L$ tend to infinity through the dyadics to finish.
+\end{proof}
+
+
+\section{Comparison on successive tilt windows}
+
+\begin{proof}[Proof of Theorem~\ref{reduction}]
+For~$L\ge2$ choose~$\sigma$ in~\eqref{test} to within~$n^{-1}$ of the infimum for the particular~$n,t$. Combining Propositions~\ref{press} and~\ref{CM} and Lemma~\ref{local}, we have a function~$J$ satisfying~\eqref{cm} and
+\begin{equation}\label{app}
+ \sup_{|x|\le1}|\HS(x)-J(x)|
+    \le C n^{-c_1}+a_n(L)+C e^{-c_2 L^\omega}=:\eps_n(L).
+\end{equation}
+Indeed after truncation the minimum is 1-Lipschitz in the profile, for each fixed realization of~$\LK$. The independence in the definition of~$J_L$ permits conditioning on~$\LK$. Under the first hypothesis the right side can be made arbitrarily small for all large~$n$, by first choosing~$L$ large and fixed. Under~\eqref{rate} it is bounded by~$C(\log n)^{-5}$ with~$L=(\log n)^A$ and~$A$ sufficiently large.
+
+Define
+\[
+ k(p,\lambda)=\frac{2h(p)-h(p-\lambda)-h(p+\lambda)}{\lambda^2}.
+\]
+It is positive by strict monotonicity of~$t_p$. For a small~$\lambda>0$, take~$0<u<1/8$ with~$u/\lambda$ large, and choose the least integer~$n$ with~$Q_n\ge u/\lambda$. By~\eqref{ratio}, $u\le a:=Q_n\lambda\le2u$. Then
+\[
+ \frac{k(p,\lambda)}{n/Q_n^3}=
+ \frac{\HS(-a)+\HS(a)-2\HS(0)}{a^2}
+       =J''(0)+O\big(u+\eps_n(L)/u^2\big).
+\]
+The same conclusion holds for~$k(p,2\lambda)$ with the very same scale and~$J$. Using~\eqref{cm} gives
+\begin{equation}\label{rat}
+ \left|\log\frac{k(p,\lambda)}{k(p,2\lambda)}\right|
+   \le C\big(u+\eps_n(L)/u^2\big)
+\end{equation}
+when the error is small enough. All choices of~$p=g'(t)$, $|t|\le1$, use the same bounds.
+
+In the qualitative case, fix arbitrarily small~$u$ and then take~$\lambda$ small after choosing~$L$. Thus the left side in~\eqref{rat} tends to zero uniformly. In the quantitative case set~$u=(\log(1/\lambda))^{-5/3}$. Then~$\log n\asymp\log(1/\lambda)$ by~\eqref{ratio}, and the right side is at most~$C(\log(1/\lambda))^{-5/3}$, summable over dyadic scales. Choose fixed~$\lambda_0>0$ small enough for~$p\pm2\lambda_0$ to belong to the derivative range of the larger chart. At~$\lambda\in[\lambda_0/2,\lambda_0]$, $k$ is bounded above and below uniformly by compactness. Iteration gives, for every small~$\delta>0$,
+\begin{equation}\label{dualbound}
+ c_\delta\lambda^\delta\le k(p,\lambda)\le C_\delta\lambda^{-\delta}
+\end{equation}
+in the first case, and the same bounds with~$\delta=0$ in the second.
+
+To return to~$g$ put~$v_\pm(\lambda)=|t_{p\pm\lambda}-t_p|$. These two lengths are comparable uniformly for small~$\lambda$. In fact each of the adjacent intervals has~$\diff g'$ mass~$\lambda$. If one has length~$v$ and the other is longer, the initial segment of the longer of length~$v$ has mass at least~$c_3\lambda$. Each doubling of this segment inside the longer increases its mass by a factor at least~$1+c_3$, so only boundedly many doublings are possible. Also
+\[
+ k(p,\lambda)\lambda^2=\int_0^\lambda(v_+(r)+v_-(r))\diff r.
+\]
+Using monotonicity and~\eqref{dualbound} at~$\lambda,2\lambda$ yields
+\[
+ c_\delta\lambda^{1+\delta}\le v_\pm(\lambda)\le C_\delta\lambda^{1-\delta}.
+\]
+Inverting and integrating the derivative increments on both sides gives
+\[
+ c_\delta u^{1+1/(1-\delta)}\le d_t(u)\le
+ C_\delta u^{1+1/(1+\delta)}.
+\]
+Thus~$d_t(u)=u^{2+o(1)}$ uniformly in the first case. Equation~\eqref{scale} gives~$R(n,t)=n^{1/3+o(1)}$ since~$R^2/n\to0$ uniformly by~\eqref{ratio}. By~\cite[Theorem~A]{int} the standard deviation is comparable to~$R(n,t)$ for large~$n$, proving~\eqref{exponent}.
+
+For~$\delta=0$ the display gives~\eqref{quadratic}, and the inversion already bounds the derivative increments by~$C u$. Interchanging coordinates covers the circle, giving the asserted~$C^{1,1}$ regularity. Again~\eqref{scale} and~\cite[Theorem~A]{int} give the standard deviation bounds for large displacements. For the finite remaining set the lower bounds follow from nondegeneracy. Indeed, if the cost of a shortest coordinate path is near its possible minimum and all edges incident to the start are instead required to exceed~$m$ by a fixed positive amount, the corresponding passage-time ranges are disjoint for sufficiently small tolerance. Each event has positive probability.
+\end{proof}
+
+\paragraph{Remaining issue.}
+The proof uses control of a whole window of tilts on the scale~$Q^{-1}$ with a common comparison law. Tightness and the increment bound alone do not identify a limiting profile, nor do they compare its centered law at neighboring tilts. Establishing such control under~\eqref{use} would remove the additional hypothesis of Theorem~\ref{reduction}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ABG} S.~Armstrong and A.~Bou-Rabee, \emph{Geodesics and the limit shape in planar first-passage percolation}, \href{https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf}{version at \texttt{9e730be}}.
+\bibitem{cor} \emph{Contacts without curvature in planar lattice first-passage percolation}, companion research draft.
+\bibitem{sc} \emph{A shape-dependent fluctuation bound for planar lattice first-passage percolation}, companion research draft.
+\bibitem{pow} \emph{A power bound on the flatness of the shape in planar first-passage percolation}, companion research draft.
+\bibitem{int} \emph{The fluctuation scale from a single second difference in planar first-passage percolation}, companion research draft.
+\bibitem{reg} \emph{Curvature and conditional crossings in planar first-passage percolation}, companion research draft.
+\bibitem{use} \emph{Shape regularity for useful laws in planar first-passage percolation}, companion research draft.
+\end{thebibliography}
+\end{document}

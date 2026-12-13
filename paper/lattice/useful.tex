@@ -1,0 +1,360 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false,colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Shape regularity for useful laws}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Shape regularity for useful laws}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sd}{\operatorname{sd}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Sd}{\Sigma_n}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\subg}{\partial\mu}
+\newcommand{\Tmin}{\tau_*}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\arr}{\mathcal A}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\bK}{\mathcal K}
+\newcommand{\fl}{\mathcal F}
+\newcommand{\prp}{\mathcal P}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dual}{\zeta^0}
+\newcommand{\EP}{\mathsf P}
+\newcommand{\mF}{\mathfrak F}
+\newcommand{\uc}{\mathfrak u}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\ellh}{\mathcal L}
+\newcommand{\Hit}{\mathcal H}
+\newcommand{\mv}{m_{\rm v}}
+\newcommand{\cts}{\mathsf C}
+\newcommand{\dualw}{\mathcal W}
+\newcommand{\pen}{\mathcal P}
+\newcommand{\logp}{\log_+}
+\newcommand{\mx}[1]{|#1|_\infty}
+\newcommand{\fluct}{\mathcal E}
+\newcommand{\reg}{\mathcal N}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\COST}{\mathsf D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\epi}{\operatorname{epi}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PPi}{\mathcal P}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\flooring}{\mathcal G}
+
+\newcommand{\hi}{b_{\rm hi}}
+\newcommand{\lo}{b_{\rm lo}}
+\newcommand{\Ymn}{Y}
+\newcommand{\cP}{\mathcal P}
+\title{Shape regularity for useful laws\\in planar first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This note extends the shape arguments of Armstrong and Bou-Rabee~\cite{ABG} using the pattern theorem of Jacquet~\cite{J}. The additional case for strict convexity is a positive minimum weight with mass at least~$1/2$ and strictly below the oriented percolation threshold. In this range one can have long paths entirely of minimum weight. What the proof needs is a supply of weights that can be lowered on a \emph{minimizing constrained crossing}. A comparison in the middle of that crossing gives the required supply. We also give the changes for differentiability with only a first moment of the minimum of four weights. The last section states consequences for the proposed fluctuation estimates in the companion drafts.
+
+\section{Statements}
+
+Put finite, nonnegative, independent weights~$\tau_e$ of common law~$\nu$ on the unoriented edges of the square lattice. Let~$T$ be passage time and~$m=\inf\operatorname{supp}\nu$. Assume the law is useful, that is,
+\begin{equation}\label{use}\tag{U$_0$}
+ \begin{cases}
+  \nu(\{0\})<p_c &\text{if }m=0,\\
+  \nu(\{m\})<\vec p_c &\text{if }m>0,
+ \end{cases}
+\end{equation}
+where~$p_c=1/2$ and~$\vec p_c$ are the ordinary and oriented bond percolation thresholds. For four independent samples set
+\begin{equation}\label{mom}\tag{M}
+ Y=\min_{1\le i\le4}\tau_i,\qquad \E Y<\infty .
+\end{equation}
+
+\begin{thm}\label{shape}
+Under~\eqref{use} and~\eqref{mom} the limit
+\[
+ \mu(v)=\lim_{k\to\infty}\frac1k\E T(0,\lfloor kv\rfloor)
+ \quad(v\in\R^2)
+\]
+defines a norm. Its unit ball is strictly convex, and~$\mu$ is continuously differentiable away from zero.
+\end{thm}
+
+The theorem is about the deterministic limit of the means. Condition~\eqref{mom} is necessary for the mean of any nontrivial point cost to be finite, by the first edge at the origin. No almost sure uniform shape theorem is asserted here under this condition.
+
+\paragraph{Dependence on the earlier arguments.}
+Throughout, references to Part~I and Part~V are to the fixed version of~\cite{ABG} in the bibliography. For~$\nu(\{m\})<1/2$, strict convexity under~\eqref{mom} is Part~V, Theorem~11.1. Part~I proves differentiability for that atom range under~$\E Y^2<\infty$. We give the replacements for the estimates there, using the rest of the two arguments with their original parameters. In particular this is a proof by reduction to those arguments. We use no input from the fluctuation drafts in proving Theorem~\ref{shape}.
+
+\section{Estimates for the two laws}\label{input}
+
+Choose~$m<\lo<\hi$ with
+\[
+ p_L=\nu([0,\lo])>0,\qquad p_H=\nu((\hi,\infty))>0.
+\]
+Let~$\tau^+_e=\tau_e+\one_{\{\tau_e>\hi\}}$, with passage time~$T^+$ and norm~$\mu^+$. Both laws satisfy~\eqref{use}, \eqref{mom}. We call an edge with~$\tau_e>\hi$ marked. In the case~$m=0$ we can and do choose~$\hi$ so small that~$\nu([0,\hi])<1/2$.
+
+Here are the changes in Part~V, Section~2. For~$m=0$ that section applies as written. For~$m>0$ the lower bound~$T(x,y)\ge m|x-y|_1$ gives positivity of the norm in the floor-mean construction. The estimate on paths of small cost per edge following Lemma~2.1 holds deterministically with~$\epsilon_0=m/2$. This is what is used in the length truncation in Proposition~2.3. We drop the assertion of Lemma~2.1 about the number of marked edges on \emph{all} long simple paths when~$m>0$. Its later use in Part~V, Section~9.1 will be replaced in Section~\ref{middle} below.
+
+In particular the following estimates of Part~V, Section~2 apply to both laws.
+\begin{enumerate}
+\item For every bond~$e$ there is an integrable cost~$W_e$ of a route between its ends using at most nine edges within distance nine of~$e$. Use the cheapest of the four prescribed edge-disjoint routes there. A union bound on each route gives~$\PP(W_e>t)\le 9^4\PP(Y>t/9)$. These variables have finite range of dependence, and the same routes for the increased weights cost at most~$W_e+9$.
+\item The mean~$g(z)=\E T(0,z)$ satisfies~$\mu(z)\le g(z)$ and
+\begin{equation}\label{lim}
+ g(z)-\mu(z)=o(|z|),\qquad \E|T(0,z)-\mu(z)|=o(|z|)
+\end{equation}
+uniformly at large distances. The first estimate follows by the floor-mean construction with~$g(z)\le |z|_1\E W_e$. For the second, use the lower tail of Proposition~2.3 and the first estimate, or the bounds for its comparison path.
+\item For some fixed~$K_0$, every nonzero displacement~$z$ admits a path of at most~$K_0|z|_1$ edges with expected cost at most~$g(z)+C$, by Proposition~2.3. In particular its entire trace is deterministically in the ball of this radius about its start.
+\item In a deterministic translate of a box of side~$C_0 n$, with probability tending to one all vertex pairs satisfy
+\begin{equation}\label{local}
+ T(x,y)\ge \mu(y-x)-n^{9/10}
+\end{equation}
+by Proposition~2.4. The estimate holds for every fixed~$C_0$.
+\end{enumerate}
+We use~$|\cdot|$ for the Euclidean norm unless specified otherwise.
+
+\begin{lemma}\label{gap}
+There is~$\alpha>0$ such that
+\begin{align}
+ \PP(T^+(x,y)-T(x,y)<\alpha |x-y|_1)&\le C e^{-c|x-y|_1},\label{pathgap}\\
+ \mu^+(v)-\mu(v)&\ge \alpha |v|_1.\label{normgap}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Apply~\cite[Theorem~1.5]{J} to the \emph{increased} law and the one-edge pattern on~$\{0,e_1\}$ with increased weight greater than~$\hi+1$. The endpoints have the two distinct exterior normals~$-e_1,e_1$, the event has positive probability and its edge is finite. Thus the pattern is valid also for bounded support. All vertices are connected by finite paths. The theorem gives at least~$\alpha |x-y|_1$ occurrences on every geodesic in the increased weights, outside the indicated exception. These occurrences are on distinct marked edges. Testing one such geodesic in the old weights gives~\eqref{pathgap}. Take expectations and floor limits, using the nonnegative difference on the exception. This gives~\eqref{normgap}.
+\end{proof}
+
+\section{Inside a minimizing crossing}\label{middle}
+
+We give the replacement in Part~V, Section~9.1. The proof of strict convexity needs it only for~$m>0$ and~$\nu(\{m\})\ge1/2$. Assume a supporting segment as in that proof. Use the same neighborhoods of its two directions, the same coordinate system and the same order of parameter choices. We recall the geometry to make the uniformities explicit.
+
+In units of~$1/n$, let~$(u,y)$ be the coordinates in the basis~$(v,B)$ used in Part~V, Section~8. Put~$d=1-s^2$, $\xi_1=u/d$, with~$0<s<1/10$. The norms of the coordinate changes and their inverses are bounded by constants fixed before~$s$ and the final directions. Use column zero and the lower row~$y_*=7s/16$. In the minimization (8.2) the endpoints lie on two walls with~$\xi_1$ within~$O(s/1000)$ of~$0,1$, respectively, using the tracking bounds there. In particular, they straddle~$[1/8,1/4]$. The crossing is required to stay in
+\[
+ |y-y_*|\le s/50,\qquad -s/20\le u\le d+s/20 ,
+\]
+and its drawdown in~$u$ is at most~$s/20$. This means~$u(z')\ge u(z)-s/20$ whenever~$z'$ follows~$z$ on the path. Boundary rounding by~$O(1/n)$ is as in that definition. Fixing both endpoint occurrences fixes all the additional terms in its price, since the linear correction to the raw cost depends only on the displacement. In particular any feasible replacement between two interior vertices with strictly smaller raw cost contradicts optimality. Use the simple representatives in Part~V, Section~4.3.
+
+Let~$S$ be the set of bonds with both ends in
+\begin{equation}\label{band}
+ 1/8\le\xi_1\le1/4,\qquad |y-y_*|\le s/40 .
+\end{equation}
+They have their physical product law, by Part~V, Section~9.1.
+
+\begin{prop}\label{many}
+There is~$c_0>0$ independent of~$s$, of the final directions in the fixed neighborhoods and of the input roads, such that outside probability at most~$C s+o(1)$ every minimizing simple crossing in this problem has at least~$c_0 n$ distinct marked bonds in~$S$. Here~$n\to\infty$ after~$s$ and the directions have been fixed. The same holds for the other orientation. The exceptional probability bound is unconditional.
+\end{prop}
+
+
+\begin{proof}
+Set~$a=5/32$, $b=7/32$. Choose deterministic lattice vertices~$A,B_*$ nearest the two points~$(\xi_1,y)=(a,y_*),(b,y_*)$ in the scaled plane. In microscopic units~$|A-B_*|_1\ge c_1 n$ for large~$n$. By~\eqref{pathgap}, for a fixed~$\kappa>0$ small enough, except with probability~$o(1)$,
+\begin{equation}\label{spare}
+ T^+(A,B_*)\ge T(A,B_*)+10\kappa n .
+\end{equation}
+
+On a given crossing let~$x$ be the first vertex with~$\xi_1\ge a$ and~$z$ the last vertex with~$\xi_1\le b$. They occur in this order for large~$n$, and their first coordinates~$\xi_1$ differ from the respective cut values by~$O(1/n)$. Every point of the old piece between them has
+\[
+ a-s/(20d)-O(1/n)\le\xi_1\le b+s/(20d)+O(1/n)
+\]
+by the drawdown bound at both ends. This puts all its edges in~$S$ for large~$n$.
+
+\paragraph{Connections at the two cuts.}
+We claim that outside probability~$C s+o(1)$ every possible~$x$ can be joined to~$A$ within the crossing band and within~$C_2/n$ of~$\xi_1=a$ at cost at most~$\kappa n$ even for the increased weights. The analogous statement holds at the other cut. For clarity we give details, since the raw weights need not be integrable.
+
+Use microscopic units for this construction, so each cut has bounded longitudinal thickness and transverse length~$O(sn+1)$. The number of lattice sites under consideration is~$O(sn+1)$ by covering them with unit squares. Construct a deterministic network of~$O(sn+1)$ bonds by following the cut at bounded distance and connecting the sites to it. More explicitly, on the line~$\xi_1=a$ take points spaced by one microscopic transverse unit from the center toward both edges of the band. Stop a large fixed number~$L$ of units short of the edges. Round to lattice sites and join successive sites by coordinate paths, including the center~$A$. Consecutive sites have bounded lattice distance since the basis and its inverse are uniformly bounded. Every site under consideration with transverse distance at least~$L$ from both band boundaries is a bounded distance from a rounded point. Join it by a coordinate path. All these distance bounds are independent of~$L$. Thus for~$L$ large enough the four short routes of Section~\ref{input} for every bond used here are also inside the band and stay within a fixed microscopic distance of the cut.
+
+Only a bounded number of possible sites remain at the two ends of the cut. For each of them take coordinate steps strictly toward the interior in the~$y$ coordinate, until the distance from the boundary is at least~$2L$. One of the signed coordinate steps has inward component bounded below by a uniform positive number. These paths have bounded length. Join their ends to the nearest transverse level on the cut. For this last connection follow the straight segment within bounded distance, by successively rounding at each integer coordinate crossing. The ends have bounded longitudinal separation depending on~$L$, and this last path stays inside the band. This construction works up to the actual rounded band boundaries.
+
+Use the increased costs of the four-route choices on the first network. The sum over its bonds has expectation at most~$C(sn+1)$ by Section~\ref{input}. The remaining bounded number of bonds can be traversed at their raw increased weights. Their sum divided by~$n$ tends to zero in probability, since each weight is finite. Markov's inequality for the first sum proves the claim at both cuts. All the indicated connections stay in~$S$ for large~$n$.
+
+\paragraph{A feasible middle path.}
+Divide the segment~$A B_*$ into a fixed number~$M_s$ of equal parts and round the intermediate points. Between successive points use the original comparison paths of Part~V, Proposition~2.3 recalled in Section~\ref{input}. Take~$M_s$ large enough that their deterministic length bounds put each such path within~$s/1000$ in both scaled coordinates~$(u,y)$ of the initial point of its part. This can be done before taking~$n$ large. Their concatenation is in the band, with drawdown at most~$s/200$ for large~$n$, since the initial abscissae increase. It stays between the two cut abscissae up to~$s/500$ in~$u$. If its raw cost is~$J$, then
+\[
+ 0\le \E[J-T(A,B_*)]\le o(n).
+\]
+Indeed the sum of the norms of the successive displacements is~$\mu(B_*-A)+O(M_s)$, and~\eqref{lim} with the comparison path mean bound gives the claim for this fixed number of pieces. Hence~$J\le T(A,B_*)+\kappa n$ except with probability~$o(1)$.
+
+Use the two cut connections and this concatenation to replace the old piece from~$x$ to~$z$. The drawdown condition holds for the entire crossing. All earlier abscissae are at most~$da+O(1/n)$ and all later ones at least~$db-O(1/n)$. Within the replacement the successive cut and segment neighborhoods have increasing centers with the indicated margins. Thus any new drawdown is less than~$s/20$. Loop erasure, if needed, preserves the constraints and both endpoint labels. The linear part of the price is unchanged.
+
+By minimality, on the intersection of the events above the old piece has raw cost at most~$T(A,B_*)+3\kappa n$. Its increased cost is at least
+\[
+ T^+(A,B_*)-2\kappa n\ge T(A,B_*)+8\kappa n
+\]
+by the same cut connections and~\eqref{spare}. The difference counts distinct marked edges because the old crossing is simple. These estimates hold simultaneously for all the possible endpoint data and minimizing words. The uniformity of the constants and the claim for the other orientation follow from the bounds on the coordinate changes. This proves the proposition.
+\end{proof}
+
+\subsection{The comparison of the two prices}
+
+To check exactly how the exceptional event enters, use the complete prices~$L_-,L_+$ of Part~V, Section~9.1 at a fixed phase. The choice of~$S$ in~\eqref{band} leaves the endpoint data, the two wall prices, their gauges and~$L_+$ unchanged on resampling its bonds. Put~$a_*=16$, $\Delta=\hi-\lo$ and
+\[
+ f=\min\{2a_*+\Delta,(L_++a_*-L_-)_+\}.
+\]
+For~$i\in S$ let~$f^{i,L}$ use a fresh weight at~$i$ conditioned to be at most~$\lo$. Set~$H_i=\{\tau_i>\hi\}$ and~$L_i^0=\{\tau_i\le\lo\}$. By product integration
+\[
+ \sum_{i\in S}\E[\one_{H_i}(f^{i,L}-f)]
+   =\E\!\left[f\sum_{i\in S}
+          \big((p_H/p_L)\one_{L_i^0}-\one_{H_i}\big)\right]
+   \le (32+\Delta)\sqrt{(p_H+p_H^2/p_L)|S|}.
+\]
+All summands on the left are nonnegative. On~$|L_+-L_-|\le a_*$ outside the exception of Proposition~\ref{many}, at least~$\lfloor c_0 n\rfloor$ of them, before taking expectations, are at least~$\Delta$. Indeed one can test the same minimizing word and its two attachments after each individual decrease. Therefore
+\[
+ \PP(|L_+-L_-|\le16)
+    \le Cs+o(1)+
+      \frac{(32+\Delta)\sqrt{(p_H+p_H^2/p_L)|S|}}
+           {\Delta\lfloor c_0n\rfloor}.
+\]
+We used no conditioning on success in Proposition~\ref{many}. In particular the proof is valid even if the estimates proving success also use weights outside~$S$. Since~$|S|\le C(sn^2+n)$ the right side is at most~$1/4$ if~$s$ is sufficiently small and then~$n$ sufficiently large. This is the price estimate used in Part~V.
+
+\subsection{Conclusion for strict convexity}
+
+The procedures in Part~V, Sections~3--8 use the norm and the estimates in Section~\ref{input}. In particular the comparison path for initialization and extraction comes from Proposition~2.3 there, and the bound on negative metric errors comes from Proposition~2.4. The moment checks in Part~V, Section~11 apply with~\eqref{mom}. For Section~9 the bounded test just proved supplies the same probability and the same absolute saving as in Section~9.1. The cutoff on~$s$ is uniform before the choice of final directions, as required in the proof of Proposition~9.1 there. All requirements on~$n$ can be imposed after the choice of directions.
+
+Consequently Part~V, Proposition~9.1 gives its decrease by at least one of the larger mean period excess plus one, at each application of the fixed dilation to an admissible pair of paths. As in Section~10 there, start with the pair provided by Proposition~3.4 on the prescribed progression at a sufficiently large scale. The bound required to continue the iteration is nondecreasing in the scale, and the quantity that decreases is at least one by the period identity (3.7). This contradiction excludes a supporting segment and proves strict convexity in Theorem~\ref{shape}.
+
+
+\section{Excluding a corner}\label{corner}
+
+We now specify the changes to Part~I, Sections~2--6. For a supporting form~$F$ write~$H_F(P)$ for the cost of a path minus~$F$ applied to its displacement. Fix~$u=(1,t)$ with~$|t|\le1$ and let~$r(z)=z_2-t z_1$. As in Part~I let~$f_-,f_+$ be the two extreme supports at~$u$, with transverse coefficients~$a_-,a_+$, respectively. Their average is denoted by~$f$.
+
+\subsection{The column estimate with first moments}
+
+We need the bound (C) of Part~I, Section~3. For each fixed~$R,\epsilon>0$ and~$F=f_\pm$, uniformly in deterministic columns~$i,j$, the probability of a path in~$\{|r|\le Rs\}$ from~$i$ to~$j$ with~$H_F<-\epsilon s$ tends to zero as~$s\to\infty$.
+
+First observe that if~$A$ is a deterministic root and~$I$ a deterministic vertical segment of lattice vertices contained in the ball of radius~$C s$ about~$A$, then
+\begin{equation}\label{column}
+ \frac1s\E\max_{x\in I}|T(A,x)-\mu(x-A)|\longrightarrow0
+\end{equation}
+uniformly for fixed~$C$. Take a mesh of spacing at most~$\delta s$ with~$O_C(1/\delta)$ subintervals. On the mesh use~\eqref{lim}, which suffices also for bounded displacements after division by~$s$. Between consecutive mesh points use the triangle inequality and the sum of~$W_e$ on the vertical bonds. For a deterministic segment of length~$l$, this sum differs from~$l\E W_e$ by~$o(l)$ in~$L^1$ as~$l\to\infty$, uniformly in its translate. This follows by truncation and the variance bound for bounded variables with finite range of dependence, then integrability. Thus the maximum of the sums for the fixed number of subintervals is at most~$\delta s\E W_e+o(s)$ in expectation. The change in the norm term is bounded by~$C_1\delta s$. Let~$\delta$ decrease to zero.
+
+Now suppose the probability in (C) stays above~$\pi>0$ on a sequence. Search successive vertical translates of the strip, spaced by~$\lceil(2R+4)s\rceil$. Use a witnessing path in the first successful translate, numbered~$J$ starting with zero, and let~$p,q$ be its ends. The tests use disjoint sets of edges and~$\PP(J\ge l)\le(1-\pi)^l$. Use the deterministic sites~$A,B'$ of Step~2 of Part~I, Section~3. In coordinates~$(z_1,r(z))$ they are~$(i-Ds,-\sigma M s)$ and~$(j+Ds,\sigma M s)$ up to bounded rounding, where~$\sigma$ is the sign of the support label. The one-sided derivative argument there, using the geometric tail of~$J$, makes each expected norm excess over~$F$ for the two attachments at most~$\epsilon s/4$, by choosing~$M$ and then~$D$ large.
+
+For fixed~$l$ use~\eqref{column} for every possible endpoint on~$\{J=l\}$. To sum the tail, dominate~$T(A,p)$ there by the sum of~$W_e$ first along a fixed coordinate path to~$(i,\lfloor ti\rfloor)$ and then along the column in both directions out to distance~$C_R(l+1)s$. There are at most~$C_{M,D,R}(l+1)s$ such terms. For each of them we have
+\[
+ \E[W_e\one_{\{J=l\}}]\le \E W_e\, (1-\pi)^{(l-1)_+}.
+\]
+Indeed the bounded neighborhood used by~$W_e$ can meet at most one of the first~$l$ tested strips for large~$s$. Ignore its test, if present, and retain the other failures. This proves summability after division by~$s$. The norm term has a deterministic bound of the same order on~$\{J=l\}$. The other attachment is treated from~$B'$ in the same way. We obtain
+\[
+ \E|T(A,p)-\mu(p-A)|+\E|T(q,B')-\mu(B'-q)|=o(s).
+\]
+The two attachments and the witness now contradict~$\E T(A,B')\ge\mu(B'-A)\ge F(B'-A)$ as in Part~I, Section~3. This proves (C).
+
+\subsection{The first rare length}
+
+Suppose there is a corner, so~$c_*=(a_+-a_-)/2>0$. Then
+\[
+ \mu\ge f+c_*|r| .
+\]
+Use the constants and event~$E(s,n)$ from Part~I, Section~4. This event requires a crossing between columns zero and~$n$ within~$0\le z_1\le n$, $|r|\le8s$, costing less than~$n\mu(u)+K s$ for~$K=100(1+|a_-|+|a_+|)$.
+
+At~$n=s^3$ use~\eqref{local} for~$T^+$ and~\eqref{normgap}. Except with probability tending to zero the increased cost of every such crossing is at least
+\[
+ n\mu(u)-C s+\alpha n-n^{9/10}.
+\]
+In fact its endpoint displacement is~$nu+O(s)$ with first coordinate~$n$. A simple witness for~$E(s,n)$ must therefore have at least~$\alpha n/2$ distinct marked edges for large~$s$.
+
+On the~$O(ns)$ internal bonds replace each marked weight independently with probability~$\theta=C_*s/n$ by a fresh draw conditioned to be at most~$\lo$. Conditional on a chosen simple witness with the indicated count, at least~$\alpha C_*s/4$ of its bonds are decreased with probability tending to one by the binomial bound. Take~$C_*$ sufficiently large for the resulting witness to have~$H_{f_+}<-s$. The density of one output coordinate relative to the original law is
+\[
+ 1+\theta\left((p_H/p_L)\one_{\{\tau_e\le\lo\}}-\one_{\{\tau_e>\hi\}}\right).
+\]
+Its product over the bonds has bounded second moment, since~$\theta^2 ns=O(1)$. By (C) and Cauchy--Schwarz, the probability of such a negative defect in the output tends to zero. This proves~$\PP(E(s,s^3))\to0$.
+
+For each fixed~$D<\infty$, uniformly over~$1\le n\le Ds$, the free cost from zero to~$z=(n,\lfloor tn\rfloor)$ equals~$n\mu(u)+o_{\PP}(s)$ by~\eqref{lim}. With probability tending to one a simple geodesic remains in a box of radius~$C_Ds$ for~$C_D$ sufficiently large. This follows from the cheap-long-path bound after Part~V, Lemma~2.1, or from~$m>0$. Existence of geodesics follows from that same bound and finiteness of the weights. For every vertex~$w$ of the geodesic, the two lower bounds from~\eqref{local} then give
+\[
+ \mu(w)+\mu(z-w)\le \mu(z)+o_{\PP}(s)
+\]
+simultaneously. Subtract~$f(z)$ and use the corner inequality to get~$|r(w)|=o_{\PP}(s)$ uniformly. Trim from the last visit to zero before first hitting column~$n$, to that first hit, where the visits to zero here refer to the column. This proves~$\inf_{1\le n\le Ds}\PP(E(s,n))\to1$.
+
+Thus for each fixed~$0<q_0<1$ and all sufficiently large widths the first length~$L(s)$ with~$\PP(E(s,L(s)))\le q_0$ exists, satisfies~$L(s)\le s^3$ and has~$L(s)/s\to\infty$. These are exactly the estimates (L1) of Part~I.
+
+\subsection{Conclusion for differentiability}
+
+Part~I, Section~5 now applies. Its continuation at a free end uses a fixed number of raw weights, finite almost surely, and a sum of the four-route costs with a first-moment bound. The strip estimates used there are (C) and (L1). Thus along a sequence of widths one obtains the estimate (N) for all subpaths of the indicated boxes. The disjoint occurrence and path count of Part~I, Section~6 use these same inputs. They give a fixed width~$s$, fixed length~$L=L(s)$ and~$\eta>0$ such that almost surely every simple path from zero with sufficiently many full pieces~$N$ has
+\[
+ H_f(P)\ge N\eta s/2 .
+\]
+A simple geodesic to~$(k,\lfloor tk\rfloor)$ has~$N+1\ge k/(2L)$. The preceding lower bound therefore forces a positive lower bound in probability on its defect divided by~$k$. But~\eqref{lim} gives convergence to zero in~$L^1$. This excludes a corner. Reflection, interchange of the axes and homogeneity give differentiability everywhere off zero. The gradient is continuous there by convexity, since every convergent subsequence of nearby supporting vectors has to give the unique support at the point. This completes the proof of Theorem~\ref{shape}.
+
+
+\section{Consequences for lattice fluctuations}\label{fluc}
+
+We state explicitly how the assumption on the shape drops out of the companion estimates. The following corollary depends on the proposed proofs in those drafts. For this section assume
+\begin{equation}\label{exp}\tag{E}
+ \E e^{b\tau_e}<\infty\qquad\text{for some }b>0 .
+\end{equation}
+Set~$G(t)=\mu(1,t)$, $d_t(u)=(G(t+u)+G(t-u))/2-G(t)$ and define~$R(n,t)>0$ by
+\[
+ n d_t(R(n,t)^2/n)=R(n,t).
+\]
+There is a unique positive solution since~$d_t$ is positive on the positive half-line by Theorem~\ref{shape}, convex and zero at zero. In fact~$d_t(u)/\sqrt u$ increases strictly from zero to infinity. Write~$T_{n,t}=T(0,(n,[nt]))$ with nearest integer rounding.
+
+\begin{cor}\label{result}
+Assume~\eqref{use} and~\eqref{exp}. Uniformly for~$|t|\le1$ and all sufficiently large integers~$n$,
+\begin{align}
+ c_1 R(n,t)\le \sd T_{n,t}&\le C R(n,t),\label{sd}\\
+ \PP\big(|T_{n,t}-nG(t)|>C x^2 R(n,t)\big)&\le e^{-x}\qquad(x\ge1).\label{tail}
+\end{align}
+For some~$\epsilon>0$ depending on the law,
+\[
+ c_2 n^{1/4+\epsilon}\le R(n,t)\le C n^{1/2-\epsilon},
+ \qquad \mu|_{\mathbb S^1}\in C^{1,1/2+\epsilon}.
+\]
+The measure~$\diff G'$ is doubling on~$[-3/2,3/2]$. At a fixed slope~$t$ in the indicated range, the upper bound~$\sd T_{n,t}\le C_t n^{1/3}$ holds if and only if~$d_t(u)\ge c_t u^2$ for all sufficiently small~$u>0$. This upper bound holds for almost every supporting normal. In particular it holds on a dense set of rays.
+\end{cor}
+
+\begin{proof}
+Theorem~\ref{shape} gives the strict convexity hypothesis in~\cite{sc,pow,int,reg}. Use~\cite[Theorem~A]{int} for~\eqref{sd}--\eqref{tail} and~\cite[Theorem~A]{reg} for the inequalities with~$\epsilon$ and for doubling. The equivalence follows from~\eqref{sd} by the scale equation, as in~\cite[Corollary~1.1]{int}. In the reverse substitution one uses~$n=u/d_t(u)^2$ and~$R(n,t)=u/d_t(u)$, extending the bounds to real lengths by monotonicity.
+
+For the last assertion~$G'$ is continuous and strictly increasing. Its inverse, on a slightly enlarged chart, has finite derivative at almost every~$p$. At such~$p=G'(t)$, for some finite~$A>0$,
+\[
+ |(G')^{-1}(p+h)-t|\le A |h|
+\]
+for all sufficiently small~$|h|$. Thus~$|G'(t+v)-G'(t)|\ge |v|/A$ for small~$|v|$. Integration proves the required quadratic lower bound. The supporting vector has coordinates~$(G(t)-pt,p)$. Its first coordinate as a function of~$p$ is locally Lipschitz, by minimizing~$G(s)-ps$ over a bounded enlarged chart. The vector has norm bounded below, so passage from~$p$ to the normal direction preserves the null exceptional set. Lattice symmetries cover the circle, and the continuous strictly monotone correspondence on each chart gives density of the good rays.
+\end{proof}
+
+The remaining all-direction~$1/3$ question in this reduction is precisely a quadratic lower bound for the second differences. Strict convexity by itself is a qualitative property and does not give that estimate for a general norm.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ABG} S.~Armstrong and A.~Bou-Rabee, \emph{Geodesics and the limit shape in planar first-passage percolation}, \href{https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf}{version at \texttt{9e730be}}, especially Parts~I and~V.
+\bibitem{J} A.~Jacquet, \emph{Geodesics cross any pattern in first-passage percolation without any moment assumption and with possibly infinite passage times}, \href{https://arxiv.org/abs/2310.04091}{arXiv:2310.04091}.
+\bibitem{sc} \emph{A shape-dependent fluctuation bound for planar lattice first-passage percolation}, companion research draft.
+\bibitem{pow} \emph{A power bound on the flatness of the shape in planar first-passage percolation}, companion research draft.
+\bibitem{int} \emph{The fluctuation scale from a single second difference in planar first-passage percolation}, companion research draft.
+\bibitem{reg} \emph{Curvature and conditional crossings in planar first-passage percolation}, companion research draft.
+\end{thebibliography}
+\end{document}

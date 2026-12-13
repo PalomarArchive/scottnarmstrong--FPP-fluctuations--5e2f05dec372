@@ -1,0 +1,581 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false,colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Contacts in planar lattice first-passage percolation}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Contacts without curvature on the square lattice}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sd}{\operatorname{sd}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Sd}{\Sigma_n}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\subg}{\partial\mu}
+\newcommand{\Tmin}{\tau_*}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\arr}{\mathcal A}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\bK}{\mathcal K}
+\newcommand{\fl}{\mathcal F}
+\newcommand{\prp}{\mathcal P}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dual}{\zeta^0}
+\newcommand{\EP}{\mathsf P}
+\newcommand{\mF}{\mathfrak F}
+\newcommand{\uc}{\mathfrak u}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\ellh}{\mathcal L}
+\newcommand{\Hit}{\mathcal H}
+\newcommand{\mt}{\mu_{\rm v}}
+\newcommand{\bx}{\mathsf B}
+\newcommand{\mI}{\mathcal I}
+\newcommand{\mT}{\mathcal T}
+\newcommand{\mP}{\mathcal P}
+\newcommand{\mV}{\mathcal V}
+\newcommand{\mE}{\mathcal E}
+\newcommand{\mH}{\mathcal H}
+\newcommand{\mL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\mJ}{\mathfrak J}
+\newcommand{\mQ}{\mathcal Q}
+\newcommand{\mB}{\mathcal B}
+\newcommand{\db}{d_\infty}
+\newcommand{\mb}{\mathfrak b}
+\title{Contacts without curvature\\in planar lattice first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This draft proposes a contact bound for the competition of two ordered populations in a strip. The only geometric assumption on the initial and terminal costs is a strict Lipschitz bound in the vertical direction, together with the ordering of the populations at the start. In particular we use no smoothness or curvature hypothesis on the time constant. We restrict here to useful weight laws. The central result can replace the contact estimates of~\cite{lat,pen} for these laws.
+
+\section{Setup}
+
+On the unoriented nearest-neighbor edges of~$\Z^2$ take independent weights~$\tau_e$ of common law~$\nu$ on~$[0,\infty)$. Put~$\Tmin=\inf\operatorname{supp}\nu$. Assume
+\begin{equation}\tag{U}\label{use}
+ \E e^{b_*\tau_e}<\infty\ \text{for some }b_*>0,\qquad
+ \begin{cases}
+  \nu(\{0\})<p_c &\text{if }\Tmin=0,\\
+  \nu(\{\Tmin\})<\vec p_c &\text{if }\Tmin>0,
+ \end{cases}
+\end{equation}
+where the thresholds are those for ordinary and oriented bond percolation on~$\Z^2$. Write~$T$ for free passage time, $\mu$ for the time constant norm and~$\mt=\mu(e_2)$. In this draft~$|x|$ denotes the maximum norm, and balls and lengths of displacements use this norm unless indicated otherwise. All squares are axis-parallel.
+
+Let~$d$ be the graph passage time in~$\Sigma_N=[0,N]\times\R$ for integer~$N\ge2$ with the vertical edges on both faces omitted. Fix~$\kappa>0$. On a finite integer interval~$I$ give the starts~$s_i=(0,i)$ offers~$G_1(i)$ and~$G_2(i)+c$ with lag~$c\in\R$. Give the terminal points~$z_j=(N,j)$, $j\in\Z$, an additional cost~$F(j)$. The functions on~$\Z$ satisfy
+\begin{equation}\label{lip}
+ \max(\Lip G_1,\Lip G_2,\Lip F)\le\mt-\kappa,\qquad
+ G_1-G_2\ \text{strictly increasing on }I .
+\end{equation}
+We will also allow just one start of each family, with the first strictly below the second, and arbitrary fixed offers plus lag on the second. Put
+\begin{align*}
+ A_1(x)&=\min_{i\in I}\{G_1(i)+d(s_i,x)\},&
+ A_2(x)&=\min_{i\in I}\{G_2(i)+c+d(s_i,x)\},\\
+ D(x)&=\min(A_1(x),A_2(x)),&
+ V(x)&=\min_{j\in\Z}\{d(x,z_j)+F(j)\},\qquad U=\min_x(D(x)+V(x)).
+\end{align*}
+For two single starts use the respective singleton indices. These minima exist almost surely by the classical estimates below. A vertex has strict type~$i$ if family~$i$ is strictly earlier there. For~$h\ge1$ a contact at~$p$ means
+\begin{equation}\label{contact}
+ E_p(h,c)=\{D(p)+V(p)\le U+h,\quad
+      \text{both strict types in the closed }d\text{-ball of radius }h\text{ about }p\}.
+\end{equation}
+The two vertices in this ball are called witnesses. Define
+\begin{equation}\label{J}
+ J(h)=\int_{\R}\sum_{p\in\Sigma_N\cap\Z^2}\PP(E_p(h,c))\,\diff c .
+\end{equation}
+
+\begin{thm}\label{main}
+Under~\eqref{use} and~\eqref{lip}, for every~$\epsilon>0$,
+\begin{equation}\label{subexp}
+ J(h)\le C_\epsilon e^{\epsilon h}\qquad(h\ge1)
+\end{equation}
+uniformly in~$N,I$ and the offers, with constants allowed to depend on~$\kappa$ and the law.
+\end{thm}
+
+The importance of subexponential growth here is that we can sum the charge for moving one family by a single lattice step, even with unbounded edge weights. We record the comparison after proving the theorem.
+
+\paragraph{Strategy.}
+In~\cite{lat}, curvature confines a minimizing path in a thin tube ahead of a contact. Decreasing a few weights there for one type locates the last possible contact. For the present theorem, the chosen path can head in any direction. We resample a square farther along the path and ask for a fast crossing in its interior. If the original contact has allowance~$h$, a saving substantially larger than~$h$ suffices. We show that for suitable crossing lengths the price can be as small as~$\exp(-b h)$ with arbitrarily small~$b>0$. A contact much later in the new field would need \emph{two} such crossings, with disjoint edge sets. A lower large-deviation rate estimate lets us absorb an~$O(h)$ error in matching the two thresholds.
+
+One difficulty is that at such lengths an ordinary local shape estimate of accuracy~$h$ may have a failure exponent much smaller than~$b h$. We search for a suitable square along a much longer piece of the path. If none exists, the path crosses a long connected sequence of exceptional boxes. We erase the exceptional region and enlarge the allowance. The price parameter~$b$ decreases as the allowance increases. The quantitative dependence on~$b$ in the fast crossing construction is needed for this last step.
+
+\section{Elementary inputs}
+
+For~$r=|x-y|\ge1$, the estimates we use are
+\begin{align}
+ 0\le \E T(x,y)-\mu(y-x)&\le C\sqrt r\log(2+r),\nonumber\\
+ \PP\big(|T(x,y)-\E T(x,y)|>C(\sqrt{r u}+u)\big)&\le e^{-u}\qquad(u\ge1).
+ \label{ordinary}
+\end{align}
+The first bound is the classical nonrandom error estimate used in~\cite{AB}. For the second one may apply entropy tensorization to the minimum restricted to self-avoiding paths of at most~$C r$ edges as in~\cite[Section~3]{pen}. For clarity, Kesten's length bound gives probability at most~$C e^{-c_1 l}$ of a self-avoiding path from a specified vertex with~$k\ge l$ edges and weight~$\le c_1 k$~\cite{ADH}. A prescribed path with at most~$2r$ edges has cost exceeding~$C r+u$ with probability at most~$C e^{-c_1(r+u)}$ by~\eqref{use}. Hence restriction to~$C r$ edges changes the answer with exponentially small probability and the prescribed path controls the change at all larger thresholds. For the restricted minimum~$Y$, the entropy of~$e^{\lambda Y}$ is at most~$C r\lambda^2\E e^{\lambda Y}$ for either sign of~$\lambda$ sufficiently close to zero. Indeed use the product entropy inequality with one-edge independent replacements. By exchangeability count the differences in the direction of increase of~$Y$. An increase requires an edge on a chosen old path and is bounded by the independent fresh weight~$\tau'$. Its contribution before summing is bounded by~$\lambda^2 e^{\lambda Y}(\tau')^2 e^{|\lambda|\tau'}$ on that path. Integration of the entropy inequality gives the moment bound and~\eqref{ordinary}.
+
+In particular the bounds in~\eqref{ordinary} are uniform over all directions. Constants~$C,c_1,c_2,\ldots$ can change between uses, and we reserve~$c$ for the starting lag. We take minimizing paths self-avoiding unless specified otherwise.
+
+There is~$v_*>\Tmin$ with~$\nu([v_*,\infty))>0$. Add one to each weight at least~$v_*$, denoting the new distance and norm by~$T^+,\mu^+$. By strict comparison for useful laws~\cite{vBK,Mar} and compactness,
+\begin{equation}\label{strict}
+ \mu^+(v)-\mu(v)\ge c_1>0\quad(|v|=1).
+\end{equation}
+Indeed the old law is strictly more variable in the increasing concave order, as in~\cite[Section~2]{lat}. Both laws obey~\eqref{ordinary}. Testing an old geodesic in the increased weights shows that it has at least~$T^+-T$ edges above or at the threshold. In particular with probability tending to one uniformly in the direction, an old geodesic from zero to a point of radius~$n$ has at most~$C n$ edges, at least~$c_2 n$ of which have weight at least~$v_*$. This also implies
+\begin{equation}\label{gap}
+ \mu(v)-\Tmin |v|_1\ge c_3>0\qquad(|v|=1)
+\end{equation}
+by the lower bound on each edge and the law of large numbers along rays, with continuity.
+
+We use positive association for decreasing events, and the van den Berg--Kesten inequality for cheap paths certified by disjoint edge sets, as in~\cite{BK} and~\cite[Section~7]{lat}. The latter applies to paths in any specified regions, including repeated requirements. One may first use strict cost thresholds in finite boxes and quantize independent uniform coordinates, then take limits. For a non-strict threshold on a bounded path length use decreasing limits of strict thresholds, or simply round the threshold up when using a bound with slack.
+
+
+\section{Small savings per unit length}\label{fastsec}
+
+We first prove a uniform estimate on the rate function. In this section the paths are in the whole plane. If $v$ is a rational vector with~$|v|=1$, put
+\[
+ I_v(a)=\lim_{k\to\infty}\frac{-1}{kD}
+  \log\PP\big(T(0,kD v)\le kD(\mu(v)-a)\big),
+\]
+where~$D v$ is integral and~$D$ is a positive integer. Here~$a$ denotes a \emph{saving} per unit length. On the common interval~$-\infty<a<c_3/2$, using~\eqref{gap}, the limit is finite, independent of the denominator, convex, continuous and nondecreasing. Indeed a shortest coordinate path realizes the threshold at an exponential price by taking every weight within~$c_3/8$ of~$\Tmin$. Positive association and concatenation give subadditivity of the negative logarithm, so the limit is the infimum. Concatenation also gives convexity at rational proportions, which extends by local boundedness. The limit vanishes for~$a<0$ by~\eqref{ordinary}, hence at zero. Also
+\begin{equation}\label{quadrate}
+ I_v(a)\ge c_4 a^2\qquad (0\le a\le c_3/4)
+\end{equation}
+by the lower tail in~\eqref{ordinary}.
+
+\begin{prop}\label{rates}
+There is a finite~$A$ such that, for all sufficiently small~$d_0>0$ and all such~$v$,
+\begin{equation}\label{smallrate}
+ 0\le I_v(t)-I_v(s)\le d_0(t-s)
+ \qquad(0\le s\le t\le \exp(-d_0^{-A})).
+\end{equation}
+\end{prop}
+
+The quantitative assertion is weak. Its purpose is to allow a later change of the parameter~$d_0$ when an exceptional event occurs. We give the geometric counting detail behind it.
+
+\begin{lemma}\label{covers}
+Fix~$C_0<\infty$. Let~$0<\eta<1/10$ and~$\log n\ge C\eta^{-2}$. There is a deterministic collection of edge sets, grouped by the scales~$s=n2^{-j}$ in~$[n^{1/10},n^{1/5}]$, satisfying both conditions below.
+\begin{enumerate}
+\item Every lattice path of at most~$C_0 n$ steps starting at zero is contained in some member.
+\item At a fixed scale~$s$ there are at most~$\exp(C(n/s)\log(C/\eta))$ members and each contains at most~$C n\eta s$ edges.
+\end{enumerate}
+The constants may depend on~$C_0$.
+\end{lemma}
+
+\begin{proof}
+Parametrize the path at constant speed by~$X:[0,n]\to\R^2$, using linear interpolation. On every dyadic subinterval~$H$ of~$[0,n]$ let~$e_H$ be the maximal distance from this interpolant to its chord at the same parameter, divided by~$|H|$. Use~$\delta_H$ for the analogous quantity at the midpoint. The increments of successive dyadic chord velocities on halves of~$H$ have magnitude~$2\delta_H$. Orthogonality in the two coordinates and the Lipschitz bound give
+\[
+ \sum_{j\ge0}2^{-j}\sum_{H\text{ at level }j}\delta_H^2\le C .
+\]
+Expanding by successive linear interpolations,
+\[
+ e_H\le\sum_{k\ge0}2^{-k}
+    \max_{H'\subseteq H,\ |H'|=2^{-k}|H|}\delta_{H'} .
+\]
+By Cauchy--Schwarz the square is bounded by the sum of~$C2^{-3k/2}\delta_{H'}^2$ over these~$k,H'$. Averaging on level~$j$ costs a factor~$2^k$ in passing to the average on level~$j+k$. Thus the displayed square sum for~$\delta_H$ holds for~$e_H$ as well. There is a level in the stated range with average~$e_H\le\eta$, since there are at least~$c_1\log n$ levels.
+
+At this level record the endpoint positions on a grid of mesh~$\eta s$ by nearest point rounding, starting at zero. Each new position has at most~$C\eta^{-2}$ choices. Record also~$k_H=\lceil e_H/\eta\rceil$. Their sum is at most~$2n/s$, so these nonnegative integers have at most~$\exp(C n/s)$ possible lists. Use all edges meeting the neighborhoods of radii~$(k_H+3)\eta s$ of the quantized chords. These include the path. Since~$e_H\le 2C_0$ and~$\eta s\ge1$, the number of edges per chord is at most~$C (1+k_H)\eta s^2$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{rates}]
+Let~$d>0$ be small, set~$\eta=d^4$, and use
+\[
+ n=\lceil\exp(d^{-10})\rceil,\qquad z=\text{a closest lattice point to }nv .
+\]
+With probability at least~$1/2$ a selected minimizing path from~$0$ to~$z$ has length at most~$C_0n$, has at least~$c_2 n$ edges of weight at least~$v_*$, and costs at most~$\mu(z)+n^{3/5}$, by~\eqref{ordinary} and~\eqref{strict}. Take~$C_0$ large enough and the path self-avoiding. Assign the path a covering set from Lemma~\ref{covers}. Some scale carries probability at least~$c_1/\log n$. At that scale some fixed member carries probability at least
+\[
+ \exp\big(-C(n/s)\log(C/d)\big).
+\]
+On that fixed member independently at each edge, with probability~$\alpha=d/(\eta s)$, replace the weight by the minimum of itself and an independent fresh weight. Given the old configuration on the stated event, with conditional probability at least~$1/2$ the selected path saves at least~$c_5\alpha n$, by independent trials on its heavy edges with fresh weights at most~$(v_*+\Tmin)/2$. Here~$\alpha n\gg n^{3/5}$. Write~$H=c_5\alpha n/2$.
+
+The new single-edge density relative to~$\nu$ is~$1+\alpha(f-1)$ with~$0\le f\le2$, $\int f\,\diff\nu=1$, including for atomic laws. Thus the second moment of the full density is at most~$\exp(C n\eta s\alpha^2)$. Cauchy--Schwarz gives in the ordinary field
+\begin{align}
+ \PP(T(0,z)\le\mu(z)-H)
+ &\ge\exp\big(-C(n/s)\log(C/d)-C n\eta s\alpha^2\big)
+ \ge \exp(-C d H).
+ \label{onecheap}
+\end{align}
+All constants are independent of~$v,d$.
+
+Concatenate~$k$ translates of this event with~$k$ a multiple of~$D$. Correct the displacement by one further step of vector~$k(nv-z)$, with cost at most~$C k$ with probability tending to one by~\eqref{ordinary}. Positive association and~$|\mu(z)-n\mu(v)|\le C$ give
+\[
+ I_v(H/(2n))\le C d\, H/(2n).
+\]
+The right endpoint~$a_0=H/(2n)$ tends to zero and satisfies~$a_0\ge \exp(-d^{-11})$. On~$[0,a_0/2]$ convexity bounds every secant slope by~$2C d$. Take~$d$ a sufficiently small fixed multiple of~$d_0$ and increase~$A$. This proves~\eqref{smallrate}.
+\end{proof}
+
+\section{One fast crossing and two disjoint crossings}\label{crossings}
+
+For an integer vector~$z$ with~$|z|=\ell$, put~$v=z/\ell$. For~$h\ge1$ define the tube
+\[
+ \cR(z,h)=\{w\in\Z^2:\ \operatorname{dist}_\infty(w,[0,z])\le h\}.
+\]
+We give a finite-size lower bound with confinement, with quantitative parameters. In the following proof, the rate~$I_v$ refers to the unrestricted distance.
+
+\begin{lemma}\label{finitelower}
+For~$0<\delta<1/10$, $0<a<c_3/4$, $h\ge C\delta^{-C}$ and~$\ell\ge h$, with probability at least~$\exp(-\ell(I_v(a)+\delta))$ there is a path in~$\cR(z,h)$ from zero to~$z$ of cost at most
+\[
+ \mu(z)-a\ell+\delta\ell .
+\]
+This holds whenever~$I_v(a)$ is less than a fixed positive constant.
+\end{lemma}
+
+\begin{proof}
+Take~$m=\lceil C_1\delta^{-3}\rceil$ with~$C_1$ large. Let~$n=k\ell$ with~$k$ arbitrarily large. By the definition of~$I_v$, the event of cost at most~$n(\mu(v)-a)$ from zero to~$nv$ has probability at least~$\exp(-n(I_v(a)+\delta/10))$ for large~$k$. We can require a self-avoiding witnessing path of length at most~$C_0 n$, at cost of at most a factor two in probability. Indeed Kesten's bound excludes longer such paths with exponentially small probability of larger rate, taking~$C_0$ large.
+
+Cut this path successively at first distance~$m$ from the previous cut, allowing a shorter last piece. There are at most~$C_0 n/m+1$ pieces. For each piece record its displacement~$u$ and its cost rounded up to an integer~$t$. There are at most~$\exp(C (n/m)\log(2m))$ lists for~$n$ large. There are at most~$(2m+1)^2$ possible displacements per piece, and the sum of the recorded costs is at most~$n(\mu(v)-a)+C_0n/m+1$, so ordinary composition counting gives the bound. Let
+\[
+ r(u,t)=-\log\PP\big(\text{a path from zero to }u\text{ in }[-m,m]^2
+                      \text{ of cost at most }t\big).
+\]
+For a given list the cuts have specified positions. All the indicated events must have disjoint witnesses. By the disjoint occurrence inequality and the count, some list satisfies
+\[
+ \sum u=nv,\qquad
+ \sum t\le n(\mu(v)-a+\delta/4),\qquad
+ \sum r(u,t)\le n(I_v(a)+\delta/3).
+\]
+We used~$C\log(2m)/m\le\delta/10$ and large~$k$.
+
+Apply the convex hull theorem of Carathéodory to the average of these vectors~$(u,t,r(u,t))\in\R^4$. After multiplying by the number of pieces divided by~$n$, we have at most five triples~$(u_i,t_i,r_i)$ and nonnegative numbers~$\lambda_i$ satisfying
+\[
+ \sum\lambda_i\le C/m,\quad \sum\lambda_i u_i=v,\quad
+ \sum\lambda_i t_i\le\mu(v)-a+\delta/4,\quad
+ \sum\lambda_i r_i\le I_v(a)+\delta/3.
+\]
+At parameter values~$s=0,m,2m,\ldots$ up to~$\ell$, including~$\ell$ as the final value, require a cumulative number~$\lfloor s\lambda_i\rfloor$ of occurrences of piece~$i$. Concatenate the new pieces between parameter values in a fixed order. The endpoint at~$s$ differs from~$sv$ by at most~$5m$, and each batch has bounded size. All piece boxes stay within~$C m$ of~$[0,z]$. Finish by a prescribed path with at most~$10m$ edges to~$z$, requiring that all its weights be below a fixed finite constant of positive lower-tail probability. Its cost and its negative log probability are at most~$C m$. All piece events use deterministically translated boxes and are decreasing in the weights. By positive association their intersection, including the final correction, has negative log probability at most~$\ell(I_v(a)+\delta/3)+C m$. The total cost is at most~$\ell(\mu(v)-a+\delta/4)+C m$. Since~$h\ge C\delta^{-C}$ we have~$C m\le\delta h/2$ and the paths are in the required tube. Loops can be removed.
+\end{proof}
+
+\begin{prop}\label{onevstwo}
+Fix any large number~$M$. For a fixed sufficiently large~$P$, take
+\begin{equation}\label{lengths}
+ 0<b\ll1,\qquad L=\exp(b^{-P}),\qquad
+ h\ge L^{C_1},\qquad \ell=\lceil L h\rceil .
+\end{equation}
+Here~$P,C_1$ can be chosen independently of~$M$, and the smallness threshold for~$b$ can depend on~$M$. For each~$z$ of length~$\ell$ there is a saving~$S=S(z,b,h)$ with
+\[
+  2M h\le S\le \mu(z)/2
+\]
+having both of the following properties.
+\begin{enumerate}
+\item With probability at least~$e^{-1.1b h}$ there is a path from~$0$ to~$z$ within~$\cR(z,h)$ of cost at most~$\mu(z)-S+h$.
+\item With probability at most~$e^{-1.7b h}$ there are two edge-disjoint paths, each between some~$u,w\in\cR(z,h)$ and of cost at most~$\mu(w-u)-S+M h$. The endpoints of the two paths may differ, and the paths may leave the tube.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+Choose~$d_0=b/(100(M+C_2))$ with~$C_2$ a sufficiently large absolute constant depending on the norm. By~\eqref{quadrate},~\eqref{smallrate} and continuity there exists~$a\in(0,\exp(-d_0^{-A}))$ with
+\[
+ I_v(a)=b h/\ell,\qquad v=z/\ell.
+\]
+Indeed take~$P>A+1$, so the rate at the far endpoint exceeds the target. Then~$S=a\ell\ge b h/d_0$ by~\eqref{smallrate}, while~$a=o(1)$ as~$b\to0$. Lemma~\ref{finitelower} with~$\delta=b/(100 L)$ implies the first assertion for sufficiently large~$C_1$.
+
+For the second, order the endpoints~$u,w$ by their nearest points along the chord. With~$q=w-u$,
+\[
+ \mu(q)+\mu(z-q)\le\mu(z)+C_2 h
+\]
+by homogeneity and the triangle inequality. If~$p_{u,w}$ is the probability of the indicated cheap path between them, then
+\[
+ p_{u,w}\le\exp\!\left(-\ell I_v\big((S-(M+C_2)h)/\ell\big)\right)
+           \le e^{-0.98b h}.
+\]
+For the first inequality concatenate~$k$ translates of the event (with endpoints ordered as above) with an ordinary connection of displacement~$k(z-q)$ and cost at most~$k\mu(z-q)+k\epsilon$. The latter probability tends to one as~$k\to\infty$. Use positive association, then continuity as~$\epsilon\downarrow0$. The second inequality follows by~\eqref{smallrate}. Now use disjoint occurrence and a union bound over the at most~$C\ell^8$ choices of endpoints. Under~\eqref{lengths} this gives the claimed bound.
+\end{proof}
+
+\section{Regular squares and fresh fillings}\label{reg}
+
+Define a coarse test at any~$p$ and large dyadic radius~$r$. Require for~$u,w\in B(p,r)\cap\Sigma_N$ that
+\begin{equation}\label{coarse}
+ d(u,w)\ge\mu(w-u)-\epsilon_* r,\qquad d(u,w)\le C r .
+\end{equation}
+Here~$\epsilon_*>0$ is fixed sufficiently small depending only on the norm and~$\kappa$. We can use a certificate depending only on edges internal to~$B(p,C_*r)$ with failure probability at most~$C e^{-c_1 r}$. For the upper bound use prescribed paths of at most~$4r+2$ edges, through an interior column if needed. For the lower bound apply~\eqref{ordinary} to all pairs, testing on paths inside the enlarged square. Also exclude paths from the smaller square to the boundary of the enlarged one costing less than~$C' r$ with~$C'$ larger than all the norm values divided by~$r$. This uses Kesten's bound with large~$C_*$ and removing loops. Call~$p$ regular above~$r$ if the certificates hold at all dyadic radii at least~$r$. In particular the lower test loses at most~$2\epsilon_* s$ at arbitrary radii~$s\ge r$.
+
+Now use~\eqref{lengths} and~$N\ge10\ell$. For~$x$ in the strip let
+\[
+ B_x=B(x,K\ell)\cap\Sigma_N
+\]
+where the large integer~$K$ is fixed below. The edges internal to this set are the ones that can be replaced. We use two local certificates for this square.
+\begin{itemize}
+\item $\mathcal U_x$ guarantees for every pair~$u,w$ in~$B_x$ a path inside~$B_x$ in the strip with cost at most~$\mu(w-u)+C_K h$. Use this event itself, which is decreasing in the weights.
+\item $\mathcal D_x$ guarantees cost at least~$\mu(w-u)-h$ for paths in the strip between all such pairs. Test this for paths in~$B(x,K'\ell)$ and exclude paths from~$B_x$ to the boundary of that square of cost below~$C'_K\ell$, as for~\eqref{coarse}. Use~$K'$ large enough in terms of~$K$. For a specified subset~$A$ of the edges internal to~$B_x$, let~$\mathcal D_x^{\setminus A}$ be the same tests restricted to paths avoiding these edges. They guarantee the same lower bound for \emph{all} paths avoiding~$A$ and are independent of its weights. In particular~$\mathcal D_x\subseteq\mathcal D_x^{\setminus A}$.
+\end{itemize}
+Each of the first two certificates has failure probability at most
+\begin{equation}\label{rare}
+ C\exp(-c_1 h/L^{C_2}).
+\end{equation}
+For~$\mathcal D_x$ this follows from~\eqref{ordinary}, using~$\ell\le2 L h$. For~$\mathcal U_x$ move endpoints into the rectangle by at most~$3h+3$ in maximum norm to ensure a margin of at least~$h$ on all sides. Its side lengths are at least~$10\ell$ for~$K\ge10$. Join the end offsets by prescribed paths within it of cost~$O(h)$ with exponentially small failure probability. Split the new chord into at most~$C_K L$ steps of length at most~$c_2 h$, rounded to the lattice. Each can be joined in the plane with cost at most its norm plus~$h/L$ by~\eqref{ordinary}, with failure probability of the form~\eqref{rare}, taking~$C_1$ in~\eqref{lengths} sufficiently large. Choose~$c_2$ small and then~$L$ large so these costs are too small to reach the margin, outside a further event exponentially small in~$h$ by Kesten's bound. Rounding costs~$O_K(L)$ in the norm sum. All polynomial factors in~$\ell$ from these estimates can be absorbed in~\eqref{rare}.
+
+Call~$x$ good if~$\mathcal U_x,\mathcal D_x$ hold and the conditional probability of~$\mathcal D_x$ given all weights outside the internal edges of~$B_x$ is at least~$0.99$. This last condition is local, depending only on~$B(x,K'\ell)$. By Markov's inequality,~\eqref{rare} bounds the failure probability up to a constant. For any good~$x$, redraw all weights internal to~$B_x$ independently. Thus in the new field, conditionally on the entire old field,~$\mathcal D_x^{\setminus A}$ has probability at least~$0.99$ and is independent of every event on the redrawn edges in~$A$.
+
+\begin{lemma}\label{find}
+For~$R\ge100\ell$ the probability of a nearest-neighbor path of non-good vertices in~$B(p,2R)$ of diameter at least~$R/2$ is at most
+\begin{equation}\label{avoid}
+ C\exp(-c_1 R/L^{C_3}) .
+\end{equation}
+This event can be tested using only edges internal to~$B(p,C_*R)$, increasing~$C_*$ by a fixed factor.
+\end{lemma}
+
+\begin{proof}
+Tile by disjoint lattice squares of side~$\ell$ and mark a tile if it contains a non-good vertex. The mark probability is bounded by~\eqref{rare} with adjusted constants by a union bound, and marks have fixed finite dependence range in tile units. Such a path gives a simple chain of at least~$c_2 R/\ell$ touching marked tiles. There are~$C(R/\ell)^2$ possible first tiles and at most eight choices at each step. A fixed fraction along a simple chain can be selected at mutual distances beyond the dependence range. Multiplying probabilities for this selection and summing the geometric series gives~\eqref{avoid}, since~$h/L^{C_2}$ is large and~$\ell\le2 L h$.
+\end{proof}
+
+\section{Planarity and replacement of exceptional regions}\label{erase}
+
+Write~$u_i$ for the minimum of family~$i$ alone with the lag omitted. Since~$D,V$ are 1-Lipschitz in~$d$, a contact implies
+\begin{equation}\label{band}
+ |u_1-u_2-c|\le 3h.
+\end{equation}
+In fact each witness gives a route from its preferred family of cost at most~$U+3h$ including the lag, and one can route it via~$p$ with the same bound. At fixed~$N,I$ this gives
+\begin{equation}\label{apriori}
+ J(h)\le C_{N,I}(1+h)^3 .
+\end{equation}
+To see this, from any of the finitely many starts compare to the prescribed horizontal path. Routes within~$3h$ of that start's optimum have terminal vertical displacement at most~$C(N+h+Y)$, where~$Y$ has an exponential tail, by~\eqref{ordinary}, the fixed-path upper tail and~$\Lip F\le\mt-\kappa$. Indeed for displacement~$r\gg N$ the lower bound on the unadjusted cost is~$\mt r-CN-\kappa r/2$ outside events of probability~$C e^{-c_1 r}$. This bounds the unadjusted budget by~$C(N+h+Y)$ as well. The same lower tests for arbitrary displacements from the start place all intermediate vertices within this radius, increasing~$C,Y$ if needed. Sum this area bound over starts and use the band~\eqref{band}. These estimates also ensure existence of all the minima used above. For fixed weights there are just countably many exceptional lags at which the two types tie at some vertex or at the terminal minimum. We may ignore them under the integral.
+
+\begin{lemma}\label{top}
+In a common field and at the same lag, two contacts satisfy
+\begin{equation}\label{planarity}
+ d(p,q)\le |D(p)-D(q)|+10h .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We recall the argument of~\cite[Section~3]{lat} with ordered offers. At each contact take minimizing prefixes to the two strict witnesses and a minimizing terminal tail from the contact. Every vertex of a prefix has the corresponding strict type, since substitution of an opposite-type prefix of no higher cost would contradict strictness. Used starts of the first type lie below those of the second by~\eqref{lip}, or by the singleton ordering. On a prefix for~$p$,
+\[
+ D(z)\le D(p)+2h-d(p,z).
+\]
+On a tail from~$q$, we have~$D(z)\ge D(q)+d(q,z)-h$ by~$D+V\ge U$. If~\eqref{planarity} fails, prefixes and tails belonging to different contacts are therefore disjoint, and prefixes and tails for the same contact can intersect only in its closed~$d$-ball of radius~$2h$. The two balls are disjoint, and each arm misses the other ball by these bounds and~$|D(z)-D(q)|\le d(z,q)$.
+
+Extend all used starts to the left on horizontal segments and join the two starts of each type on a remote vertical line, allowing coincident starts within a type. The two connections are disjoint by ordering. Extend tails similarly to the right and join them there. Truncate each extended arm at first entry from the exterior into its ball. This leaves three disjoint connected sets outside the two balls, each adjacent to both balls and accessible from the outer face. Add an exterior vertex with edges to the three sets. Each ball is finite almost surely by Kesten's bound, and connected by minimizing paths. Contracting the sets and the balls gives a~$K_{3,3}$ minor of a finite planar graph, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{eraselemma}
+Let~$r\ge h$ be large and dyadic. Let~$\mathcal E_p$ depend only on weights internal to~$B(p,C_*r)$, be independent of the lag in its definition and have probability at most~$\epsilon$. Then
+\begin{equation}\label{erasebd}
+ \int_\R\sum_p\PP(E_p(h,c),\ p\text{ regular above }2r,\ \mathcal E_p)\,\diff c
+ \le C\epsilon\big(r^3+J(Cr)\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This is the replacement argument of~\cite[Section~4]{lat} and~\cite[Section~2]{pen} with the coarse tests. Within distance~$C_4 r$ of either endpoint of the starting interval (or either singleton start), count directly by~\eqref{band}, at total cost~$C\epsilon r^3$. Choose~$C_4$ large at the end. At other centers fix~$c$ and the exterior of~$B(p,C_*r)$. If an old filling realizes the regular contact, a fresh filling realizes~$E_p(Cr,c)$ with probability at least~$1/2$, as we now show.
+
+In the fresh field require all pairs of strip vertices of the square to be joined within it at cost at most~$C_5 r$, an event of at least the stated probability by prescribed paths. There is an interior column next to any face in the square. In the old field~\eqref{coarse} at a larger dyadic radius gives the same cost bound, allowing paths to leave the square. In either direction replace the portion between first and last visits to the square. This changes every distance by at most~$C_5 r$, and gives the same bound for~$D,V,U$. In particular the route condition at~$p$ holds in the fresh field with allowance~$Cr$.
+
+The old witnesses are within ordinary distance~$C_6r$ of~$p$ by~\eqref{coarse} at all larger scales. The time of first arrival to the square in either field is at least~$D(p)-C_5r$ with~$D$ old. If both old strict prefixes start at distance greater than~$B r$ from~$p$, stop each at distance~$B r/2$ up to rounding. By~\eqref{coarse} and~$D(\text{witness})\le D(p)+h$, both stops have arrival time strictly less than~$D(p)-C_5r$ when~$B$ is a sufficiently large fixed constant. They retain their strict types and are within fresh passage time~$Cr$ of~$p$ by the old upper tests and the replacement. This covers the singleton case for~$C_4>B$.
+
+Otherwise~$p$ is within~$Br$ of the starting face and its height is within~$Br$ of~$I$. Write~$G=\min(G_1,G_2+c)$ and take~$i_*$ nearest to~$p_2$ in~$I$. Then~$D(p)\le G(i_*)+C_B r$. Both used starts for the witnesses are within~$C'_B r$ of~$p$. Indeed a start~$i$ pays at least~$G(i_*)-(\mt-\kappa)|i-i_*|$ and has distance to the witness at least
+\[
+  \mt|i-i_*|-C_B r-2\epsilon_*|i-i_*|
+\]
+by~\eqref{coarse} at the dyadic radius covering it and the witness. Here and below take~$\epsilon_*<\kappa/20$, also sufficiently small relative to~$\min_{|v|=1}\mu(v)$. This proves the claim and places the change of preference for the two offers within~$C''_B r$ of~$i_*$.
+
+Consider~$i_\pm=i_*\pm\lceil B' r\rceil$ with~$B'$ much larger than~$C''_B$, and~$C_4$ sufficiently large that these are in~$I$. The fresh strict type at~$s_{i_-}$ must be the first. Otherwise a winning or tying second offer must start at some~$i$ where it is at least as good as the first, so~$l=|i-i_-|\ge B'r/2$. By the old lower test and replacement its fresh distance to~$s_{i_-}$ is at least
+\[
+  \mt l-8\epsilon_* l-C_5r>(\mt-\kappa)l
+\]
+for large~$B'$, exceeding the possible decrease of~$G$. The upper index gives a strict second type in the same way. The fresh distance of both to~$p$ is at most~$Cr$ by the old upper tests and replacement. This proves the fresh contact in all cases.
+
+Conditionally on the exterior the left probability in~\eqref{erasebd} is at most~$\epsilon$, and when positive it is at most~$2\epsilon$ times the conditional probability of~$E_p(Cr,c)$ by what we just proved. Sum and integrate.
+\end{proof}
+
+\section{Making a given contact one of the last}\label{activate}
+
+Use~\eqref{lengths} and let~$R$ be a large dyadic radius with~$R/\ell$ sufficiently large. Suppose in the old field that
+\begin{equation}\label{old}
+ E_p(h,c)\text{ holds},\quad p\text{ is regular above }R,\quad N-p_1\ge4R,
+ \quad\text{and the event of Lemma~\ref{find} fails}.
+\end{equation}
+Choose a minimizing tail from~$p$ to the terminal face for~$V(p)$. Before it first reaches radius~$2R$ from~$p$ it has a good vertex~$x$ of radius between~$R$ and~$2R$. Indeed consider the portion from its last visit to radius~$R$ before then. Let~$y$ be the first subsequent vertex at distance~$\ell$ from~$x$ and put~$z=y-x$. Translate the chord~$[x,y]$ horizontally by an integer of absolute value at most~$2h+3$ so that the translate of~$\cR(z,h)$ stays strictly inside the strip. This is possible since~$N\ge4R$. Denote the translated endpoints by~$\bar x,\bar y$, the translated tube by~$\mathcal H$, and its internal edges by~$A$. They are contained in~$B_x$. In this section redraw the weights internal to~$B_x$, with primes denoting the new field. Let~$S$ be as in Proposition~\ref{onevstwo}. We choose~$K$ and then~$M$ sufficiently large, independently of~$b,h,R$.
+
+\begin{lemma}\label{activation}
+Given the old field in~\eqref{old}, with probability at least~$e^{-1.2b h}$ the following hold in the new field.
+\begin{enumerate}
+\item All distances differ from their old values by at most~$C\ell$. We have~$D'(p)=D(p)$ and both strict witnesses at~$p$ remain within new distance~$h$ with the same strict types.
+\item With a fixed~$C_7$,
+\begin{equation}\label{gained}
+ D'(p)+V'(p)\le U-S+C_7 h .
+\end{equation}
+\item If two strict minimizing prefixes of opposite types can each be continued from its witness vertex to give a route of adjusted cost at most
+\begin{equation}\label{threshold}
+ U-S+(C_7+5)h ,
+\end{equation}
+then at least one of the two witness vertices has arrival time at most~$D'(p)+C_8 R$.
+\end{enumerate}
+All the costs in the last assertion include the offers, lag and terminal costs.
+\end{lemma}
+
+\begin{proof}
+Require the first crossing of Proposition~\ref{onevstwo} on~$A$ and the new events~$\mathcal U_x$ and~$\mathcal D_x^{\setminus A}$. The first two are decreasing, so their intersection costs at most a factor~$1/0.99$ in probability relative to the crossing alone, by positive association and~\eqref{rare}. The last event is independent of the crossing and conditionally has probability at least~$0.99$ by goodness. Thus the intersection of all three has probability at least~$0.98e^{-1.1b h}$. Exclude also the event that there are two disjoint crossings as in the second assertion of Proposition~\ref{onevstwo}, \emph{with both paths entirely in~$B_x$}. Its conditional probability is at most~$e^{-1.7b h}$, since these weights have been fully redrawn. This leaves at least the probability asserted.
+
+The old and new upper tests give the first distance estimate by replacement between first and last visits to~$B_x$. It applies to~$U,D,V$ as well. If the cost on the old tail between~$p$ and~$x$ is~$l_0$, then
+\[
+ D(x)\ge U-V(x)\ge D(p)+l_0-h\ge D(p)+c_1 R
+\]
+by~\eqref{coarse}. Every vertex of~$B_x$ therefore has old arrival at least~$D(p)+c_2 R$ by~$\mathcal U_x$ and~$R\gg\ell$. Up to a first visit the field is unchanged. Hence the arrivals and strict types at~$p$ and its witnesses are preserved, as are connecting paths to them of cost at most~$h$. This proves the first assertion.
+
+On the old tail let~$u$ be its first vertex in~$B_x$ and~$w$ its last. The portion from~$u$ to~$w$ costs at least
+\[
+ \mu(x-u)+\mu(z)+\mu(w-y)-3h
+\]
+by~$\mathcal D_x$ applied to the three subpaths, regardless of exits and returns. In the new field use~$\mathcal U_x$ for~$u$ to~$\bar x$ and~$\bar y$ to~$w$, and use the fast crossing between~$\bar x,\bar y$. This saves at least~$S-C_K h$ including the translation errors and gives~\eqref{gained} with a constant depending on~$K$.
+
+Consider now any new route satisfying~\eqref{threshold}. On a subpath avoiding~$A$ we can go back to the old field with an increase of at most~$(C_K+1)h$. Indeed between first and last visits to~$B_x$ the new lower test~$\mathcal D_x^{\setminus A}$ and the old upper test~$\mathcal U_x$ give exactly this comparison. The increase is zero if there is no visit. Thus the route must hit~$\mathcal H$ for large~$M$, since otherwise its old cost would be less than~$U$. Let~$v_1,v_2$ be its first and last visits to~$\mathcal H$. Apply the comparison on the portions before and after those visits. Join~$v_1,v_2$ in the old field at cost at most~$\mu(v_2-v_1)+C_K h$. Since the resulting old route costs at least~$U$, the new middle portion has cost at most
+\begin{equation}\label{middle}
+ \mu(v_2-v_1)-S+(C_7+7+3C_K)h\le\mu(v_2-v_1)-S+M h .
+\end{equation}
+Take~$M$ larger than the fixed constant on the left. This cost is at most~$C_9\ell$ with~$C_9$ depending only on the norm, since~$S\ge2M h$ and the tube has diameter at most~$2\ell$. The middle stays in~$B_x$. Otherwise between a last tube visit before an exit and the corresponding vertex on the square boundary it would avoid~$A$ and cost at least~$(K-3)\ell\min_{|v|=1}\mu(v)-h$ by~$\mathcal D_x^{\setminus A}$. Choose~$K$ large enough to rule this out before fixing~$C_K,C_7,M$.
+
+For any visit to~$\mathcal H$ on such a route the time~$t$ including the starting offer satisfies, at its vertex~$v$,
+\[
+ t\le U-V'(v)\le U-V(p)+C R\le D'(p)+C R .
+\]
+This follows from~\eqref{threshold}, the uniform distance comparison, and the old upper test~\eqref{coarse} about~$p$. If both prefixes in the last assertion ended later than this time bound, every tube visit of both routes would be on their respective prefixes by nonnegativity. The prefixes are disjoint by strict types. We would have two disjoint paths satisfying~\eqref{middle} within~$B_x$, an event that was excluded. This proves the last assertion.
+\end{proof}
+
+\section{Counting and iteration}
+
+For each integer~$m\ge h$ let
+\[
+ \cA_m=\{q:\ D(q)+V(q)\le U+m,\ 
+     \text{both strict types within passage time }h\text{ of }q\}.
+\]
+In particular~$\cA_m$ consists of contacts at allowance~$m$. A vertex~$p$ is marked at~$m,R$ if
+\begin{equation}\label{marked}
+ p\in\cA_m,\qquad
+ \max_{q\in\cA_m} D(q)\le D(p)+C_{10}R,\qquad
+ \{q:d(p,q)\le C_{11}R\}\subseteq B(p,C_{12}R).
+\end{equation}
+All sets here are finite almost surely by the argument for~\eqref{apriori}. We will only use~$h\le m\le C_{13}\ell$. First choose~$C_{10},C_{13}$ below, then~$C_{11}>C_{10}+10C_{13}$, and finally~$C_{12}$ sufficiently large.
+
+On the event in Lemma~\ref{activation}, take
+\[
+ m=\lfloor U-S+(C_7+2)h-U'\rfloor .
+\]
+Then~$h\le m\le C_{13}\ell$ by~\eqref{gained} and the distance comparison. In the new field~$p\in\cA'_m$. For any~$q\in\cA'_m$ its witnesses give two routes as in~\eqref{threshold}, since each costs at most~$U'+m+2h$. By the lemma~$D'(q)\le D'(p)+C_8 R+h$. Also~$d'(p,q)\ge d(p,q)-C\ell$ and the old lower tests bound the ordinary radius of the new ball in~\eqref{marked} by~$C_{12}R$. Thus~$p$ is marked in the new field for one such~$m$.
+
+For a fixed field and lag, two vertices marked at the same~$m,R$ have arrivals within~$C_{10}R$. By Lemma~\ref{top} and the last bound in~\eqref{marked} there are at most~$C R^2$ such vertices. Their existence requires a band of lags of length at most~$6m$ by~\eqref{band}. Consequently
+\begin{equation}\label{marktotal}
+ \int_\R\sum_p\sum_{h\le m\le C_{13}\ell}
+    \PP(p\text{ marked at }m,R)\,\diff c\le C R^4 .
+\end{equation}
+For fixed~$p,c$, on~\eqref{old} some~$x\in B(p,2R)$ gives conditional probability at least~$e^{-1.2b h}$ of a mark in the field with~$B_x$ redrawn. Sum over all such~$x$ and take expectations, dropping the old conditions on the right. For each fixed choice of~$x$ the redrawn field has the ordinary law. There is no need to identify the chord in this field. Thus~\eqref{marktotal} bounds the contribution from~\eqref{old} to~$J(h)$ by
+\begin{equation}\label{goodcontrib}
+ C R^6 e^{1.2b h}.
+\end{equation}
+
+The remaining regular centers within~$4R$ of the terminal face contribute at most~$C h R^2$. Indeed~$|V(p)-F(p_2)|\le C R$ there. For the upper bound use the horizontal terminal point and~\eqref{coarse}. For the lower bound use~\eqref{coarse} at larger radii and~$\Lip F\le\mt-\kappa$. Thus at two such contacts~$p,q$ at the same lag
+\[
+ d(p,q)\le |D(p)-D(q)|+10h\le (\mt-\kappa)|p_2-q_2|+C R .
+\]
+The lower test gives~$d(p,q)\ge(\mt-2\epsilon_*)|p_2-q_2|-C R$, so the diameter is at most~$C R$. Count and use~\eqref{band}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take~$h$ sufficiently large. With fixed~$P$ as in Proposition~\ref{onevstwo} and~$0<\theta<1/(2P)$ set
+\begin{equation}\label{choice}
+ b=b(h)=(\log\log h)^{-\theta},\qquad L=\exp(b^{-P}),\qquad
+ e^{b h}\le R<2e^{b h}\quad(R\ \text{dyadic}).
+\end{equation}
+These parameters satisfy all the size conditions, in particular~$h\ge L^{C_1}$ and~$R/\ell\to\infty$.
+
+The contribution from centers failing regularity above~$R$ is bounded by applying Lemma~\ref{eraselemma} at the largest failing dyadic radius~$r\ge R$, almost surely finite. For regular centers farther than~$4R$ from the terminal face with the event of Lemma~\ref{find}, apply Lemma~\ref{eraselemma} at~$R$ with that extra event. It is local and independent of the lag in its definition, even though the path in the application would have been chosen depending on the lag. Together with~\eqref{goodcontrib} and the terminal count this yields, with fixed constants,
+\begin{equation}\label{finalrec}
+ \begin{split}
+ J(h)\le {}& e^{C_{14} b h}
+  +C\exp(-c_1 R/L^{C_3})\big(R^3+J(CR)\big)\\
+ &+C\sum_{r\ge R\ {\rm dyadic}}e^{-c_1 r}\big(r^3+J(Cr)\big).
+ \end{split}
+\end{equation}
+When the far region is empty we simply omit that step.
+
+Take~$D_0>C_{14}+1$ and put~$f(u)=\exp(D_0 b(u)u)$. The essential separation of scales is
+\[
+ b(CR)L^{C_3}\le C(\log h)^{-\theta}
+     \exp\big(C_3(\log\log h)^{P\theta}\big)\longrightarrow0 .
+\]
+Substituting~$f$ for~$J$ on the right, the second term is at most~$C\exp(-c_1 R/(2L^{C_3}))$ for large~$h$. The dyadic sum with~$f$ is exponentially small in~$R$. At fixed~$N,I$ the supremum of~$J(u)/f(u)$ for~$u\ge h_0$ is finite by~\eqref{apriori}. Dividing~\eqref{finalrec} by~$f(h)$ and taking this supremum bounds it by one plus half itself for a fixed sufficiently large~$h_0$, uniformly in all parameters. Monotonicity below~$h_0$ proves~\eqref{subexp}.
+\end{proof}
+
+\section{Consequence for vertical shifts}\label{shift}
+
+Let~$H_p$ be one plus the sum of strip weights on all edges internal to~$B(p,10)$. We have
+\begin{equation}\label{integrable}
+ \int_\R \E\sum_p H_p\one_{E_p(H_p,c)}\,\diff c\le C .
+\end{equation}
+Indeed, for large dyadic~$h$ and~$h/2<H_p\le h$, use allowance~$h$. For centers regular above~$h$ apply Lemma~\ref{eraselemma} at~$h$ with~$\mathcal E_p=\{H_p>h/2\}$ of probability~$C e^{-c_1 h}$ or less. For the other centers sum over the largest failing radius as in~\eqref{finalrec}. These contributions remain summable after multiplication by~$h$ by taking~$\epsilon$ sufficiently small in~\eqref{subexp}. The bounded~$H_p$ range follows directly from that theorem.
+
+\begin{cor}\label{move}
+In the ordered family case of~\eqref{lip}, let~$i,j$ be the endpoints of a self-avoiding minimizing route, and~$W_1$ the event that the first family wins. For each~$\sigma=\pm1$ one can couple a field with the original law to the given one such that, for almost every lag, almost surely,
+\begin{align}
+ U^{\rm new}_{\Z}(c)\le U+\sum_p H_p\one_{E_p(H_p,c)}
+  +\one_{W_1}\big(G_1(i+\sigma)-G_1(i)+F(j+\sigma)-F(j)\big).
+ \label{shiftbound}
+\end{align}
+Here the new infimum allows every integer start, and the functions in~\eqref{lip} are given on all integers. The coupling can depend on the lag and sign.
+\end{cor}
+
+\begin{proof}
+Run the exploration of~\cite[Proposition~3.2]{lat} from the given offers. Finalize vertices in increasing order of arrival, reading incident edges still unread when finalizing a vertex. Resolve ties by fixed rules. The first reached endpoint of each edge and its strict type are known before revealing that edge. This is Dijkstra's algorithm with nonnegative weights. It reaches every vertex, since each sublevel of~$D$ is finite, and works also for zero weights. For almost every lag types are strict almost surely.
+
+Send an edge first reached by family one to its translate by~$\sigma e_2$, and one first reached by family two to itself. Discard its weight if that destination is already used, and fill unused destinations independently. This gives a field of the original law. To see it, start instead with independent prospective destination values. When the destination of an edge to be read is available, use its prospective value as the old edge weight. Otherwise use an independent extra value. Each old weight then has the correct law conditionally on the previous exploration, giving the same coupling.
+
+Transfer the minimizing route, translating it if family one won. All its edges have the winning label by optimality and strictness. A missing weight on the transferred path means that the destination was taken by an edge one vertical step away with opposite label. Its weight is at most~$H_p$ for the starting vertex~$p$ of the old edge in path order, and the opposite endpoint label was found within distance~$H_p$ in passage time by a prescribed strip path, even next to a face. Thus~$E_p(H_p,c)$ holds, and each~$p$ is charged at most once. Endpoint costs give the remaining terms.
+\end{proof}
+
+For the two singleton starts and a common linear terminal tilt of slope of absolute value at most~$\mt-\kappa$, the same argument gives the spatial increment estimate of~\cite[Theorem~B]{lat} under~\eqref{use} with no direction assumption. In fact for
+\[
+ Z(i)=\min_j\{d(s_i,z_j)-t(j-i)\},\qquad |t|\le\mt-\kappa,
+\]
+one has~$\E(Z(i)-Z(j))^2\le C|i-j|$. To see this take~$i<j$ and move~$i$ up by one, the change in starting offer canceling the change in terminal cost. Integration of the expected difference of minima over~$[-M,M]$ tends as~$M\to\infty$ to half the expected difference
+\[
+ (Z(i)-Z(j))^2-(Z(i+1)-Z(j))^2 .
+\]
+Indeed~$\int_{-M}^M\min(f,g+c)\,\diff c=2Mf-(M+f-g)^2/2$ for~$|f-g|\le M$, with error bounded by~$(|f-g|-M)_+^2/2$ otherwise. Use stationarity and the moments from the argument for~\eqref{apriori}. Now apply~\eqref{integrable} and telescope.
+
+\begin{cor}\label{oblique}
+Theorem~\ref{main}, \eqref{integrable} and Corollary~\ref{move} remain valid in lattice coordinates~$(l,j)$ in which the unoriented step set is
+\[
+  \pm(1,0),\qquad \pm(1,\sigma),\qquad \sigma\in\{1,-1\}.
+\]
+The two faces are~$l=0,N$, the translation in Corollary~\ref{move} is by one in the~$j$ coordinate with either sign, and~$\mt$ is the norm of the physical vector corresponding to~$(0,1)$.
+\end{cor}
+
+\begin{proof}
+These are unimodular changes of coordinates of the square lattice, with planar straight edges. Use the maximum norm, squares, tubes and coordinates of vertices in the new coordinates. Every step has length one in this norm and changes each coordinate by at most one. For~\eqref{gap} and the shortest path in the rate argument, use physical coordinate sum norm, which is at most three times the new maximum norm. Thus in the rate argument weights within~$c_3/8$ still suffice. Likewise in the prescribed path estimates use the corresponding fixed multiple in the length bounds. Neither the concentration estimates nor strict comparison are changed apart from constants. The interval decompositions, path covers and rate comparisons are in the new coordinates with the same proofs.
+
+For the strip and rectangle arguments a step of~$(0,\pm1)$ can be made in two edges via either adjacent column, staying between the two heights. Thus in any lattice rectangle with at least two columns, all pairs have paths inside of length at most~$|l_1-l_2|+2|j_1-j_2|$, first moving horizontally and then using these steps. This also supplies the short paths in the definition of~$H_p$. No edge lies on the vertical faces, and all edges and interior vertices stay between them on a path stopped at first crossing. The planarity argument uses only the ordered vertices on these faces. Every other estimate uses the preceding bounds or depends only on the edge labels and product law. This proves the assertions.
+\end{proof}
+
+\begin{thebibliography}{10}\raggedright
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Curvature and variance in lattice first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/CurvatureVariance.pdf}{version at \texttt{95ee324}}.
+\bibitem{ADH} A.~Auffinger, M.~Damron and J.~Hanson, \emph{50 years of first-passage percolation}, \href{https://arxiv.org/abs/1511.03262}{arXiv:1511.03262}.
+\bibitem{BK} J.~van den Berg and H.~Kesten, \emph{Inequalities with applications to percolation and reliability}, J. Appl. Probab. \textbf{22} (1985), 556--569.
+\bibitem{vBK} J.~van den Berg and H.~Kesten, \emph{Inequalities for the time constant in first-passage percolation}, Ann. Appl. Probab. \textbf{3} (1993), 56--80.
+\bibitem{Mar} R.~Marchand, \emph{Strict inequalities for the time constant in first passage percolation}, Ann. Appl. Probab. \textbf{12} (2002), 1001--1038.
+\bibitem{lat} \emph{Competition and the fluctuation scale on the square lattice}, companion research draft.
+\bibitem{pen} \emph{Endpoint penalties and fluctuations in planar lattice first-passage percolation}, companion research draft.
+\end{thebibliography}
+\end{document}
