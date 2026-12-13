@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:04 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:06 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 17:04 | `c1396bda0` | CE-VARIATION |
 | 2026-12-13 17:02 | `e576d7ff1` | CK-MOMENT |
 | 2026-12-13 16:56 | `4d2907d8c` | CC-SAVE, CM-ENDS |
 | 2026-12-13 16:55 | `eb4a593a0` | CD-WINFIN |
@@ -483,6 +484,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:04 | 204,810 | 1276 |
 | 2026-12-13 17:01 | 204,810 | 1276 |
 | 2026-12-13 16:59 | 204,810 | 1276 |
 | 2026-12-13 16:57 | 204,810 | 1276 |
@@ -512,7 +514,6 @@
 | 2026-12-13 16:17 | 204,810 | 1276 |
 | 2026-12-13 16:16 | 204,810 | 1276 |
 | 2026-12-13 16:14 | 204,810 | 1276 |
-| 2026-12-13 16:12 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -537,7 +538,7 @@
 | CB-LOCALFIX | B | ✅ proved |
 | CB-LOWER | B | ✅ proved |
 | CB-PAIR | B | ✅ proved |
-| CB-POSVANISH | B | ⏳ in progress |
+| CB-POSVANISH | B | · not started |
 | CB-RECORD | B | ✅ proved |
 | CB-SCALES | B | ✅ proved |
 | CB-SHAPE | B | ✅ proved |
@@ -563,7 +564,7 @@
 | CC-SAME | C | ◐ conditional (finishing packet pending) |
 | CC-SAVE | C | ◐ conditional (finishing packet pending) |
 | CC-SHAPE | C | ◐ conditional (finishing packet pending) |
-| CC-SHRINK | C | · not started |
+| CC-SHRINK | C | ⏳ in progress |
 | CC-SIDE | C | ✅ proved |
 | CC-STRIP | C | ◐ conditional (finishing packet pending) |
 | CC-TWO | C | · not started |
@@ -572,7 +573,7 @@
 | CD-COUPLE | D | ✅ proved |
 | CD-INPUTS | D | ◐ conditional (finishing packet pending) |
 | CD-NATFIN | D | ◐ conditional (finishing packet pending) |
-| CD-NEGFIN | D | · not started |
+| CD-NEGFIN | D | ⏳ in progress |
 | CD-SMALLN | D | ✅ proved |
 | CD-SWAP | D | ◐ conditional (finishing packet pending) |
 | CD-WINFIN | D | ◐ conditional (finishing packet pending) |
@@ -593,7 +594,7 @@
 | CE-ROUGH | E | ◐ conditional (finishing packet pending) |
 | CE-SCALE | E | ◐ conditional (finishing packet pending) |
 | CE-STRIP | E | ◐ conditional (finishing packet pending) |
-| CE-VARIATION | E | · not started |
+| CE-VARIATION | E | ◐ conditional (finishing packet pending) |
 | CF-BOX | F1 | ◐ conditional (finishing packet pending) |
 | CF-COMPARE | F1 | ⏳ in progress |
 | CF-CONTROL | F1 | ◐ conditional (finishing packet pending) |
