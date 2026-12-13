@@ -184,10 +184,10 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | Job | Engine | Account | Running for |
 |---|---|---|---|
 | CK-CYL | Sol medium | codex-2 | 17 min |
-| CK-PROJECT | Sol medium | codex-2 | 21 min |
-| CX-HIT | Sol medium | codex-2 | 25 min |
+| CK-PROJECT | Sol medium | codex-2 | 22 min |
+| CX-HIT | Sol medium | codex-2 | 26 min |
 | CX-RESTORE | Sol medium | codex-2 | 37 min |
-| CX-SPLICE | Sol medium | codex-2 | 6 min |
+| CX-SPLICE | Sol medium | codex-2 | 7 min |
 | CX-TYPA | Sol medium | codex-2 | 11 min |
 
 ### Recent landings
