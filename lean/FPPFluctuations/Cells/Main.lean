@@ -9,6 +9,7 @@ import IsotropicVariance.Paper.Proofs.Localization.LocalSteps
 import IsotropicVariance.Infra.TimeConstant.Mean
 import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Tactic.FinCases
+import FPPFluctuations.Cells.Amp
 
 /-!
 # Exponential moments of cell deviations
@@ -493,5 +494,19 @@ theorem cell_estimate_of_chain (m M : ℝ)
         ∫⁻ ω, ENNReal.ofReal (Real.exp (θ * |X.TRV l ω - l| / A)) ∂X.P ≤ ENNReal.ofReal (C ^ k)) :
     FPPFluctuations.Tube.cell_estimate.{u} m M :=
   lintegral_exp_cellDev_of_chain m M chain
+
+/-- Lemma `cells` (l.195–232) for cells: exponential moments at every parameter `λ`, all ratios `c₁ ≤ s/L ≤ 1`. -/
+theorem lintegral_exp_cellDev_of_trialScale (m M : ℝ) : ∀ B lam c₁ : ℝ, 0 < B → 0 < lam → 0 < c₁ →
+    c₁ ≤ 1 → ∃ C ε₀ L₀ : ℝ, ∀ (X : Setting.{u} 1) (_ : X.IsNormalized) (_ : 0 < m)
+    (_ : ∀ ω x, m ≤ X.ρ ω x ∧ X.ρ ω x ≤ M) (L A : ℝ), L₀ ≤ L → TrialScale X L A → A ≤ ε₀ * L →
+    ∀ s : ℝ, c₁ * L ≤ s → s ≤ L → ∀ t₀ y₀ y₁ ℓ₀ ℓ₁ : ℝ, ℓ₀ ≤ trialW L A s → ℓ₁ ≤ trialW L A s →
+      |y₁ - y₀| ≤ B * s →
+      ∫⁻ ω, ENNReal.ofReal (Real.exp (lam *
+        cellDev X (vseg t₀ y₀ ℓ₀) (vseg (t₀ + s) y₁ ℓ₁) ω / trialQ L A s)) ∂X.P ≤ ENNReal.ofReal C :=
+  lintegral_exp_cellDev_of_chain m M (lintegral_exp_chain_le m M)
+
+/-- The cell estimate in the form consumed by Lemma `tube`. -/
+theorem cell_estimate_holds (m M : ℝ) : FPPFluctuations.Tube.cell_estimate.{u} m M :=
+  cell_estimate_of_chain m M (lintegral_exp_chain_le m M)
 
 end FPPFluctuations.Cells
