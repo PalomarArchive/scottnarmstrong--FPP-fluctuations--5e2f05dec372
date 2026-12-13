@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 07:57 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 07:59 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -70,17 +70,21 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (7)
+### Workers now (11)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| COR-FILL | Sol medium | codex-2 | 3 min |
-| COR-TUBE | Sol medium | codex-2 | 1 min |
-| P-CELLS | Sol medium | codex-2 | 21 min |
-| POW-PATCH | Sol medium | codex-2 | 22 min |
-| REG-FLAT | Sol medium | codex-2 | 14 min |
-| REG-PREDICTABLE | Sol medium | codex-2 | 19 min |
-| SC-EXTEND | Sol medium | codex-2 | 0 min |
+| COR-FILL | Sol medium | codex-2 | 5 min |
+| COR-SAVINGS | Sol medium | codex-2 | 0 min |
+| COR-TUBE | Sol medium | codex-2 | 3 min |
+| INT-COORD-b | Sol medium | codex-2 | 0 min |
+| POW-PATCH | Sol medium | codex-2 | 24 min |
+| REG-FLAT | Sol medium | codex-2 | 16 min |
+| REG-PREDICTABLE | Sol medium | codex-2 | 21 min |
+| SC-EXTEND | Sol medium | codex-2 | 2 min |
+| SC-LARGE-CUT | Sol medium | codex-2 | 1 min |
+| SC-LARGE-UP | Sol medium | codex-2 | 1 min |
+| SC-PEN | Sol medium | codex-2 | 1 min |
 
 ### Recent landings
 
