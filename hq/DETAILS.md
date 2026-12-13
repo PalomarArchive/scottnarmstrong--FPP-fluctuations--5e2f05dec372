@@ -39,7 +39,7 @@
 | G-fresh | Lemma fresh | 670–687 | BOUNDJ-0 (landed), FRESH-a (landed), FRESH-b (landed), FRESH-c (landed) | ✅ proved |
 | G-usable | Lemma usable: P(𝒳_p) ≤ exp(−c(log h)²) | 689–728 | USABLE-s (landed), USABLE-a (landed), USABLE-b (landed), USABLE-c (landed), USABLE-d (landed), ASM-2 (landed) | ✅ proved |
 | G-boundJ | Prop boundJ: J(h) ≤ C h^C under (S) | 730–786 | BOUNDJ-K (landed), BOUNDJ-M (landed), BOUNDJ-W (landed), BOUNDJ-B (landed), BOUNDJ-E (landed), BOUNDJ-C (landed), BOUNDJ-G (landed), BOUNDJ-R (landed), ASM-2 (landed) | ✅ proved |
-| G-flatinc | E(F(a)−F(b))² ≤ C(1+|a−b|); new maxima are records | 792–796 | FINAL-1a (landed), FINAL-1b (planned), ASM-2 (landed) | ⏳ in progress |
+| G-flatinc | E(F(a)−F(b))² ≤ C(1+|a−b|); new maxima are records | 792–796 | FINAL-1a (landed), ASM-2 (landed) | ✅ proved |
 | G-little | Var F(0) = o(Q²) along new maxima; contradiction | 797–806 | FINAL-2 (landed), ASM-1 (landed) | ✅ proved |
 | G-tailup | Tail upgrade to (|T−μs|/(Cs^{1/3}))^{3/2} | 808–812 | FINAL-3 (landed) | ✅ proved |
 | G-final | Abstract main theorem; bridges to white noise and Poisson | 788–813 | FINAL-4a (landed), FINAL-4 (landed), ASM-2 (landed) | ✅ proved |
@@ -224,6 +224,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 06:05 | 48,550 | 330 |
 | 2026-12-13 06:04 | 48,550 | 330 |
 | 2026-12-13 06:04 | 46,641 | 311 |
 | 2026-12-13 06:04 | 47,203 | 317 |
@@ -253,4 +254,3 @@
 | 2026-12-13 05:36 | 46,218 | 309 |
 | 2026-12-13 05:34 | 46,218 | 309 |
 | 2026-12-13 05:32 | 46,218 | 309 |
-| 2026-12-13 05:30 | 46,218 | 309 |
