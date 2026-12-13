@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:08 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:10 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 17:08 | `555fd1229` | CB-TUBE, CC-DETOUR |
 | 2026-12-13 17:07 | `cffb6988b` | CB-POSVANISH |
 | 2026-12-13 17:04 | `c1396bda0` | CE-VARIATION |
 | 2026-12-13 17:02 | `e576d7ff1` | CK-MOMENT |
@@ -485,6 +486,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:08 | 204,810 | 1276 |
 | 2026-12-13 17:06 | 204,810 | 1276 |
 | 2026-12-13 17:04 | 204,810 | 1276 |
 | 2026-12-13 17:01 | 204,810 | 1276 |
@@ -514,7 +516,6 @@
 | 2026-12-13 16:20 | 204,810 | 1276 |
 | 2026-12-13 16:18 | 204,810 | 1276 |
 | 2026-12-13 16:17 | 204,810 | 1276 |
-| 2026-12-13 16:16 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -546,7 +547,7 @@
 | CB-SMOOTH | B | ◐ conditional (finishing packet pending) |
 | CB-TIGHT | B | ✅ proved |
 | CB-TRIM | B | ✅ proved |
-| CB-TUBE | B | · not started |
+| CB-TUBE | B | ◐ conditional (finishing packet pending) |
 | CB-UPPER | B | ◐ conditional (finishing packet pending) |
 | CB-ZERO | B | ✅ proved |
 | CC-ALLC | C | ◐ conditional (finishing packet pending) |
@@ -554,11 +555,11 @@
 | CC-CLIP | C | ◐ conditional (finishing packet pending) |
 | CC-CONE | C | ✅ proved |
 | CC-DEFS | C | ✅ proved |
-| CC-DETOUR | C | · not started |
+| CC-DETOUR | C | ◐ conditional (finishing packet pending) |
 | CC-DUAL | C | ✅ proved |
 | CC-FINAL | C | ◐ conditional (finishing packet pending) |
 | CC-ITER | C | ◐ conditional (finishing packet pending) |
-| CC-LOSS | C | ⏳ in progress |
+| CC-LOSS | C | · not started |
 | CC-OBST | C | · not started |
 | CC-ORIENT | C | ◐ conditional (finishing packet pending) |
 | CC-PIN | C | ◐ conditional (finishing packet pending) |
@@ -660,7 +661,7 @@
 | CM-GLUE | G2a | ✅ proved |
 | CM-GOOD | G2a | · not started |
 | CM-LATE | G2a | · not started |
-| CM-LONG | G2a | ⏳ in progress |
+| CM-LONG | G2a | · not started |
 | CM-MASS | G2a | · not started |
 | CM-OLD | G2a | · not started |
 | CM-PRESC | G2a | ✅ proved |
@@ -710,7 +711,7 @@
 | CX-VECTOR | G2b | · not started |
 | CX-XDEFS | G2b | ◐ conditional (finishing packet pending) |
 | CX-YDEFS | G2b | ◐ conditional (finishing packet pending) |
-| CX-YDEFS2 | G2b | · not started |
+| CX-YDEFS2 | G2b | ⏳ in progress |
 | CX-YMAIN | G2b | · not started |
 | CZ-CHANGE | FOUND | ✅ proved |
 | CZ-COND | FOUND | ✅ proved |
