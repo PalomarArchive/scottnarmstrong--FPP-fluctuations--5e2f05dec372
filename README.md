@@ -4,6 +4,10 @@ This repository holds Lean 4 / Mathlib proofs of fluctuation and curvature estim
 percolation, together with the research papers they formalize. It builds on the
 [FPP-variance](https://github.com/nitromannitol/FPP-variance) library of Armstrong and Bou-Rabee.
 
+> **Session transcript.** All mathematical results here were obtained by Astra 6.3 in one AI research session on
+> December 12–13, 2026. The complete transcript of that session (every message, reasoning summary and tool call) is
+> published in [`transcript/`](transcript/README.md).
+
 ## Main results
 
 **1. Rotation-invariant continuum model: proved in Lean.** A planar random metric is defined by integrating a density that is bounded
@@ -227,7 +231,8 @@ Full node table: [hq/DETAILS.md](hq/DETAILS.md).
 ## How this work was produced
 
 All mathematical results in this repository (the continuum, planar and landscape papers and their supplements) were
-obtained by Astra 6.3 on December 12–13, 2026. The autoformalization in Lean was also done by AI agents (OpenAI Codex
+obtained by Astra 6.3 on December 12–13, 2026; the complete session transcript is in
+[`transcript/`](transcript/README.md). The autoformalization in Lean was also done by AI agents (OpenAI Codex
 and Anthropic Claude models), directed by Scott Armstrong.
 
 ## Author
