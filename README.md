@@ -24,14 +24,14 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 11:16 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 11:17 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
-| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 47 of 72 nodes proved · 6 conditional · 15 landed, audit pending · 2 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 51 of 72 nodes proved · 6 conditional · 11 landed, audit pending · 2 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 47 of 72 nodes proved · 15 landed, audit pending · 6 conditional (finishing packet pending) · 2 in progress · 2 not started · 156,967 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 51 of 72 nodes proved · 11 landed, audit pending · 6 conditional (finishing packet pending) · 2 in progress · 2 not started · 156,967 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -64,9 +64,9 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 |---|---|---|---|
 | A-L2D | 1. the shape is C^{1,1/2+ε}: μ restricted to the unit circle | regularity.tex Thm main (1.4) | frozen, proof pending (`by sorry`) |
 | A-L1D | 2–3. c\|z\|^{1/4+ε} ≤ sd T(0,z) ≤ C\|z\|^{1/2−ε} | regularity.tex Thm main (1.3) | frozen, proof pending (`by sorry`) |
-| A-L3D | 4. sd T ≍ R(n,t) from the second differences, tail P(\|T−ng\| > Cx²R) ≤ e^{−x}, negative deviations | intrinsic.tex Thm main | frozen, proof pending (`by sorry`) |
-| A-L4aD | 4. d_t(u) ≍ u^p ⇒ sd T ≍ n^{(p−1)/(2p−1)} (p = 2: n^{1/3}) | intrinsic.tex Cor power | frozen, proof pending (`by sorry`) |
-| A-L4bD | 4. converse: sd T ≤ Cn^{1/3} ⇒ d_t(u) ≥ cu² | intrinsic.tex Cor power | frozen, proof pending (`by sorry`) |
+| A-L3D | 4. sd T ≍ R(n,t) from the second differences, tail P(\|T−ng\| > Cx²R) ≤ e^{−x}, negative deviations | intrinsic.tex Thm main | **sealed** ✅ |
+| A-L4aD | 4. d_t(u) ≍ u^p ⇒ sd T ≍ n^{(p−1)/(2p−1)} (p = 2: n^{1/3}) | intrinsic.tex Cor power | **sealed** ✅ |
+| A-L4bD | 4. converse: sd T ≤ Cn^{1/3} ⇒ d_t(u) ≥ cu² | intrinsic.tex Cor power | **sealed** ✅ |
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
@@ -74,14 +74,15 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| P-CENTRAL | Sol medium | codex-2 | 12 min |
-| REG-CANCEL-fin | Sol medium | codex-2 | 0 min |
-| REG-COLLISION | Sol medium | codex-2 | 0 min |
+| P-CENTRAL | Sol medium | codex-2 | 14 min |
+| REG-CANCEL-fin | Sol medium | codex-2 | 2 min |
+| REG-COLLISION | Sol medium | codex-2 | 1 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 11:17 | SEAL-LAT1 | bodies by exact FPPLattice.Provider.&lt;export&gt; binders (providers unconditional since FINW-02, main b9d4671); manifest DRAFT_SORRY -&gt; SEALED |
 | 11:15 | REG-CANCEL | Packet REG-CANCEL (REG-7 localization and cancellation) (0 theorems) |
 | 11:14 | FINW-02 | the deferred deliverables of 25 conditional packets, in order) (34 theorems) |
 | 11:03 | P-BAL-b | Packet P-BAL-b (deterministic convex limiting cost) (1 theorems) |
@@ -89,7 +90,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 11:01 | INT-PIN-GAIN | Packet INT-PIN-GAIN (0 theorems) |
 | 10:58 | FINW-01 | the deferred deliverables of 47 conditional packets, in order) (75 theorems) |
 | 10:51 | INT-PIN-SWITCH | Packet INT-PIN-SWITCH (0 theorems) |
-| 10:50 | REG-HISTORY | Packet REG-HISTORY (REG-6) (1 theorems) |
 
 ### Audits
 
@@ -107,10 +107,10 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 ![Lean lines](hq/lines.svg)
 
 ```text
-DRAFT_ANCHORS: 7 (EvariancePassageTimeRpowBoundsOfAtomLtHalf, IsC1HolderOnCircleTimeConstantOfAtomLtHalf, PassageTimeScaleRBoundsOfAtomLtHalf, EvariancePassageTimeAsympOfSecondDiffOfAtomLtHalf, SecondDiffGeOfEvarianceLeOfAtomLtHalf, MeasureAbsPassageTimeSubGtLeOfBoundsOfAtomLtHalf, PassageTimeOneThirdOfCurvatureBoundsOfAtomLtHalf)
+DRAFT_ANCHORS: 4 (EvariancePassageTimeRpowBoundsOfAtomLtHalf, IsC1HolderOnCircleTimeConstantOfAtomLtHalf, MeasureAbsPassageTimeSubGtLeOfBoundsOfAtomLtHalf, PassageTimeOneThirdOfCurvatureBoundsOfAtomLtHalf)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0 (enforced by the landing guard)
-SEALED: 13
+SEALED: 16
 ```
 
 Full node table: [hq/DETAILS.md](hq/DETAILS.md).
