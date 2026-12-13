@@ -1,0 +1,48 @@
+module
+
+public import FPPFluctuations.Lattice.CorCount
+import FPPFluctuations.Lattice.CorActivate.SharedWitness
+
+/-! The contact-mass recurrence using the shared witnesses for activation and the bad-chain tail. -/
+
+public section
+
+open MeasureTheory Set Filter
+open scoped NNReal ENNReal Topology
+
+namespace FPPLattice
+
+open CurvatureVariance
+
+theorem corContactMass_le_recurrence_of_rate_witness
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (κ : ℝ) (hκ : 0 < κ) :
+    ∃ aMax C c D M : ℝ, 0 < aMax ∧ 2 ≤ C ∧ 0 < c ∧ 1 ≤ D ∧ 1 ≤ M ∧
+      ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
+      ∀ (S T : Finset ℤ) (G H f : ℤ → ℝ),
+        corOrderedOffers S T G H (corVertical μ k - κ) →
+        (∀ x y : ℤ, |f x - f y| ≤ (corVertical μ k - κ) * |(x : ℝ) - y|) →
+        ∀ (b L h : ℝ) (j : ℕ), 0 < b → b ≤ 1 → 2 ≤ L → C * (L / b) ^ D ≤ h →
+          let R : ℕ := 2 ^ j
+          let ℓ := ⌈L * h⌉₊
+          C * ℓ ≤ (R : ℝ) →
+          (∀ z : {z : Vertex 1 // z ≠ 0}, corRadius k z.1 = ℓ →
+            ∃ a ∈ Ioo 0 aMax,
+              corRate P μ k z a = ((b * h / ℓ : ℝ) : EReal) ∧
+              ∀ s t : ℝ, 0 ≤ s → s ≤ t → t ≤ a →
+                corRate P μ k z t ≤ corRate P μ k z s +
+                  ((b / (100 * M) * (t - s) : ℝ) : EReal)) →
+          corContactMass P k N S T G H f h ≤
+            ENNReal.ofReal (C * (R : ℝ) ^ 6 * Real.exp ((6 / 5 : ℝ) * b * h)) +
+            ENNReal.ofReal (C * Real.exp (-(c * R / L ^ D))) *
+              ((R : ℝ≥0∞) ^ 3 + corContactMass P k N S T G H f (C * R)) +
+            ∑' i : ℕ, ENNReal.ofReal (C * Real.exp (-(c * (2 : ℝ) ^ (j + i)))) *
+              (((2 : ℝ≥0∞) ^ (j + i)) ^ 3 +
+                corContactMass P k N S T G H f (C * (2 : ℝ) ^ (j + i))) := by
+  exact corContactMass_le_recurrence_of_rate_witness_of_inputs
+    ae_cor_exists_activation_with_badChain_tail F hexp hatom P hP μ hμ κ hκ
+
+end FPPLattice
