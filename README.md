@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 08:45 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 08:46 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 24 of 72 nodes proved · 11 landed, audit pending · 28 in progress · 9 not started · 66,790 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 24 of 72 nodes proved · 11 landed, audit pending · 28 in progress · 9 not started · 67,329 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -70,35 +70,33 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (20)
+### Workers now (17)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| COR-ACTIVATE | Sol medium | codex-2 | 4 min |
-| COR-ERASE | Sol medium | codex-2 | 5 min |
-| COR-MOVE | Sol medium | codex-2 | 4 min |
-| COR-PLANAR | Sol medium | codex-2 | 3 min |
-| P-DIRS | Sol medium | codex-2 | 26 min |
-| P-DROP-a | Sol medium | codex-2 | 12 min |
-| P-ERASE | Sol medium | codex-2 | 17 min |
-| P-TAILS-BLOCK | Sol medium | codex-2 | 2 min |
-| P-TIGHT-LOC | Sol medium | codex-2 | 3 min |
-| POW-DIRECT-c | Sol medium | codex-2 | 10 min |
-| POW-RARE | Sol medium | codex-2 | 2 min |
-| POW-SAVE | Sol medium | codex-2 | 0 min |
-| REG-DIRECTION | Sol medium | codex-2 | 7 min |
-| REG-DOUBLE | Sol medium | codex-2 | 2 min |
-| REG-LOCAL | Sol medium | codex-2 | 5 min |
-| SC-BAL | Sol medium | codex-2 | 1 min |
-| SC-TIGHT | Sol medium | codex-2 | 17 min |
-| SC-UPPER | Sol medium | codex-2 | 14 min |
-| audit-AUD-43 | Opus | claude-14 | 6 min |
-| audit-AUD-45 | Opus | claude-3 | 6 min |
+| COR-ACTIVATE | Sol medium | codex-2 | 5 min |
+| COR-ERASE | Sol medium | codex-2 | 6 min |
+| COR-MOVE | Sol medium | codex-2 | 6 min |
+| COR-PLANAR | Sol medium | codex-2 | 5 min |
+| INT-MOMENTS-b | Sol medium | codex-2 | 0 min |
+| P-DIRS | Sol medium | codex-2 | 27 min |
+| P-DROP-a | Sol medium | codex-2 | 13 min |
+| P-ERASE | Sol medium | codex-2 | 19 min |
+| P-TAILS-BLOCK | Sol medium | codex-2 | 3 min |
+| P-TIGHT-LOC | Sol medium | codex-2 | 4 min |
+| POW-DIRECT-c | Sol medium | codex-2 | 11 min |
+| POW-RARE | Sol medium | codex-2 | 4 min |
+| REG-DIRECTION | Sol medium | codex-2 | 8 min |
+| REG-DOUBLE | Sol medium | codex-2 | 3 min |
+| REG-LOCAL | Sol medium | codex-2 | 7 min |
+| SC-BAL | Sol medium | codex-2 | 3 min |
+| SC-UPPER | Sol medium | codex-2 | 15 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 08:46 | COR-CHARGE | Packet COR-CHARGE (integrability of the weighted contact charge) (0 theorems) |
 | 08:44 | INT-CAPS | Packet INT-CAPS (Simultaneous free connections) (0 theorems) |
 | 08:43 | REG-POWERS | Packet REG-POWERS (REG-3 Corollary scales) (0 theorems) |
 | 08:43 | SC-TUBE | Packet SC-TUBE (geodesic tube at the unamplified scale) (0 theorems) |
@@ -112,21 +110,19 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 08:39 | COR-CONTACT | Packet COR-CONTACT (strict witnesses, finite offers and the preliminary bound) (8 theorems) |
 | 08:39 | COR-CROSS | Packet COR-CROSS (one fast crossing versus two edge-disjoint ones) (2 theorems) |
 | 08:39 | SC-COR | Packet SC-COR (shape-dependent power corollary) (0 theorems) |
-| 08:34 | POW-DIRECT-b | pow_forwardAt_of_regularFrom (orientation from regularity); pow_exists_forwardAt_goodEvent moves to POW-DIRECT-c (needs SC-FORCE) |
-| 08:34 | REG-INPUTS | Packet REG-INPUTS (REG-1) (2 theorems) |
 
 ### Audits
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-45 | PASS | 08:46 |
+| audit-AUD-43 | FAIL | 08:46 |
 | audit-AUD-42 | FAIL | 08:44 |
 | audit-AUD-39 | PASS | 08:36 |
 | audit-AUD-44 | FAIL | 08:36 |
 | audit-AUD-41 | PASS | 08:35 |
 | audit-AUD-40 | PASS | 08:34 |
 | audit-AUD-37 | PASS | 07:23 |
-| audit-AUD-38 | PASS | 07:21 |
-| audit-AUD-36 | PASS | 07:13 |
 
 ![Lean lines](hq/lines.svg)
 
