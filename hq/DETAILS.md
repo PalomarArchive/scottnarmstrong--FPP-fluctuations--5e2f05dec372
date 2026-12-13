@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 04:57 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 04:59 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -49,6 +49,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 04:58 | `c4e665c6f` | LAT-DEFS |
 | 2026-12-13 04:30 | `7bb67347f` | SEAL |
 | 2026-12-13 04:21 | `e5e358d37` | ASM-2 |
 | 2026-12-13 04:19 | `8fca08072` | USABLE-b |
@@ -135,6 +136,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 04:58 | 44,103 | 277 |
+| 2026-12-13 04:57 | 44,103 | 277 |
+| 2026-12-13 04:57 | 44,038 | 276 |
 | 2026-12-13 04:55 | 44,038 | 276 |
 | 2026-12-13 04:53 | 44,038 | 276 |
 | 2026-12-13 04:51 | 44,038 | 276 |
@@ -162,6 +166,3 @@
 | 2026-12-13 04:18 | 43,565 | 272 |
 | 2026-12-13 04:17 | 42,698 | 268 |
 | 2026-12-13 04:15 | 42,698 | 268 |
-| 2026-12-13 04:15 | 42,698 | 268 |
-| 2026-12-13 04:14 | 42,698 | 268 |
-| 2026-12-13 04:13 | 41,947 | 264 |

@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 04:57 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 04:59 UTC (refreshed every few minutes).*
 
 **Progress: 39 of 40 graph nodes proved (98%) · 0 landed and awaiting audit · 1 in progress · 0 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -38,12 +38,13 @@ Gaussian white noise or Poisson noise):
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| audit-AUD-30 | Opus | claude-14 | 4 min |
+| audit-AUD-30 | Opus | claude-14 | 6 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 04:58 | LAT-DEFS | lattice definitions (slope chart g, d_t, R(s,t), minimum weight, C^{1,α} on the circle); admit CurvatureVariance.* imports (narrow modules; umbrella refused) for the lattice campaign — guard, unit test, mutation, AGENTS.md |
 | 04:30 | SEAL | providers apply the white-noise/Poisson bridges to Final.growthOfSquareArray; anchor bodies by exact Provider.x binders (seal.py); frozen guard OK, axioms clean, full kernel replay GUARD_OK (277 modules) |
 | 04:21 | ASM-2 | unconditional Lemma usable, Proposition boundJ, (flatinc), q(s) &lt;= C s^{1/3}, Theorem main (normalized) and growthOfSquareArray — assemblies of the landed twins |
 | 04:19 | USABLE-b | regularity from the annular tests (regular_of_annTests_of_growth), conditional on (growth) |
@@ -51,8 +52,6 @@ Gaussian white noise or Poisson noise):
 | 04:12 | BOUNDJ-R | the contact-mass recursion and Proposition boundJ / FINAL-1b, conditional on Lemma usable (_of_usable_of_neg_of_growth) |
 | 04:11 | FRESH-c | Lemma fresh, conditional on (neg) and (growth) |
 | 04:09 | BOUNDJ-B | boundary contacts (contact mass near the strip boundary, via Lemma direction) |
-| 04:09 | BOUNDJ-K | conditional-kernel layer (kernel bounds, a.e. transfer, info versions, gate rectangle, erase localization) |
-| 04:09 | BOUNDJ-G | good-interior step from usable (goodint_of_usable; glue conditional on usable) |
 
 ### Audits
 
