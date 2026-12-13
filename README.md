@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 02:22 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 02:24 UTC (refreshed every few minutes).*
 
 **Progress: 14 of 40 graph nodes proved (35%) · 2 landed and awaiting audit · 4 in progress · 20 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -38,15 +38,16 @@ Gaussian white noise or Poisson noise):
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CELL-2b | Sol medium | codex-2 | 18 min |
-| CELL-4 | Sol medium | codex-2 | 5 min |
-| TUBE-1 | Sol medium | codex-2 | 19 min |
-| audit-AUD-9 | Opus | claude-13 | 0 min |
+| CELL-2b | Sol medium | codex-2 | 20 min |
+| CELL-4 | Sol medium | codex-2 | 7 min |
+| TUBE-1 | Sol medium | codex-2 | 21 min |
+| audit-AUD-9 | Opus | claude-13 | 2 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 02:23 | CDEV | cellDev boundedness, attainment bounds and a.e.-measurability for arbitrary endpoint sets |
 | 02:22 | SHIFT-c | Proposition shift (eq. increment): assembly |
 | 02:18 | SHIFT-a | first-arrival exploration, labels, ties (Fubini), copy coupling for Proposition shift |
 | 02:15 | LEDGER-1 | decisions D-4..D-9, deviations DV-1/2 RV-1/2, audit source notes |
@@ -56,7 +57,6 @@ Gaussian white noise or Poisson noise):
 | 02:10 | CELL-1 | dyadic connection estimate at a trial scale (Lemma cells, connect) |
 | 02:09 | ARR-W | the white-noise square array (product law, locality, lattice covariance) |
 | 02:09 | SHIFT-b | deterministic copy transport U&#x27; &lt;= U + C #contacts (Proposition shift) |
-| 02:07 | GATE-a | planar parity (side-crossing) lemma for Proposition gate |
 
 ### Audits
 

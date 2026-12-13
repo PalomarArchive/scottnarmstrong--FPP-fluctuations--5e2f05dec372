@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 02:22 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 02:24 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -49,6 +49,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 02:23 | `cc4a6f61a` | CDEV |
 | 2026-12-13 02:22 | `41a2044f3` | SHIFT-c |
 | 2026-12-13 02:18 | `31396e4c0` | SHIFT-a |
 | 2026-12-13 02:15 | `83b948f88` | LEDGER-1 |
@@ -76,6 +77,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 02:23 | 11,188 | 77 |
+| 2026-12-13 02:23 | 11,188 | 77 |
+| 2026-12-13 02:22 | 11,055 | 76 |
 | 2026-12-13 02:22 | 11,055 | 76 |
 | 2026-12-13 02:21 | 11,055 | 76 |
 | 2026-12-13 02:20 | 10,585 | 75 |
@@ -103,6 +107,3 @@
 | 2026-12-13 02:06 | 6,377 | 48 |
 | 2026-12-13 02:06 | 5,896 | 46 |
 | 2026-12-13 02:05 | 5,896 | 46 |
-| 2026-12-13 02:05 | 5,896 | 46 |
-| 2026-12-13 02:05 | 5,511 | 45 |
-| 2026-12-13 02:04 | 5,511 | 45 |
