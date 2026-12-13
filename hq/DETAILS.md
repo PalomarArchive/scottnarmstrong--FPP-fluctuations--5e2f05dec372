@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 03:03 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 03:05 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -22,9 +22,9 @@
 | G-amp | slow / holder / amp at points; k-step moment | 213–227 | CELL-2b (landed), EPS-POS (landed) | 🟦 landed, audit pending |
 | G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (landed), CELL-3b (landed), CELL-4 (landed), EPS-POS (landed) | 🟦 landed, audit pending |
 | G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (landed), TUBE-F (landed), EPS-POS (landed) | 🟦 landed, audit pending |
-| G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-0 (landed), RATIO-EXT (planned), ARR-A (running), ARR-B (running), ARR-C (planned), ARR-E (landed), ARR-H (planned), ARR-LA (planned), ARR-1 (running), ARR-2 (running), ARR-3 (running), ARR-4 (running), ARR-L (planned) | ⏳ in progress |
+| G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-0 (landed), RATIO-EXT (planned), ARR-A (landed), ARR-B (planned), ARR-C (landed), ARR-E (landed), ARR-H (planned), ARR-LA (running), ARR-1 (running), ARR-2 (running), ARR-3 (planned), ARR-4 (running), ARR-L (planned) | ⏳ in progress |
 | G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1a (running), NEG-1b (planned) | ⏳ in progress |
-| G-ratio | Prop ratio: (t/s)^ρ ≤ R(t)/R(s) ≤ C(t/s)^{7/10} | 316–354 | RATIO-1a (planned), RATIO-1b (running), RATIO-2a (running), RATIO-1c (planned) | ⏳ in progress |
+| G-ratio | Prop ratio: (t/s)^ρ ≤ R(t)/R(s) ≤ C(t/s)^{7/10} | 316–354 | RATIO-1a (planned), RATIO-1b (running), RATIO-2a (planned), RATIO-1c (planned) | ⏳ in progress |
 | G-exp | Lemma exp: moment and tail at finite lengths | 360–379 | EXP-1 (landed), EXP-2 (planned) | ⏳ in progress |
 | G-shape | Lemma shape | 385–391 | SHAPE-1 (landed) | 🟦 landed, audit pending |
 | G-direction | Lemma direction: cone condition | 393–409 | DIR-1 (landed), DIR-F (landed) | 🟦 landed, audit pending |
@@ -49,6 +49,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 03:05 | `4c88bfc2a` | ARR-A |
+| 2026-12-13 03:04 | `5e396958f` | ARR-C |
 | 2026-12-13 03:03 | `b4edd69c4` | GATE-F |
 | 2026-12-13 03:02 | `59e834f31` | GATE-e |
 | 2026-12-13 02:59 | `abd2360e3` | ARR-E |
@@ -105,6 +107,11 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 03:05 | 24,884 | 171 |
+| 2026-12-13 03:04 | 24,884 | 171 |
+| 2026-12-13 03:04 | 24,430 | 168 |
+| 2026-12-13 03:04 | 24,430 | 168 |
+| 2026-12-13 03:03 | 24,242 | 166 |
 | 2026-12-13 03:03 | 24,242 | 166 |
 | 2026-12-13 03:02 | 24,242 | 166 |
 | 2026-12-13 03:02 | 24,168 | 165 |
@@ -130,8 +137,3 @@
 | 2026-12-13 02:53 | 20,235 | 143 |
 | 2026-12-13 02:53 | 20,235 | 143 |
 | 2026-12-13 02:53 | 19,506 | 137 |
-| 2026-12-13 02:52 | 19,506 | 137 |
-| 2026-12-13 02:51 | 19,506 | 137 |
-| 2026-12-13 02:51 | 18,494 | 129 |
-| 2026-12-13 02:50 | 18,494 | 129 |
-| 2026-12-13 02:50 | 18,494 | 129 |
