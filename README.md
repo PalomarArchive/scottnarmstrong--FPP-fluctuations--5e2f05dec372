@@ -92,7 +92,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-13 18:09 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 18:11 UTC (refreshed every few minutes).*
 
 Three campaigns run in this repository; the planar campaign works on its own branch.
 
@@ -182,21 +182,21 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CF-TWIN | Sol medium | codex-2 | 4 min |
-| CJ-MATCH | Sol medium | codex-2 | 2 min |
-| CJ-SMOOTH | Sol medium | codex-2 | 0 min |
-| CK-RESAMPLE | Sol medium | codex-2 | 34 min |
-| CM-GOOD | Sol medium | codex-2 | 30 min |
-| CM-MASS | Sol medium | codex-2 | 23 min |
-| CM-RUNS | Sol medium | codex-2 | 33 min |
-| CX-HIT | Sol medium | codex-2 | 1 min |
-| CX-NONE | Sol medium | codex-2 | 14 min |
-| CX-PRESERVE | Sol medium | codex-2 | 13 min |
-| CX-RESTORE | Sol medium | codex-2 | 7 min |
-| CX-TYPA | Sol medium | codex-2 | 3 min |
-| CX-UPPER | Sol medium | codex-2 | 55 min |
-| CX-YMAIN | Sol medium | codex-2 | 3 min |
-| audit-AUD-PL31 | Opus | claude-13 | 2 min |
+| CF-TWIN | Sol medium | codex-2 | 6 min |
+| CJ-MATCH | Sol medium | codex-2 | 4 min |
+| CJ-SMOOTH | Sol medium | codex-2 | 2 min |
+| CK-RESAMPLE | Sol medium | codex-2 | 36 min |
+| CM-GOOD | Sol medium | codex-2 | 33 min |
+| CM-MASS | Sol medium | codex-2 | 25 min |
+| CX-HIT | Sol medium | codex-2 | 3 min |
+| CX-PRESERVE | Sol medium | codex-2 | 15 min |
+| CX-RESP | Sol medium | codex-2 | 0 min |
+| CX-RESTORE | Sol medium | codex-2 | 9 min |
+| CX-SPLICE | Sol medium | codex-2 | 1 min |
+| CX-TYPA | Sol medium | codex-2 | 5 min |
+| CX-UPPER | Sol medium | codex-2 | 57 min |
+| CX-YMAIN | Sol medium | codex-2 | 5 min |
+| audit-AUD-PL31 | Opus | claude-14 | 4 min |
 
 ### Recent landings
 

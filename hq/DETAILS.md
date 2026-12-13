@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 18:09 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 18:11 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -523,6 +523,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 18:09 | 204,810 | 1276 |
 | 2026-12-13 18:07 | 204,810 | 1276 |
 | 2026-12-13 18:07 | 204,810 | 1276 |
 | 2026-12-13 18:06 | 204,810 | 1276 |
@@ -552,7 +553,6 @@
 | 2026-12-13 17:24 | 204,810 | 1276 |
 | 2026-12-13 17:22 | 204,810 | 1276 |
 | 2026-12-13 17:20 | 204,810 | 1276 |
-| 2026-12-13 17:18 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -705,7 +705,7 @@
 | CM-PRESC | G2a | ✅ proved |
 | CM-PRICE | G2a | ✅ proved |
 | CM-REPAIR | G2a | ✅ proved |
-| CM-RUNS | G2a | ⏳ in progress |
+| CM-RUNS | G2a | · not started |
 | CM-STRICT | G2a | ✅ proved |
 | CM-TUBES | G2a | ✅ proved |
 | CM-UNITS | G2a | ✅ proved |
@@ -735,14 +735,14 @@
 | CX-INVOL | G2b | ✅ proved |
 | CX-LIST | G2b | ✅ proved |
 | CX-LOCAL | G2b | ✅ proved |
-| CX-NONE | G2b | ⏳ in progress |
+| CX-NONE | G2b | · not started |
 | CX-OUTSIDE | G2b | ◐ conditional (finishing packet pending) |
 | CX-PRESERVE | G2b | ⏳ in progress |
 | CX-PROTECT | G2b | 🟦 landed, audit pending |
-| CX-RESP | G2b | · not started |
+| CX-RESP | G2b | ⏳ in progress |
 | CX-RESTORE | G2b | ⏳ in progress |
 | CX-SEP | G2b | ✅ proved |
-| CX-SPLICE | G2b | · not started |
+| CX-SPLICE | G2b | ⏳ in progress |
 | CX-SWAP | G2b | ✅ proved |
 | CX-TYPA | G2b | ⏳ in progress |
 | CX-TYPB | G2b | 🟦 landed, audit pending |
