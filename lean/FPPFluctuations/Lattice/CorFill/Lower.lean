@@ -10,6 +10,7 @@ import FPPFluctuations.Lattice.CorCoarse.Geometry
 import FPPFluctuations.Lattice.LocTest.FreeTest
 import FPPFluctuations.Lattice.ThmD
 import CurvatureVariance.Infra.FPP.Walks
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Free lower tails and cheap-exit bounds for the fine lower certificate
 (corridors.tex, lines 324–330). -/
@@ -96,7 +97,7 @@ private theorem corFill_measure_lower_pair_le (F : Measure ℝ≥0) [IsProbabili
 
 theorem corFill_measure_not_lower_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (K : ℕ)
     (hK : 1 ≤ K) :
     ∃ (K' : ℕ) (C d : ℝ), K < K' ∧ 0 < C ∧ 0 < d ∧
@@ -105,7 +106,7 @@ theorem corFill_measure_not_lower_le (F : Measure ℝ≥0) [IsProbabilityMeasure
         P {ω | ¬corFineLower μ k N x (K * ℓ) (K' * ℓ) h ∅ ω} ≤
           ENNReal.ofReal ((2 * (K * ℓ : ℝ) + 1)^4) *
             (ENNReal.ofReal (Real.exp (-v)) + ENNReal.ofReal (C * Real.exp (-(d * ℓ)))) := by
-  have hW := assumptionW_of_atom_lt_half F hexp hatom
+  have hW := (⟨hexp, hzero⟩ : AssumptionW 1 F)
   obtain ⟨B, hB, hlower⟩ := corFill_measure_lower_pair_le F hW
   obtain ⟨a, d, A, ha, hd, hA, hkesten⟩ :=
     measure_exists_isPath_walkCost_le_mul_length_le F hW.2

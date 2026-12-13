@@ -6,6 +6,7 @@ import CurvatureVariance.Infra.FPP.Walks
 import CurvatureVariance.Infra.Geodesics.Basic
 import FPPFluctuations.Lattice.ThmD
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-!
 # Measurable geodesics and first-hit posteriors
@@ -182,14 +183,14 @@ theorem measurableSet_regSelectedWalk_eq {u v : Vertex 1} (w : (latticeGraph 1).
 /-- Measurable selection of a finite self-avoiding minimizer. -/
 theorem exists_reg_measurable_geodesic_of_atom_lt_half (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (u v : Vertex 1) :
     ∃ γ : Config 1 → (latticeGraph 1).Walk u v,
       (∀ w, MeasurableSet {ω | γ ω = w}) ∧
       (∀ᵐ ω ∂P, (γ ω).IsPath ∧ walkCost ω (γ ω) = passageTime ω u v) := by
   refine ⟨regSelectedWalk u v, measurableSet_regSelectedWalk_eq, ?_⟩
-  have hW := assumptionW_of_atom_lt_half F hexp hatom
+  have hW := (⟨hexp, hzero⟩ : AssumptionW 1 F)
   filter_upwards [CurvatureVariance.Infra.Geodesics.ae_exists_isPath_walkCost_eq_passageTime
     le_rfl F hW.2 P hP] with ω hω
   obtain ⟨hp, hc, _⟩ := regSelectedWalk_spec (hω u v)

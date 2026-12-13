@@ -5,6 +5,7 @@ import FPPFluctuations.Lattice.Crude.Radius
 import FPPFluctuations.Lattice.Crude.ContactRoute
 import FPPFluctuations.Lattice.Contact.Lag
 import FPPFluctuations.Lattice.StripCompare.Boxes
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Integration over lags with the endpoint centers included. -/
 
@@ -101,7 +102,7 @@ theorem lintegral_apertureErase_le_of_inputs
             |(stripTime 0 N ω x y).toReal - μ.1 (point y - point x)| ≤ A * R ^ (0.85 : ℝ))))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (v : ℝ≥0) (θ aS C c₁ Cs : ℝ)
     (hθ : 0 < θ) (haS : 1 / 2 < aS) (haS₁ : aS < 0.6)
@@ -121,7 +122,7 @@ theorem lintegral_apertureErase_le_of_inputs
           ENNReal.ofReal B * ε * (ENNReal.ofReal (R ^ 3) + K.contactMass P (B * R)) := by
   classical
   obtain ⟨B₀, L, R₀, hB₀, hL, hR₀, hpoint⟩ :=
-    exists_measure_apertureErase_le_of_inputs.{0} h_exists_regAbove_estimates F hexp hatom P hP μ hμ
+    exists_measure_apertureErase_le_of_inputs.{0} h_exists_regAbove_estimates F hexp hzero P hP μ hμ
       κ hκ v θ aS C c₁ Cs hθ haS haS₁ hC hc₁ hCs
   let B := max B₀ (max 2 (12 * (2 * L + 3) ^ 2))
   have hB : 1 ≤ B := hB₀.trans (le_max_left _ _)
@@ -131,7 +132,7 @@ theorem lintegral_apertureErase_le_of_inputs
   have hR₁ : 1 ≤ R := hR₀.trans hR
   have hh₀ := zero_le_one.trans hh
   obtain ⟨hI₁, hI₂⟩ := apertureOrderedStarts_nonempty hstarts
-  have hfw := ae_exists_famMin_eq_of_vertical_gap F hexp hatom P hP μ hμ κ hκ
+  have hfw := ae_exists_famMin_eq_of_vertical_gap F hexp hzero P hP μ hμ κ hκ
   have hfin : ∀ᵐ ω ∂P, ∃ a b : ℝ, famMin K.N ω K.I₁ K.G₁ K.F = (a : EReal) ∧
       famMin K.N ω K.I₂ K.G₂ K.F = (b : EReal) := by
     filter_upwards [hfw] with ω hw

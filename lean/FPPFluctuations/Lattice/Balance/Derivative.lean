@@ -13,6 +13,7 @@ import FPPFluctuations.Lattice.ScBalLimit.ReflectionLaw
 import FPPFluctuations.Lattice.ScBalLimit.Weighted
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.Analysis.SpecialFunctions.Sqrt
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! The limiting endpoint derivatives and the two weighted identities of aperture.tex. -/
 
@@ -89,7 +90,7 @@ theorem aperturePenalty_limit_balance (F : Measure ℝ≥0) [IsProbabilityMeasur
   have hw (j : ℕ) : 0 < (b j).width μ := by
     rw [show (b j).width μ = (S.chart hQ j).width μ from aperture_balance_width S hQ j]
     exact (S.chart hQ j).width_pos μ
-  obtain ⟨_, _, hsize⟩ := apertureRecord_sizes_of_bounds F hexp hatom P hP μ hμ t₀ ht₀
+  obtain ⟨_, _, hsize⟩ := apertureRecord_sizes_of_bounds F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ t₀ ht₀
     d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨_, _, _, _, hwidth, _, hratio, _, _⟩ := hsize S hQ
   have hwlim : Tendsto (fun j => (b j).width μ) atTop atTop := by

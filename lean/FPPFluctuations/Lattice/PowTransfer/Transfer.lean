@@ -16,6 +16,8 @@ import FPPFluctuations.Lattice.Strip.Geodesic
 import FPPFluctuations.Lattice.Crude.Minima
 import FPPFluctuations.Lattice.ThmD
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! Transfer of near-optimal strict routes for both power movement regimes
 (power.tex, lines 369–387; intrinsic.tex, lines 275–288). -/
@@ -54,7 +56,7 @@ theorem pow_transfer_of_regularContact_of_predictableCopy_of_inputs
                 PowForwardAt γ j (powFirstMove a n))
     (h_pow_rare_contact_of_contactBound : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
           (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-          (_hatom : F {minWeight F} < 1 / 2)
+          (_hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
           (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
           (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
           (κ a : ℝ) (_hκ : 0 < κ) (_ha : 0 < a)
@@ -130,14 +132,14 @@ theorem pow_transfer_of_regularContact_of_predictableCopy_of_inputs
   classical
   have ha₀ : 0 < a := ha.elim And.left (fun h => h ▸ (by norm_num))
   obtain ⟨K, A, hK, hA, hrare⟩ :=
-    h_pow_rare_contact_of_contactBound F hexp hatom P hP μ hμ κ a hκ ha₀ hcontact
+    h_pow_rare_contact_of_contactBound F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ a hκ ha₀ hcontact
   obtain ⟨l₁, c₁, D₁, hl₁, hc₁, hD₁, hr₁⟩ := hrare 100 (by norm_num)
   let E := max 1 D₁
   have hE₁ : 1 ≤ E := le_max_left _ _
   have hE : 0 < E := zero_lt_one.trans_le hE₁
   obtain ⟨l₂, c₂, D₂, _, hc₂, hD₂, hr₂⟩ := hrare E hE
   obtain ⟨B, hB, hExc⟩ :=
-    powTransfer_exists_exceptional_bound F hexp hatom P hP μ hμ κ E hκ hE
+    powTransfer_exists_exceptional_bound F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ E hκ hE
   have hgeo := ae_exists_isStripWalk_isPath_walkCost_eq_stripTime F
     (assumptionW_of_atom_lt_half F hexp hatom).2 P hP
   have hC1 : IsC1HolderOnCircle μ (1 / 4) := by

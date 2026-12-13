@@ -22,6 +22,7 @@ import CurvatureVariance.Infra.FPP.Model
 import CurvatureVariance.Infra.FPP.Walks
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Integral.Layercake
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Integrated endpoint shifts for the two-offer aperture problem. -/
 
@@ -148,7 +149,7 @@ private theorem aperture_balance_penalty_deriv_bound (M lam : ℝ) (hM : 0 ≤ M
 
 private theorem aperture_balance_frame_avgshift (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (b : ScStripFrame) (N : ℕ) (hN : 2 ≤ N) (φ : Fin 2 → ℝ → ℝ)
     (M D κ C ξ : ℝ) (hM : 1 ≤ M) (hD : 0 ≤ D) (hκ : 0 < κ) (hC : 0 ≤ C) (hξ : 0 < ξ)
@@ -187,7 +188,7 @@ private theorem aperture_balance_frame_avgshift (F : Measure ℝ≥0) [IsProbabi
         IsStripWalk 0 N p ∧ p.IsPath ∧ (walkCost ω p : ℝ≥0∞) =
           stripTime 0 N ω (vtx 0 i) (vtx N k) :=
       (ae_exists_isStripWalk_isPath_walkCost_eq_stripTime F
-        (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP).mono fun _ he i k =>
+        hzero P hP).mono fun _ he i k =>
           he 0 N (by exact_mod_cast hN) _ _ (sc_tight_start_inStrip N i) (sc_tight_end_inStrip N k)
     let G := b.shiftStart μ (φ 0) (z 0 - ξ)
     let H := b.shiftStart μ (φ 0) (z 0 + ξ)
@@ -217,7 +218,7 @@ private theorem aperture_balance_frame_avgshift (F : Measure ℝ≥0) [IsProbabi
       hφ hder hderLip hderB
       (fun n => hcharge 0 N hk hN₂ _ _ G H f
         (Or.inl ⟨_, _, hI n, rfl, rfl, hstart _, hstart _, by rw [Finset.coe_Icc]; exact hord _ _⟩) hf)
-      (fun σ hσ n => exists_coupling_corBest_le_add_corShiftCharge F hexp hatom P hP μ hμ κ hκ
+      (fun σ hσ n => exists_coupling_corBest_le_add_corShiftCharge F hexp hzero P hP μ hμ κ hκ
         0 N (-(n : ℤ)) n σ hk hN₂ (hI n) hσ G H f (hstart _) (hstart _) hf (hord _ _))
 
 /-- The nonnegative strip lengths agree eventually with the original sequence. -/
@@ -264,7 +265,7 @@ theorem aperture_balance_avgshift (F : Measure ℝ≥0) [IsProbabilityMeasure F]
             C * (1 / b.width μ + b.width μ / (ξ j * b.Q ^ 2)) := by
   let b := S.balanceFrame hQ
   let c := S.chart hQ
-  obtain ⟨C₀, _, hsize⟩ := apertureRecord_sizes_of_bounds F hexp hatom P hP μ hμ t₀ ht₀
+  obtain ⟨C₀, _, hsize⟩ := apertureRecord_sizes_of_bounds F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ t₀ ht₀
     d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨_, _, ht, _, _, hu, _, hsmall, _⟩ := hsize S hQ
   have he : Tendsto (fun j => |(c j).slope - t₀| + (c j).widthSlope μ) atTop (𝓝 0) := by
@@ -311,7 +312,7 @@ theorem aperture_balance_avgshift (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     simpa only [b, aperture_balance_freeKernel, aperture_balance_startHeight,
       aperture_balance_endHeight, hn] using hshort
   let φ := (b j).penalty μ (.symm M) lam
-  have havg := aperture_balance_frame_avgshift F hexp hatom P hP μ hμ (b j) n hn₂ φ
+  have havg := aperture_balance_frame_avgshift F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ (b j) n hn₂ φ
     M D κ C (ξ j) hM hD.le hκ hC.le (hξ j) z Z hZ hfree (fun i u => ((hp i).2.1 u).1)
     (hp 0).1 (fun _ => hder) (fun _ => hderLip) (fun _ => hderB)
     (fun i u => ((hp i).2.1 u).2.2.2) hcharge

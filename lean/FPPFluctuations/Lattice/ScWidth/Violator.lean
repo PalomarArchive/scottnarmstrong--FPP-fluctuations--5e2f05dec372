@@ -16,6 +16,8 @@ import CurvatureVariance.Infra.FPP.Lattice
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-!
 # Width and length estimates under the failure inequality
@@ -59,7 +61,7 @@ private theorem scWidth_sqrt_length_le {r n : ℝ} (hr : r ≤ 3 * n) (hn : 0 �
 
 theorem sc_violator_le_of_atom_lt_half (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (ρ : ℝ) (_hρ : 0 < ρ)
     (_hρ' : ρ < 1 / 2) :
     ∃ C : ℝ, 0 < C ∧ ∀ (n : ℕ) (z x : ℝ) (y : ℤ), 1 ≤ n → 1 ≤ z → 1 ≤ x →
@@ -68,7 +70,7 @@ theorem sc_violator_le_of_atom_lt_half (F : Measure ℝ≥0) [IsProbabilityMeasu
           |(passageTime ω 0 (vtx n y) : ℝ) - n * slopeCost μ ((y : ℝ) / n)|} →
       envelopeB μ ρ z n ((y : ℝ) / n) ≤
         C * (Real.sqrt n * Real.log (2 + n) + Real.sqrt (n * x) + x) := by
-  have hW := assumptionW_of_atom_lt_half F hexp hatom
+  have hW := (⟨hexp, hzero⟩ : AssumptionW 1 F)
   obtain ⟨B, hB, hmean⟩ := integral_passageTime_sub_timeConstant_bounds F hW
   obtain ⟨D, hD, hconc⟩ := measure_abs_passageTime_sub_integral_gt_le F hW
   let K := max (4 * B) (2 * D)
@@ -258,7 +260,7 @@ theorem sc_violator_small_of_atom_lt_half (F : Measure ℝ≥0) [IsProbabilityMe
   have hS := strictConvex_timeConstant_of_atom_lt_half F hexp hatom P hP μ hμ
   obtain ⟨d, hd, hgap⟩ := exists_le_secondDiff_of_strictConvex μ hS 2 ε hε
   obtain ⟨c, _, hc, _, henv⟩ := envelopeB_bounds μ hρ hρ'.le
-  obtain ⟨C, hC, hviol⟩ := sc_violator_le_of_atom_lt_half F hexp hatom P hP μ hμ ρ hρ hρ'
+  obtain ⟨C, hC, hviol⟩ := sc_violator_le_of_atom_lt_half F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ ρ hρ hρ'
   let δ := min ε (d / 2)
   have hδ : 0 < δ := lt_min hε (half_pos hd)
   obtain ⟨A₁, hA₁, hsmall⟩ := scWidth_violator_arithmetic hc hC hδ (1 / ε)

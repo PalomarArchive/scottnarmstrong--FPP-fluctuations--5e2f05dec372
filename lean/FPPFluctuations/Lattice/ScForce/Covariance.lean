@@ -4,6 +4,7 @@ public import FPPFluctuations.Lattice.ScForceCov
 public import Mathlib.Probability.Moments.Variance
 import CurvatureVariance.Infra.FPP.Model
 import Mathlib.Probability.Independence.InfinitePi
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! A probability lower bound for the heavy geodesic edge count gives a variance lower bound. -/
 
@@ -84,7 +85,7 @@ private theorem scForce_covariance_le_sqrt {Ω : Type*} [MeasurableSpace Ω]
 /-- Summing the single-coordinate covariance lower bounds and applying Cauchy–Schwarz. -/
 theorem scForce_sq_count_le_card_mul_variance (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (v : ℝ≥0) (hv : minWeight F < v) (z : Vertex 1)
     (E : Finset (Edge 1)) (b : ℝ) (hb : 0 ≤ b)
     (hT : MemLp (fun ω => (passageTime ω 0 z : ℝ)) 2 P)
@@ -129,7 +130,7 @@ theorem scForce_sq_count_le_card_mul_variance (F : Measure ℝ≥0) [IsProbabili
       mul_le_mul_of_nonneg_left (scForce_half_count_le_sum_probability P v z E b hb hprob) hk
     _ = ∑ e ∈ E, k * (P (scHeavyGeodesicEdge v z e)).toReal := Finset.mul_sum ..
     _ ≤ ∑ e ∈ E, covariance T (I e) P := Finset.sum_le_sum fun e _ =>
-      sc_covariance_ge_geodesic_edge_of_atom_lt_half F hexp hatom P hP v hv z e
+      sc_covariance_ge_geodesic_edge_of_atom_lt_half F hexp hzero P hP v hv z e
     _ = _ := (covariance_sum_right' (fun e _ => hI e) hT).symm
   have hupper := hlower.trans (scForce_covariance_le_sqrt P hT hS)
   calc

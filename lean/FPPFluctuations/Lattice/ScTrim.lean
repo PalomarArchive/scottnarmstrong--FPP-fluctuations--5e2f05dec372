@@ -10,6 +10,7 @@ import CurvatureVariance.Infra.FPP.Walks
 import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Removing excursions at the two faces in the penalized strip comparison
 from scales.tex, lines 410–424. -/
@@ -124,7 +125,7 @@ private theorem sc_trim_penalized_le (c : ScStripFrame) (μ : PtNorm 1)
 theorem sc_measure_trim_bad_le_of_atom_lt_half
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (D : ℕ) (_hD : 1 ≤ D) :
     ∃ C : ℝ, 0 < C ∧ ∀ c : ScStripFrame, ∀ (o : Vertex 1) (N : ℕ), 2 ≤ N →
@@ -139,7 +140,7 @@ theorem sc_measure_trim_bad_le_of_atom_lt_half
                 φ 0 (c.startHeight μ i - z 0) + φ 1 (c.endHeight μ N j - z 1) +
                 C * Real.log (2 + c.n) ^ 2 / c.Q : ℝ) : EReal) <
               c.penalized μ o N φ ω z} ≤ ENNReal.ofReal ((2 + c.n)⁻¹) := by
-  have hW := assumptionW_of_atom_lt_half F hexp hatom
+  have hW := (⟨hexp, hzero⟩ : AssumptionW 1 F)
   obtain ⟨K, hK, htail⟩ := sc_trim_measure_face_failure_le F hW P hP μ hμ κ hκ D
   refine ⟨2 * K, by positivity, fun c o N hN φ hφ hderiv =>
     (measure_mono ?_).trans (htail c.n c.hn o N)⟩

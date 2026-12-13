@@ -8,6 +8,7 @@ import FPPFluctuations.Lattice.CorFill.Lower
 import FPPFluctuations.Lattice.CorFill.Refill
 import FPPFluctuations.Lattice.CorFill.Scale
 import FPPFluctuations.Lattice.LocTest.Tail
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Probability that a vertex fails the fine tests or the conditional mass threshold
 (corridors.tex, lines 326–332). -/
@@ -23,7 +24,7 @@ open CurvatureVariance
 
 theorem cor_measure_not_good_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (K : ℕ) (hK : 10 ≤ K) :
     ∃ (K' : ℕ) (U C c D : ℝ), K < K' ∧ 0 < U ∧ 2 ≤ C ∧ 0 < c ∧ 1 ≤ D ∧
       ∀ (k N : ℤ), |k| ≤ 1 → ∀ (L h : ℝ), 2 ≤ L → C * L ^ D ≤ h →
@@ -32,9 +33,9 @@ theorem cor_measure_not_good_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         P {ω | ¬corGood P μ k N x (K * ℓ) (K' * ℓ) h (U * h) ω} ≤
           ENNReal.ofReal (C * Real.exp (-(c * h / L ^ D))) := by
   obtain ⟨K', M, c₁, hKK', hM, hc₁, hlower⟩ :=
-    corFill_measure_not_lower_le F hexp hatom P hP μ hμ K (by omega)
+    corFill_measure_not_lower_le F hexp hzero P hP μ hμ K (by omega)
   obtain ⟨a, B, c₀, ha, hB, hc₀, hupper⟩ :=
-    corFill_measure_not_upper_le F hexp hatom P hP μ hμ
+    corFill_measure_not_upper_le F hexp hzero P hP μ hμ
   obtain ⟨U, Q, T, hU, hQ, hT, hscales⟩ := corFill_fine_scales ha hB hM hc₀ hc₁ K hK
   let c := 1 / (2 * Q)
   have hc : 0 < c := by dsimp [c]; positivity

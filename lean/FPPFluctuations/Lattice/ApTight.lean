@@ -11,6 +11,7 @@ import FPPFluctuations.Lattice.Contact.PlanarCosts
 import CurvatureVariance.Infra.FPP.Model
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Tactic.Linarith
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! Compactness and localization of the smooth endpoint minimization
 (aperture.tex, lines 489–503, 515 and 527–530). -/
@@ -117,7 +118,7 @@ private theorem apTight_central_tail (F : Measure ℝ≥0) [IsProbabilityMeasure
     filter_upwards [hN.eventually (Ioo_mem_nhds
       ((min_le_left (h / 2) 1).trans_lt (half_lt_self hh)) (show h < H by dsimp [H]; linarith))] with j hj
     exact ⟨hj.1.le, hj.2.le⟩
-  obtain ⟨_, _, hsizes⟩ := apertureRecord_sizes_of_bounds F hexp hatom P hP μ hμ t₀ ht₀
+  obtain ⟨_, _, hsizes⟩ := apertureRecord_sizes_of_bounds F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ t₀ ht₀
     d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨_, _, hslope, _, hwidth, _, _, _, _⟩ := hsizes S hQ
   have hsl : ∀ᶠ j in atTop, |(c j).slope| ≤ 3 / 2 := by
@@ -126,7 +127,7 @@ private theorem apTight_central_tail (F : Measure ℝ≥0) [IsProbabilityMeasure
     have ha := abs_add_le ((c j).slope - t₀) t₀
     rw [sub_add_cancel] at ha
     linarith only [ha, hj, ht₀]
-  obtain ⟨C, hC, hpair⟩ := exists_measure_aperture_pair_le F hexp hatom P hP μ hμ t₀ ht₀
+  obtain ⟨C, hC, hpair⟩ := exists_measure_aperture_pair_le F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ t₀ ht₀
     d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨v, (hve : Real.exp (-v) < ε / 2), hv⟩ :=
     ((Real.tendsto_exp_neg_atTop_nhds_zero.eventually (Iio_mem_nhds (half_pos hε))).and

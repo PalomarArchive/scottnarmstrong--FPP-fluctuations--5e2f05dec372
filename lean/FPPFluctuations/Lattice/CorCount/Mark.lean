@@ -11,6 +11,7 @@ import FPPFluctuations.Lattice.CorChart.Coordinates
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Tactic.Tauto
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Marked contacts and their integrated count (corridors.tex, lines 461–484). -/
 
@@ -168,7 +169,7 @@ private theorem cor_mark_tsum_finset {ι : Type*} (A : Finset ℕ) (g : ι → �
 
 theorem cor_lintegral_marked_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (C₁ C₂ C₄ : ℝ) (C₃ : ℕ)
     (_hC₁ : 0 < C₁) (hC₂ : C₁ + 10 * C₄ ≤ C₂) (_hC₃ : 1 ≤ C₃) (hC₄ : 1 ≤ C₄) :
@@ -200,9 +201,9 @@ theorem cor_lintegral_marked_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (B : ℝ≥0∞) * ENNReal.ofReal (6 * C₄ * R) := by
     rw [cor_lintegral_count_swap (E m) (hE m)]
     refine (lintegral_mono_ae (g := fun _ => (B : ℝ≥0∞) * ENNReal.ofReal (6 * C₄ * R)) ?_).trans_eq ?_
-    filter_upwards [ae_corTime_le_arrival_diff_add_of_contact F hexp hatom P hP μ hμ κ hκ
+    filter_upwards [ae_corTime_le_arrival_diff_add_of_contact F hexp hzero P hP μ hμ κ hκ
         k N hk hN S T G H f hST hf,
-      ae_corContact_band F hexp hatom P hP μ hμ κ hκ k N hk hN S T G H f hST hf]
+      ae_corContact_band F hexp hzero P hP μ hμ κ hκ k N hk hN S T G H f hST hf]
       with ω hplan ⟨u, v, _, _, hband⟩
     have hcontact (c : ℝ) (p : Vertex 1) (hp : (c, ω) ∈ E m p) :
         corContact k N S T G H f m c ω p :=

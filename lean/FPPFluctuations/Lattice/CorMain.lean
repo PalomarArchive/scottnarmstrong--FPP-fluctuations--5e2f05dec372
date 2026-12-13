@@ -7,6 +7,9 @@ import FPPFluctuations.Lattice.CorContact.Measurable
 import FPPFluctuations.Lattice.CorContact.Preliminary
 import FPPFluctuations.Lattice.CorMain.Iteration
 import FPPFluctuations.Lattice.CorMain.Rate
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
+import FPPFluctuations.Lattice.StrictCmp
 
 /-! Uniform contact-mass bounds in the three lattice charts, from corridors.tex, lines 496–520. -/
 
@@ -79,7 +82,10 @@ theorem corContactMass_le_exp_of_inputs
     (h_corContactMass_le_recurrence_of_rate_witness :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+        (_hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
+        (_hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+          ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
+            ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
         (κ : ℝ) (_hκ : 0 < κ),
         ∃ aMax C c D M : ℝ, 0 < aMax ∧ 2 ≤ C ∧ 0 < c ∧ 1 ≤ D ∧ 1 ≤ M ∧
@@ -116,7 +122,7 @@ theorem corContactMass_le_exp_of_inputs
         ∀ h : ℝ, 1 ≤ h →
           corContactMass P k N S T G H f h ≤ ENNReal.ofReal (C * Real.exp (ε * h)) := by
   obtain ⟨aMax, C, c, D, M, haMax, hC, hc, hD, hM, hrec⟩ :=
-    h_corContactMass_le_recurrence_of_rate_witness F hexp hatom P hP μ hμ κ hκ
+    h_corContactMass_le_recurrence_of_rate_witness F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) (exists_gap_of_atom_lt_half F hatom) P hP μ hμ κ hκ
   obtain ⟨p, b₀, hp, hb₀, hrate⟩ :=
     cor_main_exists_rate_witness F hexp hatom P hP μ hμ aMax M haMax hM
   let θ := (4 * p)⁻¹
@@ -139,7 +145,7 @@ theorem corContactMass_le_exp_of_inputs
   have hA : 0 < A := by dsimp [A, corMainMajorant]; positivity
   refine ⟨A, hA, fun k N hk hN S T G H f hST hf => ?_⟩
   let J := corContactMass P k N S T G H f
-  obtain ⟨B, hB, hpre⟩ := corContactMass_le_poly F hexp hatom P hP μ hμ κ hκ k N hk hN S T G H f hST hf
+  obtain ⟨B, hB, hpre⟩ := corContactMass_le_poly F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ hκ k N hk hN S T G H f hST hf
   have hW₀ (h : ℝ) (_hh : H₀ ≤ h) : W h ≠ 0 :=
     (ENNReal.ofReal_pos.mpr (Real.exp_pos _)).ne'
   have hWfin (h : ℝ) (_hh : H₀ ≤ h) : W h ≠ ⊤ := ENNReal.ofReal_ne_top

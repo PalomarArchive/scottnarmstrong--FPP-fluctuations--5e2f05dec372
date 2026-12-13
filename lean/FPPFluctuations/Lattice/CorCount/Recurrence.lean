@@ -2,6 +2,7 @@ module
 
 public import FPPFluctuations.Lattice.CorCount
 import FPPFluctuations.Lattice.CorActivate.SharedWitness
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! The contact-mass recurrence using the shared witnesses for activation and the bad-chain tail. -/
 
@@ -17,7 +18,10 @@ open CurvatureVariance
 theorem corContactMass_le_recurrence_of_rate_witness
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
+    (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+      ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) :
     ∃ aMax C c D M : ℝ, 0 < aMax ∧ 2 ≤ C ∧ 0 < c ∧ 1 ≤ D ∧ 1 ≤ M ∧
@@ -43,6 +47,6 @@ theorem corContactMass_le_recurrence_of_rate_witness
               (((2 : ℝ≥0∞) ^ (j + i)) ^ 3 +
                 corContactMass P k N S T G H f (C * (2 : ℝ) ^ (j + i))) := by
   exact corContactMass_le_recurrence_of_rate_witness_of_inputs
-    ae_cor_exists_activation_with_badChain_tail F hexp hatom P hP μ hμ κ hκ
+    ae_cor_exists_activation_with_badChain_tail F hexp hzero hgap P hP μ hμ κ hκ
 
 end FPPLattice

@@ -7,6 +7,7 @@ public import CurvatureVariance.Statements.TimeConstant.IsTimeConstant
 import FPPFluctuations.Lattice.Crude.Radius
 import FPPFluctuations.Lattice.Strip.PassageTime
 import FPPFluctuations.Lattice.CorChart.PassageTime
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Identification of corridor contacts with the axis-strip contacts at chart zero. -/
 
@@ -58,7 +59,7 @@ private theorem cor_contact_zero_familyBest (N : ℤ) (I : Finset ℤ) (G f : �
 
 theorem ae_corContact_zero_chart_iff (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (K : StripCompetition) (hN : 2 ≤ K.N)
     (_hS : K.I₁.Nonempty) (_hT : K.I₂.Nonempty)
@@ -66,7 +67,7 @@ theorem ae_corContact_zero_chart_iff (F : Measure ℝ≥0) [IsProbabilityMeasure
     ∀ᵐ ω ∂P, ∀ h c : ℝ, 0 ≤ h → ∀ p : Vertex 1,
       corContact 0 K.N K.I₁ K.I₂ K.G₁ K.G₂ K.F h c ω p ↔ K.IsContact ω c h p := by
   rw [cor_contact_zero_vertical] at hf
-  filter_upwards [ae_exists_termCost_eq_of_vertical_gap F hexp hatom P hP μ hμ κ hκ]
+  filter_upwards [ae_exists_termCost_eq_of_vertical_gap F hexp hzero P hP μ hμ κ hκ]
     with ω hterm h c hh p
   have he (x : Vertex 1) (hx : corInStrip 0 0 K.N x) : corExit 0 K.N K.F ω x ≠ ⊥ := by
     obtain ⟨_, _, _, _, he⟩ := hterm K.N hN K.F hf x ((cor_contact_zero_inStrip _ _).mp hx)
@@ -108,7 +109,7 @@ theorem ae_corContact_zero_chart_iff (F : Measure ℝ≥0) [IsProbabilityMeasure
 
 theorem corContactMass_zero_chart_eq (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (K : StripCompetition) (hN : 2 ≤ K.N)
     (hS : K.I₁.Nonempty) (hT : K.I₂.Nonempty)
@@ -116,7 +117,7 @@ theorem corContactMass_zero_chart_eq (F : Measure ℝ≥0) [IsProbabilityMeasure
     (h : ℝ) (hh : 0 ≤ h) :
     corContactMass P 0 K.N K.I₁ K.I₂ K.G₁ K.G₂ K.F h = K.contactMass P h := by
   refine lintegral_congr fun c => tsum_congr fun p => measure_congr ?_
-  filter_upwards [ae_corContact_zero_chart_iff F hexp hatom P hP μ hμ κ hκ K hN hS hT hf]
+  filter_upwards [ae_corContact_zero_chart_iff F hexp hzero P hP μ hμ κ hκ K hN hS hT hf]
     with ω hω
   exact propext (hω h c hh p)
 

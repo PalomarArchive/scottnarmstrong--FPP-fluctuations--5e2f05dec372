@@ -14,6 +14,7 @@ import Mathlib.MeasureTheory.Integral.Layercake
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-!
 # Bounded-parameter closure from the positive tail
@@ -120,7 +121,7 @@ private theorem scClose_integral_abs_le {Ω : Type*} [MeasurableSpace Ω]
 record amplitudes witnessing a failure at a bounded tail parameter. -/
 theorem sc_bounded_of_scUpper (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (ρ : ℝ) (hρ : 0 < ρ)
     (hρ' : ρ < 1 / 2)
     (hupper : ∀ (X₀ : ℝ) (n : ℕ → ℕ) (A x : ℕ → ℝ) (y : ℕ → ℤ),

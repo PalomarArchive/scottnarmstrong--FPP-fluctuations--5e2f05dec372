@@ -13,6 +13,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-!
 # Asymptotic sizes along aperture records
@@ -209,7 +210,7 @@ private theorem apCells_squeeze_rpow {n f : ℕ → ℝ} (hn : Tendsto n atTop a
 /-- Record asymptotics and the estimates needed to use polynomially many strip comparisons. -/
 theorem apertureRecord_sizes_of_bounds (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) (_ht₀ : |t₀| ≤ 1)
     (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1) (hr : 0 < r)
     (hG : ∀ v : ℝ, |v| ≤ r →
@@ -231,7 +232,7 @@ theorem apertureRecord_sizes_of_bounds (F : Measure ℝ≥0) [IsProbabilityMeasu
           C * (|(c j).slope - t₀| + (c j).widthSlope μ) ^ δ) ∧
       (BddAbove (Set.range S.x) → ∃ σ : ℝ, 0 < σ ∧ ∀ᶠ j in atTop,
         |(c j).slope - t₀| + (c j).widthSlope μ ≤ (c j).length ^ (-σ)) := by
-  have hW := assumptionW_of_atom_lt_half F hexp hatom
+  have hW := (⟨hexp, hzero⟩ : AssumptionW 1 F)
   obtain ⟨A₀, _, htrial⟩ := exists_apertureA_le F hW
   obtain ⟨K, hK, hmeasure⟩ := exists_measure_le_of_lt F hW (1 / 3) (by norm_num)
   obtain ⟨k, r₁, hk, hr₁, hcurv⟩ :=

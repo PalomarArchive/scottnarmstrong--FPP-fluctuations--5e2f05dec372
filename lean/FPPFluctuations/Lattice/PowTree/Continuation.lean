@@ -10,6 +10,7 @@ import FPPFluctuations.Lattice.Classical.Passage
 import FPPFluctuations.Lattice.ThmD
 import CurvatureVariance.Infra.FPP.Model
 import Mathlib.MeasureTheory.Order.Lattice
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Continuation to the nearest vertex to the doubled displacement, using reflection
 and translation of the full strip field. -/
@@ -27,7 +28,7 @@ private theorem powTree_vtx_add (a b c d : ℤ) : vtx a b + vtx c d = vtx (a + c
 theorem powTree_abs_near_from_upper
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (n : ℕ) (hn : 2 ≤ n) (t w : ℝ) (hw : 3 ≤ w) (k : ℤ)
@@ -139,7 +140,7 @@ theorem powTree_abs_near_from_upper
     change (0 : ℤ) = 2 * n at hh
     omega
   obtain ⟨_, _, hmean⟩ :=
-    integral_passageTime_sub_timeConstant_bounds F (assumptionW_of_atom_lt_half F hexp hatom)
+    integral_passageTime_sub_timeConstant_bounds F ⟨hexp, hzero⟩
   have hZ₀ : 0 ≤ ∫ ω, Z ω ∂P := by
     have hh := (hmean P hP μ hμ x z hxz).1
     have hnorm : powTangent μ t (point z - point x) ≤ μ.1 (point z - point x) := by

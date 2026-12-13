@@ -6,6 +6,7 @@ import FPPFluctuations.Lattice.PowPinCore.LowerTail
 import FPPFluctuations.Lattice.Strip.PassageTime
 import FPPFluctuations.Lattice.ThmD
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Movement and initial arrival bounds for the pinned lag window. -/
 
@@ -54,7 +55,7 @@ theorem pow_gain_eventually_movement_le {a c₀ : ℝ} (hc₀ : 0 < c₀)
 theorem pow_gain_eventually_vertical_lower
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) {κ c₀ : ℝ} (hκ : 0 < κ) (hc₀ : 0 < c₀)
     (i j : ℕ → ℤ)
@@ -63,7 +64,7 @@ theorem pow_gain_eventually_vertical_lower
       (stripTime 0 n ω (vtx 0 (i n)) (vtx 0 (j n))).toReal <
         (μ.1 (pt2 0 1) - 2 * κ) * ((j n : ℝ) - i n)} ≤ 1 / 32 := by
   obtain ⟨B, K, δ, hB, hK, hδ, ht⟩ := pow_measure_exists_lower_failure F
-    (assumptionW_of_atom_lt_half F hexp hatom) P hP μ hμ κ hκ
+    ⟨hexp, hzero⟩ P hP μ hμ κ hκ
   let R := Real.log (32 * K) / δ + |Real.log (32 * K) / δ|
   have hR : 0 ≤ R := by dsimp [R]; exact neg_le_iff_add_nonneg.mp (neg_abs_le _)
   have hbound : ENNReal.ofReal (K * Real.exp (-(δ * R))) ≤ 1 / 32 := by

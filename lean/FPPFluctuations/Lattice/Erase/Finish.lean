@@ -9,6 +9,7 @@ public import Mathlib.MeasureTheory.Measure.Prod
 import FPPFluctuations.Lattice.Erase.Integrated
 import FPPFluctuations.Lattice.Erase
 import FPPFluctuations.Lattice.Dirs.Estimates
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Contact erasure and the irregular-center bound from the dyadic regularity estimates. -/
 
@@ -25,7 +26,7 @@ open CurvatureVariance
 The conditional bound is the explicit integral after a fresh drawing of the square coordinates. -/
 theorem exists_measure_apertureErase_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (v : ℝ≥0) (θ aS C c₁ Cs : ℝ)
     (hθ : 0 < θ) (haS : 1 / 2 < aS) (haS₁ : aS < 0.6)
@@ -43,13 +44,13 @@ theorem exists_measure_apertureErase_le (F : Measure ℝ≥0) [IsProbabilityMeas
         (P.prod ν) {q | K.IsContact q.1 c h p ∧
           RegAbove μ v θ aS C c₁ Cs K.N p (2 * R) q.1 ∧ q ∈ E} ≤
             2 * ε * P {ω | K.IsContact ω c (B * R) p} := by
-  exact exists_measure_apertureErase_le_of_inputs exists_regAbove_estimates F hexp hatom P hP μ hμ κ hκ
+  exact exists_measure_apertureErase_le_of_inputs exists_regAbove_estimates F hexp hzero P hP μ hμ κ hκ
     v θ aS C c₁ Cs hθ haS haS₁ hC hc₁ hCs
 
 /-- Integrated bound with endpoint centers included for lag-independent exceptions. -/
 theorem lintegral_apertureErase_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (v : ℝ≥0) (θ aS C c₁ Cs : ℝ)
     (hθ : 0 < θ) (haS : 1 / 2 < aS) (haS₁ : aS < 0.6)
@@ -67,13 +68,13 @@ theorem lintegral_apertureErase_le (F : Measure ℝ≥0) [IsProbabilityMeasure F
         (∫⁻ c : ℝ, ∑' p : Vertex 1,
           P {ω | K.IsContact ω c h p ∧ RegAbove μ v θ aS C c₁ Cs K.N p (2 * R) ω ∧ ω ∈ E p}) ≤
           ENNReal.ofReal B * ε * (ENNReal.ofReal (R ^ 3) + K.contactMass P (B * R)) := by
-  exact lintegral_apertureErase_le_of_inputs exists_regAbove_estimates F hexp hatom P hP μ hμ κ hκ
+  exact lintegral_apertureErase_le_of_inputs exists_regAbove_estimates F hexp hzero P hP μ hμ κ hκ
     v θ aS C c₁ Cs hθ haS haS₁ hC hc₁ hCs
 
 /-- The largest failing dyadic scale estimate used in the contact recurrence. -/
 theorem lintegral_not_regAbove_contacts_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (v : ℝ≥0) (θ aS C c₁ Cs c ξ r₀ : ℝ)
     (hθ : 0 < θ) (haS : 1 / 2 < aS) (haS₁ : aS < 0.6)
@@ -92,7 +93,7 @@ theorem lintegral_not_regAbove_contacts_le (F : Measure ℝ≥0) [IsProbabilityM
           ENNReal.ofReal (B * Real.exp (-(c * ((2 : ℝ) ^ d) ^ ξ))) *
             (ENNReal.ofReal (((2 : ℝ) ^ d) ^ 3) + K.contactMass P (B * (2 : ℝ) ^ d))
         else 0 := by
-  exact lintegral_not_regAbove_contacts_le_of_inputs exists_regAbove_estimates F hexp hatom P hP μ hμ κ hκ
+  exact lintegral_not_regAbove_contacts_le_of_inputs exists_regAbove_estimates F hexp hzero P hP μ hμ κ hκ
     v θ aS C c₁ Cs c ξ r₀ hθ haS haS₁ hC hc₁ hCs hc hξ hr₀ htest
 
 end FPPLattice

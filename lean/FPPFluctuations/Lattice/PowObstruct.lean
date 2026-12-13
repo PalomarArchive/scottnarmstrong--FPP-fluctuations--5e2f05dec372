@@ -11,6 +11,7 @@ import FPPFluctuations.Lattice.PowObstruct.Sequence
 import FPPFluctuations.Lattice.PowTree.Tangent
 import FPPFluctuations.Lattice.RegDouble.Chart
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! The two-regime obstruction to small errors on a slope interval
 (power.tex, lines 494–500 and 539–569). -/
@@ -188,7 +189,7 @@ theorem pow_obstruction_of_contactBound_of_predictableCopy_of_inputs
       ∀ᵐ ω ∂P, ∀ k y : ℤ, ∃ z : ℝ,
         powPinCost μ n (t n) (deriv (slopeCost μ) (t n)) (lam n) k y ω = z := by
     filter_upwards [hdata, hlam] with n hn ⟨_, hl₀, hl₁⟩
-    apply pow_obstruct_pin_integrable_and_finite F hexp hatom P hP μ hμ hκ hn.2.2.2.1
+    apply pow_obstruct_pin_integrable_and_finite F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ hκ hn.2.2.2.1
     rw [abs_of_nonneg hl₀]
     linarith only [hn.2.2.1, hl₁.trans hetaκ, hκ]
   obtain ⟨n₀, _, hsup⟩ := hsup c₀ hc₀

@@ -22,6 +22,7 @@ import Mathlib.Topology.ContinuousMap.SecondCountableSpace
 import Mathlib.Topology.UniformSpace.CompactConvergence
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-!
 # Central aperture cost
@@ -306,7 +307,7 @@ theorem apertureRecord_posPart_tendstoInMeasure (F : Measure ℝ≥0) [IsProbabi
   let η := q.toReal / 4
   have hη : 0 < η := by dsimp [η]; exact div_pos (ENNReal.toReal_pos hq.ne' hqtop) (by norm_num)
   let c := S.chart hQ
-  obtain ⟨C, θ₀, hC, hθ₀, hconn⟩ := exists_measure_aperture_connect_le F hexp hatom P hP μ hμ t₀ ht₀
+  obtain ⟨C, θ₀, hC, hθ₀, hconn⟩ := exists_measure_aperture_connect_le F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ t₀ ht₀
     d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   let θ := min θ₀ 1
   have hθ : 0 < θ := lt_min hθ₀ one_pos
@@ -337,7 +338,7 @@ theorem apertureRecord_posPart_tendstoInMeasure (F : Measure ℝ≥0) [IsProbabi
     U hU (hrep.mono fun _ hj => hj.1.mono fun _ hw z => (hw z).1) hT (ε / 4) (by positivity)
   have hup' := hup.eventually (gt_mem_nhds (ENNReal.ofReal_pos.mpr hη))
   have hconn' := hconn S hQ a θ ha (by linarith only [ha₁]) hθ (min_le_left _ _)
-  obtain ⟨_, _, hsize⟩ := apertureRecord_sizes_of_bounds F hexp hatom P hP μ hμ t₀ ht₀
+  obtain ⟨_, _, hsize⟩ := apertureRecord_sizes_of_bounds F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ t₀ ht₀
     d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨_, _, _, _, hw, _, _, _, _⟩ := hsize S hQ
   filter_upwards [hcollapse, hrep, hup', hconn', apertureCentral_eventually_length_ge_two S N hh hN,
@@ -456,8 +457,8 @@ theorem bddAbove_apertureA_of_bounds (F : Measure ℝ≥0) [IsProbabilityMeasure
   by_contra hunb
   have hW := assumptionW_of_atom_lt_half F hexp hatom
   obtain ⟨S⟩ := nonempty_apertureRecordSeq F hW P hP μ hμ t₀ hunb
-  have hQ := apertureRecordQ_pos F hexp hatom P hP μ hμ t₀ S
-  have hx := bddAbove_apertureRecord_x F hexp hatom P hP μ hμ t₀ ht₀
+  have hQ := apertureRecordQ_pos F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ t₀ S
+  have hx := bddAbove_apertureRecord_x F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ t₀ ht₀
     d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG S
   exact apertureRecord_not_posPart_tendstoInMeasure F hW P hP μ hμ t₀ S hQ hx
     (apertureRecord_posPart_tendstoInMeasure F hexp hatom P hP μ hμ t₀ ht₀

@@ -14,6 +14,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-!
 # Dyadic aperture connectors
@@ -658,7 +659,7 @@ private theorem apCell_level_tail_le {v x : ℝ} (hv : 1 ≤ v) (hx : 0 < x) (k 
 A reflected right connector is traversed from x to the later anchor. -/
 theorem exists_measure_aperture_connect_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
     (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1) (hr : 0 < r)
     (hG : ∀ v : ℝ, |v| ≤ r →
@@ -677,10 +678,10 @@ theorem exists_measure_aperture_connect_le (F : Measure ℝ≥0) [IsProbabilityM
                 (c.reduced μ b x x₁ (passageTime ω x x₁ : ℝ))} ≤
           ENNReal.ofReal (C * Real.exp (-v)) := by
   obtain ⟨A, hA, hpair⟩ :=
-    exists_measure_aperture_pair_residual_le F hexp hatom P hP μ hμ t₀ ht₀
+    exists_measure_aperture_pair_residual_le F hexp hzero P hP μ hμ t₀ ht₀
       d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨_, _, hsize⟩ :=
-    apertureRecord_sizes_of_bounds F hexp hatom P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
+    apertureRecord_sizes_of_bounds F hexp hzero P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨J, L, hJ, hL, hterminal⟩ := apCell_terminal_tail F hexp P hP
   obtain ⟨B, hB, hbudget⟩ := apCell_budget_sum
   let M := (513 : ℕ) * 513

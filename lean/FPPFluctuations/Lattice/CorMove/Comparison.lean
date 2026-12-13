@@ -5,6 +5,7 @@ public import CurvatureVariance.Statements.TimeConstant.IsTimeConstant
 public import CurvatureVariance.Statements.Weights.IsIIDWeights
 import FPPFluctuations.Lattice.CorMove.Interval
 import FPPFluctuations.Lattice.Exploration.ChartCoupling
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! The unconditional ordered-interval comparison for the corridor shift. -/
 
@@ -20,7 +21,7 @@ open CurvatureVariance
 theorem exists_coupling_corBest_le_add_corShiftCharge
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (k N i₀ i₁ σ : ℤ)
     (hk : |k| ≤ 1) (hN : 2 ≤ N) (hI : i₀ ≤ i₁) (hσ : |σ| = 1)
@@ -42,7 +43,7 @@ theorem exists_coupling_corBest_le_add_corShiftCharge
           (corShiftCharge k N S S G H f c ω.1 : EReal) +
           ((if a then G (i + σ) - G i + f (j + σ) - f j else 0 : ℝ) : EReal) := by
   exact exists_coupling_corBest_le_add_corShiftCharge_of_inputs
-    exists_cor_shift_donor_coupling F hexp hatom P hP μ hμ κ hκ k N i₀ i₁ σ
+    exists_cor_shift_donor_coupling F hexp hzero P hP μ hμ κ hκ k N i₀ i₁ σ
     hk hN hI hσ G H f hG hH hf horder
 
 end FPPLattice

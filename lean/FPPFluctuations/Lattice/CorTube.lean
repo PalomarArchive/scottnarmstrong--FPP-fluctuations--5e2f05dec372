@@ -8,6 +8,7 @@ import FPPFluctuations.Lattice.CorTube.Schedule
 import FPPFluctuations.Lattice.CorTube.Types
 import FPPFluctuations.Lattice.CorChart.Coordinates
 import Mathlib.Algebra.Order.Floor.Semiring
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Finite lower bound for a cheap path confined to a corridor tube (corridors.tex, lines 232–271
 and 566–569). -/
@@ -31,7 +32,10 @@ private theorem corTube_weighted_floors_le {d : ℕ} (u v : Fin d → ℝ)
 
 theorem corCheapPath_tube_lower (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
+    (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+      ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ aMax rMax C D : ℝ, 0 < aMax ∧ 0 < rMax ∧ 1 ≤ C ∧ 1 ≤ D ∧
       ∀ k : ℤ, |k| ≤ 1 → ∀ z : {z : Vertex 1 // z ≠ 0}, ∀ a ∈ Ioo 0 aMax,
@@ -42,7 +46,7 @@ theorem corCheapPath_tube_lower (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         ENNReal.ofReal (Real.exp (-ℓ * ((corRate P μ k z a).toReal + δ))) ≤
           P (corCheapPath (corInternalEdges (corTube k z.1 h)) 0 z.1
               (μ.1 (point z.1) - a * ℓ + δ * ℓ)) := by
-  obtain ⟨A, M, K, hA, _hM, _hK, hshort⟩ := corTube_eventually_short F hexp hatom P hP μ hμ
+  obtain ⟨A, M, K, hA, _hM, _hK, hshort⟩ := corTube_eventually_short F hexp hzero hgap P hP μ hμ
   obtain ⟨J, hJ, hcorrection⟩ := corTube_measure_correction F
   let V := max 1 (max ((K : ℝ) + 2) (12 * ((K : ℝ) + 1) + (M + K + 2)))
   let W := 20 + (K : ℝ) + 2 * J

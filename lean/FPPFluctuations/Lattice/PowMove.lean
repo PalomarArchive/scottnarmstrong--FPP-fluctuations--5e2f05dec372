@@ -18,6 +18,9 @@ import FPPFluctuations.Lattice.Convex.Basic
 import FPPFluctuations.Lattice.Convex.Strict
 import FPPFluctuations.Lattice.ThmD
 import Mathlib.Analysis.Convex.Deriv
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
+import FPPFluctuations.Lattice.StrictCmp
 
 /-! Predictable copying and fixed-distance movement for ordered strip offers
 (power.tex, lines 369–387 and 419–481, and intrinsic.tex, lines 273–292).
@@ -35,7 +38,7 @@ open CurvatureVariance
 theorem pow_exists_predictableCopy
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F) :
     ∀ n : ℕ, 2 ≤ n → ∀ m : ℕ, 1 ≤ m → ∀ (I₁ I₂ : Finset ℤ), I₁.Nonempty → I₂.Nonempty →
       ∀ (g₁ g₂ : ℤ → ℝ), ∀ᵐ lag : ℝ ∂volume,
@@ -44,7 +47,7 @@ theorem pow_exists_predictableCopy
           Measurable (fun z : Config 1 × Config 1 => powFill (copy z.1) z.1 z.2) ∧
           (P.prod P).map (fun z => powFill (copy z.1) z.1 z.2) = P := by
   exact pow_exists_predictableCopy_of_readTrace P F hP
-    (pow_source_readTrace_of_atom_lt_half F hexp hatom P hP)
+    (pow_source_readTrace_of_atom_lt_half F hexp hzero P hP)
 
 private theorem powMove_deriv_support (μ : PtNorm 1) {t : ℝ}
     (hd : DifferentiableAt ℝ (slopeCost μ) t) (s : ℝ) :
@@ -132,7 +135,7 @@ theorem pow_contact200_of_atom_lt_half_of_inputs
   have hcontact := pow_contactBound_of_corridorBound P μ κ₁ a hfirst
   obtain ⟨c, hc, m₀, _, hobstruction⟩ :=
     h_pow_obstruction_of_contactBound_of_predictableCopy F hexp hatom P hP μ hμ κ₁ a hκ₁
-      (Or.inl ⟨ha, ha₁⟩) hcontact (pow_exists_predictableCopy F hexp hatom P hP)
+      (Or.inl ⟨ha, ha₁⟩) hcontact (pow_exists_predictableCopy F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP)
   have hfirstObstruction := hobstruction none ⟨ha, ha₁⟩
   obtain ⟨l₀, ε, _, hl₀, hε, _, hshrink⟩ :=
     pow_shrink_of_obstruction μ hstrict hC1 a none (Or.inl ⟨rfl, ha, ha₁⟩) (by
@@ -152,7 +155,7 @@ theorem pow_contact200_of_atom_lt_half_of_inputs
     F hexp hatom P hP μ hμ ⟨C, b, σ, hC, hb, hσ, hwidth⟩
   have hrate := h_pow_corRate_secants_of_log_direction F hexp hatom P hP μ hμ hdir
   exact pow_contactBound_of_corridorBound P μ κ 200
-    (pow_all_contact_of_rate F hexp hatom P hP μ hμ κ hκ hrate 200 (by norm_num))
+    (pow_all_contact_of_rate F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) (exists_gap_of_atom_lt_half F hatom) P hP μ hμ κ hκ hrate 200 (by norm_num))
 
 theorem pow_move_save_of_atom_lt_half_of_inputs
     (h_pow_obstruction_of_contactBound_of_predictableCopy :
@@ -287,7 +290,7 @@ theorem pow_move_save_of_atom_lt_half_of_inputs
     h_pow_corRate_secants_of_log_direction F hexp hatom P hP μ hμ κ hκ
   obtain ⟨η, hη, hsave⟩ := h_pow_move_save_of_regularContact_of_predictableCopy
     F hexp hatom P hP μ hμ κ 200 hκ (Or.inr rfl) hcontact
-    (pow_exists_predictableCopy F hexp hatom P hP)
+    (pow_exists_predictableCopy F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP)
   refine ⟨η, hη, fun ε hε => ?_⟩
   obtain ⟨p₀, hp₀, hbudget⟩ := hsave ε hε
   refine ⟨p₀, hp₀, fun δ hδ => ?_⟩

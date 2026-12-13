@@ -4,6 +4,7 @@ public import FPPFluctuations.Lattice.CorMove.Defs
 public import CurvatureVariance.Statements.TimeConstant.IsTimeConstant
 public import CurvatureVariance.Statements.Weights.IsIIDWeights
 import FPPFluctuations.Lattice.CorMove
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! The ordered-interval comparison from the chart-wide donor coupling. -/
 
@@ -19,7 +20,7 @@ open CurvatureVariance
 theorem exists_coupling_corBest_le_add_corShiftCharge_of_inputs
     (h_exists_cor_shift_donor_coupling : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (k N σ : ℤ) (_hk : |k| ≤ 1) (_hN : 2 ≤ N) (_hσ : |σ| = 1)
       (S T : Finset ℤ) (G H : ℤ → ℝ) (c : ℝ),
       ∃ Q : Measure (Config 1 × Config 1),
@@ -32,7 +33,7 @@ theorem exists_coupling_corBest_le_add_corShiftCharge_of_inputs
             dst e' = dst e ∧ ω.2 (dst e) = ω.1 e')
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (k N i₀ i₁ σ : ℤ)
     (hk : |k| ≤ 1) (hN : 2 ≤ N) (hI : i₀ ≤ i₁) (hσ : |σ| = 1)
@@ -58,8 +59,8 @@ theorem exists_coupling_corBest_le_add_corShiftCharge_of_inputs
     refine Or.inl ⟨i₀, i₁, hI, rfl, rfl, hG, hH, ?_⟩
     rwa [Finset.coe_Icc]
   have hcomparison := exists_coupling_corBest_le_add_corShiftCharge_of_shift_coupling
-    F hexp hatom P hP μ hμ κ hκ k N σ hk hN hσ S S G H f hST hf
-    (h_exists_cor_shift_donor_coupling F hexp hatom P hP k N σ hk hN hσ S S G H)
+    F hexp hzero P hP μ hμ κ hκ k N σ hk hN hσ S S G H f hST hf
+    (h_exists_cor_shift_donor_coupling F hexp hzero P hP k N σ hk hN hσ S S G H)
   dsimp only
   filter_upwards [hcomparison] with c hc
   obtain ⟨Q, hfst, hsnd, hroute⟩ := hc

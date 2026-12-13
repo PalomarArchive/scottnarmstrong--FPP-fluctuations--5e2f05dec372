@@ -12,6 +12,7 @@ import FPPFluctuations.Lattice.LocTest.FreeTest
 import FPPFluctuations.Lattice.ThmD
 import CurvatureVariance.Infra.FPP.Walks
 import CurvatureVariance.Paper.Proofs.Geometry.Classical
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Simultaneous control of all confined paths needed for the fine upper certificate. -/
 
@@ -87,7 +88,7 @@ private theorem corFill_offset_norm_le {k : ℤ} (hk : |k| ≤ 1) {y z : Vertex 
 
 theorem corFill_measure_not_upper_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ a B c : ℝ, 0 < a ∧ 0 < B ∧ 0 < c ∧
       ∀ {k N : ℤ} {p : Vertex 1} {r m n : ℕ} {u v δ d : ℝ},
@@ -101,8 +102,8 @@ theorem corFill_measure_not_upper_le (F : Measure ℝ≥0) [IsProbabilityMeasure
             (ENNReal.ofReal (Real.exp (-v)) + ENNReal.ofReal (B * Real.exp (-(c * m)))) := by
   obtain ⟨B₀, c₀, hB₀, hc₀, hconnector⟩ := corFill_measure_not_connector_le F hexp P hP
   obtain ⟨a, B₁, c₁, ha, hB₁, hc₁, hshort⟩ :=
-    corFill_measure_not_short_path_le F hexp hatom P hP μ hμ
-  obtain ⟨M, hM, hnorm⟩ := locTest_timeConstant_le F (assumptionW_of_atom_lt_half F hexp hatom)
+    corFill_measure_not_short_path_le F hexp hzero P hP μ hμ
+  obtain ⟨M, hM, hnorm⟩ := locTest_timeConstant_le F ⟨hexp, hzero⟩
   let e := 2 * μ.1 (pt2 1 0) + μ.1 (pt2 0 1)
   let B := max (B₀ + B₁) (max (2 * B₀ + 6 * M) e)
   let c := min c₀ c₁

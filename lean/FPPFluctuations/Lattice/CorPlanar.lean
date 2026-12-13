@@ -16,6 +16,7 @@ import FPPFluctuations.Lattice.Strip.Geodesic
 import FPPFluctuations.Lattice.Strip.PassageTime
 import FPPFluctuations.Lattice.ThmD
 import Mathlib.Data.EReal.Operations
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! The two-contact distance bound in the three corridor charts (corridors.tex, lines 358–373). -/
 
@@ -37,7 +38,7 @@ private theorem cor_planar_zero_arrival (N : ℤ) (I : Finset ℤ) (G : ℤ → 
 
 private theorem ae_corContact_dist_le_zero_chart (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (N : ℤ) (hN : 2 ≤ N)
     (S T : Finset ℤ) (G H f : ℤ → ℝ) (hST : corOrderedOffers S T G H (corVertical μ 0 - κ))
@@ -49,14 +50,14 @@ private theorem ae_corContact_dist_le_zero_chart (F : Measure ℝ≥0) [IsProbab
           (corArrivalMin 0 N (↑S) (↑T) G H c ω q).toReal| + 10 * h : ℝ) : EReal) := by
   let K : StripCompetition := ⟨N, S, T, G, H, f⟩
   obtain ⟨hS, hT⟩ := corOrderedOffers_nonempty hST
-  have hW := assumptionW_of_atom_lt_half F hexp hatom
+  have hW := (⟨hexp, hzero⟩ : AssumptionW 1 F)
   have hn : (0 : ℤ) + 2 ≤ N := by simpa only [zero_add] using hN
   have hf' : ∀ i j : ℤ, |f i - f j| ≤ (μ.1 (pt2 0 1) - κ) * |(i : ℝ) - j| := by
     simpa only [cor_contact_zero_vertical] using hf
-  filter_upwards [ae_corContact_zero_chart_iff F hexp hatom P hP μ hμ κ hκ K hN hS hT hf,
+  filter_upwards [ae_corContact_zero_chart_iff F hexp hzero P hP μ hμ κ hκ K hN hS hT hf,
     ae_exists_isStripWalk_isPath_walkCost_eq_stripTime F hW.2 P hP,
-    ae_exists_termCost_eq_of_vertical_gap F hexp hatom P hP μ hμ κ hκ,
-    ae_finite_stripBall F hexp hatom P hP] with ω hbridge hgeo hterm hball h c p q hh hp hq
+    ae_exists_termCost_eq_of_vertical_gap F hexp hzero P hP μ hμ κ hκ,
+    ae_finite_stripBall F hexp hzero P hP] with ω hbridge hgeo hterm hball h c p q hh hp hq
   have hh₀ : 0 ≤ h := by linarith only [hh]
   have hpc := (hbridge h c hh₀ p).mp hp
   have hqc := (hbridge h c hh₀ q).mp hq
@@ -84,7 +85,7 @@ private theorem ae_corContact_dist_le_zero_chart (F : Measure ℝ≥0) [IsProbab
 
 theorem ae_corTime_le_arrival_diff_add_of_contact (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (k N : ℤ) (hk : |k| ≤ 1) (hN : 2 ≤ N)
     (S T : Finset ℤ) (G H f : ℤ → ℝ)
@@ -104,10 +105,10 @@ theorem ae_corTime_le_arrival_diff_add_of_contact (F : Measure ℝ≥0) [IsProba
           (corArrivalMin k N (↑S) (↑T) G H c ω q).toReal| + 10 * h : ℝ) : EReal) := by
     by_cases hz : k = 0
     · subst k
-      exact ae_corContact_dist_le_zero_chart F hexp hatom P hP μ hμ κ hκ N hN S T G H f hST hf
-    have hW := assumptionW_of_atom_lt_half F hexp hatom
+      exact ae_corContact_dist_le_zero_chart F hexp hzero P hP μ hμ κ hκ N hN S T G H f hST hf
+    have hW := (⟨hexp, hzero⟩ : AssumptionW 1 F)
     filter_upwards [ae_cor_cost_ball_finite_and_timeIn_attained F hW.2 P hP,
-      ae_corContact_exits F hexp hatom P hP μ hμ κ hκ k N hk hN f hf]
+      ae_corContact_exits F hexp hzero P hP μ hμ κ hκ k N hk hN f hf]
       with ω hω hV h c p q hh hp hq
     have hgeo (x y : Vertex 1) (hx : corInStrip k 0 N x) (hy : corInStrip k 0 N y) :
         ∃ γ : (latticeGraph 1).Walk x y, corWalkIn (corStripEdges k 0 N) γ ∧

@@ -14,6 +14,8 @@ import FPPFluctuations.Lattice.Crude.ContactMass
 import FPPFluctuations.Lattice.Crude.ContactRoute
 import FPPFluctuations.Lattice.ApGeom.Bounds
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! Uniform polynomial contact mass for the ordered starting configurations of the aperture. -/
 
@@ -76,7 +78,7 @@ integrated regular-contact estimate. -/
 theorem exists_contactMass_le_of_orderedStarts_of_bounds_of_inputs
     (h_exists_lintegral_regular_contacts_le_of_bounds : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (t₀ : ℝ) (_ht₀ : |t₀| ≤ 1)
     (d₀ D₀ b₀ δ r : ℝ) (_hd₀ : 0 < d₀) (_hD₀ : 0 < D₀) (_hδ : 1 / 2 < δ) (_hδ₁ : δ ≤ 1) (_hr : 0 < r)
     (_hG : ∀ v : ℝ, |v| ≤ r →
@@ -118,7 +120,7 @@ theorem exists_contactMass_le_of_orderedStarts_of_bounds_of_inputs
   obtain ⟨v, hv, θ, C, c₁, Cs, q, η, Rtest, hθ, hC, hc₁, hCs, hq, hη, hRtest, htest⟩ :=
     exists_measure_not_locGood_le F hexp hatom aS haS haS₁
   obtain ⟨B, A, c, ξ, Nreg, hreg, hB, hA, hc, hξ, hNreg, hhreg, hregular⟩ :=
-    h_exists_lintegral_regular_contacts_le_of_bounds F hexp hatom P hP μ hμ t₀ ht₀
+    h_exists_lintegral_regular_contacts_le_of_bounds F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ t₀ ht₀
       d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG α hα v hv θ aS C c₁ Cs hθ haS haS₁ haSδ hC hc₁ hCs
   have hgap := abs_lt_norm_e2_of_bounds μ t₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   let κ := (μ.1 (pt2 0 1) - |b₀|) / 2
@@ -127,7 +129,7 @@ theorem exists_contactMass_le_of_orderedStarts_of_bounds_of_inputs
     (tendsto_rpow_neg_atTop hα).eventually (gt_mem_nhds hκ)
   obtain ⟨Nlip, hNlip⟩ := eventually_atTop.mp hevent
   obtain ⟨E, R₀, hE, hR₀, hirregular⟩ :=
-    lintegral_not_regAbove_contacts_le F hexp hatom P hP μ hμ κ hκ v θ aS C c₁ Cs q η Rtest
+    lintegral_not_regAbove_contacts_le F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ hκ v θ aS C c₁ Cs q η Rtest
       hθ haS haS₁ hC hc₁ hCs hq hη hRtest (htest P hP μ hμ)
   let N₀ := max Nreg Nlip
   have hN₀ : (2 : ℝ) ≤ N₀ := hNreg.trans (le_max_left _ _)
@@ -153,7 +155,7 @@ theorem exists_contactMass_le_of_orderedStarts_of_bounds_of_inputs
   have hvertF := jPoly_lipschitz_of_tilted (G := K.F) (β := -b₀) htiltF
     (by simpa only [neg_mul, sub_neg_eq_add] using htF)
   obtain ⟨hI₁, hI₂⟩ := apertureOrderedStarts_nonempty hstarts
-  obtain ⟨U, hU, hcrude⟩ := exists_contactMass_le_cubic_of_vertical_gap F hexp hatom P hP μ hμ
+  obtain ⟨U, hU, hcrude⟩ := exists_contactMass_le_cubic_of_vertical_gap F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ
     κ hκ K.N hN₂ (K.I₁.card + K.I₂.card)
   refine hbound (K.contactMass P) (erase_contactMass_mono K P)
     ⟨U, hU, hcrude K rfl hI₁ hI₂ le_rfl hvertF⟩ ?_
@@ -174,7 +176,7 @@ ordered offers, given the integrated regular-contact estimate. -/
 theorem exists_contactMass_le_of_bounds_of_inputs
     (h_exists_lintegral_regular_contacts_le_of_bounds : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (t₀ : ℝ) (_ht₀ : |t₀| ≤ 1)
     (d₀ D₀ b₀ δ r : ℝ) (_hd₀ : 0 < d₀) (_hD₀ : 0 < D₀) (_hδ : 1 / 2 < δ) (_hδ₁ : δ ≤ 1) (_hr : 0 < r)
     (_hG : ∀ v : ℝ, |v| ≤ r →

@@ -8,6 +8,7 @@ import FPPFluctuations.Lattice.PowEndpoint.Orientation
 import FPPFluctuations.Lattice.PowEndpoint.Rates
 import FPPFluctuations.Lattice.PowEndpoint.Shape
 import FPPFluctuations.Lattice.PowWidth.Regularity
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! Probability estimates for the location of the starts optimizing the reversed tilts. -/
 
@@ -38,7 +39,7 @@ theorem pow_endpoint_measure_wrong_start
       P {ω | ¬ ∃ k : ℤ, 0 < σ * ((k : ℝ) - j) ∧
         powLinearCost n q a ω = ((powEndpointTime n ω k a + q * ((k : ℝ) - a) : ℝ) : EReal)} ≤
         ENNReal.ofReal (B * (n : ℝ)⁻¹ ^ (2 : ℕ)) := by
-  obtain ⟨B₀, hB₀, hlow⟩ := pow_endpoint_uniform_lower F hexp hatom P hP μ hμ
+  obtain ⟨B₀, hB₀, hlow⟩ := pow_endpoint_uniform_lower F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ
   obtain ⟨B₁, hB₁, hupp⟩ := pow_endpoint_strip_upper F hexp hatom P hP μ hμ hC1
   obtain ⟨hd, H, hH, hHolder⟩ := pow_slopeCost_deriv_holder μ hC1
   obtain ⟨c, hc, hc₁, hshape⟩ := pow_endpoint_tilt_competitor μ hd hH hHolder

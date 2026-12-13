@@ -10,6 +10,7 @@ import FPPFluctuations.Lattice.CorContact.Routes
 import FPPFluctuations.Lattice.CorContact.Coercivity
 import FPPFluctuations.Lattice.CorPlanar
 import FPPFluctuations.Lattice.CorChart.PassageTime
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Regular contacts near the terminal face have bounded chart diameter. -/
 
@@ -98,7 +99,7 @@ private theorem corCount_terminal_exit {μ : PtNorm 1} {k N : ℤ} {ε C₀ κ :
 
 theorem corCount_lintegral_terminal_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (ε C₀ : ℝ) (K₀ : ℕ)
     (hε : 0 ≤ ε) (hκε : 2 * ε ≤ κ / 2) (hC₀ : 0 ≤ C₀) (hK₀ : 2 ≤ K₀) :
@@ -130,12 +131,12 @@ theorem corCount_lintegral_terminal_le (F : Measure ℝ≥0) [IsProbabilityMeasu
   rw [cor_lintegral_count_swap E hE]
   let Z := (2 * (W * R) + 1) ^ 2
   refine (lintegral_mono_ae (g := fun _ => (Z : ℝ≥0∞) * ENNReal.ofReal (6 * h)) ?_).trans ?_
-  · filter_upwards [ae_corTime_le_arrival_diff_add_of_contact F hexp hatom P hP μ hμ κ hκ
+  · filter_upwards [ae_corTime_le_arrival_diff_add_of_contact F hexp hzero P hP μ hμ κ hκ
         k N hk hN S T G H f hST hf,
-      ae_corContact_band F hexp hatom P hP μ hμ κ hκ k N hk hN S T G H f hST hf,
-      ae_corBest_eq_route_min F hexp hatom P hP μ hμ κ hκ k N hk hN S T
+      ae_corContact_band F hexp hzero P hP μ hμ κ hκ k N hk hN S T G H f hST hf,
+      ae_corBest_eq_route_min F hexp hzero P hP μ hμ κ hκ k N hk hN S T
         (.inl (corOrderedOffers_nonempty hST).1) G H f hf,
-      ae_corContact_exits F hexp hatom P hP μ hμ κ hκ k N hk hN f hf]
+      ae_corContact_exits F hexp hzero P hP μ hμ κ hκ k N hk hN f hf]
       with ω hplan ⟨u, v, _, _, hband⟩ hbest hexit
     have hlag (c : ℝ) (p : Vertex 1) (hp : (c, ω) ∈ E p) :
         c ∈ Icc (u - v - 3 * h) (u - v + 3 * h) := by

@@ -8,6 +8,7 @@ import CurvatureVariance.Infra.EfronStein.Coordinates
 import CurvatureVariance.Infra.FPP.ConcentrationRestricted
 import CurvatureVariance.Infra.FPP.Model
 import Mathlib.Probability.Moments.IntegrableExpMul
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! # Single-edge covariance for planar passage time
 
@@ -134,7 +135,7 @@ private theorem sc_integral_comp {A B : Type*} [MeasurableSpace A] [MeasurableSp
 theorem sc_covariance_ge_geodesic_edge_of_atom_lt_half
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F)
     (v : ℝ≥0) (hv : minWeight F < v) (z : Vertex 1) (e : Edge 1) :
     let I := fun ω : Config 1 => if v ≤ ω e then (1 : ℝ) else 0

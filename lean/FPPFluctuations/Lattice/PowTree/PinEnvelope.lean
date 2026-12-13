@@ -10,6 +10,7 @@ import FPPFluctuations.Lattice.IntMoments
 import FPPFluctuations.Lattice.Convex.Basic
 import FPPFluctuations.Lattice.PowTree.PinGeometry
 import Mathlib.MeasureTheory.Integral.Layercake
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Terminal minima on the good event and an integrable charge for its complement. -/
 
@@ -23,7 +24,7 @@ open scoped NNReal ENNReal
 theorem powTree_pin_finish
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (κ : ℝ) (hκ : 0 < κ) :
     ∃ C : ℝ, 0 < C ∧ ∃ N : ℕ, 2 ≤ N ∧ ∀ (n : ℕ), N ≤ n → ∀ t w lam : ℝ,
@@ -46,7 +47,7 @@ theorem powTree_pin_finish
   let M := μ.1 (pt2 0 1)
   have hM : 0 ≤ M := apply_nonneg _ _
   obtain ⟨D, c, hD, hc, hcore⟩ :=
-    pow_ae_terminalMin_attained_of_atom_lt_half F hexp hatom P hP μ hμ κ₀ hκ
+    pow_ae_terminalMin_attained_of_atom_lt_half F hexp hzero P hP μ hμ κ₀ hκ
   obtain ⟨K, hK, hind⟩ := powTree_integral_indicator_le P
   obtain ⟨N, hN⟩ := eventually_atTop.mp (powTree_eventually_exp_neg_sqrt_le 4)
   let A := D + slopeCost μ 0 + 4 * M + 2 * κ

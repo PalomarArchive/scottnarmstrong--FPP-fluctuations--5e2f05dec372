@@ -11,6 +11,7 @@ import FPPFluctuations.Lattice.Crude.ContactIntegral
 import FPPFluctuations.Lattice.Crude.ContactRoute
 import FPPFluctuations.Lattice.Strip.Geodesic
 import FPPFluctuations.Lattice.ThmD
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! The contact count has cubic growth at fixed width and start budget. -/
 
@@ -26,7 +27,7 @@ open CurvatureVariance
 /-- Crude contact mass, uniform in starting and terminal offers for a fixed width and start budget. -/
 theorem exists_contactMass_le_cubic_of_vertical_gap (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (N : ℤ) (hN : 2 ≤ N) (m : ℕ) :
     ∃ C : ℝ, 0 < C ∧ ∀ K : StripCompetition, K.N = N →
@@ -34,7 +35,7 @@ theorem exists_contactMass_le_cubic_of_vertical_gap (F : Measure ℝ≥0) [IsPro
       (∀ j k : ℤ, |K.F j - K.F k| ≤ (μ.1 (pt2 0 1) - κ) * |(j : ℝ) - k|) →
       ∀ h : ℝ, 1 ≤ h → K.contactMass P h ≤ ENNReal.ofReal (C * (1 + h) ^ 3) := by
   classical
-  obtain ⟨R, _, hR, _, hrad⟩ := crude_exists_radius F hexp hatom P hP μ hμ κ hκ
+  obtain ⟨R, _, hR, _, hrad⟩ := crude_exists_radius F hexp hzero P hP μ hμ κ hκ
   have hN₀ : 0 ≤ (N : ℝ) := by exact_mod_cast (show 0 ≤ N by omega)
   let L := 2 * R * ((N : ℝ) + 4) + 3
   let C := 6 * L ^ 2 * R * ((m : ℝ) + 1)
@@ -49,9 +50,9 @@ theorem exists_contactMass_le_cubic_of_vertical_gap (F : Measure ℝ≥0) [IsPro
     fun i : ℤ => hrad K.N hKN₂ (vtx 0 i) (crude_inStrip_vtx_left (by omega) i)
   have hAll := ae_all_iff.mpr hYae
   have hg := ae_exists_isStripWalk_isPath_walkCost_eq_stripTime F
-    (assumptionW_of_atom_lt_half F hexp hatom).2 P hP
-  have ht := ae_exists_termCost_eq_of_vertical_gap F hexp hatom P hP μ hμ κ hκ
-  have hfw := ae_exists_famMin_eq_of_vertical_gap F hexp hatom P hP μ hμ κ hκ
+    hzero P hP
+  have ht := ae_exists_termCost_eq_of_vertical_gap F hexp hzero P hP μ hμ κ hκ
+  have hfw := ae_exists_famMin_eq_of_vertical_gap F hexp hzero P hP μ hμ κ hκ
   have hlags : ∀ᵐ ω ∂P, (∑' p, volume {c : ℝ | K.IsContact ω c h p}) ≤
       ∑ i ∈ K.I₁, ENNReal.ofReal A * ENNReal.ofReal (Y i ω ^ 2) := by
     filter_upwards [hAll, hg, ht, hfw] with ω hrω hgω htω hfwω

@@ -18,6 +18,7 @@ import FPPFluctuations.Lattice.ThmD
 import CurvatureVariance.Infra.FPP.Model
 import Mathlib.MeasureTheory.Measure.Continuity
 import Mathlib.Tactic.Linarith
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! Attainment, tightness, and localization of the penalized strip minimum
 in scales.tex, lines 428–459. -/
@@ -139,7 +140,7 @@ theorem sc_penalized_endpoint_collapse_of_atom_lt_half
         (c j).Q / (c j).width μ * deriv (φ j i) s| ≤ μ.1 (pt2 0 1) - κ := by
     filter_upwards [hpen, hlower] with j hp hn'
     exact ⟨hn'.1, fun i s => ((hp i).2.1 s).2.1.differentiableAt, fun i s => ((hp i).2.1 s).2.2.2⟩
-  have hupper := sc_tight_trim_test F hexp hatom P hP μ hμ c N hn hq hρ
+  have hupper := sc_tight_trim_test F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ c N hn hq hρ
     (fun j => (hscale j).1) φ hκ hdiff (half_pos hε) htest
   filter_upwards [hlower, hpen, hupper, htestPen mode lam hlam hmode] with j hj hp hu htp
   let b := c j
@@ -293,7 +294,7 @@ theorem sc_exists_penalized_tight_of_atom_lt_half
         (c j).Q / (c j).width μ * deriv (φ j i) s| ≤ μ.1 (pt2 0 1) - κ := by
     filter_upwards [hpen, hlower] with j hp hn'
     exact ⟨hn'.1, fun i s => ((hp i).2.1 s).2.1.differentiableAt, fun i s => ((hp i).2.1 s).2.2.2⟩
-  have hupper := sc_tight_trim_test F hexp hatom P hP μ hμ c N hn hq hρ
+  have hupper := sc_tight_trim_test F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ c N hn hq hρ
     (fun j => (hscale j).1) φ hκ hdiff (half_pos hε) htest
   let M := R + 1 + 2 * J * lam + J / (q * q) + Z
   refine sc_tight_all_tails P (fun j ω => U j ω 0)

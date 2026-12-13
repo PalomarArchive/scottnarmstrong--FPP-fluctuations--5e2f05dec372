@@ -20,6 +20,8 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Tactic.Linarith
 import FPPFluctuations.Lattice.ScTightLoc.Bounds
 import Mathlib.Analysis.Normed.Ring.InfiniteSum
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! Lower comparisons for the aperture kernel (aperture.tex, lines 505–526). -/
 
@@ -380,7 +382,7 @@ private def apTightNear (c : ApertureChart) (x y : Vertex 1) : Prop :=
 private theorem apTight_near_of_bounds
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
     (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1) (hr : 0 < r)
     (hG : ∀ v : ℝ, |v| ≤ r →
@@ -391,7 +393,7 @@ private theorem apTight_near_of_bounds
       P ((S.chart hQ j).lowChordEvent μ H L (apTightNear (S.chart hQ j))) ≤
         ENNReal.ofReal (K / (1 + L) ^ 2) := by
   obtain ⟨C, θ₀, hC, hθ₀, hext⟩ :=
-    exists_measure_aperture_extend_le F hexp hatom P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
+    exists_measure_aperture_extend_le F hexp hzero P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   let θ := min θ₀ (1 / 4)
   have hθ : 0 < θ := lt_min hθ₀ (by norm_num)
   have hθ₁ : θ ≤ 1 / 4 := min_le_right _ _
@@ -415,7 +417,7 @@ private theorem apTight_near_of_bounds
   refine ⟨K, R, hK, hR, ?_⟩
   let c := S.chart hQ
   obtain ⟨_, _, hs⟩ :=
-    apertureRecord_sizes_of_bounds F hexp hatom P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
+    apertureRecord_sizes_of_bounds F hexp hzero P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨_, _, ht, _, hw, hu, _, _, _⟩ := hs S hQ
   have hn : Tendsto (fun j => (c j).length) atTop atTop :=
     tendsto_natCast_atTop_atTop.comp S.strictMono.tendsto_atTop
@@ -841,12 +843,12 @@ theorem apertureRecord_lowChordEvent_tail (F : Measure ℝ≥0) [IsProbabilityMe
       P ((S.chart hQ j).lowChordEvent μ H L (fun _ _ => True)) ≤
         ENNReal.ofReal (K / (1 + L) ^ 2) := by
   obtain ⟨K₁, R, hK₁, hR, hnear⟩ :=
-    apTight_near_of_bounds F hexp hatom P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG S hQ H hH
+    apTight_near_of_bounds F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG S hQ H hH
   obtain ⟨K₂, R₂, u₀, e₀, hK₂, _, hu₀, he₀, hfar⟩ :=
     apTight_far_of_bounds F hexp hatom P hP μ hμ H hH
   let c := S.chart hQ
   obtain ⟨C, hC, hsize⟩ :=
-    apertureRecord_sizes_of_bounds F hexp hatom P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
+    apertureRecord_sizes_of_bounds F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨_, _, ht, hq, _, hu, _, hsec, _⟩ := hsize S hQ
   have hn : Tendsto (fun j => (c j).length) atTop atTop :=
     tendsto_natCast_atTop_atTop.comp S.strictMono.tendsto_atTop

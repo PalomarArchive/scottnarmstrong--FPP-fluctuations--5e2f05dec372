@@ -5,6 +5,7 @@ import FPPFluctuations.Lattice.LocTest.Certificate
 import FPPFluctuations.Lattice.LocTest.Tail
 import FPPFluctuations.Lattice.Crude.ContactRoute
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Contact erasure and the largest failing dyadic scale bound. -/
 
@@ -56,7 +57,7 @@ theorem lintegral_not_regAbove_contacts_le_of_inputs
             |(stripTime 0 N ω x y).toReal - μ.1 (point y - point x)| ≤ A * R ^ (0.85 : ℝ))))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (v : ℝ≥0) (θ aS C c₁ Cs c ξ r₀ : ℝ)
     (hθ : 0 < θ) (haS : 1 / 2 < aS) (haS₁ : aS < 0.6)
@@ -77,7 +78,7 @@ theorem lintegral_not_regAbove_contacts_le_of_inputs
         else 0 := by
   classical
   obtain ⟨B₀, R₁, hB₀, hR₁, herase⟩ :=
-    lintegral_apertureErase_le_of_inputs h_exists_regAbove_estimates F hexp hatom P hP μ hμ κ hκ
+    lintegral_apertureErase_le_of_inputs h_exists_regAbove_estimates F hexp hzero P hP μ hμ κ hκ
       v θ aS C c₁ Cs hθ haS haS₁ hC hc₁ hCs
   obtain ⟨S, hS⟩ := erase_eventually_dyadic_tail hc hξ
   let R₀ := max R₁ (max S r₀)
