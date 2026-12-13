@@ -94,8 +94,8 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-53 | Opus | claude-3 | 1 min |
 | audit-AUD-54 | Opus | claude-5 | 0 min |
 | audit-AUD-55 | Opus | claude-13 | 1 min |
-| audit-AUD-56 | Opus | claude-14 | 0 min |
-| audit-AUD-57 | Opus | claude-5 | 0 min |
+| audit-AUD-56 | Opus | claude-14 | 1 min |
+| audit-AUD-57 | Opus | claude-5 | 1 min |
 | audit-AUD-58 | Opus | claude-3 | 0 min |
 
 ### Recent landings
