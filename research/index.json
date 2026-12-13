@@ -708,7 +708,9 @@
       "tex": "archive/20261213T142141Z/planar.tex",
       "pdf_sha256": "f259c6e6ec1e7d62f0666f1b29657b210fb78235dddf3f97162d77808c0bf4e0",
       "tex_sha256": "38d30309893b76e49fe9add798027dc4ff3597a5752c5e2e26df0ff66bdf3ef7",
-      "block_heights": [],
+      "block_heights": [
+        979989
+      ],
       "historical_digest": false
     },
     {
@@ -971,16 +973,18 @@
       "folder": "archive/20261213T142141Z",
       "submitted_utc": "2026-12-13 14:21:41",
       "manifest_sha256": "736e7c5c7acef38067a9eb70b26d1926f5ac862af21fc796f5f8ad9bf5c48e3d",
-      "last_check_utc": "2026-12-13T14:42:41+00:00",
+      "last_check_utc": "2026-12-13T15:12:19+00:00",
       "files": 3,
-      "confirmed": 0,
-      "heights": []
+      "confirmed": 3,
+      "heights": [
+        979989
+      ]
     },
     "B23": {
       "folder": "archive/20261213T144830Z",
       "submitted_utc": "2026-12-13 14:48:30",
       "manifest_sha256": "6b9e5672393d44aa161fd16a00cf82d185f277e05fa9a2588ec2e5d7a4f9e0b3",
-      "last_check_utc": "2026-12-13T14:48:32+00:00",
+      "last_check_utc": "2026-12-13T15:12:13+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []
@@ -989,7 +993,7 @@
       "folder": "archive/20261213T145302Z",
       "submitted_utc": "2026-12-13 14:53:02",
       "manifest_sha256": "285330451d471a8b389722753de4c5e0934244da690c8b15616790845020753b",
-      "last_check_utc": "2026-12-13T14:53:04+00:00",
+      "last_check_utc": "2026-12-13T15:12:14+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []
@@ -1086,6 +1090,13 @@
       "block_time_utc": "2026-12-13T12:48:04+00:00",
       "merkle_root": "cef3cb1f27072d4b23ed06962f45f6c25ea53f6b35abd0cae5aba5f1c246af54",
       "header_hex": "00e0ff3fb64602983a289c0af048085e31af4acd2cf7609f077b0000000000000000000054af46c2f1a5abe5cad0ab356b3fa55ec2f6452f9606ed234b2d07271fcbf3ce04941e6b09170217ab8eac10"
+    },
+    "979989": {
+      "height": 979989,
+      "block_hash": "000000000000000000007bca3f111826ec8079506c1e31561d3469f6fac2e795",
+      "block_time_utc": "2026-12-13T14:39:29+00:00",
+      "merkle_root": "31c5fbf8bed21c5376a961b0d1fea33420cc442816b4b0d611094923ccb51e85",
+      "header_hex": "00609226721a5f7c82a1a34c7f9462c70b32583ef1c6f38be60801000000000000000000851eb5cc23490911d6b0b4162844cc2034a3fed1b061a976531cd2bef8fbc53121ae1e6b09170217282d4a4d"
     }
   }
 }

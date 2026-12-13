@@ -1,34 +1,52 @@
 {
-  "checked_at_utc": "2026-12-13T14:42:41+00:00",
+  "checked_at_utc": "2026-12-13T15:12:19+00:00",
   "manifest_sha256": "736e7c5c7acef38067a9eb70b26d1926f5ac862af21fc796f5f8ad9bf5c48e3d",
   "file_count": 3,
-  "bitcoin_proof_count": 0,
+  "bitcoin_proof_count": 3,
   "pending_attestations": {
     "https://bob.btc.calendar.opentimestamps.org": 3,
     "https://finney.calendar.eternitywall.com": 3,
     "https://btc.calendar.catallaxy.com": 3,
     "https://alice.btc.calendar.opentimestamps.org": 3
   },
-  "headers": [],
+  "headers": [
+    {
+      "height": 979989,
+      "block_hash": "000000000000000000007bca3f111826ec8079506c1e31561d3469f6fac2e795",
+      "block_time_utc": "2026-12-13T14:39:29+00:00",
+      "merkle_root": "31c5fbf8bed21c5376a961b0d1fea33420cc442816b4b0d611094923ccb51e85",
+      "header_hex": "00609226721a5f7c82a1a34c7f9462c70b32583ef1c6f38be60801000000000000000000851eb5cc23490911d6b0b4162844cc2034a3fed1b061a976531cd2bef8fbc53121ae1e6b09170217282d4a4d"
+    }
+  ],
   "proofs": [
     {
       "file": "SHA256SUMS",
       "sha256": "736e7c5c7acef38067a9eb70b26d1926f5ac862af21fc796f5f8ad9bf5c48e3d",
-      "proof_sha256": "13237cf59c1dc8b29365f17966a63e82c2d8dcd6bd3e6cd37324334eabfee91d",
-      "block_heights": []
+      "proof_sha256": "855928c7c8fecaa9bfdbbd5852d916bad5332fed3d69c5b372b355332a9def66",
+      "block_heights": [
+        979989
+      ]
     },
     {
       "file": "planar.pdf",
       "sha256": "f259c6e6ec1e7d62f0666f1b29657b210fb78235dddf3f97162d77808c0bf4e0",
-      "proof_sha256": "f6841a9cd4c8e77e10d5edbd6a1855d89703db8d0a0f36301bf3862b1ae2090b",
-      "block_heights": []
+      "proof_sha256": "c91f395523543ab0c2dedbe1d35ae7e79bd325c4c93cebc75eed819eac8a4aa9",
+      "block_heights": [
+        979989
+      ]
     },
     {
       "file": "planar.tex",
       "sha256": "38d30309893b76e49fe9add798027dc4ff3597a5752c5e2e26df0ff66bdf3ef7",
-      "proof_sha256": "84ff64ccfb2f10bab86fd045e97463d331cfb3c5b3908e344df67e0932bdca10",
-      "block_heights": []
+      "proof_sha256": "c593f2f0ff3bda4b0b882cbb20af87ef8ffd56dd4f4fd6fb0babcfdabaf253a9",
+      "block_heights": [
+        979989
+      ]
     }
   ],
-  "verification": "Local SHA-256 and OTS receipt checks. No confirmed Bitcoin attestation yet."
+  "verification": "Local SHA-256, OTS tree replay, header Merkle root and proof of work. Header and height checked via Blockstream and mempool.space, without local full-node chain validation.",
+  "tips": {
+    "https://blockstream.info/api": 979994,
+    "https://mempool.space/api": 979994
+  }
 }
