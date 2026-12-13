@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 08:11 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 08:14 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -80,7 +80,7 @@
 | L-SC-2 | Lemma scalelem, Lemma swap (deterministic scale comparisons, `B`, shift `B(s,t&#x27;) ≤ C(B + √(s | scales.tex 132–176 | 1,250 | SC-SCALE (landed), SC-SWAP (landed) | 🟦 landed, audit pending |
 | L-SC-3 | records for a contradiction; symmetric transverse width | scales.tex 177–260 | 1,750 | SC-TAIL (landed), SC-WIDTH (landed) | 🟦 landed, audit pending |
 | L-SC-4 | uniform estimates on small cells; Lemma connect | scales.tex 261–303 | 1,750 | SC-PAIR (landed), SC-CONNECT (landed), SC-EXTEND (landed) | 🟦 landed, audit pending |
-| L-SC-5 | large values of the tail parameter (stopping construction with BK) | scales.tex 304–360 | 2,500 | SC-SUMTAIL (landed), SC-LARGE-CUT (landed), SC-LARGE-UP (planned), SC-LARGE-LOW (running), SC-LARGE (planned) | ⏳ in progress |
+| L-SC-5 | large values of the tail parameter (stopping construction with BK) | scales.tex 304–360 | 2,500 | SC-SUMTAIL (landed), SC-LARGE-CUT (landed), SC-LARGE-UP (landed), SC-LARGE-LOW (running), SC-LARGE (planned) | ⏳ in progress |
 | L-SC-6 | choosing the penalties; trimming excursions | scales.tex 361–425 | 1,750 | SC-PEN (landed), SC-TRIM (running) | ⏳ in progress |
 | L-SC-7 | Lemma tight (localization) | scales.tex 426–460 | 1,250 | SC-TIGHT-GLOBAL (running), SC-TIGHT-LOC (running), SC-TIGHT (planned), SC-LIM (landed) | ⏳ in progress |
 | L-SC-8 | Prop balance (penalty derivatives in the limit; Monge ⇒ convex) | scales.tex 461–542 | 3,500 | SC-BAL-SHIFT (planned), SC-BAL-LIMIT (planned), SC-BAL (planned) | · not started |
@@ -95,7 +95,7 @@
 | L-POW-8 | Thm shape (A), Thm fluc (B) (= A-L7) | power.tex 743–760 | 1,000 | POW-DEDUCE (landed), POW-FLUC (planned), POW-SHAPE (planned) | ⏳ in progress |
 | L-INT-2 | coordinates; Lemma cell (connections, cell lower bounds with stretched-exponential `Z_i`, localization) | intrinsic.tex 156–262 | 3,500 | INT-CAPS (planned), INT-CELL (planned), INT-COORD (landed), INT-PAIR (planned) | ⏳ in progress |
 | L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), INT-SOFT (landed), POW-ENDPOINT (planned), POW-MOVE (planned), POW-SAVE (planned) | ⏳ in progress |
-| L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | INT-EPI (landed), INT-EPIPROPS (running), INT-LAWS (running), INT-LIMIT-LOGIC (landed) | ⏳ in progress |
+| L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | INT-EPI (landed), INT-EPIPROPS (running), INT-LAWS (landed), INT-LIMIT-LOGIC (landed) | ⏳ in progress |
 | L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed) | 🟦 landed, audit pending |
 | L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (landed), INT-MOMENTS (landed), INT-RECORD (landed) | 🟦 landed, audit pending |
 | L-INT-7 | Thm main (A), Thm regular (B), Cor power (= A-L3, A-L4a/b) | intrinsic.tex 618–640 | 1,250 | INT-MOMENTS (landed), INT-POWERSCALE (landed), INT-REGULAR (planned) | ⏳ in progress |
@@ -112,7 +112,7 @@
 | L-APE-2 | comparison for two families (Prop move), local directions (Lemma dirs), contacts for ordered families (modifies lat §§3–6) | aperture.tex 119–295 | 6,000 | P-MOVE (planned), P-DIRS (planned) | · not started |
 | L-APE-3 | scales for a contradiction; Lemma sizes; the symmetric width under (G) | aperture.tex 296–392 | 1,750 | P-GEOM (landed), P-RECORD (landed), P-CELLS-SIZE (landed) | 🟦 landed, audit pending |
 | L-APE-4 | cells; Lemma connect | aperture.tex 393–426 | 1,250 | P-CELLS (landed) | 🟦 landed, audit pending |
-| L-APE-5 | large values of the tail parameter | aperture.tex 427–479 | 1,750 | P-SUMTAIL (landed), P-LARGE-UPPER (running), P-LARGE (planned) | ⏳ in progress |
+| L-APE-5 | large values of the tail parameter | aperture.tex 427–479 | 1,750 | P-SUMTAIL (landed), P-LARGE-UPPER (planned), P-LARGE (planned) | ⏳ in progress |
 | L-APE-6 | penalties; Lemma tight | aperture.tex 480–531 | 1,750 | P-TIGHT-LOC (planned), P-TIGHT (planned) | · not started |
 | L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | P-LIM (landed), P-BAL-a (planned), P-BAL-b (planned) | ⏳ in progress |
 | L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | P-CENTRAL (planned), P-TAILS-BLOCK (planned) | · not started |
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 08:13 | `3a8a1c5a3` | INT-LAWS |
+| 2026-12-13 08:12 | `71bdf188a` | SC-LARGE-UP |
 | 2026-12-13 08:09 | `e4f45d1b4` | INT-LOCAL-EVENT, SC-PEN |
 | 2026-12-13 08:08 | `e9832651d` | INT-EPI, INT-SOFT |
 | 2026-12-13 08:07 | `f82feef44` | REG-FLAT |
@@ -268,6 +270,11 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 08:13 | 86,569 | 591 |
+| 2026-12-13 08:13 | 86,569 | 591 |
+| 2026-12-13 08:12 | 86,514 | 590 |
+| 2026-12-13 08:12 | 86,514 | 590 |
+| 2026-12-13 08:11 | 85,626 | 585 |
 | 2026-12-13 08:09 | 85,626 | 585 |
 | 2026-12-13 08:09 | 84,983 | 581 |
 | 2026-12-13 08:09 | 85,626 | 585 |
@@ -293,8 +300,3 @@
 | 2026-12-13 07:59 | 81,356 | 556 |
 | 2026-12-13 07:59 | 79,856 | 552 |
 | 2026-12-13 07:57 | 79,856 | 552 |
-| 2026-12-13 07:57 | 79,856 | 552 |
-| 2026-12-13 07:56 | 78,612 | 545 |
-| 2026-12-13 07:56 | 79,856 | 552 |
-| 2026-12-13 07:56 | 77,170 | 537 |
-| 2026-12-13 07:55 | 77,170 | 537 |
