@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 07:59 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 08:01 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -80,7 +80,7 @@
 | L-SC-2 | Lemma scalelem, Lemma swap (deterministic scale comparisons, `B`, shift `B(s,t&#x27;) ≤ C(B + √(s | scales.tex 132–176 | 1,250 | SC-SCALE (landed), SC-SWAP (landed) | 🟦 landed, audit pending |
 | L-SC-3 | records for a contradiction; symmetric transverse width | scales.tex 177–260 | 1,750 | SC-TAIL (landed), SC-WIDTH (landed) | 🟦 landed, audit pending |
 | L-SC-4 | uniform estimates on small cells; Lemma connect | scales.tex 261–303 | 1,750 | SC-PAIR (landed), SC-CONNECT (landed), SC-EXTEND (running) | ⏳ in progress |
-| L-SC-5 | large values of the tail parameter (stopping construction with BK) | scales.tex 304–360 | 2,500 | SC-SUMTAIL (landed), SC-LARGE-CUT (running), SC-LARGE-UP (running), SC-LARGE-LOW (planned), SC-LARGE (planned) | ⏳ in progress |
+| L-SC-5 | large values of the tail parameter (stopping construction with BK) | scales.tex 304–360 | 2,500 | SC-SUMTAIL (landed), SC-LARGE-CUT (planned), SC-LARGE-UP (running), SC-LARGE-LOW (planned), SC-LARGE (planned) | ⏳ in progress |
 | L-SC-6 | choosing the penalties; trimming excursions | scales.tex 361–425 | 1,750 | SC-PEN (running), SC-TRIM (planned) | ⏳ in progress |
 | L-SC-7 | Lemma tight (localization) | scales.tex 426–460 | 1,250 | SC-TIGHT-GLOBAL (planned), SC-TIGHT-LOC (planned), SC-TIGHT (planned), SC-LIM (landed) | ⏳ in progress |
 | L-SC-8 | Prop balance (penalty derivatives in the limit; Monge ⇒ convex) | scales.tex 461–542 | 3,500 | SC-BAL-SHIFT (planned), SC-BAL-LIMIT (planned), SC-BAL (planned) | · not started |
@@ -111,8 +111,8 @@
 | L-REG-9 | variance test with a predictable multiplier ⇒ Thm main (= A-L1, A-L2) | regularity.tex 470–532 | 2,500 | REG-GAIN (planned), REG-PREDICTABLE (running) | ⏳ in progress |
 | L-APE-2 | comparison for two families (Prop move), local directions (Lemma dirs), contacts for ordered families (modifies lat §§3–6) | aperture.tex 119–295 | 6,000 | P-MOVE (planned), P-DIRS (planned) | · not started |
 | L-APE-3 | scales for a contradiction; Lemma sizes; the symmetric width under (G) | aperture.tex 296–392 | 1,750 | P-GEOM (landed), P-RECORD (landed), P-CELLS-SIZE (landed) | 🟦 landed, audit pending |
-| L-APE-4 | cells; Lemma connect | aperture.tex 393–426 | 1,250 | P-CELLS (planned) | · not started |
-| L-APE-5 | large values of the tail parameter | aperture.tex 427–479 | 1,750 | P-SUMTAIL (landed), P-LARGE-UPPER (planned), P-LARGE (planned) | ⏳ in progress |
+| L-APE-4 | cells; Lemma connect | aperture.tex 393–426 | 1,250 | P-CELLS (landed) | 🟦 landed, audit pending |
+| L-APE-5 | large values of the tail parameter | aperture.tex 427–479 | 1,750 | P-SUMTAIL (landed), P-LARGE-UPPER (running), P-LARGE (planned) | ⏳ in progress |
 | L-APE-6 | penalties; Lemma tight | aperture.tex 480–531 | 1,750 | P-TIGHT-LOC (planned), P-TIGHT (planned) | · not started |
 | L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | P-LIM (landed), P-BAL-a (planned), P-BAL-b (planned) | ⏳ in progress |
 | L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | P-CENTRAL (planned), P-TAILS-BLOCK (planned) | · not started |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 08:00 | `a8e55745d` | P-CELLS |
 | 2026-12-13 07:57 | `356215519` | COR-COVER, SC-CONNECT |
 | 2026-12-13 07:56 | `b73860ca7` | COR-RATE |
 | 2026-12-13 07:54 | `d2a27d118` | COR-COARSE, INT-PIN-LOGIC |
@@ -260,6 +261,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 08:00 | 81,356 | 556 |
+| 2026-12-13 07:59 | 81,356 | 556 |
+| 2026-12-13 07:59 | 79,856 | 552 |
 | 2026-12-13 07:57 | 79,856 | 552 |
 | 2026-12-13 07:57 | 79,856 | 552 |
 | 2026-12-13 07:56 | 78,612 | 545 |
@@ -287,6 +291,3 @@
 | 2026-12-13 07:46 | 72,898 | 508 |
 | 2026-12-13 07:46 | 72,366 | 502 |
 | 2026-12-13 07:45 | 72,366 | 502 |
-| 2026-12-13 07:45 | 71,810 | 497 |
-| 2026-12-13 07:44 | 71,810 | 497 |
-| 2026-12-13 07:43 | 71,810 | 497 |
