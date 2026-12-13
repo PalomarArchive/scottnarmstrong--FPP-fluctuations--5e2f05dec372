@@ -24,14 +24,14 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 07:04 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 07:06 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
-| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 6 of 72 nodes proved · 5 landed, audit pending · 3 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 6 of 72 nodes proved · 7 landed, audit pending · 2 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 6 of 72 nodes proved · 5 landed, audit pending · 3 in progress · 58 not started · 6,186 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 6 of 72 nodes proved · 7 landed, audit pending · 2 in progress · 57 not started · 10,486 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -70,19 +70,24 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (4)
+### Workers now (2)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| P-GEOM | Sol medium | codex-3 | 9 min |
-| P-LIK | Sol medium | codex-3 | 22 min |
-| P-LOC | Sol medium | codex-2 | 22 min |
-| arch-LATP2 | Sol medium | codex-3 | 21 min |
+| P-LOC | Sol medium | codex-2 | 24 min |
+| arch-LATP2 | Sol medium | codex-3 | 23 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 07:06 | P-LIK | LAT-5 Lemma likelihood (exists_likelihood_event) and the shared likelihood definitions for P-EXPL |
+| 07:06 | P-GEOM | APE-2a (angle, dual, vcoerc) and APE-3a (sym, symWidth); 11 theorems |
+| 07:05 | P-SUMTAIL | APE-5b summed tails and APE-9b rounding step; 2 theorems |
+| 07:05 | P-LIM | APE-7 analytic tools (Prokhorov on N -&gt; R, Rademacher, determinism from zero variance); 5 theorems |
+| 07:05 | P-RECORD | aperture records (APE-3): trial, records, ApertureRecordSeq, Lemma sizes; 8 theorems |
+| 07:05 | P-PLANAR | X-PLANAR planar tools (no K3,3 in a rectangle, strip crossing, strip Monge inequality, Monge kernels); 7 theorems |
+| 07:05 | P-CONTACT | LAT-3 contact definitions, eq. ctimes, Lemma 3.1 nonplanar parts; 7 of 9 theorems (2 planar ones follow after P-PLANAR) |
 | 06:59 | X-THMD | under hexp and hatom, assumption (W), existence of the CV time constant, and strict convexity (S) via FPP-Geodesics strictConvex_shapeNorm (ABG Theorem D) |
 | 06:59 | CMP | Comparator Challenges for continuum Theorem A (WhiteNoise, Poisson), Solutions from the sealed roots A1/A2; lake comparator PASS both keys (con-ron, NanoDa, Lean); AUD-CMP PASS; guard layer restored for the two keys (common.py allow-list, comparator_axioms.py + nightly step, 2 test files, 31 comparator mutations; 203 tests, 98/98 mutations); ledger D-19..D-21 |
 | 06:59 | X-BKFKG | BK for disjoint cheap-path events and Harris-FKG for monotone events, for arbitrary i.i.d. weight laws (atoms allowed), bridged from FPP-Geodesics |
@@ -94,10 +99,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 06:04 | D-CVX | convex analysis in the slope chart (g convex, Lipschitz, reflection g(t)=|t|g(1/t), secants, strict subgradient gap) |
 | 05:41 | MANIFEST-LAT | lattice manifest provenance (AUD-33 defects 1–3): IsC1HolderOnCircle cites regularity.tex:112 (+ intrinsic.tex:124) with both hashes; A-L6D records the intrinsic and aperture hashes; exact ranges for slopeCost, vtx, pt2. No frozen file changes. |
 | 05:39 | DEP-FPPG | FPP-Geodesics @9e730be as pinned lake dependency AhlbergHoffman for the lattice campaign (D-18); narrow AhlbergHoffman.* imports admitted, umbrella/Tools/Audit refused (guard, unit test, mutations); AGENTS.md updated |
-| 05:28 | FREEZE-LAT | Scott approved the seven lattice roots (D-17: &quot;approve all seven&quot;): A-L1D..A-L6D frozen DRAFT_SORRY; the seven definitions frozen SEALED; scaleR_spec, scaleR_unique frozen and SEALED from LD-R (AUD-31 PASS) |
-| 05:19 | LD-C1 | Hölder slope-chart derivative ⇒ IsC1HolderOnCircle; IsC1HolderOnCircle ⇔ angular C^{1,α} (node D-C1, AUD-29 note 3) |
-| 05:13 | LD-R | scale R(s,t) well defined for every norm (scaleR_spec, scaleR_unique), monotone, R(s)/R(r) ≤ (s/r)^{1/2} (node D-R; unblocks A-L3D) |
-| 05:13 | LD-SYM | the lattice time constant is invariant under the coordinate swap and reflection |
 
 ### Audits
 
