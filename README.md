@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 15:25 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 15:27 UTC (refreshed every few minutes).*
 
 Three campaigns run in this repository; the planar campaign works on its own branch.
 
@@ -40,7 +40,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 
 Third formalization in this repository, on its own branch `planar`, merged into `main` only when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
 
-**Progress: 19 of 195 packets proved (landed and audited) · 30 landed, audit pending · 7 conditional (finishing packet pending) · 12 in progress · 127 not started · 28,953 Lean lines on `planar` (tip `1bcbcfd`) · block architects: 23 of 14 done, running: G2aM2, G2bX2.**
+**Progress: 19 of 195 packets proved (landed and audited) · 30 landed, audit pending · 7 conditional (finishing packet pending) · 12 in progress · 127 not started · 28,953 Lean lines on `planar` (tip `1bcbcfd`) · block architects: 23 of 14 done, running: CSIDE, G2aM2, G2bX2.**
 
 ![planar progress](hq/progress-planar.svg)
 
@@ -114,19 +114,19 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CB-LOCAL | Sol medium | codex-2 | 9 min |
-| CB-LOWER | Sol medium | codex-2 | 6 min |
-| CC-ANGLE | Sol medium | codex-2 | 1 min |
-| CC-SIDE | Sol medium | codex-2 | 2 min |
-| CD-ADM | Sol medium | codex-2 | 8 min |
-| CE-ALLWALK | Sol medium | codex-2 | 5 min |
-| CE-COMPACT | Sol medium | codex-2 | 6 min |
-| CE-DOUBLE | Sol medium | codex-2 | 4 min |
-| CE-SCALE | Sol medium | codex-2 | 7 min |
-| CJ-DEFS | Sol medium | codex-2 | 3 min |
-| CV-COUNT | Sol medium | codex-2 | 3 min |
-| CV-STRICT | Sol medium | codex-2 | 0 min |
-| audit-AUD-PEQ | Opus | claude-14 | 3 min |
+| CB-LOCAL | Sol medium | codex-2 | 11 min |
+| CB-LOWER | Sol medium | codex-2 | 8 min |
+| CC-ANGLE | Sol medium | codex-2 | 3 min |
+| CD-ADM | Sol medium | codex-2 | 10 min |
+| CE-ALLWALK | Sol medium | codex-2 | 7 min |
+| CE-COMPACT | Sol medium | codex-2 | 8 min |
+| CE-DOUBLE | Sol medium | codex-2 | 6 min |
+| CE-ROUGH | Sol medium | codex-2 | 1 min |
+| CE-SCALE | Sol medium | codex-2 | 9 min |
+| CE-STRIP | Sol medium | codex-2 | 0 min |
+| CV-COUNT | Sol medium | codex-2 | 5 min |
+| CV-STRICT | Sol medium | codex-2 | 2 min |
+| audit-AUD-PEQ | Opus | claude-14 | 5 min |
 
 ### Recent landings
 

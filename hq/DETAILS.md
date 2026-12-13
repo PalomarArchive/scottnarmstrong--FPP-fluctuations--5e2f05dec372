@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 15:25 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 15:27 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -425,6 +425,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 15:25 | 204,810 | 1276 |
 | 2026-12-13 15:23 | 204,810 | 1276 |
 | 2026-12-13 15:21 | 204,810 | 1276 |
 | 2026-12-13 15:19 | 204,810 | 1276 |
@@ -454,7 +455,6 @@
 | 2026-12-13 14:38 | 204,810 | 1276 |
 | 2026-12-13 14:36 | 204,810 | 1276 |
 | 2026-12-13 14:34 | 204,810 | 1276 |
-| 2026-12-13 14:32 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -505,7 +505,7 @@
 | CC-SAVE | C | · not started |
 | CC-SHAPE | C | · not started |
 | CC-SHRINK | C | · not started |
-| CC-SIDE | C | ⏳ in progress |
+| CC-SIDE | C | · not started |
 | CC-STRIP | C | · not started |
 | CC-TWO | C | · not started |
 | CC-WIDTH | C | · not started |
@@ -531,9 +531,9 @@
 | CE-POSITIVE | E | · not started |
 | CE-POSLEM | E | · not started |
 | CE-ROOT | E | · not started |
-| CE-ROUGH | E | · not started |
+| CE-ROUGH | E | ⏳ in progress |
 | CE-SCALE | E | ⏳ in progress |
-| CE-STRIP | E | · not started |
+| CE-STRIP | E | ⏳ in progress |
 | CE-VARIATION | E | · not started |
 | CF-BOX | F1 | · not started |
 | CF-COMPARE | F1 | · not started |
@@ -567,7 +567,7 @@
 | CJ-ASM-SIZE | F2 | · not started |
 | CJ-BM | F2 | · not started |
 | CJ-CRUDE | F2 | · not started |
-| CJ-DEFS | F2 | ⏳ in progress |
+| CJ-DEFS | F2 | · not started |
 | CJ-GAUSS | F2 | · not started |
 | CJ-ITER | F2 | · not started |
 | CJ-JOIN | F2 | · not started |
