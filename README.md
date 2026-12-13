@@ -92,7 +92,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-13 18:34 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 18:36 UTC (refreshed every few minutes).*
 
 Four campaigns are planned in this repository: the root theorems of the continuum and lattice campaigns are proved, the planar campaign runs on its own branch, and the KPZ scaling limit has not yet started.
 
@@ -179,21 +179,22 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT3 e66f76c, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 
-### Workers now (11)
+### Workers now (12)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CJ-BM | Sol medium | codex-2 | 19 min |
-| CJ-GAUSS | Sol medium | codex-2 | 3 min |
-| CJ-MATCH | Sol medium | codex-2 | 26 min |
-| CJ-SHAPE | Sol medium | codex-2 | 4 min |
-| CJ-SMOOTH | Sol medium | codex-2 | 24 min |
-| CK-RESAMPLE | Sol medium | codex-2 | 59 min |
-| CX-HIT | Sol medium | codex-2 | 25 min |
-| CX-RESTORE | Sol medium | codex-2 | 8 min |
-| CX-SPLICE | Sol medium | codex-2 | 23 min |
-| CX-TYPA | Sol medium | codex-2 | 28 min |
-| CX-YMAIN | Sol medium | codex-2 | 27 min |
+| CJ-BM | Sol medium | codex-2 | 21 min |
+| CJ-GAUSS | Sol medium | codex-2 | 5 min |
+| CJ-MATCH | Sol medium | codex-2 | 28 min |
+| CJ-SHAPE | Sol medium | codex-2 | 6 min |
+| CJ-SMOOTH | Sol medium | codex-2 | 26 min |
+| CK-RESAMPLE | Sol medium | codex-2 | 1 h 1 min |
+| CX-HIT | Sol medium | codex-2 | 27 min |
+| CX-RESTORE | Sol medium | codex-2 | 10 min |
+| CX-SPLICE | Sol medium | codex-2 | 25 min |
+| CX-TYPA | Sol medium | codex-2 | 30 min |
+| CX-YMAIN | Sol medium | codex-2 | 0 min |
+| audit-AUD-PL34 | Opus | claude-3 | 1 min |
 
 ### Recent landings
 
