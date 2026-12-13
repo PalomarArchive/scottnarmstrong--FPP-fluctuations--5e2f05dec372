@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 14:40 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 14:42 UTC (refreshed every few minutes).*
 
 Three campaigns run in this repository; the planar campaign works on its own branch.
 
@@ -32,7 +32,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
 | **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 71 of 72 nodes proved · 0 conditional · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
-| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 0 of 132 packets proved (landed and audited) · 4 landed, audit pending · 1 conditional (finishing packet pending) · 8 in progress · 119 not started |
+| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 0 of 147 packets proved (landed and audited) · 8 landed, audit pending · 1 conditional (finishing packet pending) · 7 in progress · 131 not started |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -40,7 +40,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 
 Third formalization in this repository, on its own branch `planar`, merged into `main` only when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
 
-**Progress: 0 of 132 packets proved (landed and audited) · 4 landed, audit pending · 1 conditional (finishing packet pending) · 8 in progress · 119 not started · 1,812 Lean lines on `planar` (tip `c0dcf8f`) · block architects: 9 of 14 done, running: F2, G1a, G1b, G2a, G2b, U2R.**
+**Progress: 0 of 147 packets proved (landed and audited) · 8 landed, audit pending · 1 conditional (finishing packet pending) · 7 in progress · 131 not started · 3,469 Lean lines on `planar` (tip `bedeb84`) · block architects: 9 of 14 done, running: F2, G1a, G1b, G2a, G2b, U2R.**
 
 ![planar progress](hq/progress-planar.svg)
 
@@ -59,13 +59,14 @@ Frozen files in `lean/FPPFluctuations/Frozen/Curvature/` on `planar`; exact Lean
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 14:41 | CZ-COND | Packet CZ-COND (found-condOutside-api, found-split) (20 theorems) |
+| 14:41 | CU-DEF | oriented percolation API) (19 theorems) |
+| 14:41 | CB-SCALES | Packet CB-SCALES (u:dd, u:R, u:RA, u:grow (u:rough, u:timeR, u:timeB, u:ampl), u:Rbound, u:shift (u:change, u:changed, reciprocal), u:wactual) (4 theorems) |
+| 14:41 | CA-DEFS | Packet DEFS (b:D, c:bound, r:flat) (5 theorems) |
 | 14:39 | CB-SHAPE | Packet CB-SHAPE (u:coord, u:linear, u:coerc (support form), u:support, u:wbd (deterministic last clause), u:orient, u:adapted, u:strict (deterministic core)) (4 theorems) |
 | 14:38 | CV-BASE | boxes, typical boxes, resampling) (8 theorems) |
 | 14:37 | CE-DEFS | Packet CE-DEFS (d:units, g:shape, g:H, g:dual def, interpolation, d:span def, k:cover) (18 theorems) |
 | 14:34 | CZ-USEFUL | Packet CZ-USEFUL (U, found-symmetries) (7 theorems) |
-| 14:34 | CZ-DEFS | Packet CZ-DEFS (found-predicates, d:red, found-condOutside, found-localChange, found-sample, h:layer-carrier, found-modLayer) (8 theorems) |
-| 14:25 | FREEZE-PL | Freeze the planar roots A-P1..A-P4 (DRAFT_SORRY) and the oriented-percolation definitions (SEALED), D-24 |
-| 14:13 | CZ-PIN | Pin planar.tex v1 (paper/planar), open the planar ledgers, record D-22/D-23 |
 
 ```text
 DRAFT_ANCHORS (planar): 4 (evariance_and_mean_passageTime_oneThird_of_useful, measure_abs_passageTime_sub_gt_le_of_useful, contDiff_two_slopeCost_of_useful, curvature_limitShape_pos_holder_of_useful)
@@ -109,32 +110,35 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT3 e66f76c, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 
-### Workers now (8)
+### Workers now (10)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CA-DEFS | Sol medium | codex-2 | 3 min |
-| CA-HATOM | Sol medium | codex-2 | 4 min |
-| CC-DUAL | Sol medium | codex-2 | 2 min |
-| CF-GWALK | Sol medium | codex-2 | 3 min |
-| CV-BOX | Sol medium | codex-2 | 1 min |
-| CV-HALF | Sol medium | codex-2 | 6 min |
-| CV-HIGHWAY | Sol medium | codex-2 | 0 min |
-| CV-RENORM | Sol medium | codex-2 | 0 min |
+| CA-HATOM | Sol medium | codex-2 | 6 min |
+| CC-DUAL | Sol medium | codex-2 | 4 min |
+| CE-LPDUAL | Sol medium | codex-2 | 1 min |
+| CF-GWALK | Sol medium | codex-2 | 5 min |
+| CV-BOX | Sol medium | codex-2 | 3 min |
+| CV-HIGHWAY | Sol medium | codex-2 | 2 min |
+| CV-RENORM | Sol medium | codex-2 | 2 min |
+| CZ-USEFUL-fin | Sol medium | codex-2 | 0 min |
+| audit-AUD-P3-opus | Opus | claude-13 | 0 min |
+| audit-AUD-P3-sol | Opus | codex-3 | 0 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 14:41 | CZ-COND | Packet CZ-COND (found-condOutside-api, found-split) (20 theorems) |
+| 14:41 | CB-SCALES | Packet CB-SCALES (u:dd, u:R, u:RA, u:grow (u:rough, u:timeR, u:timeB, u:ampl), u:Rbound, u:shift (u:change, u:changed, reciprocal), u:wactual) (4 theorems) |
+| 14:41 | CU-DEF | oriented percolation API) (19 theorems) |
+| 14:41 | CA-DEFS | Packet DEFS (b:D, c:bound, r:flat) (5 theorems) |
 | 14:39 | CB-SHAPE | Packet CB-SHAPE (u:coord, u:linear, u:coerc (support form), u:support, u:wbd (deterministic last clause), u:orient, u:adapted, u:strict (deterministic core)) (4 theorems) |
 | 14:38 | CV-BASE | boxes, typical boxes, resampling) (8 theorems) |
 | 14:38 | LEDGER-PL1 | findings PF-3..PF-5, deviation PD-4, root audits D-25, manifest source.range line numbers |
 | 14:37 | CE-DEFS | Packet CE-DEFS (d:units, g:shape, g:H, g:dual def, interpolation, d:span def, k:cover) (18 theorems) |
 | 14:34 | CZ-USEFUL | Packet CZ-USEFUL (U, found-symmetries) (7 theorems) |
 | 14:34 | CZ-DEFS | Packet CZ-DEFS (found-predicates, d:red, found-condOutside, found-localChange, found-sample, h:layer-carrier, found-modLayer) (8 theorems) |
-| 14:25 | FREEZE-PL | Freeze the planar roots A-P1..A-P4 (DRAFT_SORRY) and the oriented-percolation definitions (SEALED), D-24 |
-| 14:13 | CZ-PIN | Pin planar.tex v1 (paper/planar), open the planar ledgers, record D-22/D-23 |
-| 11:44 | SEAL-LAT3 | body by exact FPPLattice.Provider.passageTime_oneThird_of_curvatureBounds_of_atom_lt_half binders (provider ASM-L6D landed 7cd97b1, unconditional); manifest DRAFT_SORRY -&gt; SEALED |
 
 ### Audits
 
