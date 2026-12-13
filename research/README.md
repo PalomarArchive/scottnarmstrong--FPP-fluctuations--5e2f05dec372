@@ -1,12 +1,13 @@
 # Planar first-passage percolation research
 
-**47 drafts and 12 earlier versions.** Last receipt check 2026-12-13 at 20:43:03 UTC. Individual Bitcoin proofs have been checked for 59 of 59 PDFs.
+**47 drafts and 15 earlier versions.** Last receipt check 2026-12-13 at 21:12:31 UTC. Individual Bitcoin proofs have been checked for 59 of 62 PDFs.
 
 These are proposed proofs and working notes. Paper hashes establish version identity. A timestamp gives evidence of prior existence. Mathematical review and Lean verification are separate questions.
 
-- For the planar scalar upper bound begin with [growth.pdf](archive/20261213T144830Z/growth.pdf) or its [growth.tex](archive/20261213T144830Z/growth.tex) source. The [source map](GROWTH.md) compares all 21 numbered results with the earlier text. The [formalization input](../paper/growth.tex) is pinned separately in [paper/SHA256SUMS](../paper/SHA256SUMS). Its copy in this archive is [growth v2](archive/20261213T021053Z/growth.tex).
-- For the square lattice begin with [planar.pdf](archive/20261213T145302Z/planar.pdf) or its [planar.tex](archive/20261213T145302Z/planar.tex) source. This paper presents the proposed proof of one-third fluctuations and positive curvature under the useful-law and exponential moment hypotheses. The [source map for Sections 24–31](PLANAR.md) lists all 47 revisions requested for proof checking. A [note on proof simplifications](SIMPLIFICATIONS.md) gives shorter arguments for Planar v2 and v3. The [separate lattice pins](../paper/lattice/SHA256SUMS) identify the inputs to the formalization.
-- For the scaling limit see [landscape.pdf](archive/20261213T175129Z/landscape.pdf) and its [landscape.tex](archive/20261213T175129Z/landscape.tex) source. Theorem A is conditional on the estimates from Planar v3 listed in Section 7.1. The continuum criterion in Theorem B and the KPZ fixed point identities in Corollary 6.3 have separate proofs. The [proof map and self-review](LANDSCAPE.md) identify the exact inputs and checks.
+- The [literature and attribution notes](SOURCES.md) describe the revisions in **Planar v4, Growth v4 and Landscape v2**. All three keep the previous theorem statements and numbering.
+- For the planar scalar upper bound begin with [growth.pdf](archive/20261213T211224Z/growth.pdf) or its [growth.tex](archive/20261213T211224Z/growth.tex) source. The [source map](GROWTH.md) compares all 21 numbered results with the earlier text. The [formalization input](../paper/growth.tex) is pinned separately in [paper/SHA256SUMS](../paper/SHA256SUMS). Its copy in this archive is [growth v2](archive/20261213T021053Z/growth.tex).
+- For the square lattice begin with [planar.pdf](archive/20261213T211228Z/planar.pdf) or its [planar.tex](archive/20261213T211228Z/planar.tex) source. This paper presents the proposed proof of one-third fluctuations and positive curvature under the useful-law and exponential moment hypotheses. The [source map for Sections 24–31](PLANAR.md) lists all 47 revisions requested for proof checking. A [note on proof simplifications](SIMPLIFICATIONS.md) gives shorter arguments for Planar v2 and v3. The [separate lattice pins](../paper/lattice/SHA256SUMS) identify the inputs to the formalization.
+- For the scaling limit see [landscape.pdf](archive/20261213T211230Z/landscape.pdf) and its [landscape.tex](archive/20261213T211230Z/landscape.tex) source. Theorem A is conditional on the estimates from Planar v4 listed in Section 7.1. Theorem B gives a continuum criterion. Corollary 6.3 gives determinant martingales and recovers a moment identity of Rains. The [proof map and self-review](LANDSCAPE.md) identify the exact inputs and checks.
 - The supplement [boundary.pdf](archive/20261213T182331Z/boundary.pdf) and its [boundary.tex](archive/20261213T182331Z/boundary.tex) source give an alternative route to the scaling limit. Under a pointwise tail bound and two quadratic bounds at one tangent, the full limit is equivalent to a Brownian limit of passage-time differences to one distant destination. See [the precise comparison with Landscape](LANDSCAPE.md#one-boundary-profile).
 - The [single-increment criterion](LANDSCAPE.md#one-conditional-mean) in [mean.pdf](archive/20261213T190401Z/mean.pdf) and its [mean.tex](archive/20261213T190401Z/mean.tex) source starts with the estimates through Section 19 of Planar. A covariance test gives the landscape limit in intrinsic units. A power bound fixes the units and gives the second derivative at the chosen direction. Section 8 identifies the part of Planar Theorem 22.1 that suffices.
 - The [boundary at infinity](LANDSCAPE.md#the-boundary-at-infinity) in [martin.pdf](archive/20261213T194449Z/martin.pdf) and its [martin.tex](archive/20261213T194449Z/martin.tex) source assumes the bulk scaling limit, a local curvature bound and pointwise tails. Theorem A includes all destinations in the chosen directions on one distant column. Theorem B concerns the order of the profiles.
@@ -16,33 +17,33 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 
 ## Planar isotropic scalar metric
 
-- [growth](archive/20261213T144830Z/growth.pdf) — Two sources and the fluctuation scale. The 28-page rewrite of the upper bound under Assumption A in dimension two. The version pinned for Lean is v2.
+- [growth](archive/20261213T211224Z/growth.pdf) — Two sources and the fluctuation scale. The 29-page version of the upper bound under Assumption A in dimension two. The version pinned for Lean is v2.
 - [separating](archive/20261213T021053Z/separating.pdf) — Matching lower bound under the additional favorable crossing condition (S).
 - [overlap](archive/20261213T021053Z/overlap.pdf) — Conditional entrance and exit collisions, averaged over the slabs.
 
 | Draft | Source | SHA-256 of PDF | Receipt | Bitcoin block heights |
 |---|---|---|---|---|
-| [growth v3](archive/20261213T144830Z/growth.pdf) | [TeX](archive/20261213T144830Z/growth.tex) | `47906c764ba66af0183f3a880b169a4eedfdc8712cc0ff97dc5f3e9f7e8920ad` | [B23 .ots](archive/20261213T144830Z/growth.pdf.ots) | [979994](https://mempool.space/block/000000000000000000001318a8f0cb1a6f47151f0331bd5a650010067ef80947) |
+| [growth v4](archive/20261213T211224Z/growth.pdf) | [TeX](archive/20261213T211224Z/growth.tex) | `1ebadc03ca8f4b9588c23f7e2ca43936b6387400d09ccf44e5077360585ef1a9` | [B29 .ots](archive/20261213T211224Z/growth.pdf.ots) | Pending |
 | [separating v2](archive/20261213T021053Z/separating.pdf) | [TeX](archive/20261213T021053Z/separating.tex) | `904538b5a0294b9bec22960141c2112aedc51615defc1fd3655e11c99be8491e` | [B01 .ots](archive/20261213T021053Z/separating.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
 | [overlap v1](archive/20261213T021053Z/overlap.pdf) | [TeX](archive/20261213T021053Z/overlap.tex) | `0fa7d088f2de5f12a842a7c05649e4ff6eff148fac22b8fac046f846f757950e` | [B01 .ots](archive/20261213T021053Z/overlap.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
 
 ## The KPZ scaling limit
 
-- [landscape](archive/20261213T175129Z/landscape.pdf) — From planar first-passage percolation to the directed landscape. A proposed Brownian criterion, a conditional limit of the four-variable passage field, and consequences for profiles, paths and directions.
+- [landscape](archive/20261213T211230Z/landscape.pdf) — From planar first-passage percolation to the directed landscape. A proposed Brownian criterion, a conditional limit of the four-variable passage field, and consequences for profiles, paths and directions.
 - [boundary](archive/20261213T182331Z/boundary.pdf) — One boundary profile determines the directed landscape. A criterion at a single tangent, using the continuum identification in Landscape v1. The proof allows the quadratic coefficient to vary with scale.
 - [mean](archive/20261213T190401Z/mean.pdf) — A conditional mean test for the directed landscape. A criterion before the scale is known, followed by a fixed-unit theorem using a single displacement at each scale.
 - [martin](archive/20261213T194449Z/martin.pdf) — The boundary at infinity of planar first-passage percolation. Conditional joint scaling of the passage field, vertex horofunctions and the directional Busemann process.
 
 | Draft | Source | SHA-256 of PDF | Receipt | Bitcoin block heights |
 |---|---|---|---|---|
-| [landscape v1](archive/20261213T175129Z/landscape.pdf) | [TeX](archive/20261213T175129Z/landscape.tex) | `fa9eeb49ff2c9f8474657f5115cb0d294459c130bd689f3d9f2952956855961c` | [B25 .ots](archive/20261213T175129Z/landscape.pdf.ots) | [980006](https://mempool.space/block/00000000000000000000ce6b319a841b0c6c6708173f5115312f760eb935d737) · [980007](https://mempool.space/block/000000000000000000003f8306455c1754f089236ea1edf202e02a73475245fc) |
+| [landscape v2](archive/20261213T211230Z/landscape.pdf) | [TeX](archive/20261213T211230Z/landscape.tex) | `7536d8d9cf52c6f0ffe8eace9c77431daa4362ead2e77faf43309e6c2c37260a` | [B31 .ots](archive/20261213T211230Z/landscape.pdf.ots) | Pending |
 | [boundary v1](archive/20261213T182331Z/boundary.pdf) | [TeX](archive/20261213T182331Z/boundary.tex) | `0b2ec5b70d759f3c0852a91183dd76d145c2ea7187c43bc20bc3e1deae703931` | [B26 .ots](archive/20261213T182331Z/boundary.pdf.ots) | [980011](https://mempool.space/block/00000000000000000000afddff2dfb2c86f1a8ee80146bdbbabadb4dc8df75a5) · [980012](https://mempool.space/block/000000000000000000015f6a7d81808b843507bdb623c040af2caa16876be5c7) |
 | [mean v1](archive/20261213T190401Z/mean.pdf) | [TeX](archive/20261213T190401Z/mean.tex) | `470a4c01c58fc47f6cf267399ac55352179ae7c140f02091fb26137ec13c9e5b` | [B27 .ots](archive/20261213T190401Z/mean.pdf.ots) | [980018](https://mempool.space/block/000000000000000000017ff5ba10892a515ad971189f16f80729fcf7be6f0633) |
 | [martin v1](archive/20261213T194449Z/martin.pdf) | [TeX](archive/20261213T194449Z/martin.tex) | `22eef2818b58d79380f505709c80914c99156e3224a79af12e279e8321456f83` | [B28 .ots](archive/20261213T194449Z/martin.pdf.ots) | [980024](https://mempool.space/block/00000000000000000000b86a24760e0f129eb78f6412eec09896ef648f4e797d) |
 
 ## Square lattice
 
-- [planar](archive/20261213T145302Z/planar.pdf) — Fluctuations and curvature in planar first-passage percolation. The corrected 129-page second draft includes the expanded matching and exchange proofs in Sections 24–31.
+- [planar](archive/20261213T211228Z/planar.pdf) — Fluctuations and curvature in planar first-passage percolation. The 131-page version includes the expanded matching and exchange proofs in Sections 24–31 and revised literature credits.
 - [useful](archive/20261213T034728Z/useful.pdf) — Qualitative shape regularity for useful laws. Extension of the arguments of Armstrong and Bou-Rabee.
 - [corridors](archive/20261213T021053Z/corridors.pdf) — Contact counts and shifts without a curvature hypothesis.
 - [scales](archive/20261213T021053Z/scales.pdf) — Shape-dependent upper estimate and quantitative shape regularity.
@@ -71,7 +72,7 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 
 | Draft | Source | SHA-256 of PDF | Receipt | Bitcoin block heights |
 |---|---|---|---|---|
-| [planar v3](archive/20261213T145302Z/planar.pdf) | [TeX](archive/20261213T145302Z/planar.tex) | `6d5fd0f120996524cd9002a6b80b86eb32b7694d6264949584b9e3b9dc49da5d` | [B24 .ots](archive/20261213T145302Z/planar.pdf.ots) | [979994](https://mempool.space/block/000000000000000000001318a8f0cb1a6f47151f0331bd5a650010067ef80947) |
+| [planar v4](archive/20261213T211228Z/planar.pdf) | [TeX](archive/20261213T211228Z/planar.tex) | `89ed46f1e298b00bc44d802d030ee3865c5a71d3e1604c462ef07d4ed08f099d` | [B30 .ots](archive/20261213T211228Z/planar.pdf.ots) | Pending |
 | [useful v1](archive/20261213T034728Z/useful.pdf) | [TeX](archive/20261213T034728Z/useful.tex) | `1ec853e1124e3f9b59e85567cfc85ae66ed2971bd4475d9071cafba4165a3b0b` | [B05 .ots](archive/20261213T034728Z/useful.pdf.ots) | [979917](https://mempool.space/block/00000000000000000000a3cd7f11a49ea5a138b9a8bb6b4ae1bac49d83b3e94b) |
 | [corridors v2](archive/20261213T021053Z/corridors.pdf) | [TeX](archive/20261213T021053Z/corridors.tex) | `99c148aad649ee2993d181f5a1b80f2932998cab9144711b5837599260008a64` | [B01 .ots](archive/20261213T021053Z/corridors.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
 | [scales v2](archive/20261213T021053Z/scales.pdf) | [TeX](archive/20261213T021053Z/scales.tex) | `9e84be2967f6b045894f350db2ac3ff20fe7124b905569a3a5252231f67d940b` | [B01 .ots](archive/20261213T021053Z/scales.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
@@ -146,10 +147,13 @@ The first submission included earlier TeX sources and their original SHA-256 lis
 |---|---|---|---|---|
 | [aperture v1](archive/20261213T042706Z/aperture-v1.pdf) | [TeX](archive/20261213T042706Z/aperture-v1.tex) | `78603a2ea05773819ae7e3b1cb7543fc403ac42373f057baf86d91d28e50a838` | [B08 .ots](archive/20261213T042706Z/aperture-v1.pdf.ots) | [979920](https://mempool.space/block/000000000000000000000838d719aab0da527bc4618d4b63d683e8d7cac99b32)<br>Digest via [B01](#bitcoin-timestamps) |
 | [corridors v1](archive/20261213T042706Z/corridors-v1.pdf) | [TeX](archive/20261213T042706Z/corridors-v1.tex) | `6788d000f0cf26456e3ad6b94258659894bfe43fbc5d35980d65ef5e54e29986` | [B08 .ots](archive/20261213T042706Z/corridors-v1.pdf.ots) | [979920](https://mempool.space/block/000000000000000000000838d719aab0da527bc4618d4b63d683e8d7cac99b32)<br>Digest via [B01](#bitcoin-timestamps) |
+| [growth v3](archive/20261213T144830Z/growth.pdf) | [TeX](archive/20261213T144830Z/growth.tex) | `47906c764ba66af0183f3a880b169a4eedfdc8712cc0ff97dc5f3e9f7e8920ad` | [B23 .ots](archive/20261213T144830Z/growth.pdf.ots) | [979994](https://mempool.space/block/000000000000000000001318a8f0cb1a6f47151f0331bd5a650010067ef80947) |
 | [growth v2](archive/20261213T021053Z/growth.pdf) | [TeX](archive/20261213T021053Z/growth.tex) | `b96e56fa481194883635d6ccfb312cf36720edfe58764af897d345d5f09c9131` | [B01 .ots](archive/20261213T021053Z/growth.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
 | [growth v1](archive/20261213T042706Z/growth-v1.pdf) | [TeX](archive/20261213T042706Z/growth-v1.tex) | `f0683a1dd61f205393467e0469ef64e6dd4bd02aeaf5771ce43381b1966b8968` | [B08 .ots](archive/20261213T042706Z/growth-v1.pdf.ots) | [979920](https://mempool.space/block/000000000000000000000838d719aab0da527bc4618d4b63d683e8d7cac99b32)<br>Digest via [B01](#bitcoin-timestamps) |
+| [landscape v1](archive/20261213T175129Z/landscape.pdf) | [TeX](archive/20261213T175129Z/landscape.tex) | `fa9eeb49ff2c9f8474657f5115cb0d294459c130bd689f3d9f2952956855961c` | [B25 .ots](archive/20261213T175129Z/landscape.pdf.ots) | [980006](https://mempool.space/block/00000000000000000000ce6b319a841b0c6c6708173f5115312f760eb935d737) · [980007](https://mempool.space/block/000000000000000000003f8306455c1754f089236ea1edf202e02a73475245fc) |
 | [lattice v1](archive/20261213T042706Z/lattice-v1.pdf) | [TeX](archive/20261213T042706Z/lattice-v1.tex) | `736fc10dfb8d0e2650eafb1b5bfa70c814caff9d8bda4269e8732d7d9bddc440` | [B08 .ots](archive/20261213T042706Z/lattice-v1.pdf.ots) | [979920](https://mempool.space/block/000000000000000000000838d719aab0da527bc4618d4b63d683e8d7cac99b32)<br>Digest via [B01](#bitcoin-timestamps) |
 | [outward v1](archive/20261213T042706Z/outward-v1.pdf) | [TeX](archive/20261213T042706Z/outward-v1.tex) | `561a7f39dc8d416645dfeb74afca662caf8c0965a6ece7a4c819974be19458ab` | [B08 .ots](archive/20261213T042706Z/outward-v1.pdf.ots) | [979920](https://mempool.space/block/000000000000000000000838d719aab0da527bc4618d4b63d683e8d7cac99b32)<br>Digest via [B01](#bitcoin-timestamps) |
+| [planar v3](archive/20261213T145302Z/planar.pdf) | [TeX](archive/20261213T145302Z/planar.tex) | `6d5fd0f120996524cd9002a6b80b86eb32b7694d6264949584b9e3b9dc49da5d` | [B24 .ots](archive/20261213T145302Z/planar.pdf.ots) | [979994](https://mempool.space/block/000000000000000000001318a8f0cb1a6f47151f0331bd5a650010067ef80947) |
 | [planar v2](archive/20261213T142141Z/planar.pdf) | [TeX](archive/20261213T142141Z/planar.tex) | `f259c6e6ec1e7d62f0666f1b29657b210fb78235dddf3f97162d77808c0bf4e0` | [B22 .ots](archive/20261213T142141Z/planar.pdf.ots) | [979989](https://mempool.space/block/000000000000000000007bca3f111826ec8079506c1e31561d3469f6fac2e795) |
 | [planar v1](archive/20261213T124127Z/planar.pdf) | [TeX](archive/20261213T124127Z/planar.tex) | `19b5d74eb0510ce447a8ffaa31ab1bf6dd58c2aaf6c1787b6e3dfe5dca9938ca` | [B21 .ots](archive/20261213T124127Z/planar.pdf.ots) | [979977](https://mempool.space/block/0000000000000000000129978fe48e6153d1829b2468258b65ad4739bf15ac43) |
 | [rotations v1](archive/20261213T042706Z/rotations-v1.pdf) | [TeX](archive/20261213T042706Z/rotations-v1.tex) | `40080c6e37c2a1ac7e6dddd0d4e6b4c70395fa2afee1d878361a5f3aebbda465` | [B08 .ots](archive/20261213T042706Z/rotations-v1.pdf.ots) | [979920](https://mempool.space/block/000000000000000000000838d719aab0da527bc4618d4b63d683e8d7cac99b32)<br>Digest via [B01](#bitcoin-timestamps) |
@@ -191,6 +195,9 @@ Submissions used [OpenTimestamps](https://opentimestamps.org/). Only blinded com
 | [B26](archive/20261213T182331Z/) | 2026-12-13 18:23:31 | [3 / 3](archive/20261213T182331Z/report.json) | [List](archive/20261213T182331Z/SHA256SUMS) · [.ots](archive/20261213T182331Z/SHA256SUMS.ots) | [980011](https://mempool.space/block/00000000000000000000afddff2dfb2c86f1a8ee80146bdbbabadb4dc8df75a5) · [980012](https://mempool.space/block/000000000000000000015f6a7d81808b843507bdb623c040af2caa16876be5c7) |
 | [B27](archive/20261213T190401Z/) | 2026-12-13 19:04:01 | [3 / 3](archive/20261213T190401Z/report.json) | [List](archive/20261213T190401Z/SHA256SUMS) · [.ots](archive/20261213T190401Z/SHA256SUMS.ots) | [980018](https://mempool.space/block/000000000000000000017ff5ba10892a515ad971189f16f80729fcf7be6f0633) |
 | [B28](archive/20261213T194449Z/) | 2026-12-13 19:44:49 | [3 / 3](archive/20261213T194449Z/report.json) | [List](archive/20261213T194449Z/SHA256SUMS) · [.ots](archive/20261213T194449Z/SHA256SUMS.ots) | [980024](https://mempool.space/block/00000000000000000000b86a24760e0f129eb78f6412eec09896ef648f4e797d) |
+| [B29](archive/20261213T211224Z/) | 2026-12-13 21:12:24 | [0 / 3](archive/20261213T211224Z/report.json) | [List](archive/20261213T211224Z/SHA256SUMS) · [.ots](archive/20261213T211224Z/SHA256SUMS.ots) | Pending |
+| [B30](archive/20261213T211228Z/) | 2026-12-13 21:12:28 | [0 / 3](archive/20261213T211228Z/report.json) | [List](archive/20261213T211228Z/SHA256SUMS) · [.ots](archive/20261213T211228Z/SHA256SUMS.ots) | Pending |
+| [B31](archive/20261213T211230Z/) | 2026-12-13 21:12:30 | [0 / 3](archive/20261213T211230Z/report.json) | [List](archive/20261213T211230Z/SHA256SUMS) · [.ots](archive/20261213T211230Z/SHA256SUMS.ots) | Pending |
 
 | Height | Block header time in UTC | Bitcoin block hash |
 |---|---|---|
@@ -234,6 +241,20 @@ ots verify archive/20261213T021053Z/growth.pdf.ots
 ```
 
 Keep the original bytes for verification. A fresh LaTeX build can have a different hash due to embedded metadata. A paper revision receives its own archive entry. The root index and receipt files can be updated as calendar proofs mature.
+
+### Rebuilding Planar v4, Growth v4 and Landscape v2
+
+In a clean directory, copy the three TeX files from [B30](archive/20261213T211228Z/), [B29](archive/20261213T211224Z/) and [B31](archive/20261213T211230Z/). Keep their filenames. The commands below reproduce the PDF creation times.
+
+```sh
+export TZ=UTC SOURCE_DATE_EPOCH=1797196304
+latexmk -pdf growth.tex
+latexmk -pdf planar.tex
+latexmk -pdf landscape.tex
+sha256sum growth.pdf planar.pdf landscape.pdf
+```
+
+All three PDFs matched byte for byte in two clean builds with latexmk 4.76 and pdfTeX 1.40.22 (TeX Live 2022/dev/Debian). The Planar bibliography records the Growth PDF digest. Landscape records the Planar PDF digest.
 
 ### Rebuilding Planar v3, Growth v3, Landscape v1, Boundary v1, Mean v1 and Martin v1
 
