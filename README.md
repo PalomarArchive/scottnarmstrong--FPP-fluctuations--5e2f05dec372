@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 04:13 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 04:15 UTC (refreshed every few minutes).*
 
 **Progress: 34 of 40 graph nodes proved (85%) · 3 landed and awaiting audit · 2 in progress · 1 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -34,18 +34,18 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (3)
+### Workers now (2)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| USABLE-b | Sol medium | codex-2 | 11 min |
-| USABLE-d | Sol medium | codex-2 | 11 min |
-| audit-AUD-24 | Opus | claude-3 | 11 min |
+| USABLE-b | Sol medium | codex-2 | 13 min |
+| audit-AUD-24 | Opus | claude-3 | 13 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 04:15 | USABLE-d | Lemma usable and its glue from Lemma fresh, conditional on the regularity theorem (USABLE-b) |
 | 04:12 | BOUNDJ-R | the contact-mass recursion and Proposition boundJ / FINAL-1b, conditional on Lemma usable (_of_usable_of_neg_of_growth) |
 | 04:11 | FRESH-c | Lemma fresh, conditional on (neg) and (growth) |
 | 04:09 | BOUNDJ-B | boundary contacts (contact mass near the strip boundary, via Lemma direction) |
@@ -56,9 +56,6 @@ Gaussian white noise or Poisson noise):
 | 04:07 | FRESH-b | goodlower event (radius-two net, tail bound), conditional on (growth) |
 | 04:06 | BOUNDJ-E | deterministic erase (contacts survive changes off a ball; R3 reconstruction) |
 | 04:06 | FRESH-a | goodlow event (chained independent slab events), conditional on (neg) |
-| 04:06 | BOUNDJ-C | closing the J recursion (le_rpow_of_rec) |
-| 04:06 | USABLE-c | residue-class Chernoff bound for independent counts |
-| 04:06 | USABLE-s | selected records (one parity class of dyadic indices) and their smallness under (S) |
 
 ### Audits
 
