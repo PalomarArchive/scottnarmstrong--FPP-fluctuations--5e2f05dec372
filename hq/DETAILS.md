@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:00 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:02 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -451,6 +451,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:00 | 204,810 | 1276 |
 | 2026-12-13 15:58 | 204,810 | 1276 |
 | 2026-12-13 15:56 | 204,810 | 1276 |
 | 2026-12-13 15:54 | 204,810 | 1276 |
@@ -480,7 +481,6 @@
 | 2026-12-13 15:06 | 204,810 | 1276 |
 | 2026-12-13 15:04 | 204,810 | 1276 |
 | 2026-12-13 15:02 | 204,810 | 1276 |
-| 2026-12-13 15:01 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -514,7 +514,7 @@
 | CB-TRIM | B | ✅ proved |
 | CB-TUBE | B | · not started |
 | CB-UPPER | B | ◐ conditional (finishing packet pending) |
-| CB-ZERO | B | · not started |
+| CB-ZERO | B | ⏳ in progress |
 | CC-ALLC | C | · not started |
 | CC-ANGLE | C | ◐ conditional (finishing packet pending) |
 | CC-CLIP | C | · not started |
@@ -620,7 +620,7 @@
 | CK-RENEW | G1b | · not started |
 | CK-RESAMPLE | G1b | · not started |
 | CK-TOTAL | G1b | · not started |
-| CK-TRIAL | G1b | · not started |
+| CK-TRIAL | G1b | ⏳ in progress |
 | CM-DEFS | G2a | ✅ proved |
 | CM-ENDS | G2a | · not started |
 | CM-GLUE | G2a | ✅ proved |
@@ -653,7 +653,7 @@
 | CV-RENORM | U2 | ✅ proved |
 | CV-STRICT | U2 | ✅ proved |
 | CX-CANCEL | G2b | · not started |
-| CX-COUNT | G2b | · not started |
+| CX-COUNT | G2b | ⏳ in progress |
 | CX-DECIDE | G2b | ⏳ in progress |
 | CX-EXP | G2b | · not started |
 | CX-FREQ | G2b | · not started |
