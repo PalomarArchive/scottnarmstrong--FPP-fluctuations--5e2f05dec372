@@ -231,11 +231,10 @@ Full node table: [hq/DETAILS.md](hq/DETAILS.md).
 
 <!-- HQ:END -->
 
-## Authors
+## Author
 
-- Scott Armstrong, CNRS and Laboratoire Jacques-Louis Lions, Sorbonne Université; Courant Institute School of
-  Mathematics, Computing, and Data Science, New York University.
-- Ahmed Bou-Rabee, Department of Mathematics, University of Pennsylvania.
+Scott Armstrong, CNRS and Laboratoire Jacques-Louis Lions, Sorbonne Université; Courant Institute School of
+Mathematics, Computing, and Data Science, New York University.
 
 This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and
 innovation programme, grant agreement No. 101200828.
