@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 10:28 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 10:29 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -83,7 +83,7 @@
 | L-SC-5 | large values of the tail parameter (stopping construction with BK) | scales.tex 304–360 | 2,500 | SC-SUMTAIL (landed), SC-LARGE-CUT (landed), SC-LARGE-UP (landed), SC-LARGE-LOW (landed), SC-LARGE (landed) | ✅ proved |
 | L-SC-6 | choosing the penalties; trimming excursions | scales.tex 361–425 | 1,750 | SC-PEN (landed), SC-TRIM (landed) | ✅ proved |
 | L-SC-7 | Lemma tight (localization) | scales.tex 426–460 | 1,250 | SC-TIGHT-GLOBAL (landed), SC-TIGHT-LOC (landed), SC-TIGHT (landed), SC-LIM (landed) | ✅ proved |
-| L-SC-8 | Prop balance (penalty derivatives in the limit; Monge ⇒ convex) | scales.tex 461–542 | 3,500 | SC-BAL-SHIFT (landed), SC-BAL-LIMIT (planned), SC-BAL (landed) | ⏳ in progress |
+| L-SC-8 | Prop balance (penalty derivatives in the limit; Monge ⇒ convex) | scales.tex 461–542 | 3,500 | SC-BAL-SHIFT (landed), SC-BAL-LIMIT (planned), SC-BAL (landed), SC-BAL-SHIFT-b (running) | ⏳ in progress |
 | L-SC-9 | identifying the central cost ⇒ Thm main (A) | scales.tex 543–590 | 1,750 | SC-CENTRAL (landed), SC-UPPER (landed), SC-CLOSE (landed), SC-CORE (landed), SC-ASM-A (landed), SC-COR (landed) | ◐ conditional (finishing packet pending) |
 | L-SC-10 | Thm regular (B): `d_t(u) ≤ C_ε u^{3/2−ε}`, `R B³ ≥ c n` | scales.tex 595–652 | 1,750 | SC-REGDET (landed), SC-TUBE (landed), SC-FORCE-COV (landed), SC-FORCE (landed), SC-ASM-B (landed) | ◐ conditional (finishing packet pending) |
 | L-POW-2 | the upper bound in second differences; contact estimate; Lemma firstC | power.tex 120–219 | 2,500 | POW-CONTACT (landed), POW-MAJORANT (landed), POW-PINCORE (landed), POW-MAJORANT-b (landed) | 🟦 landed, audit pending |
@@ -358,6 +358,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 10:28 | 187,483 | 1136 |
 | 2026-12-13 10:27 | 187,483 | 1136 |
 | 2026-12-13 10:27 | 187,368 | 1135 |
 | 2026-12-13 10:27 | 187,483 | 1136 |
@@ -387,4 +388,3 @@
 | 2026-12-13 10:14 | 180,601 | 1103 |
 | 2026-12-13 10:14 | 181,347 | 1108 |
 | 2026-12-13 10:13 | 179,842 | 1100 |
-| 2026-12-13 10:13 | 179,455 | 1098 |
