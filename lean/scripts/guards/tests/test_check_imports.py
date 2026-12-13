@@ -106,9 +106,16 @@ class Imports(unittest.TestCase):
 
     def test_other_libraries_of_the_dependencies_are_forbidden(self):
         # FPPVariance's other libraries and Mathlib's transitive packages are not importable directly
-        for imp in ("CurvatureVariance.Foo", "Audit.Foo", "Batteries.Data.List.Basic", "Aesop.Foo"):
+        for imp in ("Audit.Foo", "Batteries.Data.List.Basic", "Aesop.Foo"):
             root = self.make({"Proj/A.lean": f"module\nimport {imp}\n"})
             self.assertEqual(self.errs(root), [f"Proj/A.lean:2:disallowed-import:{imp}"], imp)
+
+    def test_curvaturevariance_modules_allowed_umbrella_refused(self):
+        # lattice campaign (2026-12-13): narrow CurvatureVariance modules are admitted, the umbrella is not
+        root = self.make({"Proj/A.lean": "module\nimport CurvatureVariance.Foo\n"})
+        self.assertEqual(self.errs(root), [])
+        root = self.make({"Proj/A.lean": "module\nimport CurvatureVariance\n"})
+        self.assertEqual(self.errs(root), ["Proj/A.lean:2:disallowed-import:CurvatureVariance"])
 
     def test_unknown_root_forbidden_all_forms(self):
         for form in ("import Rogue.X", "public import Rogue.X", "meta import Rogue.X", "import all Rogue.X"):
@@ -127,9 +134,9 @@ class Imports(unittest.TestCase):
         lake = LAKEFILE + "\nlean_lib «Extra» where\n  globs := #[.andSubmodules `Extra]\n"
         root = self.make({"Proj/A.lean": "module\nimport Extra.B\n",
                           "Extra/B.lean": "module\nimport Extra.C\n",
-                          "Extra/C.lean": "module\nimport CurvatureVariance.Z\n"})
+                          "Extra/C.lean": "module\nimport Audit.Z\n"})
         (root / "lakefile.lean").write_text(lake)
-        self.assertEqual(self.errs(root), ["Extra/C.lean:2:disallowed-import:CurvatureVariance.Z"])
+        self.assertEqual(self.errs(root), ["Extra/C.lean:2:disallowed-import:Audit.Z"])
 
     def test_transitive_through_excluded_dir_still_walked(self):
         # an excluded-directory file reached via an import is still walked.
