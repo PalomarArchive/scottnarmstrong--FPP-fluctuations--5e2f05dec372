@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 19:26 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 19:28 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -553,6 +553,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 19:26 | 204,810 | 1276 |
 | 2026-12-13 19:24 | 204,810 | 1276 |
 | 2026-12-13 19:22 | 204,810 | 1276 |
 | 2026-12-13 19:20 | 204,810 | 1276 |
@@ -581,7 +582,6 @@
 | 2026-12-13 18:54 | 204,810 | 1276 |
 | 2026-12-13 18:52 | 204,810 | 1276 |
 | 2026-12-13 18:52 | 204,810 | 1276 |
-| 2026-12-13 18:50 | 204,810 | 1276 |
 | 2026-12-13 18:50 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
@@ -710,7 +710,7 @@
 | CJ-SHAPE | F2 | ◐ conditional (finishing packet pending) |
 | CJ-SMOOTH | F2 | ✅ proved |
 | CJ-TILTS | F2 | ✅ proved |
-| CK-CYL | G1b | 🟦 landed, audit pending |
+| CK-CYL | G1b | ✅ proved |
 | CK-DEFS | G1b | ✅ proved |
 | CK-EFFECT | G1b | ✅ proved |
 | CK-LBOX | G1b | ✅ proved |
@@ -718,7 +718,7 @@
 | CK-MANY | G1b | ✅ proved |
 | CK-MOMENT | G1b | ✅ proved |
 | CK-ODEFS | G1b | ✅ proved |
-| CK-PROJECT | G1b | 🟦 landed, audit pending |
+| CK-PROJECT | G1b | ✅ proved |
 | CK-RATE | G1b | ✅ proved |
 | CK-RENEW | G1b | ✅ proved |
 | CK-RESAMPLE | G1b | ✅ proved |
@@ -774,7 +774,7 @@
 | CX-SEP | G2b | ✅ proved |
 | CX-SPLICE | G2b | ◐ conditional (finishing packet pending) |
 | CX-SWAP | G2b | ✅ proved |
-| CX-TYPA | G2b | 🟦 landed, audit pending |
+| CX-TYPA | G2b | ✅ proved |
 | CX-TYPB | G2b | ✅ proved |
 | CX-UPPER | G2b | ✅ proved |
 | CX-VECTOR | G2b | ✅ proved |
