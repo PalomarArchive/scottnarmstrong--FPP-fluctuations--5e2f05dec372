@@ -24,14 +24,14 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 07:14 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 07:16 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
-| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 11 of 72 nodes proved · 3 landed, audit pending · 11 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 11 of 72 nodes proved · 3 landed, audit pending · 13 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 11 of 72 nodes proved · 3 landed, audit pending · 11 in progress · 47 not started · 10,514 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 11 of 72 nodes proved · 3 landed, audit pending · 13 in progress · 45 not started · 10,514 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -70,21 +70,24 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (11)
+### Workers now (14)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| COR-CHART | Sol medium | codex-2 | 1 min |
-| INT-POWERSCALE | Sol medium | codex-2 | 0 min |
-| P-CONTACT-b | Sol medium | codex-2 | 4 min |
-| P-EXPL | Sol medium | codex-2 | 5 min |
-| P-LOC | Sol medium | codex-2 | 33 min |
-| POW-PINCORE | Sol medium | codex-2 | 3 min |
-| POW-RAY | Sol medium | codex-2 | 2 min |
-| SC-REGDET | Sol medium | codex-2 | 0 min |
-| SC-SCALE | Sol medium | codex-2 | 1 min |
-| arch-LATP2 | Sol medium | codex-3 | 32 min |
-| arch-LATS2 | Sol medium | codex-2 | 1 min |
+| COR-CHART | Sol medium | codex-2 | 3 min |
+| INT-HYPER | Sol medium | codex-2 | 1 min |
+| INT-LIMIT-LOGIC | Sol medium | codex-2 | 0 min |
+| INT-POWERSCALE | Sol medium | codex-2 | 2 min |
+| P-CONTACT-b | Sol medium | codex-2 | 6 min |
+| P-EXPL | Sol medium | codex-2 | 7 min |
+| POW-PINCORE | Sol medium | codex-2 | 5 min |
+| SC-REGDET | Sol medium | codex-2 | 2 min |
+| SC-SCALE | Sol medium | codex-2 | 3 min |
+| SC-SUMTAIL | Sol medium | codex-2 | 1 min |
+| arch-LATP2 | Sol medium | codex-3 | 34 min |
+| arch-LATS2 | Sol medium | codex-2 | 3 min |
+| audit-AUD-37 | Opus | claude-13 | 1 min |
+| audit-AUD-38 | Opus | claude-14 | 1 min |
 
 ### Recent landings
 
