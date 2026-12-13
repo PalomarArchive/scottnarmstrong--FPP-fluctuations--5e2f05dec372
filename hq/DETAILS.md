@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:47 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:49 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 17:47 | `a0a9dc4c4` | CX-ATTAIN |
 | 2026-12-13 17:47 | `c57f3db94` | FINW-08 |
 | 2026-12-13 17:42 | `11bf6322d` | CM-PRICE |
 | 2026-12-13 17:39 | `499f04ae7` | CK-RATE, CX-YDEFS3 |
@@ -512,6 +513,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:47 | 204,810 | 1276 |
 | 2026-12-13 17:45 | 204,810 | 1276 |
 | 2026-12-13 17:43 | 204,810 | 1276 |
 | 2026-12-13 17:41 | 204,810 | 1276 |
@@ -541,7 +543,6 @@
 | 2026-12-13 16:55 | 204,810 | 1276 |
 | 2026-12-13 16:53 | 204,810 | 1276 |
 | 2026-12-13 16:53 | 204,810 | 1276 |
-| 2026-12-13 16:51 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -714,7 +715,7 @@
 | CV-MODU | U2 | ✅ proved |
 | CV-RENORM | U2 | ✅ proved |
 | CV-STRICT | U2 | ✅ proved |
-| CX-ATTAIN | G2b | · not started |
+| CX-ATTAIN | G2b | ◐ conditional (finishing packet pending) |
 | CX-CANCEL | G2b | ⏳ in progress |
 | CX-COUNT | G2b | ✅ proved |
 | CX-DECIDE | G2b | ✅ proved |
