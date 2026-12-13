@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 14:54 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 14:56 UTC (refreshed every few minutes).*
 
 Three campaigns run in this repository; the planar campaign works on its own branch.
 
@@ -40,7 +40,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 
 Third formalization in this repository, on its own branch `planar`, merged into `main` only when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
 
-**Progress: 0 of 164 packets proved (landed and audited) · 19 landed, audit pending · 0 conditional (finishing packet pending) · 11 in progress · 134 not started · 8,070 Lean lines on `planar` (tip `586b85f`) · block architects: 13 of 14 done, running: FIXP, G1a, G1b.**
+**Progress: 0 of 164 packets proved (landed and audited) · 19 landed, audit pending · 0 conditional (finishing packet pending) · 11 in progress · 134 not started · 8,070 Lean lines on `planar` (tip `586b85f`) · block architects: 13 of 14 done, running: CREF, FIXP, G1a, G1b.**
 
 ![planar progress](hq/progress-planar.svg)
 
@@ -110,22 +110,24 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT3 e66f76c, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 
-### Workers now (12)
+### Workers now (14)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CA-HATOM | Sol medium | codex-2 | 18 min |
-| CA-MONGE | Sol medium | codex-2 | 1 min |
-| CB-RECORD | Sol medium | codex-2 | 5 min |
-| CD-COUPLE | Sol medium | codex-2 | 7 min |
-| CD-SMALLN | Sol medium | codex-2 | 1 min |
-| CE-FLOW | Sol medium | codex-2 | 0 min |
-| CF-GDENS | Sol medium | codex-2 | 6 min |
-| CF-GSHIFT | Sol medium | codex-2 | 4 min |
-| CU-EXPLORE | Sol medium | codex-2 | 2 min |
-| CZ-CHANGE | Sol medium | codex-2 | 9 min |
-| CZ-SAMPLE | Sol medium | codex-2 | 5 min |
-| audit-AUD-P3-sol | Opus | codex-3 | 12 min |
+| CA-HATOM | Sol medium | codex-2 | 20 min |
+| CA-MONGE | Sol medium | codex-2 | 3 min |
+| CD-COUPLE | Sol medium | codex-2 | 9 min |
+| CD-SMALLN | Sol medium | codex-2 | 3 min |
+| CE-FLOW | Sol medium | codex-2 | 2 min |
+| CF-DECOUPLE | Sol medium | codex-2 | 1 min |
+| CF-GDENS | Sol medium | codex-2 | 8 min |
+| CF-GSHIFT | Sol medium | codex-2 | 6 min |
+| CU-EXPLORE | Sol medium | codex-2 | 4 min |
+| CZ-LAYER | Sol medium | codex-2 | 0 min |
+| CZ-SAMPLE | Sol medium | codex-2 | 7 min |
+| audit-AUD-P3-sol | Opus | codex-3 | 14 min |
+| audit-AUD-PL1 | Opus | claude-13 | 0 min |
+| audit-AUD-PL2 | Opus | claude-14 | 0 min |
 
 ### Recent landings
 

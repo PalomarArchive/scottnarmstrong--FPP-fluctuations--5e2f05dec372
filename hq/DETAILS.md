@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 14:54 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 14:56 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -400,6 +400,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 14:54 | 204,810 | 1276 |
 | 2026-12-13 14:53 | 204,810 | 1276 |
 | 2026-12-13 14:52 | 204,810 | 1276 |
 | 2026-12-13 14:50 | 204,810 | 1276 |
@@ -429,7 +430,6 @@
 | 2026-12-13 14:03 | 204,810 | 1276 |
 | 2026-12-13 14:01 | 204,810 | 1276 |
 | 2026-12-13 13:59 | 204,810 | 1276 |
-| 2026-12-13 13:57 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -454,7 +454,7 @@
 | CB-LOWER | B | · not started |
 | CB-PAIR | B | · not started |
 | CB-POSVANISH | B | · not started |
-| CB-RECORD | B | ⏳ in progress |
+| CB-RECORD | B | · not started |
 | CB-SCALES | B | 🟦 landed, audit pending |
 | CB-SHAPE | B | 🟦 landed, audit pending |
 | CB-SMOOTH | B | · not started |
@@ -513,7 +513,7 @@
 | CF-BOX | F1 | · not started |
 | CF-COMPARE | F1 | · not started |
 | CF-CONTROL | F1 | · not started |
-| CF-DECOUPLE | F1 | · not started |
+| CF-DECOUPLE | F1 | ⏳ in progress |
 | CF-GCOV | F1 | · not started |
 | CF-GDENS | F1 | ⏳ in progress |
 | CF-GSHIFT | F1 | ⏳ in progress |
@@ -592,10 +592,10 @@
 | CX-XDEFS | G2b | · not started |
 | CX-YDEFS | G2b | · not started |
 | CX-YMAIN | G2b | · not started |
-| CZ-CHANGE | FOUND | ⏳ in progress |
+| CZ-CHANGE | FOUND | · not started |
 | CZ-COND | FOUND | 🟦 landed, audit pending |
 | CZ-DEFS | FOUND | 🟦 landed, audit pending |
-| CZ-LAYER | FOUND | · not started |
+| CZ-LAYER | FOUND | ⏳ in progress |
 | CZ-PRED | FOUND | · not started |
 | CZ-SAMPLE | FOUND | ⏳ in progress |
 | CZ-USEFUL | FOUND | 🟦 landed, audit pending |
