@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 15:19 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 15:21 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 15:19 | `a860a9105` | CC-CONE |
 | 2026-12-13 15:19 | `2a189ad8d` | CB-TRIM, CB-UPPER |
 | 2026-12-13 15:18 | `d79902f54` | CA-BASIC, CB-CELL |
 | 2026-12-13 15:17 | `f1bcdb7b5` | CD-SWAP |
@@ -419,6 +420,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 15:19 | 204,810 | 1276 |
 | 2026-12-13 15:17 | 204,810 | 1276 |
 | 2026-12-13 15:15 | 204,810 | 1276 |
 | 2026-12-13 15:13 | 204,810 | 1276 |
@@ -448,7 +450,6 @@
 | 2026-12-13 14:32 | 204,810 | 1276 |
 | 2026-12-13 14:30 | 204,810 | 1276 |
 | 2026-12-13 14:27 | 204,810 | 1276 |
-| 2026-12-13 14:25 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -485,7 +486,7 @@
 | CC-ALLC | C | · not started |
 | CC-ANGLE | C | · not started |
 | CC-CLIP | C | · not started |
-| CC-CONE | C | · not started |
+| CC-CONE | C | 🟦 landed, audit pending |
 | CC-DEFS | C | ✅ proved |
 | CC-DETOUR | C | · not started |
 | CC-DUAL | C | ✅ proved |
@@ -511,12 +512,12 @@
 | CD-SMALLN | D | 🟦 landed, audit pending |
 | CD-SWAP | D | ◐ conditional (finishing packet pending) |
 | CD-WINFIN | D | · not started |
-| CE-ALLWALK | E | · not started |
+| CE-ALLWALK | E | ⏳ in progress |
 | CE-COMPACT | E | ⏳ in progress |
 | CE-COST | E | · not started |
 | CE-CROWD | E | · not started |
 | CE-DEFS | E | ✅ proved |
-| CE-DOUBLE | E | · not started |
+| CE-DOUBLE | E | ⏳ in progress |
 | CE-FLOW | E | 🟦 landed, audit pending |
 | CE-LPDUAL | E | ✅ proved |
 | CE-MANY | E | · not started |
@@ -607,7 +608,7 @@
 | CU-RUNS | U1 | ✅ proved |
 | CU-SHARP | U1 | 🟦 landed, audit pending |
 | CU-SUPER | U1 | · not started |
-| CU-VDBK | U1 | ⏳ in progress |
+| CU-VDBK | U1 | · not started |
 | CV-BASE | U2 | ✅ proved |
 | CV-BOX | U2 | ✅ proved |
 | CV-COUNT | U2 | · not started |
