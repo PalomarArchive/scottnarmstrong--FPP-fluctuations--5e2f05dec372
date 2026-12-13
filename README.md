@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 16:02 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 16:04 UTC (refreshed every few minutes).*
 
 Three campaigns run in this repository; the planar campaign works on its own branch.
 
@@ -32,7 +32,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
 | **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 71 of 72 nodes proved · 0 conditional · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
-| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 57 of 197 packets proved (landed and audited) · 8 landed, audit pending · 23 conditional (finishing packet pending) · 12 in progress · 97 not started |
+| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 61 of 197 packets proved (landed and audited) · 5 landed, audit pending · 24 conditional (finishing packet pending) · 12 in progress · 95 not started |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -40,7 +40,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 
 Third formalization in this repository, on its own branch `planar`, merged into `main` only when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
 
-**Progress: 57 of 197 packets proved (landed and audited) · 8 landed, audit pending · 23 conditional (finishing packet pending) · 12 in progress · 97 not started · 52,602 Lean lines on `planar` (tip `34ed7b4`) · block architects: 27 of 14 done, running: G1aF3.**
+**Progress: 61 of 197 packets proved (landed and audited) · 5 landed, audit pending · 24 conditional (finishing packet pending) · 12 in progress · 95 not started · 54,821 Lean lines on `planar` (tip `1a0e0ea`) · block architects: 27 of 14 done, running: G1aF3.**
 
 ![planar progress](hq/progress-planar.svg)
 
@@ -59,14 +59,14 @@ Frozen files in `lean/FPPFluctuations/Frozen/Curvature/` on `planar`; exact Lean
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 16:04 | CM-UNITS | Packet CM-UNITS (v:small, v:rat, m:units) (0 theorems) |
+| 16:04 | CC-SIDE | Packet CC-SIDE (s:band, fig:cone, side of π₂ (pl:1494–1506), strict type of the band (pl:1515–1516)) (1 theorems) |
 | 15:59 | CM-PRESC | visits by layer-copy incidence) (6 theorems) |
 | 15:59 | CG-ENDS | Packet CG-ENDS (l:ends) (0 theorems) |
 | 15:59 | CB-TIGHT | Packet CB-TIGHT (u:tight, u:collapse) (3 theorems) |
 | 15:58 | CG-SHORT | Packet CG-SHORT (l:short) (0 theorems) |
 | 15:56 | CG-LABELS | Packet CG-LABELS (i:C, i:det) (3 theorems) |
 | 15:56 | CB-LOCALFIX | Packet CB-LOCALFIX (u:global constant independent of ε and H, pl:1052; repair after audit AUD-PL5) (1 theorems) |
-| 15:55 | CG-FREQ | Packet CG-FREQ (l:freq, l:one) (1 theorems) |
-| 15:55 | CG-ATTAIN | Packet CG-ATTAIN (i:level, i:Y) (1 theorems) |
 
 ```text
 DRAFT_ANCHORS (planar): 4 (evariance_and_mean_passageTime_oneThird_of_useful, measure_abs_passageTime_sub_gt_le_of_useful, contDiff_two_slopeCost_of_useful, curvature_limitShape_pos_holder_of_useful)
@@ -110,29 +110,30 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT3 e66f76c, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 
-### Workers now (14)
+### Workers now (13)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CB-ZERO | Sol medium | codex-2 | 1 min |
-| CC-SIDE | Sol medium | codex-2 | 24 min |
-| CE-COST | Sol medium | codex-2 | 29 min |
-| CG-CENTER | Sol medium | codex-2 | 6 min |
-| CG-COMPACT | Sol medium | codex-2 | 23 min |
-| CG-TEL | Sol medium | codex-2 | 4 min |
-| CJ-CRUDE | Sol medium | codex-2 | 3 min |
-| CK-EFFECT | Sol medium | codex-2 | 9 min |
-| CK-TRIAL | Sol medium | codex-2 | 0 min |
-| CM-UNITS | Sol medium | codex-2 | 5 min |
-| CX-COUNT | Sol medium | codex-2 | 1 min |
-| CX-DECIDE | Sol medium | codex-2 | 2 min |
-| audit-AUD-PL10 | Opus | claude-3 | 7 min |
-| audit-AUD-PL11 | Opus | claude-13 | 2 min |
+| CB-ZERO | Sol medium | codex-2 | 3 min |
+| CC-FINAL | Sol medium | codex-2 | 1 min |
+| CC-SAME | Sol medium | codex-2 | 0 min |
+| CE-COST | Sol medium | codex-2 | 31 min |
+| CG-CENTER | Sol medium | codex-2 | 8 min |
+| CG-COMPACT | Sol medium | codex-2 | 25 min |
+| CG-TEL | Sol medium | codex-2 | 7 min |
+| CJ-CRUDE | Sol medium | codex-2 | 5 min |
+| CJ-LOC | Sol medium | codex-2 | 1 min |
+| CK-EFFECT | Sol medium | codex-2 | 11 min |
+| CK-TRIAL | Sol medium | codex-2 | 2 min |
+| CX-COUNT | Sol medium | codex-2 | 4 min |
+| audit-AUD-PL11 | Opus | claude-13 | 4 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 16:04 | CC-SIDE | Packet CC-SIDE (s:band, fig:cone, side of π₂ (pl:1494–1506), strict type of the band (pl:1515–1516)) (1 theorems) |
+| 16:04 | CM-UNITS | Packet CM-UNITS (v:small, v:rat, m:units) (0 theorems) |
 | 15:59 | CG-ENDS | Packet CG-ENDS (l:ends) (0 theorems) |
 | 15:59 | CM-PRESC | visits by layer-copy incidence) (6 theorems) |
 | 15:59 | CB-TIGHT | Packet CB-TIGHT (u:tight, u:collapse) (3 theorems) |
@@ -143,12 +144,12 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 15:55 | CA-MAIN-fin | prove the deferred deliverables of CA-MAIN) (5 theorems) |
 | 15:55 | CG-ATTAIN | Packet CG-ATTAIN (i:level, i:Y) (1 theorems) |
 | 15:54 | CK-ODEFS | Packet CK-ODEFS (o:grid, o:box, o:middle) (5 theorems) |
-| 15:51 | CC-STRIP | Packet CC-STRIP (s:strip, s:stripbd) (0 theorems) |
 
 ### Audits
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-PL10 | PASS | 16:02 |
 | audit-AUD-PL9 | PASS | 15:55 |
 | audit-AUD-PL8 | PASS | 15:48 |
 | audit-AUD-PL5 | FAIL | 15:47 |
@@ -156,7 +157,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-PL7 | PASS | 15:46 |
 | audit-AUD-PL4 | PASS | 15:45 |
 | audit-AUD-PL3 | PASS | 15:45 |
-| audit-AUD-PEQ | FAIL | 15:35 |
 
 ![Lean lines](hq/lines.svg)
 
