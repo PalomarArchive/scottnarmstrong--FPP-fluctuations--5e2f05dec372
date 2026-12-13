@@ -33,7 +33,7 @@ theorem evariance_passageTime_rpow_bounds_of_atom_lt_half (F : Measure ℝ≥0)
         evariance (fun ω => (passageTime ω 0 z : ℝ)) P ≤
           ENNReal.ofReal ((C * ‖point z‖ ^ ((1 : ℝ) / 2 - ε)) ^ 2) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPLattice.Provider.evariance_passageTime_rpow_bounds_of_atom_lt_half F hexp hatom P hP μ hμ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
