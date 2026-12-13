@@ -991,7 +991,7 @@
    },
    "source": {
     "revision": "sha256:25809666e4ecd82503370d23c3647f77abba34bf46365f1dd12e6b0ef9e2ee26",
-    "range": "planar.tex:111-147 (main:size l.130-133)"
+    "range": "planar.tex:111-147 (main:size l.129-131)"
    },
    "contract": {
     "id": "fpp.planar.A-P1",
@@ -1046,7 +1046,7 @@
    },
    "source": {
     "revision": "sha256:25809666e4ecd82503370d23c3647f77abba34bf46365f1dd12e6b0ef9e2ee26",
-    "range": "planar.tex:111-147 (main:tail l.134-138)"
+    "range": "planar.tex:111-147 (main:tail l.133-135)"
    },
    "contract": {
     "id": "fpp.planar.A-P2",
@@ -1101,7 +1101,7 @@
    },
    "source": {
     "revision": "sha256:25809666e4ecd82503370d23c3647f77abba34bf46365f1dd12e6b0ef9e2ee26",
-    "range": "planar.tex:111-147 (main:shape l.139-145), 3277-3331"
+    "range": "planar.tex:111-147 (main:shape l.137-140), 3283-3331"
    },
    "contract": {
     "id": "fpp.planar.A-P3",
@@ -1164,7 +1164,7 @@
    },
    "source": {
     "revision": "sha256:25809666e4ecd82503370d23c3647f77abba34bf46365f1dd12e6b0ef9e2ee26",
-    "range": "planar.tex:111-147 (l.146), 3277-3331"
+    "range": "planar.tex:111-147 (l.141), 3283-3331"
    },
    "contract": {
     "id": "fpp.planar.A-P4",
