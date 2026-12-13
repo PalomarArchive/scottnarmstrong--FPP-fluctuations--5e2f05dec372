@@ -1,6 +1,6 @@
 # Planar first-passage percolation research
 
-**33 drafts and 9 earlier versions.** Last receipt check 2026-12-13 at 05:40:36 UTC. Individual Bitcoin proofs have been checked for 41 of 42 PDFs.
+**34 drafts and 9 earlier versions.** Last receipt check 2026-12-13 at 05:59:16 UTC. Individual Bitcoin proofs have been checked for 41 of 43 PDFs.
 
 These are proposed proofs and working notes. Paper hashes establish version identity. A timestamp gives evidence of prior existence. Mathematical review and Lean verification are separate questions.
 
@@ -34,6 +34,7 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 - [directions](archive/20261213T044444Z/directions.pdf) — Uniform one-third fluctuations on a fixed positive-dimensional set in each arc and cubic averages over supporting normals.
 - [crowding](archive/20261213T050134Z/crowding.pdf) — Cost of disjoint paths, a midpoint bound and two-sided coalescence estimates in strips.
 - [ties](archive/20261213T052836Z/ties.pdf) — Small intervals for point costs and uniform overlap of near optimizers. The competition application gives a margin for the two different arrival prices.
+- [response](archive/20261213T055914Z/response.pdf) — A sufficient two-group estimate for positive Hölder continuous curvature and the one-third scale.
 - [peano](archive/20261213T021053Z/peano.pdf) — Two-sided bounds at a point of positive quadratic expansion.
 - [support](archive/20261213T021053Z/support.pdf) — Upper bound under a quadratic lower bound on symmetric second differences.
 - [aperture](archive/20261213T021053Z/aperture.pdf) — Endpoint penalties and an upper bound under two different one-sided power estimates.
@@ -53,6 +54,7 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 | [directions v1](archive/20261213T044444Z/directions.pdf) | [TeX](archive/20261213T044444Z/directions.tex) | `0f4a89e25d8a516a0ac706c47b204ab4cd8b7d896434b1dae9cf50affe99a6f3` | [B09 .ots](archive/20261213T044444Z/directions.pdf.ots) | [979920](https://mempool.space/block/000000000000000000000838d719aab0da527bc4618d4b63d683e8d7cac99b32) |
 | [crowding v1](archive/20261213T050134Z/crowding.pdf) | [TeX](archive/20261213T050134Z/crowding.tex) | `179bab3f4e53c17930dab84c1db2c94bedc67953828b1c33b5c842da4b6987da` | [B10 .ots](archive/20261213T050134Z/crowding.pdf.ots) | [979920](https://mempool.space/block/000000000000000000000838d719aab0da527bc4618d4b63d683e8d7cac99b32) |
 | [ties v1](archive/20261213T052836Z/ties.pdf) | [TeX](archive/20261213T052836Z/ties.tex) | `cac3bd3afbb95c1a8dbbed35d34e85e6bc28fcd8904be28cdfe2747308915da3` | [B11 .ots](archive/20261213T052836Z/ties.pdf.ots) | Pending |
+| [response v1](archive/20261213T055914Z/response.pdf) | [TeX](archive/20261213T055914Z/response.tex) | `d8c0be1aafe17633edfe75dd8b7e767eff22e52e8cfbd1d6e7fc89063ac2707c` | [B12 .ots](archive/20261213T055914Z/response.pdf.ots) | Pending |
 | [peano v1](archive/20261213T021053Z/peano.pdf) | [TeX](archive/20261213T021053Z/peano.tex) | `081064efe473b7acd7857daf47eb2ee9cb923fd0e5baebeb9e160f0b48ea555b` | [B01 .ots](archive/20261213T021053Z/peano.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
 | [support v1](archive/20261213T021053Z/support.pdf) | [TeX](archive/20261213T021053Z/support.tex) | `c805b2d2e81dead613e8d9c3a7d36f1d6e3efb14b638279824bf081ca476525a` | [B01 .ots](archive/20261213T021053Z/support.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
 | [aperture v2](archive/20261213T021053Z/aperture.pdf) | [TeX](archive/20261213T021053Z/aperture.tex) | `cc8101507032873ee118c23028e86325e478a3caf4b5950e030c978d5a86095d` | [B01 .ots](archive/20261213T021053Z/aperture.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
@@ -132,6 +134,7 @@ Submissions used [OpenTimestamps](https://opentimestamps.org/). Only blinded com
 | [B09](archive/20261213T044444Z/) | 2026-12-13 04:44:44 | [3 / 3](archive/20261213T044444Z/report.json) | [List](archive/20261213T044444Z/SHA256SUMS) · [.ots](archive/20261213T044444Z/SHA256SUMS.ots) | [979920](https://mempool.space/block/000000000000000000000838d719aab0da527bc4618d4b63d683e8d7cac99b32) |
 | [B10](archive/20261213T050134Z/) | 2026-12-13 05:01:34 | [3 / 3](archive/20261213T050134Z/report.json) | [List](archive/20261213T050134Z/SHA256SUMS) · [.ots](archive/20261213T050134Z/SHA256SUMS.ots) | [979920](https://mempool.space/block/000000000000000000000838d719aab0da527bc4618d4b63d683e8d7cac99b32) |
 | [B11](archive/20261213T052836Z/) | 2026-12-13 05:28:36 | [0 / 3](archive/20261213T052836Z/report.json) | [List](archive/20261213T052836Z/SHA256SUMS) · [.ots](archive/20261213T052836Z/SHA256SUMS.ots) | Pending |
+| [B12](archive/20261213T055914Z/) | 2026-12-13 05:59:14 | [0 / 3](archive/20261213T055914Z/report.json) | [List](archive/20261213T055914Z/SHA256SUMS) · [.ots](archive/20261213T055914Z/SHA256SUMS.ots) | Pending |
 
 | Height | Block header time in UTC | Bitcoin block hash |
 |---|---|---|

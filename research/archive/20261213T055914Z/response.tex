@@ -1,0 +1,442 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false,colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Changing a gap between starts}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Changing a gap between starts}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sd}{\operatorname{sd}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\newcommand{\Bw}{\mathcal B}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\HS}{\mathsf H}
+\newcommand{\LK}{\mathsf K}
+\newcommand{\DW}{\mathsf d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cost}{\operatorname{val}}
+\newcommand{\sign}{\operatorname{sgn}}
+\title{Changing a gap between starts\\in planar first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This paper gives a sufficient condition for the planar fluctuation bounds with exponent~$1/3$ and for positive H\"older continuous curvature of the limit shape. One moves a group of starts a short distance away from a second group and tests the change of the expected minimum against the time lag between them. The required estimate concerns one scalar coefficient, common to different initial data and neighboring tilts. There is no assumption on its size or sign. We give a telescoping identity with an explicit terminal error for this response. Proving the required estimate remains open in this paper. Our inputs are the estimates proposed in the preceding drafts.
+
+\section{The response estimate}\label{intro}
+
+Take independent nonnegative weights of common law~$\nu$ on the unoriented edges of the square lattice, and let~$m_*=\inf\operatorname{supp}\nu$. Assume
+\begin{equation}\label{use}\tag{U}
+ \E e^{b_*\tau_e}<\infty\quad\text{for some }b_*>0,\qquad
+ \begin{cases}
+  \nu(\{0\})<p_c &\text{if }m_*=0,\\
+  \nu(\{m_*\})<\vec p_c &\text{if }m_*>0.
+ \end{cases}
+\end{equation}
+The thresholds are for ordinary and oriented bond percolation. Write~$T$ for passage time, $\mu$ for the time constant and $g(t)=\mu(1,t)$. We use strict convexity and differentiability from~\cite{use}. Given~$|t|\le1$ let
+\[
+ p=g'(t),\qquad h(p)=\min_y\{g(y)-py\}=g(t)-pt,
+ \qquad t_p=t.
+\]
+Thus $h'(p)=-t_p$. For $s\ge1$ put
+\[
+ d_t(u)=\tfrac12(g(t+u)+g(t-u))-g(t),\qquad
+ s d_t(Q_s^2/s)=Q_s>0,\qquad W_s=Q_s^2 .
+\]
+When necessary we write~$Q_s(t)$ and~$W_s(t)$.
+
+\paragraph{Scales and tilts.}
+Let~$k$ be a large integer. Set
+\begin{equation}\label{sizes}
+ n=k^{20},\qquad L=k^{19},\qquad Q=Q_n,\qquad W=W_n,
+ \qquad d=\lfloor W_L\rfloor .
+\end{equation}
+The displacement of a group of starts will be~$d$. Fix~$0<\zeta<1/100$ and take
+\begin{equation}\label{length}
+ N=mL,\qquad M=\lceil n^{1+\zeta}/L\rceil,\qquad M\le m<2M.
+\end{equation}
+We will use the tilt window
+\begin{equation}\label{window}
+ q=p+x/Q,\qquad 0\le \iota x\le1,\qquad
+ \iota=\begin{cases}-1 & p\ge0,\\1 & p<0.\end{cases}
+\end{equation}
+In particular,~$|t_q|\le1$ for large~$n$. The one-sided choice will suffice even on the diagonals.
+
+\paragraph{Strip profile.}
+In a vertical strip of integer length~$s$ omit the vertical edges on its two faces, and let~$d_s(y,z)$ be the minimum cost from height~$y$ on its initial face to height~$z$ on the other. The argument list distinguishes the distance from the earlier second difference. Set
+\[
+ F_{s,q}(y)=\min_z\{d_s(y,z)-q(z-y)\}.
+\]
+Unless indicated otherwise face heights are integers. To form a layered profile~$F$ at length~$N$, use~$m$ independent such strips of length~$L$ and take
+\begin{equation}\label{layer}
+ F(y)=\min_{y_0=y,\,y_1,\dots,y_m}
+ \ \sum_{i=0}^{m-1}\big(d_L^{(i)}(y_i,y_{i+1})-q(y_{i+1}-y_i)\big).
+\end{equation}
+The path may backtrack in each strip. It crosses the joining columns exactly once. Both profiles are stationary under integer translations of their argument.
+
+\paragraph{Initial data.}
+Fix an exponent $a>0$. Take nonempty sets $I_A,I_B$ of integers in $[-n^aW,n^aW]$ with
+\begin{equation}\label{gap}
+ \min I_B-\max I_A\ge n^{-a}W.
+\end{equation}
+Take any real functions~$f_A,f_B$ on these sets. Put
+\begin{align*}
+ U_A&=\min_{y\in I_A}\{f_A(y)+F(y)\},
+ &U_B&=\min_{y\in I_B}\{f_B(y)+F(y)\},\\
+ U_A^d&=\min_{y\in I_A}\{f_A(y)+F(y-d)\},
+ &\Delta&=U_A-U_B .
+\end{align*}
+For a real lag~$c$ define
+\[
+ V_0(c)=\E\min(U_A,U_B+c),\qquad V_d(c)=\E\min(U_A^d,U_B+c).
+\]
+Expectations here are at fixed length~$N$. Define
+\begin{equation}\label{resp}
+ \mathcal R(\phi)=\frac1d\int_\R \phi(c/Q)\big(V_0(c)-V_d(c)\big)\diff c
+\end{equation}
+for real functions~$\phi$ with $|\phi|\le1$ and $\Lip(\phi)\le1$. This integral is absolutely convergent, as checked below.
+
+\paragraph{The hypothesis.}
+For some~$\zeta$ as in~\eqref{length} and some~$a,\theta>0$, for each~$n,t$ there is a number~$\kappa_{n,t}\in\R$ such that
+\begin{equation}\tag{R}\label{R}
+ \left|\mathcal R(\phi)-\kappa_{n,t}\E\phi(\Delta/Q)\right|\le C n^{-\theta}
+\end{equation}
+uniformly for the data, lag tests, lengths and tilts above. Thus the same coefficient is used over the whole tilt window. The height range and the gap in~\eqref{gap} allow a polynomially small mesh on any fixed window in transverse units. We can always decrease~$a,\theta$.
+
+\begin{thm}\label{main}
+Assume~\eqref{use} and the response estimate~\eqref{R}. For some~$\gamma>0$ the shape satisfies
+\begin{equation}\label{strong}
+ g\in C^{2,\gamma}([-1,1]),\qquad 0<c_1\le g''(t)\le C,\quad |t|\le1 .
+\end{equation}
+The regularity extends across the endpoints by the square symmetries. Uniformly for~$z\in\Z^2\setminus\{0\}$ and~$v\ge1$,
+\begin{align}
+ c_1 |z|^{1/3}\le \sd T(0,z)&\le C|z|^{1/3},\label{sd}\\
+ \PP\big(|T(0,z)-\mu(z)|>C v^2 |z|^{1/3}\big)&\le e^{-v}.\label{tail}
+\end{align}
+\end{thm}
+
+For a constant test, the response is half the change in the second moment of the difference of the two minima per unit distance. The nonconstant tests let us replace successive spatial intervals in an expected minimum by independent Gaussian increments. This gives a smooth comparison function on the tilt window. The needed estimates on this function were established in~\cite{prof} for the Brownian comparison there. We first give a representation of~\eqref{resp} that keeps the tilts out of the random costs in each individual layer.
+
+
+\section{An identity at the joining columns}\label{seam}
+
+We may normalize~$\min f_A=\min f_B=0$. Subtracting these minima only translates the lag and the argument of~$\phi$, with matching translation in~$\Delta$. Below take~$a\le1/100$.
+
+The profiles have moments of every order. In fact for a fixed start both~$F_{N,q}$ and~$F$ are bounded above by the cost of a prescribed horizontal path. They are bounded below by the free minimum with the same tilt. The ordinary lower tail for free distances, and the uniform gap~$\mu(e_2)-|q|>c_1$, bound the probability of an exit at transverse distance greater than~$C N+r$ with tilted cost at most~$C_0 N+c_2 r$ by~$C e^{-c_3(N+r)}$, for suitable~$C,c_2$ depending on~$C_0$. Here and below transverse distances in this rough estimate can be measured from the initial height. Use the ordinary estimates as in~\cite[Section~2]{prof}. Existence of all minima follows from these bounds and the usual length bound for cheap simple paths, applied on the countable set of starting points. In particular with normalized data
+\begin{equation}\label{crude}
+ \|U_A\|_{L^r}+\|U_A^d\|_{L^r}+\|U_B\|_{L^r}\le C_r N,\qquad 1\le r<\infty .
+\end{equation}
+Use a site of price zero for the upper bounds and a union over polynomially many sites for the lower bounds.
+
+Put~$\Delta_d=U_A^d-U_B$. The two differences have the same mean. For~$c\ge0$ the difference~$V_0(c)-V_d(c)$ equals
+\[
+ \E[(\Delta_d-c)_+-(\Delta-c)_+],
+\]
+and for~$c<0$ it also equals~$\E[(c-\Delta_d)_+-(c-\Delta)_+]$. This proves absolute convergence and gives
+\begin{equation}\label{constant}
+ \mathcal R(1)=\frac{\E\Delta_d^2-\E\Delta^2}{2d}.
+\end{equation}
+By~\eqref{crude} the integral over~$|c|>n^4/2$ in~\eqref{resp} is bounded in absolute value by~$C_D n^{-D}$ for any fixed~$D>0$, also with the absolute value inside.
+
+\subsection{Propagation with a displaced lower class}
+
+Use the common reference tilt~$p$ and write~$\delta=q-p$. In layer~$i$ set
+\[
+ K_i(y,z)=d_L^{(i)}(y,z)-Lh(p)-p(z-y),\qquad 0\le i<m .
+\]
+Start two arrays~$D_0^J(y)=f_J(y)+\delta y$ on~$I_J$, $+\infty$ elsewhere, for~$J=A,B$. Propagate them forward and a terminal array backward by
+\begin{align}
+ D_{i+1}^J(z)&=\min_y\{D_i^J(y)+K_i(y,z)\},\label{D}\\
+ H_m(y)&=-\delta y,\qquad H_i(y)=\min_z\{K_i(y,z)+H_{i+1}(z)\}.\label{H}
+\end{align}
+In particular
+\begin{equation}\label{level}
+ \min_y(D_i^J(y)+H_i(y))=U_J-Nh(p).
+\end{equation}
+All arrays after a positive propagation distance are finite. The same growth comparisons as for~\eqref{crude} justify attainment and integrability here. For example, an unbounded intermediate height would have to be reached by a path with linearly growing cost after subtraction of the tilt, whereas the remaining tilted costs are bounded below up to a logarithm in the starting height almost surely. The same argument applies when the intermediate height is shifted by at most~$d$.
+
+For a new lag~$b$ put
+\[
+ C_i(y;b)=\min(D_i^A(y),D_i^B(y)+b),\qquad
+ \alpha_i(y;b)=\one_{\{D_i^A(y)<D_i^B(y)+b\}} .
+\]
+At~$i=0$ we set~$\alpha_0$ on missing sites so that its ones are exactly the heights at most~$\lfloor(\max I_A+\min I_B)/2\rfloor$. At all later columns the ones form a lower interval, allowing the empty or full interval. Indeed $K_i$ is Monge. Two strip paths with reversed endpoint order meet, so exchanging tails cannot raise the sum of their optimal costs. This gives
+\[
+ K_i(y,z)+K_i(y',z')\le K_i(y,z')+K_i(y',z)
+    \qquad(y<y',\ z<z').
+\]
+The same inequality holds after composition by minimization over intermediate heights, by ordering the two intermediate heights at each step. Minimizing from the ordered sets gives that~$D_i^A-D_i^B$ is nondecreasing. Write~$z_i(b)$ for the last height with label one, using~$\pm\infty$ as appropriate.
+
+Define the random values
+\begin{equation}\label{seamcost}
+ P_i(b)=\min_y\{C_i(y;b)+H_i(y-d\alpha_i(y;b))\}.
+\end{equation}
+To compare consecutive values we change the environment of just layer~$i$. In its own coordinates, let~$(u,v)$ be the midpoint of an edge. For a finite cutoff~$z=z_i(b)$ translate all the old edges with~$v-tu\le z+1/2$ down by~$d$. Keep the other edges in place and fill the gap with independent new weights. Use one auxiliary independent field for all choices of the cutoff in this layer. At~$z=+\infty$ translate everything, and at~$z=-\infty$ translate nothing. Denote the resulting reduced cost by~$\widetilde K_i^{z}$. The cutoff depends only on the past, so the resulting layer, conditionally on all other layers, has its original product distribution.
+
+The following difference compares two minima. In the first the displacement is at column~$i+1$ and in the second it is at column~$i$.
+\begin{align}
+ D_i^*(b)={}&P_{i+1}(b)\nonumber\\
+ &-\min_{y,w}\big\{C_i(y;b)+
+       \widetilde K_i^{z_i(b)}(y-d\alpha_i(y;b),w)+H_{i+1}(w)\big\}.
+ \label{mark}
+\end{align}
+In particular~$\E D_i^*(b)=\E P_{i+1}(b)-\E P_i(b)$. The first minimum uses~\eqref{D} in the original environment. Both minima depend on the exteriors only through~$D_i^A,D_i^B,H_{i+1}$.
+
+\begin{prop}\label{tel}
+For normalized data, uniformly in the parameters of Section~\ref{intro},
+\begin{equation}\label{telest}
+ \left|\mathcal R(\phi)-\frac1d\sum_{i=0}^{m-1}
+ \E\int_{-n^4}^{n^4}\phi((b-\delta d)/Q)D_i^*(b)\diff b\right|
+ \le C d/W+C_D n^{-D}
+\end{equation}
+for each fixed~$D>0$.
+\end{prop}
+
+
+\begin{proof}
+Set~$c=b-\delta d$. At the initial column,
+\[
+ P_0(b)+Nh(p)-\delta d=\min(U_A^d,U_B+c).
+\]
+At the last column the same correction gives a minimum in which, at each~$y$, the cheaper class is chosen with lag~$b$, then charged with lag~$c$. The unrestricted minimum with lag~$c$ is~$\min(U_A,U_B+c)$. The excess from imposing the choice is nonnegative, at most~$|\delta|d$, and vanishes if~$|c-\Delta|>|\delta|d$. In fact in that case the same class wins at both lags, and at its minimizing height it is strictly cheaper at lag~$b$. Consequently the integrated error divided by~$d$ is at most~$2\delta^2d\le 2d/W$. This accounts for a terminal tilt even if the tilt window is one-sided.
+
+For fixed~$n$ all the terms are integrable uniformly over the bounded interval of~$b$. For an upper bound in~\eqref{seamcost} take a prescribed path from a site of price zero to a fixed height at column~$i$, then a prescribed continuation for each possible shift. At~$i=0$ take the site itself. For the lower bound use the minimum over both classes and both possible shifts without a class constraint. For each fixed shift the resulting joined environment has the product law, by translation of the independent future, with a deterministic tilt correction. This gives the lower moment bounds from~\eqref{crude}. The conditional distribution statement above applies to the second minimum in~\eqref{mark}. The functions are measurable by countable minimization and the countable choice of cutoff. We can now integrate the telescoping expectation, using the earlier truncation estimate since~$|\delta d|\le n^4/2$.
+\end{proof}
+
+There is an exact invariance useful for the local comparison. Adding constants $a_A,a_B,a_H$ to the arrays~$D_i^A,D_i^B,H_{i+1}$ and~$a_A-a_B$ to~$b$ leaves~$D_i^*(b)$ unchanged. The cutoff stays fixed and both minima increase by~$a_A+a_H$. The invariance also holds after restricting the arrays to sets containing all the relevant minimizers and the two heights defining a finite cutoff, provided the cutoff remains the same. In applications one must check the class comparisons at all competing heights in the first minimum as well.
+
+\section{Comparison of the layered and ordinary profiles}\label{ordinary}
+
+We recall from~\cite[Section~2]{prof}, \cite[Sections~2--4]{reg}, and~\cite{int} that, uniformly on our chart, with~$\rho=1/10$ and some~$\eta>0$,
+\begin{equation}\label{sizes2}
+ Q_s\ge c_1 s^{1/4},\qquad
+ c_1(s/l)^\rho\le Q_s/Q_l\le
+ \min\big(\sqrt{s/l},C(s/l)^{(1-\eta)/2}\big)
+ \qquad(1\le l\le s).
+\end{equation}
+The measure~$\diff g'$ has comparable masses on adjacent equal intervals in~$[-3/2,3/2]$. It follows that
+\begin{equation}\label{tilts}
+ |t_q-t|\le C W/n,\qquad
+ Q_n(t_q)\asymp Q,\qquad Q_N(t_q)\le C\sqrt{N/n}\,Q.
+\end{equation}
+Indeed~$d_t(u)$ is comparable to~$u$ times the mass of~$[t-u,t+u]$ for small~$u$, so at~$u=W/n$ the mass is comparable to~$1/Q$. Each side has comparable mass, increasing by a fixed factor greater than one at every doubling. This proves the first assertion. Use~$Q_n(t')\le C(Q+\sqrt{n|t'-t|})$ from~\cite[Section~2]{prof} for the upper comparison. For the lower one observe that on intervals of radius~$u$ about the two centers the masses are comparable by finitely many doublings. The ratios~$d_{t'}(v)/d_{t'}(u)$ for~$v\ge u$ are bounded below by~$c_1(v/u)^{p_0}$ for some~$p_0>1$ at small arguments, uniformly in the centers. Hence the positive root at~$t_q$ is comparable to~$Q$. The last assertion follows by~\eqref{sizes2}.
+
+\begin{lemma}\label{join}
+On the same lattice, with the layer restrictions imposed on the ordinary strip, for any fixed~$B>0$ and~$1\le r<\infty$,
+\begin{equation}\label{joinest}
+ \left\|\max_{|y|\le n^B}|F(y)-F_{N,q}(y)|\right\|_{L^r}
+       \le C_{B,r} m L^{1/64}\le C_{B,r} n^{1/12}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The ordinary profile is no larger. At a fixed start use a minimizing ordinary path and cut it at the first hits of the successive joining columns. Its length is at most~$C N$ outside probability~$C e^{-c_1 N}$ by~\cite[Section~2]{prof}. In the resulting ball, require every free distance to be at least its norm minus~$C N^{3/4}$, and the strip crossing to the central rounded endpoint in direction~$t_q$ to cost at most its norm plus~$C N^{3/4}$. The ordinary bounds and the free-to-strip estimate in~\cite[Section~2]{prof} give a stretched exponentially small exceptional probability in~$N$. Subtract the supporting form~$h(q)z_1+q z_2$. The total reduced cost is at most~$C N^{3/4}$. For a single piece, use the lower bound on each of the two complementary parts. The reduced norm of its displacement is at most~$C' N^{3/4}=o(L)$. Thus the piece has absolute slope below two, by the uniform strict gap of the norm from support away from the contact direction. For every such pair of endpoints the ordinary strip cost over length~$L$ is at most the free cost plus~$C L^{1/64}$, outside a further stretched exponentially small event by the same free-to-strip estimate and a union bound. Concatenation gives the desired comparison, also after a union over the indicated starts. The exceptions are harmless by the profile moment bounds used for~\eqref{crude}. The last inequality uses~\eqref{length}.
+\end{proof}
+
+We will use the increment bound~\cite[Theorem~A]{prof}
+\begin{equation}\label{rough}
+ \PP\big(|F_{N,q}(y)-F_{N,q}(z)|>v\sqrt{|y-z|}\big)\le C e^{-c_1 v^\omega}
+ \qquad(v\ge1)
+\end{equation}
+for some~$\omega>0$. It also gives a bound for the expected oscillation over any interval of length~$s\ge1$ by~$C\sqrt{s}$, by summing over the dyadic grids as in~\cite[Section~3]{prof}.
+
+
+\section{Replacing the gaps by Gaussian increments}\label{gauss}
+
+Assume~\eqref{R} and set
+\[
+ a_0=\min(a,\theta,1/200),\qquad s_*=\lceil W n^{-a_0}\rceil,\qquad
+ \beta=a_0/20 .
+\]
+By~\eqref{sizes2}, $d/W\le C n^{-1/100}$, so~$d=o(s_*)$.
+
+\begin{lemma}\label{positive}
+Uniformly in~$n,t$,
+\[
+ -C n^{-a_0}\le \kappa_{n,t}\le C .
+\]
+\end{lemma}
+
+\begin{proof}
+Use two singletons of price zero separated by~$s_*+jd$, for integers~$j\ge0$. By~\eqref{constant},~\eqref{R} with the constant test estimates the increment of
+\[
+ G(s)=\tfrac12\E(F(s)-F(0))^2
+\]
+from~$s$ to~$s+d$ by~$d(\kappa_{n,t}+O(n^{-\theta}))$. By~\eqref{rough} and Lemma~\ref{join}, $0\le G(s)\le C(s+n^{1/6})$ for~$s\le W$. Sum up to the largest grid point at most~$W$. This point differs from~$s_*$ by at least~$W/2$ for large~$n$. The bounds follow by using nonnegativity at the final point for the lower bound and at the initial point for the upper bound.
+\end{proof}
+
+Set~$\kappa=\max(0,\kappa_{n,t})$. We may replace~$\kappa_{n,t}$ by~$\kappa$ in~\eqref{R} with error~$C n^{-a_0}$. Let~$\Bw$ be standard two-sided Brownian motion, with independent halves and~$\Bw(0)=0$.
+
+\begin{prop}\label{screen}
+Take~$j\le n^\beta$ integer sites~$y_1<\cdots<y_j$ in~$[-n^\beta W,n^\beta W]$ with gaps at least~$s_*$. For arbitrary real prices~$u_i$,
+\begin{multline}\label{gausscomp}
+ \left|\E\min_i\{u_i+F(y_i)-F(0)\}
+   -\E\min_i\{u_i+\sqrt{2\kappa}\,\Bw(y_i)\}\right|\\
+ \le C n^{-\beta}Q .
+\end{multline}
+\end{prop}
+
+\begin{proof}
+On each gap put an independent Gaussian variable of mean zero and standard deviation~$\epsilon Q$ with~$\epsilon=n^{-3\beta}$. Add it to the prices at all sites to the right of that gap. This changes either expectation by at most~$C j\epsilon Q$. During the proof the sites move and all these noises stay attached to their gaps.
+
+Shorten a gap by~$d$ by moving all sites to its left up by~$d$. Do this while the resulting gap is at least~$s_*$. At the same time add a fresh Gaussian of mean zero and variance~$2\kappa d$ to all prices to its right. All the Gaussians are independent of the strip. To compute the change in the expectation of the minimum, condition on every existing noise except the original noise on this gap. At the new positions, the left and right groups with the conditioned prices give~$U_A,U_B$ of Section~\ref{intro}. Before the move the corresponding variables are~$U_A^d,U_B$. The common centering~$F(0)$ cancels upon taking expectations. With~$\varrho$ the density of the remaining original noise, the gain from the spatial move alone is
+\begin{align}
+ \int\varrho(c)(V_0(c)-V_d(c))\diff c
+   =d\kappa\,\E\varrho(\Delta)
+          +O\big(d Q^{-1}\epsilon^{-2}n^{-a_0}\big).
+ \label{space}
+\end{align}
+Indeed the sup norm plus the Lipschitz constant of~$Q\varrho(Q\,\cdot)$ is bounded by~$C\epsilon^{-2}$. Moving inside the original interval preserves the range condition.
+
+The distributional second derivative of~$V_0$ is~$-\operatorname{Law}(\Delta)$, by the piecewise linear minimum formula. Hence~$V_0*\varrho$ has second derivative~$-\E\varrho(\,\cdot-\Delta)$ and fourth derivative bounded by~$\|\varrho''\|_\infty\le C(\epsilon Q)^{-3}$. Taylor expansion through order three and Gaussian symmetry give the change
+\begin{equation}\label{price}
+ -d\kappa\,\E\varrho(\Delta)+O\big(d^2(\epsilon Q)^{-3}\big).
+\end{equation}
+These computations apply to arbitrary conditioned prices, including ties in the original problem.
+
+The leading terms in~\eqref{space} and~\eqref{price} cancel. Process all the gaps, using at most~$2 n^\beta W/d$ moves. The total error divided by~$Q$ is at most
+\[
+ C n^\beta\big(\epsilon^{-2} n^{-a_0}
+                    +\epsilon^{-3}d/W\big)\le C n^{-\beta}.
+\]
+The remaining gaps are shorter than~$s_*+d$. On their whole span we can replace the profile by its value at one site with expected error at most
+\[
+ C\big(\sqrt{j(s_*+d)}+n^{1/12}\big)\le C n^{-\beta}Q
+\]
+by~\eqref{rough} and Lemma~\ref{join}. The remaining common value minus~$F(0)$ has mean zero. The accumulated fresh Gaussian variables have independent increments with variance~$2\kappa$ times the removed length on each gap. Completing the increments for the residual gaps costs at most~$C j\sqrt{s_*+d}\le C n^{-\beta}Q$ in the expected minimum, by the triangle inequality. These increments have the law of the Brownian differences in~\eqref{gausscomp}. We can always subtract the value at the first site since it has mean zero. Removing the original smoothing noises proves the claim.
+\end{proof}
+
+
+\section{Determination of the curvature}\label{end}
+
+Take~$m$ uniform on the range in~\eqref{length}, independently of the weights, and use expectation over all variables. For~$Y\in\GG=W^{-1}\Z$ define
+\[
+ \LK(Y)=\frac{d_n(0,z)-nh(p)-p z}{Q},\qquad z=[nt]+WY ,
+ \qquad B_q(Y)=\frac{F_{N,q}(WY)-F_{N,q}(0)}{Q}.
+\]
+Here~$[\,\cdot\,]$ denotes nearest integer rounding. The strip for~$\LK$ is independent of the strip for~$B_q$. For an independent process~$B$ put
+\[
+ J(x,B)=-\E\min_{Y\in\GG}\{\LK(Y)-xY+B(Y)\},\qquad
+ \HS(x)=\frac nQ\big(h(p)-h(p+x/Q)-tx/Q\big).
+\]
+
+\begin{lemma}\label{press}
+For some~$\chi>0$ uniformly on~\eqref{window},
+\begin{equation}\label{match}
+ \left|\HS(x)-J(x,\sqrt{2\kappa}\,\Bw)\right|\le C n^{-\chi},
+ \qquad \kappa\ge c_1>0
+\end{equation}
+for all sufficiently large~$n$.
+\end{lemma}
+
+\begin{proof}
+First compare~$\HS$ with~$J(x,B_q)$. Write~$m_s(q)=\E F_{s,q}(0)$ at a deterministic length. The single join in~\cite[Proposition~4.2]{prof} gives, conditionally on~$N$,
+\[
+ m_{n+N}(q)\le
+ \E\left[\min_{z\in\Z}\{d_n(0,z)-q z+F_{N,q}(z)\}\mid N\right]
+ \le m_{n+N}(q)+ C(n^{1/64}+N^{1/64}).
+\]
+Here the first hit of column~$n$ and the endpoint have chords of slope bounded in absolute value by two, outside a stretched exponential exception, by the direction estimate of~\cite[Section~2]{prof} and~$N/n\to\infty$. The two strip comparisons apply as in Lemma~\ref{join}. Averaging and telescoping since~$n=kL$ gives
+\begin{align*}
+ \E_N[m_{n+N}(q)-m_N(q)]
+ &=\frac1M\sum_{j=0}^{k-1}
+       \big(m_{(2M+j)L}(q)-m_{(M+j)L}(q)\big)\\
+ &=nh(q)+O\big((k/M)\sqrt{ML/n}\,Q\big).
+\end{align*}
+The error uses~\cite[Proposition~3.1]{prof}, which bounds~$|m_s(q)-s h(q)|$ by~$C Q_s(t_q)$, and~\eqref{tilts}. Subtracting~$F_{N,q}([nt])$ inside the minimum and using stationarity gives the expectation~$nh(p)-x[nt]/Q-Q J(x,B_q)$. Thus
+\begin{equation}\label{prior}
+ |\HS(x)-J(x,B_q)|\le C(n^{-\zeta/2}+n^{-1/8}).
+\end{equation}
+
+For either~$B_q$ or~$\sqrt{2\kappa}\,\Bw$, we may restrict the minimum to~$|Y|\le R=(\log n)^D$ with expected error at most~$C n^{-1}$ for~$D$ sufficiently large. This is~\cite[Lemma~4.1]{prof}, using only the uniform increment estimate~\eqref{rough} for the process and the cost estimates for~$\LK$. It applies for any distribution of~$N$ here and includes~$\kappa=0$. On this interval replace~$B_q$ by~$(F(WY)-F(0))/Q$ at expected cost at most~$C n^{1/12}/Q$ by Lemma~\ref{join}.
+
+Use a grid of integer heights of mesh~$\lceil n^{-\beta/2}W\rceil$, based at zero. Assign each site~$WY$ in the interval to the mesh point immediately to its left or to itself if a mesh point. At each occupied point use the least price~$\LK(Y)-xY$ among the assigned sites. This operation moves only the profile evaluation, with no regularity needed on the prices. For both processes the expected error is bounded by
+\[
+ C(1+R)^{1/4} n^{-\beta/8} + C n^{1/12}/Q .
+\]
+Indeed use the H\"older bound of exponent~$1/4$ in~\cite[Section~3]{prof}, and Lemma~\ref{join} for the layered profile. The mesh contains at most~$n^\beta$ occupied points with gaps at least~$s_*$ in physical coordinates. Conditional on the prices and~$N$, apply Proposition~\ref{screen} after multiplying prices by~$Q$. Brownian scaling gives the comparison in the stated units. Since~$\kappa$ is common over~$N,q$, combining these bounds with~\eqref{prior} proves the approximation in~\eqref{match} for some~$\chi>0$.
+
+At~$x=0$, $\HS(0)=0$ and
+\[
+ J(0,0)=-\frac{\E F_{n,p}(0)-nh(p)}Q\le -c_2
+\]
+by~\cite[Proposition~4.1]{reg}. On a fixed interval~$[-R_0,R_0]$ the change upon adding the Brownian input is bounded by~$C\sqrt{\kappa R_0}$. Choose~$R_0$ large enough that truncation of both minima costs at most~$c_2/4$ in total using the same localization estimate. The approximation at zero now gives a uniform lower bound on~$\kappa$.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let~$J(x)=J(x,\sqrt{2\kappa}\,\Bw)$. By Lemmas~\ref{positive} and~\ref{press} we have~$c_1\le\kappa\le C$. We may therefore apply~\cite[Proposition~5.1]{prof}, proved by shifting the Gaussian coordinate corresponding to the constant function on the spatial interval of minimization and then removing the truncation. It gives
+\[
+ 0<c_2\le J''(x)\le C,\qquad |J'''(x)|\le C
+       \qquad(|x|\le1).
+\]
+The lower bound uses the possibility of forcing opposite minimizing locations by this shift on a fixed central interval.
+
+For~$p=g'(t)$ and small~$\lambda>0$ define
+\[
+ A(p,\lambda)=
+ \frac{2h(p+\iota\lambda)-h(p)-h(p+2\iota\lambda)}{\lambda^2}.
+\]
+It is strictly positive by strict concavity. Fix~$b_0=\min(1/4,\chi/4)$ and take~$u=\lambda^{b_0}$. Choose the least~$n=k^{20}$ with~$Q_n\ge u/\lambda$. Then
+\[
+ u\le w:=Q_n\lambda\le2u,\qquad n\ge c_3 (u/\lambda)^2
+\]
+for small~$\lambda$ uniformly, by~\eqref{sizes2} applied to consecutive twentieth powers. At that same length and for every~$1\le r\le2$, Taylor expansion and~\eqref{match} give
+\begin{align*}
+ \frac{A(p,r\lambda)}{n/Q^3}
+ &=\frac{\HS(2\iota r w)-2\HS(\iota r w)+\HS(0)}{(r w)^2}\\
+ &=J''(0)+O(u+n^{-\chi}u^{-2})=J''(0)+O(\lambda^{b_0}).
+\end{align*}
+The arguments of~$\HS$ are all in~\eqref{window}. In particular
+\begin{equation}\label{dyad}
+ \left|\log\frac{A(p,r\lambda)}{A(p,\lambda)}\right|
+       \le C\lambda^{b_0}\qquad(1\le r\le2).
+\end{equation}
+
+On some fixed interval~$[\lambda_0/2,\lambda_0]$ of sufficiently small lags the second differences are bounded above and below by positive constants by compactness, considering the two choices of sign on their closed half charts. Summation of~\eqref{dyad} over successive doublings, including the final factor in~$[1,2]$, gives a uniform limit
+\[
+ |A(p,\lambda)-A_0(p)|\le C\lambda^{b_0},\qquad
+ 0<c_4\le A_0(p)\le C .
+\]
+On each closed half chart the approximants have Lipschitz constant at most~$C\lambda^{-2}$ since~$h'$ is bounded there and on a neighborhood. Their two values at zero agree by symmetry. Balancing the two errors with~$\lambda=|p-p'|^{1/(2+b_0)}$ proves that~$A_0$ is H\"older continuous of exponent~$\gamma=b_0/(2+b_0)$.
+
+In the interior of each half chart~$-h''=A_0$ in distributions by transferring the second differences to a compactly supported smooth test function. Since~$h$ is~$C^1$ and~$A_0$ is continuous across zero, integration gives this identity classically throughout, with one-sided derivatives at the endpoints. Thus the inverse of~$g'$ has derivative~$A_0$ bounded above and away from zero. Inverting gives~\eqref{strong}. The identity~$g(t)=t g(1/t)$ for~$t>0$ gives the same second derivative from the other side at one, since the right second derivative for~$t>1$ is~$t^{-3}g''(1/t)$. Evenness treats minus one.
+
+It follows that~$d_t(v)\asymp v^2$ for all uniformly small~$v$. By~\eqref{sizes2}, $W_s/s\to0$ uniformly, so the scale equation gives~$Q_s\asymp s^{1/3}$. Now~\cite[Theorem~A]{int} gives~\eqref{sd} and~\eqref{tail} for large displacements by interchanging and reflecting axes. For the finite remaining set the exponential moment and a prescribed path give the upper estimates upon increasing~$C$. The lower bound follows by nondegeneracy. A shortest coordinate path can have all its weights arbitrarily close to~$m_*$. On a separate positive probability event, all edges incident to the start have weight at least~$m_*+c_5$ for some~$c_5>0$, increasing the minimum possible total by~$c_5$. These cost ranges are disjoint for sufficiently small tolerance.
+\end{proof}
+
+\paragraph{The open step.}
+The assumptions of the theorem include~\eqref{R}. Proposition~\ref{tel} represents the response without any such assumption. A possible way to prove~\eqref{R} is to compare the contributions of~\eqref{mark} to the locations where the two optimal paths first join. The comparison would have to work after summing over locations, uniformly over the two prices and over nearby tilts. Control of the unweighted second moment alone does not give the argument in Section~\ref{gauss}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{int} \emph{The fluctuation scale from a single second difference in planar first-passage percolation}, companion research draft.
+\bibitem{reg} \emph{Curvature and conditional crossings in planar first-passage percolation}, companion research draft.
+\bibitem{use} \emph{Shape regularity for useful laws in planar first-passage percolation}, companion research draft.
+\bibitem{prof} \emph{Tilted profiles and curvature in planar first-passage percolation}, companion research draft.
+\end{thebibliography}
+\end{document}
