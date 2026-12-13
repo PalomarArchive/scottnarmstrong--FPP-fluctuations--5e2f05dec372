@@ -396,7 +396,9 @@
       "tex": "archive/20261213T040629Z/microscopic.tex",
       "pdf_sha256": "a6b41751038f1b893dda96743dae6b142f35f3e323f4117e2f1d5083f86a753f",
       "tex_sha256": "621edf3af52bc983bd3897ac7b0ae4d946715b9805646f705b609246b91e3504",
-      "block_heights": [],
+      "block_heights": [
+        979920
+      ],
       "historical_digest": false
     },
     {
@@ -407,7 +409,9 @@
       "tex": "archive/20261213T042020Z/profiles.tex",
       "pdf_sha256": "334b4693851a7dc3cad50883bc5cd68224ffd632d7cc3b7a65e2ce82b220520c",
       "tex_sha256": "5015afb1d0e9d13c96e87097c646972a95e7b36a81a6e0960b37cfa88acadf37",
-      "block_heights": [],
+      "block_heights": [
+        979920
+      ],
       "historical_digest": false
     },
     {
@@ -418,7 +422,9 @@
       "tex": "archive/20261213T042706Z/aperture-v1.tex",
       "pdf_sha256": "78603a2ea05773819ae7e3b1cb7543fc403ac42373f057baf86d91d28e50a838",
       "tex_sha256": "12ef531efca6938e20f889a26060d22fb82ef6f63bdd0a712ede98b527dc7607",
-      "block_heights": [],
+      "block_heights": [
+        979920
+      ],
       "historical_digest": true
     },
     {
@@ -429,7 +435,9 @@
       "tex": "archive/20261213T042706Z/corridors-v1.tex",
       "pdf_sha256": "6788d000f0cf26456e3ad6b94258659894bfe43fbc5d35980d65ef5e54e29986",
       "tex_sha256": "f4f061e4a2bb459ad034638b3876a57cc3ca764026a8a68556d6b3789aa137d9",
-      "block_heights": [],
+      "block_heights": [
+        979920
+      ],
       "historical_digest": true
     },
     {
@@ -440,7 +448,9 @@
       "tex": "archive/20261213T042706Z/growth-v1.tex",
       "pdf_sha256": "f0683a1dd61f205393467e0469ef64e6dd4bd02aeaf5771ce43381b1966b8968",
       "tex_sha256": "cda2114a9599e2ac9d092a1b90666496d1c7d014edcb195d044a925dc4b78df0",
-      "block_heights": [],
+      "block_heights": [
+        979920
+      ],
       "historical_digest": true
     },
     {
@@ -451,7 +461,9 @@
       "tex": "archive/20261213T042706Z/lattice-v1.tex",
       "pdf_sha256": "736fc10dfb8d0e2650eafb1b5bfa70c814caff9d8bda4269e8732d7d9bddc440",
       "tex_sha256": "cf3c4d7f343eeab02a57034bc6646972e7e900c72ea09c44e1fd662d28ef0cdf",
-      "block_heights": [],
+      "block_heights": [
+        979920
+      ],
       "historical_digest": true
     },
     {
@@ -462,7 +474,9 @@
       "tex": "archive/20261213T042706Z/outward-v1.tex",
       "pdf_sha256": "561a7f39dc8d416645dfeb74afca662caf8c0965a6ece7a4c819974be19458ab",
       "tex_sha256": "c0a28707618348a97710bfae3447979eebd6a3f9460a4f2652f13f1f33113d66",
-      "block_heights": [],
+      "block_heights": [
+        979920
+      ],
       "historical_digest": true
     },
     {
@@ -473,7 +487,9 @@
       "tex": "archive/20261213T042706Z/rotations-v1.tex",
       "pdf_sha256": "40080c6e37c2a1ac7e6dddd0d4e6b4c70395fa2afee1d878361a5f3aebbda465",
       "tex_sha256": "6dd1031726eeefa79011a614d4fbd6823bf3a9949e39257379782129a8521f4d",
-      "block_heights": [],
+      "block_heights": [
+        979920
+      ],
       "historical_digest": true
     },
     {
@@ -484,7 +500,9 @@
       "tex": "archive/20261213T042706Z/scales-v1.tex",
       "pdf_sha256": "33ae7a962d959f1625dccf859e70ad19f786b084f62516c2bda6b6d56b660b93",
       "tex_sha256": "b60d02207d4073585490c34170340cc4fa2def5e255dcfb4993b99869949ce82",
-      "block_heights": [],
+      "block_heights": [
+        979920
+      ],
       "historical_digest": true
     },
     {
@@ -495,7 +513,9 @@
       "tex": "archive/20261213T042706Z/separating-v1.tex",
       "pdf_sha256": "4f7dfb7f3fc8be4f982b177c7b5384abda8ac4954493a72cba8005fc8a2e66df",
       "tex_sha256": "7016efc28d6f4ba24781ebf57b3e9c114e5ebf5d94fab206f9f8b06bcac9c0d0",
-      "block_heights": [],
+      "block_heights": [
+        979920
+      ],
       "historical_digest": true
     },
     {
@@ -506,7 +526,9 @@
       "tex": "archive/20261213T042706Z/shears-v1.tex",
       "pdf_sha256": "739a4d55d852e0fea85e20c457e8e28a563bb10f27d6c2dcbceccf248ecc7d93",
       "tex_sha256": "a9713304a72cbfa4416613fc5c080ce8365785c472f64ab64c3aa957b8d87c65",
-      "block_heights": [],
+      "block_heights": [
+        979920
+      ],
       "historical_digest": true
     },
     {
@@ -517,7 +539,9 @@
       "tex": "archive/20261213T044444Z/directions.tex",
       "pdf_sha256": "0f4a89e25d8a516a0ac706c47b204ab4cd8b7d896434b1dae9cf50affe99a6f3",
       "tex_sha256": "be0b413cec90499352b513bc866a94ca74a8d4063e30da2b2b6e295139b4ede4",
-      "block_heights": [],
+      "block_heights": [
+        979920
+      ],
       "historical_digest": false
     },
     {
@@ -528,7 +552,9 @@
       "tex": "archive/20261213T050134Z/crowding.tex",
       "pdf_sha256": "179bab3f4e53c17930dab84c1db2c94bedc67953828b1c33b5c842da4b6987da",
       "tex_sha256": "07be512bd342f909d0d93442912c8ff90c93a802d1d135cc7a7900c5ae3bab8f",
-      "block_heights": [],
+      "block_heights": [
+        979920
+      ],
       "historical_digest": false
     },
     {
@@ -604,52 +630,62 @@
       "folder": "archive/20261213T040629Z",
       "submitted_utc": "2026-12-13 04:06:29",
       "manifest_sha256": "ca4a86a6da8f3c3790158d3ead722071240e66e9dd1f8a02a5397f3b47ca483a",
-      "last_check_utc": "2026-12-13T05:09:57+00:00",
+      "last_check_utc": "2026-12-13T05:40:32+00:00",
       "files": 3,
-      "confirmed": 0,
-      "heights": []
+      "confirmed": 3,
+      "heights": [
+        979920
+      ]
     },
     "B07": {
       "folder": "archive/20261213T042020Z",
       "submitted_utc": "2026-12-13 04:20:20",
       "manifest_sha256": "b59d533b7ba4a13600df13a990b1798b67f9d62fc345cc92cb3b20026f452658",
-      "last_check_utc": "2026-12-13T05:09:58+00:00",
+      "last_check_utc": "2026-12-13T05:40:33+00:00",
       "files": 3,
-      "confirmed": 0,
-      "heights": []
+      "confirmed": 3,
+      "heights": [
+        979920
+      ]
     },
     "B08": {
       "folder": "archive/20261213T042706Z",
       "submitted_utc": "2026-12-13 04:27:06",
       "manifest_sha256": "e629563db844d78988b1870b5261859d4a93abe1e0d26a6ead80c7874fce6610",
-      "last_check_utc": "2026-12-13T05:10:00+00:00",
+      "last_check_utc": "2026-12-13T05:40:34+00:00",
       "files": 19,
-      "confirmed": 0,
-      "heights": []
+      "confirmed": 19,
+      "heights": [
+        979920
+      ]
     },
     "B09": {
       "folder": "archive/20261213T044444Z",
       "submitted_utc": "2026-12-13 04:44:44",
       "manifest_sha256": "021f569198a256d85c051c5cbc95e20aa96fddf7285d01ed7ebba62e22237190",
-      "last_check_utc": "2026-12-13T05:10:01+00:00",
+      "last_check_utc": "2026-12-13T05:40:35+00:00",
       "files": 3,
-      "confirmed": 0,
-      "heights": []
+      "confirmed": 3,
+      "heights": [
+        979920
+      ]
     },
     "B10": {
       "folder": "archive/20261213T050134Z",
       "submitted_utc": "2026-12-13 05:01:34",
       "manifest_sha256": "5c5c7f9ad65dbed80c8f0e9da73b19c883be5a2960fadf8ae41d40f216052167",
-      "last_check_utc": "2026-12-13T05:10:02+00:00",
+      "last_check_utc": "2026-12-13T05:40:36+00:00",
       "files": 3,
-      "confirmed": 0,
-      "heights": []
+      "confirmed": 3,
+      "heights": [
+        979920
+      ]
     },
     "B11": {
       "folder": "archive/20261213T052836Z",
       "submitted_utc": "2026-12-13 05:28:36",
       "manifest_sha256": "040f65c775d5928ae50e2caeecd86b5f6f7a1a4d5e303fef17733d60894b8b53",
-      "last_check_utc": "2026-12-13T05:28:38+00:00",
+      "last_check_utc": "2026-12-13T05:40:36+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []
@@ -690,6 +726,13 @@
       "block_time_utc": "2026-12-13T04:06:30+00:00",
       "merkle_root": "c731f047bfd36a25a18a1aa3bf38876da49fcfe77b3b59925c9cde052a8b1c0c",
       "header_hex": "0060ae26275c81acd37bcdd38ea3cc33b00230e0f3846487cdeb000000000000000000000c1c8b2a05de9c5c92593b7be7cf9fa46d8738bfa31a8aa1256ad3bf47f031c7c6191e6b09170217911c761b"
+    },
+    "979920": {
+      "height": 979920,
+      "block_hash": "000000000000000000000838d719aab0da527bc4618d4b63d683e8d7cac99b32",
+      "block_time_utc": "2026-12-13T05:08:39+00:00",
+      "merkle_root": "7a004dcce7784bc62f360e14b3703e9117a44a6a033597f68e5f4ee20ca294da",
+      "header_hex": "00e0022050173877a6d9a5bc2bbaccef8482e240f7bf3fde31f501000000000000000000da94a20ce24e5f8ef69735036a4aa417913e70b3140e362fc64b78e7cc4d007a57281e6b091702177e646498"
     }
   }
 }
