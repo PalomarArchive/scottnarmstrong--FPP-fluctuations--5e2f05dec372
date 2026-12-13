@@ -24,14 +24,14 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 10:10 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 10:14 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
-| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 36 of 72 nodes proved · 19 conditional · 1 landed, audit pending · 13 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 36 of 72 nodes proved · 18 conditional · 2 landed, audit pending · 12 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 36 of 72 nodes proved · 1 landed, audit pending · 19 conditional (finishing packet pending) · 13 in progress · 3 not started · 130,280 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 36 of 72 nodes proved · 2 landed, audit pending · 18 conditional (finishing packet pending) · 12 in progress · 4 not started · 136,065 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -70,34 +70,32 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (8)
+### Workers now (3)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| INT-CHAIN-DISCRETE | Sol medium | codex-2 | 11 min |
-| INT-RETURN-PIN | Sol medium | codex-2 | 9 min |
-| INT-SUPPORT-JOIN | Sol medium | codex-2 | 8 min |
-| INT-SUPPORT | Sol medium | codex-2 | 8 min |
-| INT-ZERO-SOFT | Sol medium | codex-2 | 11 min |
-| P-JPOLY | Sol medium | codex-2 | 2 min |
-| POW-SAVE | Sol medium | codex-2 | 32 min |
-| REG-SOFT | Sol medium | codex-2 | 2 min |
+| INT-CHAIN | Sol medium | codex-2 | 2 min |
+| REG-SOFT | Sol medium | codex-2 | 6 min |
+| SC-BAL-LIMIT | Sol medium | codex-2 | 2 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 10:14 | INT-RETURN-PIN | Packet INT-RETURN-PIN (0 theorems) |
+| 10:14 | INT-SUPPORT | Packet INT-SUPPORT (0 theorems) |
+| 10:13 | INT-PIN | Packet INT-PIN (0 theorems) |
+| 10:13 | INT-RETURN-LOWER | Packet INT-RETURN-LOWER (0 theorems) |
+| 10:12 | INT-SUPPORT-JOIN | Packet INT-SUPPORT-JOIN (0 theorems) |
+| 10:12 | INT-CHAIN-DISCRETE | Packet INT-CHAIN-DISCRETE (1 theorems) |
+| 10:12 | INT-LIMIT-POINT | Packet INT-LIMIT-POINT (0 theorems) |
+| 10:11 | P-DROP-b-fin | prove the deferred deliverables of P-DROP-b) (2 theorems) |
+| 10:11 | SC-BAL-SHIFT | Packet SC-BAL-SHIFT (integrated two-offer comparison) (0 theorems) |
 | 10:10 | INT-NEGATIVE | Packet INT-NEGATIVE (Negative deviation at every large length) (0 theorems) |
 | 10:07 | INT-STRIP-WINDOW | Packet INT-STRIP-WINDOW (0 theorems) |
 | 10:07 | P-DROP-b | Packet P-DROP-b (last-label counting and likelihood cost) (1 theorems) |
 | 10:07 | REG-MEAN | Packet REG-MEAN (REG-5 positive flat mean) (0 theorems) |
 | 10:05 | INT-ZERO-LOCAL | Packet INT-ZERO-LOCAL (1 theorems) |
-| 10:04 | INT-COMPARE | Packet INT-COMPARE (Remove the supremum over shorter lengths) (0 theorems) |
-| 10:04 | INT-NEAR-DIAG | Packet INT-NEAR-DIAG (1 theorems) |
-| 10:03 | INT-LOCAL-TESTS | Packet INT-LOCAL-TESTS (Simultaneous cheap connections at long record scales) (0 theorems) |
-| 10:02 | INT-LIMIT-ASSOC | Packet INT-LIMIT-ASSOC (1 theorems) |
-| 10:01 | POW-OBSTRUCT | Packet POW-OBSTRUCT (POW-5) (0 theorems) |
-| 10:00 | INT-LIMIT-MONGE | Packet INT-LIMIT-MONGE (1 theorems) |
 
 ### Audits
 
