@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:49 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:51 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 16:50 | `919482988` | CE-ROOT, CG-JOINED |
+| 2026-12-13 16:50 | `fef77eadc` | CB-CENTRAL |
 | 2026-12-13 16:49 | `cb12b6d23` | CD-INPUTS |
 | 2026-12-13 16:47 | `74e7bed81` | CG-ONE, CG-WHOLE |
 | 2026-12-13 16:47 | `303b6e8fa` | CC-PIN |
@@ -476,6 +478,8 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:50 | 204,810 | 1276 |
+| 2026-12-13 16:49 | 204,810 | 1276 |
 | 2026-12-13 16:47 | 204,810 | 1276 |
 | 2026-12-13 16:45 | 204,810 | 1276 |
 | 2026-12-13 16:45 | 204,810 | 1276 |
@@ -504,8 +508,6 @@
 | 2026-12-13 16:00 | 204,810 | 1276 |
 | 2026-12-13 15:58 | 204,810 | 1276 |
 | 2026-12-13 15:56 | 204,810 | 1276 |
-| 2026-12-13 15:54 | 204,810 | 1276 |
-| 2026-12-13 15:52 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -521,7 +523,7 @@
 | CA-RATE | A | ✅ proved |
 | CA-TILT | A | ✅ proved |
 | CB-CELL | B | ✅ proved |
-| CB-CENTRAL | B | · not started |
+| CB-CENTRAL | B | 🟦 landed, audit pending |
 | CB-DET | B | 🟦 landed, audit pending |
 | CB-FORCE | B | ◐ conditional (finishing packet pending) |
 | CB-FRAME | B | ✅ proved |
@@ -530,7 +532,7 @@
 | CB-LOCALFIX | B | ✅ proved |
 | CB-LOWER | B | ✅ proved |
 | CB-PAIR | B | ✅ proved |
-| CB-POSVANISH | B | · not started |
+| CB-POSVANISH | B | ⏳ in progress |
 | CB-RECORD | B | ✅ proved |
 | CB-SCALES | B | ✅ proved |
 | CB-SHAPE | B | ✅ proved |
@@ -568,7 +570,7 @@
 | CD-NEGFIN | D | · not started |
 | CD-SMALLN | D | ✅ proved |
 | CD-SWAP | D | ◐ conditional (finishing packet pending) |
-| CD-WINFIN | D | · not started |
+| CD-WINFIN | D | ⏳ in progress |
 | CE-ALLWALK | E | ◐ conditional (finishing packet pending) |
 | CE-COMPACT | E | ◐ conditional (finishing packet pending) |
 | CE-COST | E | ◐ conditional (finishing packet pending) |
@@ -582,7 +584,7 @@
 | CE-MEANEXCESS | E | · not started |
 | CE-POSITIVE | E | ◐ conditional (finishing packet pending) |
 | CE-POSLEM | E | ⏳ in progress |
-| CE-ROOT | E | · not started |
+| CE-ROOT | E | ◐ conditional (finishing packet pending) |
 | CE-ROUGH | E | ◐ conditional (finishing packet pending) |
 | CE-SCALE | E | ◐ conditional (finishing packet pending) |
 | CE-STRIP | E | ◐ conditional (finishing packet pending) |
@@ -607,7 +609,7 @@
 | CG-EQUAL | G1a | ⏳ in progress |
 | CG-FREQ | G1a | ◐ conditional (finishing packet pending) |
 | CG-GOAL | G1a | · not started |
-| CG-JOINED | G1a | · not started |
+| CG-JOINED | G1a | ◐ conditional (finishing packet pending) |
 | CG-LABELS | G1a | ◐ conditional (finishing packet pending) |
 | CG-ONE | G1a | ◐ conditional (finishing packet pending) |
 | CG-OPTIONS | G1a | ✅ proved |
