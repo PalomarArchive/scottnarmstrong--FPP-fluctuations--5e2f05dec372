@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 05:12 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 05:14 UTC (refreshed every few minutes).*
 
 **Progress: 39 of 40 graph nodes proved (98%) · 0 landed and awaiting audit · 1 in progress · 0 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -38,7 +38,7 @@ Gaussian white noise or Poisson noise):
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 0 of 72 nodes proved · 2 landed, audit pending · 1 in progress · 69 not started · 266 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 152,450).**
+**Progress: 0 of 72 nodes proved · 3 landed, audit pending · 1 in progress · 68 not started · 641 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 152,450).**
 
 ### Proposed root theorems (not yet frozen: statement audits, then author approval)
 
@@ -58,20 +58,21 @@ Exact Lean text of every proposed root and definition, with plain readings: [hq/
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| LD-C1 | Sol medium | codex-2 | 8 min |
+| LD-C1 | Sol medium | codex-2 | 10 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 05:13 | LD-R | scale R(s,t) well defined for every norm (scaleR_spec, scaleR_unique), monotone, R(s)/R(r) ≤ (s/r)^{1/2} (node D-R; unblocks A-L3D) |
+| 05:13 | LD-SYM | the lattice time constant is invariant under the coordinate swap and reflection |
+| 05:12 | LAT-DEFS3 | scaleR docstring — uniqueness holds for every norm (AUD-29 source note 1) |
 | 05:09 | LEDGER-D16 | decisions D-13 (arr limit route), D-14 (§6–7 architecture), D-15 (lattice campaign opened, targets), D-16 (Scott&#x27;s lattice rulings: D regime, A-L6D, no peano, gradient C^{1,α}, A-L5D pilot) |
 | 05:08 | LD-UC | lattice slope-chart homogeneity μ(n,y)=n g(y/n); (G) δ=1 ⇔ two-sided quadratic d_t bounds (node D-UC) |
 | 05:06 | LAT-DEFS2 | minWeight takes [IsProbabilityMeasure F], definitionally FPP-Geodesics weightEssInf (AUD-30 note 4) |
 | 05:04 | PAPER-LAT | pinned lattice drafts of the FPP agent (13 tex+pdf, SHA256SUMS, PIN.md) for the lattice campaign |
 | 04:58 | LAT-DEFS | lattice definitions (slope chart g, d_t, R(s,t), minimum weight, C^{1,α} on the circle); admit CurvatureVariance.* imports (narrow modules; umbrella refused) for the lattice campaign — guard, unit test, mutation, AGENTS.md |
 | 04:30 | SEAL | providers apply the white-noise/Poisson bridges to Final.growthOfSquareArray; anchor bodies by exact Provider.x binders (seal.py); frozen guard OK, axioms clean, full kernel replay GUARD_OK (277 modules) |
-| 04:21 | ASM-2 | unconditional Lemma usable, Proposition boundJ, (flatinc), q(s) &lt;= C s^{1/3}, Theorem main (normalized) and growthOfSquareArray — assemblies of the landed twins |
-| 04:19 | USABLE-b | regularity from the annular tests (regular_of_annTests_of_growth), conditional on (growth) |
 
 ### Audits
 
