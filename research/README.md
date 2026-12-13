@@ -1,6 +1,6 @@
 # Planar first-passage percolation research
 
-**43 drafts and 12 earlier versions.** Last receipt check 2026-12-13 at 15:12:19 UTC. Individual Bitcoin proofs have been checked for 53 of 55 PDFs.
+**43 drafts and 12 earlier versions.** Last receipt check 2026-12-13 at 16:17:10 UTC. Individual Bitcoin proofs have been checked for 55 of 55 PDFs.
 
 These are proposed proofs and working notes. Paper hashes establish version identity. A timestamp gives evidence of prior existence. Mathematical review and Lean verification are separate questions.
 
@@ -18,7 +18,7 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 
 | Draft | Source | SHA-256 of PDF | Receipt | Bitcoin block heights |
 |---|---|---|---|---|
-| [growth v3](archive/20261213T144830Z/growth.pdf) | [TeX](archive/20261213T144830Z/growth.tex) | `47906c764ba66af0183f3a880b169a4eedfdc8712cc0ff97dc5f3e9f7e8920ad` | [B23 .ots](archive/20261213T144830Z/growth.pdf.ots) | Pending |
+| [growth v3](archive/20261213T144830Z/growth.pdf) | [TeX](archive/20261213T144830Z/growth.tex) | `47906c764ba66af0183f3a880b169a4eedfdc8712cc0ff97dc5f3e9f7e8920ad` | [B23 .ots](archive/20261213T144830Z/growth.pdf.ots) | [979994](https://mempool.space/block/000000000000000000001318a8f0cb1a6f47151f0331bd5a650010067ef80947) |
 | [separating v2](archive/20261213T021053Z/separating.pdf) | [TeX](archive/20261213T021053Z/separating.tex) | `904538b5a0294b9bec22960141c2112aedc51615defc1fd3655e11c99be8491e` | [B01 .ots](archive/20261213T021053Z/separating.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
 | [overlap v1](archive/20261213T021053Z/overlap.pdf) | [TeX](archive/20261213T021053Z/overlap.tex) | `0fa7d088f2de5f12a842a7c05649e4ff6eff148fac22b8fac046f846f757950e` | [B01 .ots](archive/20261213T021053Z/overlap.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
 
@@ -53,7 +53,7 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 
 | Draft | Source | SHA-256 of PDF | Receipt | Bitcoin block heights |
 |---|---|---|---|---|
-| [planar v3](archive/20261213T145302Z/planar.pdf) | [TeX](archive/20261213T145302Z/planar.tex) | `6d5fd0f120996524cd9002a6b80b86eb32b7694d6264949584b9e3b9dc49da5d` | [B24 .ots](archive/20261213T145302Z/planar.pdf.ots) | Pending |
+| [planar v3](archive/20261213T145302Z/planar.pdf) | [TeX](archive/20261213T145302Z/planar.tex) | `6d5fd0f120996524cd9002a6b80b86eb32b7694d6264949584b9e3b9dc49da5d` | [B24 .ots](archive/20261213T145302Z/planar.pdf.ots) | [979994](https://mempool.space/block/000000000000000000001318a8f0cb1a6f47151f0331bd5a650010067ef80947) |
 | [useful v1](archive/20261213T034728Z/useful.pdf) | [TeX](archive/20261213T034728Z/useful.tex) | `1ec853e1124e3f9b59e85567cfc85ae66ed2971bd4475d9071cafba4165a3b0b` | [B05 .ots](archive/20261213T034728Z/useful.pdf.ots) | [979917](https://mempool.space/block/00000000000000000000a3cd7f11a49ea5a138b9a8bb6b4ae1bac49d83b3e94b) |
 | [corridors v2](archive/20261213T021053Z/corridors.pdf) | [TeX](archive/20261213T021053Z/corridors.tex) | `99c148aad649ee2993d181f5a1b80f2932998cab9144711b5837599260008a64` | [B01 .ots](archive/20261213T021053Z/corridors.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
 | [scales v2](archive/20261213T021053Z/scales.pdf) | [TeX](archive/20261213T021053Z/scales.tex) | `9e84be2967f6b045894f350db2ac3ff20fe7124b905569a3a5252231f67d940b` | [B01 .ots](archive/20261213T021053Z/scales.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
@@ -167,8 +167,8 @@ Submissions used [OpenTimestamps](https://opentimestamps.org/). Only blinded com
 | [B20](archive/20261213T115242Z/) | 2026-12-13 11:52:42 | [3 / 3](archive/20261213T115242Z/report.json) | [List](archive/20261213T115242Z/SHA256SUMS) · [.ots](archive/20261213T115242Z/SHA256SUMS.ots) | [979973](https://mempool.space/block/0000000000000000000154676a720e61560aaeeed6f3fa87bf714940a80625c3) |
 | [B21](archive/20261213T124127Z/) | 2026-12-13 12:41:27 | [3 / 3](archive/20261213T124127Z/report.json) | [List](archive/20261213T124127Z/SHA256SUMS) · [.ots](archive/20261213T124127Z/SHA256SUMS.ots) | [979977](https://mempool.space/block/0000000000000000000129978fe48e6153d1829b2468258b65ad4739bf15ac43) |
 | [B22](archive/20261213T142141Z/) | 2026-12-13 14:21:41 | [3 / 3](archive/20261213T142141Z/report.json) | [List](archive/20261213T142141Z/SHA256SUMS) · [.ots](archive/20261213T142141Z/SHA256SUMS.ots) | [979989](https://mempool.space/block/000000000000000000007bca3f111826ec8079506c1e31561d3469f6fac2e795) |
-| [B23](archive/20261213T144830Z/) | 2026-12-13 14:48:30 | [0 / 3](archive/20261213T144830Z/report.json) | [List](archive/20261213T144830Z/SHA256SUMS) · [.ots](archive/20261213T144830Z/SHA256SUMS.ots) | Pending |
-| [B24](archive/20261213T145302Z/) | 2026-12-13 14:53:02 | [0 / 3](archive/20261213T145302Z/report.json) | [List](archive/20261213T145302Z/SHA256SUMS) · [.ots](archive/20261213T145302Z/SHA256SUMS.ots) | Pending |
+| [B23](archive/20261213T144830Z/) | 2026-12-13 14:48:30 | [3 / 3](archive/20261213T144830Z/report.json) | [List](archive/20261213T144830Z/SHA256SUMS) · [.ots](archive/20261213T144830Z/SHA256SUMS.ots) | [979994](https://mempool.space/block/000000000000000000001318a8f0cb1a6f47151f0331bd5a650010067ef80947) |
+| [B24](archive/20261213T145302Z/) | 2026-12-13 14:53:02 | [3 / 3](archive/20261213T145302Z/report.json) | [List](archive/20261213T145302Z/SHA256SUMS) · [.ots](archive/20261213T145302Z/SHA256SUMS.ots) | [979994](https://mempool.space/block/000000000000000000001318a8f0cb1a6f47151f0331bd5a650010067ef80947) |
 
 | Height | Block header time in UTC | Bitcoin block hash |
 |---|---|---|
@@ -186,6 +186,7 @@ Submissions used [OpenTimestamps](https://opentimestamps.org/). Only blinded com
 | [979973](https://mempool.space/block/0000000000000000000154676a720e61560aaeeed6f3fa87bf714940a80625c3) | 2026-12-13 12:04:07 | `0000000000000000000154676a720e61560aaeeed6f3fa87bf714940a80625c3` |
 | [979977](https://mempool.space/block/0000000000000000000129978fe48e6153d1829b2468258b65ad4739bf15ac43) | 2026-12-13 12:48:04 | `0000000000000000000129978fe48e6153d1829b2468258b65ad4739bf15ac43` |
 | [979989](https://mempool.space/block/000000000000000000007bca3f111826ec8079506c1e31561d3469f6fac2e795) | 2026-12-13 14:39:29 | `000000000000000000007bca3f111826ec8079506c1e31561d3469f6fac2e795` |
+| [979994](https://mempool.space/block/000000000000000000001318a8f0cb1a6f47151f0331bd5a650010067ef80947) | 2026-12-13 15:09:07 | `000000000000000000001318a8f0cb1a6f47151f0331bd5a650010067ef80947` |
 
 For each confirmed receipt the local check recomputed SHA-256, replayed the OpenTimestamps operations, and checked the Merkle root, header hash and proof of work. The height and header were compared with [Blockstream](https://blockstream.info/) and [mempool.space](https://mempool.space/). This check relies on the services for chain membership. No local full node was used.
 
