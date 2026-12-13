@@ -49,7 +49,7 @@ theorem passageTime_oneThird_of_curvatureBounds_of_atom_lt_half (F : Measure ℝ
           ENNReal.ofReal
             (C * Real.exp (-(c * min (u ^ ((3 : ℝ) / 2)) (u * (n : ℝ) ^ ((1 : ℝ) / 3))))) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPLattice.Provider.passageTime_oneThird_of_curvatureBounds_of_atom_lt_half F hexp hatom P hP μ hμ t₀ ht₀ κ K b₀ r hκ hr hG
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
