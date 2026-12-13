@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 07:45 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 07:47 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -65,9 +65,9 @@
 | L-X-LOC | local tests `𝒳(p,R)`, regularity above `l`, Lemma directions, Cor freeapprox, erasure | infrastructure lat l.164–222; pow §3; cor §§5–6 | 4,000 | P-LOC (landed) | 🟦 landed, audit pending |
 | L-X-LIM | random closed sets in the compactification: convergence in law, Skorokhod, positive association in the limit | infrastructure intr l.389–417 | 4,500 | P-LIM (landed), INT-HYPER (landed) | 🟦 landed, audit pending |
 | L-LAT-2 | standard estimates, strict comparison (via X-SC), curvature consequences (only for aperture), local tests, Lemma directions, Cor freeapprox | lattice.tex 120–222 | 2,500 | P-LOC (landed), P-CRUDE (planned) | ⏳ in progress |
-| L-LAT-3 | competition of two sources; Lemma planar (3.1); Prop shift (3.2) | lattice.tex 223–287 | 2,500 | P-CONTACT (landed), P-CONTACT-b (landed), P-EXPL (landed), P-MOVE-TRACE (landed), P-MOVE-COPY (running) | ⏳ in progress |
+| L-LAT-3 | competition of two sources; Lemma planar (3.1); Prop shift (3.2) | lattice.tex 223–287 | 2,500 | P-CONTACT (landed), P-CONTACT-b (landed), P-EXPL (landed), P-MOVE-TRACE (landed), P-MOVE-COPY (planned) | ⏳ in progress |
 | L-LAT-4 | Lemma erase | lattice.tex 288–320 | 1,500 | P-ERASE (planned) | · not started |
-| L-LAT-5 | Lemmas likelihood, nouse, drop; Prop last | lattice.tex 321–427 | 3,500 | P-LIK (landed), P-DROP-READER (running), P-DROP-a (planned), P-DROP-b (planned) | ⏳ in progress |
+| L-LAT-5 | Lemmas likelihood, nouse, drop; Prop last | lattice.tex 321–427 | 3,500 | P-LIK (landed), P-DROP-READER (planned), P-DROP-a (planned), P-DROP-b (planned) | ⏳ in progress |
 | L-LAT-6 | Prop poly ⇒ Thm increments (spatial second moments) | lattice.tex 428–481 | 1,750 | P-JPOLY (planned) | · not started |
 | L-LAT-7 | exponential estimate by disjoint paths | lattice.tex 482–503 | 1,000 | X-BKFKG (landed) | 🟦 landed, audit pending |
 | L-COR-2 | inputs: ordinary bounds by entropy tensorization (via aperture §3), strict comparison, BK | corridors.tex 133–157 | 1,000 | X-STRIP-a (landed), X-STRIP-b (landed), X-STRIP-c (landed), X-CLASS (landed) | 🟦 landed, audit pending |
@@ -79,15 +79,15 @@
 | L-COR-9 | Cor move, Cor oblique (the vertical-shift comparisons used by sc/pow/int) | corridors.tex 522–570 | 1,250 | COR-CHARGE (planned), COR-CHART (landed), COR-INCREMENT (planned), COR-MOVE (planned) | ⏳ in progress |
 | L-SC-2 | Lemma scalelem, Lemma swap (deterministic scale comparisons, `B`, shift `B(s,t&#x27;) ≤ C(B + √(s | scales.tex 132–176 | 1,250 | SC-SCALE (landed), SC-SWAP (landed) | 🟦 landed, audit pending |
 | L-SC-3 | records for a contradiction; symmetric transverse width | scales.tex 177–260 | 1,750 | SC-TAIL (landed), SC-WIDTH (landed) | 🟦 landed, audit pending |
-| L-SC-4 | uniform estimates on small cells; Lemma connect | scales.tex 261–303 | 1,750 | SC-PAIR (planned), SC-CONNECT (running), SC-EXTEND (planned) | ⏳ in progress |
+| L-SC-4 | uniform estimates on small cells; Lemma connect | scales.tex 261–303 | 1,750 | SC-PAIR (landed), SC-CONNECT (running), SC-EXTEND (planned) | ⏳ in progress |
 | L-SC-5 | large values of the tail parameter (stopping construction with BK) | scales.tex 304–360 | 2,500 | SC-SUMTAIL (landed), SC-LARGE-CUT (planned), SC-LARGE-UP (planned), SC-LARGE-LOW (planned), SC-LARGE (planned) | ⏳ in progress |
 | L-SC-6 | choosing the penalties; trimming excursions | scales.tex 361–425 | 1,750 | SC-PEN (planned), SC-TRIM (planned) | · not started |
-| L-SC-7 | Lemma tight (localization) | scales.tex 426–460 | 1,250 | SC-TIGHT-GLOBAL (planned), SC-TIGHT-LOC (planned), SC-TIGHT (planned), SC-LIM (running) | ⏳ in progress |
+| L-SC-7 | Lemma tight (localization) | scales.tex 426–460 | 1,250 | SC-TIGHT-GLOBAL (planned), SC-TIGHT-LOC (planned), SC-TIGHT (planned), SC-LIM (planned) | · not started |
 | L-SC-8 | Prop balance (penalty derivatives in the limit; Monge ⇒ convex) | scales.tex 461–542 | 3,500 | SC-BAL-SHIFT (planned), SC-BAL-LIMIT (planned), SC-BAL (planned) | · not started |
 | L-SC-9 | identifying the central cost ⇒ Thm main (A) | scales.tex 543–590 | 1,750 | SC-CENTRAL (planned), SC-UPPER (planned), SC-CLOSE (running), SC-CORE (planned), SC-ASM-A (planned), SC-COR (planned) | ⏳ in progress |
-| L-SC-10 | Thm regular (B): `d_t(u) ≤ C_ε u^{3/2−ε}`, `R B³ ≥ c n` | scales.tex 595–652 | 1,750 | SC-REGDET (landed), SC-TUBE (planned), SC-FORCE-COV (running), SC-FORCE (planned), SC-ASM-B (planned) | ⏳ in progress |
+| L-SC-10 | Thm regular (B): `d_t(u) ≤ C_ε u^{3/2−ε}`, `R B³ ≥ c n` | scales.tex 595–652 | 1,750 | SC-REGDET (landed), SC-TUBE (planned), SC-FORCE-COV (planned), SC-FORCE (planned), SC-ASM-B (planned) | ⏳ in progress |
 | L-POW-2 | the upper bound in second differences; contact estimate; Lemma firstC | power.tex 120–219 | 2,500 | POW-CONTACT (planned), POW-MAJORANT (landed), POW-PINCORE (landed) | ⏳ in progress |
-| L-POW-3 | direction control at a contact; Lemma orient | power.tex 220–329 | 3,500 | POW-DIRECT (planned), POW-PINCORE (landed), POW-RARE (planned), POW-TEST (landed) | ⏳ in progress |
+| L-POW-3 | direction control at a contact; Lemma orient | power.tex 220–329 | 3,500 | POW-DIRECT (landed), POW-PINCORE (landed), POW-RARE (planned), POW-TEST (landed) | ⏳ in progress |
 | L-POW-4 | gain on separating pinned routes; Prop gain, Lemmas loss, patch | power.tex 330–483 | 5,000 | POW-COPY (landed), POW-ENDPOINT (planned), POW-GAIN (planned), POW-MONGE (landed), POW-MOVE (planned), POW-PATCH (running), POW-PINCORE (landed), POW-RAY (landed), POW-SAVE (planned), POW-TRANSFER (planned) | ⏳ in progress |
 | L-POW-5 | lower bound for errors on an interval of slopes; Prop obstruction, Lemma binary | power.tex 484–571 | 2,500 | POW-MONGE (landed), POW-OBSTRUCT (planned), POW-TREE (planned) | ⏳ in progress |
 | L-POW-6 | shrinking intervals; Lemma iteration, Cor firstwidth | power.tex 572–668 | 2,500 | POW-SHRINK (planned), POW-WIDTH (landed) | ⏳ in progress |
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 07:47 | `7c2796ac8` | POW-DIRECT |
+| 2026-12-13 07:46 | `a9b3cfc07` | SC-PAIR |
 | 2026-12-13 07:43 | `d78ad88f2` | POW-MINLAW |
 | 2026-12-13 07:43 | `378ebf7a5` | POW-MAJORANT |
 | 2026-12-13 07:42 | `57807bd6d` | POW-COPY |
@@ -253,6 +255,11 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 07:47 | 72,898 | 508 |
+| 2026-12-13 07:46 | 72,898 | 508 |
+| 2026-12-13 07:46 | 72,366 | 502 |
+| 2026-12-13 07:45 | 72,366 | 502 |
+| 2026-12-13 07:45 | 71,810 | 497 |
 | 2026-12-13 07:44 | 71,810 | 497 |
 | 2026-12-13 07:43 | 71,810 | 497 |
 | 2026-12-13 07:43 | 71,810 | 497 |
@@ -278,8 +285,3 @@
 | 2026-12-13 07:35 | 68,103 | 472 |
 | 2026-12-13 07:35 | 66,452 | 459 |
 | 2026-12-13 07:35 | 67,050 | 461 |
-| 2026-12-13 07:35 | 67,578 | 467 |
-| 2026-12-13 07:35 | 68,103 | 472 |
-| 2026-12-13 07:35 | 66,271 | 458 |
-| 2026-12-13 07:34 | 66,271 | 458 |
-| 2026-12-13 07:33 | 66,271 | 458 |
