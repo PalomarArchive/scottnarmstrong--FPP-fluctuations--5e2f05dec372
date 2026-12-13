@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 09:31 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 09:33 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -97,7 +97,7 @@
 | L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), POW-ENDPOINT (running), POW-MOVE (planned), POW-SAVE (planned), INT-SOFT (landed), INT-NOMEET-FRAME (landed), INT-NOMEET-SCALE (landed), INT-NOMEET-DOMAIN (running), INT-NOMEET-SEPARATION (landed), INT-NOMEET-LOSS (landed), INT-NOMEET-SAVE (landed), INT-NOMEET-FINAL (landed), INT-PIN (planned) | ⏳ in progress |
 | L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | INT-EPI (landed), INT-EPIPROPS (landed), INT-LAWS (landed), INT-LIMIT-LOGIC (landed), INT-SUPPORT (planned), INT-ZERO-IND (planned) | ⏳ in progress |
 | L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed), INT-CHAIN (planned), INT-FIXED-ZERO (planned), INT-NEAR-DIAG (planned), INT-RETURN (planned) | ⏳ in progress |
-| L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (landed), INT-MOMENTS (landed), INT-RECORD (landed), INT-WINDOW (planned), INT-LOCAL-CAPS (planned), INT-CUTS (running), INT-LOCAL-TESTS (planned), INT-VARIANCE (planned), INT-COMPARE (planned) | ⏳ in progress |
+| L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (landed), INT-MOMENTS (landed), INT-RECORD (landed), INT-WINDOW (running), INT-LOCAL-CAPS (planned), INT-CUTS (running), INT-LOCAL-TESTS (planned), INT-VARIANCE (planned), INT-COMPARE (planned) | ⏳ in progress |
 | L-INT-7 | Thm main (A), Thm regular (B), Cor power (= A-L3, A-L4a/b) | intrinsic.tex 618–640 | 1,250 | INT-MOMENTS (landed), INT-POWERSCALE (landed), INT-REGULAR (landed), INT-GROWTH (landed), INT-NEGATIVE (planned), INT-MAIN (landed) | ⏳ in progress |
 | L-REG-1 | inputs; extension to ` | regularity.tex 149–174 | 1,000 | REG-INPUTS (landed) | 🟦 landed, audit pending |
 | L-REG-2 | the flat minimum `X_n`: existence, `0 ≤ EX_n`, `E(X_n)_+ ≤ CQ_n` (LLN/Borel–Cantelli) | regularity.tex 176–192 | 1,250 | REG-FLAT (landed), REG-FLATMEAN (planned), REG-GREEDY (landed) | ⏳ in progress |
@@ -117,7 +117,7 @@
 | L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | P-LIM (landed), P-BAL-a (planned), P-BAL-b (planned) | ⏳ in progress |
 | L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | P-CENTRAL (planned), P-TAILS-BLOCK (landed) | ⏳ in progress |
 | L-APE-9 | Thm tails (= A-L5) | aperture.tex 653–695 | 1,250 | P-TAILS (landed) | 🟦 landed, audit pending |
-| L-ASM-1 | A-L1, A-L2 from REG-9 (plus small `z` by positivity of the variance, l.524) | assembly | 750 | ASM-L1D (planned), ASM-L2D (landed) | ⏳ in progress |
+| L-ASM-1 | A-L1, A-L2 from REG-9 (plus small `z` by positivity of the variance, l.524) | assembly | 750 | ASM-L1D (landed), ASM-L2D (landed) | 🟦 landed, audit pending |
 | L-ASM-3 | A-L3, A-L4a, A-L4b from INT-7 | assembly | 500 | ASM-L3D (landed), ASM-L4aD (landed), ASM-L4bD (landed) | 🟦 landed, audit pending |
 | L-ASM-5 | A-L5 from APE-9; A-L6 = A-L4a (p=2) + A-L5 + D-UC | assembly | 400 | P-TAILS (landed) | 🟦 landed, audit pending |
 | L-ASM-D | `…D` forms: build `LatticeSetting` from `hatom` | assembly | 500 | P-TAILS-fin (planned), ASM-L6D (planned) | · not started |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 09:33 | `3d3e613d8` | ASM-L1D |
 | 2026-12-13 09:28 | `ea2c8436b` | ASM-L4aD, INT-NOMEET-SEPARATION, POW-TRANSFER-b, ASM-L2D, ASM-L4bD |
 | 2026-12-13 09:27 | `ca8127610` | ASM-L3D |
 | 2026-12-13 09:25 | `5bdaca9e9` | REG-LOW |
@@ -321,6 +322,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 09:33 | 150,965 | 941 |
+| 2026-12-13 09:33 | 150,965 | 941 |
+| 2026-12-13 09:31 | 150,956 | 941 |
 | 2026-12-13 09:29 | 150,956 | 941 |
 | 2026-12-13 09:28 | 150,956 | 941 |
 | 2026-12-13 09:28 | 148,341 | 929 |
@@ -348,6 +352,3 @@
 | 2026-12-13 09:20 | 144,792 | 911 |
 | 2026-12-13 09:20 | 144,559 | 910 |
 | 2026-12-13 09:20 | 144,559 | 910 |
-| 2026-12-13 09:19 | 141,529 | 905 |
-| 2026-12-13 09:19 | 141,979 | 907 |
-| 2026-12-13 09:19 | 144,559 | 910 |
