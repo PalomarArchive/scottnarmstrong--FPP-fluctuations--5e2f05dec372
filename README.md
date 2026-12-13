@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 02:14 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 02:16 UTC (refreshed every few minutes).*
 
-**Progress: 4 of 40 graph nodes proved (10%) · 10 landed and awaiting audit · 6 in progress · 20 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 7 of 40 graph nodes proved (18%) · 7 landed and awaiting audit · 5 in progress · 21 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -38,18 +38,19 @@ Gaussian white noise or Poisson noise):
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CELL-2b | Sol medium | codex-2 | 9 min |
-| CELL-3 | Sol medium | codex-2 | 8 min |
-| SHIFT-a | Sol medium | codex-2 | 15 min |
-| SHIFT-c | Sol medium | codex-2 | 3 min |
-| TUBE-1 | Sol medium | codex-2 | 11 min |
-| audit-AUD-6 | Opus | claude-3 | 3 min |
-| audit-AUD-7 | Opus | claude-3 | 3 min |
+| CELL-2b | Sol medium | codex-2 | 11 min |
+| SHIFT-a | Sol medium | codex-2 | 17 min |
+| SHIFT-c | Sol medium | codex-2 | 5 min |
+| TUBE-1 | Sol medium | codex-2 | 13 min |
+| audit-AUD-6 | Opus | claude-3 | 5 min |
+| audit-AUD-7 | Opus | claude-3 | 5 min |
+| audit-AUD-8 | Opus | claude-14 | 1 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 02:15 | LEDGER-1 | decisions D-4..D-9, deviations DV-1/2 RV-1/2, audit source notes |
 | 02:14 | CELL-2a | two cells at psi1 level at a trial scale (Lemma cells, l.211) |
 | 02:14 | FINAL-4a | bridges from the abstract main theorem to the four frozen roots (conditional, distinct names) |
 | 02:13 | SHIFT-c1 | shift without the coupling: measurability of F, integrated crude bound, integrated minimum, stationarity |
@@ -59,8 +60,6 @@ Gaussian white noise or Poisson noise):
 | 02:07 | GATE-a | planar parity (side-crossing) lemma for Proposition gate |
 | 02:05 | ARR-P | the Poisson square array (law, locality, lattice covariance) |
 | 02:05 | REC-1 | psi1 scale bounds, envelope o(t), records, trial scale of the envelope |
-| 02:03 | CELL-ROT | joint laws of passage times are invariant under proper rigid motions |
-| 02:03 | TOPL | Lemma top (contacts at comparable arrival times are close; window count) |
 
 ### Audits
 

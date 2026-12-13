@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 02:14 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 02:16 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -8,19 +8,19 @@
 | I-VAR | Tail bound ⇒ variance bound (root deduction) | main theorem, 70 | VAR (landed) | ✅ proved |
 | G-strip | Strip metric d, V, F, two sources, types, contacts, band, crude count | 86–120 | STRIP-0 (landed), STRIP-1 (landed) | ✅ proved |
 | I-EXPLORE | Predictable reading of an i.i.d. array; copy coupling | shift proof, 132–136 | EXPLORE-1b (landed) | ✅ proved |
-| G-array | Square-array presentation: locality and covariance | 136–138 | ARR-DEF (landed) | 🟦 landed, audit pending |
+| G-array | Square-array presentation: locality and covariance | 136–138 | ARR-DEF (landed) | ✅ proved |
 | G-array-P | Poisson square array (constructed) | 136–138 | ARR-P (landed) | 🟦 landed, audit pending |
 | G-array-W | White-noise square array (constructed) | 136–138 | ARR-W (landed) | 🟦 landed, audit pending |
 | G-shift-transport | Shift: deterministic copy transport, U′ ≤ U + C·#contacts | 139–143 | SHIFT-b (landed) | 🟦 landed, audit pending |
 | G-shift-explore | Shift: exploration, labels, ties, coupling | 132–138 | SHIFT-a (running) | ⏳ in progress |
 | G-shift | Prop shift: ½E[(F(a)−F(b))² − (F(a+1)−F(b))²] ≤ C J(h₀) | 122–150 | SHIFT-c1 (landed), SHIFT-c (running) | ⏳ in progress |
-| G-top | Lemma top: |p−q| ≤ C(h+|D(p)−D(q)|), window count | 152–174 | TOPL (landed) | 🟦 landed, audit pending |
+| G-top | Lemma top: |p−q| ≤ C(h+|D(p)−D(q)|), window count | 152–174 | TOPL (landed) | ✅ proved |
 | G-env | ψ₁ scale q, envelope R, records, trial scales | 176–192 | REC-1 (landed) | 🟦 landed, audit pending |
-| G-rot | Rotation invariance of passage-time laws | §§3–5 | CELL-ROT (landed) | 🟦 landed, audit pending |
+| G-rot | Rotation invariance of passage-time laws | §§3–5 | CELL-ROT (landed) | ✅ proved |
 | G-connect | Dyadic connection at a trial scale | 201–210 | CELL-1 (landed) | 🟦 landed, audit pending |
 | G-cellpair | Two cells at ψ₁ level | 211 | CELL-2a (landed) | 🟦 landed, audit pending |
 | G-amp | slow / holder / amp at points; k-step moment | 213–227 | CELL-2b (running) | ⏳ in progress |
-| G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (running) | ⏳ in progress |
+| G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (planned) | · not started |
 | G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (running) | ⏳ in progress |
 | G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-SPIKE (planned) | · not started |
 | G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1 (planned) | · not started |
@@ -49,6 +49,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 02:15 | `83b948f88` | LEDGER-1 |
 | 2026-12-13 02:14 | `46dbb0a6d` | CELL-2a, FINAL-4a |
 | 2026-12-13 02:13 | `afeea0c97` | SHIFT-c1 |
 | 2026-12-13 02:10 | `c07ff02b7` | CELL-1 |
@@ -73,6 +74,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 02:15 | 9,248 | 65 |
+| 2026-12-13 02:15 | 9,248 | 65 |
+| 2026-12-13 02:14 | 9,248 | 65 |
 | 2026-12-13 02:14 | 9,248 | 65 |
 | 2026-12-13 02:13 | 9,046 | 62 |
 | 2026-12-13 02:13 | 9,248 | 65 |
@@ -100,6 +104,3 @@
 | 2026-12-13 02:02 | 4,200 | 36 |
 | 2026-12-13 02:01 | 4,200 | 36 |
 | 2026-12-13 02:01 | 4,200 | 36 |
-| 2026-12-13 02:00 | 4,123 | 35 |
-| 2026-12-13 01:58 | 4,123 | 35 |
-| 2026-12-13 01:58 | 4,123 | 35 |
