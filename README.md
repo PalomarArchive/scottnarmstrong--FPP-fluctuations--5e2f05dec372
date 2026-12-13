@@ -68,6 +68,9 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
   Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`).
 - The root theorems were fixed before their proofs were written. Scott Armstrong approved each exact statement, and
   independent audits compared each one with the paper. Every landed proof is then audited independently.
+- Every root theorem (15 in all) also has a Comparator Challenge in [`lean/Comparator/`](lean/Comparator/): a
+  self-contained statement over Mathlib, judged against the proof by Lean's kernel and two independent kernels (NanoDa,
+  con-ron), as the Palomar registry does. All 15 pass.
 - Mathematical errors found in the papers during formalization are recorded in the ledgers in
   [`lean/ledger/`](lean/ledger/).
 - The papers are research drafts written by an AI research agent. The Lean code was written and audited by AI agents
