@@ -578,7 +578,9 @@
       "tex": "archive/20261213T055914Z/response.tex",
       "pdf_sha256": "d8c0be1aafe17633edfe75dd8b7e767eff22e52e8cfbd1d6e7fc89063ac2707c",
       "tex_sha256": "f5af513eaa9fea68387a3f1bc42f58091f06882f4fd133bf73fd41ed66e9445e",
-      "block_heights": [],
+      "block_heights": [
+        979930
+      ],
       "historical_digest": false
     }
   ],
@@ -709,10 +711,12 @@
       "folder": "archive/20261213T055914Z",
       "submitted_utc": "2026-12-13 05:59:14",
       "manifest_sha256": "07f722e5c9b3ad4b411b68d83c07a6f06c9514d57af4f87ad9b6899d2667721d",
-      "last_check_utc": "2026-12-13T05:59:16+00:00",
+      "last_check_utc": "2026-12-13T06:21:20+00:00",
       "files": 3,
-      "confirmed": 0,
-      "heights": []
+      "confirmed": 3,
+      "heights": [
+        979930
+      ]
     }
   },
   "bitcoin_headers": {
@@ -764,6 +768,13 @@
       "block_time_utc": "2026-12-13T05:35:20+00:00",
       "merkle_root": "5e7f13f3ccfb1dba9491163ce0752860103722844bde5075c37bcdf9d3654136",
       "header_hex": "0000d02ad76ae9c1f1d8e8b5195d1262aa4ba9ebf6d6a5dfd82100000000000000000000364165d3f9cd7bc37550de4b84223710602875e03c169194ba1dfbccf3137f5e982e1e6b09170217144a39d5"
+    },
+    "979930": {
+      "height": 979930,
+      "block_hash": "000000000000000000019bd907a1c61ee8e38a8cdc28bee48bc420d9f4d37003",
+      "block_time_utc": "2026-12-13T06:02:27+00:00",
+      "merkle_root": "cd49e330b31bb18e723449aa92916c13fdb4625c8112d97b5bc2d3c134028634",
+      "header_hex": "00200f28b0a897233bd5c0498c83f4d345d139ec4833d55e01540100000000000000000034860234c1d3c25b7bd912815c62b4fd136c9192aa4934728eb11bb330e349cdf3341e6b0917021755f6179b"
     }
   }
 }
