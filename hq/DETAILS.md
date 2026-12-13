@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 15:15 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 15:17 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 15:15 | `90792a2bd` | CB-LARGE, CB-SMOOTH |
 | 2026-12-13 15:13 | `a603d15b1` | CE-FLOW, CV-MODU |
 | 2026-12-13 15:13 | `3f57334d3` | CA-HATOM, CX-LIST |
 | 2026-12-13 15:10 | `6a77512b8` | CX-INVOL, CX-SWAP |
@@ -415,6 +416,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 15:15 | 204,810 | 1276 |
 | 2026-12-13 15:13 | 204,810 | 1276 |
 | 2026-12-13 15:12 | 204,810 | 1276 |
 | 2026-12-13 15:11 | 204,810 | 1276 |
@@ -444,7 +446,6 @@
 | 2026-12-13 14:27 | 204,810 | 1276 |
 | 2026-12-13 14:25 | 204,810 | 1276 |
 | 2026-12-13 14:23 | 204,810 | 1276 |
-| 2026-12-13 14:21 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -464,19 +465,19 @@
 | CB-DET | B | · not started |
 | CB-FORCE | B | ⏳ in progress |
 | CB-FRAME | B | 🟦 landed, audit pending |
-| CB-LARGE | B | · not started |
-| CB-LOCAL | B | · not started |
+| CB-LARGE | B | 🟦 landed, audit pending |
+| CB-LOCAL | B | ⏳ in progress |
 | CB-LOWER | B | · not started |
 | CB-PAIR | B | 🟦 landed, audit pending |
 | CB-POSVANISH | B | · not started |
 | CB-RECORD | B | 🟦 landed, audit pending |
 | CB-SCALES | B | ✅ proved |
 | CB-SHAPE | B | ✅ proved |
-| CB-SMOOTH | B | · not started |
+| CB-SMOOTH | B | ◐ conditional (finishing packet pending) |
 | CB-TIGHT | B | · not started |
 | CB-TRIM | B | ⏳ in progress |
 | CB-TUBE | B | · not started |
-| CB-UPPER | B | ⏳ in progress |
+| CB-UPPER | B | · not started |
 | CB-ZERO | B | · not started |
 | CC-ALLC | C | · not started |
 | CC-ANGLE | C | · not started |
@@ -499,13 +500,13 @@
 | CC-STRIP | C | · not started |
 | CC-TWO | C | · not started |
 | CC-WIDTH | C | · not started |
-| CD-ADM | D | · not started |
+| CD-ADM | D | ⏳ in progress |
 | CD-COUPLE | D | 🟦 landed, audit pending |
 | CD-INPUTS | D | · not started |
-| CD-NATFIN | D | · not started |
+| CD-NATFIN | D | ⏳ in progress |
 | CD-NEGFIN | D | · not started |
 | CD-SMALLN | D | 🟦 landed, audit pending |
-| CD-SWAP | D | ⏳ in progress |
+| CD-SWAP | D | · not started |
 | CD-WINFIN | D | · not started |
 | CE-ALLWALK | E | · not started |
 | CE-COMPACT | E | · not started |
