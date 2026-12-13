@@ -24,14 +24,14 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 09:58 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 10:00 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
-| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 34 of 72 nodes proved · 16 conditional · 2 landed, audit pending · 16 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 35 of 72 nodes proved · 15 conditional · 2 landed, audit pending · 16 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 34 of 72 nodes proved · 2 landed, audit pending · 16 conditional (finishing packet pending) · 16 in progress · 4 not started · 122,876 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 35 of 72 nodes proved · 2 landed, audit pending · 15 conditional (finishing packet pending) · 16 in progress · 4 not started · 123,073 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -70,30 +70,34 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (15)
+### Workers now (17)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| INT-COMPARE | Sol medium | codex-2 | 0 min |
-| INT-LIMIT-ASSOC | Sol medium | codex-2 | 3 min |
-| INT-LIMIT-MONGE | Sol medium | codex-2 | 2 min |
-| INT-LIMIT-POINT | Sol medium | codex-2 | 0 min |
-| INT-LOCAL-TESTS | Sol medium | codex-2 | 5 min |
-| INT-NEAR-DIAG | Sol medium | codex-2 | 1 min |
-| INT-STRIP-WINDOW | Sol medium | codex-2 | 1 min |
-| INT-ZERO-LOCAL | Sol medium | codex-2 | 1 min |
-| P-DROP-b | Sol medium | codex-2 | 18 min |
-| POW-OBSTRUCT | Sol medium | codex-2 | 22 min |
-| POW-SAVE | Sol medium | codex-2 | 20 min |
-| REG-MEAN | Sol medium | codex-2 | 7 min |
-| SC-BAL-SHIFT | Sol medium | codex-2 | 10 min |
-| audit-AUD-59 | Opus | claude-14 | 1 min |
-| audit-AUD-60 | Opus | claude-2 | 1 min |
+| INT-CHAIN-DISCRETE | Sol medium | codex-2 | 1 min |
+| INT-COMPARE | Sol medium | codex-2 | 2 min |
+| INT-LIMIT-ASSOC | Sol medium | codex-2 | 5 min |
+| INT-LIMIT-POINT | Sol medium | codex-2 | 2 min |
+| INT-LOCAL-TESTS | Sol medium | codex-2 | 7 min |
+| INT-NEAR-DIAG | Sol medium | codex-2 | 3 min |
+| INT-NEGATIVE | Sol medium | codex-2 | 0 min |
+| INT-PIN | Sol medium | codex-2 | 0 min |
+| INT-STRIP-WINDOW | Sol medium | codex-2 | 3 min |
+| INT-ZERO-LOCAL | Sol medium | codex-2 | 3 min |
+| INT-ZERO-SOFT | Sol medium | codex-2 | 1 min |
+| P-DROP-b | Sol medium | codex-2 | 20 min |
+| POW-SAVE | Sol medium | codex-2 | 22 min |
+| REG-MEAN | Sol medium | codex-2 | 9 min |
+| SC-BAL-SHIFT | Sol medium | codex-2 | 12 min |
+| audit-AUD-59 | Opus | claude-14 | 3 min |
+| audit-AUD-60 | Opus | claude-2 | 3 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 10:00 | INT-LIMIT-MONGE | Packet INT-LIMIT-MONGE (1 theorems) |
+| 09:58 | COR-INCREMENT-fin | prove the deferred deliverables of COR-INCREMENT) (2 theorems) |
 | 09:55 | COR-CHARGE-fin | prove the deferred deliverables of COR-CHARGE) (1 theorems) |
 | 09:53 | POW-CONTACT-fin | prove the deferred deliverables of POW-CONTACT) (2 theorems) |
 | 09:52 | COR-MAIN-fin | prove the deferred deliverables of COR-MAIN) (1 theorems) |
@@ -104,9 +108,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 09:50 | REG-FLATMEAN | Packet REG-FLATMEAN (REG-2 flatmean) (0 theorems) |
 | 09:49 | COR-MAIN | Packet COR-MAIN (iteration to the uniform contact theorem) (0 theorems) |
 | 09:49 | POW-CONTACT | Packet POW-CONTACT (POW-2) (1 theorems) |
-| 09:47 | COR-MOVE-b | Packet COR-MOVE-b (continuation of COR-MOVE) (2 theorems) |
-| 09:47 | POW-ALLC | Packet POW-ALLC (POW-7) (0 theorems) |
-| 09:45 | POW-ENDPOINT | Packet POW-ENDPOINT (POW-4, INT-3) (0 theorems) |
 
 ### Audits
 
