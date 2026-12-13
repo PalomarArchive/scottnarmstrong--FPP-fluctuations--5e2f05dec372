@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:33 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:35 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 16:33 | `46d90e6a9` | CG-COMPACT |
 | 2026-12-13 16:31 | `b847e66d5` | CB-DET, CG-TEL |
 | 2026-12-13 16:24 | `b2ed360e0` | CG-CONTRACT |
 | 2026-12-13 16:23 | `d175ffc22` | CF-BOX |
@@ -468,6 +469,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:33 | 204,810 | 1276 |
 | 2026-12-13 16:31 | 204,810 | 1276 |
 | 2026-12-13 16:29 | 204,810 | 1276 |
 | 2026-12-13 16:27 | 204,810 | 1276 |
@@ -497,7 +499,6 @@
 | 2026-12-13 15:39 | 204,810 | 1276 |
 | 2026-12-13 15:37 | 204,810 | 1276 |
 | 2026-12-13 15:35 | 204,810 | 1276 |
-| 2026-12-13 15:33 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -592,7 +593,7 @@
 | CF-TWIN | F1 | · not started |
 | CG-ATTAIN | G1a | ◐ conditional (finishing packet pending) |
 | CG-CENTER | G1a | ⏳ in progress |
-| CG-COMPACT | G1a | · not started |
+| CG-COMPACT | G1a | ◐ conditional (finishing packet pending) |
 | CG-CONTRACT | G1a | ◐ conditional (finishing packet pending) |
 | CG-DEFS | G1a | ◐ conditional (finishing packet pending) |
 | CG-ENDS | G1a | ◐ conditional (finishing packet pending) |
