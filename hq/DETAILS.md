@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 02:55 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 02:57 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@
 | G-amp | slow / holder / amp at points; k-step moment | 213–227 | CELL-2b (landed), EPS-POS (landed) | 🟦 landed, audit pending |
 | G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (landed), CELL-3b (landed), CELL-4 (landed), EPS-POS (landed) | 🟦 landed, audit pending |
 | G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (landed), TUBE-F (landed), EPS-POS (landed) | 🟦 landed, audit pending |
-| G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-0 (landed), RATIO-EXT (planned), ARR-A (planned), ARR-B (planned), ARR-C (running), ARR-E (running), ARR-H (planned), ARR-LA (planned), ARR-1 (planned), ARR-2 (running), ARR-3 (planned), ARR-4 (planned), ARR-L (planned) | ⏳ in progress |
+| G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-0 (landed), RATIO-EXT (planned), ARR-A (running), ARR-B (planned), ARR-C (running), ARR-E (running), ARR-H (planned), ARR-LA (planned), ARR-1 (planned), ARR-2 (running), ARR-3 (running), ARR-4 (planned), ARR-L (planned) | ⏳ in progress |
 | G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1a (planned), NEG-1b (planned) | · not started |
 | G-ratio | Prop ratio: (t/s)^ρ ≤ R(t)/R(s) ≤ C(t/s)^{7/10} | 316–354 | RATIO-1a (planned), RATIO-1b (running), RATIO-2a (planned), RATIO-1c (planned) | ⏳ in progress |
 | G-exp | Lemma exp: moment and tail at finite lengths | 360–379 | EXP-1 (landed), EXP-2 (planned) | ⏳ in progress |
@@ -35,12 +35,12 @@
 | G-polylower | Prop polylower: q(n) ≥ c n^{1/20} under (S) | 461–487 | POLY-1 (running) | ⏳ in progress |
 | G-many | Corollary many: many record scales | 489–499 | MANY-1 (landed), MANY-2 (planned) | ⏳ in progress |
 | G-parity | Planar parity (side-crossing) lemma | 597–599 | GATE-a (landed) | ✅ proved |
-| G-gate | Prop gate: local change makes p a contact (aff, side, access, last) | 501–663 | GATE-0d (landed), GATE-0 (landed), GATE-b (landed), GATE-c (running), GATE-d1 (planned), GATE-d2 (planned), GATE-e (planned) | ⏳ in progress |
+| G-gate | Prop gate: local change makes p a contact (aff, side, access, last) | 501–663 | GATE-0d (landed), GATE-0 (landed), GATE-b (landed), GATE-c (planned), GATE-d1 (landed), GATE-d2 (planned), GATE-e (planned) | ⏳ in progress |
 | G-fresh | Lemma fresh | 670–687 | FRESH-1 (planned) | · not started |
 | G-usable | Lemma usable: P(𝒳_p) ≤ exp(−c(log h)²) | 689–728 | USABLE-1 (planned) | · not started |
 | G-boundJ | Prop boundJ: J(h) ≤ C h^C under (S) | 730–786 | BOUNDJ-1 (planned), BOUNDJ-2 (planned), BOUNDJ-3 (planned) | · not started |
 | G-flatinc | E(F(a)−F(b))² ≤ C(1+|a−b|); new maxima are records | 792–796 | FINAL-1a (landed), FINAL-1b (planned) | ⏳ in progress |
-| G-little | Var F(0) = o(Q²) along new maxima; contradiction | 797–806 | FINAL-2 (planned) | · not started |
+| G-little | Var F(0) = o(Q²) along new maxima; contradiction | 797–806 | FINAL-2 (landed) | 🟦 landed, audit pending |
 | G-tailup | Tail upgrade to (|T−μs|/(Cs^{1/3}))^{3/2} | 808–812 | FINAL-3 (landed) | ✅ proved |
 | G-final | Abstract main theorem; bridges to white noise and Poisson | 788–813 | FINAL-4a (landed), FINAL-4 (planned) | ⏳ in progress |
 | A-roots | Seal the four frozen roots A1–A4 | 53–71 | — | · not started |
@@ -49,6 +49,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 02:57 | `c087b6f91` | GATE-d1 |
+| 2026-12-13 02:56 | `8bb797870` | FINAL-2 |
 | 2026-12-13 02:55 | `f9b97505d` | ARR-0 |
 | 2026-12-13 02:53 | `88b6b8b61` | GATE-b |
 | 2026-12-13 02:52 | `d52668e89` | FAST-1 |
@@ -97,6 +99,11 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 02:57 | 22,005 | 154 |
+| 2026-12-13 02:56 | 22,005 | 154 |
+| 2026-12-13 02:56 | 21,233 | 149 |
+| 2026-12-13 02:56 | 21,233 | 149 |
+| 2026-12-13 02:55 | 20,490 | 145 |
 | 2026-12-13 02:55 | 20,490 | 145 |
 | 2026-12-13 02:55 | 20,490 | 145 |
 | 2026-12-13 02:53 | 20,235 | 143 |
@@ -122,8 +129,3 @@
 | 2026-12-13 02:45 | 16,347 | 115 |
 | 2026-12-13 02:44 | 16,347 | 115 |
 | 2026-12-13 02:44 | 16,347 | 115 |
-| 2026-12-13 02:43 | 16,347 | 115 |
-| 2026-12-13 02:43 | 16,347 | 115 |
-| 2026-12-13 02:43 | 16,225 | 114 |
-| 2026-12-13 02:42 | 16,225 | 114 |
-| 2026-12-13 02:42 | 16,225 | 114 |
