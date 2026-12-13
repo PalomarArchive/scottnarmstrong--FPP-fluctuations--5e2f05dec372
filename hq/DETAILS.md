@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:26 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:28 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 17:28 | `6362cabb2` | CG-TRANSFER, CX-SEP |
+| 2026-12-13 17:27 | `24429f2c2` | CC-TWO |
 | 2026-12-13 17:25 | `86deee3ac` | CM-TUBES |
 | 2026-12-13 17:22 | `20f7407f4` | CX-LOCAL, FINW-07 |
 | 2026-12-13 17:22 | `7126d7011` | CC-OBST |
@@ -498,6 +500,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:26 | 204,810 | 1276 |
 | 2026-12-13 17:24 | 204,810 | 1276 |
 | 2026-12-13 17:22 | 204,810 | 1276 |
 | 2026-12-13 17:20 | 204,810 | 1276 |
@@ -527,7 +530,6 @@
 | 2026-12-13 16:41 | 204,810 | 1276 |
 | 2026-12-13 16:39 | 204,810 | 1276 |
 | 2026-12-13 16:37 | 204,810 | 1276 |
-| 2026-12-13 16:35 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -581,7 +583,7 @@
 | CC-SHRINK | C | ◐ conditional (finishing packet pending) |
 | CC-SIDE | C | ✅ proved |
 | CC-STRIP | C | ✅ proved |
-| CC-TWO | C | ⏳ in progress |
+| CC-TWO | C | ◐ conditional (finishing packet pending) |
 | CC-WIDTH | C | ✅ proved |
 | CD-ADM | D | ✅ proved |
 | CD-COUPLE | D | ✅ proved |
@@ -601,7 +603,7 @@
 | CE-LPDUAL | E | ✅ proved |
 | CE-MANY | E | ◐ conditional (finishing packet pending) |
 | CE-MASS | E | ⏳ in progress |
-| CE-MEANEXCESS | E | ⏳ in progress |
+| CE-MEANEXCESS | E | · not started |
 | CE-POSITIVE | E | ◐ conditional (finishing packet pending) |
 | CE-POSLEM | E | ◐ conditional (finishing packet pending) |
 | CE-ROOT | E | ◐ conditional (finishing packet pending) |
@@ -635,7 +637,7 @@
 | CG-OPTIONS | G1a | ✅ proved |
 | CG-SHORT | G1a | ◐ conditional (finishing packet pending) |
 | CG-TEL | G1a | ◐ conditional (finishing packet pending) |
-| CG-TRANSFER | G1a | ⏳ in progress |
+| CG-TRANSFER | G1a | 🟦 landed, audit pending |
 | CG-WHOLE | G1a | ◐ conditional (finishing packet pending) |
 | CJ-ASM-SHAPE | F2 | · not started |
 | CJ-ASM-SIZE | F2 | · not started |
@@ -662,10 +664,10 @@
 | CK-MANY | G1b | ⏳ in progress |
 | CK-MOMENT | G1b | ◐ conditional (finishing packet pending) |
 | CK-ODEFS | G1b | ✅ proved |
-| CK-PROJECT | G1b | · not started |
+| CK-PROJECT | G1b | ⏳ in progress |
 | CK-RATE | G1b | ⏳ in progress |
 | CK-RENEW | G1b | · not started |
-| CK-RESAMPLE | G1b | · not started |
+| CK-RESAMPLE | G1b | ⏳ in progress |
 | CK-TOTAL | G1b | ⏳ in progress |
 | CK-TRIAL | G1b | ◐ conditional (finishing packet pending) |
 | CM-DEFS | G2a | ✅ proved |
@@ -714,7 +716,7 @@
 | CX-PROTECT | G2b | · not started |
 | CX-RESP | G2b | · not started |
 | CX-RESTORE | G2b | · not started |
-| CX-SEP | G2b | ⏳ in progress |
+| CX-SEP | G2b | ◐ conditional (finishing packet pending) |
 | CX-SPLICE | G2b | · not started |
 | CX-SWAP | G2b | ✅ proved |
 | CX-TYPA | G2b | · not started |
