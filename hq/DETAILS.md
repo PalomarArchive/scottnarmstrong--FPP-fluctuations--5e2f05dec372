@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 15:39 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 15:41 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 15:41 | `660303cbf` | CJ-LAYER |
 | 2026-12-13 15:38 | `e0eebd640` | CB-LOCAL-fin, CJ-TILTS |
 | 2026-12-13 15:37 | `548883d59` | CE-ALLWALK |
 | 2026-12-13 15:36 | `593371ad2` | CG-DEFS |
@@ -435,6 +436,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 15:39 | 204,810 | 1276 |
 | 2026-12-13 15:37 | 204,810 | 1276 |
 | 2026-12-13 15:35 | 204,810 | 1276 |
 | 2026-12-13 15:33 | 204,810 | 1276 |
@@ -464,7 +466,6 @@
 | 2026-12-13 14:50 | 204,810 | 1276 |
 | 2026-12-13 14:49 | 204,810 | 1276 |
 | 2026-12-13 14:48 | 204,810 | 1276 |
-| 2026-12-13 14:46 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -477,7 +478,7 @@
 | CA-ITER | A | · not started |
 | CA-MAIN | A | ◐ conditional (finishing packet pending) |
 | CA-MONGE | A | 🟦 landed, audit pending |
-| CA-RATE | A | ⏳ in progress |
+| CA-RATE | A | · not started |
 | CA-TILT | A | ⏳ in progress |
 | CB-CELL | B | 🟦 landed, audit pending |
 | CB-CENTRAL | B | · not started |
@@ -557,11 +558,11 @@
 | CF-SEPARATE | F1 | · not started |
 | CF-TWIN | F1 | · not started |
 | CG-ATTAIN | G1a | · not started |
-| CG-CENTER | G1a | · not started |
+| CG-CENTER | G1a | ⏳ in progress |
 | CG-COMPACT | G1a | ⏳ in progress |
 | CG-CONTRACT | G1a | · not started |
 | CG-DEFS | G1a | ◐ conditional (finishing packet pending) |
-| CG-ENDS | G1a | · not started |
+| CG-ENDS | G1a | ⏳ in progress |
 | CG-EQUAL | G1a | · not started |
 | CG-FREQ | G1a | · not started |
 | CG-GOAL | G1a | · not started |
@@ -582,7 +583,7 @@
 | CJ-ITER | F2 | · not started |
 | CJ-JOIN | F2 | · not started |
 | CJ-KAPPA | F2 | · not started |
-| CJ-LAYER | F2 | ⏳ in progress |
+| CJ-LAYER | F2 | ◐ conditional (finishing packet pending) |
 | CJ-LOC | F2 | · not started |
 | CJ-MATCH | F2 | · not started |
 | CJ-MOVE | F2 | · not started |
