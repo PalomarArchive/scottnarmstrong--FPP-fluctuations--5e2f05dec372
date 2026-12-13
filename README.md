@@ -24,14 +24,14 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 07:41 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 07:44 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
-| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 12 of 72 nodes proved · 10 landed, audit pending · 24 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 12 of 72 nodes proved · 8 landed, audit pending · 31 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 12 of 72 nodes proved · 10 landed, audit pending · 24 in progress · 26 not started · 25,630 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 12 of 72 nodes proved · 8 landed, audit pending · 31 in progress · 21 not started · 27,151 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -74,40 +74,36 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| COR-COARSE | Sol medium | codex-2 | 0 min |
-| COR-COVER | Sol medium | codex-2 | 3 min |
-| COR-RATE | Sol medium | codex-2 | 3 min |
-| INT-SPARSE | Sol medium | codex-2 | 4 min |
-| P-CELLS | Sol medium | codex-2 | 5 min |
-| P-CRUDE | Sol medium | codex-2 | 17 min |
-| P-DROP-READER | Sol medium | codex-2 | 1 min |
-| P-MOVE-COPY | Sol medium | codex-2 | 0 min |
-| POW-DIRECT | Sol medium | codex-2 | 6 min |
-| POW-MAJORANT | Sol medium | codex-2 | 6 min |
-| POW-MINLAW | Sol medium | codex-2 | 7 min |
-| POW-PATCH | Sol medium | codex-2 | 5 min |
-| REG-PREDICTABLE | Sol medium | codex-2 | 2 min |
-| SC-BAL-SHIFT | Sol medium | codex-2 | 0 min |
-| SC-CONNECT | Sol medium | codex-2 | 0 min |
-| SC-PAIR | Sol medium | codex-2 | 5 min |
+| COR-COARSE | Sol medium | codex-2 | 4 min |
+| COR-COVER | Sol medium | codex-2 | 6 min |
+| COR-RATE | Sol medium | codex-2 | 6 min |
+| INT-PIN-LOGIC | Sol medium | codex-2 | 1 min |
+| INT-SPARSE | Sol medium | codex-2 | 7 min |
+| P-CELLS | Sol medium | codex-2 | 8 min |
+| P-DROP-READER | Sol medium | codex-2 | 4 min |
+| P-MOVE-COPY | Sol medium | codex-2 | 4 min |
+| POW-DIRECT | Sol medium | codex-2 | 10 min |
+| POW-PATCH | Sol medium | codex-2 | 9 min |
+| REG-FLAT | Sol medium | codex-2 | 1 min |
+| REG-PREDICTABLE | Sol medium | codex-2 | 6 min |
+| SC-CLOSE | Sol medium | codex-2 | 0 min |
+| SC-CONNECT | Sol medium | codex-2 | 3 min |
+| SC-FORCE-COV | Sol medium | codex-2 | 2 min |
+| SC-LIM | Sol medium | codex-2 | 2 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 07:43 | POW-MINLAW | Packet POW-MINLAW (POW-7) (1 theorems) |
+| 07:43 | POW-MAJORANT | Packet POW-MAJORANT (POW-2, POW-7) (1 theorems) |
+| 07:42 | POW-COPY | Packet POW-COPY (POW-4, X-EXPL extension) (1 theorems) |
+| 07:41 | INT-COORD | INT-2 reduced coordinates; intFreeCost, intSpace, int_secant_tilt_eq follow in INT-COORD-b after SC-CONNECT (scLinear, scCoordY) |
 | 07:40 | POW-MONGE | Packet POW-MONGE (POW-4, POW-5) (1 theorems) |
 | 07:40 | P-MOVE-TRACE | exhaustive predictable read trace of the strip exploration (LAT-3b), labels predicted on the no-tie event; 2 theorems |
 | 07:37 | POW-WIDTH | Packet POW-WIDTH (POW-6) (3 theorems) |
 | 07:37 | INT-RECORD | Packet INT-RECORD (Long plateaux of the rescaled envelope) (1 theorems) |
 | 07:37 | INT-SPARSE-COUNT | Packet INT-SPARSE-COUNT (Counting short lists of visits) (2 theorems) |
-| 07:35 | INT-MOMENTS | Packet INT-MOMENTS (From tails and negative deviations to variance) |
-| 07:35 | P-CELLS-SIZE | Packet P-CELLS-SIZE (record normalization and asymptotic sizes) |
-| 07:35 | SC-TAIL | the tail parameter, records, Theorem A from the core) (5 theorems) |
-| 07:35 | SC-WIDTH | the symmetric transverse width, eq. `width`) (5 theorems) |
-| 07:34 | SC-SWAP | Lemma `swap`, reciprocal slopes) (2 theorems) |
-| 07:33 | INT-POWER-ASSEMBLY | Packet INT-POWER-ASSEMBLY (intrinsic power corollary) **CONDITIONAL.** (2 theorems) |
-| 07:33 | POW-TEST | Packet POW-TEST (POW-3) (1 theorems) |
-| 07:30 | COR-THIN | Packet COR-THIN (finite-coordinate minimum thinning) (1 theorems) |
 
 ### Audits
 
