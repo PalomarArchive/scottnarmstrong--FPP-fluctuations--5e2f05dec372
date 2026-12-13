@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:10 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:12 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 16:12 | `6ce56f954` | CC-WIDTH |
+| 2026-12-13 16:11 | `f46cc2e49` | CK-EFFECT |
 | 2026-12-13 16:10 | `4d2dba485` | CC-SHAPE |
 | 2026-12-13 16:10 | `cc32eeca7` | CC-FINAL |
 | 2026-12-13 16:06 | `2eb250daf` | CX-COUNT |
@@ -457,6 +459,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:10 | 204,810 | 1276 |
 | 2026-12-13 16:08 | 204,810 | 1276 |
 | 2026-12-13 16:06 | 204,810 | 1276 |
 | 2026-12-13 16:04 | 204,810 | 1276 |
@@ -486,7 +489,6 @@
 | 2026-12-13 15:15 | 204,810 | 1276 |
 | 2026-12-13 15:13 | 204,810 | 1276 |
 | 2026-12-13 15:12 | 204,810 | 1276 |
-| 2026-12-13 15:11 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -538,10 +540,10 @@
 | CC-SAVE | C | · not started |
 | CC-SHAPE | C | ◐ conditional (finishing packet pending) |
 | CC-SHRINK | C | · not started |
-| CC-SIDE | C | 🟦 landed, audit pending |
+| CC-SIDE | C | ✅ proved |
 | CC-STRIP | C | ◐ conditional (finishing packet pending) |
 | CC-TWO | C | · not started |
-| CC-WIDTH | C | ⏳ in progress |
+| CC-WIDTH | C | ◐ conditional (finishing packet pending) |
 | CD-ADM | D | ✅ proved |
 | CD-COUPLE | D | ✅ proved |
 | CD-INPUTS | D | · not started |
@@ -595,7 +597,7 @@
 | CG-SHORT | G1a | ◐ conditional (finishing packet pending) |
 | CG-TEL | G1a | ⏳ in progress |
 | CG-TRANSFER | G1a | · not started |
-| CG-WHOLE | G1a | · not started |
+| CG-WHOLE | G1a | ⏳ in progress |
 | CJ-ASM-SHAPE | F2 | · not started |
 | CJ-ASM-SIZE | F2 | · not started |
 | CJ-BM | F2 | · not started |
@@ -615,7 +617,7 @@
 | CJ-TILTS | F2 | ◐ conditional (finishing packet pending) |
 | CK-CYL | G1b | · not started |
 | CK-DEFS | G1b | ✅ proved |
-| CK-EFFECT | G1b | · not started |
+| CK-EFFECT | G1b | 🟦 landed, audit pending |
 | CK-LBOX | G1b | · not started |
 | CK-MAKE | G1b | · not started |
 | CK-MANY | G1b | · not started |
@@ -626,7 +628,7 @@
 | CK-RENEW | G1b | · not started |
 | CK-RESAMPLE | G1b | · not started |
 | CK-TOTAL | G1b | · not started |
-| CK-TRIAL | G1b | ⏳ in progress |
+| CK-TRIAL | G1b | · not started |
 | CM-DEFS | G2a | ✅ proved |
 | CM-ENDS | G2a | · not started |
 | CM-GLUE | G2a | ✅ proved |
@@ -635,9 +637,9 @@
 | CM-LONG | G2a | · not started |
 | CM-MASS | G2a | · not started |
 | CM-OLD | G2a | · not started |
-| CM-PRESC | G2a | 🟦 landed, audit pending |
+| CM-PRESC | G2a | ✅ proved |
 | CM-PRICE | G2a | · not started |
-| CM-REPAIR | G2a | · not started |
+| CM-REPAIR | G2a | ⏳ in progress |
 | CM-RUNS | G2a | · not started |
 | CM-STRICT | G2a | · not started |
 | CM-TUBES | G2a | · not started |
@@ -660,7 +662,7 @@
 | CV-STRICT | U2 | ✅ proved |
 | CX-CANCEL | G2b | · not started |
 | CX-COUNT | G2b | 🟦 landed, audit pending |
-| CX-DECIDE | G2b | 🟦 landed, audit pending |
+| CX-DECIDE | G2b | ✅ proved |
 | CX-EXP | G2b | · not started |
 | CX-FREQ | G2b | · not started |
 | CX-HIT | G2b | · not started |
