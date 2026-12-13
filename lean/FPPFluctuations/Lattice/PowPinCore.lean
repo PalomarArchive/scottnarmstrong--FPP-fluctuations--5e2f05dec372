@@ -12,6 +12,7 @@ import FPPFluctuations.Lattice.ThmD
 import CurvatureVariance.Infra.FPP.Model
 import Mathlib.Combinatorics.SimpleGraph.Walk.Decomp
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Terminal pinning, attainment and uniform localization for the strip in power.tex. -/
 
@@ -221,7 +222,7 @@ private theorem pow_radius_bad_iff {n : ℕ} {ω : Config 1} {f : ℤ → ℝ} {
 theorem pow_ae_terminalMin_attained_of_atom_lt_half
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (κ : ℝ≥0) (hκ : 0 < κ) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
@@ -244,7 +245,7 @@ theorem pow_ae_terminalMin_attained_of_atom_lt_half
   have hA₁ : 0 ≤ A₁ := apply_nonneg _ _
   have hM : 0 ≤ M := apply_nonneg _ _
   obtain ⟨B, K, δ, hB, hK, hδ, htail⟩ :=
-    pow_measure_exists_lower_failure F (assumptionW_of_atom_lt_half F hexp hatom)
+    pow_measure_exists_lower_failure F ⟨hexp, hzero⟩
       P hP μ hμ ε hε
   obtain ⟨A, b, hA, hb, hpath⟩ := measure_walkCost_gt_le F hexp
   let Q := A₁ + ε + B + (2 * A + 1)

@@ -11,6 +11,7 @@ import FPPFluctuations.Lattice.LocTest.FreeTest
 import FPPFluctuations.Lattice.LocTest.Tail
 import FPPFluctuations.Lattice.ThmD
 import CurvatureVariance.Infra.FPP.Walks
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Uniform failure bounds for the local coarse certificate (corridors.tex, lines 311–315). -/
 
@@ -73,14 +74,14 @@ private theorem corCoarse_absorb_box_count {c R r a : ℝ}
 
 theorem corCoarse_measure_compl_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (ε : ℝ) (hε : 0 < ε) :
     ∃ (C c C₀ : ℝ) (K r₀ : ℕ), 0 < C ∧ 0 < c ∧ 0 < C₀ ∧ 2 ≤ K ∧ 1 ≤ r₀ ∧
       ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N → ∀ p : Vertex 1, corInStrip k 0 N p →
       ∀ r : ℕ, r₀ ≤ r →
         MeasurableSet {ω | corCoarse μ k N ε C₀ K ω p r} ∧
         P {ω | ¬corCoarse μ k N ε C₀ K ω p r} ≤ ENNReal.ofReal (C * Real.exp (-(c * r))) := by
-  have hW := assumptionW_of_atom_lt_half F hexp hatom
+  have hW := (⟨hexp, hzero⟩ : AssumptionW 1 F)
   obtain ⟨dL, RL, hdL, hRL, hlower⟩ := corCoarse_measure_lower_pair_le F hW ε hε
   obtain ⟨C₀, DU, dU, hC₀, hDU, hdU, hupper⟩ := corCoarse_measure_upper_pair_le F hexp
   obtain ⟨a, dK, DK, ha, hdK, hDK, hkesten⟩ :=

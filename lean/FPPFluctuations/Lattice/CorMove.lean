@@ -7,6 +7,7 @@ public import CurvatureVariance.Statements.Weights.IsIIDWeights
 import FPPFluctuations.Lattice.CorMove.Transfer
 import FPPFluctuations.Lattice.CorContact.Costs
 import Mathlib.MeasureTheory.Measure.Prod
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! The two-family shift comparison conditional on the predictable donor coupling. -/
 
@@ -22,7 +23,7 @@ open CurvatureVariance
 theorem exists_coupling_corBest_le_add_corShiftCharge_of_shift_coupling
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
     (κ : ℝ) (_hκ : 0 < κ) (k N σ : ℤ) (hk : |k| ≤ 1) (hN : 2 ≤ N) (hσ : |σ| = 1)
     (S T : Finset ℤ) (G H f : ℤ → ℝ)

@@ -181,12 +181,12 @@ theorem pow_move_save_of_regularContact_of_predictableCopy_of_inputs
     simpa only [show (1 : ℝ) / 2 - 1 / 4 = 1 / 4 by norm_num] using
       h_isC1HolderOnCircle_of_atom_lt_half F hexp hatom P hP μ hμ (1 / 4) (by norm_num) (by norm_num)
   have hstrict := strictConvex_timeConstant_of_atom_lt_half F hexp hatom P hP μ hμ
-  obtain ⟨K, A, hK, hA, hrare⟩ := pow_rare_contact_of_contactBound F hexp hatom P hP μ hμ κ a hκ ha₀ hcontact
+  obtain ⟨K, A, hK, hA, hrare⟩ := pow_rare_contact_of_contactBound F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ a hκ ha₀ hcontact
   obtain ⟨l₁, c₁, C₁, hl₁, hc₁, hC₁, hr₁⟩ := hrare 1 zero_lt_one
   let E := max 1 C₁
   have hE : 1 ≤ E := le_max_left _ _
   obtain ⟨l₂, c₂, C₂, _, hc₂, hC₂, hr₂⟩ := hrare E (zero_lt_one.trans_le hE)
-  obtain ⟨D, hD, hglobal⟩ := powTransfer_exists_exceptional_bound F hexp hatom P hP μ hμ κ E hκ
+  obtain ⟨D, hD, hglobal⟩ := powTransfer_exists_exceptional_bound F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ E hκ
     (zero_lt_one.trans_le hE)
   obtain ⟨c, hc, hgap⟩ := exists_gap_of_atom_lt_half F hatom
   obtain ⟨_, Λ, _, hΛ, hμbound⟩ := PtNorm.exists_bounds μ
@@ -384,7 +384,7 @@ theorem pow_move_save_of_regularContact_of_predictableCopy_of_inputs
     (hIJ.1.image _) (hIJ.2.image _) (hsrc I) (hsrc J) (fun x => g₁ (x.2 0)) (fun x => g₂ (x.2 0))
   have hgeo := ae_exists_isStripWalk_isPath_walkCost_eq_stripTime F
     (assumptionW_of_atom_lt_half F hexp hatom).2 P hP
-  have hmin := ae_exists_famMin_eq_of_vertical_gap F hexp hatom P hP μ hμ κ hκ
+  have hmin := ae_exists_famMin_eq_of_vertical_gap F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ hκ
   filter_upwards [hcopyL, hnt] with lag hcl hntl
   obtain ⟨copy, htrace, hmeas, hlaw, hcost⟩ := hcl
   refine ⟨copy, htrace, hmeas, hlaw, ?_⟩

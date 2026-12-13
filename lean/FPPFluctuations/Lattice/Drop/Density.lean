@@ -25,6 +25,7 @@ import FPPFluctuations.Lattice.Strip.Geodesic
 import FPPFluctuations.Lattice.ThmD
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Probability.ProductMeasure
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Regular-contact density from last labels, predictable likelihood and square erasure. -/
 
@@ -532,7 +533,7 @@ private theorem drop_integrate_density (K : StripCompetition) (P : Measure (Conf
 theorem exists_lintegral_regular_contacts_le_of_bounds_of_inputs
     (h_exists_apertureDrop_gain_of_bounds : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (_hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (t₀ : ℝ) (_ht₀ : |t₀| ≤ 1)
     (d₀ D₀ b₀ δ r : ℝ) (_hd₀ : 0 < d₀) (_hD₀ : 0 < D₀) (_hδ : 1 / 2 < δ) (_hδ₁ : δ ≤ 1) (_hr : 0 < r)
     (_hG : ∀ v : ℝ, |v| ≤ r →
@@ -561,7 +562,7 @@ theorem exists_lintegral_regular_contacts_le_of_bounds_of_inputs
           K.D ω' c p + K.V ω' p ≤ K.U ω c - ((20 * h : ℝ) : EReal)})
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
     (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1) (hr : 0 < r)
     (hG : ∀ v : ℝ, |v| ≤ r →
@@ -581,9 +582,9 @@ theorem exists_lintegral_regular_contacts_le_of_bounds_of_inputs
           ENNReal.ofReal (A * l ^ 4) + ENNReal.ofReal (A * Real.exp (-(c * h ^ ξ))) *
             (ENNReal.ofReal (l ^ 3) + K.contactMass P (A * l)) := by
   classical
-  have h0 := (assumptionW_of_atom_lt_half F hexp hatom).2
+  have h0 := hzero
   obtain ⟨B, η, Ltube, Ag, Ng, hg₀, hη, hη', hB, hLtube, hAg, hNg, hhg₀, hgain⟩ :=
-    h_exists_apertureDrop_gain_of_bounds F hexp hatom P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r
+    h_exists_apertureDrop_gain_of_bounds F hexp hzero P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r
       hd₀ hD₀ hδ hδ₁ hr hG α hα v hv θ aS C c₁ Cs hθ haS haS₁ haSδ hC hc₁ hCs
   have hBη : 10 < B * η := (div_lt_iff₀ hη).mp hB
   have hB₂ : 2 < B := by
@@ -602,9 +603,9 @@ theorem exists_lintegral_regular_contacts_le_of_bounds_of_inputs
   obtain ⟨Ne, hNe⟩ := eventually_atTop.mp
     ((tendsto_rpow_neg_atTop hα).eventually_lt_const hκ)
   obtain ⟨Be, Le, Re, hBe, hLe, hRe, herase⟩ :=
-    exists_measure_apertureErase_le F hexp hatom P hP μ hμ κ hκ v θ aS C c₁ Cs hθ haS haS₁ hC hc₁ hCs
+    exists_measure_apertureErase_le F hexp hzero P hP μ hμ κ hκ v θ aS C c₁ Cs hθ haS haS₁ hC hc₁ hCs
   obtain ⟨Bl, Ll, ll, hBl, hLl, hll, hlast⟩ :=
-    exists_isLastContact_of_apertureDrop_gain F hexp hatom P hP μ hμ κ hκ v θ aS C c₁ Cs Ag
+    exists_isLastContact_of_apertureDrop_gain F hexp hzero P hP μ hμ κ hκ v θ aS C c₁ Cs Ag
       hθ haS haS₁ hC hc₁ hCs hAg
   obtain ⟨Lt, lt, hLt, hlt, hterminal⟩ :=
     exists_drop_terminal_diameter μ κ hκ v θ aS C c₁ Cs hθ haS haS₁ hC hc₁ hCs
@@ -689,7 +690,7 @@ theorem exists_lintegral_regular_contacts_le_of_bounds_of_inputs
   let β := ENNReal.ofReal (Real.exp (-(c₀ * h ^ ξ)))
   have hfin : ∀ᵐ ω ∂P, ∃ a b : ℝ, famMin K.N ω K.I₁ K.G₁ K.F = (a : EReal) ∧
       famMin K.N ω K.I₂ K.G₂ K.F = (b : EReal) := by
-    filter_upwards [ae_exists_famMin_eq_of_vertical_gap F hexp hatom P hP μ hμ κ hκ] with ω hw
+    filter_upwards [ae_exists_famMin_eq_of_vertical_gap F hexp hzero P hP μ hμ κ hκ] with ω hw
     obtain ⟨_, _, _, _, _, _, h₁⟩ := hw K.N hN K.I₁ hI₁ K.G₁ K.F hFgap
     obtain ⟨_, _, _, _, _, _, h₂⟩ := hw K.N hN K.I₂ hI₂ K.G₂ K.F hFgap
     exact ⟨_, _, h₁, h₂⟩
@@ -698,9 +699,9 @@ theorem exists_lintegral_regular_contacts_le_of_bounds_of_inputs
         ∃ p : (latticeGraph 1).Walk u v, IsStripWalk a b p ∧ p.IsPath ∧
           (walkCost ω p : ℝ≥0∞) = stripTime a b ω u v) :=
     hg 0 K.N (by simpa only [zero_add] using hN)
-  have htermAe := ae_exists_termCost_eq_of_vertical_gap F hexp hatom P hP μ hμ κ hκ
+  have htermAe := ae_exists_termCost_eq_of_vertical_gap F hexp hzero P hP μ hμ κ hκ
   have hgeoAe := ae_exists_isStripWalk_isPath_walkCost_eq_stripTime F h0 P hP
-  have hballs := ae_finite_stripBall F hexp hatom P hP
+  have hballs := ae_finite_stripBall F hexp hzero P hP
   have hgeom : ∀ᵐ ω ∂P,
       (∀ (c : ℝ) (m : ℕ), (m : ℝ) ≤ Ag * l → ∀ p q,
         K.IsLastContact ω c m h l Bl (Bl + 10 * (Ag + 1)) Ll p →

@@ -4,6 +4,8 @@ public import FPPFluctuations.Lattice.CorRate
 import FPPFluctuations.Lattice.CorSavings
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Topology.Order.IntermediateValue
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
+import FPPFluctuations.Lattice.StrictCmp
 
 /-! Interpolation of the rate witness on a common small-secant interval. -/
 
@@ -109,7 +111,7 @@ theorem cor_main_exists_rate_witness (F : Measure ℝ≥0) [IsProbabilityMeasure
               corRate P μ k z t ≤ corRate P μ k z s +
                 ((b / (100 * M) * (t - s) : ℝ) : EReal) := by
   obtain ⟨A, d₀, hA, hd₀, hsec⟩ := corRate_small_secants F hexp hatom P hP μ hμ
-  obtain ⟨A', c, hA', hc, hrate⟩ := corRate_properties F hexp hatom P hP μ hμ
+  obtain ⟨A', c, hA', hc, hrate⟩ := corRate_properties F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) (exists_gap_of_atom_lt_half F hatom) P hP μ hμ
   obtain ⟨b₀, hb₀, hwindow⟩ := cor_main_rate_window hA hM hd₀ (lt_min haMax hA') hc
   refine ⟨A + 1, b₀, by linarith, hb₀, fun k hk b h ℓ hb hbb hb1 hh hℓ z => ?_⟩
   let d := b / (100 * M)

@@ -9,6 +9,7 @@ import FPPFluctuations.Lattice.CorChart.Geodesic
 import FPPFluctuations.Lattice.CorChart.Rectangle
 import FPPFluctuations.Lattice.ThmD
 import Mathlib.MeasureTheory.Measure.Prod
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Counting activated contacts by integrating over each fixed refill center. -/
 
@@ -74,7 +75,7 @@ private theorem corCount_measure_le_of_refill (F : Measure ℝ≥0) [IsProbabili
 
 theorem corCount_lintegral_activated_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (ε C₀ a C C₂ : ℝ) (K₀ K C₃ : ℕ)
     (hK₀ : 2 ≤ K₀) (hC₀ : 0 ≤ C₀) (hε : 0 ≤ ε) (ha : 0 < a) (hεa : 2 * ε ≤ a / 2)
@@ -95,7 +96,7 @@ theorem corCount_lintegral_activated_le (F : Measure ℝ≥0) [IsProbabilityMeas
       (∫⁻ c : ℝ, ∑' p : Vertex 1, P {ω | (c, ω) ∈ V p}) ≤
         ENNReal.ofReal (B * (R : ℝ) ^ 6 * Real.exp s) := by
   classical
-  obtain ⟨B, hB, hmark⟩ := cor_lintegral_marked_le F hexp hatom P hP μ hμ κ hκ
+  obtain ⟨B, hB, hmark⟩ := cor_lintegral_marked_le F hexp hzero P hP μ hμ κ hκ
     (C + 1) C₂ (2 * C + 2) C₃ (by positivity) hC₂ hC₃ (by linarith only [hC])
   refine ⟨25 * B, by positivity, ?_⟩
   intro k N hk hN S T G H f hST hf h s ℓ R hh hhℓ hℓR V hV hact
@@ -104,10 +105,10 @@ theorem corCount_lintegral_activated_le (F : Measure ℝ≥0) [IsProbabilityMeas
   let A (x : Vertex 1) := corFillEdges k N x (K * ℓ)
   let E (c : ℝ) (p : Vertex 1) (m : ℕ) := {ω |
     corMarked k N S T G H f h c ω m R (C + 1) C₂ C₃ p}
-  have hEx := ae_corContact_exits F hexp hatom P hP μ hμ κ hκ k N hk hN f hf
-  have hBest := ae_corBest_eq_route_min F hexp hatom P hP μ hμ κ hκ k N hk hN
+  have hEx := ae_corContact_exits F hexp hzero P hP μ hμ κ hκ k N hk hN f hf
+  have hBest := ae_corBest_eq_route_min F hexp hzero P hP μ hμ κ hκ k N hk hN
     S T (.inl (corOrderedOffers_nonempty hST).1) G H f hf
-  have hGeo := ae_cor_cost_ball_finite_and_timeIn_attained F (assumptionW_of_atom_lt_half F hexp hatom).2 P hP
+  have hGeo := ae_cor_cost_ball_finite_and_timeIn_attained F hzero P hP
   let Q (ζ : Config 1) : Prop :=
       (∀ c : ℝ, ∃ u : ℝ, corBest k N (↑S) (↑T) G H f c ζ = (u : EReal)) ∧
       (∀ u v : Vertex 1, corInStrip k 0 N u → corInStrip k 0 N v →

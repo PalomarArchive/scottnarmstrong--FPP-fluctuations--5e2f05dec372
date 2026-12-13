@@ -10,6 +10,8 @@ import FPPFluctuations.Lattice.CorSavings.Rounding
 import FPPFluctuations.Lattice.CorSavings.Secants
 import FPPFluctuations.Lattice.CorSavings.Thinning
 import FPPFluctuations.Lattice.RegPredictable.Heavy
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
+import FPPFluctuations.Lattice.StrictCmp
 
 /-! The improved lower-rate secants of power.tex, lines 669–716. -/
 
@@ -90,7 +92,7 @@ theorem pow_corRate_secants_of_log_direction_of_inputs
   have hC1 : IsC1HolderOnCircle μ (1 / 4) := by
     simpa only [show (1 : ℝ) / 2 - 1 / 4 = 1 / 4 by norm_num] using
       h_isC1HolderOnCircle_of_atom_lt_half F hexp hatom P hP μ hμ (1 / 4) (by norm_num) (by norm_num)
-  obtain ⟨aMax, _, haMax, _, hproperties⟩ := corRate_properties F hexp hatom P hP μ hμ
+  obtain ⟨aMax, _, haMax, _, hproperties⟩ := corRate_properties F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) (exists_gap_of_atom_lt_half F hatom) P hP μ hμ
   obtain ⟨v, θ, C₀, hv, hθ, hC₀, hpaths⟩ :=
     powRate_exists_initial_event F hexp hatom P hP μ hμ
   obtain ⟨L, _, hround⟩ := corSavings_exists_rounded_block F hexp P hP μ hμ

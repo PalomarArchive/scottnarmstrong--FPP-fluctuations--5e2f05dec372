@@ -12,6 +12,7 @@ import FPPFluctuations.Lattice.CorCoarse.Regularity
 import FPPFluctuations.Lattice.LocTest.Tail
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! The weighted contact integral, using the uniform contact and localized erasure estimates
 (corridors.tex, lines 524–528 and 558–570). -/
@@ -405,20 +406,9 @@ private theorem corCharge_scale_bound {C D d M r n : ℝ}
 
 /-- The weighted charge bound conditional on the published contact and erasure estimates. -/
 theorem corShiftCharge_lintegral_le_of_inputs
-    (h_corContactMass_le_exp : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
-      (κ ε : ℝ) (_hκ : 0 < κ) (_hε : 0 < ε),
-      ∃ C : ℝ, 0 < C ∧ ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
-        ∀ (S T : Finset ℤ) (G H f : ℤ → ℝ),
-          corOrderedOffers S T G H (corVertical μ k - κ) →
-          (∀ x y : ℤ, |f x - f y| ≤ (corVertical μ k - κ) * |(x : ℝ) - y|) →
-          ∀ h : ℝ, 1 ≤ h →
-            corContactMass P k N S T G H f h ≤ ENNReal.ofReal (C * Real.exp (ε * h)))
     (h_cor_lintegral_erase_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
       (κ : ℝ) (_hκ : 0 < κ),
       ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ (ε C₀ : ℝ), 0 < ε → ε ≤ ε₀ → 0 < C₀ →
@@ -443,17 +433,24 @@ theorem corShiftCharge_lintegral_le_of_inputs
                   ((r : ℝ≥0∞) ^ 3 + corContactMass P k N S T G H f (C * r)))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (h_corContactMass_le_exp : ∀ (κ ε : ℝ) (_hκ : 0 < κ) (_hε : 0 < ε),
+      ∃ C : ℝ, 0 < C ∧ ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
+        ∀ (S T : Finset ℤ) (G H f : ℤ → ℝ),
+          corOrderedOffers S T G H (corVertical μ k - κ) →
+          (∀ x y : ℤ, |f x - f y| ≤ (corVertical μ k - κ) * |(x : ℝ) - y|) →
+          ∀ h : ℝ, 1 ≤ h →
+            corContactMass P k N S T G H f h ≤ ENNReal.ofReal (C * Real.exp (ε * h)))
     (κ : ℝ) (hκ : 0 < κ) :
     ∃ C : ℝ, 0 < C ∧ ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
       ∀ (S T : Finset ℤ) (G H f : ℤ → ℝ),
         corOrderedOffers S T G H (corVertical μ k - κ) →
         (∀ x y : ℤ, |f x - f y| ≤ (corVertical μ k - κ) * |(x : ℝ) - y|) →
         (∫⁻ c : ℝ, ∫⁻ ω, corShiftCharge k N S T G H f c ω ∂P) ≤ ENNReal.ofReal C := by
-  obtain ⟨ε₀, hε₀, herase⟩ := h_cor_lintegral_erase_le F hexp hatom P hP μ hμ κ hκ
+  obtain ⟨ε₀, hε₀, herase⟩ := h_cor_lintegral_erase_le F hexp hzero P hP μ hμ κ hκ
   obtain ⟨D₁, d₁, C₀, K₀, r₁, hD₁, hd₁, hC₀, hK₀, _, hcoarse⟩ :=
-    corCoarse_measure_compl_le F hexp hatom P hP μ hμ ε₀ hε₀
+    corCoarse_measure_compl_le F hexp hzero P hP μ hμ ε₀ hε₀
   obtain ⟨D₂, d₂, R₂, hD₂, hd₂, hlocal⟩ := corCharge_measure_localWeight F hexp P hP
   let K := max 10 K₀
   obtain ⟨C, r₀, hC, _, herase⟩ := herase ε₀ C₀ hε₀ le_rfl hC₀ K₀ K hK₀
@@ -465,7 +462,7 @@ theorem corShiftCharge_lintegral_le_of_inputs
   -- The erasure radius multiplier is fixed before choosing the mass exponent.
   let η := d / (2 * C)
   have hη : 0 < η := by dsimp [η]; positivity
-  obtain ⟨M, hM, hmass⟩ := h_corContactMass_le_exp F hexp hatom P hP μ hμ κ η hκ hη
+  obtain ⟨M, hM, hmass⟩ := h_corContactMass_le_exp κ η hκ hη
   obtain ⟨R, hR⟩ := eventually_atTop.mp (locTest_eventually_power_mul_exp_le
     (q := 1) zero_lt_one (show 0 < d / 4 by positivity) 4)
   let J := max (max r₀ r₁) ⌈max R R₂⌉₊

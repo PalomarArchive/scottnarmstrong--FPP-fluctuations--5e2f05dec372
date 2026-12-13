@@ -14,6 +14,7 @@ import FPPFluctuations.Lattice.Strip.Geometry
 import FPPFluctuations.Lattice.ThmD
 import CurvatureVariance.Infra.FPP.TimeConstantNorm
 import CurvatureVariance.Infra.FPP.Walks
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! A uniform random budget for terminal offers with a strict vertical gap. -/
 
@@ -44,7 +45,7 @@ private theorem crude_reference_walk {N : ℤ} (hN : 2 ≤ N) {p : Vertex 1}
 
 theorem crude_exists_radius (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ (N : ℤ), 2 ≤ N → ∀ p : Vertex 1, InStrip 0 N p →
@@ -62,7 +63,7 @@ theorem crude_exists_radius (F : Measure ℝ≥0) [IsProbabilityMeasure F]
             (walkCost ω γ : ℝ) ≤ C * (N + h + Y ω) ∧
               ∀ z ∈ γ.support, ‖point z - point p‖ ≤ C * (N + h + Y ω) := by
   classical
-  have hW := assumptionW_of_atom_lt_half F hexp hatom
+  have hW := (⟨hexp, hzero⟩ : AssumptionW 1 F)
   obtain ⟨l, B, hl, hB, hμb⟩ := PtNorm.exists_bounds μ
   let ε := min κ l / 2
   have hε : 0 < ε := by dsimp [ε]; positivity
@@ -154,7 +155,7 @@ theorem crude_exists_radius (F : Measure ℝ≥0) [IsProbabilityMeasure F]
 /-- Almost-sure attainment for terminal offers with a strict vertical Lipschitz gap. -/
 theorem ae_exists_termCost_eq_of_vertical_gap (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) :
     ∀ᵐ ω ∂P, ∀ (N : ℤ), 2 ≤ N → ∀ f : ℤ → ℝ,
@@ -162,7 +163,7 @@ theorem ae_exists_termCost_eq_of_vertical_gap (F : Measure ℝ≥0) [IsProbabili
       ∀ p : Vertex 1, InStrip 0 N p → ∃ j : ℤ, ∃ γ : (latticeGraph 1).Walk p (vtx N j),
         IsStripWalk 0 N γ ∧ γ.IsPath ∧
           termCost N ω f p = (((walkCost ω γ : ℝ) + f j : ℝ) : EReal) := by
-  obtain ⟨_, _, _, _, hY⟩ := crude_exists_radius F hexp hatom P hP μ hμ κ hκ
+  obtain ⟨_, _, _, _, hY⟩ := crude_exists_radius F hexp hzero P hP μ hμ κ hκ
   simp only [ae_all_iff]
   intro N hN
   have hall : ∀ᵐ ω ∂P, ∀ p : Vertex 1, InStrip 0 N p → ∀ f : ℤ → ℝ,
@@ -181,7 +182,7 @@ theorem ae_exists_termCost_eq_of_vertical_gap (F : Measure ℝ≥0) [IsProbabili
 routes from a fixed starting site, uniformly in the vertical terminal offer. -/
 theorem exists_crude_route_radius_of_vertical_gap (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ (N : ℤ), 2 ≤ N → ∀ p : Vertex 1, InStrip 0 N p →
@@ -195,7 +196,7 @@ theorem exists_crude_route_radius_of_vertical_gap (F : Measure ℝ≥0) [IsProba
             (((walkCost ω γ : ℝ) + f j : ℝ) : EReal) ≤ termCost N ω f p + (h : EReal) →
             (walkCost ω γ : ℝ) ≤ C * (N + h + Y ω) ∧
               ∀ z ∈ γ.support, ‖point z - point p‖ ≤ C * (N + h + Y ω) := by
-  obtain ⟨C, c, hC, hc, h⟩ := crude_exists_radius F hexp hatom P hP μ hμ κ hκ
+  obtain ⟨C, c, hC, hc, h⟩ := crude_exists_radius F hexp hzero P hP μ hμ κ hκ
   refine ⟨C, c, hC, hc, fun N hN p hp => ?_⟩
   obtain ⟨Y, hm, hy, ht, _, hae⟩ := h N hN p hp
   exact ⟨Y, hm, hy, ht, hae.mono fun _ hω f hf => (hω f hf).2⟩
@@ -203,7 +204,7 @@ theorem exists_crude_route_radius_of_vertical_gap (F : Measure ℝ≥0) [IsProba
 /-- Finiteness and a real-cost minimizing triple for one family. -/
 theorem ae_exists_famMin_eq_of_vertical_gap (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) :
     ∀ᵐ ω ∂P, ∀ (N : ℤ), 2 ≤ N → ∀ (I : Finset ℤ), I.Nonempty → ∀ (G f : ℤ → ℝ),
@@ -211,7 +212,7 @@ theorem ae_exists_famMin_eq_of_vertical_gap (F : Measure ℝ≥0) [IsProbability
       ∃ i ∈ I, ∃ j : ℤ, ∃ γ : (latticeGraph 1).Walk (vtx 0 i) (vtx N j),
         IsStripWalk 0 N γ ∧ γ.IsPath ∧
           famMin N ω I G f = ((G i + (walkCost ω γ : ℝ) + f j : ℝ) : EReal) := by
-  filter_upwards [ae_exists_termCost_eq_of_vertical_gap F hexp hatom P hP μ hμ κ hκ]
+  filter_upwards [ae_exists_termCost_eq_of_vertical_gap F hexp hzero P hP μ hμ κ hκ]
     with ω hω N hN I hI G f hf
   exact crude_exists_famMin_eq ω hI G f
     (fun i _ => hω N hN f hf (vtx 0 i) (crude_inStrip_vtx_left (by omega) i))

@@ -16,6 +16,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Large aperture deviations and boundedness of the record tail parameter
 (aperture.tex, lines 427–477). -/
@@ -122,7 +123,7 @@ private theorem apLarge_drift_eventually {μ : PtNorm 1} {c : ℕ → ApertureCh
 /-- Lower part of the contradiction with edge-disjoint first-hit pieces. -/
 theorem apertureRecord_lower_ratio_tendsto_zero (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
     (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1) (hr : 0 < r)
     (hG : ∀ v : ℝ, |v| ≤ r →
@@ -134,12 +135,12 @@ theorem apertureRecord_lower_ratio_tendsto_zero (F : Measure ℝ≥0) [IsProbabi
         (S.n j : ℝ) * slopeCost μ ((S.y j : ℝ) / S.n j) -
           (passageTime ω 0 (vtx (S.n j) (S.y j)) : ℝ)}).toReal / Real.exp (-S.x j))
       atTop (𝓝 0) := by
-  have hQ := apertureRecordQ_pos F hexp hatom P hP μ hμ t₀ S
+  have hQ := apertureRecordQ_pos F hexp hzero P hP μ hμ t₀ S
   let c := S.chart hQ
-  obtain ⟨_, _, hsizes⟩ := apertureRecord_sizes_of_bounds F hexp hatom P hP μ hμ t₀ ht₀
+  obtain ⟨_, _, hsizes⟩ := apertureRecord_sizes_of_bounds F hexp hzero P hP μ hμ t₀ ht₀
     d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨_, hQn, hslope, _, hwidth, hu, _⟩ := hsizes S hQ
-  obtain ⟨C, θ₀, hC, hθ₀, hext⟩ := exists_measure_aperture_extend_le F hexp hatom P hP μ hμ t₀ ht₀
+  obtain ⟨C, θ₀, hC, hθ₀, hext⟩ := exists_measure_aperture_extend_le F hexp hzero P hP μ hμ t₀ ht₀
     d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨M, hM, hbig⟩ := apLarge_lower_choose_cap C hC
   let A := apertureLowerTailFactor C
@@ -288,7 +289,7 @@ private theorem apLarge_third_le_half (t₀ t n z : ℝ) (hn : 0 ≤ n) (hz : 0 
 /-- Every record has bounded x, by passing to a diverging subsequence if necessary. -/
 theorem bddAbove_apertureRecord_x (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
     (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1) (hr : 0 < r)
     (hG : ∀ v : ℝ, |v| ≤ r →
@@ -317,13 +318,13 @@ theorem bddAbove_apertureRecord_x (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       one_le_x := fun j => S.one_le_x (φ j)
       fail := fun j => S.fail (φ j) }
   have hx : Tendsto R.x atTop atTop := tendsto_atTop_mono hφx tendsto_natCast_atTop_atTop
-  have hup := apertureRecord_upper_ratio_tendsto_zero F hexp hatom P hP μ hμ t₀ ht₀
+  have hup := apertureRecord_upper_ratio_tendsto_zero F hexp hzero P hP μ hμ t₀ ht₀
     d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG R hx (1 / 3) (by norm_num)
-  have hlo := apertureRecord_lower_ratio_tendsto_zero F hexp hatom P hP μ hμ t₀ ht₀
+  have hlo := apertureRecord_lower_ratio_tendsto_zero F hexp hzero P hP μ hμ t₀ ht₀
     d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG R hx (1 / 3) (by norm_num)
   obtain ⟨j, hUp, hLo⟩ := ((hup.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2))).and
     (hlo.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2)))).exists
-  obtain ⟨_, _, htrial⟩ := exists_apertureA_le F (assumptionW_of_atom_lt_half F hexp hatom)
+  obtain ⟨_, _, htrial⟩ := exists_apertureA_le F ⟨hexp, hzero⟩
   have hA := (isApertureAdmissible_apertureA P μ t₀ (R.n j) (R.one_le j)
     ⟨_, htrial P hP μ hμ t₀ (R.n j) (R.one_le j)⟩).1
   have hz : 0 ≤ R.z j := mul_nonneg (zero_le_one.trans hA) (zero_le_one.trans (R.one_le_x j))

@@ -8,6 +8,8 @@ import FPPFluctuations.Lattice.CorSavings.Rounding
 import FPPFluctuations.Lattice.CorSavings.Secants
 import FPPFluctuations.Lattice.CorSavings.Thinning
 import FPPFluctuations.Lattice.RegPredictable.Heavy
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
+import FPPFluctuations.Lattice.StrictCmp
 
 /-! Small secants of the free lower-deviation rate, from corridors.tex, lines 171–177 and 205–230. -/
 
@@ -30,7 +32,7 @@ theorem corRate_small_secants (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         let u := corRate P μ k z s
         let v := corRate P μ k z t
         0 ≤ u ∧ u ≤ v ∧ v < ⊤ ∧ v ≤ u + ((d * (t - s) : ℝ) : EReal) := by
-  obtain ⟨aMax, _, haMax, _, hproperties⟩ := corRate_properties F hexp hatom P hP μ hμ
+  obtain ⟨aMax, _, haMax, _, hproperties⟩ := corRate_properties F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) (exists_gap_of_atom_lt_half F hatom) P hP μ hμ
   obtain ⟨v, θ, C₀, N, hv, hθ, hC₀, _, hpaths⟩ :=
     corSavings_exists_ordinary_paths F hexp hatom P hP μ hμ
   obtain ⟨C, hC, hcover⟩ := exists_corPathCover C₀ hC₀

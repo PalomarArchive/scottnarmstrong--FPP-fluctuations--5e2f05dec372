@@ -4,6 +4,7 @@ public import FPPFluctuations.Lattice.ScTail.Defs
 public import CurvatureVariance.Statements.TimeConstant.IsTimeConstant
 public import CurvatureVariance.Statements.Weights.IsIIDWeights
 import FPPFluctuations.Lattice.ScClose
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-!
 # Lattice record bounds in both tail-parameter regimes
@@ -45,7 +46,7 @@ theorem sc_bounded_of_atom_lt_half_of_inputs
         P {ω | envelopeB μ ρ (A * x) n ((y : ℝ) / n) / 4 <
             |(passageTime ω 0 (vtx n y) : ℝ) - n * slopeCost μ ((y : ℝ) / n)|} ≤
           ENNReal.ofReal (Real.exp (-x)) := by
-  exact sc_bounded_of_scUpper F hexp hatom P hP μ hμ ρ hρ hρ'
+  exact sc_bounded_of_scUpper F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ ρ hρ hρ'
     (h_sc_upper_of_atom_lt_half F hexp hatom P hP μ hμ ρ hρ hρ') X₀ hX₀
 
 /-- Join the large and bounded record regimes at the large-regime cutoff. -/

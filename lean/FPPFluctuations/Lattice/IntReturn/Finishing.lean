@@ -40,7 +40,7 @@ theorem int_cheap_subseq_of_envelope_le
       envelopeB μ (1 / 10) 1 (n j) (t j) ≤ K * scaleR μ (n j) (t j)) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ h : ℚ, 0 < h ∧ ∃ η : ℝ, 0 < η ∧
       ∀ᶠ j in atTop, ENNReal.ofReal η ≤ P (intCheapEvent μ (n (φ j)) (t (φ j)) h η) := by
-  exact int_cheap_subseq_of_envelope_le_of_inputs
+  exact int_cheap_subseq_of_envelope_le_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
     @int_limit_supporting_slope @int_limit_epi_symmetries @int_zero_hits_indep
     @int_limit_low_cost_chains @int_fixed_zero_of_chains @int_limit_point_integrable
     @int_pin_of_atom_lt_half @int_return_pin_profile F hexp hatom P hP μ hμ K hK n t hn ht hcmp

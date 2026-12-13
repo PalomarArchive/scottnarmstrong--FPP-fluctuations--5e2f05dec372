@@ -4,6 +4,7 @@ public import FPPFluctuations.Lattice.RegPredictable.Variance
 public import Mathlib.Probability.Moments.Covariance
 import FPPFluctuations.Lattice.RegPredictable.Resampling
 import FPPFluctuations.Lattice.Classical.Passage
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! # The predictable variance test
 
@@ -103,7 +104,7 @@ private theorem reg_integral_heavy_edge_le (F : Measure ℝ≥0) [IsProbabilityM
 
 theorem reg_covariance_variance_test_ge_of_minWeight_lt (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (_hatom : F {minWeight F} < 1 / 2)
+    (_hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (_hμ : IsTimeConstant P μ) (v : ℝ≥0) (hv : minWeight F < v) :
     ∃ c : ℝ, 0 < c ∧ ∀ (η t : ℝ) (n b : ℕ) (i : ℤ),

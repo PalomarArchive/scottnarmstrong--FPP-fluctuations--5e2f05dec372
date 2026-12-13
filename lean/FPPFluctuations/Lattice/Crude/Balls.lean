@@ -9,6 +9,7 @@ import CurvatureVariance.Infra.Percolation.Lattice
 import CurvatureVariance.Statements.Inputs.MeasureExistsIsPathWalkCostLtLe
 import FPPFluctuations.Lattice.Strip.PassageTime
 import FPPFluctuations.Lattice.ThmD
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Bounded strip balls are finite by comparison with the ambient passage time. -/
 
@@ -24,11 +25,11 @@ open CurvatureVariance
 /-- Bounded strip balls are finite, simultaneously for every strip. -/
 theorem ae_finite_stripBall (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) :
     ∀ᵐ ω ∂P, ∀ (a b : ℤ) (x : Vertex 1) (r : ℝ≥0∞), r < ⊤ →
       {y | stripTime a b ω x y ≤ r}.Finite := by
-  have hW := assumptionW_of_atom_lt_half F hexp hatom
+  have hW := (⟨hexp, hzero⟩ : AssumptionW 1 F)
   obtain ⟨s, C, hs, hC, hK⟩ := measure_exists_isPath_walkCost_lt_le (m := 1) le_rfl F hW.2
   filter_upwards [Infra.Geodesics.ae_eventually_le_walkCost_of_kesten hC hK P hP] with ω hω
   intro a b x r hr

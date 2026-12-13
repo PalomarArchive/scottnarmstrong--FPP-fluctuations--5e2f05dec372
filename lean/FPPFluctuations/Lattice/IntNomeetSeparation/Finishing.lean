@@ -4,6 +4,7 @@ public import FPPFluctuations.Lattice.IntNomeetFrame
 public import FPPFluctuations.Lattice.IntNomeetSeparation.Prefixes
 import FPPFluctuations.Lattice.IntNomeetScale.Finishing
 import FPPFluctuations.Lattice.IntNomeetSeparation
+import FPPFluctuations.Lattice.ThmD
 
 /-! Unconditional exports for INT-NOMEET-SEPARATION. -/
 
@@ -36,7 +37,8 @@ theorem int_nomeet_ordered_prefixes_of_atom_lt_half
         (∀ (z : Vertex 1) (i : ℤ), i ∈ K.I₁ →
           K.A₁ ω z = ((stripTime 0 K.N ω (vtx 0 i) z : EReal) + ↑(K.G₁ i)) →
           K.A₁ ω z < K.A₂ ω c z → c₂ * w ≤ (j : ℝ) - i) := by
-  exact int_nomeet_ordered_prefixes_of_atom_lt_half_of_inputs
+  exact int_nomeet_ordered_prefixes_of_atom_lt_half_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @assumptionW_of_atom_lt_half
     @int_nomeet_scale_bounds_of_atom_lt_half @int_nomeet_ordered_offers_of_atom_lt_half F hexp hatom
     P hP μ hμ ξ h M a b d e u v hξ hh hM hab hbd hde huv
 
@@ -59,7 +61,8 @@ theorem int_nomeet_switch_of_atom_lt_half
         W ⊆ intNomeetLagWindow q δ ×ˢ (univ : Set (Config 1)) ∧
         ∃ H : Set (ℝ × Config 1), MeasurableSet H ∧ (volume.prod P) H ≤ ENNReal.ofReal ε ∧
           ∀ z ∈ W \ H, PowSwitch N (4 * m : ℝ) z.2 K.I₁ K.I₂ K.G₁ K.G₂ K.F z.1 := by
-  exact int_nomeet_switch_of_atom_lt_half_of_inputs @int_nomeet_scale_bounds_of_atom_lt_half
+  exact int_nomeet_switch_of_atom_lt_half_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @assumptionW_of_atom_lt_half @int_nomeet_scale_bounds_of_atom_lt_half
     @int_nomeet_ordered_offers_of_atom_lt_half F hexp hatom P hP μ hμ ξ h M a b d e u v hξ hh hM hab
     hbd hde huv
 

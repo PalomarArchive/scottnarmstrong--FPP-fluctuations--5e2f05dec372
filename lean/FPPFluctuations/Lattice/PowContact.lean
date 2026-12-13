@@ -9,6 +9,9 @@ import FPPFluctuations.Lattice.PowContact.Parameters
 import FPPFluctuations.Lattice.PowMajorant.Uniform
 import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 import Mathlib.Topology.Order.IntermediateValue
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
+import FPPFluctuations.Lattice.StrictCmp
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! The first contact estimate of power.tex, lines 151–199, from the parameterized
 corridor recurrence of corridors.tex, lines 459–521. -/
@@ -99,7 +102,11 @@ theorem pow_first_contact_of_atom_lt_half_of_inputs
     (h_corContactMass_le_recurrence_of_rate_witness :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F],
       (∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F) →
-      F {minWeight F} < 1 / 2 → ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P],
+      F {0} < ENNReal.ofReal (bondCriticalProb 1) →
+      (∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+        ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
+          ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) →
+      ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P],
       IsIIDWeights P F → ∀ (μ : PtNorm 1), IsTimeConstant P μ →
       ∀ (κ : ℝ), 0 < κ →
       ∃ aMax C c D M : ℝ, 0 < aMax ∧ 2 ≤ C ∧ 0 < c ∧ 1 ≤ D ∧ 1 ≤ M ∧
@@ -138,8 +145,8 @@ theorem pow_first_contact_of_atom_lt_half_of_inputs
           corContactMass P k N S T G H f h ≤
             ENNReal.ofReal (C * Real.exp (C * h / (Real.log (2 + h)) ^ (a))) := by
   obtain ⟨m₁, C, c, D, M, hm₁, hC, hc, hD, hM, hrec⟩ :=
-    h_corContactMass_le_recurrence_of_rate_witness F hexp hatom P hP μ hμ κ hκ
-  obtain ⟨m₀, q, hm₀, hq, hprops⟩ := corRate_properties F hexp hatom P hP μ hμ
+    h_corContactMass_le_recurrence_of_rate_witness F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) (exists_gap_of_atom_lt_half F hatom) P hP μ hμ κ hκ
+  obtain ⟨m₀, q, hm₀, hq, hprops⟩ := corRate_properties F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) (exists_gap_of_atom_lt_half F hatom) P hP μ hμ
   obtain ⟨A, d₀, hA, hd₀, hsec⟩ := corRate_small_secants F hexp hatom P hP μ hμ
   let a := 1 / (4 * (A + 2))
   have ha : 0 < a := by dsimp [a]; positivity
@@ -191,7 +198,7 @@ theorem pow_first_contact_of_atom_lt_half_of_inputs
   have hmono : Monotone J := corContactMass_mono P k N S T G H f
   have hpoly : ∃ E d : ℝ, 0 < E ∧ 0 < d ∧ ∀ x : ℝ, 1 ≤ x →
       J x ≤ ENNReal.ofReal (E * x ^ d) := by
-    obtain ⟨E, hE, hpre⟩ := corContactMass_le_poly F hexp hatom P hP μ hμ κ hκ
+    obtain ⟨E, hE, hpre⟩ := corContactMass_le_poly F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ hκ
       k N hk hN S T G H f hord hf
     refine ⟨8 * E, 3, by positivity, by norm_num, fun x hx => (hpre x hx).trans ?_⟩
     apply ENNReal.ofReal_le_ofReal

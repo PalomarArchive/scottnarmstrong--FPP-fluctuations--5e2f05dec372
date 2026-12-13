@@ -5,6 +5,7 @@ public import CurvatureVariance.Statements.TimeConstant.IsTimeConstant
 import FPPFluctuations.Lattice.CorCharge.Uniform
 import FPPFluctuations.Lattice.CorIncrement
 import FPPFluctuations.Lattice.Exploration.ChartCoupling
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! Second moment bounds for linear-tilt exit and entry increments. -/
 
@@ -31,7 +32,8 @@ theorem integral_sq_sub_corLinearExit_le (F : Measure ℝ≥0) [IsProbabilityMea
         (∫ ω, ((corLinearExit k N q i ω).toReal -
           (corLinearExit k N q j ω).toReal) ^ 2 ∂P) ≤ C * |(i : ℝ) - j| :=
   integral_sq_sub_corLinearExit_le_of_inputs
-    corShiftCharge_lintegral_le exists_cor_shift_donor_coupling F hexp hatom P hP μ hμ κ hκ
+    exists_cor_shift_donor_coupling F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom)
+    P hP μ hμ (corShiftCharge_lintegral_le F hexp hatom P hP μ hμ) κ hκ
 
 theorem integral_sq_sub_corLinearEntry_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
@@ -47,6 +49,7 @@ theorem integral_sq_sub_corLinearEntry_le (F : Measure ℝ≥0) [IsProbabilityMe
         (∫ ω, ((corLinearEntry k N q i ω).toReal -
           (corLinearEntry k N q j ω).toReal) ^ 2 ∂P) ≤ C * |(i : ℝ) - j| :=
   integral_sq_sub_corLinearEntry_le_of_inputs
-    corShiftCharge_lintegral_le exists_cor_shift_donor_coupling F hexp hatom P hP μ hμ κ hκ
+    exists_cor_shift_donor_coupling F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom)
+    P hP μ hμ (corShiftCharge_lintegral_le F hexp hatom P hP μ hμ) κ hκ
 
 end FPPLattice

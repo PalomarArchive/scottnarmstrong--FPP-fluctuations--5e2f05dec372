@@ -5,6 +5,8 @@ public import FPPFluctuations.Lattice.IntCoordinates
 import FPPFluctuations.Lattice.IntPinGain
 import FPPFluctuations.Lattice.IntPinSwitch.Finishing
 import FPPFluctuations.Lattice.PowMove.Finishing
+import FPPFluctuations.Lattice.ScRegular.Finishing
+import FPPFluctuations.Lattice.ThmD
 
 /-! The intrinsic clipped pin gain from the switch and movement estimates. -/
 
@@ -46,7 +48,9 @@ theorem int_pin_clipped_gain
         -(r * W / 2) ≤ (i : ℝ) → (i : ℝ) ≤ -(r * W / 4) →
         (∫ ω, intLagCost (H j) (Fpin (i - (m : ℤ)) (a - (m : ℤ)) ω) (Fpin 0 a ω) ∂P) +
           bGain ≤ ∫ ω, intLagCost (H j) (Fpin i a ω) (Fpin 0 a ω) ∂P := by
-  exact int_pin_clipped_gain_of_inputs @int_pin_switch_lag_mass @pow_move_save_of_atom_lt_half
+  exact int_pin_clipped_gain_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @strictConvex_timeConstant_of_atom_lt_half @secondDiff_le_rpow_of_atom_lt_half
+    @slopeCost_deriv_holder_of_atom_lt_half @int_pin_switch_lag_mass @pow_move_save_of_atom_lt_half
     F hexp hatom P hP μ hμ
 
 end FPPLattice

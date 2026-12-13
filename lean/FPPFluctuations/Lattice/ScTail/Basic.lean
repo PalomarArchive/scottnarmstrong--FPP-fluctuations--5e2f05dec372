@@ -8,6 +8,7 @@ import FPPFluctuations.Lattice.Curv
 import FPPFluctuations.Lattice.ScScale.Envelope
 import FPPFluctuations.Lattice.ThmD
 import CurvatureVariance.Infra.FPP.Lattice
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-!
 # An initial admissible tail parameter
@@ -115,12 +116,12 @@ private theorem scTail_basic_threshold {s r x A D : ℝ}
 /-- The trial holds with the classical upper bound on the amplitude (`scales.tex`, line 201). -/
 theorem exists_scTailAt_of_atom_lt_half (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (ρ : ℝ) (hρ : 0 < ρ)
     (hρ' : ρ < 1 / 2) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ s : ℕ, 1 ≤ s →
       ScTailAt P μ ρ s (C * (s : ℝ) ^ ((1 : ℝ) / 4 - ρ / 2) * Real.sqrt (Real.log (2 + s))) := by
-  have hW := assumptionW_of_atom_lt_half F hexp hatom
+  have hW := (⟨hexp, hzero⟩ : AssumptionW 1 F)
   obtain ⟨A, hA, hconc⟩ := measure_abs_passageTime_sub_integral_gt_le F hW
   obtain ⟨D, hD, hmean⟩ := integral_passageTime_sub_timeConstant_bounds F hW
   obtain ⟨c, _, hc, _, hB⟩ := envelopeB_bounds μ hρ hρ'.le

@@ -66,10 +66,11 @@ private theorem int_return_duration_one (n : ℕ) : intDuration 1 n = n := by
 
 /-- A cheap return subsequence from the conditional intrinsic limit and pinning inputs. -/
 theorem int_cheap_subseq_of_envelope_le_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
     (h_int_limit_supporting_slope :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F)
         (μ : PtNorm 1)
@@ -108,7 +109,7 @@ theorem int_cheap_subseq_of_envelope_le_of_inputs
     (h_int_zero_hits_indep :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F)
         (μ : PtNorm 1)
@@ -136,7 +137,7 @@ theorem int_cheap_subseq_of_envelope_le_of_inputs
     (h_int_limit_low_cost_chains :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F)
         (μ : PtNorm 1)
@@ -181,7 +182,7 @@ theorem int_cheap_subseq_of_envelope_le_of_inputs
     (h_int_limit_point_integrable :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F)
         (μ : PtNorm 1)
@@ -209,7 +210,7 @@ theorem int_cheap_subseq_of_envelope_le_of_inputs
     (h_int_pin_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F)
         (μ : PtNorm 1)
@@ -234,7 +235,7 @@ theorem int_cheap_subseq_of_envelope_le_of_inputs
     (h_int_return_pin_profile :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-        (_hatom : F {minWeight F} < 1 / 2)
+        (_hatom : Adm F)
         (P : Measure (Config 1)) [IsProbabilityMeasure P]
         (_hP : IsIIDWeights P F)
         (μ : PtNorm 1)
@@ -275,7 +276,7 @@ theorem int_cheap_subseq_of_envelope_le_of_inputs
            P {ω | Fpin i a ω ∈ Icc ((-(C₂ * r * q) : ℝ) : EReal) ((C₂ * r * q : ℝ) : EReal)})
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (K : ℝ) (hK : 1 ≤ K)
     (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop) (ht : ∀ j, |t j| ≤ 1)

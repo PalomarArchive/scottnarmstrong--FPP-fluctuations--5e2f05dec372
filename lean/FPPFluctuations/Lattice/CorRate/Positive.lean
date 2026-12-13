@@ -103,14 +103,16 @@ private theorem corRate_radius_le_l1Norm {k : ℤ} (hk : |k| ≤ 1) (z : Vertex 
       exact add_le_add le_rfl (mul_le_of_le_one_left (abs_nonneg _) hk')
 
 theorem corRate_exists_positive_budget (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1))
+    (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+      ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1))
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ aMax : ℝ, 0 < aMax ∧ ∃ q : ℝ≥0∞, 0 < q ∧
       ∀ (k : ℤ), |k| ≤ 1 → ∀ (z : Vertex 1) (a : ℝ), a < aMax → ∀ n : ℕ,
         q ^ (3 * corRadius k z * n) ≤
           P (corFreeEvent 0 (n • z) ((n : ℝ) * (μ.1 (point z) - a * corRadius k z))) := by
   let : IsProbabilityMeasure P := IsIIDWeights.isProbabilityMeasure hP
-  obtain ⟨δ, hδ, hgap⟩ := exists_gap_of_atom_lt_half F hatom
+  obtain ⟨δ, hδ, hgap⟩ := hgap
   let b : ℝ≥0 := minWeight F + ⟨δ / 2, by positivity⟩
   have hb : (b : ℝ) = minWeight F + δ / 2 := rfl
   have hb' : minWeight F < b := by

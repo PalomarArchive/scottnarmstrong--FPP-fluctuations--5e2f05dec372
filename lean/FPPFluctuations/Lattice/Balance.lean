@@ -366,7 +366,7 @@ theorem exists_aperturePenalty_limit_convex (F : Measure ℝ≥0) [IsProbability
     exact aperture_balance_penalized_monge (c j) μ hj hg.le hM lam ω hω _ hrep)
   have hgeo := ae_exists_isStripWalk_isPath_walkCost_eq_stripTime F
     (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP
-  obtain ⟨_, _, hsize⟩ := apertureRecord_sizes_of_bounds F hexp hatom P hP μ hμ t₀ ht₀
+  obtain ⟨_, _, hsize⟩ := apertureRecord_sizes_of_bounds F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ t₀ ht₀
     d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   obtain ⟨_, _, _, _, hwlim, _, _, _, _⟩ := hsize S hQ
   have hval (z : Plane) : ∃ x : ℝ, ∀ᵐ f ∂ν, f z = x := by

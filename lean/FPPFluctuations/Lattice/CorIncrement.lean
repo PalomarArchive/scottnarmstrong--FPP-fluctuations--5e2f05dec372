@@ -12,6 +12,7 @@ import FPPFluctuations.Lattice.CorMove
 import CurvatureVariance.Infra.FPP.Model
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Second moments of linear-tilt corridor increments, from the lag-integrated shift charge
 (corridors.tex, lines 548–556), and the reflected version (power.tex, lines 201–207). -/
@@ -150,7 +151,7 @@ private theorem corIncrement_measurable_charge (k N : ℤ) (S T : Finset ℤ)
 
 private theorem corIncrement_ae_min (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (k N : ℤ) (hk : |k| ≤ 1) (hN : 2 ≤ N)
     (q : ℝ) (hq : |q| ≤ corVertical μ k - κ)
@@ -163,7 +164,7 @@ private theorem corIncrement_ae_min (F : Measure ℝ≥0) [IsProbabilityMeasure 
   have hf : ∀ x y : ℤ, |-(q * (x : ℝ)) - -(q * (y : ℝ))| ≤
       (corVertical μ k - κ) * |(x : ℝ) - y| := by
     simpa only [Int.cast_zero, sub_zero] using corIncrement_tilt_lipschitz hq 0
-  filter_upwards [hfinite, ae_corContact_exits F hexp hatom P hP μ hμ κ hκ k N hk hN _ hf]
+  filter_upwards [hfinite, ae_corContact_exits F hexp hzero P hP μ hμ κ hκ k N hk hN _ hf]
     with ω hω hex i j c
   rw [corIncrement_best_singletons k N i j (by omega) q c ω (fun x hx => by
     obtain ⟨_, _, _, _, he⟩ := hex x hx
@@ -175,19 +176,9 @@ private theorem corIncrement_ae_min (F : Measure ℝ≥0) [IsProbabilityMeasure 
 
 /-- The exit increment grows at most linearly in the distance between two starts. -/
 theorem integral_sq_sub_corLinearExit_le_of_inputs
-    (h_corShiftCharge_lintegral_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
-      (κ : ℝ) (_hκ : 0 < κ),
-      ∃ C : ℝ, 0 < C ∧ ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
-        ∀ (S T : Finset ℤ) (G H f : ℤ → ℝ),
-          corOrderedOffers S T G H (corVertical μ k - κ) →
-          (∀ x y : ℤ, |f x - f y| ≤ (corVertical μ k - κ) * |(x : ℝ) - y|) →
-          (∫⁻ c : ℝ, ∫⁻ ω, corShiftCharge k N S T G H f c ω ∂P) ≤ ENNReal.ofReal C)
     (h_exists_cor_shift_donor_coupling : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (k N σ : ℤ) (_hk : |k| ≤ 1) (_hN : 2 ≤ N) (_hσ : |σ| = 1)
       (S T : Finset ℤ) (G H : ℤ → ℝ) (c : ℝ),
       ∃ Q : Measure (Config 1 × Config 1),
@@ -200,8 +191,14 @@ theorem integral_sq_sub_corLinearExit_le_of_inputs
             dst e' = dst e ∧ ω.2 (dst e) = ω.1 e')
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (h_corShiftCharge_lintegral_le : ∀ (κ : ℝ) (_hκ : 0 < κ),
+      ∃ C : ℝ, 0 < C ∧ ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
+        ∀ (S T : Finset ℤ) (G H f : ℤ → ℝ),
+          corOrderedOffers S T G H (corVertical μ k - κ) →
+          (∀ x y : ℤ, |f x - f y| ≤ (corVertical μ k - κ) * |(x : ℝ) - y|) →
+          (∫⁻ c : ℝ, ∫⁻ ω, corShiftCharge k N S T G H f c ω ∂P) ≤ ENNReal.ofReal C)
     (κ : ℝ) (hκ : 0 < κ) :
     ∃ C : ℝ, 0 < C ∧ ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
       ∀ q : ℝ, |q| ≤ corVertical μ k - κ → ∀ i j : ℤ,
@@ -211,12 +208,12 @@ theorem integral_sq_sub_corLinearExit_le_of_inputs
           (corLinearExit k N q j ω).toReal) ^ 2) P ∧
         (∫ ω, ((corLinearExit k N q i ω).toReal -
           (corLinearExit k N q j ω).toReal) ^ 2 ∂P) ≤ C * |(i : ℝ) - j| := by
-  obtain ⟨C, hC, hcharge⟩ := h_corShiftCharge_lintegral_le F hexp hatom P hP μ hμ κ hκ
+  obtain ⟨C, hC, hcharge⟩ := h_corShiftCharge_lintegral_le κ hκ
   refine ⟨2 * C, by positivity, ?_⟩
   intro k N hk hN q hq
   let Z (i : ℤ) (ω : Config 1) := (corLinearExit k N q i ω).toReal
   have hZ (i : ℤ) : Measurable (Z i) := (measurable_corIncrement_exit k N q i).ereal_toReal
-  have hmoment (i : ℤ) := ae_corExit_eq_min_and_integrable_pow F hexp hatom P hP μ hμ κ hκ
+  have hmoment (i : ℤ) := ae_corExit_eq_min_and_integrable_pow F hexp hzero P hP μ hμ κ hκ
     k N hk hN _ (corIncrement_tilt_lipschitz hq i) (corVtx k 0 i)
     (cor_contact_inStrip_left (by omega) i)
   have hfinite : ∀ᵐ ω ∂P, ∀ i, ∃ u : ℝ, corLinearExit k N q i ω = (u : EReal) :=
@@ -239,7 +236,7 @@ theorem integral_sq_sub_corLinearExit_le_of_inputs
   let f (t : ℤ) := -(q * (t : ℝ))
   have hf : ∀ x y : ℤ, |f x - f y| ≤ (corVertical μ k - κ) * |(x : ℝ) - y| := by
     simpa only [f, Int.cast_zero, sub_zero] using corIncrement_tilt_lipschitz hq 0
-  have hbest := corIncrement_ae_min F hexp hatom P hP μ hμ κ hκ k N hk hN q hq hfinite
+  have hbest := corIncrement_ae_min F hexp hzero P hP μ hμ κ hκ k N hk hN q hq hfinite
   let D (i j : ℤ) := ∫ ω, (Z i ω - Z j ω) ^ 2 ∂P
   have hstep (i j : ℤ) (hij : i < j) : D i j ≤ D (i + 1) j + 2 * C := by
     let S : Finset ℤ := {i}
@@ -251,9 +248,9 @@ theorem integral_sq_sub_corLinearExit_le_of_inputs
       (hstationary i) C hC.le (hcharge k N hk hN S T G G f hST hf) ?_
     have hσ : |(1 : ℤ)| = 1 := abs_one
     have hmove := exists_coupling_corBest_le_add_corShiftCharge_of_shift_coupling
-      F hexp hatom P hP μ hμ κ hκ k N 1 hk hN hσ S T G G f hST hf
-      (h_exists_cor_shift_donor_coupling F hexp hatom P hP k N 1 hk hN hσ S T G G)
-    have hroute := ae_corBest_eq_route_min F hexp hatom P hP μ hμ κ hκ
+      F hexp hzero P hP μ hμ κ hκ k N 1 hk hN hσ S T G G f hST hf
+      (h_exists_cor_shift_donor_coupling F hexp hzero P hP k N 1 hk hN hσ S T G G)
+    have hroute := ae_corBest_eq_route_min F hexp hzero P hP μ hμ κ hκ
       k N hk hN S T (Or.inl (Finset.singleton_nonempty i)) G G f hf
     filter_upwards [hmove] with c hc
     obtain ⟨Q, hfst, hsnd, hc⟩ := hc
@@ -305,19 +302,9 @@ theorem integral_sq_sub_corLinearExit_le_of_inputs
 
 /-- The entry increment follows by reflecting both faces and reversing each walk. -/
 theorem integral_sq_sub_corLinearEntry_le_of_inputs
-    (h_corShiftCharge_lintegral_le : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
-      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
-      (_hP : IsIIDWeights P F) (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
-      (κ : ℝ) (_hκ : 0 < κ),
-      ∃ C : ℝ, 0 < C ∧ ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
-        ∀ (S T : Finset ℤ) (G H f : ℤ → ℝ),
-          corOrderedOffers S T G H (corVertical μ k - κ) →
-          (∀ x y : ℤ, |f x - f y| ≤ (corVertical μ k - κ) * |(x : ℝ) - y|) →
-          (∫⁻ c : ℝ, ∫⁻ ω, corShiftCharge k N S T G H f c ω ∂P) ≤ ENNReal.ofReal C)
     (h_exists_cor_shift_donor_coupling : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+      (_hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
       (_hP : IsIIDWeights P F) (k N σ : ℤ) (_hk : |k| ≤ 1) (_hN : 2 ≤ N) (_hσ : |σ| = 1)
       (S T : Finset ℤ) (G H : ℤ → ℝ) (c : ℝ),
       ∃ Q : Measure (Config 1 × Config 1),
@@ -330,8 +317,14 @@ theorem integral_sq_sub_corLinearEntry_le_of_inputs
             dst e' = dst e ∧ ω.2 (dst e) = ω.1 e')
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
+    (h_corShiftCharge_lintegral_le : ∀ (κ : ℝ) (_hκ : 0 < κ),
+      ∃ C : ℝ, 0 < C ∧ ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
+        ∀ (S T : Finset ℤ) (G H f : ℤ → ℝ),
+          corOrderedOffers S T G H (corVertical μ k - κ) →
+          (∀ x y : ℤ, |f x - f y| ≤ (corVertical μ k - κ) * |(x : ℝ) - y|) →
+          (∫⁻ c : ℝ, ∫⁻ ω, corShiftCharge k N S T G H f c ω ∂P) ≤ ENNReal.ofReal C)
     (κ : ℝ) (hκ : 0 < κ) :
     ∃ C : ℝ, 0 < C ∧ ∀ (k N : ℤ), |k| ≤ 1 → 2 ≤ N →
       ∀ q : ℝ, |q| ≤ corVertical μ k - κ → ∀ i j : ℤ,
@@ -342,7 +335,8 @@ theorem integral_sq_sub_corLinearEntry_le_of_inputs
         (∫ ω, ((corLinearEntry k N q i ω).toReal -
           (corLinearEntry k N q j ω).toReal) ^ 2 ∂P) ≤ C * |(i : ℝ) - j| := by
   obtain ⟨C, hC, hbound⟩ := integral_sq_sub_corLinearExit_le_of_inputs
-    h_corShiftCharge_lintegral_le h_exists_cor_shift_donor_coupling F hexp hatom P hP μ hμ κ hκ
+    h_exists_cor_shift_donor_coupling F hexp hzero P hP μ hμ
+      h_corShiftCharge_lintegral_le κ hκ
   refine ⟨C, hC, ?_⟩
   intro k N hk hN q hq i j
   obtain ⟨R, hR, hEq⟩ := exists_measurePreserving_corLinearEntry_eq_corLinearExit hP k N

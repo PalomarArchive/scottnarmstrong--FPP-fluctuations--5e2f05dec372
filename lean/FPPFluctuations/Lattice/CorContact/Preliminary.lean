@@ -9,6 +9,7 @@ import FPPFluctuations.Lattice.CorChart.Rectangle
 import FPPFluctuations.Lattice.Crude.ContactIntegral
 import FPPFluctuations.Lattice.Crude.ContactMass
 import FPPFluctuations.Lattice.ThmD
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Cubic preliminary growth of the contact mass at fixed width and finite starts. -/
 
@@ -46,7 +47,7 @@ private theorem cor_contact_volume_le {k N : ℤ} {S T : Finset ℤ} {G H f : �
 
 theorem corContactMass_le_poly (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (k N : ℤ) (hk : |k| ≤ 1) (hN : 2 ≤ N)
     (S T : Finset ℤ) (G H f : ℤ → ℝ)
@@ -60,14 +61,14 @@ theorem corContactMass_le_poly (F : Measure ℝ≥0) [IsProbabilityMeasure F]
   · subst k
     let K : StripCompetition := ⟨N, S, T, G, H, f⟩
     obtain ⟨C, hC, hbound⟩ := exists_contactMass_le_cubic_of_vertical_gap
-      F hexp hatom P hP μ hμ κ hκ N hN (S.card + T.card)
+      F hexp hzero P hP μ hμ κ hκ N hN (S.card + T.card)
     refine ⟨C, hC, fun h hh => ?_⟩
-    have hm := corContactMass_zero_chart_eq F hexp hatom P hP μ hμ κ hκ K hN hS hT hf
+    have hm := corContactMass_zero_chart_eq F hexp hzero P hP μ hμ κ hκ K hN hS hT hf
       h (zero_le_one.trans hh)
     change corContactMass P 0 N S T G H f h = K.contactMass P h at hm
     rw [hm]
     exact hbound K rfl hS hT le_rfl (cor_contact_zero_vertical μ ▸ hf) h hh
-  obtain ⟨R, _, hR, _, hrad⟩ := cor_contact_exists_radius F hexp hatom P hP μ hμ κ hκ k hk
+  obtain ⟨R, _, hR, _, hrad⟩ := cor_contact_exists_radius F hexp hzero P hP μ hμ κ hκ k hk
   have hN₀ : 0 ≤ N := by omega
   have hNR : 0 ≤ (N : ℝ) := by exact_mod_cast hN₀
   let L := 2 * R * ((N : ℝ) + 4) + 3
@@ -82,8 +83,8 @@ theorem corContactMass_le_poly (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     fun i : ℤ => hrad N hN (corVtx k 0 i) (cor_contact_inStrip_left hN₀ i)
   have hAll := ae_all_iff.mpr hYae
   have hg := ae_cor_cost_ball_finite_and_timeIn_attained F
-    (assumptionW_of_atom_lt_half F hexp hatom).2 P hP
-  have ht := ae_corContact_exits F hexp hatom P hP μ hμ κ hκ k N hk hN f hf
+    hzero P hP
+  have ht := ae_corContact_exits F hexp hzero P hP μ hμ κ hκ k N hk hN f hf
   have hlags : ∀ᵐ ω ∂P, (∑' p : Vertex 1, volume {c : ℝ | corContact k N S T G H f h c ω p}) ≤
       ∑ i ∈ S, ENNReal.ofReal A * ENNReal.ofReal (Y i ω ^ 2) := by
     filter_upwards [hAll, hg, ht] with ω hrω hgω htω

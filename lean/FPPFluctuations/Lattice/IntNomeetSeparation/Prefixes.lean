@@ -1,6 +1,7 @@
 module
 
 public import FPPFluctuations.Lattice.IntNomeetFrame
+public import CurvatureVariance.Statements.Weights.AssumptionW
 import FPPFluctuations.Lattice.Contact.Bounds
 import FPPFluctuations.Lattice.ScTrim.Tail
 import FPPFluctuations.Lattice.Strip.PassageTime
@@ -167,10 +168,14 @@ private theorem int_nomeet_separation_eventually_log_error {B c L : ℝ}
 
 /-- The second entrance wins at its own start, and every strict first prefix starts below it. -/
 theorem int_nomeet_ordered_prefixes_of_atom_lt_half_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F)
     (h_int_nomeet_scale_bounds_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2)
+      (_hatom : Adm F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∃ c C ξ : ℝ, 0 < c ∧ 0 < C ∧ 0 < ξ ∧ ξ ≤ 1 / 6 ∧
@@ -180,7 +185,7 @@ theorem int_nomeet_ordered_prefixes_of_atom_lt_half_of_inputs
     (h_int_nomeet_ordered_offers_of_atom_lt_half :
       ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2)
+      (_hatom : Adm F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∃ κ : ℝ, 0 < κ ∧ ∀ η : ℝ, 0 < η →
@@ -196,7 +201,7 @@ theorem int_nomeet_ordered_prefixes_of_atom_lt_half_of_inputs
           PowOrderedOffers μ κ K.I₁ K.I₂ K.G₁ K.G₂ K.F)
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ β : ℝ, 0 < β ∧ Integrable (fun x : ℝ≥0 => Real.exp (β * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (ξ h M a b d e u v : ℝ) (hξ : 0 < ξ) (hh : 0 < h) (hM : 10 ≤ M)
@@ -220,7 +225,7 @@ theorem int_nomeet_ordered_prefixes_of_atom_lt_half_of_inputs
   obtain ⟨κ, hκ, hoffers⟩ :=
     h_int_nomeet_ordered_offers_of_atom_lt_half F hexp hatom P hP μ hμ
   obtain ⟨B, hB, hface⟩ := int_nomeet_separation_face_bound F
-    (assumptionW_of_atom_lt_half F hexp hatom) P hP μ hμ κ hκ
+    (h_assumptionW F hexp hatom) P hP μ hμ κ hκ
   let g := d - b
   let L := M * g / 8
   let D := min 1 (M * g / 48)

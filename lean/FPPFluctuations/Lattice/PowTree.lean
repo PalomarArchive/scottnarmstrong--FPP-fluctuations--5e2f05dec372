@@ -12,6 +12,7 @@ import FPPFluctuations.Lattice.RegDouble.Chart
 import FPPFluctuations.Lattice.Strip.PassageTime
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.MeasureTheory.Measure.Real
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! The binary-tree estimate and the uniform pinned-cost envelope of
 `power.tex`, lines 486–536. -/
@@ -69,7 +70,7 @@ theorem pow_pin_sup_of_atom_lt_half_of_inputs
   obtain ⟨A, hA, N₁, hN₁, hupper⟩ := pow_binary_tree_of_atom_lt_half_of_inputs
     h_measure_abs_passageTime_sub_gt_le_envelopeB_of_atom_lt_half h_isC1HolderOnCircle_of_atom_lt_half
     F hexp hatom P hP μ hμ
-  obtain ⟨D, hD, N₂, _hN₂, hfinish⟩ := powTree_pin_finish F hexp hatom P hP μ hμ κ hκ
+  obtain ⟨D, hD, N₂, _hN₂, hfinish⟩ := powTree_pin_finish F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ κ hκ
   obtain ⟨N₃, _hN₃, hfar⟩ := powTree_exists_far_bad_event F hexp hatom P hP μ hμ
   obtain ⟨c, hc, hlow⟩ := powTree_error_scale_ge μ
   refine ⟨3 * A + D / c, by positivity, ?_⟩
@@ -92,7 +93,7 @@ theorem pow_pin_sup_of_atom_lt_half_of_inputs
   have hw₀ : 0 ≤ w := by linarith only [hw₃]
   have hlam₀ : 0 ≤ lam := (Real.rpow_nonneg (Real.log_nonneg hn₁') _).trans hlam
   obtain ⟨U, hU, hU₀, hUmean, hUnear⟩ :=
-    powTree_abs_near_from_upper F hexp hatom P hP μ hμ n hn₂' t w hw₃ k (hdiff t) _
+    powTree_abs_near_from_upper F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ n hn₂' t w hw₃ k (hdiff t) _
       (hupper n hn₁ t w ht (by linarith only [hw₃]) hwn)
   obtain ⟨B₁, hB₁, hB₁p, hB₁le⟩ := hfar n hn₃ t ht (hdiff t) k
   obtain ⟨B₂, hB₂, hB₂p, hB₂le⟩ :=

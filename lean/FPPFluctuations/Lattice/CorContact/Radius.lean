@@ -13,6 +13,7 @@ import FPPFluctuations.Lattice.Classical.Paths
 import FPPFluctuations.Lattice.ThmD
 import CurvatureVariance.Infra.FPP.TimeConstantNorm
 import CurvatureVariance.Infra.FPP.Walks
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! An exponential radius for signed terminal offers and its power moments. -/
 
@@ -52,7 +53,7 @@ private theorem cor_contact_reference_walk {k N : ℤ} (hk : |k| ≤ 1) (hN : 2 
 
 theorem cor_contact_exists_radius (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (k : ℤ) (hk : |k| ≤ 1) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ ∀ (N : ℤ), 2 ≤ N → ∀ p : Vertex 1, corInStrip k 0 N p →
@@ -70,7 +71,7 @@ theorem cor_contact_exists_radius (F : Measure ℝ≥0) [IsProbabilityMeasure F]
             (walkCost ω γ : ℝ) ≤ C * (N + h + Y ω) ∧
               ∀ z ∈ γ.support, ‖point z - point p‖ ≤ C * (N + h + Y ω) := by
   classical
-  have hW := assumptionW_of_atom_lt_half F hexp hatom
+  have hW := (⟨hexp, hzero⟩ : AssumptionW 1 F)
   obtain ⟨l, B, hl, hB, hμb⟩ := PtNorm.exists_bounds μ
   let ε := min κ l / 3
   have hε : 0 < ε := by dsimp [ε]; positivity
@@ -165,7 +166,7 @@ theorem cor_contact_exists_radius (F : Measure ℝ≥0) [IsProbabilityMeasure F]
 
 theorem ae_corExit_eq_min_and_integrable_pow (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) (k N : ℤ) (hk : |k| ≤ 1) (hN : 2 ≤ N)
     (f : ℤ → ℝ) (hf : ∀ x y : ℤ, |f x - f y| ≤ (corVertical μ k - κ) * |(x : ℝ) - y|)
@@ -174,7 +175,7 @@ theorem ae_corExit_eq_min_and_integrable_pow (F : Measure ℝ≥0) [IsProbabilit
       corWalkIn (corStripEdges k 0 N) γ ∧
       corExit k N f ω p = (((walkCost ω γ : ℝ) + f j : ℝ) : EReal)) ∧
     ∀ m : ℕ, Integrable (fun ω => |(corExit k N f ω p).toReal| ^ m) P := by
-  obtain ⟨C, a, hC, ha, hr⟩ := cor_contact_exists_radius F hexp hatom P hP μ hμ κ hκ k hk
+  obtain ⟨C, a, hC, ha, hr⟩ := cor_contact_exists_radius F hexp hzero P hP μ hμ κ hκ k hk
   obtain ⟨Y, hYm, hYone, htail, _, hYae⟩ := hr N hN p hp
   refine ⟨hYae.mono (fun ω hω => (hω f hf).1), fun m => ?_⟩
   let X (ω : Config 1) := |f (p.2 0)| + C * ((N : ℝ) + Y ω)

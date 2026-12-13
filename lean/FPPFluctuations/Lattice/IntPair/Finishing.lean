@@ -28,7 +28,8 @@ theorem int_pair_tail
             Real.sqrt (|(j - t * m) / w|)) <
           |(passageTime ω (vtx a i) (vtx (a + m) (i + j)) : ℝ) -
             m * slopeCost μ ((j : ℝ) / m)|} ≤ ENNReal.ofReal (Real.exp (-v)) := by
-  exact int_pair_tail_of_inputs @measure_abs_passageTime_sub_gt_le_envelopeB_of_atom_lt_half F _hexp
+  exact int_pair_tail_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @measure_abs_passageTime_sub_gt_le_envelopeB_of_atom_lt_half F _hexp
     _hatom P _hP μ _hμ
 
 end FPPLattice

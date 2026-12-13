@@ -2,6 +2,7 @@ module
 
 public import FPPFluctuations.Lattice.Drop.Density
 import FPPFluctuations.Lattice.Drop.GainFin
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! The integrated regular-contact density estimate using the aperture drop gain. -/
 
@@ -17,7 +18,7 @@ and the exceptional likelihood term. No uniform assertion is made for irregular 
 theorem exists_lintegral_regular_contacts_le_of_bounds
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
     (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1) (hr : 0 < r)
     (hG : ∀ v : ℝ, |v| ≤ r →
@@ -38,7 +39,7 @@ theorem exists_lintegral_regular_contacts_le_of_bounds
             (ENNReal.ofReal (l ^ 3) + K.contactMass P (A * l)) := by
   exact exists_lintegral_regular_contacts_le_of_bounds_of_inputs
     exists_apertureDrop_gain_of_bounds
-    F hexp hatom P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
+    F hexp hzero P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
     α hα v hv θ aS C c₁ Cs hθ haS haS₁ haSδ hC hc₁ hCs
 
 end FPPLattice

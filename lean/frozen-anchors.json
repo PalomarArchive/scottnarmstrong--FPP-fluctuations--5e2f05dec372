@@ -878,6 +878,343 @@
     "frozen_paths": [],
     "audit_paths": []
    }
+  },
+  {
+   "id": "def_planar_orientedOpenStep_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-24",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:25809666e4ecd82503370d23c3647f77abba34bf46365f1dd12e6b0ef9e2ee26",
+    "range": "planar.tex:115-116"
+   },
+   "contract": {
+    "id": "fpp.planar.def.orientedOpenStep",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Curvature/Defs/OrientedOpenStep.lean",
+   "export": "FPPCurvature.orientedOpenStep",
+   "split_policy": {
+    "source_group": "fpp.planar.def.orientedOpenStep",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-24"
+   },
+   "abi_sha256": "42f00740ad38f65bf24faec2fc302eb3916c5ac8629f7c6344b14683b54ae177",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "1dd138e27ddfd384ba266437cd2bbfd15961ff394b035e960b438c36a62f9315"
+  },
+  {
+   "id": "def_planar_orientedPercolationProb_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-24",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:25809666e4ecd82503370d23c3647f77abba34bf46365f1dd12e6b0ef9e2ee26",
+    "range": "planar.tex:115-116"
+   },
+   "contract": {
+    "id": "fpp.planar.def.orientedPercolationProb",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Curvature/Defs/OrientedPercolationProb.lean",
+   "export": "FPPCurvature.orientedPercolationProb",
+   "split_policy": {
+    "source_group": "fpp.planar.def.orientedPercolationProb",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-24"
+   },
+   "abi_sha256": "7ee589ef7f228ccf23b6d873ad2cd1253ee4526ac2da0fe8f36d0fa57f62c1ad",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Curvature/Defs/OrientedOpenStep.lean",
+     "sha256": "1dd138e27ddfd384ba266437cd2bbfd15961ff394b035e960b438c36a62f9315"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "904d2ddaa45a8c9697d0afe5a2df34f7c054001a9ce4a12c5678eb28b79c1d9b"
+  },
+  {
+   "id": "def_planar_orientedCriticalProb_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-24",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:25809666e4ecd82503370d23c3647f77abba34bf46365f1dd12e6b0ef9e2ee26",
+    "range": "planar.tex:115-116"
+   },
+   "contract": {
+    "id": "fpp.planar.def.orientedCriticalProb",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Curvature/Defs/OrientedCriticalProb.lean",
+   "export": "FPPCurvature.orientedCriticalProb",
+   "split_policy": {
+    "source_group": "fpp.planar.def.orientedCriticalProb",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-24"
+   },
+   "abi_sha256": "09a819458aea969c074fa004086ff6d67f20e74106d26f2b4aed505c74367cfe",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Curvature/Defs/OrientedOpenStep.lean",
+     "sha256": "1dd138e27ddfd384ba266437cd2bbfd15961ff394b035e960b438c36a62f9315"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Curvature/Defs/OrientedPercolationProb.lean",
+     "sha256": "904d2ddaa45a8c9697d0afe5a2df34f7c054001a9ce4a12c5678eb28b79c1d9b"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "dd8694239a5a7c63c19b87a05e034e5eb8039ce976dff384cc0404a04cb4488c"
+  },
+  {
+   "id": "thm_planar_A-P1_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-24",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:25809666e4ecd82503370d23c3647f77abba34bf46365f1dd12e6b0ef9e2ee26",
+    "range": "planar.tex:111-147 (main:size l.129-131)"
+   },
+   "contract": {
+    "id": "fpp.planar.A-P1",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Curvature/EvarianceAndMeanPassageTimeOneThirdOfUseful.lean",
+   "export": "FPPCurvature.evariance_and_mean_passageTime_oneThird_of_useful",
+   "implementation": {
+    "module": "FPPFluctuations.Provider.Curvature.EvarianceAndMeanPassageTimeOneThirdOfUseful",
+    "export": "FPPCurvature.Provider.evariance_and_mean_passageTime_oneThird_of_useful"
+   },
+   "split_policy": {
+    "source_group": "fpp.planar.main",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-24"
+   },
+   "abi_sha256": "7bf3608ac69b74a0eb7d2d36459f0531e40ce4fb7aab67e8f9db8bd40f25b541",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Curvature/Defs/OrientedCriticalProb.lean",
+     "sha256": "dd8694239a5a7c63c19b87a05e034e5eb8039ce976dff384cc0404a04cb4488c"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Curvature/Defs/OrientedOpenStep.lean",
+     "sha256": "1dd138e27ddfd384ba266437cd2bbfd15961ff394b035e960b438c36a62f9315"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Curvature/Defs/OrientedPercolationProb.lean",
+     "sha256": "904d2ddaa45a8c9697d0afe5a2df34f7c054001a9ce4a12c5678eb28b79c1d9b"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/MinWeight.lean",
+     "sha256": "47cc98f57bca913340b3b4d4095b51cdb722368e5b2e5edd2dfc52aa2af4cbf0"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "3cecd3a6084a2ea41d1f73ba5085e3011c842ef48b5b9faeb127240677b4cac3",
+   "suffix_sha256": "aea413255786083acfd79199f221956f0d39f23cfff39e64684129bc0fe1a695",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "thm_planar_A-P2_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-24",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:25809666e4ecd82503370d23c3647f77abba34bf46365f1dd12e6b0ef9e2ee26",
+    "range": "planar.tex:111-147 (main:tail l.133-135)"
+   },
+   "contract": {
+    "id": "fpp.planar.A-P2",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Curvature/MeasureAbsPassageTimeSubGtLeOfUseful.lean",
+   "export": "FPPCurvature.measure_abs_passageTime_sub_gt_le_of_useful",
+   "implementation": {
+    "module": "FPPFluctuations.Provider.Curvature.MeasureAbsPassageTimeSubGtLeOfUseful",
+    "export": "FPPCurvature.Provider.measure_abs_passageTime_sub_gt_le_of_useful"
+   },
+   "split_policy": {
+    "source_group": "fpp.planar.main",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-24"
+   },
+   "abi_sha256": "2405247bb9db792a4459661d4d04cf99e80117face3269be832fe1cfbf629b1b",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Curvature/Defs/OrientedCriticalProb.lean",
+     "sha256": "dd8694239a5a7c63c19b87a05e034e5eb8039ce976dff384cc0404a04cb4488c"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Curvature/Defs/OrientedOpenStep.lean",
+     "sha256": "1dd138e27ddfd384ba266437cd2bbfd15961ff394b035e960b438c36a62f9315"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Curvature/Defs/OrientedPercolationProb.lean",
+     "sha256": "904d2ddaa45a8c9697d0afe5a2df34f7c054001a9ce4a12c5678eb28b79c1d9b"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/MinWeight.lean",
+     "sha256": "47cc98f57bca913340b3b4d4095b51cdb722368e5b2e5edd2dfc52aa2af4cbf0"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "9bc5d19a3d718755e12fbf96850b68194aee15d653e0e595e04dd56c822761b1",
+   "suffix_sha256": "aea413255786083acfd79199f221956f0d39f23cfff39e64684129bc0fe1a695",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "thm_planar_A-P3_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-24",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:25809666e4ecd82503370d23c3647f77abba34bf46365f1dd12e6b0ef9e2ee26",
+    "range": "planar.tex:111-147 (main:shape l.137-140), 3283-3331"
+   },
+   "contract": {
+    "id": "fpp.planar.A-P3",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Curvature/ContDiffTwoSlopeCostOfUseful.lean",
+   "export": "FPPCurvature.contDiff_two_slopeCost_of_useful",
+   "implementation": {
+    "module": "FPPFluctuations.Provider.Curvature.ContDiffTwoSlopeCostOfUseful",
+    "export": "FPPCurvature.Provider.contDiff_two_slopeCost_of_useful"
+   },
+   "split_policy": {
+    "source_group": "fpp.planar.main",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-24"
+   },
+   "abi_sha256": "7d81478d9e90d618a896a3a851158f3eb77ec225910b79d8c5b9e2555eeb5a1e",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Curvature/Defs/OrientedCriticalProb.lean",
+     "sha256": "dd8694239a5a7c63c19b87a05e034e5eb8039ce976dff384cc0404a04cb4488c"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Curvature/Defs/OrientedOpenStep.lean",
+     "sha256": "1dd138e27ddfd384ba266437cd2bbfd15961ff394b035e960b438c36a62f9315"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Curvature/Defs/OrientedPercolationProb.lean",
+     "sha256": "904d2ddaa45a8c9697d0afe5a2df34f7c054001a9ce4a12c5678eb28b79c1d9b"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/MinWeight.lean",
+     "sha256": "47cc98f57bca913340b3b4d4095b51cdb722368e5b2e5edd2dfc52aa2af4cbf0"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Pt2.lean",
+     "sha256": "d255b52f971200e24b614457a7de740383c95d6cbcf3fd42ae3788dc60c82619"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/SlopeCost.lean",
+     "sha256": "f7e485dc03093a58f4c251626e183e9038338a4535da21a796b59783271abc81"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "7c9b935784de63e31ffb0091bba810fbab61d1e41a3d54e3f5b1c13bc82056bf",
+   "suffix_sha256": "aea413255786083acfd79199f221956f0d39f23cfff39e64684129bc0fe1a695",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "thm_planar_A-P4_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-24",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:25809666e4ecd82503370d23c3647f77abba34bf46365f1dd12e6b0ef9e2ee26",
+    "range": "planar.tex:111-147 (l.141), 3283-3331"
+   },
+   "contract": {
+    "id": "fpp.planar.A-P4",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Curvature/CurvatureLimitShapePosHolderOfUseful.lean",
+   "export": "FPPCurvature.curvature_limitShape_pos_holder_of_useful",
+   "implementation": {
+    "module": "FPPFluctuations.Provider.Curvature.CurvatureLimitShapePosHolderOfUseful",
+    "export": "FPPCurvature.Provider.curvature_limitShape_pos_holder_of_useful"
+   },
+   "split_policy": {
+    "source_group": "fpp.planar.main",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-24"
+   },
+   "abi_sha256": "a403f4fa5b29ad78be2b91a75e28aa86c34d0337b15c95b76d5ef49f5c6cddac",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Curvature/Defs/OrientedCriticalProb.lean",
+     "sha256": "dd8694239a5a7c63c19b87a05e034e5eb8039ce976dff384cc0404a04cb4488c"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Curvature/Defs/OrientedOpenStep.lean",
+     "sha256": "1dd138e27ddfd384ba266437cd2bbfd15961ff394b035e960b438c36a62f9315"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Curvature/Defs/OrientedPercolationProb.lean",
+     "sha256": "904d2ddaa45a8c9697d0afe5a2df34f7c054001a9ce4a12c5678eb28b79c1d9b"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/MinWeight.lean",
+     "sha256": "47cc98f57bca913340b3b4d4095b51cdb722368e5b2e5edd2dfc52aa2af4cbf0"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Pt2.lean",
+     "sha256": "d255b52f971200e24b614457a7de740383c95d6cbcf3fd42ae3788dc60c82619"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/SlopeCost.lean",
+     "sha256": "f7e485dc03093a58f4c251626e183e9038338a4535da21a796b59783271abc81"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "f97ac3f9ca6fb19f14a5531e8a9851fa5d7f5446736d2c84db5c2463435f9829",
+   "suffix_sha256": "aea413255786083acfd79199f221956f0d39f23cfff39e64684129bc0fe1a695",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
   }
  ]
 }

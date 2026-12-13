@@ -6,6 +6,7 @@ public import FPPFluctuations.Lattice.CorFill.Refill
 public import FPPFluctuations.Lattice.CorChart.Refill
 import FPPFluctuations.Lattice.CorFill.ChainCount
 import FPPFluctuations.Lattice.LocTest.Tail
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Fine corridor certificates and the absence of long bad chains
 (corridors.tex, lines 317–344). -/
@@ -21,7 +22,7 @@ open CurvatureVariance
 
 theorem cor_measure_badChain_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (K : ℕ) (hK : 10 ≤ K) :
     ∃ (K' : ℕ) (U C c D : ℝ), K < K' ∧ 0 < U ∧ 2 ≤ C ∧ 0 < c ∧ 1 ≤ D ∧
       ∀ (k N : ℤ), |k| ≤ 1 → ∀ (L h : ℝ), 2 ≤ L → C * L ^ D ≤ h →
@@ -34,7 +35,7 @@ theorem cor_measure_badChain_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
             ω e = ξ e) → (ω ∈ A ↔ ξ ∈ A)) ∧
         P A ≤ ENNReal.ofReal (C * Real.exp (-(c * R / L ^ D))) := by
   obtain ⟨K', U, C₀, c₀, D₀, hKK', hU, hC₀, hc₀, hD₀, hgood⟩ :=
-    cor_measure_not_good_le F hexp hatom P hP μ hμ K hK
+    cor_measure_not_good_le F hexp hzero P hP μ hμ K hK
   let J := (2 * (K' : ℝ) + 3)^2
   let D := 2 * D₀ + 2
   let c := c₀ / (32 * J)

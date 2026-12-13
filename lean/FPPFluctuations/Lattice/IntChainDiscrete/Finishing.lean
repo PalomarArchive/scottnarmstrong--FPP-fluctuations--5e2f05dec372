@@ -9,6 +9,7 @@ import FPPFluctuations.Lattice.IntChainDiscrete
 import FPPFluctuations.Lattice.IntPair.Finishing
 import FPPFluctuations.Lattice.IntCells.Finishing
 import FPPFluctuations.Lattice.IntStripWindow.Finishing
+import FPPFluctuations.Lattice.ThmD
 
 /-! Unconditional exports for INT-CHAIN-DISCRETE. -/
 
@@ -47,7 +48,8 @@ theorem int_discrete_low_cost_chains
                 (((i : ℕ) + 1) * n l) ω)
               (x i.castSucc) (x i.succ) (z i + γ * (x i.succ - x i.castSucc))) ∧
             ∑ i : Fin k, z i ≤ A * Real.sqrt k} := by
-  exact int_discrete_low_cost_chains_of_inputs @int_pair_tail @int_cell_deficit
+  exact int_discrete_low_cost_chains_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @assumptionW_of_atom_lt_half @int_pair_tail @int_cell_deficit
     @int_strip_compare_on_window F hexp hatom P hP μ hμ n t hn ht hq K hK hcmp γ hγ
 
 end FPPLattice

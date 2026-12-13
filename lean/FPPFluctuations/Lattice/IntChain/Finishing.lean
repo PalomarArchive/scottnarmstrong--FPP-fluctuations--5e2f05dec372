@@ -37,7 +37,8 @@ theorem int_limit_low_cost_chains
     ∃ A D : ℝ, 0 < A ∧ 0 < D ∧ ∃ k₀ : ℕ, ∀ k : ℕ, k₀ ≤ k → Even k →
       ENNReal.ofReal (1 / 2 : ℝ) ≤
         Measure.pi (fun _ : Fin k => (L : Measure intEpiSpace)) (intEpiChainEvent k γ A D) := by
-  exact int_limit_low_cost_chains_of_inputs @int_discrete_low_cost_chains
+  exact int_limit_low_cost_chains_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @int_discrete_low_cost_chains
     @int_tendsto_translated_strip_law @int_gridEpi_joint_law F hexp hatom P hP μ hμ K hK n t hn ht
     hq hcmp L Ldisc hmap hlim γ hγ hsupport
 

@@ -3,6 +3,7 @@ module
 public import FPPFluctuations.Lattice.CorCharge
 import FPPFluctuations.Lattice.CorMain.Uniform
 import FPPFluctuations.Lattice.CorErase
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! The uniform bound on the weighted contact charge (corridors.tex, lines 524–528). -/
 
@@ -25,7 +26,8 @@ theorem corShiftCharge_lintegral_le (F : Measure ℝ≥0) [IsProbabilityMeasure 
         corOrderedOffers S T G H (corVertical μ k - κ) →
         (∀ x y : ℤ, |f x - f y| ≤ (corVertical μ k - κ) * |(x : ℝ) - y|) →
         (∫⁻ c : ℝ, ∫⁻ ω, corShiftCharge k N S T G H f c ω ∂P) ≤ ENNReal.ofReal C :=
-  corShiftCharge_lintegral_le_of_inputs corContactMass_le_exp cor_lintegral_erase_le
-    F hexp hatom P hP μ hμ κ hκ
+  corShiftCharge_lintegral_le_of_inputs cor_lintegral_erase_le
+    F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ
+    (fun κ ε hκ hε => corContactMass_le_exp F hexp hatom P hP μ hμ κ ε hκ hε) κ hκ
 
 end FPPLattice

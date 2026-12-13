@@ -11,6 +11,7 @@ import FPPFluctuations.Lattice.Crude.Radius
 import FPPFluctuations.Lattice.Crude.Minima
 import FPPFluctuations.Lattice.Strip.Geodesic
 import FPPFluctuations.Lattice.ThmD
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! The lag band and a fourth moment of the radius bound give the first-movement
 estimate on the exceptional event (power.tex, lines 385–387). -/
@@ -49,7 +50,7 @@ private theorem powTransfer_exceptional_arithmetic (R D : ℝ) (hR : 0 < R) (hD 
 theorem powTransfer_exists_exceptional_bound
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (κ D : ℝ) (hκ : 0 < κ) (hD : 0 < D) :
     ∃ B : ℝ, 0 < B ∧ ∀ n : ℕ, 2 ≤ n →
@@ -60,7 +61,7 @@ theorem powTransfer_exists_exceptional_bound
       powTransferRestrictedMass P (powCompetition n I J g₁ g₂ f) h (fun _ => E) ≤
         ENNReal.ofReal (B * (n : ℝ) ^ (-4 : ℝ)) := by
   classical
-  obtain ⟨R, c, hR, hc, hrad⟩ := crude_exists_radius F hexp hatom P hP μ hμ κ hκ
+  obtain ⟨R, c, hR, hc, hrad⟩ := crude_exists_radius F hexp hzero P hP μ hμ κ hκ
   obtain ⟨M, hM, hmom⟩ := powTransfer_exists_restricted_second_moment R c hR hc
   let B := ((6 * R + 3) ^ 2 * (1 + D) ^ 2 * (18 * D)) * M
   refine ⟨B, by dsimp [B]; positivity, ?_⟩
@@ -82,9 +83,9 @@ theorem powTransfer_exists_exceptional_bound
     fun i : ℤ => hrad K.N hKN (vtx 0 i) (crude_inStrip_vtx_left (by omega) i)
   have hAll := ae_all_iff.mpr hYae
   have hg := ae_exists_isStripWalk_isPath_walkCost_eq_stripTime F
-    (assumptionW_of_atom_lt_half F hexp hatom).2 P hP
-  have ht := ae_exists_termCost_eq_of_vertical_gap F hexp hatom P hP μ hμ κ hκ
-  have hfw := ae_exists_famMin_eq_of_vertical_gap F hexp hatom P hP μ hμ κ hκ
+    hzero P hP
+  have ht := ae_exists_termCost_eq_of_vertical_gap F hexp hzero P hP μ hμ κ hκ
+  have hfw := ae_exists_famMin_eq_of_vertical_gap F hexp hzero P hP μ hμ κ hκ
   have hlags : ∀ᵐ ω ∂P, (∑' p, volume {lag : ℝ | K.IsContact ω lag h p}) ≤
       ∑ i ∈ I, ENNReal.ofReal A * ENNReal.ofReal (Y i ω ^ 2) := by
     filter_upwards [hAll, hg, ht, hfw] with ω hrω hgω htω hfwω

@@ -12,6 +12,7 @@ import FPPFluctuations.Lattice.PowWidth.Regularity
 import FPPFluctuations.Lattice.RegFlat.Support
 import FPPFluctuations.Lattice.ThmD
 import Mathlib.Tactic.Linarith
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! Theorem A of `power.tex` (lines 90–97 and 745–754) from the fixed-movement
 contact and obstruction bounds. -/
@@ -92,7 +93,7 @@ theorem pow_shape_of_atom_lt_half_of_inputs
   let κ := gap / 4
   have hκ : 0 < κ := div_pos hgap (by norm_num)
   have hcontact := h_pow_contact200_of_atom_lt_half F hexp hatom P hP μ hμ κ hκ
-  have hcopy := pow_exists_predictableCopy F hexp hatom P hP
+  have hcopy := pow_exists_predictableCopy F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP
   obtain ⟨c, hc, m₀, hm₀, hobstruction⟩ :=
     h_pow_obstruction_of_contactBound_of_predictableCopy F hexp hatom P hP μ hμ κ 200 hκ
       (Or.inr rfl) hcontact hcopy

@@ -15,6 +15,7 @@ import FPPFluctuations.Lattice.Symm
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Data.Int.Interval
 import Mathlib.MeasureTheory.Measure.Real
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-!
 Admissible parameters at lengths outside the small-error case. The gain theorem is
@@ -47,7 +48,7 @@ private theorem pow_obstruct_fallback_pins
         ∀ {lam : ℝ}, 0 ≤ lam →
           ∀ ω ∉ E, ∀ z : ℝ, powPinCost μ n 0 0 lam k 0 ω = z →
             |z| ≤ B * (n : ℝ) ^ (4 / 5 : ℝ) + lam * |(k : ℝ)| := by
-  obtain ⟨L, hL, hlower⟩ := pow_endpoint_uniform_lower F hexp hatom P hP μ hμ
+  obtain ⟨L, hL, hlower⟩ := pow_endpoint_uniform_lower F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ
   obtain ⟨U, hU, hupper⟩ := pow_endpoint_strip_upper F hexp hatom P hP μ hμ hC1
   obtain ⟨N, _, hfar⟩ := powTree_exists_far_bad_event F hexp hatom P hP μ hμ
   have hd := (pow_slopeCost_deriv_holder μ hC1).1 0
@@ -272,7 +273,7 @@ theorem pow_obstruct_fallback
     rw [abs_zero, zero_add, abs_of_nonneg hlam₀]
     linarith only [hκ, hgap, hdata.2.2.2.2.2.1.trans hetaκ]
   obtain ⟨hint, hfin⟩ :=
-    pow_obstruct_pin_integrable_and_finite F hexp hatom P hP μ hμ hκ hn hgap' (t := 0)
+    pow_obstruct_pin_integrable_and_finite F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ hκ hn hgap' (t := 0)
   rw [hder]
   apply pow_obstruct_mass_of_exception P ((hint (i n) 0).sub (hint 0 0)).aemeasurable
     (B := Ei ∪ E0)

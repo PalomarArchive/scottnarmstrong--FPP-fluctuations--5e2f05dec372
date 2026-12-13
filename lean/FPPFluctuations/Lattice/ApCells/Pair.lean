@@ -15,6 +15,7 @@ import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-!
 # Aperture pair errors
@@ -279,7 +280,7 @@ theorem aperture_coords_sub_snd (c : ApertureChart) (μ : PtNorm 1) (x y : Verte
 /-- Pair error allowing a bounded rounding residual in the physical transverse displacement. -/
 theorem exists_measure_aperture_pair_residual_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
     (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1) (hr : 0 < r)
     (hG : ∀ v : ℝ, |v| ≤ r →
@@ -298,8 +299,8 @@ theorem exists_measure_aperture_pair_residual_le (F : Measure ℝ≥0) [IsProbab
           |((passageTime ω x y : ℝ) - μ.1 (point y - point x)) / c.Q|} ≤
           ENNReal.ofReal (Real.exp (-v)) := by
   obtain ⟨L, _, hsize⟩ :=
-    apertureRecord_sizes_of_bounds F hexp hatom P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
-  obtain ⟨_, _, htrial⟩ := exists_apertureA_le F (assumptionW_of_atom_lt_half F hexp hatom)
+    apertureRecord_sizes_of_bounds F hexp hzero P hP μ hμ t₀ ht₀ d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
+  obtain ⟨_, _, htrial⟩ := exists_apertureA_le F ⟨hexp, hzero⟩
   have hadm (s : ℕ) (hs : 1 ≤ s) :=
     isApertureAdmissible_apertureA P μ t₀ s hs ⟨_, htrial P hP μ hμ t₀ s hs⟩
   let M := max 1 L
@@ -414,7 +415,7 @@ theorem exists_measure_aperture_pair_residual_le (F : Measure ℝ≥0) [IsProbab
 /-- Pair bound, with rounded or unrounded lattice endpoints and any acceptable physical slope. -/
 theorem exists_measure_aperture_pair_le (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
     (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1) (hr : 0 < r)
     (hG : ∀ v : ℝ, |v| ≤ r →
@@ -430,7 +431,7 @@ theorem exists_measure_aperture_pair_le (F : Measure ℝ≥0) [IsProbabilityMeas
           |((passageTime ω x y : ℝ) - μ.1 (point y - point x)) / c.Q|} ≤
           ENNReal.ofReal (Real.exp (-v)) := by
   obtain ⟨C, hC, hpair⟩ :=
-    exists_measure_aperture_pair_residual_le F hexp hatom P hP μ hμ t₀ ht₀
+    exists_measure_aperture_pair_residual_le F hexp hzero P hP μ hμ t₀ ht₀
       d₀ D₀ b₀ δ r hd₀ hD₀ hδ hδ₁ hr hG
   refine ⟨C, hC, fun S hQ => ?_⟩
   filter_upwards [hpair S hQ] with j hj

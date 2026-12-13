@@ -6,6 +6,7 @@ public import CurvatureVariance.Statements.Weights.IsIIDWeights
 public import CurvatureVariance.Statements.TimeConstant.IsTimeConstant
 import FPPFluctuations.Lattice.IntCaps
 import FPPFluctuations.Lattice.IntPair.Finishing
+import FPPFluctuations.Lattice.ThmD
 
 /-! Unconditional exports for INT-CAPS. -/
 
@@ -34,6 +35,7 @@ theorem int_free_connect
             (C * a ^ (1 / 10 : ℝ) * v ^ 2 < intFreeCost μ t b q hq ω x (x + d) ∨
               C * a ^ (1 / 10 : ℝ) * v ^ 2 < intFreeCost μ t b q hq ω (x - d) x)} ≤
             ENNReal.ofReal (C * Real.exp (-v)) := by
-  exact int_free_connect_of_inputs @int_pair_tail F hexp hatom P hP μ hμ
+  exact int_free_connect_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @strictConvex_timeConstant_of_atom_lt_half @int_pair_tail F hexp hatom P hP μ hμ
 
 end FPPLattice

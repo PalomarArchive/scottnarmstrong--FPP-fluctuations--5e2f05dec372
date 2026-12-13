@@ -10,6 +10,7 @@ import FPPFluctuations.Lattice.CorRate.Positive
 import FPPFluctuations.Lattice.CorRate.Upper
 import FPPFluctuations.Lattice.ThmD
 import Mathlib.Analysis.Convex.Continuous
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-!
 # Free lower-deviation rates
@@ -29,7 +30,10 @@ open CurvatureVariance
 
 theorem corRate_properties (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
+    (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+      ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
     ∃ aMax c : ℝ, 0 < aMax ∧ 0 < c ∧
       ∀ (k : ℤ), |k| ≤ 1 → ∀ z : {z : Vertex 1 // z ≠ 0},
@@ -41,8 +45,8 @@ theorem corRate_properties (F : Measure ℝ≥0) [IsProbabilityMeasure F]
         ContinuousOn (fun a => (corRate P μ k z a).toReal) (Iio aMax) ∧
         (∀ a ≤ 0, corRate P μ k z a = 0) ∧
         (∀ a ∈ Icc 0 (aMax / 2), c * a ^ 2 ≤ (corRate P μ k z a).toReal) := by
-  have hW := assumptionW_of_atom_lt_half F hexp hatom
-  obtain ⟨A, hA, q, hq, hprob⟩ := corRate_exists_positive_budget F hatom P hP μ hμ
+  have hW := (⟨hexp, hzero⟩ : AssumptionW 1 F)
+  obtain ⟨A, hA, q, hq, hprob⟩ := corRate_exists_positive_budget F hgap P hP μ hμ
   obtain ⟨c, hc, hquad⟩ := corRate_exists_quadratic_lower F hW P hP μ hμ hA
   refine ⟨A, c, hA, hc, fun k hk z => ?_⟩
   have hp (a : ℝ) (ha : a < A) :

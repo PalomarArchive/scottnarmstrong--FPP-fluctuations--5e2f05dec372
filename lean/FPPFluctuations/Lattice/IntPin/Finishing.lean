@@ -6,6 +6,7 @@ public import FPPFluctuations.Lattice.IntPinLogic
 import FPPFluctuations.Lattice.IntPin
 import FPPFluctuations.Lattice.IntPinGain.Finishing
 import FPPFluctuations.Lattice.ScRegular.Finishing
+import FPPFluctuations.Lattice.ThmD
 
 /-! Unconditional exports for INT-PIN. -/
 
@@ -38,7 +39,8 @@ theorem int_pin_of_atom_lt_half
         ENNReal.ofReal (0.95 : ℝ) ≤
           P {ω | Fpin i a ω ∈ Icc ((-(H j) / 4 : ℝ) : EReal) ((H j / 4 : ℝ) : EReal)}) →
     ∀ᶠ j in atTop, c * r * scaleR μ (n j) (t j) ^ 2 ≤ H j ^ 2 := by
-  exact int_pin_of_atom_lt_half_of_inputs
+  exact int_pin_of_atom_lt_half_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @strictConvex_timeConstant_of_atom_lt_half @assumptionW_of_atom_lt_half
     @int_pin_clipped_gain @secondDiff_le_rpow_of_atom_lt_half F hexp hatom P hP μ hμ
 
 end FPPLattice

@@ -7,6 +7,7 @@ import FPPFluctuations.Lattice.ScTail.Basic
 import FPPFluctuations.Lattice.ScScale.Envelope
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Measure.Continuity
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-!
 # Attainment of the admissible tail parameter
@@ -73,14 +74,14 @@ private theorem scTailAt_sInf (P : Measure (Config 1)) (μ : PtNorm 1) {ρ : ℝ
 /-- The infimum is admissible and satisfies the classical upper bound. -/
 theorem scTailParam_spec_of_atom_lt_half (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (ρ : ℝ) (hρ : 0 < ρ)
     (hρ' : ρ < 1 / 2) :
     ∃ C : ℝ, 1 ≤ C ∧ ∀ s : ℕ, 1 ≤ s →
       1 ≤ scTailParam P μ ρ s ∧ ScTailAt P μ ρ s (scTailParam P μ ρ s) ∧
         (∀ a : ℝ, 1 ≤ a → a < scTailParam P μ ρ s → ¬ ScTailAt P μ ρ s a) ∧
         scTailParam P μ ρ s ≤ C * (s : ℝ) ^ ((1 : ℝ) / 4 - ρ / 2) * Real.sqrt (Real.log (2 + s)) := by
-  obtain ⟨C, hC, htail⟩ := exists_scTailAt_of_atom_lt_half F hexp hatom P hP μ hμ ρ hρ hρ'
+  obtain ⟨C, hC, htail⟩ := exists_scTailAt_of_atom_lt_half F hexp hzero P hP μ hμ ρ hρ hρ'
   refine ⟨C, hC, fun s hs => ?_⟩
   let b := C * (s : ℝ) ^ ((1 : ℝ) / 4 - ρ / 2) * Real.sqrt (Real.log (2 + s))
   have hs' : 1 ≤ (s : ℝ) := by exact_mod_cast hs

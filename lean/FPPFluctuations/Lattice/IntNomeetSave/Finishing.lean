@@ -6,6 +6,7 @@ import FPPFluctuations.Lattice.PowMove.Finishing
 import FPPFluctuations.Lattice.IntNomeetScale.Finishing
 import FPPFluctuations.Lattice.IntNomeetDomain.Minima
 import FPPFluctuations.Lattice.IntNomeetSeparation.Finishing
+import FPPFluctuations.Lattice.ThmD
 
 /-! Unconditional exports for INT-NOMEET-SAVE. -/
 
@@ -40,8 +41,11 @@ theorem int_nomeet_integrated_saving_of_atom_lt_half
           (∀ᵐ c ∂volume,
             intNomeetShiftedMean P N m K c - intNomeetMean P K c +
               s * (P {ω | (c, ω) ∈ G}).toReal ≤ (ℓ c).toReal) := by
-  exact int_nomeet_integrated_saving_of_atom_lt_half_of_inputs @pow_move_save_of_atom_lt_half
-    @int_nomeet_ordered_offers_of_atom_lt_half @int_nomeet_minima_integrable
+  exact int_nomeet_integrated_saving_of_atom_lt_half_of_inputs (Adm := fun F _ => F {minWeight F} < 1 / 2)
+    @pow_move_save_of_atom_lt_half
+    @int_nomeet_ordered_offers_of_atom_lt_half
+    (int_nomeet_minima_integrable (Adm := fun F _ => F {minWeight F} < 1 / 2)
+      @assumptionW_of_atom_lt_half)
     @int_nomeet_switch_of_atom_lt_half F hexp hatom P hP μ hμ ξ h M a b d e u v hξ hh hM hab hbd hde
     huv
 

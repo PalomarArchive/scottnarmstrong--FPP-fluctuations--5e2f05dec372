@@ -9,6 +9,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! The free test bound after trimming and the two penalty rounding costs. -/
 
@@ -50,7 +51,7 @@ private theorem sc_tight_eventually_trim_error (c : ℕ → ScStripFrame)
 theorem sc_tight_trim_test
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (c : ℕ → ScStripFrame) (N : ℕ → ℕ)
     (hn : Tendsto (fun j => (c j).n) atTop atTop)
@@ -70,7 +71,7 @@ theorem sc_tight_trim_test
       P {ω | ((R + 1 + φ j 0 0 + φ j 1 (b.endHeight μ (N j) k) : ℝ) : EReal) <
         b.penalized μ 0 (N j) (φ j) ω 0} ≤ ENNReal.ofReal ε := by
   obtain ⟨C, hC, htrim⟩ :=
-    sc_measure_trim_bad_le_of_atom_lt_half F hexp hatom P hP μ hμ κ hκ 2 (by decide)
+    sc_measure_trim_bad_le_of_atom_lt_half F hexp hzero P hP μ hμ κ hκ 2 (by decide)
   have hnR : Tendsto (fun j => ((c j).n : ℝ)) atTop atTop :=
     tendsto_natCast_atTop_atTop.comp hn
   have hplus : Tendsto (fun j => 2 + ((c j).n : ℝ)) atTop atTop :=

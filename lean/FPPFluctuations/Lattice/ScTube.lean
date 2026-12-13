@@ -16,6 +16,7 @@ import FPPFluctuations.Lattice.ScScale.Decay
 import FPPFluctuations.Lattice.ScScale.Envelope
 import FPPFluctuations.Lattice.Convex.Basic
 import FPPFluctuations.Lattice.ThmD
+import FPPFluctuations.Lattice.StrictCmp.HighEdges
 
 /-! Geodesic confinement at the unamplified transverse scale (scales.tex, lines 608–624). -/
 
@@ -126,7 +127,7 @@ theorem sc_tube_of_atom_lt_half_of_inputs
         walkCost ω γ = passageTime ω 0 (vtx n (round ((n : ℝ) * t))) →
         ∀ q ∈ γ.support, 0 ≤ q.1 → q.1 ≤ n →
           |(q.2 0 : ℝ) - t * q.1| ≤ C₀ * scWidth μ n t (envelopeB μ ρ 1 n t)} := by
-  obtain ⟨A, hA, htail⟩ := sc_exists_uniform_scTailAt_of_scCore F hexp hatom P hP μ hμ ρ hρ hρ'
+  obtain ⟨A, hA, htail⟩ := sc_exists_uniform_scTailAt_of_scCore F hexp (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP μ hμ ρ hρ hρ'
     (h_sc_core_of_atom_lt_half F hexp hatom P hP μ hμ ρ hρ hρ')
   have hA₀ := zero_lt_one.trans_le hA
   have hrecord (n : ℕ) : ScRecordTail P μ ρ n A := by

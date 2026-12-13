@@ -25,6 +25,7 @@ import CurvatureVariance.Infra.FPP.ConcentrationADH
 import CurvatureVariance.Infra.FPP.TimeConstantNorm
 import CurvatureVariance.Infra.Geodesics.Basic
 import Mathlib.MeasureTheory.Measure.Real
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Activation of a regular contact with a bad-chain tail for the same fine tests
 (corridors.tex, lines 332–339 and 405–457), with prescribed short secants
@@ -242,7 +243,10 @@ private theorem corActivate_badChain_tail_of_not_good_le
 theorem ae_cor_exists_activation_with_badChain_tail
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1))
+    (hgap : ∃ c : ℝ, 0 < c ∧ ∀ (P : Measure (Config 1)) [IsProbabilityMeasure P], IsIIDWeights P F →
+      ∀ μ : PtNorm 1, IsTimeConstant P μ → ∀ a b : ℝ,
+        ((minWeight F : ℝ) + c) * (|a| + |b|) ≤ μ.1 (pt2 a b)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (κ : ℝ) (hκ : 0 < κ) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ (ε C₀ : ℝ), 0 < ε → ε ≤ ε₀ → 0 < C₀ →
@@ -292,13 +296,13 @@ theorem ae_cor_exists_activation_with_badChain_tail
     rw [mul_comm m, ← div_lt_iff₀ hm]
     linarith only [hK']
   obtain ⟨K', U, Cf, cf, Df, hKK', hU, hCf, hcf, hDf, hgood⟩ :=
-    cor_measure_not_good_le F hexp hatom P hP μ hμ K hK
+    cor_measure_not_good_le F hexp hzero P hP μ hμ K hK
   obtain ⟨Cb, cb, Db, hCb, hcb, hDb, htailBound⟩ :=
     corActivate_badChain_tail_of_not_good_le F P hP μ hKK' hCf hcf hDf hgood
   let g := 5 + 2 * U + 4 * B
   let M₀ := g + 7 + 3 * U
   have hM₀ : 1 ≤ M₀ := by dsimp only [M₀, g]; linarith only [hU, hB]
-  obtain ⟨Dc, hDc, hcross⟩ := cor_one_vs_two_of_rate_witness F hexp hatom P hP μ hμ
+  obtain ⟨Dc, hDc, hcross⟩ := cor_one_vs_two_of_rate_witness F hexp hzero hgap P hP μ hμ
   obtain ⟨aMax, Cc, M, haMax, hCc, hM, hcross⟩ := hcross M₀ hM₀
   let D := max Df Dc
   let A := 2 / m * (B * K + U + 3)
@@ -384,8 +388,8 @@ theorem ae_cor_exists_activation_with_badChain_tail
     rw [Real.exp_neg, ← div_eq_mul_inv, div_le_div_iff₀ (Real.exp_pos _) (by norm_num)]
     linarith only [hprice, Real.add_one_le_exp (cf * h / L ^ Df)]
   have hST' := corOrderedOffers_nonempty hST
-  filter_upwards [ae_corContact_exits F hexp hatom P hP μ hμ κ hκ k N hk hN f hf,
-    ae_corBest_eq_route_min F hexp hatom P hP μ hμ κ hκ k N hk hN S T (Or.inl hST'.1) G H f hf]
+  filter_upwards [ae_corContact_exits F hexp hzero P hP μ hμ κ hκ k N hk hN f hf,
+    ae_corBest_eq_route_min F hexp hzero P hP μ hμ κ hκ k N hk hN S T (Or.inl hST'.1) G H f hf]
     with ω hExit hOpt
   intro c p hp hreg hfar hbad
   obtain ⟨j, γ, hγ, hγin, hγopt⟩ := hExit p hp.1

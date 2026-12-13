@@ -3,6 +3,7 @@ module
 public import FPPFluctuations.Lattice.IntZeroSoft.Values
 public import FPPFluctuations.Lattice.IntLaws
 public import FPPFluctuations.Lattice.ScScale.Defs
+public import CurvatureVariance.Statements.Weights.AssumptionW
 import FPPFluctuations.Lattice.IntZeroSoft.Tails
 import FPPFluctuations.Lattice.IntEpigraph.Measurable
 import FPPFluctuations.Lattice.IntEpiProps
@@ -232,10 +233,14 @@ private theorem int_zero_opt_negative_limsup (P : Measure (Config 1))
 
 /-- Near zero, a discrete soft minimum has a simple strip optimizer starting near its entrance set. -/
 theorem int_zero_soft_optimizer_error_of_inputs
+    {Adm : (F : Measure ℝ≥0) → [IsProbabilityMeasure F] → Prop}
+    (h_assumptionW : ∀ (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+      (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+      (_hatom : Adm F), AssumptionW 1 F)
     (h_int_cell_deficit : ∀
       (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2)
+      (_hatom : Adm F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ),
       ∀ K H : ℝ, 1 ≤ K → 0 < H → ∃ c A b θ : ℝ, 0 < c ∧ 0 < A ∧ 0 < b ∧ 0 < θ ∧
@@ -254,7 +259,7 @@ theorem int_zero_soft_optimizer_error_of_inputs
     (h_int_zero_soft_samples_converge : ∀
       (F : Measure ℝ≥0) [IsProbabilityMeasure F]
       (_hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-      (_hatom : F {minWeight F} < 1 / 2)
+      (_hatom : Adm F)
       (P : Measure (Config 1)) [IsProbabilityMeasure P] (_hP : IsIIDWeights P F)
       (μ : PtNorm 1) (_hμ : IsTimeConstant P μ)
       (n : ℕ → ℕ) (t : ℕ → ℝ) (_hn : Tendsto n atTop atTop) (_ht : ∀ j, |t j| ≤ 1)
@@ -285,7 +290,7 @@ theorem int_zero_soft_optimizer_error_of_inputs
         Tendsto Vdisc atTop (𝓝 V))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2)
+    (hatom : Adm F)
     (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
     (μ : PtNorm 1) (hμ : IsTimeConstant P μ)
     (n : ℕ → ℕ) (t : ℕ → ℝ) (hn : Tendsto n atTop atTop) (ht : ∀ j, |t j| ≤ 1)
@@ -399,7 +404,7 @@ theorem int_zero_soft_optimizer_error_of_inputs
   have hCprob : Filter.limsup (fun j => (Ldisc j : Measure intEpiSpace) C) atTop ≤ 0 :=
     (ProbabilityMeasure.limsup_measure_closed_le_of_tendsto hlim hC).trans_eq hnull
   have hgeodesic := ae_exists_isStripWalk_isPath_walkCost_eq_stripTime F
-    (zero_atom_lt_bondCriticalProb_of_minWeight hatom) P hP
+    ((h_assumptionW F hexp hatom).2) P hP
   refine ⟨δ₀, hδ₀, ?_⟩
   intro δ hδ hδle
   let T (j : ℕ) := {ω | ∃ p : ℝ × ℝ × ℝ, intEpiReach (E j ω) p.1 p.2.1 p.2.2 ∧

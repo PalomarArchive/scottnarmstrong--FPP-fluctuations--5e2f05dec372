@@ -24,6 +24,7 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import FPPFluctuations.Lattice.Crude.Radius
 import FPPFluctuations.Lattice.Crude.Minima
 import FPPFluctuations.Lattice.ApGeom.Bounds
+public import CurvatureVariance.Statements.Percolation.BondCriticalProb
 
 /-! Arrival preservation and gain from lowering in the forward annulus tube. -/
 
@@ -693,7 +694,7 @@ theorem exists_apertureDrop_gain_of_bounds_of_inputs
                   |(stripTime 0 N ω x y).toReal - μ.1 (point y - point x)| ≤ A * R ^ (0.85 : ℝ))))
     (F : Measure ℝ≥0) [IsProbabilityMeasure F]
     (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
-    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hzero : F {0} < ENNReal.ofReal (bondCriticalProb 1)) (P : Measure (Config 1)) [IsProbabilityMeasure P]
     (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (t₀ : ℝ) (ht₀ : |t₀| ≤ 1)
     (d₀ D₀ b₀ δ r : ℝ) (hd₀ : 0 < d₀) (hD₀ : 0 < D₀) (hδ : 1 / 2 < δ) (hδ₁ : δ ≤ 1) (hr : 0 < r)
     (hG : ∀ v : ℝ, |v| ≤ r → d₀ * v ^ 2 ≤ slopeCost μ (t₀ + v) - slopeCost μ t₀ - b₀ * v ∧
@@ -810,7 +811,7 @@ theorem exists_apertureDrop_gain_of_bounds_of_inputs
         rw [add_mul]
         linarith only [h, hhF]
       _ ≤ _ := mul_le_mul_of_nonneg_right (by dsimp [k₀] at hNα ⊢; linarith) (abs_nonneg _)
-  filter_upwards [ae_exists_termCost_eq_of_vertical_gap F hexp hatom P hP μ hμ k₀ hk₀] with ω hω
+  filter_upwards [ae_exists_termCost_eq_of_vertical_gap F hexp hzero P hP μ hμ k₀ hk₀] with ω hω
   intro hc hregω
   have hp := K.contact_inStrip ω hc
   obtain ⟨j, γ, hγs, hγ, hV⟩ := hω K.N hN K.F hFl p hp
