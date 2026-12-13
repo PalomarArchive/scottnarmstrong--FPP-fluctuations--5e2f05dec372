@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 14:52 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 14:54 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 14:52 | `62b320a1d` | CU-RUNS |
 | 2026-12-13 14:51 | `89a214738` | CM-DEFS |
 | 2026-12-13 14:50 | `514871164` | CV-BOX, CV-RENORM |
 | 2026-12-13 14:50 | `5ecc064a1` | CC-DEFS, CF-GWALK |
@@ -399,6 +400,8 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 14:53 | 204,810 | 1276 |
+| 2026-12-13 14:52 | 204,810 | 1276 |
 | 2026-12-13 14:50 | 204,810 | 1276 |
 | 2026-12-13 14:49 | 204,810 | 1276 |
 | 2026-12-13 14:48 | 204,810 | 1276 |
@@ -427,8 +430,6 @@
 | 2026-12-13 14:01 | 204,810 | 1276 |
 | 2026-12-13 13:59 | 204,810 | 1276 |
 | 2026-12-13 13:57 | 204,810 | 1276 |
-| 2026-12-13 13:55 | 204,810 | 1276 |
-| 2026-12-13 13:53 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -440,7 +441,7 @@
 | CA-INIT | A | · not started |
 | CA-ITER | A | · not started |
 | CA-MAIN | A | · not started |
-| CA-MONGE | A | · not started |
+| CA-MONGE | A | ⏳ in progress |
 | CA-RATE | A | · not started |
 | CA-TILT | A | · not started |
 | CB-CELL | B | · not started |
@@ -465,7 +466,7 @@
 | CC-ALLC | C | · not started |
 | CC-ANGLE | C | · not started |
 | CC-CLIP | C | · not started |
-| CC-CONE | C | ⏳ in progress |
+| CC-CONE | C | · not started |
 | CC-DEFS | C | 🟦 landed, audit pending |
 | CC-DETOUR | C | · not started |
 | CC-DUAL | C | 🟦 landed, audit pending |
@@ -488,7 +489,7 @@
 | CD-INPUTS | D | · not started |
 | CD-NATFIN | D | · not started |
 | CD-NEGFIN | D | · not started |
-| CD-SMALLN | D | · not started |
+| CD-SMALLN | D | ⏳ in progress |
 | CD-SWAP | D | · not started |
 | CD-WINFIN | D | · not started |
 | CE-ALLWALK | E | · not started |
@@ -497,7 +498,7 @@
 | CE-CROWD | E | · not started |
 | CE-DEFS | E | 🟦 landed, audit pending |
 | CE-DOUBLE | E | · not started |
-| CE-FLOW | E | · not started |
+| CE-FLOW | E | ⏳ in progress |
 | CE-LPDUAL | E | 🟦 landed, audit pending |
 | CE-MANY | E | · not started |
 | CE-MASS | E | · not started |
@@ -554,7 +555,7 @@
 | CM-VMAIN | G2a | · not started |
 | CU-DEF | U1 | 🟦 landed, audit pending |
 | CU-EXPLORE | U1 | ⏳ in progress |
-| CU-RUNS | U1 | · not started |
+| CU-RUNS | U1 | 🟦 landed, audit pending |
 | CU-SHARP | U1 | · not started |
 | CU-SUPER | U1 | · not started |
 | CU-VDBK | U1 | · not started |
@@ -594,7 +595,7 @@
 | CZ-CHANGE | FOUND | ⏳ in progress |
 | CZ-COND | FOUND | 🟦 landed, audit pending |
 | CZ-DEFS | FOUND | 🟦 landed, audit pending |
-| CZ-LAYER | FOUND | ⏳ in progress |
+| CZ-LAYER | FOUND | · not started |
 | CZ-PRED | FOUND | · not started |
 | CZ-SAMPLE | FOUND | ⏳ in progress |
 | CZ-USEFUL | FOUND | 🟦 landed, audit pending |
