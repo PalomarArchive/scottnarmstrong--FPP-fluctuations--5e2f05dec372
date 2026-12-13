@@ -1,0 +1,788 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools,bm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,array,enumitem}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,patterns}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr,needspace}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{lowerline}{RGB}{23,73,125}
+\definecolor{upperline}{RGB}{169,68,31}
+\definecolor{guide}{RGB}{100,106,115}
+\definecolor{saving}{RGB}{0,104,89}
+\definecolor{window}{RGB}{214,231,236}
+\tikzset{flow/.style={-{Stealth[length=2.1mm]},line width=.73pt},
+ pathA/.style={draw=lowerline,line width=1.25pt,line join=round},
+ pathB/.style={draw=upperline,line width=1.25pt,line join=round,dash pattern=on 5pt off 1.8pt},
+ trace/.style={draw=guide,densely dashed},markpoint/.style={fill=black,circle,inner sep=1.25pt}}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,bookmarksopen=true,bookmarksopenlevel=0,
+ pdftitle={The boundary at infinity of planar first-passage percolation},
+ pdfsubject={The joint scaling limit of the bulk field and its horofunctions.}}
+\usepackage{bookmark}
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=.25em,topsep=.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\renewcommand{\headrulewidth}{.35pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\interfootnotelinepenalty=10000
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=4000
+\brokenpenalty=10000
+\raggedbottom
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diff}{\mathop{}\!\mathrm d}
+\newcommand{\K}{\mathcal K}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ie}{\mathrm i}
+\newcommand{\nearest}[1]{\lfloor #1\rceil}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\step}[1]{\smallskip\noindent\emph{#1.}\enspace}
+\newcommand{\Or}{\mathcal O}
+\newcommand{\law}{\overset{\rm law}{=}}
+\newcommand{\dd}{\mathfrak d}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\clip}{clip}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{2.25em}}
+\makeatother
+\newcommand{\mg}{\mathfrak g}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\Mix}{\mathcal M}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\HHor}{\mathcal V}
+\newcommand{\RR}{\overline{\R}}
+\newcommand{\PPi}{\mathcal P}
+\newcommand{\J}{\mathcal I}
+\date{}
+\begin{document}
+\markboth{The boundary at infinity of planar first-passage percolation}{}
+\thispagestyle{plain}
+\begin{center}
+  {\Large The boundary at infinity of planar first-passage percolation\par}
+\end{center}
+\begin{abstract}
+We study differences of passage times to the same distant vertex in the plane. Assume convergence to the directed landscape on bounded space-time windows, a pointwise tail bound on the one-third scale and positive curvature near the direction of travel. We prove joint convergence of the passage field and its boundary at infinity. At an exceptional direction the limit contains the entire family of horofunctions between the two Busemann functions. Every member is approached using vertices on a single distant column. We also obtain convergence of the directional Busemann process with its jumps filled by normalized maxima. The lattice arguments allow ties.
+\end{abstract}
+
+\section{Moving the destination to infinity}\label{sec:intro}
+
+A passage time depends strongly on the destination. The difference of passage times from two starting points can stabilize even as the destination moves arbitrarily far away. In the directed landscape, a deterministic direction gives a single limiting difference, the Busemann function. There are also random directions in which the choice of a sequence matters. In each such direction a whole interval of limits occurs.
+
+We ask whether the same interval can be seen from the lattice. Convergence of the passage field on bounded windows leaves open what happens when the destination escapes every such window. There are two issues. We must control the initial part of a trip uniformly in its length, and we must find destinations realizing the intermediate limits. We use a comparison of slopes for the first problem. For the second we follow the competition between two starting points. Looking at an earlier column locates the competition before we reveal the weights near the destination.
+
+\subsection{Assumptions and units}
+
+Give the unoriented nearest-neighbor edges of~$\Z^2$ independent, identically distributed nonnegative weights of finite exponential moment. Write~$T(u,v)$ for the infimum of total weight over paths from~$u$ to~$v$. Assume the time constant~$\mg$ is a norm. Put~$g(q)=\mg(1,q)$ and fix a slope~$\theta$. Our geometric assumptions are
+\begin{align}
+ &g\in C^2\,,\qquad 0<c\le g''\le C
+              \quad\text{on an open interval about }\theta\,,\label{eq:curvature}\\
+ &\PP\big(|T(0,z)-\mg(z)|>v|z|^{1/3}\big)
+       \le C\exp(-c v^\omega)\qquad(z\in\Z^2\setminus\{0\},\,v\ge1)
+       \label{eq:point}
+\end{align}
+for some~$\omega>0$. For any slope in this interval let
+\begin{equation*}
+ P_q(z)=z_2-qz_1\,,\qquad \ell_q(z)=g(q)z_1+g'(q)P_q(z)\,.
+\end{equation*}
+For fixed positive~$a,b$ use the coordinates and scaled rewards
+\begin{equation}\label{eq:coord}
+ \chi_n(u)=\left(\frac{P_\theta(u)}{a n^{2/3}},\frac{u_1}n\right)\,,\qquad
+ K_n(\chi_n(u);\chi_n(v))
+       =\frac{\ell_\theta(v-u)-T(u,v)}{b n^{1/3}}\,.
+\end{equation}
+Use linear interpolation in space on each column and then in time at fixed spatial coordinate, separately at the two arguments. Our distributional assumption is
+\begin{equation}\label{eq:bulk}
+ K_n\Longrightarrow\LL\qquad\text{in } C_{\mathrm{loc}}(\R^4_\uparrow)\,,
+ \qquad \R^4_\uparrow=\{(x,s;y,t):s<t\}\,,
+\end{equation}
+where~$\LL$ is the directed landscape~\cite{DOV}. We take~\eqref{eq:bulk} as an input throughout the scaling argument. The proposed derivation in~\cite[Theorem~A]{L} uses estimates from~\cite{P}, including the Brownian comparison specified in~\cite[Section~7.1]{L}. We give no new proof of those inputs here.
+
+\subsection{The boundary graph}
+
+Fix a compact interval~$I=[\xi_0,\xi_1]$ with~$\xi_0<\xi_1$. For a destination~$v$ with~$v_1>0$, set
+\begin{align}
+ \xi_n(v)&=\frac{n^{1/3}}a\left(\frac{v_2}{v_1}-\theta\right)\,,\label{eq:direction}\\
+ F_v(u)&=T(0,v)-T(u,v)\,,\qquad
+ H_{n,v}(\chi_n(u))=\frac{F_v(u)-\ell_\theta(u)}{b n^{1/3}}\,.\label{eq:profile}
+\end{align}
+Thus~$\xi_n(v)$ is space divided by time in the scaled coordinates. The sign in~\eqref{eq:profile} makes~$H_{n,v}$ the reward to~$v$ minus that from zero. Interpolate as above. Write~$\XX=C_{\mathrm{loc}}(\R^2)$ with the metric
+\begin{equation*}
+ d(h,f)=\sum_{j\ge1}2^{-j}\min\big(1,\|h-f\|_{\infty,[-j,j]^2}\big)\,.
+\end{equation*}
+In~$I\times\XX$ with the sum metric take
+\begin{equation}\label{eq:graph}
+ \GG_n(m)=\overline{\{(\xi_n(v),H_{n,v}):v_1\ge m,\ \xi_n(v)\in I\}}\,,\qquad
+ \GG_n(\infty)=\bigcap_{m\ge1}\GG_n(m)\,.
+\end{equation}
+The intersection uses passage differences to vertices going to infinity at \emph{fixed}~$n$. A limit of such differences is called a horofunction. The sets are nonempty and compact. Indeed~$|F_v(u)|\le T(0,u)$, and convergence on lattice sites gives local uniform convergence after interpolation. They are random compact sets by countable closure and decreasing intersection.
+
+For the limit use the left and right Busemann functions of Busani, Sepp\"al\"ainen and Sorensen~\cite{BSS}, normalized at zero,
+\begin{equation*}
+ W^{\xi\pm}(x,s)=W^{\xi\pm}(x,s;0,0)\,.
+\end{equation*}
+To join two profiles vanishing at zero use a normalized maximum
+\begin{equation}\label{eq:mix}
+ \Mix_\lambda(f,g)=\max(f,g+\lambda)-\max(0,\lambda)
+ \qquad(-\infty\le\lambda\le\infty)\,,
+\end{equation}
+with values~$f,g$ at the two ends. This operation is continuous, also at infinite parameters, for local uniform convergence. The target graph is
+\begin{equation}\label{eq:limitgraph}
+ \GG=\{(\xi,\Mix_\lambda(W^{\xi-},W^{\xi+})):\xi\in I,\ \lambda\in\RR\}\,.
+\end{equation}
+By Rassoul-Agha and Sweeney~\cite[Theorem~2.3]{RS} these are exactly the normalized landscape horofunctions in the given directions.
+
+\begin{maintheorem}[All distant destinations]\label{th:graph}
+Under~\eqref{eq:curvature}--\eqref{eq:point} and~\eqref{eq:bulk}, for every deterministic integer sequence~$m_n/n\to\infty$,
+\begin{equation}\label{eq:main}
+ (K_n,\GG_n(m_n),\GG_n(\infty))\Longrightarrow(\LL,\GG,\GG)\,.
+\end{equation}
+Use the Hausdorff metric on compact sets. The set from the single column~$v_1=m_n$ also converges jointly to~$\GG$.
+\end{maintheorem}
+
+In particular the entire graph, including the interiors of its exceptional fibers, is obtained without inserting any artificial profiles between neighboring destinations. The two copies of~$\GG$ in~\eqref{eq:main} are the same function of the \emph{same} landscape.
+
+\subsection{The directional process}
+
+A second description takes limits in fixed lattice directions first. In Section~\ref{sec:lattice} we prove that, under only~\eqref{eq:curvature}--\eqref{eq:point}, for each deterministic~$q$ sufficiently close to~$\theta$, almost surely
+\begin{equation}\label{eq:Bq}
+ F^q(u)=\lim_{\substack{v_1\to\infty\\ v_2/v_1\to q}}F_v(u)
+ \qquad\text{exists for all }u\in\Z^2\,.
+\end{equation}
+Taking limits from a countable dense set gives both one-sided versions~$F^{q-},F^{q+}$ simultaneously throughout a neighborhood of~$\theta$. Write~$H_n^{\xi\pm}$ for their versions in~\eqref{eq:profile} at~$q=\theta+a n^{-1/3}\xi$. Traverse~$I$ from left to right. At each jump pass from~$H_n^{\xi-}$ to~$H_n^{\xi+}$ by~\eqref{eq:mix} in increasing~$\lambda$, keeping~$\xi$ fixed. Denote this curve in~$I\times\XX$ by~$\Gamma_n$. Use the same order on~\eqref{eq:limitgraph} to obtain~$\Gamma$.
+
+There is also a curve~$\Pi_n$ from the vertices of column~$m_n$. List the pairs~$(\xi_n(v),H_{n,v})$ in order of increasing height on that column, keeping directions in~$I$. Join successive pairs by straight segments.
+
+\begin{maintheorem}[Order of the profiles]\label{th:curve}
+In the joint convergence of Theorem~\ref{th:graph} one may include~$(\Pi_n,\Gamma_n)\Longrightarrow(\Gamma,\Gamma)$ in Fr\'echet distance. For each fixed finite set of directions~$\xi\in I$, one may also include~$H_n^{\xi+}\Longrightarrow W^{\xi+}$ in~$\XX$, jointly over those directions.
+\end{maintheorem}
+
+Fr\'echet distance is the infimum of the uniform distance between continuous traversals on~$[0,1]$ over increasing homeomorphic changes of parameter. Pauses do not matter. This topology allows a single limiting jump to arise from several nearby jumps. At a jump of the directional process we use the maximum in~\eqref{eq:mix}, which can differ substantially from linear interpolation.
+
+On a fixed time level, after subtracting the value at the spatial origin, the continuum profiles~$W^{\xi+}$ have the law of the stationary horizon, with Brownian variance parameter two and drifts~$2\xi$~\cite[Theorem~5.3]{BSS}. For related convergence theorems for multi-type stationary measures in last-passage models see~\cite{SH}. For the lattice limit~\eqref{eq:Bq}, Damron and Hanson~\cite[Theorem~2]{DH} prove directional convergence under differentiability hypotheses and assumptions including uniqueness of passage times. Our curvature and tail hypotheses are stronger. The construction below allows atoms and requires no uniqueness of paths.
+\section{The continuum boundary is an ordered arc}\label{sec:target}
+
+We record the facts about the directed landscape used in the proof. We work on the single event of probability one in~\cite[Theorems~5.1 and~5.5, Lemma~5.12]{BSS} and~\cite[Theorems~2.3 and~3.15]{RS}. At a common time, for~$x<y$ the increments
+\begin{equation}\label{eq:inc}
+ W^{\xi\pm}(y,s)-W^{\xi\pm}(x,s)
+\end{equation}
+are nondecreasing in direction, with the minus choice preceding the plus choice. The two versions are the left and right limits for the topology of~$\XX$. They differ on a countable dense set of directions~$\Xi$, almost surely missing any prescribed countable set, in particular the endpoints of~$I$. For~$\xi\in\Xi$,
+\begin{equation}\label{eq:unbounded}
+ W^{\xi+}(x,0)-W^{\xi-}(x,0)\longrightarrow\pm\infty
+      \qquad(x\to\pm\infty)\,.
+\end{equation}
+Both versions have spatial growth rate~$2\xi$, meaning~$W^{\xi\pm}(x,0)/x\to2\xi$ as~$|x|\to\infty$.
+
+A continuous function~$h$ is called an eternal solution if it evolves backwards at all times by
+\begin{equation}\label{eq:eternal}
+ h(x,s)=\sup_y\{\LL(x,s;y,t)+h(y,t)\}\qquad(s<t)\,.
+\end{equation}
+For~$h(0,0)=0$ the classification~\cite[Theorem~3.15]{RS} says that~\eqref{eq:eternal} and spatial growth rate~$2\xi$ at time zero suffice for membership of~$(\xi,h)$ in~$\GG$, for~$\xi\in I$.
+
+\begin{lemma}\label{lem:test}
+Suppose~$h(0,0)=0$ and for all~$s<t$ and~$x,y\in\R$,
+\begin{equation}\label{eq:dom}
+ h(x,s)\ge\LL(x,s;y,t)+h(y,t)\,.
+\end{equation}
+Suppose also that from each~$(x,s)$ equality holds along a sequence~$(y_j,t_j)$ with~$t_j\to\infty$ and~$y_j/t_j\to\xi\in I$, with the same~$\xi$ for all starts. If~$h\in\XX$, then~$(\xi,h)\in\GG$.
+\end{lemma}
+
+\begin{proof}
+For~$t_j>t$ use composition through~$t$ at a point of equality and then~\eqref{eq:dom} from time~$t$ to~$t_j$. This gives the missing upper bound in~\eqref{eq:eternal}. For~$x<y$ take points of equality from~$(x,0)$ and subtract from~\eqref{eq:dom} at~$(y,0)$. Take points of equality from~$(y,0)$ for the reverse bound. The two bounds on limits of landscape differences in~\cite[Theorem~5.1(vii)]{BSS} imply
+\begin{equation*}
+ W^{\xi-}(y,0)-W^{\xi-}(x,0)\le h(y,0)-h(x,0)
+                   \le W^{\xi+}(y,0)-W^{\xi+}(x,0)\,.
+\end{equation*}
+Taking either endpoint to be zero yields the required spatial growth rate. The cited classification applies simultaneously to all such~$h$.
+\end{proof}
+
+Define a continuous real coordinate on~$I\times\XX$ by
+\begin{equation}\label{eq:J}
+ J(\xi,h)=\xi+\sum_{j=1}^\infty 2^{-j}
+                  \arctan\big(h(j,0)-h(-j,0)\big)\,.
+\end{equation}
+
+\begin{lemma}\label{lem:order}
+The graph~$\GG$ is compact. In the order of Theorem~\ref{th:curve}, $J$ maps it strictly increasingly and homeomorphically onto a compact interval.
+\end{lemma}
+
+\begin{proof}
+If directions approach~$\xi$ strictly from the left, both Busemann functions converge to~$W^{\xi-}$. All their normalized maxima have the same limit. The analogous statement holds on the right, and at a single direction the fiber is a continuous image of~$\RR$. This proves compactness.
+
+Writing~$f=W^{\xi-}$ and~$g=W^{\xi+}$, the increment of~$\Mix_\lambda(f,g)$ on a horizontal interval is the increment of~$f$ plus that of~$(g-f+\lambda)_+$. The latter increment is nondecreasing in~$\lambda$, since~$g-f$ is nondecreasing in space. Hence all terms of the series are ordered, also across distinct directions by~\eqref{eq:inc}. At a jump, for any two distinct finite parameters, take~$j$ so large that~$g-f$ at~$\pm j$ straddles both switching levels, using~\eqref{eq:unbounded}. The~$j$th summand strictly increases. The endpoints at infinity follow by inserting finite parameters.
+
+Finally~$\xi\mapsto J(\xi,W^{\xi+})$ is right continuous with left limits~$J(\xi,W^{\xi-})$. Every interval it skips is filled continuously by~\eqref{eq:mix} (Figure~\ref{fig:order}). This proves the assertion.
+\end{proof}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\begin{scope}
+ \draw[thin,guide] (0,0)--(4.5,0) (0,0)--(0,2.9);
+ \draw[trace] (2.1,0)--(2.1,.94) (.02,.94)--(2.1,.94) (.02,2.02)--(2.1,2.02);
+ \draw[pathA] (.24,.24) .. controls (1,.48) and (1.45,.82) .. (2.1,.94);
+ \draw[pathA] (2.1,2.02) .. controls (3.3,2.22) and (3.4,2.5) .. (4.25,2.66);
+ \draw[line width=2.2pt,saving] (2.1,.94)--(2.1,2.02);
+ \fill[lowerline] (2.1,.94) circle (1.5pt) (2.1,2.02) circle(1.5pt);
+ \node[left] at (0,1.48){$J$};
+ \node[below] at (2.1,0){$\xi$};
+ \node[right,saving,align=left] at (2.2,1.39){vary $\lambda$};
+\end{scope}
+\begin{scope}[xshift=6.7cm]
+ \draw[thin,guide] (0,.87)--(5,.87) (2.5,0)--(2.5,2.99);
+ \draw[pathA] (0,1.45)--(.79,1.08)--(1.22,1.44)--(2.5,.87)--(3.12,.62)--(3.55,.88)--(4.26,.34)--(5,.50);
+ \draw[pathB] (0,.21)--(.79,.18)--(1.22,.71)--(2.5,.87)--(3.12,1.21)--(3.55,1.89)--(4.26,1.95)--(5,2.71);
+ \draw[line width=2.2pt,saving,opacity=.84] (0,1.45)--(.79,1.08)--(1.22,1.44)--(2.5,.87)--(3.12,1.21)--(3.55,1.89)--(4.26,1.95)--(5,2.71);
+ \node[right,lowerline] at (5,.50){$f$};
+ \node[right,upperline] at (5,2.71){$g$};
+ \node[above,saving] at (1.46,2.02){$\Mix_0(f,g)$};
+ \draw[flow,saving] (1.43,2)--(1.24,1.54);
+ \node[below] at (2.5,0){$x$};
+\end{scope}
+\end{tikzpicture}
+\caption{A jump in direction, shown schematically. On the right the two profiles agree at zero. Their maximum keeps the left side of~$f$ and the right side of~$g$. This is one point in the vertical interval on the left.}\label{fig:order}
+\end{figure}
+
+The graph and its traversal at linear speed in~$J$ are measurable functions of~$\LL$. Indeed the Busemann functions at rational directions and the two endpoints are limits along fixed rays by~\cite[Theorem~5.1(vi)]{BSS}. To invert a given value of~$J$, take the infimum of directions on this dense list whose right value of~$J$ lies above or at that value. Recover the two profiles by one-sided limits and, if they differ, invert the continuous strictly increasing coordinate along~\eqref{eq:mix} by rational approximation. At an endpoint use its single profile. This constructs every rational time of the traversal measurably, hence the continuous traversal and its compact image.
+\section{A bound uniform in the destination}\label{sec:geometry}
+
+We prove the geometric estimate for Theorem~\ref{th:graph} using only~\eqref{eq:curvature}--\eqref{eq:point}. Throughout, a symbol~$Z$ denotes a random variable at least one with a uniform stretched exponential tail,
+\begin{equation*}
+ \PP(Z>v)\le C\exp(-c v^\omega)\qquad(v\ge1)\,.
+\end{equation*}
+The constants and the exponent may change, and may depend on fixed compact sets. All slope estimates take place on a smaller closed interval in the chart of~\eqref{eq:curvature}. The minima used below are attained. Indeed~\eqref{eq:point} and summation imply linear growth from each fixed site at large distances, almost surely. A path of bounded cost stays in a finite ball. Erase loops before taking the minimum.
+
+Put~$A_q(u,v)=T(u,v)-\ell_q(v-u)$. By convexity and~\eqref{eq:curvature}, for~$l>0$,
+\begin{equation}\label{eq:excess}
+ \mg(l,ql+w)-\ell_q(l,ql+w)\ge c\min(w^2/l,|w|)\,.
+\end{equation}
+There is a matching upper bound by~$Cw^2/l$ for small~$|w|/l$. We first give a version of the window argument of~\cite[Section~3]{B} for free passage times only.
+
+\begin{lemma}\label{lem:gate}
+Let~$r\ge2$ be integral. Consider all triples~$u,z,v$ with
+\begin{equation*}
+ |u_1|\le r/2,\quad z_1=r,\quad 2r\le v_1\le 4r,\qquad
+ |P_q(u)|+|P_q(v)|\le D r^{2/3}\,.
+\end{equation*}
+For fixed~$D$, simultaneously for every such triple with~$T(u,z)+T(z,v)=T(u,v)$,
+\begin{equation}\label{eq:gate}
+ |P_q(z)|\le Z r^{2/3}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\step{Connections}
+From one fixed point~$w$ to all sites~$w'$ with~$r/3\le w'_1-w_1\le 30r$ and~$|P_q(w'-w)|\le D' r^{2/3}$,
+\begin{equation}\label{eq:connector}
+ A_q(w,w')\le Z r^{1/3}\,,
+\end{equation}
+for any fixed~$D'$. In coordinates~$(x_1,P_q(x))$ use spacings~$r_j/64$ and~$r_j^{2/3}/64$ at level~$j$, where~$r_j=2^{-j}r\ge64$. Represent~$w'$ by moving back by~$r_j/6$ in the first coordinate, rounding to this grid, then to the lattice, rounding the time first and the height at that time second. Consecutive representatives are separated by positive times comparable to~$r_j$ and have transverse difference at most~$C r_j^{2/3}$. The first link from~$w$ satisfies the same bounds at scale~$r$. The last link to~$w'$ has bounded length.
+
+By the upper quadratic bound and the norm bound, the deterministic excess of each link is at most~$C r_j^{1/3}$, with bounded scales absorbed in the constant. At each level there are at most~$C\exp(Cj)$ possible links, including the final links at the last level. Use~\eqref{eq:point} with parameter~$(v+j+1)^{C_0}$ for sufficiently large~$C_0$. Summing the exceptions and then the link costs gives~\eqref{eq:connector}. The case~$r<64$ follows directly. Central reflection gives the estimate to a fixed point as well. In particular connecting through a single site near~$(r,qr)$ gives~$A_q(u,v)\le Zr^{1/3}$ for all the indicated~$u,v$.
+
+\step{Extensions}
+Put~$w=r^{2/3}$. For integers~$i,j$ take anchors~$a_i,b_j$ at columns~$-10r,12r$ with transverse coordinates nearest~$iw,jw$, respectively. Partition all intermediate sites into bands according to the nearest multiple of~$w$ to their transverse coordinate. For any~$x,y$ in bands~$i,j$ in the time range~$[-r/2,4r]$,
+\begin{equation*}
+ A_q(x,y)\ge A_q(a_i,b_j)-A_q(a_i,x)-A_q(y,b_j)\,.
+\end{equation*}
+Write~$k=|i-j|$ and~$L_{ij}=Z+\log(2+|i|+|j|)$. Applying~\eqref{eq:connector} and~\eqref{eq:point} with powers of~$v+\log(2+|i|+|j|)$ and summing the exceptions gives, by~\eqref{eq:excess},
+\begin{equation}\label{eq:anchor}
+ r^{-1/3}A_q(x,y)
+ \ge c\min(k^2,k r^{1/3})-C(1+k)^{1/3}L_{ij}^{C}\,.
+\end{equation}
+Indeed, the distance between the anchors is at most~$Cr(1+k)$, and rounding their heights costs a bounded amount. One random variable~$Z$ suffices for all bands. If either index is bounded in absolute value by~$D+1$, the right side is at least~$c'k-C_D Z^{C'}$, by absorbing the logarithm and the power~$1/3$ into half the linear lower bound for large~$k$.
+
+Apply this to~$(u,z)$ and~$(z,v)$. Their reduced costs add to~$A_q(u,v)$, already bounded from above. This bounds the band index of~$z$ and proves~\eqref{eq:gate}.
+\end{proof}
+
+\begin{proposition}\label{prop:angle}
+For each~$A\ge1$ there are tight positive integer variables~$J_n(A)$ such that the following holds simultaneously. Let~$\chi_n(u)\in[-A,A]^2$, $\xi_n(v)\in I$, and
+\begin{equation*}
+ j\ge J_n(A)\,,\qquad v_1\ge 2^{j+1} n\,.
+\end{equation*}
+On any minimizing path from~$u$ to~$v$, the first visit~$z$ to column~$2^j n$ satisfies
+\begin{equation}\label{eq:angle}
+ |\xi_n(z)-\xi_n(v)|\le 2^{-j/4}\,.
+\end{equation}
+Here and below we take~$n$ sufficiently large.
+\end{proposition}
+
+\begin{proof}
+Set~$r=2^k n$, with~$2^k\ge2A+2$. Cover the slopes~$\theta+a n^{-1/3}\xi$, $\dist(\xi,I)\le1$, by a grid of mesh at most~$r^{-1/3}$ having~$O(1+2^{k/3})$ elements. Each~$v$ with~$2r\le v_1\le4r$ and~$\dist(\xi_n(v),I)\le1$ has a grid slope~$q$ within~$r^{-1/3}$ of~$v_2/v_1$. Thus~$|P_q(v)|\le4r^{2/3}$, and for all allowed starts~$|P_q(u)|\le C_A n^{2/3}$. Apply Lemma~\ref{lem:gate} at every grid slope, summing over the grid and over~$k$ with a large power of~$v'+k+1$ as tail parameter, $v'\ge1$. With a single~$Z_n$ of uniform stretched exponential tail, any visit~$z$ at~$r$ satisfies
+\begin{equation}\label{eq:oneangle}
+ |\xi_n(z)-\xi_n(v)|\le C_A(Z_n+k+1)^C 2^{-k/3}\,.
+\end{equation}
+
+Begin at the scale with~$2r\le v_1<4r$. Replace~$v$ by the first hit at~$r$, halve~$r$ and continue (Figure~\ref{fig:descent}). Each prefix is minimizing. Take~$J_n(A)$ large enough that~$2^{J_n(A)}\ge 2A+2$ and the sum of the right side of~\eqref{eq:oneangle} over~$k\ge j$ is at most~$2^{-j/4}$ for every~$j\ge J_n(A)$. The least such index satisfies~$2^{J_n(A)}\le C_A(1+Z_n)^{C_A}$, since any fixed power of~$j+1$ can be absorbed in~$C2^{j/24}$. The sum keeps all intermediate slopes in the enlarged interval, so the induction is valid. The selected hits are first hits on the original path, by nearest-neighbor motion.
+
+We record another consequence of the same grid. For all pairs~$u,v$ in the single-scale comparison above, the upper bound through a fixed site and the lower bound~\eqref{eq:anchor} give~$|A_q(u,v)|\le C_A(Z_n+k+1)^C r^{1/3}$, enlarging~$Z_n$ if necessary. Since~$|q-\theta|\le C n^{-1/3}$ and~$|P_q(v-u)|\le C_A r^{2/3}$, Taylor's theorem gives, uniformly at these scales,
+\begin{equation}\label{eq:cost}
+ |K_n(\chi_n(u);\chi_n(v))|
+ \le C_A\big(2^k+(Z_n+k+1)^C 2^{k/3}\big)\,.
+\end{equation}
+Indeed, the change in the supporting form is at most~$C_A(r n^{-2/3}+r^{2/3}n^{-1/3})$.
+\end{proof}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.94cm,font=\small]
+ \fill[window] (0,-.5) rectangle (1.05,.46);
+ \draw[thin,guide] (0,-.64)--(0,2.56) (0,0)--(12.1,0);
+ \foreach \x/\lab in {2.4/{r/2},4.8/{r},9.6/{2r}}{
+   \draw[trace] (\x,-.38)--(\x,2.52);
+   \node[below] at (\x,-.4){$\lab$};}
+ \draw[guide,thin] (0,0)--(11.45,2.23)
+        (0,0)--(4.8,.52) (0,0)--(2.4,.61);
+ \draw[lowerline,line width=1.15pt,line join=round] (.47,.1)--(1.05,.41)--(1.61,.21)--(2.12,.52)--(2.4,.61)--(2.72,.44)--(3.2,.64)--(3.76,.3)--(4.04,.55)--(4.8,.52)--(5.36,.98)--(5.68,.7)--(6.34,1.08)--(7.05,.96)--(7.44,1.41)--(8.27,1.18)--(9.03,1.83)--(9.54,1.54)--(10.24,2.08)--(10.72,1.95)--(11.45,2.23);
+ \foreach \x/\y/\lab in {.47/.1/u,2.4/.61/{z'},4.8/.52/z,11.45/2.23/v}{
+  \node[markpoint] at (\x,\y){};
+  \node[above=2pt,fill=white,inner sep=.65pt] at (\x,\y){$\lab$};}
+ \draw[flow,saving] (9.1,2.39) to[bend right=10] (5.37,1.65);
+ \draw[flow,saving] (4.38,1.68) to[bend right=12] (2.65,1.24);
+ \node[above,saving] at (6.4,2.17){shorten the trip};
+\end{tikzpicture}
+\caption{Successive first visits, drawn in coordinates sheared by~$\theta$. A grid of directions controls the change of slope, first from~$v$ to~$z$, then from~$z$ to~$z'$. Each slope is measured from the origin. The sum of the errors is independent of the number of steps.}\label{fig:descent}
+\end{figure}
+\section{Directional limits on the lattice}\label{sec:lattice}
+
+We now work at the lattice scale. The bulk convergence~\eqref{eq:bulk} plays no role in this section. Take a small closed interval~$\J$ about~$\theta$ in the interior of the chart of~\eqref{eq:curvature}. The geometric bounds below hold on a slightly larger closed interval too, by leaving room in the chart.
+
+Write~$D(u,v)$ for passage time between two columns at least two apart, restricted to the strip and omitting vertical edges on both faces. Let~$C_R(i,v)$ be the minimum cost from~$(R,i)$ to~$v$ with~$v_1>R$, staying strictly to the right of column~$R$ after the first step. We use two different cuts. A \emph{last} visit to~$R$ puts the remaining trip in this half-plane. A \emph{first} visit to a later column gives a strip crossing.
+
+\subsection{Uniform control near a start}
+
+We need a local test for straightness. For a lattice site~$u$ and a dyadic integer~$r$ there is an event~$E(u,r)$ determined by edges within distance~$C_0r$ of~$u$ such that
+\begin{align}
+ \PP(E(u,r)^c)&\le C\exp(-c r^\omega)\,,\label{eq:localprob}\\
+ E(u,r)&\ \Longrightarrow\
+ |T(x,y)-\mg(y-x)|\le\sqrt r
+           \quad (x,y\in B(u,10r))\,.\label{eq:localT}
+\end{align}
+Indeed, test the displayed estimate for distances restricted to~$B(u,C_0r)$. Require in addition that all these distances are at most~$C_1r$, and that the cost from any site of the inner ball to the inner vertex boundary of the larger ball, within that ball, exceeds~$C_1r$. This forces agreement with free distances. To bound the failure probability, first apply~\eqref{eq:point} to free distances on the inner ball. The tail parameter is at least~$c r^{1/6}$ at all nonzero displacements. Choose~$C_1$ larger than the maximum scaled norm cost plus two. Then choose~$C_0$ so large that the norm cost to the boundary is at least~$2C_1r$. By~\eqref{eq:point} the free costs to that boundary exceed~$C_1r$ except with the stated kind of probability. On these two events free minimizers stay inside, and all tests pass. Both union bounds are polynomial in~$r$. The use of \emph{restricted} distances in the test will matter in Section~\ref{sec:comp}.
+
+\begin{lemma}\label{lem:cone}
+At a fixed lattice start~$u$, simultaneously for all destinations~$v$ whose chord from~$u$ has slope~$q\in\J$ and positive horizontal length, the following holds for every minimizing path, free or restricted to the half-plane to the right of the start. At each visit to~$u+w$ with~$|w|\ge Z$,
+\begin{equation}\label{eq:cone}
+ w_1>0\,,\qquad \left|\frac{w_2}{w_1}-q\right|\le C |w|^{-1/4}\,.
+\end{equation}
+Moreover, for every fixed pair in this sector with horizontal length at least two, $0\le D(u,v)-T(u,v)\le Z$.
+\end{lemma}
+
+\begin{proof}
+Translate to~$u=0$. First consider free paths. Take~$Z$ to be a sufficiently large fixed constant plus four times the largest failing dyadic radius in~\eqref{eq:localprob} at zero, using zero if there is none. It has a stretched exponential tail.
+
+Let~$w,z$ be visits in path order with~$r\le |w|<2r$ and~$|z|\le 5r$. Suppose~$z_1>0$ and its slope~$\alpha$ lies in a fixed slightly larger interval. Optimality and subtraction of~$\ell_\alpha$ give
+\begin{equation}\label{eq:coneStep}
+ \mg(w)-\ell_\alpha(w)\le
+ \mg(w)+\mg(z-w)-\mg(z)\le3\sqrt r\,.
+\end{equation}
+On the unit circle the gap on the left vanishes only in the forward direction of slope~$\alpha$. A second direction of equality would force a segment of linearity next to that slope, contrary to~\eqref{eq:curvature}. By compactness and~\eqref{eq:excess}, for large~$r$ we obtain~$w_1>0$ and~$|w_2/w_1-\alpha|\le Cr^{-1/4}$.
+
+Starting at the visit of interest, take the next visit of radius at least twice the current radius if the destination is that far, and otherwise take the destination. Repeat until reaching it. The overshoot in a doubling is at most one. Reading the estimates backwards, the sum of errors is at most~$C|w|^{-1/4}$. For a sufficiently large initial radius this keeps all intervening slopes in the larger interval, proving~\eqref{eq:cone}. The estimates were on entire balls, so no union over destinations is required. In particular for free paths the bound from any visit of radius~$|w|$ uses only tests at dyadic~$r\ge |w|/2$.
+
+Apply the free assertion from both ends of a fixed chord, using central reflection at the second end. All visits on or beyond either face are within~$Z$ of the corresponding end. Take the last visit to the initial face and the first subsequent visit to the final face. Retain the path between the adjacent interior columns and reconnect to the prescribed ends using vertical steps on those interior columns. The two connections cost at most another~$Z$ by the exponential moment and a union bound over possible heights up to any fixed radius. This proves the estimate for~$D-T$.
+
+For a half-plane path the prefix ending at~$z$ in~\eqref{eq:coneStep} costs at most~$D(0,z)$ by substitution when~$z_1\ge2$. For the chart in use the comparison~$D(0,z)-T(0,z)\le\sqrt r$ holds simultaneously for all such~$z$ in the ball, for dyadic~$r\ge Z$, by the just proved fixed-pair estimate and summation. The finitely many~$z$ with~$z_1=1$ in the chart can use prescribed half-plane connections with the same bound after increasing~$Z$. Thus~\eqref{eq:coneStep} holds with a larger constant and the same induction proves the half-plane assertion.
+\end{proof}
+
+\subsection{An ordered family in a half-plane}
+
+For~$i<j$ and~$s\ge2$ set
+\begin{equation*}
+ D_s(i,l)=D((R,i),(R+s,l))\,,\qquad
+ B_R(i,j;v)=C_R(i,v)-C_R(j,v)\,.
+\end{equation*}
+The difference is bounded in absolute value by the cost of the two first horizontal edges and a vertical connection on column~$R+1$. For~$p=g'(q)$ with~$q$ in our chart put
+\begin{equation*}
+ G_s^p(i)=\min_l\{D_s(i,l)-pl\}\,,\qquad
+ B_s^p(i,j)=G_s^p(i)-G_s^p(j)\,.
+\end{equation*}
+The dependence on~$R$ is suppressed. Since~$|p|<\mg(0,1)$, these minima are attained and integrable. Indeed equality in the vertical bound would give a second direction of support. For fixed~$i,s$ the deterministic cost minus the credit is bounded below by~$c|l|-C_{i,s}$. Use~\eqref{eq:point} and sum over~$l$ for the lower tail, and use a prescribed path for the upper tail. Translation invariance gives
+\begin{equation}\label{eq:expected}
+ \E B_s^p(i,j)=p(j-i)\,.
+\end{equation}
+
+The function~$\Delta(l)=D_s(i,l)-D_s(j,l)$ is nondecreasing. In fact crossings with reversed ends meet by planarity and exchanging their tails gives the inequality. For any common terminal costs~$f(l)$, if~$l_i,l_j$ minimize from~$i,j$, respectively, then
+\begin{equation}\label{eq:bracket}
+ \Delta(l_i)\le\min_l(D_s(i,l)+f(l))-\min_l(D_s(j,l)+f(l))
+                  \le\Delta(l_j)\,.
+\end{equation}
+This follows by testing each minimizing height from the other start. In particular~$B_s^p(i,j)$ is nondecreasing in~$p$. For~$p<p'$ let~$l$ minimize from~$j$ at~$p$ and~$l'$ from~$i$ at~$p'$. If~$l\le l'$, apply~\eqref{eq:bracket}. Otherwise use
+\begin{equation*}
+ G_s^{p'}(i)-G_s^p(i)\ge-(p'-p)l'\ge-(p'-p)l
+                 \ge G_s^{p'}(j)-G_s^p(j)\,.
+\end{equation*}
+
+\begin{proposition}\label{prop:half}
+For each deterministic~$q$ in the interior of~$\J$, almost surely all differences~$B_R(i,j;v)$ have a limit as~$v_1\to\infty$ and~$v_2/v_1\to q$. For~$i<j$ these limits are nondecreasing in~$q$ on any fixed countable dense list of directions. At all other directions every subsequential limit is bracketed by the left and right limits from the list.
+\end{proposition}
+
+\begin{proof}
+For~$v_1>R+s$ split the half-plane minimum at its first hit of column~$R+s$. Thus~$C_R(i,v)=\min_l(D_s(i,l)+f_v(l))$, where~$f_v(l)$ is the remaining minimum from~$(R+s,l)$ in the open half-plane to the right of~$R$. The continuation can return across~$R+s$ (Figure~\ref{fig:cuts}). Every such concatenation is feasible. A first hit of a minimizing path realizes a minimizing height. By Lemma~\ref{lem:cone}, simultaneously for all destinations in a fixed smaller sector and both starts, once~$s$ is sufficiently large, these first heights satisfy
+\begin{equation}\label{eq:exit}
+ \left|l_i-i-s\frac{v_2-i}{v_1-R}\right|\le C s^{3/4}
+\end{equation}
+and the same bound from~$j$.
+
+For any fixed~$\alpha$ in the chart, every minimizing height in~$G_s^{g'(\alpha)}(i)$ satisfies~$(l-i)/s\to\alpha$ almost surely. To verify this, for any fixed~$\epsilon>0$ and~$|l-i-s\alpha|\ge\epsilon s$, the deterministic excess over the supporting line is at least~$c_\epsilon(s+|l-i|)$ by~\eqref{eq:excess}. The lower test~$D\ge T$,~\eqref{eq:point} and summation over~$s,l$ exclude the loss of half this excess eventually. A single competitor at height nearest~$i+s\alpha$ has excess~$o(s)$ almost surely by the fixed-pair comparison in Lemma~\ref{lem:cone} and~\eqref{eq:point}. Use a countable sequence of~$\epsilon$'s.
+
+Take~$p_\pm=g'(q\pm\epsilon)$. For all sufficiently large~$s$, the lower-tilt exits from both starts are below, and the upper-tilt exits above, every first height in~\eqref{eq:exit} once~$v_1$ is large and~$v_2/v_1$ sufficiently close to~$q$. Thus~\eqref{eq:bracket} gives
+\begin{equation}\label{eq:squeezed}
+ B_s^{p_-}(i,j)\le B_R(i,j;v)\le B_s^{p_+}(i,j)\,.
+\end{equation}
+For fixed deterministic~$q$ choose a summable positive sequence~$\epsilon_k\downarrow0$. Choose deterministic increasing~$s_k$ so large that the required separation for~$\epsilon_k$ holds with probability at least~$1-2^{-k}$. This is possible by~\eqref{eq:exit} and the almost sure convergence of the two tilted exits. By monotonicity and~\eqref{eq:expected}, the sum of the expected nonnegative gaps at these~$s_k$ is at most~$C(j-i)\sum_k\epsilon_k$. Hence almost surely the gaps tend to zero and the bounds eventually hold in a neighborhood of the prescribed direction at infinity. This proves existence simultaneously for every sequence in that direction.
+
+For two distinct directions, take any one rational slope strictly between them. The corresponding tilted difference at any sufficiently large~$s$ is an upper bound near the smaller direction and a lower bound near the larger one. All these comparisons are simultaneous by countability of the intermediate slopes and uniformity in~\eqref{eq:exit}. This proves the asserted ordering and bracketing.
+\end{proof}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1cm,y=.97cm,font=\small]
+ \fill[window!70] (2.9,-.08) rectangle (7.2,2.38);
+ \draw[thin,guide] (2.9,-.08)--(2.9,2.38) (7.2,-.08)--(7.2,2.38);
+ \draw[guide,thin] (1.66,.08)--(1.66,1.94);
+ \draw[guide,line width=1.1pt] (1.66,1.83)--(2.2,2.02)--(3.43,2.04)--(3.73,1.62)--(2.49,.82)--(2.9,.49);
+ \draw[pathA] (2.9,.49)--(3.63,.65)--(4.29,.34)--(5.25,.84)--(5.07,1.14)--(5.99,1.31)--(6.52,1.07)--(7.2,1.26);
+ \draw[pathB] (7.2,1.26)--(7.74,.94)--(7.83,.56)--(6.48,.41)--(6.85,.13)--(8.26,.37)--(9.14,1.39)--(10.47,1.77);
+ \foreach \x/\y in {1.66/1.83,2.9/.49,7.2/1.26,10.47/1.77}{\node[markpoint] at (\x,\y){};}
+ \node[left] at (1.58,1.83){$u$};
+ \node[right] at (10.47,1.77){$v$};
+ \node[above] at (2.9,2.38){last visit to $R$};
+ \node[above] at (7.2,2.38){first hit of $R+s$};
+ \node[above,lowerline] at (4.39,.94){$D_s$};
+ \node[below,upperline] at (8.47,.16){$f_v$};
+\end{tikzpicture}
+\caption{The last visit determines the half-plane problem. The first subsequent hit gives the strip crossing in blue. The dashed continuation stays to the right of~$R$ but can return to the strip.}\label{fig:cuts}
+\end{figure}
+\subsection{Returning to the plane}
+
+For~$u_1\le R<v_1$ we have the exact identity
+\begin{equation}\label{eq:last}
+ T(u,v)=\min_{l\in\Z}\{T(u,(R,l))+C_R(l,v)\}\,.
+\end{equation}
+Indeed, use the last visit to column~$R$ for one inequality and concatenate for the other. Fix~$u,R$. For all sufficiently distant destinations in any smaller closed sector about~$\theta$, the last heights in~\eqref{eq:last} belong to a finite random interval~$E_R(u)$. This follows from~\eqref{eq:cone}, since a visit at large radius has positive horizontal displacement and bounded slope from~$u$. The statement holds simultaneously for all lattice starts and columns by countability. In particular
+\begin{equation}\label{eq:visits}
+ E_0((0,i))=[i-Z_i,i+Z_i]\cap\Z
+\end{equation}
+is admissible with~$Z_i$ of uniform stretched exponential tail. We work in a smaller open sector henceforth.
+
+Let~$B_R^\alpha(0,l)$ denote the limit in Proposition~\ref{prop:half} for a deterministic~$\alpha$, using zero when~$l=0$ and antisymmetry when~$l<0$. Subtracting~\eqref{eq:last} from~$C_R(0,v)$ gives in the limit
+\begin{equation}\label{eq:max}
+ L_R^\alpha(u)=\max_{l\in E_R(u)}
+        \{B_R^\alpha(0,l)-T(u,(R,l))\}\,.
+\end{equation}
+Taking~$R\ge\max(0,u_1)$ proves~\eqref{eq:Bq} with~$F^\alpha(u)=L_R^\alpha(u)-L_R^\alpha(0)$. These differences are independent of the chosen~$R$.
+
+Take a countable dense list of deterministic slopes. All the preceding conclusions hold on one event for this list. Each~$B_R^\alpha(0,l)$ is monotone in~$\alpha$ on the list, with the sense depending on the sign of~$l$. Taking one-sided limits in the finite maxima~\eqref{eq:max} constructs both~$F^{q-}$ and~$F^{q+}$ at every slope in the smaller sector. The plus version is right continuous with the minus version as its left limit, in the topology of convergence at all lattice sites. There are at most countably many discontinuities since this is true for all the half-plane differences. For any prescribed~$q$ the two values agree almost surely with~\eqref{eq:Bq}. Indeed each side can be realized by vertices tending to infinity in direction~$q$, by diagonal approximation along the dense list on successively larger finite sets of starts. This reasoning also shows independence of the deterministic list by passing to its union with a second list.
+
+For the scaled graph, almost surely for every sufficiently large~$n$ and all~$\xi\in I$, both~$(\xi,H_n^{\xi\pm})$ belong to~$\GG_n(\infty)$. Use the same approximation from within~$I$ at its two deterministic endpoints, where the sides agree. The event here is simultaneous because there are only countably many scaled endpoint directions.
+
+\begin{corollary}\label{cor:mean}
+At a deterministic direction~$q$ in this sector, $\E F^q(u)=\ell_q(u)$ for every~$u$.
+\end{corollary}
+
+\begin{proof}
+Translation and~\eqref{eq:Bq} show that~$\rho(u)=\E F^q(u)$ is additive. Indeed the law of~$F^q(u+w)-F^q(u)$ is that of~$F^q(w)$, and~$|F^q(w)|\le T(0,w)$. Extend~$\rho$ linearly. Apply the same bound at~$kw$ and let~$k\to\infty$ to obtain~$\rho\le\mg$. If~$q$ is rational take an integer~$w$ of that slope with~$w_1>0$. By dominated convergence,
+\begin{equation*}
+ \rho(w)=\lim_{k\to\infty}
+       \big(\E T(0,kw)-\E T(0,(k-1)w)\big)=\mg(w)\,,
+\end{equation*}
+where the last equality follows by averaging and~\eqref{eq:point}. Thus~$\rho=\ell_q$ by differentiability. For general deterministic~$q$, approximate by rational slopes. The one-sided limits agree at~$q$ almost surely, and the same domination gives the conclusion.
+\end{proof}
+
+\begin{lemma}\label{lem:ordered}
+With probability tending to one, simultaneously for all integers~$m\ge1$ the quantities
+\begin{equation}\label{eq:opp}
+ H_n^{\xi\pm}(m,0)-H_n^{\xi\pm}(-m,0)
+\end{equation}
+are nondecreasing in~$\xi\in I$, with the minus value first. The same holds for any choice of one lattice neighbor at each end in the spatial interpolation.
+\end{lemma}
+
+\begin{proof}
+For these neighbors let~$i<j$ be the heights on column zero. Their gap is at least~$ca n^{2/3}m$ for large~$n$. By~\eqref{eq:visits} the intervals~$E_0((0,i))$ and~$E_0((0,j))$ are strictly ordered except with probability~$C\exp(-c(n^{2/3}m)^\omega)$. Sum over~$m$ and the at most four choices per pair.
+
+On the ordering event take~$\alpha<\beta$ on the deterministic list in the smaller sector. In~\eqref{eq:max} with~$R=0$ use a maximizing height~$l$ from~$(0,i)$ for~$\beta$ and~$l'$ from~$(0,j)$ for~$\alpha$. We have~$l<l'$. Testing those heights at the other slope gives
+\begin{align*}
+ L_0^\beta(0,i)-L_0^\alpha(0,i)
+ &\le B_0^\beta(0,l)-B_0^\alpha(0,l)\\
+ &\le B_0^\beta(0,l')-B_0^\alpha(0,l')\\
+ &\le L_0^\beta(0,j)-L_0^\alpha(0,j)\,.
+\end{align*}
+The middle inequality is Proposition~\ref{prop:half} for the pair~$l,l'$, using additivity of passage differences. The normalizing constants cancel in the increment. Take one-sided limits. The supporting form subtracted in~\eqref{eq:profile} is the same at every direction in the scaled chart. Interpolation gives a convex combination of the four increments, with weights independent of direction.
+\end{proof}
+\section{Competition on a distant column}\label{sec:comp}
+
+For two starting heights~$i<j$ on column zero, write~$u_l=(0,l)$ and~$v_k=(m,k)$. The difference
+\begin{equation}\label{eq:D}
+ \Delta_m(k)=T(u_i,v_k)-T(u_j,v_k)
+\end{equation}
+need not be monotone in~$k$. A path can go behind either of the two columns. Also, the largest edge weight along a column segment of length~$m$ can be much larger than~$n^{1/3}$ if~$m$ grows fast. The following estimate controls just the edges that matter.
+
+\begin{proposition}\label{prop:jump}
+Fix~$A,c_0>0$. Suppose~$|i|+|j|\le A n^{2/3}$ and~$j-i\ge c_0 n^{2/3}$. Write~$I_{n,m}=\{k:\xi_n(v_k)\in I\}$. For all sufficiently large~$n$ and every deterministic~$m\ge n$, except with probability~$C\exp(-c n^\omega)$,
+\begin{equation}\label{eq:jump}
+ \Delta_m(k_+)-\Delta_m(k_-)\le C n^{1/6}
+ \qquad(k_\pm\in I_{n,m},\ k_+\le k_-+1)\,.
+\end{equation}
+\end{proposition}
+
+If~$k_+\le k_-$,~\eqref{eq:jump} bounds a downward excursion, however long. If~$k_+=k_-+1$, it bounds an upward step between adjacent sites. The exception bound is uniform in~$m$. We impose the estimate separately for each chosen column.
+
+\begin{proof}
+\step{A threshold determined on the left}
+For an integer~$s$ with~$2\le s<m$, let~$f_l(h)$ be the minimum cost from~$u_l$ to~$u_h$ using only columns strictly to the left of~$s$. Put~$d=\lfloor(i+j)/2\rfloor$ and define
+\begin{equation*}
+ A_s(y)=\min_{h\le d}\{f_i(h)+D_s(h,y)\}\,,\qquad
+ B_s(y)=\min_{h>d}\{f_j(h)+D_s(h,y)\}\,,
+\end{equation*}
+with the strip costs at~$R=0$. These minima are attained by linear growth of free costs from each start. The difference~$A_s-B_s$ is nondecreasing. To see it, take optimizing heights for~$A_s$ at the higher of two sites and~$B_s$ at the lower site and exchange tails of the two strip crossings. For a real threshold~$t$ let
+\begin{equation}\label{eq:cutoff}
+ Y_s(t)=\sup\{y\in\Z:A_s(y)-B_s(y)<t\}\,,
+\end{equation}
+allowing both infinities. It uses only edges with both ends in columns at most~$s$.
+
+By Lemma~\ref{lem:cone} at~$u_i,u_j$, outside probability~$C\exp(-c n^\omega)$, all visits to column zero by minimizing paths from~$u_i$ to the indicated destinations have height at most~$d$, and all such visits from~$u_j$ have height above~$d$. Indeed the chord slopes are in~$\J$ for large~$n$, since~$m\ge n$. Work on this event.
+
+Suppose that
+\begin{equation}\label{eq:straddle}
+ \Delta_m(k_-)<t<\Delta_m(k_+)\,,\qquad k_+\le k_-+1\,.
+\end{equation}
+Take minimizing paths from~$u_i$ to~$v_{k_-}$ and from~$u_j$ to~$v_{k_+}$. Let~$y_-,y_+$ be their first heights at~$s$. We claim
+\begin{equation}\label{eq:pin}
+ y_-\le Y_s(t)<y_+\,.
+\end{equation}
+At~$y_-$ the first prefix has cost~$A_s(y_-)$, by splitting at its last visit to column zero before this first hit. The competing prefix price~$B_s(y_-)$ is at least the free cost from~$u_j$. Following the first suffix from this site therefore gives~$A_s(y_-)-B_s(y_-)\le \Delta_m(k_-)$. At~$y_+$ the reversed argument gives~$A_s(y_+)-B_s(y_+)\ge \Delta_m(k_+)$. This proves~\eqref{eq:pin} without resolving any ties within a class.
+
+\step{Locating the destinations}
+Choose an integer~$H>C_0+10$, with~$C_0$ from~\eqref{eq:localprob}--\eqref{eq:localT}. For a dyadic~$r$ with~$Hr<m/2$, set~$s=m-Hr$. If both destinations pass the local tests at \emph{every larger dyadic radius}, the proof of Lemma~\ref{lem:cone} in reverse gives
+\begin{equation*}
+ |y_\pm-k_\pm|\le C_H r
+\end{equation*}
+for all sufficiently large~$r$. Indeed the horizontal distance to the column is~$Hr$ and the estimate for a visit of at least this radius uses only tests above~$r$. In reverse one applies central reflection at the destination, which leaves the ball tests unchanged. The bound applies to every visit, including the first in the original orientation.
+
+By~\eqref{eq:pin}, $k_-\le Y_s(t)+C_Hr$ and~$k_+\ge Y_s(t)-C_Hr$. The condition~$k_+\le k_-+1$ now places \emph{both} endpoints in the interval
+\begin{equation}\label{eq:near}
+ |k-Y_s(t)|\le C_Hr+1
+\end{equation}
+on column~$m$ (Figure~\ref{fig:threshold}). This is where the order of the two values enters.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=1cm,font=\small]
+ \fill[window!88] (0,-.08) rectangle (6.25,2.95);
+ \draw[thin,guide] (0,-.08)--(0,2.95) (6.25,-.08)--(6.25,2.95) (10,-.08)--(10,2.95);
+ \fill[saving!9] (10,1.22) circle(.81);
+ \draw[densely dashed,saving] (10,1.22) circle(.81);
+ \draw[trace] (6.25,1.54)--(10.73,1.54);
+ \draw[pathA] (0,.46)--(1.11,.63)--(1.87,.42)--(2.51,.74)--(3.75,.95)--(4.44,.78)--(5.41,1.14)--(6.25,1.04)--(7.46,1.31)--(8.7,1.26)--(9.26,1.08)--(10,1.22);
+ \draw[pathB] (0,2.65)--(1,2.39)--(2,2.57)--(3.23,2.03)--(4.19,2.39)--(5,2.16)--(6.25,2.04)--(7.46,2.18)--(8.03,1.89)--(9.02,2.09)--(10,1.83);
+ \foreach \x/\y in {0/.46,0/2.65,6.25/1.04,6.25/2.04,10/1.22,10/1.83}{
+    \node[markpoint] at (\x,\y){};}
+ \node[left] at (0,.46){$u_i$};
+ \node[left] at (0,2.65){$u_j$};
+ \node[above] at (6.25,2.95){$s=m-Hr$};
+ \node[above] at (10,2.95){$m$};
+ \node[left,fill=window!88,inner sep=1pt] at (6.16,1.53){$Y_s(t)$};
+ \node[right] at (10.86,1.15){$v_{k_-}$};
+ \node[right] at (10.86,1.95){$v_{k_+}$};
+ \node[below] at (3.17,-.1){weights determining the threshold};
+ \node[below,saving] at (10,-.1){local test};
+\end{tikzpicture}
+\caption{An upward step through a threshold. The two paths cross the earlier column on opposite sides of~$Y_s(t)$. A test around a possible destination uses no weight from that earlier region. The same localization holds for a downward excursion of any length.}\label{fig:threshold}
+\end{figure}
+
+\step{Paying for a failure}
+Fix~$t$ and take a dyadic~$r_0\in[n^{1/6},2n^{1/6})$. If some pair in~\eqref{eq:straddle} has a failed test at either endpoint on a scale at least~$r_0$, take the largest failing dyadic radius~$r$ for that pair. This is finite almost surely by~\eqref{eq:localprob} and finiteness of the column interval. For~$Hr\ge m/2$ sum directly over~$O(m)$ vertices, at cost~$C r\exp(-c r^\omega)$ per scale. For~$Hr<m/2$, condition only on weights of edges with both ends in columns at most~$s=m-Hr$. The interval~\eqref{eq:near} is now fixed, taken empty for an infinite cutoff. Each test~$E(v_k,r)$ there is independent of the conditioning. The probability of any failure in this interval is thus at most
+\begin{equation*}
+ C_H r\exp(-c r^\omega)\,.
+\end{equation*}
+We used the largest failure to deduce inclusion in this event. We did not condition on the choice of the pair, on the larger tests, or on the paths. Summing over scales excludes all such failures with probability at least~$1-C\exp(-c n^{\omega'})$ for some~$\omega'>0$.
+
+Apply~\eqref{eq:near} once more at~$r_0$. With the same conditioning the sum of vertical weights in the indicated interval is at most~$C'_H r_0$ except with probability~$C\exp(-c r_0)$ by the exponential moment. Every pair in~\eqref{eq:straddle} then satisfies
+\begin{equation*}
+ \Delta_m(k_+)-\Delta_m(k_-)\le2T(v_{k_+},v_{k_-})\le 2C'_H r_0\,.
+\end{equation*}
+Finally~$|\Delta_m(k)|\le T(u_i,u_j)\le n$ simultaneously except with probability~$C\exp(-cn)$ by the prescribed vertical path. Sum over integer thresholds in~$[-n,n]$. Every difference greater than one contains such a threshold strictly between its values. This proves~\eqref{eq:jump}.
+\end{proof}
+\section{Convergence of the whole graph}\label{sec:graph}
+
+\subsection{Every limit is a landscape horofunction}
+
+From any subsequence take a further subsequence on which the bulk field and the countably many indices~$J_n(A)$, $A=1,2,\ldots$, converge jointly in distribution. This is possible by~\eqref{eq:bulk} and tightness in the product space. By the Skorokhod representation theorem work on a coupling on which convergence is almost sure. We may include the original lattice environments by sampling from their conditional distributions given these variables, since all spaces are standard Borel. We use only their individual laws. In this coupling
+\begin{equation}\label{eq:coupled}
+ K_n\longrightarrow\LL\ \text{ locally uniformly},\qquad
+ \sup_n J_n(A)<\infty\ \text{ for every integral } A
+\end{equation}
+almost surely. We give a pathwise argument on this event and the continuum event of Section~\ref{sec:target}.
+
+Take any sequence of vertices~$v=v(n)$ with~$v_1/n\to\infty$, $\xi_n(v)\in I$. Given a box~$[-A,A]^2$ of starts, take~$j$ larger than the bound in~\eqref{eq:coupled} for~$A+2$, with~$2^j>A+2$. Write~$t_j=2^j$. By Proposition~\ref{prop:angle}, for all large~$n$ and all lattice starts~$p=\chi_n(u)$ in the enlarged box,
+\begin{equation}\label{eq:cut}
+ H_{n,v}(p)=\max_{y}\{K_n(p;y,t_j)+H_{n,v}(y,t_j)\}\,.
+\end{equation}
+Here the maximum runs over lattice coordinates on the column~$t_j n$ satisfying~$|y/t_j-\xi_n(v)|\le 2^{-j/4}$. The triangle inequality gives one side for every~$y$. A first visit gives equality. In particular the cost from~$(y,t_j)$ to the destination may use earlier columns.
+
+The range of~$y$ lies in a fixed compact interval, the same for all starts. Differences of~\eqref{eq:cut} at two starts are bounded in absolute value by the largest corresponding absolute difference of~$K_n$ on this interval. This gives boundedness by normalization at zero and equicontinuity on the grid by~\eqref{eq:coupled}. Each interpolated value is a convex combination of grid values at vanishing distance, so the interpolants are relatively compact locally uniformly.
+
+Pass to a further subsequence on which~$(\xi_n(v),H_{n,v})\to(\xi,h)$. The triangle inequality between any two starts and~$v$ gives~\eqref{eq:dom} after rounding the starts and passing to the limit. For each fixed sufficiently large~$j$ and each fixed start, a convergent subsequence of maximizing coordinates in~\eqref{eq:cut} gives equality in~\eqref{eq:dom} with~$|y_j/t_j-\xi|\le 2^{-j/4}$. No common subsequence of maximizing coordinates is needed. Lemma~\ref{lem:test} proves~$(\xi,h)\in\GG$.
+
+This argument applies to every sequence on the same event. In particular, if~$m_n/n\to\infty$, the union over~$n$ of~$\GG_n(m_n)$ is relatively compact and
+\begin{equation}\label{eq:upper}
+ \sup_{z\in\GG_n(m_n)}\dist(z,\GG)\longrightarrow0\,.
+\end{equation}
+Indeed, approximate a chosen element of the closure by one of its defining vertices to within~$1/n$. This also covers every element of~$\GG_n(\infty)$.
+
+\subsection{Finding every intermediate profile}
+
+On column~$m=m_n$ write~$z_k=(\xi_n(v_k),H_{n,v_k})$, $k\in I_{n,m}$, in increasing order of~$k$. Its direction spacing~$n^{1/3}/(am)$ tends to zero. We claim almost surely
+\begin{equation}\label{eq:Jstep}
+ \max_k|J(z_{k+1})-J(z_k)|\longrightarrow0\,,\qquad
+ \max_{k\le l}(J(z_k)-J(z_l))\longrightarrow0\,.
+\end{equation}
+Only indices in the list are used. Fix a positive integer~$j$ in~\eqref{eq:J}. The corresponding increment of~$H_{n,v_k}$ is a convex combination of at most four differences of the form~\eqref{eq:D}, each with a deterministic linear term subtracted, divided by~$b n^{1/3}$. They use the lattice neighbors of~$-j,j$ at time zero. Proposition~\ref{prop:jump} applies with constants depending on~$j$ and summable exception probabilities. Thus each scaled difference has largest backward excursion and largest absolute step tending to zero. This applies to every~$j$ on the same event. Use monotonicity and the Lipschitz bound of the arctangent, then truncate the uniformly convergent series, to prove~\eqref{eq:Jstep}.
+
+The first and last vertices tend to the ends of~$\GG$, by~\eqref{eq:upper}, relative compactness and the singleton fibers at the two endpoint directions. Hence the first assertion in~\eqref{eq:Jstep} makes the list of~$J$ values approach every value of~$J(\GG)$. By compactness and Lemma~\ref{lem:order} the column sets converge to~$\GG$ in Hausdorff distance. Indeed any subsequential limit of these compact sets is contained in~$\GG$ and has the full image under~$J$. This proves convergence also for~$\GG_n(m_n)$ by inclusion and~\eqref{eq:upper}.
+
+For each fixed~$n$, the compact sets~$\GG_n(M)$ converge in Hausdorff distance to their intersection as~$M\to\infty$. Choose deterministic~$M_n\ge m_n$ so large that their distance at~$M_n$ from~$\GG_n(\infty)$ exceeds~$1/n$ with probability at most~$2^{-n}$. The same single-column argument applies to~$M_n$ on this coupling. Thus~$\GG_n(\infty)$ also converges to~$\GG$. This proves Theorem~\ref{th:graph}.
+
+\subsection{Traversals with small backward excursions}
+
+Here is the deterministic observation we use to compare speeds. Suppose continuous curves~$\gamma_n:[0,1]\to I\times\XX$ have relatively compact union of images, every limit along~$n\to\infty$ lies in~$\GG$, and the two ends converge to the corresponding ends of~$\GG$. Suppose further that, with~$j_n=J\circ\gamma_n$,
+\begin{equation}\label{eq:back}
+ \sup_{0\le s\le t\le1}(j_n(s)-j_n(t))\longrightarrow0\,.
+\end{equation}
+Then~$\gamma_n$ converges in Fr\'echet distance to~$\Gamma$. Indeed put
+\begin{equation*}
+ A_n(t)=t/n+\max_{0\le s\le t}j_n(s)\,.
+\end{equation*}
+This is continuous, strictly increasing and uniformly within~$o(1)$ of~$j_n$. Traverse at linear speed from~$A_n(0)$ to~$A_n(1)$ using the inverse of~$A_n$. The resulting curves converge uniformly to the traversal of~$\GG$ at linear speed in~$J$. Otherwise pass to a convergent sequence of offending parameters and then of their images. The limit belongs to~$\GG$ and has the prescribed~$J$ coordinate, which determines it uniquely.
+
+Apply this to the polygonal curves~$\Pi_n$. The largest distance between successive vertices tends to zero. Otherwise a subsequence of adjacent pairs would approach distinct points of~$\GG$ with the same~$J$ coordinate by~\eqref{eq:Jstep}. Every point on a segment is within the distance between its endpoints of each, by the definition of the metric. Hence the curves have the required compactness and limit points. Uniform continuity of~$J$ on the compact closure and the second part of~\eqref{eq:Jstep} give~\eqref{eq:back}. This proves the assertion of Theorem~\ref{th:curve} for~$\Pi_n$.
+\section{Traversing the jumps}\label{sec:order}
+
+We finish the proof of Theorem~\ref{th:curve}. There are two points about the topology. First, the two sides of a lattice jump come from vertices at infinity, while their normalized maxima in the traversal are inserted by definition. Second, the speed of passage through the jump is unimportant. We give a parameterization to address both points.
+
+\step{A continuous curve}
+For fixed sufficiently large~$n$, the path~$\xi\mapsto H_n^{\xi+}$ is right continuous with left limits in~$\XX$, by~\eqref{eq:max} and interpolation on each compact set. Enumerate the triples~$(R,i,j)$ with~$R,i,j\in\Z$, $i<j$, by~$k\ge1$. For~$q=\theta+a n^{-1/3}\xi$, let~$b_k(\xi)$ be the right limit of~$B_R^\alpha(i,j)$ at~$q$ from the dense list. The function
+\begin{equation*}
+ S_n(\xi)=\xi+\sum_{k\ge1}2^{-k}\arctan b_k(\xi)
+\end{equation*}
+is strictly increasing and right continuous. Every jump of the profile is a jump of~$S_n$, by~\eqref{eq:max}. There are almost surely no jumps of~$S_n$ at the deterministic endpoints. For this last assertion one can add a fixed direction to the countable list and use Proposition~\ref{prop:half} with the same diagonal approximation as for~\eqref{eq:Bq}.
+
+Use the generalized inverse of~$S_n$ between its endpoint values, taking the least direction whose value reaches the parameter. In each gap~$[S_n(\xi-),S_n(\xi)]$ of positive length, use the whole traversal~$\Mix_\lambda(H_n^{\xi-},H_n^{\xi+})$ at fixed~$\xi$, taking~$\lambda=\tan(\pi(t-1/2))$ for relative position~$0<t<1$ in the gap and the two limits at its ends. Elsewhere use the unique profile. This is continuous, since both sides of any intervening jump converge to the same one-sided limit when approaching a direction strictly from one side. A gap without change of profile simply inserts a pause. The construction is measurable by countable evaluation of the inverse and the one-sided limits. Rescale the parameter interval affinely to~$[0,1]$ and call the resulting map~$\gamma_n$.
+
+\step{Location of the traversal}
+Work on the coupling of Section~\ref{sec:graph}. At every parameter the two profiles used by~$\gamma_n$ lie in~$\GG_n(\infty)$ with their common direction. Every sequence of points of the traversals thus has a subsequence with convergent directions, convergent pairs of profiles and convergent parameters~$\lambda\in\RR$. The two limiting profiles are in the same fiber of~$\GG$. A normalized maximum of two elements of that fiber belongs to the fiber. Indeed, expand the maximum of the two maxima. For each of~$W^{\xi-},W^{\xi+}$ keep just its larger additive constant and normalize at zero. Thus every subsequential limit of points of the traversals belongs to~$\GG$. In particular the traversals take values in a common relatively compact set.
+
+\step{Order and speed}
+By Lemma~\ref{lem:ordered}, passing to a further subsequence if necessary, almost surely~$J\circ\gamma_n$ is nondecreasing for all sufficiently large~$n$. Along a single jump this follows from the same calculation with the positive part as in Lemma~\ref{lem:order}, applied at~$-m,m$ to the two interpolated profiles. Between jumps it follows from~\eqref{eq:opp}.
+
+The preceding compactness argument, singleton endpoint fibers and~\eqref{eq:back} give the asserted convergence for~$\Gamma_n$ as well.
+
+At any finite set of deterministic directions the fibers of~$\GG$ are almost surely singletons. Relative compactness and~\eqref{eq:upper} therefore give joint convergence of the specified profiles in this same coupling. This proves Theorem~\ref{th:curve}.
+
+\Needspace{12\baselineskip}
+\begin{corollary}\label{cor:directions}
+Let~$m_n/n\to\infty$ and fix a deterministic~$\xi\in I$. For any sequence~$\epsilon_n\downarrow0$, the diameter in~$\XX$ of
+\begin{equation*}
+ \{h:(\alpha,h)\in\GG_n(m_n),\ |\alpha-\xi|\le\epsilon_n\}
+\end{equation*}
+tends to zero in probability, with the empty set assigned diameter zero. If the sets are nonempty, every measurable selection converges to~$W^{\xi+}$ in law jointly with the bulk field. All finite joint moments of the selected profile at fixed points converge.
+\end{corollary}
+
+\begin{proof}
+Every subsequential limit on the coupling lies in the single fiber at~$\xi$. This applies simultaneously to both elements of a pair approaching the diameter.
+
+For the moment assertion, fix a box~$[-A,A]^2$ of starts. Take~$j=J_n(A+2)$. For~$v_1\ge 2^{j+1}n$ use~\eqref{eq:cut} and compare to zero. The terminal points in this comparison lie at scaled time~$2^j$ with directions at distance at most one from~$I$. Hence~\eqref{eq:cost} applies with~$k=j-1$, increasing the minimum allowed~$j$ by a fixed amount if necessary. For~$m_n\le v_1<2^{j+1}n$ apply~\eqref{eq:cost} directly with~$2^{k+1}n\le v_1<2^{k+2}n$, possible since~$m_n/n\to\infty$. As~$2^j$ is bounded by a fixed power of~$1+Z_n$ times a constant, this proves a uniform stretched exponential tail for
+\begin{equation*}
+ \sup_{(\alpha,h)\in\GG_n(m_n)}\|h\|_{\infty,[-A,A]^2}
+\end{equation*}
+for large~$n$. The bound passes to the interpolants and to the closure. Uniform integrability proves the assertion.
+\end{proof}
+
+Thus one can let the direction of a distant destination depend on the weights within a vanishing window about a deterministic direction. At a random exceptional direction the limit of such a choice can instead depend on how the direction is approached.
+\Needspace{14\baselineskip}
+\begin{thebibliography}{BSS}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem[B]{B} \emph{One boundary profile determines the directed landscape}.
+13 December 2026, 13 pp.\par
+{\ttfamily\footnotesize PDF SHA-256 \ 0b2ec5b70d759f3c0852a91183dd76d145c2ea7187c43bc20bc3e1deae703931}
+
+\bibitem[BSS]{BSS} O.~Busani, T.~Sepp\"al\"ainen and E.~Sorensen,
+\emph{The stationary horizon and semi-infinite geodesics in the directed landscape},
+Ann. Probab. \textbf{52} (2024), 1--66.
+\href{https://arxiv.org/abs/2203.13242v8}{arXiv:2203.13242v8}.
+
+\bibitem[DH]{DH} M.~Damron and J.~Hanson,
+\emph{Bigeodesics in first-passage percolation}.
+\href{https://arxiv.org/abs/1512.00804v2}{arXiv:1512.00804v2}.
+
+\bibitem[DOV]{DOV} D.~Dauvergne, J.~Ortmann and B.~Vir\'ag,
+\emph{The directed landscape}, Acta Math. \textbf{229} (2022), 201--285.
+\href{https://arxiv.org/abs/1812.00309v7}{arXiv:1812.00309v7}.
+
+\bibitem[L]{L} \emph{From planar first-passage percolation to the directed landscape}.
+13 December 2026, 28 pp.\par
+{\ttfamily\footnotesize PDF SHA-256 \ fa9eeb49ff2c9f8474657f5115cb0d294459c130bd689f3d9f2952956855961c}
+
+\bibitem[P]{P} \emph{Fluctuations and curvature in planar first-passage percolation}.
+13 December 2026, 129 pp.\par
+{\ttfamily\footnotesize PDF SHA-256 \ 6d5fd0f120996524cd9002a6b80b86eb32b7694d6264949584b9e3b9dc49da5d}
+
+\bibitem[RS]{RS} F.~Rassoul-Agha and M.~Sweeney,
+\emph{The Martin boundary of the Directed Landscape}.
+\href{https://arxiv.org/abs/2605.21366v3}{arXiv:2605.21366v3}.
+
+\bibitem[SH]{SH} O.~Busani, T.~Sepp\"al\"ainen and E.~Sorensen,
+\emph{Scaling limit of multi-type invariant measures via the directed landscape},
+Int. Math. Res. Not. \textbf{2024}, 12382--12432.
+\href{https://arxiv.org/abs/2310.09284v4}{arXiv:2310.09284v4}.
+\end{thebibliography}
+\end{document}

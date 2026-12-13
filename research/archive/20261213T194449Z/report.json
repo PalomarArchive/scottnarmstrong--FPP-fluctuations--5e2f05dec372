@@ -1,0 +1,52 @@
+{
+  "checked_at_utc": "2026-12-13T20:43:03+00:00",
+  "manifest_sha256": "e1e5787e934cd21c164b5a3cd10aa4cc4bdeeb3efa5f67b8f136f611bdb75516",
+  "file_count": 3,
+  "bitcoin_proof_count": 3,
+  "pending_attestations": {
+    "https://btc.calendar.catallaxy.com": 3,
+    "https://alice.btc.calendar.opentimestamps.org": 3,
+    "https://bob.btc.calendar.opentimestamps.org": 3,
+    "https://finney.calendar.eternitywall.com": 3
+  },
+  "headers": [
+    {
+      "height": 980024,
+      "block_hash": "00000000000000000000b86a24760e0f129eb78f6412eec09896ef648f4e797d",
+      "block_time_utc": "2026-12-13T20:05:32+00:00",
+      "merkle_root": "9afee557a6e03198364b615381169b2d9b9e1f0d38b2119a46aea1a377efc08c",
+      "header_hex": "00603d303055e8558effe710fd26d847252c778704d40a3fad48010000000000000000008cc0ef77a3a1ae469a11b2380d1f9e9b2d9b168153614b369831e0a657e5fe9a8cfa1e6b09170217d7d46063"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "SHA256SUMS",
+      "sha256": "e1e5787e934cd21c164b5a3cd10aa4cc4bdeeb3efa5f67b8f136f611bdb75516",
+      "proof_sha256": "5c3570cedf5836b1b1b1dcc6cd977982914dee2fa169daf29cef35794deb604f",
+      "block_heights": [
+        980024
+      ]
+    },
+    {
+      "file": "martin.tex",
+      "sha256": "04fa5ceb993f53d876c925bcb8da9fe1ec656fcc5417f8d8826a73c7d33d4743",
+      "proof_sha256": "cd6bf6092fac43bd47bcf5f288f083ce5d0a7594dd4a0493fa5a45fa91cedd87",
+      "block_heights": [
+        980024
+      ]
+    },
+    {
+      "file": "martin.pdf",
+      "sha256": "22eef2818b58d79380f505709c80914c99156e3224a79af12e279e8321456f83",
+      "proof_sha256": "ab69b3e8958097123f1fae390de2f684872938529a60827f74c0a728fc276d50",
+      "block_heights": [
+        980024
+      ]
+    }
+  ],
+  "verification": "Local SHA-256, OTS tree replay, header Merkle root and proof of work. Header and height checked via Blockstream and mempool.space, without local full-node chain validation.",
+  "tips": {
+    "https://blockstream.info/api": 980029,
+    "https://mempool.space/api": 980029
+  }
+}
