@@ -70,11 +70,9 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **sealed**; seal audit and nightly kernel replay pending (not yet proved) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **sealed**; seal audit and nightly kernel replay pending (not yet proved) |
 
-### Workers now (1)
+### Workers now (0)
 
-| Job | Engine | Account | Running for |
-|---|---|---|---|
-| audit-AUD-78 | Opus | claude-5 | 3 min |
+None running.
 
 ### Recent landings
 
@@ -93,6 +91,7 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-78 | PASS | 11:57 |
 | audit-AUD-77 | PASS | 11:53 |
 | audit-AUD-76 | FAIL | 11:51 |
 | audit-AUD-75 | PASS | 11:44 |
@@ -100,7 +99,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-73 | PASS | 11:33 |
 | audit-AUD-72 | FAIL | 11:24 |
 | audit-AUD-70 | PASS | 11:23 |
-| audit-AUD-71 | PASS | 11:23 |
 
 ![Lean lines](hq/lines.svg)
 
