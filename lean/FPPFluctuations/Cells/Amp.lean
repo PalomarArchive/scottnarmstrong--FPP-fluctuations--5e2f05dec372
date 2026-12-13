@@ -75,14 +75,14 @@ private theorem amp_cell_centers {B a w : ℝ} (hw : 0 ≤ w) {j k : ℤ}
 /-- At fixed fractions of a trial scale, the point deviation has a uniform
 exponential moment at every fixed parameter. -/
 theorem lintegral_exp_abs_TRV_of_trialScale (m M : ℝ) : ∀ c₁ θ : ℝ, 0 < c₁ → c₁ ≤ 1 → 0 < θ →
-    ∃ C ε₀ L₀ : ℝ, ∀ (X : Setting.{u} 1) (_ : X.IsNormalized) (_ : 0 < m)
+    ∃ C ε₀ L₀ : ℝ, 0 < ε₀ ∧ ∀ (X : Setting.{u} 1) (_ : X.IsNormalized) (_ : 0 < m)
     (_ : ∀ ω x, m ≤ X.ρ ω x ∧ X.ρ ω x ≤ M) (L A : ℝ), L₀ ≤ L → TrialScale X L A → A ≤ ε₀ * L →
     ∀ l : ℝ, c₁ * L ≤ l → l ≤ L →
       ∫⁻ ω, ENNReal.ofReal (Real.exp (θ * |X.TRV l ω - l| / trialQ L A l)) ∂X.P ≤ ENNReal.ofReal C := by
   intro c₁ θ hc₁ _h₁ hθ
   by_cases hm : 0 < m
   swap
-  · exact ⟨1, 1, 1, fun _ _ h => (hm h).elim⟩
+  · exact ⟨1, 1, 1, one_pos, fun _ _ h => (hm h).elim⟩
   let B : ℝ := 4 + 4 / m
   have hB : 0 < B := by dsimp [B]; positivity
   obtain ⟨c, C, ε, L₀, hc, hC, hε, hcell⟩ := isOs_cellDev_of_trialScale m M B hB
@@ -98,7 +98,7 @@ theorem lintegral_exp_abs_TRV_of_trialScale (m M : ℝ) : ∀ c₁ θ : ℝ, 0 <
       Real.rpow_one] at h
     simpa only [mul_comm η] using (div_le_iff₀ hη).mp h
   let T := max 1 L₀
-  refine ⟨D ^ n, min ε (c₁ / n), max T (n * T / c₁), ?_⟩
+  refine ⟨D ^ n, min ε (c₁ / n), max T (n * T / c₁), lt_min hε (div_pos hc₁ hnR), ?_⟩
   intro X hx _ hρ L A hL htrial hA l hll hlu
   have hL0 := zero_lt_one.trans_le htrial.1
   let a := l / n

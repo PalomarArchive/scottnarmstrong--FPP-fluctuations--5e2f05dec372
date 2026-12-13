@@ -22,7 +22,7 @@ namespace FPPFluctuations.Tube
 universe u
 
 /-- Lemma `tube` (l.234–250). -/
-theorem tube_of_trialScale (m M : ℝ) : ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ 1 → ∃ C c₀ ε₀ L₀ : ℝ, 0 < c₀ ∧
+theorem tube_of_trialScale (m M : ℝ) : ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ 1 → ∃ C c₀ ε₀ L₀ : ℝ, 0 < c₀ ∧ 0 < ε₀ ∧
     ∀ (X : Setting.{u} 1) (_ : X.IsNormalized) (_ : 0 < m)
     (_ : ∀ ω x, m ≤ X.ρ ω x ∧ X.ρ ω x ≤ M) (L A : ℝ), L₀ ≤ L → TrialScale X L A → A ≤ ε₀ * L →
     ∀ s : ℝ, c₁ * L ≤ s → s ≤ L → ∀ t₀ y₀ y₁ H : ℝ, |y₁ - y₀| ≤ s → 1 ≤ H →
@@ -35,7 +35,7 @@ theorem tube_of_trialScale (m M : ℝ) : ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ 1
 
 /-- Corollary of Lemma `tube` (l.236–240). -/
 theorem tube2_of_trialScale (m M : ℝ) :
-    ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ 1 → ∃ C c₀ ε₀ L₀ D : ℝ, 0 < c₀ ∧ 0 < D ∧
+    ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ 1 → ∃ C c₀ ε₀ L₀ D : ℝ, 0 < c₀ ∧ 0 < D ∧ 0 < ε₀ ∧
     ∀ (X : Setting.{u} 1) (_ : X.IsNormalized) (_ : 0 < m)
     (_ : ∀ ω x, m ≤ X.ρ ω x ∧ X.ρ ω x ≤ M) (L A : ℝ), L₀ ≤ L → TrialScale X L A → A ≤ ε₀ * L →
     ∀ s : ℝ, c₁ * L ≤ s → s ≤ L → ∀ t₀ y₀ y₁ H : ℝ, |y₁ - y₀| ≤ s → 1 ≤ H →
