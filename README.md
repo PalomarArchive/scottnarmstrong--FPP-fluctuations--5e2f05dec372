@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 08:50 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 08:52 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 26 of 72 nodes proved · 10 landed, audit pending · 27 in progress · 9 not started · 71,244 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 26 of 72 nodes proved · 10 landed, audit pending · 27 in progress · 9 not started · 72,381 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -70,33 +70,35 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (18)
+### Workers now (19)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| COR-ACTIVATE | Sol medium | codex-2 | 9 min |
-| COR-ERASE | Sol medium | codex-2 | 10 min |
-| COR-PLANAR | Sol medium | codex-2 | 9 min |
-| INT-CELL | Sol medium | codex-2 | 3 min |
-| P-DROP-a | Sol medium | codex-2 | 17 min |
-| P-ERASE | Sol medium | codex-2 | 23 min |
-| P-TAILS-BLOCK | Sol medium | codex-2 | 7 min |
-| P-TIGHT-LOC | Sol medium | codex-2 | 8 min |
-| POW-DIRECT-c | Sol medium | codex-2 | 15 min |
-| POW-GAIN | Sol medium | codex-2 | 2 min |
-| POW-RARE | Sol medium | codex-2 | 8 min |
-| POW-RATE | Sol medium | codex-2 | 1 min |
-| POW-TREE | Sol medium | codex-2 | 0 min |
-| POW-TUBE | Sol medium | codex-2 | 0 min |
-| REG-DOUBLE | Sol medium | codex-2 | 7 min |
-| REG-LOCAL | Sol medium | codex-2 | 11 min |
-| SC-BAL | Sol medium | codex-2 | 7 min |
-| arch-NOMEET | Sol medium | codex-3 | 3 min |
+| COR-ACTIVATE | Sol medium | codex-2 | 11 min |
+| COR-ERASE | Sol medium | codex-2 | 12 min |
+| COR-PLANAR | Sol medium | codex-2 | 11 min |
+| INT-CELL | Sol medium | codex-2 | 5 min |
+| P-DROP-a | Sol medium | codex-2 | 19 min |
+| P-ERASE | Sol medium | codex-2 | 25 min |
+| P-TAILS-BLOCK | Sol medium | codex-2 | 9 min |
+| P-TIGHT-LOC | Sol medium | codex-2 | 10 min |
+| POW-DIRECT-c | Sol medium | codex-2 | 17 min |
+| POW-GAIN | Sol medium | codex-2 | 4 min |
+| POW-RARE | Sol medium | codex-2 | 10 min |
+| POW-RATE | Sol medium | codex-2 | 3 min |
+| POW-TREE | Sol medium | codex-2 | 2 min |
+| POW-TUBE | Sol medium | codex-2 | 2 min |
+| REG-DOUBLE | Sol medium | codex-2 | 9 min |
+| REG-GAIN | Sol medium | codex-2 | 0 min |
+| REG-LOCAL | Sol medium | codex-2 | 13 min |
+| SC-BAL | Sol medium | codex-2 | 9 min |
+| arch-NOMEET | Sol medium | codex-3 | 5 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 08:51 | SC-UPPER | the upper bound for the central cost (scales.tex) |
 | 08:49 | P-DIRS | Packet P-DIRS (directions at regular centers and strip comparison) (3 theorems) |
 | 08:49 | REG-DIRECTION | Packet REG-DIRECTION (REG-7 direction fact) (0 theorems) |
 | 08:49 | INT-MOMENTS-b | Packet INT-MOMENTS-b (successor statement after AUD-42) (3 theorems) |
@@ -108,7 +110,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 08:43 | POW-TRANSFER | definitions powMovement, powLossCharge; the transfer theorem follows in POW-TRANSFER-b |
 | 08:42 | POW-MAJORANT-b | Packet POW-MAJORANT-b (successor statement after AUD-44) (2 theorems) |
 | 08:42 | REG-CONNECTION | Packet REG-CONNECTION (REG-4/5 anchor connections) (0 theorems) |
-| 08:42 | P-LARGE | Packet P-LARGE (large-x lower deviation and bounded records) (4 theorems) |
 
 ### Audits
 
