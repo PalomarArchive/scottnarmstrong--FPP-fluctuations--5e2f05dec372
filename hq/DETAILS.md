@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:24 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:26 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 17:25 | `86deee3ac` | CM-TUBES |
 | 2026-12-13 17:22 | `20f7407f4` | CX-LOCAL, FINW-07 |
 | 2026-12-13 17:22 | `7126d7011` | CC-OBST |
 | 2026-12-13 17:20 | `6da432fa0` | CG-EQUAL |
@@ -497,6 +498,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:24 | 204,810 | 1276 |
 | 2026-12-13 17:22 | 204,810 | 1276 |
 | 2026-12-13 17:20 | 204,810 | 1276 |
 | 2026-12-13 17:18 | 204,810 | 1276 |
@@ -526,7 +528,6 @@
 | 2026-12-13 16:39 | 204,810 | 1276 |
 | 2026-12-13 16:37 | 204,810 | 1276 |
 | 2026-12-13 16:35 | 204,810 | 1276 |
-| 2026-12-13 16:33 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -658,7 +659,7 @@
 | CK-EFFECT | G1b | ✅ proved |
 | CK-LBOX | G1b | ⏳ in progress |
 | CK-MAKE | G1b | ◐ conditional (finishing packet pending) |
-| CK-MANY | G1b | · not started |
+| CK-MANY | G1b | ⏳ in progress |
 | CK-MOMENT | G1b | ◐ conditional (finishing packet pending) |
 | CK-ODEFS | G1b | ✅ proved |
 | CK-PROJECT | G1b | · not started |
@@ -680,7 +681,7 @@
 | CM-REPAIR | G2a | ◐ conditional (finishing packet pending) |
 | CM-RUNS | G2a | · not started |
 | CM-STRICT | G2a | ◐ conditional (finishing packet pending) |
-| CM-TUBES | G2a | · not started |
+| CM-TUBES | G2a | ◐ conditional (finishing packet pending) |
 | CM-UNITS | G2a | ◐ conditional (finishing packet pending) |
 | CM-VMAIN | G2a | · not started |
 | CU-DEF | U1 | ✅ proved |
