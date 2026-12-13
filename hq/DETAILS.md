@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 11:10 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 11:11 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -84,14 +84,14 @@
 | L-SC-6 | choosing the penalties; trimming excursions | scales.tex 361–425 | 1,750 | SC-PEN (landed), SC-TRIM (landed) | ✅ proved |
 | L-SC-7 | Lemma tight (localization) | scales.tex 426–460 | 1,250 | SC-TIGHT-GLOBAL (landed), SC-TIGHT-LOC (landed), SC-TIGHT (landed), SC-LIM (landed) | ✅ proved |
 | L-SC-8 | Prop balance (penalty derivatives in the limit; Monge ⇒ convex) | scales.tex 461–542 | 3,500 | SC-BAL-SHIFT (landed), SC-BAL-LIMIT (landed), SC-BAL (landed), SC-BAL-SHIFT-b (landed) | 🟦 landed, audit pending |
-| L-SC-9 | identifying the central cost ⇒ Thm main (A) | scales.tex 543–590 | 1,750 | SC-CENTRAL (landed), SC-UPPER (landed), SC-CLOSE (landed), SC-CORE (landed), SC-ASM-A (landed), SC-COR (landed) | 🟦 landed, audit pending |
-| L-SC-10 | Thm regular (B): `d_t(u) ≤ C_ε u^{3/2−ε}`, `R B³ ≥ c n` | scales.tex 595–652 | 1,750 | SC-REGDET (landed), SC-TUBE (landed), SC-FORCE-COV (landed), SC-FORCE (landed), SC-ASM-B (landed) | 🟦 landed, audit pending |
+| L-SC-9 | identifying the central cost ⇒ Thm main (A) | scales.tex 543–590 | 1,750 | SC-CENTRAL (landed), SC-UPPER (landed), SC-CLOSE (landed), SC-CORE (landed), SC-ASM-A (landed), SC-COR (landed) | ✅ proved |
+| L-SC-10 | Thm regular (B): `d_t(u) ≤ C_ε u^{3/2−ε}`, `R B³ ≥ c n` | scales.tex 595–652 | 1,750 | SC-REGDET (landed), SC-TUBE (landed), SC-FORCE-COV (landed), SC-FORCE (landed), SC-ASM-B (landed) | ✅ proved |
 | L-POW-2 | the upper bound in second differences; contact estimate; Lemma firstC | power.tex 120–219 | 2,500 | POW-CONTACT (landed), POW-MAJORANT (landed), POW-PINCORE (landed), POW-MAJORANT-b (landed) | 🟦 landed, audit pending |
-| L-POW-3 | direction control at a contact; Lemma orient | power.tex 220–329 | 3,500 | POW-DIRECT (landed), POW-PINCORE (landed), POW-RARE (landed), POW-TEST (landed), POW-DIRECT-b (landed), POW-DIRECT-c (landed) | 🟦 landed, audit pending |
+| L-POW-3 | direction control at a contact; Lemma orient | power.tex 220–329 | 3,500 | POW-DIRECT (landed), POW-PINCORE (landed), POW-RARE (landed), POW-TEST (landed), POW-DIRECT-b (landed), POW-DIRECT-c (landed) | ✅ proved |
 | L-POW-4 | gain on separating pinned routes; Prop gain, Lemmas loss, patch | power.tex 330–483 | 5,000 | POW-COPY (landed), POW-ENDPOINT (landed), POW-GAIN (landed), POW-MONGE (landed), POW-MOVE (landed), POW-PATCH (landed), POW-PINCORE (landed), POW-RAY (landed), POW-SAVE (landed), POW-TRANSFER (landed), POW-TRANSFER-b (landed) | 🟦 landed, audit pending |
 | L-POW-5 | lower bound for errors on an interval of slopes; Prop obstruction, Lemma binary | power.tex 484–571 | 2,500 | POW-MONGE (landed), POW-OBSTRUCT (landed), POW-TREE (landed) | 🟦 landed, audit pending |
 | L-POW-6 | shrinking intervals; Lemma iteration, Cor firstwidth | power.tex 572–668 | 2,500 | POW-SHRINK (landed), POW-WIDTH (landed) | 🟦 landed, audit pending |
-| L-POW-7 | improved contacts; Lemma rate, Prop allC | power.tex 669–742 | 2,500 | POW-ALLC (landed), POW-MINLAW (landed), POW-RATE (landed), POW-TUBE (landed) | 🟦 landed, audit pending |
+| L-POW-7 | improved contacts; Lemma rate, Prop allC | power.tex 669–742 | 2,500 | POW-ALLC (landed), POW-MINLAW (landed), POW-RATE (landed), POW-TUBE (landed) | ✅ proved |
 | L-POW-8 | Thm shape (A), Thm fluc (B) (= A-L7) | power.tex 743–760 | 1,000 | POW-DEDUCE (landed), POW-FLUC (landed), POW-SHAPE (landed) | 🟦 landed, audit pending |
 | L-INT-2 | coordinates; Lemma cell (connections, cell lower bounds with stretched-exponential `Z_i`, localization) | intrinsic.tex 156–262 | 3,500 | INT-CAPS (landed), INT-CELL (landed), INT-COORD (landed), INT-PAIR (landed), INT-COORD-b (landed) | 🟦 landed, audit pending |
 | L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), POW-ENDPOINT (landed), POW-MOVE (landed), POW-SAVE (landed), INT-SOFT (landed), INT-NOMEET-FRAME (landed), INT-NOMEET-SCALE (landed), INT-NOMEET-DOMAIN (landed), INT-NOMEET-SEPARATION (landed), INT-NOMEET-LOSS (landed), INT-NOMEET-SAVE (landed), INT-NOMEET-FINAL (landed), INT-PIN (landed), INT-STRIP-WINDOW (landed), INT-PIN-SWITCH (landed), INT-PIN-GAIN (landed) | ◐ conditional (finishing packet pending) |
@@ -371,6 +371,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 11:10 | 199,486 | 1234 |
 | 2026-12-13 11:08 | 199,486 | 1234 |
 | 2026-12-13 11:07 | 199,486 | 1234 |
 | 2026-12-13 11:06 | 199,486 | 1234 |
@@ -400,4 +401,3 @@
 | 2026-12-13 10:45 | 193,009 | 1165 |
 | 2026-12-13 10:44 | 193,009 | 1165 |
 | 2026-12-13 10:44 | 193,009 | 1165 |
-| 2026-12-13 10:43 | 191,479 | 1156 |
