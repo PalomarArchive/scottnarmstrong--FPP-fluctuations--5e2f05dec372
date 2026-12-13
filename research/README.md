@@ -1,6 +1,6 @@
 # Planar first-passage percolation research
 
-**45 drafts and 12 earlier versions.** Last receipt check 2026-12-13 at 18:46:03 UTC. Individual Bitcoin proofs have been checked for 56 of 57 PDFs.
+**46 drafts and 12 earlier versions.** Last receipt check 2026-12-13 at 19:04:03 UTC. Individual Bitcoin proofs have been checked for 56 of 58 PDFs.
 
 These are proposed proofs and working notes. Paper hashes establish version identity. A timestamp gives evidence of prior existence. Mathematical review and Lean verification are separate questions.
 
@@ -8,6 +8,7 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 - For the square lattice begin with [planar.pdf](archive/20261213T145302Z/planar.pdf) or its [planar.tex](archive/20261213T145302Z/planar.tex) source. This paper presents the proposed proof of one-third fluctuations and positive curvature under the useful-law and exponential moment hypotheses. The [source map for Sections 24–31](PLANAR.md) lists all 47 revisions requested for proof checking. A [note on proof simplifications](SIMPLIFICATIONS.md) gives shorter arguments for Planar v2 and v3. The [separate lattice pins](../paper/lattice/SHA256SUMS) identify the inputs to the formalization.
 - For the scaling limit see [landscape.pdf](archive/20261213T175129Z/landscape.pdf) and its [landscape.tex](archive/20261213T175129Z/landscape.tex) source. Theorem A is conditional on the estimates from Planar v3 listed in Section 7.1. The continuum criterion in Theorem B and the KPZ fixed point identities in Corollary 6.3 have separate proofs. The [proof map and self-review](LANDSCAPE.md) identify the exact inputs and checks.
 - The supplement [boundary.pdf](archive/20261213T182331Z/boundary.pdf) and its [boundary.tex](archive/20261213T182331Z/boundary.tex) source give an alternative route to the scaling limit. Under a pointwise tail bound and two quadratic bounds at one tangent, the full limit is equivalent to a Brownian limit of passage-time differences to one distant destination. See [the precise comparison with Landscape](LANDSCAPE.md#one-boundary-profile).
+- The [single-increment criterion](LANDSCAPE.md#one-conditional-mean) in [mean.pdf](archive/20261213T190401Z/mean.pdf) and its [mean.tex](archive/20261213T190401Z/mean.tex) source starts with the estimates through Section 19 of Planar. A covariance test gives the landscape limit in intrinsic units. A power bound fixes the units and gives the second derivative at the chosen direction. Section 8 identifies the part of Planar Theorem 22.1 that suffices.
 - **[Corrections to archived versions](GUIDE.md#corrections-to-the-archived-lattice-drafts)** include four repeated lines in Planar v2, the factor in (23.14) of Planar v1, the corresponding displays in Extended v1 and Response v1, and the parameter choices in Proposition 13.5 of Planar v1.
 - See the [self-review of Exchange and its inputs](AUDIT.md) and the [reading guide](GUIDE.md) for hypotheses, dependencies, and cautions. The [machine-readable index](index.json) contains both TeX and PDF digests, receipt batches and Bitcoin headers.
 - See [Bitcoin timestamps](#bitcoin-timestamps) and [verification](#verification) below. Each row links to one archived PDF, its matching TeX file, and its individual receipt. Batch IDs give the UTC submission times in the timestamp table.
@@ -28,11 +29,13 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 
 - [landscape](archive/20261213T175129Z/landscape.pdf) — From planar first-passage percolation to the directed landscape. A proposed Brownian criterion, a conditional limit of the four-variable passage field, and consequences for profiles, paths and directions.
 - [boundary](archive/20261213T182331Z/boundary.pdf) — One boundary profile determines the directed landscape. A criterion at a single tangent, using the continuum identification in Landscape v1. The proof allows the quadratic coefficient to vary with scale.
+- [mean](archive/20261213T190401Z/mean.pdf) — A conditional mean test for the directed landscape. A criterion before the scale is known, followed by a fixed-unit theorem using a single displacement at each scale.
 
 | Draft | Source | SHA-256 of PDF | Receipt | Bitcoin block heights |
 |---|---|---|---|---|
 | [landscape v1](archive/20261213T175129Z/landscape.pdf) | [TeX](archive/20261213T175129Z/landscape.tex) | `fa9eeb49ff2c9f8474657f5115cb0d294459c130bd689f3d9f2952956855961c` | [B25 .ots](archive/20261213T175129Z/landscape.pdf.ots) | [980006](https://mempool.space/block/00000000000000000000ce6b319a841b0c6c6708173f5115312f760eb935d737) · [980007](https://mempool.space/block/000000000000000000003f8306455c1754f089236ea1edf202e02a73475245fc) |
 | [boundary v1](archive/20261213T182331Z/boundary.pdf) | [TeX](archive/20261213T182331Z/boundary.tex) | `0b2ec5b70d759f3c0852a91183dd76d145c2ea7187c43bc20bc3e1deae703931` | [B26 .ots](archive/20261213T182331Z/boundary.pdf.ots) | Pending |
+| [mean v1](archive/20261213T190401Z/mean.pdf) | [TeX](archive/20261213T190401Z/mean.tex) | `470a4c01c58fc47f6cf267399ac55352179ae7c140f02091fb26137ec13c9e5b` | [B27 .ots](archive/20261213T190401Z/mean.pdf.ots) | Pending |
 
 ## Square lattice
 
@@ -183,6 +186,7 @@ Submissions used [OpenTimestamps](https://opentimestamps.org/). Only blinded com
 | [B24](archive/20261213T145302Z/) | 2026-12-13 14:53:02 | [3 / 3](archive/20261213T145302Z/report.json) | [List](archive/20261213T145302Z/SHA256SUMS) · [.ots](archive/20261213T145302Z/SHA256SUMS.ots) | [979994](https://mempool.space/block/000000000000000000001318a8f0cb1a6f47151f0331bd5a650010067ef80947) |
 | [B25](archive/20261213T175129Z/) | 2026-12-13 17:51:29 | [3 / 3](archive/20261213T175129Z/report.json) | [List](archive/20261213T175129Z/SHA256SUMS) · [.ots](archive/20261213T175129Z/SHA256SUMS.ots) | [980006](https://mempool.space/block/00000000000000000000ce6b319a841b0c6c6708173f5115312f760eb935d737) · [980007](https://mempool.space/block/000000000000000000003f8306455c1754f089236ea1edf202e02a73475245fc) |
 | [B26](archive/20261213T182331Z/) | 2026-12-13 18:23:31 | [0 / 3](archive/20261213T182331Z/report.json) | [List](archive/20261213T182331Z/SHA256SUMS) · [.ots](archive/20261213T182331Z/SHA256SUMS.ots) | Pending |
+| [B27](archive/20261213T190401Z/) | 2026-12-13 19:04:01 | [0 / 3](archive/20261213T190401Z/report.json) | [List](archive/20261213T190401Z/SHA256SUMS) · [.ots](archive/20261213T190401Z/SHA256SUMS.ots) | Pending |
 
 | Height | Block header time in UTC | Bitcoin block hash |
 |---|---|---|
@@ -223,16 +227,17 @@ ots verify archive/20261213T021053Z/growth.pdf.ots
 
 Keep the original bytes for verification. A fresh LaTeX build can have a different hash due to embedded metadata. A paper revision receives its own archive entry. The root index and receipt files can be updated as calendar proofs mature.
 
-### Rebuilding Planar v3, Growth v3, Landscape v1 and Boundary v1
+### Rebuilding Planar v3, Growth v3, Landscape v1, Boundary v1 and Mean v1
 
-Each TeX file contains all figures and references. In a clean directory, copy in the four TeX files from [B24](archive/20261213T145302Z/), [B23](archive/20261213T144830Z/), [B25](archive/20261213T175129Z/) and [B26](archive/20261213T182331Z/). These settings reproduce the original PDF creation times.
+Each TeX file contains all figures and references. In a clean directory, copy in the five TeX files from [B24](archive/20261213T145302Z/), [B23](archive/20261213T144830Z/), [B25](archive/20261213T175129Z/), [B26](archive/20261213T182331Z/) and [B27](archive/20261213T190401Z/). These settings reproduce the original PDF creation times.
 
 ```sh
 SOURCE_DATE_EPOCH=1797173549 latexmk -pdf planar.tex
 SOURCE_DATE_EPOCH=1797173302 latexmk -pdf growth.tex
 SOURCE_DATE_EPOCH=1797184258 latexmk -pdf landscape.tex
 SOURCE_DATE_EPOCH=1797186187 latexmk -pdf boundary.tex
-sha256sum planar.pdf growth.pdf landscape.pdf boundary.pdf
+SOURCE_DATE_EPOCH=1797188599 latexmk -pdf mean.tex
+sha256sum planar.pdf growth.pdf landscape.pdf boundary.pdf mean.pdf
 ```
 
-All four PDFs rebuilt byte for byte with latexmk 4.76 and pdfTeX 1.40.22 (TeX Live 2022/dev/Debian). Other TeX packages or fonts may change the output. The timestamps above apply to the archived bytes.
+All five PDFs rebuilt byte for byte with latexmk 4.76 and pdfTeX 1.40.22 (TeX Live 2022/dev/Debian). Other TeX packages or fonts may change the output. The timestamps above apply to the archived bytes.

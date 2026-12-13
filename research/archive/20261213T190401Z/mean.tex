@@ -1,0 +1,896 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools,bm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,array,enumitem}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,patterns}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr,needspace}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{lowerline}{RGB}{23,73,125}
+\definecolor{upperline}{RGB}{169,68,31}
+\definecolor{guide}{RGB}{100,106,115}
+\definecolor{saving}{RGB}{0,104,89}
+\definecolor{window}{RGB}{214,231,236}
+\tikzset{flow/.style={-{Stealth[length=2.1mm]},line width=.73pt},
+ pathA/.style={draw=lowerline,line width=1.25pt,line join=round},
+ pathB/.style={draw=upperline,line width=1.25pt,line join=round,dash pattern=on 5pt off 1.8pt},
+ trace/.style={draw=guide,densely dashed},markpoint/.style={fill=black,circle,inner sep=1.25pt}}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,bookmarksopen=true,bookmarksopenlevel=0,
+ pdftitle={A conditional mean test for the directed landscape},
+ pdfsubject={A criterion for the KPZ scaling limit in planar first-passage percolation.}}
+\usepackage{bookmark}
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=.25em,topsep=.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\renewcommand{\headrulewidth}{.35pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\interfootnotelinepenalty=10000
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=4000
+\brokenpenalty=10000
+\raggedbottom
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diff}{\mathop{}\!\mathrm d}
+\newcommand{\K}{\mathcal K}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ie}{\mathrm i}
+\newcommand{\nearest}[1]{\lfloor #1\rceil}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\step}[1]{\smallskip\noindent\emph{#1.}\enspace}
+\newcommand{\Or}{\mathcal O}
+\newcommand{\law}{\overset{\rm law}{=}}
+\newcommand{\dd}{\mathfrak d}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\clip}{clip}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{2.25em}}
+\makeatother
+\newcommand{\mg}{\mathfrak g}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Y}{\mathcal Y}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\Bsig}{B^{\sigma}}
+\newcommand{\Bvar}{B^{\sigma_n}}
+\newcommand{\en}{e_\theta}
+\newcommand{\suppf}{\mathcal I}
+\newcommand{\U}{\mathcal U}
+\date{}
+\begin{document}
+\markboth{A conditional mean test for the directed landscape}{}
+\thispagestyle{plain}
+\begin{center}
+  {\Large A conditional mean test for the directed landscape\par}
+\end{center}
+\begin{abstract}
+We give a criterion for convergence of planar first-passage percolation to the directed landscape. In a long strip, put prices on finitely many starting points. Test the saving from having this choice against one further increment of the passage time. We assume that their covariance vanishes after rescaling, together with the estimates through Section~19 of~\cite{P}. The proof recovers the fluctuation scale from a covariance which is additive in the length of the strip. A power bound in the test gives convergence in fixed units and a positive second derivative of the shape, using just one direction and one terminal tilt.
+\end{abstract}
+
+\section{One more starting point}\label{sec:intro}
+
+Suppose we know the relative costs of starting a long trip from a list of points on a line. Move beyond the last point. Can the list predict the next cost increment? We show that asymptotically zero conditional mean is enough to identify the joint scaling limit of all passage times. There is also a question of units. We begin with scales defined by the norm and derive the powers of the distance from the test.
+
+Give the unoriented nearest-neighbor edges of~$\Z^2$ independent nonnegative weights of common law~$\nu$ satisfying condition~\textup{(U)} of~\cite{P}. Thus~$\nu$ has a finite exponential moment and the mass at the minimum of the support is below the ordinary bond threshold if the minimum is zero, and below the oriented threshold otherwise. Write~$T$ for passage time, $\mg$ for the time constant and~$g(t)=\mg(1,t)$. We assume the intrinsic estimates of~\cite{P} specified in Section~\ref{sec:input}. In particular~$g$ is differentiable and strictly convex.
+
+Fix~$|\theta|\le1$. Put~$p=g'(\theta)$, $P(z)=z_2-\theta z_1$, $\ell(z)=z_1 g(\theta)+p P(z)$ and
+\begin{equation*}
+ \en(v)=g(\theta+v)-g(\theta)-pv\,,\qquad
+ \dd_\theta(v)=\tfrac12\big(\en(v)+\en(-v)\big)\,.
+\end{equation*}
+For real~$s\ge1$ define the cost, width and slope scales by
+\begin{equation}\label{eq:Q}
+ s\dd_\theta(Q_s^2/s)=Q_s\,,\quad Q_s>0\,,\qquad W_s=Q_s^2\,,\qquad u_s=W_s/s\,.
+\end{equation}
+The subscript on~$Q,W,u$ denotes length. All three depend on~$\theta$. The equation has a unique positive solution since~$\dd_\theta(v)/\sqrt v$ increases strictly from zero to infinity on~$(0,\infty)$.
+
+Let~$D_m(i,j)$ be the minimum cost from~$(0,i)$ to~$(m,j)$ within the strip between the two columns, omitting vertical edges on its faces. Use integers~$m\ge2$ and set
+\begin{equation}\label{eq:F}
+ F_m(i)=\min_{j\in\Z}\{D_m(i,j)-p(j-i)\}\,,\qquad U_m(i)=F_m(i)-F_m(0)\,.
+\end{equation}
+The terminal credit uses the exact tangent throughout. Choose one sequence of integers~$M_n$ with~$M_n/n\to\infty$ and write
+\begin{equation}\label{eq:X}
+ X_n(i/W_n)=U_{M_n}(i)/Q_n\qquad(i\in\Z)\,,
+\end{equation}
+with linear interpolation. Thus~$X_n$ has centered increments. In the following test take a fixed finite set~$I\subset(-\infty,x]$ containing~$x$, any real prices~$(f_z)_{z\in I}$ and~$y>x$. Our hypothesis is
+\begin{equation}\label{M}\tag{M}
+ \E\left[(X_n(y)-X_n(x))
+ \left(\min_{z\in I}\{f_z+X_n(z)\}-X_n(x)\right)\right]\longrightarrow0\,.
+\end{equation}
+One can set~$f_x=0$. The negative of the second factor is then the saving from the other offers. Only the mean of the product is tested.
+
+\subsection{The results}
+
+Let~$\sigma_n^2=\Var[X_n(1)]$. When~$\sigma_n>0$ put~$a_n=(\sigma_n^2/2)^{1/3}$ and~$b_n=a_n^2$. Send a lattice site~$u$ to~$(x,s)=(P(u)/(a_n W_n),u_1/n)$ and~$v$ to~$(y,t)$ by the same rule. The field of rewards is
+\begin{equation}\label{eq:field}
+ K^{(n)}(x,s;y,t)=\frac{\ell(v-u)-T(u,v)}{b_n Q_n}\,.
+\end{equation}
+Interpolate linearly in the two spatial coordinates on pairs of columns, then in the column times at fixed spatial coordinates. Write~$\LL$ for the directed landscape~\cite{DOV}.
+
+\begin{maintheorem}\label{th:A}
+Assume the estimates of Section~\ref{sec:input} and~\eqref{M}. Then~$0<c\le\sigma_n\le C$ for large~$n$ and
+\begin{equation}\label{eq:limit}
+ K^{(n)}\Longrightarrow\LL\quad\text{in } C_{\mathrm{loc}}\big(\{(x,s;y,t)\in\R^4:s<t\}\big)\,.
+\end{equation}
+Locally uniformly for~$v\in\R$ and~$r>0$,
+\begin{equation}\label{eq:ratios}
+ \frac{\en(vu_n)}{\dd_\theta(u_n)}\longrightarrow v^2\,,\qquad
+ \frac{Q_{rn}}{Q_n}\longrightarrow r^{1/3}\,.
+\end{equation}
+These assertions hold also along sequences~$\theta=\theta_n$ for which~\eqref{M} holds.
+\end{maintheorem}
+
+Conversely, if~\eqref{eq:limit} holds in any choice of units~$a_n,b_n$ bounded above and away from zero, then~\eqref{M} holds. We prove this at the end of Section~\ref{sec:compact}.
+
+The ratios allow slowly varying factors. To fix the units, it is enough to test \emph{one} displacement at each scale. Take~$\delta,\zeta>0$, $M_n\asymp n^{1+\zeta}$ and integers~$1\le l_n\le n^{-\delta}W_n$. Use lattice units for both the sites and the prices. Our quantitative hypothesis is that, uniformly for all real prices on the indicated interval,
+\begin{equation}\label{Mr}\tag{M$_\delta$}
+ \left|\E\left[U_{M_n}(l_n)
+      \min_{-W_n\le i\le0}\{f_i+U_{M_n}(i)\}\right]\right|
+ \le C n^{-\delta}l_n\,.
+\end{equation}
+The minimum runs over integer sites. All the previous sites are on the left of the origin and the one increment points to the right.
+
+\begin{maintheorem}\label{th:B}
+Assume the estimates of Section~\ref{sec:input} and~\eqref{Mr} at one fixed~$\theta$. Then~$\sigma_n\to\sigma>0$, $g''(\theta)$ exists and
+\begin{equation}\label{eq:physical}
+ 0<g''(\theta)<\infty\,,\qquad Q_n^3/n\longrightarrow 2/g''(\theta)\,.
+\end{equation}
+Thus~\eqref{eq:limit} holds with~$\sigma$ and~$(2n/g''(\theta))^{1/3}$ in place of~$\sigma_n$ and~$Q_n$. Under uniform assumptions on an interval, $\sigma$ and~$g''$ are H\"older continuous there.
+\end{maintheorem}
+
+The tests can be deduced from a special case of the response estimate in~\cite[Theorem~22.1]{P}. It suffices to compare one group with a single site, integrate with constant weight, and subtract the result for a single offer. Section~\ref{sec:P} gives the reduction. This is the point at which the long argument in~\cite[Sections~24--31]{P} enters if one starts with the weight law. We do not need the Gaussian approximation of~\cite[(22.15)]{P} or the conclusions on curvature in that paper.
+
+\subsection{Why the test determines the scale}
+
+Passing to a limit in~\eqref{M} and varying one price gives a continuous spatial martingale. Its quadratic variation could in principle be random. We estimate the covariance of the squares of two short increments. Changing the length of the strip has little effect on an increment once the typical width greatly exceeds the spacing of its two starts. By shortening the strip separately at two distant pairs, we obtain independent approximations. This determines the quadratic variation and gives Brownian motion.
+
+The Brownian profile is invariant, up to a common height, under backward evolution by any limiting field~$K$. To see how this fixes the units, take an independent two-sided Brownian motion~$B$ of variance parameter two, with~$B(0)=0$. Write~$K_t(x,y)=K(x,0;y,t)$ and consider
+\begin{equation}\label{eq:idea}
+ \alpha(t)=\tfrac14\lim_{R\to\infty}
+ \Cov\left(\sup_y\{K_t(0,y)-B(y)\},\,(B(R)-B(-R))^2\right)\,.
+\end{equation}
+The square measures the second-order response to adding a slope. Each factor in the product has the order of one or two powers of the cost scale. We prove that the covariance is bounded below on this scale and adds exactly when two independent time intervals are joined. Thus the cube of the cost scale is comparable to time. This permits the use of the continuum identification in~\cite{L,B}. It also gives the exact ratios in~\eqref{eq:ratios}.
+
+For Theorem~\ref{th:B} we prove approximate additivity before taking the limit. The error must be summable over doublings. We obtain the necessary rate by replacing one spatial increment at a time by a normal variable. The first-order term uses~\eqref{Mr}. We sum the second-order terms over short intervals before estimating them, to use the concentration of quadratic variation.
+\section{Estimates on the lattice}\label{sec:input}
+
+Here are the precise inputs from the companion manuscript~\cite{P}. We state them in the units of~\eqref{eq:Q}. Write~$Z$ for a variable with a uniform stretched exponential tail, $\PP(Z>v)\le C\exp(-c v^\omega)$ for~$v\ge1$. We take~$Z\ge1$. The variable, the positive constants~$c,C$ and the exponent~$\omega>0$ may change at each use. All estimates are uniform on the bounded slope intervals in question. We put~$h_s=\nearest{s\theta}$, rounding ties by the same rule throughout.
+
+\paragraph{The norm and the scales.}
+We assume strict convexity, differentiability of~$g$ with locally~$1/2$-H\"older derivative, and the doubling estimate of~\cite[Theorem~18.1]{P} for the measure~$\diff g'$. The estimates of~\cite[(6.5), Theorem~14.1, Corollary~18.3]{P} give~$Q_s\ge c s^{1/4}$, and for~$s\ge r\ge1$
+\begin{equation}\label{eq:growth}
+ 1\le Q_s/Q_r\le\sqrt{s/r}\,,\qquad
+ c(s/r)^{\beta_-}\le Q_s/Q_r\le C(s/r)^{\beta_+}\,,\quad
+ 0<\beta_-\le\beta_+<1/2\,.
+\end{equation}
+In particular~$u_s$ is nonincreasing and tends to zero at a power rate. For some~$1<\alpha_-\le\alpha_+<\infty$ and~$0<v\le w\le u_*$,
+\begin{equation}\label{eq:shape}
+ \en(\pm v)\asymp\dd_\theta(v)\asymp v\big(g'(\theta+v)-g'(\theta-v)\big)\,,\qquad
+ c(w/v)^{\alpha_-}\le\frac{\dd_\theta(w)}{\dd_\theta(v)}
+ \le C(w/v)^{\alpha_+}\,.
+\end{equation}
+We will use~$s\en(z/s)\le C(1+|z|/W_s)^{\alpha_+} Q_s$ as in~\cite[(19.4)]{P}. We also assume the cheap crossing estimate~\cite[(14.2)]{P}. For large integers~$n$,
+\begin{equation}\label{eq:cheap}
+ \PP\big(T(0,(n,h_n))<ng(\theta)-c Q_n\big)\ge c\,.
+\end{equation}
+
+\paragraph{Uniform costs.}
+Write~$D(u,v)$ for the strip minimum between its two endpoints and~$T(\pi)$ for the cost of a walk, with multiplicity. We use~\cite[Proposition~18.4, Lemmas~19.1--19.2]{P}. For all walks starting in any given rectangle of side lengths~$s,W_s$ in coordinates~$(u_1,P(u))$, their displacements~$z$ satisfy
+\begin{equation}\label{eq:walk}
+ \ell(z)-T(\pi)\le C\big(Z+(z_1)_+/s\big)Q_s-c|P(z)|/Q_s\,.
+\end{equation}
+In~\eqref{eq:walk} we have the stronger tail~$\PP(Z>v)\le C\exp(-cv)$. We can prescribe the terminal rectangle instead. For each fixed pair of bounded physical slope with columns at least two apart, $0\le D-T\le Z$. Finally take a time window of length~$8s$, $s\ge2$, and a line of slope~$\theta$. Denote the vertical offset of~$u$ from the line by~$Y(u)$. Uniformly for all pairs in the window with~$l=v_1-u_1\in[s,4s]$ and~$|w|=|P(v-u)|\le u_* l$, and for either~$S=T$ or~$S=D$,
+\begin{equation}\label{eq:window}
+ |S(u,v)-\mg(v-u)|\le\eps l\en(w/l)
+        + C_\eps Q_s\left(Z+\log\left(2+\frac{|Y(u)|+|Y(v)|}{W_s}\right)\right)^{C_\eps}\,.
+\end{equation}
+Here~$\eps>0$ is arbitrary and fixed, and~$u_*$ may be decreased.
+
+\paragraph{Paths and profiles.}
+We use~\cite[Proposition~19.3 and Theorem~19.4]{P}. For free geodesics to~$(m,h_m)$ and for minimizers of~$F_m(0)$, all visits~$z$ to a given column~$s$, $1\le s\le m$, satisfy
+\begin{equation}\label{eq:hits}
+ |P(z)|\le Z W_s\,.
+\end{equation}
+We have~$|F_m(0)-m(g(\theta)-p\theta)|\le Z Q_m$. On any given interval of length~$w>0$ the linear interpolation satisfies, simultaneously for all pairs in the interval,
+\begin{equation}\label{eq:holder}
+ |U_m(x)-U_m(y)|\le Z w^{1/4}|x-y|^{1/4}\,.
+\end{equation}
+In particular every finite moment norm of an increment is bounded by the square root of its length times a constant. These estimates also give the integrability used below. Minima for the nearby terminal tilts exist, since strict convexity gives~$|p|<\mg(0,1)$ uniformly, and~\eqref{eq:walk} at a large fixed scale gives a linear lower bound after a sufficiently small tilt change. For fixed endpoints one can restrict to finite balls by the norm lower bound and the point estimate of~\cite[Theorems~6.1 and~14.1]{P}, summing over sites and using lattice symmetry. Erase loops to attain each minimum.
+
+\subsection{Two consequences}
+
+The first estimate compares different lengths in the same environment. The second localizes a boundary optimization, including when the boundary is Brownian.
+
+\begin{lemma}\label{lem:length}
+For~$m\ge s\ge2$, $1\le w\le W_s$ and~$1\le A\le s^{c_0}$ with~$c_0>0$ small,
+\begin{equation}\label{eq:length}
+ \E\max_{|i|\le w}|U_m(i)-U_s(i)|
+ \le C A^C w/Q_s+C\sqrt w\exp(-c A^\omega)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give the scale changes in the ordering argument of~\cite[Proposition~4.1]{B}. A path to column~$m$ can be split at the first visit to column~$s$. Its optimal continuation may return to earlier columns. Thus, after subtracting~$pi$ from~$F_m(i)$, one minimizes~$D_s(i,j)+f(j)$ over~$j$, with a continuation cost~$f$ independent of~$i$. Indeed any such concatenation is admissible and any first visit gives an admissible prefix. For~$m=s$ just take~$f(j)=-pj$.
+
+For~$i<i'$ the difference~$D_s(i',j)-D_s(i,j)$ is nonincreasing in~$j$ by exchanging tails at an intersection. The increment of a minimum lies between the values of this difference at the two optimizing heights. Reversed optimizing heights can be exchanged, with no change in either minimum. In particular if the two extreme starts admit optimizing heights in one band, all intermediate starts do too.
+
+Take the band~$|j-s\theta|\le 3A W_s$. For~$F_m,F_s$ the optimizers at the extreme starts have first visits in this band except with probability~$C\exp(-cA^\omega)$ by~\eqref{eq:hits}. To enclose the band, use the two prices~$-p_\pm j$ where
+\begin{equation*}
+ p_\pm=p\pm C_0 A^{\alpha_+}/Q_s\,.
+\end{equation*}
+For the plus sign at the lowest start, all endpoints at or below the band top have displacement~$P(z)\le4A W_s$. By~\eqref{eq:walk} their costs after subtracting~$\ell(z)+(p_+-p)P(z)$ are at least~$-(C+4C_0)A^{1+\alpha_+}Q_s$, except with the stated probability. Testing displacement nearest~$8A W_s$ costs at most~$(C'-7C_0)A^{1+\alpha_+}Q_s$ by~\eqref{eq:window} and the norm bound. Here take the random error in~\eqref{eq:window} at most~$C A^{1+\alpha_+}Q_s$. Fix~$C_0$ large and~$c_0$ small enough for both slopes and tilts to be admissible for large~$s$, using~\eqref{eq:growth}. The opposite displacement at the highest start treats the minus sign.
+
+Write~$G_\pm(i)=\min_j(D_s(i,j)-p_\pm j)$. On this event the increments of both minima after subtracting~$pi$ lie between those of~$G_+$ and~$G_-$. Moreover~$G_--G_+$ is nondecreasing on every event. For~$i<i'$ let~$j,j'$ optimize~$G_+(i),G_-(i')$. When~$j\ge j'$ use the monotone difference above. When~$j<j'$ test each height at the other tilt at the same start, giving
+\begin{equation*}
+ (G_--G_+)(i)\le(p_+-p_-)j\le(p_+-p_-)j'\le(G_--G_+)(i')\,.
+\end{equation*}
+The total variation of~$U_m-U_s$ on the good event is thus bounded by the increase of~$G_--G_+$ over the interval. Its unconditional expected increase is at most~$2w(p_+-p_-)$ by translation invariance. Apply~\eqref{eq:holder} and Cauchy--Schwarz on the exception. Bounded~$s$ follows from~\eqref{eq:holder} alone.
+\end{proof}
+
+Let~$B^\lambda$ be two-sided Brownian motion of variance parameter~$\lambda^2$ started from zero, independent of all edges. Allow~$0\le\lambda\le C$. Use transverse indices measured from~$h_s$ at the other face and put
+\begin{align}
+ L_s(i,j)&=\ell(s,h_s+j-i)-D_s(i,h_s+j)\,,\label{eq:L}\\
+ G_s(i;B^\lambda)&=\sup_{j\in\Z}\{L_s(i,j)-B^\lambda(j)+B^\lambda(i)\}\,.\label{eq:G}
+\end{align}
+The increments of the Brownian input make~$G_s$ stationary in~$i$. At~$\lambda=0$ it equals~$s(g(\theta)-p\theta)-F_s(i)$.
+
+\begin{lemma}\label{lem:local}
+For each~$i$, $|G_s(i;B^\lambda)|\le Z Q_s$. Except with probability~$C\exp(-c A^\omega)$, $A\ge1$, every maximizing path stays in~$|P(z)-i|\le A W_s$ and every maximizing index satisfies~$|j-i|\le A W_s$. For~$1\le r<\infty$ the gain admits an approximation with~$L^r$ error~$C_r Q_s\exp(-c_r A^\omega)$ measurable in the edges and Brownian increments inside~$|P-i|\le 2 A W_s$.
+\end{lemma}
+
+\begin{proof}
+Test~$j=i$ for a lower bound by~\eqref{eq:window}. For the upper bound use~\eqref{eq:walk}, and by Brownian scaling impose simultaneously in~$j$
+\begin{equation*}
+ |B^\lambda(j)-B^\lambda(i)|\le Z Q_s+\tfrac c4 |j-i|/Q_s\,,
+\end{equation*}
+with~$c$ from~\eqref{eq:walk}. The random constant has an exponential tail by the Brownian bound with negative drift. This proves attainment and the endpoint bound.
+
+At a visit~$z$ split the path. Apply~\eqref{eq:walk} to the prefix and again from the cell containing the visit to the suffix. For the latter use a constant~$Z(1+\log(2+|k|))^C$ in transverse cell~$k$, counting from~$i$ in units~$W_s$. One~$Z$ suffices by summation. The two linear losses control both~$|j-i|$ and~$|P(z)-i|$ up to rounding. Absorb the Brownian term and then the logarithmic factor in half the remaining loss in~$|P(z)-i|$, at cost~$C Z^C Q_s$. This proves the path bound. In the last assertion~$P$ refers to the transverse coordinate for edges and to the Brownian index for increments. Restrict both optimizations to the indicated tube and clip the result at~$\pm A Q_s$. The clipped value agrees except with the stated type of probability, and the moment assertion follows by H\"older's inequality. If no admissible path is left after restriction, use the lower clipping value.
+\end{proof}
+\section{A spatial martingale}\label{sec:mart}
+
+For integers~$h\ge1$ abbreviate~$\Delta_h U_m(i)=U_m(i+h)-U_m(i)$. We first estimate the fluctuations of the sum of the squares of consecutive increments. This uses only the estimates in Section~\ref{sec:input}.
+
+\begin{lemma}\label{lem:squares}
+For some~$\gamma>0$, whenever~$kh\le W_m$,
+\begin{equation}\label{eq:squares}
+ \left\|\frac1{kh}\sum_{l=0}^{k-1}(\Delta_h U_m(i+lh))^2
+             -\frac{\E[U_m(h)^2]}h\right\|_{L^2}
+ \le C k^{-\gamma}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Compare two increments of length~$h$ with left endpoints a distance~$d$ apart, $h\le d\le W_m$. Put~$D=d/h$. Take~$D$ large since bounded ratios require only~\eqref{eq:holder}. Choose an integer~$s\le m$ with~$W_s\asymp\sqrt{hd}$ by~\eqref{eq:growth}, using the first width at least~$\sqrt{hd}$. Then~$s\ge c\sqrt D$ since~$W_s\le Cs$. Apply~\eqref{eq:length} at each pair after translation, with~$A=D^\epsilon$ for small fixed~$\epsilon>0$. After division by~$\sqrt h$, the error in~$L^1$ is at most
+\begin{equation*}
+ C A^C\sqrt{h/W_s}+C\exp(-c A^\omega)\le C D^{-c_1}\,.
+\end{equation*}
+Uniform eighth moments from~\eqref{eq:holder} give a power bound in~$L^4$ by interpolation.
+
+Use Lemma~\ref{lem:local} at zero variance for the two gains forming each short-strip increment. This costs at most~$C D^{1/4}\exp(-c A^\omega)$ in~$L^4$ after normalization. The resulting variables are independent since~$h+4A W_s<d$ for large~$D$ (Figure~\ref{fig:tubes}). Thus H\"older's inequality gives
+\begin{equation*}
+ \left|\Cov\left(\frac{(\Delta_h U_m(i))^2}h,
+                  \frac{(\Delta_h U_m(i+d))^2}h\right)\right|\le C D^{-c_2}\,.
+\end{equation*}
+Sum these covariances, using~\eqref{eq:holder} on the diagonal and decreasing~$c_2$ below one. This proves~\eqref{eq:squares}.
+\end{proof}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.03cm,y=.9cm,font=\small]
+ \foreach \b in {0,2.1}{
+  \fill[window] (0,\b) rectangle (4.4,1.34+\b);
+  \draw[thin,guide] (0,\b)--(4.4,\b)--(4.4,1.34+\b)--(0,1.34+\b);
+  \draw[pathA] (0,.5+\b)--(.67,.42+\b)--(1.02,.58+\b)--(1.42,.4+\b)--(2.12,.62+\b)--(2.54,.59+\b)--(3.47,.85+\b)--(4.4,.74+\b);
+  \draw[pathB] (0,.84+\b)--(.6,.9+\b)--(1.23,.7+\b)--(1.81,.85+\b)--(2.12,.62+\b);
+  \node[markpoint] at (0,.5+\b){};
+  \node[markpoint] at (0,.84+\b){};
+ }
+ \draw[thin] (0,-.17)--(0,3.61) (4.4,-.17)--(4.4,3.61) (10,-.17)--(10,3.61);
+ \draw[trace] (4.4,.74)--(5,.91)--(5.75,.72)--(6.32,1.26)--(6.5,1.12)--(7.43,1.73)--(8.7,1.5)--(10,1.93);
+ \draw[trace] (4.4,2.84)--(5.48,2.57)--(6,2.67)--(6.85,2.01)--(7.43,1.73);
+ \draw[<->,>=Stealth] (-.38,.5)--node[left]{$h$}(-.38,.84);
+ \draw[<->,>=Stealth] (-1,.5)--node[left]{$d$}(-1,2.6);
+ \foreach \x/\lab in {0/0,4.4/s,10/m}{\node[below] at (\x,-.17){$\lab$};}
+ \node[guide] at (2.2,1.72){$W_s\asymp\sqrt{hd}$};
+\end{tikzpicture}
+\caption{A schematic in transverse coordinates. Each shaded tube is wide enough for a pair of starts a distance~$h$ apart. The two short-strip comparisons use disjoint edges. Paths in the full strip can meet later, as indicated in gray. The short paths need not be prefixes of the long ones.}\label{fig:tubes}
+\end{figure}
+
+\begin{proposition}\label{prop:BM}
+Under~\eqref{M}, along every subsequence on which~$\sigma_n\to\sigma$, the processes~$X_n$ converge in law locally uniformly to~$B^\sigma$, allowing the value~$\sigma=0$.
+\end{proposition}
+
+\begin{proof}
+The estimates~\eqref{eq:holder} give tightness and convergence of all finite-dimensional moments along any further subsequence with a limit~$X$. This process has stationary increments, by translations on the grid, and~$X(0)=0$. Write~\eqref{M} in the limit. Differentiate in~$f_x$ from the right at zero. The difference quotients of the minimum are bounded by one, so
+\begin{equation*}
+ \E\left[(X(y)-X(x))\one_{\{X(z)-X(x)>-f_z,\ z\in I\setminus\{x\}\}}\right]=0\,.
+\end{equation*}
+The upper orthants generate the Borel sets. By a monotone class argument the increment has zero conditional mean given all earlier differences. In particular~$X(a+t)-X(a)$, $t\ge0$, is a continuous martingale in its natural filtration for every~$a\in\R$.
+
+Orthogonality and stationarity of increments imply~$\E[X(t)^2]=\sigma^2|t|$, by additivity on positive arguments and continuity. On~$[a,a+t]$, $t>0$, use~$k$ equal subintervals. For fixed~$k$ approximate their lengths on the lattice by~$h=\nearest{W_n t/k}$ and the initial site by~$\nearest{aW_n}$. We have~$kh\le W_{M_n}$ eventually by~\eqref{eq:growth}. Pass~\eqref{eq:squares} to the limit using the moment bounds. The sum of squared increments differs from~$\sigma^2 t$ by at most~$Ct k^{-\gamma}$ in~$L^2$. Thus the quadratic variation of the martingale is~$\sigma^2 t$ at each time, hence simultaneously by continuity. L\'evy's characterization gives Brownian motion on each translated interval, with the zero case immediate. This determines the law on the whole line.
+\end{proof}
+\section{Passage to a random kernel}\label{sec:compact}
+
+In this section allow any units~$a_n,b_n$ bounded above and below by positive constants. Along a subsequence take~$a_n\to a$, $b_n\to b$ and, locally uniformly for~$t>0,v\in\R$,
+\begin{equation}\label{eq:q}
+ \frac{Q_{tn}}{Q_n}\longrightarrow q(t)\,,\qquad
+ \frac{\en(vu_n)}{\dd_\theta(u_n)}\longrightarrow H(v)\,.
+\end{equation}
+Such subsequences exist by~\eqref{eq:growth}, convexity and~\eqref{eq:shape}. The bounds~$1\le Q_s/Q_r\le\sqrt{s/r}$ in~\eqref{eq:growth} control the modulus of continuity of the scale ratios. The limit~$q$ satisfies the same ratio bounds at all positive times, with~$q(1)=1$. Set~$\bar H(v)=(H(v)+H(-v))/2$. From~\eqref{eq:Q},
+\begin{equation}\label{eq:pin}
+ \bar H(1)=1\,,\qquad t\bar H(q(t)^2/t)=q(t)\quad(t>0)\,.
+\end{equation}
+
+Write~$K_{s,t}(x,y)=K(x,s;y,t)$ and~$K_t=K_{0,t}$. As in~\cite{L}, composition means
+\begin{equation}\label{eq:comp}
+ K_{s,t}(x,y)=\sup_z\{K_{s,u}(x,z)+K_{u,t}(z,y)\}\qquad(s<u<t)\,.
+\end{equation}
+The next lemma records the estimates needed before we know the powers of~$t$.
+
+\begin{lemma}\label{lem:compact}
+The fields~\eqref{eq:field} are tight. Every limit~$K$ is stationary under space and time translations, has independent restrictions to time intervals with disjoint interiors, and satisfies~\eqref{eq:comp} and the spatial regularity bound~\cite[(2.5)]{L}. The following estimates are uniform for the kernels
+\begin{equation}\label{eq:unit}
+ J_t(x,y)=K_t(q(t)^2 x,q(t)^2 y)/q(t)\qquad(t>0)\,.
+\end{equation}
+\end{lemma}
+
+For~$x$ in any one unit interval, simultaneously for~$y\in\R$,
+\begin{equation}\label{eq:lin}
+ J_t(x,y)\le C Z-c|x-y|\,,\qquad
+ J_t(x,y)\ge -C Z(1+|x-y|)^C\,.
+\end{equation}
+For a finite list with~$|x-y|\le R$, $R\ge1$, one can couple the values to increasing functions of independent real variables, each variable labeled by a deterministic position. For a pair starting at~$x$ only labels within~$C R^C$ of~$x$ are used. With any prescribed accuracy~$\eps>0$, all the approximations are at most the true values plus~$\eps$ except with probability~$\eps$. For the reverse inequalities on any one unit interval of starts the failure probability is at most~$\eps+C\exp(-cR^\omega)$. Constants are independent of the list.
+
+\begin{proof}
+\step{Tightness}
+We specify the changes to the proof of~\cite[Lemma~8.1]{L}. Work with~$|x|,|y|\le R$, $R\ge1$, on a compact time range with duration bounded below. Moment norms of each normalized value are bounded by~$C_r(1+R)^C$ by~\eqref{eq:window}. To move one initial site~$u$ to~$u'$ use the least integer~$l\ge2$ with
+\begin{equation*}
+ l\ge |u_1-u'_1|\,,\qquad W_l\ge |P(u-u')|\,.
+\end{equation*}
+For distinct lattice sites minimality and~\eqref{eq:growth} give
+\begin{equation*}
+ Q_l/Q_n\le C\big(|x-x'|^{1/2}+|s-s'|^{\beta_-}\big)\,.
+\end{equation*}
+Indeed if the temporal condition sets~$l$, use the power bound for~$l\le n$ and bounded time ratios above~$n$. If the spatial condition sets it, consecutive widths have bounded ratio. For~$l=2$ one of the two lattice displacements has size at least one, in time or, for equal times, in height. If the remaining duration from the earlier start is at most~$4l$, use the individual moment bounds.
+
+Otherwise cut the two geodesics at their first visits to the column~$3l$ beyond the earlier start. A chord slope~$\theta'$ differs from~$\theta$ by at most~$C R u_n\le C'R u_l$. This implies
+\begin{equation}\label{eq:change}
+ Q_l(\theta')\le C(1+R)^C Q_l(\theta)\,.
+\end{equation}
+In fact the mass of~$\diff g'$ on an interval of radius~$u_l$ at~$\theta$ is at most~$C(1+R)^C$ times the mass at~$\theta'$ by repeated doubling. Work on a fixed enlarged chart, stopping as soon as the first interval is covered. Apply~\eqref{eq:shape} at radius~$u_l$. If~$Q_l(\theta')>Q_l(\theta)$, convexity gives~$\dd_{\theta'}(v u_l)\ge v\dd_{\theta'}(u_l)$ for~$v\ge1$. Substitution in~\eqref{eq:Q} proves~\eqref{eq:change}. Bounded lengths follow by compactness.
+
+Estimate~\eqref{eq:hits} at the actual chord slopes now bounds the transverse displacements from either start to either visit by~$C(1+R)^C Z W_l$. Join each start to the other visit and retain the suffix. By~\eqref{eq:window} all four connection costs after tangent subtraction are bounded in absolute value by~$C(1+R)^C Z'Q_l$. When the small-slope restriction fails, $l\le C(1+R)^C Z^C$ since~$u_l$ decreases at a power rate. Use prescribed paths in that case, summing exponential tail bounds over all sites in the resulting ball. Explicitly, on~$Z\le v$ the ball has radius at most~$C(1+R)^Cv^C$, so its maximum edge weight is below a larger such polynomial except with probability~$C\exp(-cv)$. This proves the increment bound
+\begin{equation}\label{eq:moment}
+ C_r(1+R)^C\big(|x-x'|^{1/2}+|s-s'|^{\beta_-}\big)
+ \qquad\text{in } L^r\,.
+\end{equation}
+
+Central reflection and reversal treat the other endpoint. Interpolation preserves the bounds since the spatial rounding error contributes~$O(1/Q_n)$ in~\eqref{eq:moment}, absorbed by the modulus between distinct grid times by~\eqref{eq:growth}. Use linearity within a mesh interval. Kolmogorov's criterion in four variables gives tightness. For any smaller positive H\"older exponent than~$\beta_-$ take~$r$ large. The resulting moments on bounded boxes grow polynomially in~$R$, giving~\cite[(2.5)]{L} by summation on unit spatial intervals.
+
+\step{Composition and localization}
+Strip replacement holds uniformly in probability on compact sets by the tail of~$D-T$ and a polynomial count. Lattice translations give stationarity. To obtain independence, round each time to the same column at every occurrence and use strip costs, whose edge sets on adjacent intervals are disjoint. Pass first to finite lists, then to entire restrictions by continuity.
+
+For fixed~$t$ pass~\eqref{eq:walk} and~\eqref{eq:window} to the limit at scale~$tn$, using a line through the middle of the initial interval. One obtains~\eqref{eq:lin} by~\eqref{eq:q} and the polynomial norm bound. Indeed the size of one unit of space in~\eqref{eq:unit} is asymptotic to~$a W_{tn}$ in lattice units. First impose the common inequalities on finite lists, then exhaust a countable dense set. The upper estimate holds also on bounded windows of starting times of size~$t$, simultaneously at durations at most~$t$, by~\eqref{eq:walk}. Thus a logarithmic power in the starting coordinate suffices in place of~$Z$ times a common random constant over all initial intervals. This ensures uniform decay as the intermediate point in~\eqref{eq:comp} escapes, on compact sets of times and outer endpoints. On the lattice one can split exactly at any intermediate column by the triangle inequality and the existence of a visit. The first visits for fixed endpoints are tight by~\eqref{eq:hits} and~\eqref{eq:change}. Restrict to a compact interval and then let it grow, obtaining~\eqref{eq:comp} first at rational arguments and then everywhere by continuity.
+
+For localization, restrict lattice strip paths for the listed pairs to a tube of radius~$C_1 R^{C_1} W_{tn}$ about the line through the start. In one unit interval the unrestricted rewards are all at least~$-C R^C Q_{tn}$ except with probability~$C\exp(-cR^\omega)$ by~\eqref{eq:window}. For a visit outside the tube apply~\eqref{eq:walk} from the start and with prescribed end on the two pieces. Use~$O(1+R)$ terminal cells. The linear loss on the prefix excludes every such visit for large~$C_1$, with the same type of exception. For fixed~$t,R$ these bounds apply at all sufficiently large~$n$.
+
+The restricted rewards are increasing functions of finitely many independent negatives of edge weights, labeled by transverse midpoints in the scaled coordinates. The paths exist for large~$n$ by rounding a straight segment, using only interior vertical edges. Couple the unrestricted vector to the limiting vector within~$\eps$ with failure probability at most~$\eps$, and sample the edges conditionally on the unrestricted vector. Their joint marginal law is unchanged. Since restriction can only decrease the values, this proves both approximation assertions.
+\end{proof}
+
+\subsection{The invariant profile}
+
+For a function~$f$ put~$f^\circ=f-f(0)$ and~$\K_t^* f(x)=\inf_y\{f(y)-K_t(x,y)\}$. Continue along a subsequence as in~\eqref{eq:q} with~$\sigma_n\to\sigma$ and~$K^{(n)}\Rightarrow K$.
+
+\begin{lemma}\label{lem:inv}
+Under~\eqref{M}, $\sigma>0$. With the units of Theorem~\ref{th:A}, if~$B$ is independent Brownian motion of variance two started at zero,
+\begin{equation}\label{eq:inv}
+ (\K_t^* B)^\circ\law B\qquad(t>0)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For now keep the arbitrary units, including if~$\sigma=0$. Let~$V_R=(\K_R^*0)^\circ$. At fixed~$R>0$ the centered strip profile~$U_{\nearest{nR}}(a_n W_n\,\cdot)/(b_n Q_n)$ converges to~$V_R$ locally uniformly in law. Indeed the tilted cost after subtraction of its deterministic linear term is minus the largest strip reward. Localize the endpoint at each of finitely many starts by~\eqref{eq:hits}, use field convergence and strip replacement, and then~\eqref{eq:holder} for tightness. In particular
+\begin{equation}\label{eq:Vmom}
+ \left\|\sup_{|x|\le l}|V_R(x)|\right\|_{L^r}\le C_r\sqrt l\qquad(l>0)\,.
+\end{equation}
+Compare to length~$M_n$ in~\eqref{eq:length}. On any fixed compact interval, the limiting upper bound on the expected normalized difference is at most~$C A^C/q(R)+C\exp(-c A^\omega)$ for fixed~$A$ and large~$R$. Send~$R$ and then~$A$ to infinity. By Proposition~\ref{prop:BM},
+\begin{equation*}
+ V_R\Longrightarrow B^\lambda\,,\qquad \lambda=\sigma\sqrt a/b\,.
+\end{equation*}
+Composition and independence give~$V_{t+R}\law(\K_t^*\widehat V_R)^\circ$ with an independent copy~$\widehat V_R$. Pass to the limit at fixed~$t$. Indeed~\eqref{eq:Vmom} on dyadic intervals gives a tight bound for~$|\widehat V_R(y)|/(1+|y|)^{3/4}$, and~\eqref{eq:lin} localizes the minima. Thus the centered backward action preserves~$B^\lambda$.
+
+If~$\sigma=0$ this says that~$S_t=\sup_y K_t(x,y)$ is constant in~$x$ almost surely. By~\eqref{eq:comp}, its mean and variance add over independent time intervals. But~$\|S_t\|_{L^2}\le C q(t)$ by~\eqref{eq:lin}. Since~$q(nt)^2=o(n)$ for fixed~$t$, both mean and variance vanish. This contradicts~\eqref{eq:cheap}, which gives positive probability of~$K_1(0,0)>0$ by passage to the limit with a smaller positive threshold. Thus~$\sigma>0$. Compactness along arbitrary subsequences gives the bounds on~$\sigma_n$ in Theorem~\ref{th:A}. For the stated units~$\lambda=\sqrt2$, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of the converse in Section~\ref{sec:intro}]
+Suppose~$K^{(n)}\Rightarrow\LL$ with the indicated bounded units. Along any subsequence take a further one as in~\eqref{eq:q} with~$X_n\Rightarrow X_*$ by tightness. The length comparison in the proof of Lemma~\ref{lem:inv} gives~$V_R\Rightarrow X_*(a\,\cdot)/b$ as~$R\to\infty$ without using~\eqref{M}. On the other hand, by the flip and scaling symmetries of~$\LL$~\cite[Lemma~10.2]{DOV} and the variational representation~\cite[Theorem~1.19]{DV}, we have the process identity
+\begin{equation*}
+ V_R(x)\law -R^{1/3}\big(\mathfrak h_1(-R^{-2/3}x)-\mathfrak h_1(0)\big)\,,
+\end{equation*}
+where~$\mathfrak h_1$ is the time-one KPZ fixed point from height zero. The local Brownian theorem~\cite[Theorem~4.14]{MQR} gives convergence in finite-dimensional distributions to~$B$. Thus~$X_*$ is a multiple of two-sided Brownian motion. Its increments satisfy the zero mean test by independence, and~\eqref{eq:holder} gives uniform integrability for passage to the limit. Every subsequence gives the same answer in~\eqref{M}.
+\end{proof}
+\section{An additive response}\label{sec:alpha}
+
+Take the units of Theorem~\ref{th:A}. We now determine the function~$q$. The proof uses just the second derivative in the drift of a Brownian input. It will be useful to keep the endpoints imposing this drift at a finite distance.
+
+For an independent two-sided Brownian motion~$B$ of variance two put
+\begin{equation*}
+ D_t^B(x)=\sup_y\{K_t(x,y)-B(y)+B(x)\}\,,\qquad \Delta_R B=B(R)-B(-R)\,.
+\end{equation*}
+Here~$D_t^B$ is a gain in the limiting field. Lattice strip distances always have two spatial arguments. Define
+\begin{equation}\label{eq:alpha}
+ \alpha_R(t)=\tfrac14\Cov\big(D_t^B(0),(\Delta_R B)^2\big)\,.
+\end{equation}
+
+\begin{proposition}\label{prop:alpha}
+The limit~$\alpha(t)=\lim_{R\to\infty}\alpha_R(t)$ exists. It satisfies
+\begin{equation}\label{eq:add}
+ c q(t)^3\le\alpha(t)\le C q(t)^3\,,\qquad
+ \alpha(s+t)=\alpha(s)+\alpha(t)\quad(s,t>0)\,.
+\end{equation}
+\end{proposition}
+
+\subsection{Two separated maximizing locations}
+
+By Brownian scaling, $\alpha_R(t)$ is~$q(t)^3$ times the same expression for~$J_t$ in~\eqref{eq:unit} at radius~$R/q(t)^2$. Write~$J=J_t$ and~$D=\sup_y\{J(0,y)-B(y)\}$. By~\eqref{eq:lin}, $D$ has uniformly bounded moments of every finite order. Its restriction to~$|y|\le R$ differs in~$L^r$ by at most~$C_r\exp(-c_r R^\omega)$, using Brownian motion against a linear bound and the test~$y=0$. Replacing~$D$ by this restriction makes its covariance with~$(\Delta_S B)^2$ constant over~$R\le S\le2R$, by independence and centering of the outer increments. The replacement costs~$C R\exp(-c R^\omega)$. Summing over doublings proves existence, the upper bound and uniform convergence at the unit scale.
+
+For the lower bound let~$b_R(y)=\clip(y,-R,R)$ and
+\begin{equation*}
+ m_R(d)=\E\sup_y\{J(0,y)-B(y)-d b_R(y)\}\,.
+\end{equation*}
+Adding drift up to the two endpoints gives
+\begin{equation}\label{eq:deriv}
+ m_R(d)=\E\left[D\exp\left(\tfrac d2\Delta_R B-\tfrac12 R d^2\right)\right]\,,\qquad
+ m_R''(0)=\tfrac14\Cov(D,(\Delta_R B)^2)\,.
+\end{equation}
+This uses only Gaussian increments on the two sides, and differentiation is justified by their exponential moments and the moment bound on~$D$.
+
+We show~$m_R''(0)\ge c$ uniformly for~$R\ge2$. With probability at least~$1/2$ one has~$J(0,y)\le C_0-c|y|$ for all~$y$ and~$J(0,-1),J(0,2)\ge-C_0$ by~\eqref{eq:lin}. Write
+\begin{equation*}
+ B(y)=W(y)+Z_0\clip(y,0,1)\,,\qquad Z_0=B(1)\,.
+\end{equation*}
+Here~$Z_0$ is a centered normal of variance two, independent of~$W$. For a large fixed~$A$, require
+\begin{equation*}
+ W(-1),W(2)\le-A\,,\qquad
+ W(y)\ge-A-2-\tfrac c2|y|\ \ (y\in\R)\,,\qquad
+ \min_{[0,1]} W\ge-1\,.
+\end{equation*}
+This has positive probability independent of~$J$. The two exterior motions and the Brownian bridge on~$[0,1]$ are independent. On~$[-1,2]$ prescribe a uniform neighborhood of a piecewise linear path meeting the strict bounds, with values~$-A-1$ at the two ends. On the rays beyond use the positive probability of staying above the decreasing lines.
+
+Let~$L_0,L_1$ be the maxima of~$J(0,y)-W(y)$ on~$y\le0$ and~$y\ge1$. Both are within~$C_0+2$ of~$A$. Conditional on~$J,W$, the event~$|Z_0-(L_1-L_0)|\le d/2$ has probability at least~$c_1 d$ for~$0<d<1$. On it, the two outside maxima at zero drift differ by at most~$d/2$ and dominate the middle for large fixed~$A$. Testing the left maximizer at drift~$d$ loses nothing, and testing the right one at drift~$-d$ gains at least~$d$. The sample second difference is at least~$d/2$ on this event and is always nonnegative by convexity. Taking expectations and dividing by~$d^2$ gives the lower bound.
+
+\subsection{Joining two intervals}
+
+Take independent kernels on two consecutive intervals of lengths~$s,t$, using~$B$ at the right boundary. For the later interval put~$Y=B-D_t^B$. For the earlier one put
+\begin{equation*}
+ G=\sup_z\{K_s(0,z)-Y(z)+Y(0)\}\,.
+\end{equation*}
+By~\eqref{eq:inv}, $Y^\circ$ is Brownian, independent of the earlier kernel. By composition the joint law of the total gain and~$B$ is that of~$D_t^B(0)+G$ and~$B$. To prove additivity it remains to show
+\begin{equation}\label{eq:end}
+ \Cov(G,(\Delta_R B)^2)-\Cov(G,(\Delta_R Y)^2)\longrightarrow0\,.
+\end{equation}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.07cm,y=1cm,font=\small]
+ \foreach \x in {0,5,10}{\fill[window] (\x-.72,-.12) rectangle (\x+.72,.75);}
+ \draw[thin] (-.87,0)--(10.87,0);
+ \foreach \x/\lab in {0/-R,2.5/-R/2,5/0,7.5/R/2,10/R}{\draw (\x,-.08)--(\x,.1);\node[below] at (\x,-.12){$\lab$};}
+ \node at (0,.43){$D_t^B(-R)$};
+ \node at (5,.43){$G$};
+ \node at (10,.43){$D_t^B(R)$};
+ \draw[decorate,decoration={brace,amplitude=4pt},guide] (0,.92)--(2.5,.92);
+ \draw[decorate,decoration={brace,amplitude=4pt},guide] (2.5,.92)--(7.5,.92);
+ \draw[decorate,decoration={brace,amplitude=4pt},guide] (7.5,.92)--(10,.92);
+ \node[above] at (1.25,1.04){outer}; \node[above] at (5,1.04){middle};\node[above] at (8.75,1.04){outer};
+\end{tikzpicture}
+\caption{Split the Brownian increment at~$\pm R/2$. The shaded regions show where the three variables can be approximated. The middle increment and~$G$ are independent of the two end changes after approximation. For the outer increments it is~$G$ that is independent of the entire other group.}\label{fig:split}
+\end{figure}
+
+Write~$Z_R=D_t^B(R)-D_t^B(-R)$ so that~$\Delta_R Y=\Delta_R B-Z_R$. By stationarity~$\E[Z_R]=0$. We justify the independence in Figure~\ref{fig:split} to arbitrary power accuracy, here at fixed~$s,t$.
+
+Restrict the three optimizing displacements to size~$r=R^\eta$ for a small fixed~$\eta>0$. This includes the optimization for~$G$ and the later optimizations at~$0,z$ entering~$Y(z)-Y(0)$. For~$G$ alone use the linear bound and the Brownian law of~$Y^\circ$. For the later slab the same argument applies uniformly for starts within~$r$ of zero and at the two endpoints. Indeed cover by~$O_{s,t}(1+r)$ intervals in~\eqref{eq:lin}, using a small multiple of~$r$ as the threshold for the upper constant and the diagonal loss, and bound Brownian oscillations from each interval against half the linear penalty. By the reflection principle and summation over unit intervals, the total failure probability is smaller than every inverse power of~$R$.
+
+Take finite grids and use the approximation in Lemma~\ref{lem:compact} independently on the two slabs, also independently of~$B$. Grid errors in probability are arbitrarily small at fixed~$R$ by uniform continuity on compact sets. The approximation errors cost only a polynomial number of unit intervals, regardless of the mesh. Choose~$\eta$ so small that all labels used lie within~$R/4$ of their respective centers~$0,\pm R$. The Brownian increments used are in the same regions. Clipping the resulting variables at~$\pm R^2$ gives errors smaller than any prescribed inverse power in~$L^4$, by the moment bounds and a sufficiently fine grid and coupling.
+
+Consequently~$\Cov(G,Z_R^2)=o(1)$. For~$\Cov(G,Z_R\Delta_R B)$, the two outer increments give~$o(1)$ by independence of the central approximation from all the outer variables. For the middle increment, factor off the independent end approximation and use~$\E[Z_R]=0$. Every replacement error tends to zero by H\"older's inequality since the increments have~$L^4$ norm~$O(\sqrt R)$. This proves~\eqref{eq:end}. Thus~$\alpha(s+t)=\alpha(t)+\alpha(s)$, completing Proposition~\ref{prop:alpha}.
+
+\subsection{Identification of the units}
+
+\begin{proof}[Proof of Theorem~\ref{th:A}]
+By positivity and additivity, $\alpha(t)=t\alpha(1)$. Thus~$q(t)\asymp t^{1/3}$ for every~$t>0$. Also~$\bar H(v)\asymp v^2$ for all~$v$. Indeed~$q(t)^2/t$ is continuous and runs through all positive values, so apply~\eqref{eq:pin}. As~$H\ge0$, this gives~$H(v)\le C v^2$.
+
+We check the remaining geometric hypotheses of~\cite[Section~2]{B}. The bounds on the diagonal and spatial H\"older norms follow from Lemma~\ref{lem:compact}. To obtain a parabolic upper bound take the window of starting points of time length~$t$ and transverse length~$t^{2/3}$ in scaled coordinates. For walks from these starts with forward time displacement at most~$t$, apply~\eqref{eq:walk} at length~$tn/k$ for positive integers~$k$. At fixed~$t,k$ the cost ratio converges to~$q(t/k)\asymp(t/k)^{1/3}$, so for large~$n$ it takes at most~$C k^{5/3}$ rectangles to cover the window. Here one can use the exponential tail~$\PP(Z>v)\le C\exp(-cv)$ in~\cite[(18.9)]{P}. Taking~$Z\le k$ gives, except with probability~$C\exp(-ck)$, the following upper bound on the normalized reward,
+\begin{equation}\label{eq:k}
+ t^{1/3}\left(C k^{2/3}-c k^{1/3}\frac{|x-y|}{t^{2/3}}\right)\,.
+\end{equation}
+The same assertion holds with the terminal window prescribed.
+
+Pass the upper bounds to the limit for finite sets of~$k$ and then exhaust the integers. With exception probability~$C\exp(-c v^{3/2})$ the bounds hold simultaneously for~$k\ge\lceil v^{3/2}\rceil$. For~$D=|x-y|/t^{2/3}\ge C_1\sqrt v$ take~$k$ near~$c_1 D^3$, with~$c_1$ small and~$C_1$ large. Otherwise take the smallest available~$k$. This gives the required upper bound~$C v t^{1/3}-c|x-y|^2/t$ for all durations up to~$t$.
+
+For pairs over duration~$t$ with~$|x-y|\le\rho t^{2/3}$, the lattice strip rewards from one initial interval of length~$t^{2/3}$ are simultaneously at least~$-C_0 \rho^2 t^{1/3}$ with exception probability~$C\exp(-c\rho^\omega)$, for large~$n$ at each fixed~$t>0$ and~$\rho\ge1$. Indeed the normalized deterministic cost converges to~$t H(a(y-x)/t)/b$, uniformly on this range, and~\eqref{eq:window} bounds the error. Repeat the tube argument of Lemma~\ref{lem:compact} with~\eqref{eq:k} at~$k=\lceil\rho^3\rceil$ for both pieces. A visit beyond~$A\rho t^{2/3}$ gives at most~$(C-cA)\rho^2 t^{1/3}$, excluding escape for large~$A$. This gives the linear radius required in~\cite[(2.6)--(2.7)]{L}.
+
+We can now apply~\cite[Theorem~B]{B} using~\eqref{eq:inv}. Thus~$K$ has the law of~$\LL$ with both times multiplied by a constant~$\tau>0$. To find~$\tau$, fix~$T>1,v\in\R$ and take~\eqref{eq:window} between scaled endpoints~$(0,0)$ and~$(Tv/a,T)$. The limiting tail bound is
+\begin{equation*}
+ \left|K_T(0,Tv/a)+T H(v)/b\right|
+ \le\eps T H(v)/b+C_\eps T^{1/3}\big(Z+\log(2+C_v T)\big)^{C_\eps}\,.
+\end{equation*}
+By the one-point law and symmetries of~$\LL$~\cite{DOV}, $T^{-1}K_T(0,Tv/a)$ tends in probability to~$-v^2/(a^2\tau)$. Send~$T\to\infty$ and then~$\eps\to0$. Since~$b=a^2$ we obtain~$H(v)=v^2/\tau$. The two identities in~\eqref{eq:pin} give~$\tau=1$ and~$q(t)=t^{1/3}$. All subsequences give these same limits.
+\end{proof}
+
+We will also use
+\begin{equation}\label{eq:half}
+ \alpha(1)=1/2\,.
+\end{equation}
+Indeed, for~$J=\LL_1$ the mean with unrestricted drift is~$d^2/4$ by~\cite[Theorem~B]{B} with the time unit just obtained. Take~$d=R^{-2}$. The clipped and unrestricted means at~$\pm d$ differ by less than any inverse power of~$R$, since even the linear bound~\eqref{eq:lin} localizes the two optimizations with stretched exponential tails. On~$[-d,d]$, the third derivative of~$m_R$ is bounded by~$C R^{3/2}$ by differentiating the Gaussian weight in~\eqref{eq:deriv} and using Cauchy--Schwarz. Thus~$m_R''(0)$ differs from its centered second difference at step~$d$ divided by~$d^2$ by~$O(R^{-1/2})$. That quotient tends to~$1/2$.
+\section{A quantitative Brownian comparison}\label{sec:quant}
+
+For the rest of the proof of Theorem~\ref{th:B} assume~\eqref{Mr}. The constants may depend on~$\delta,\zeta$ and the constants in the hypotheses.
+
+\subsection{From one step to every interval}
+
+We first extend~\eqref{Mr}. For some~$0<\delta_1<1/10$, uniformly for all lists as in~\eqref{M} on~$W_n^{-1}\Z\cap[-n^{\delta_1},n^{\delta_1}]$, including~$x,y$, and arbitrary prices, we have
+\begin{equation}\label{eq:expanded}
+ \left|\E\left[(X_n(y)-X_n(x))
+ \left(\min_{z\in I}\{f_z+X_n(z)\}-X_n(x)\right)\right]\right|\le C n^{-\delta_1}\,.
+\end{equation}
+In particular~\eqref{M} follows by rounding and~\eqref{eq:holder}.
+
+To see this, work first in lattice units on any interval of length~$W_n$. Write~$U=U_{M_n}$, $l=l_n$ and~$S=\min_{i\in I}(f_i+U(i))$. At a step~$z\to z+l$ in~$[x,y]$, apply~\eqref{Mr} after translation to the group~$I$ and to the single offer at~$x$. Omitted sites may be assigned prices tending to infinity by dominated convergence. The two factors paired with~$U(z+l)-U(z)$ are~$S-U(z)$ and~$U(x)-U(z)$. Subtract to obtain
+\begin{equation*}
+ |\E[(U(z+l)-U(z))(S-U(x))]|\le 2 C n^{-\delta}l\,.
+\end{equation*}
+Sum from~$x$ to the last full step. For the remainder use~\eqref{eq:holder} and Cauchy--Schwarz, first normalizing the least price to zero. This costs at most~$C\sqrt{l W_n}$. Thus the bound in lattice units is~$C n^{-\delta/2} W_n$.
+
+Now apply this bound at~$n'=\lceil n^{1+\lambda}\rceil$ with~$0<\lambda<\delta/4$. We have~$c n^{2\lambda\beta_-}\le W_{n'}/W_n\le 2 n^\lambda$ by~\eqref{eq:growth}, so the required window fits for small~$\delta_1$ and the bound divided by~$W_n$ decreases at a power rate. To change the horizon from~$M_{n'}$ to~$M_n$, use~\eqref{eq:length} at the shorter length~$s\ge c n^{1+\zeta}$ with~$w=\lceil n^{\delta_1}W_n\rceil$ and~$A=n^\epsilon$. Dividing by~$Q_n$ gives a bound~$C n^{C\epsilon+\delta_1-\zeta\beta_-}$ plus a term smaller than any inverse power. The normalized supremum of either profile on this window has fourth moment norm at most~$C n^{\delta_1/2}$ by~\eqref{eq:holder}. Interpolate to~$L^2$ and apply Cauchy--Schwarz to the change in each factor, again subtracting the least price. Taking~$\epsilon$ and then~$\delta_1$ sufficiently small proves~\eqref{eq:expanded}.
+
+\subsection{Fixing the variance}
+
+\begin{lemma}\label{lem:sigma}
+For some~$\sigma>0$ and~$\xi>0$, uniformly for grid points~$0\le x\le2$,
+\begin{equation}\label{eq:speed}
+ |\sigma_n-\sigma|+\left|\E[X_n(x)^2]-\sigma^2 x\right|\le C n^{-\xi}\,.
+\end{equation}
+The rate is uniform under uniform hypotheses.
+\end{lemma}
+
+\begin{proof}
+Put~$v_n(x)=\Var[X_n(x)]$. In~\eqref{eq:expanded} take the two sites~$0,x$ and send the price at~$x$ to infinity. The second factor converges to~$-X_n(x)$ in~$L^2$ when the price at zero is zero. By stationarity on the grid we obtain
+\begin{equation*}
+ |v_n(y)-v_n(x)-v_n(y-x)|\le C n^{-\delta_1}\qquad(0<x<y\le2)\,.
+\end{equation*}
+Use a grid step nearest to~$n^{-\delta_1/2}$. Summing this bound on multiples of the step gives total error~$O(n^{-\delta_1/2})$. Moreover~$v_n$ is uniformly~$1/2$-H\"older on~$[0,2]$ by~\eqref{eq:holder} and Cauchy--Schwarz. Comparing first with the multiple nearest to one gives
+\begin{equation}\label{eq:linear}
+ v_n(x)=\sigma_n^2 x+O(n^{-\delta_1/4})\,.
+\end{equation}
+
+For~$n\le n'\le2n$ use a common displacement~$w=\nearest{W_n}$. Then~$w/W_{n'}$ stays bounded away from zero by~\eqref{eq:growth}. The two normalized increments~$U_{M_n}(w)/\sqrt w$, $U_{M_{n'}}(w)/\sqrt w$ differ by~$O(n^{-c})$ in~$L^1$. Indeed the shorter horizon~$s$ is at least~$c n^{1+\zeta}$, so~$Q_s/Q_n\ge c n^{\zeta\beta_-}$ in~\eqref{eq:length}. Take~$A=n^\epsilon$ with~$\epsilon$ small. The bound holds with a smaller power in~$L^2$ by~\eqref{eq:holder}. Thus~\eqref{eq:linear} gives~$|\sigma_n^2-\sigma_{n'}^2|\le C n^{-c'}$. Sum on doublings with a last factor in~$[1,2]$ and use Lemma~\ref{lem:inv}.
+\end{proof}
+
+\begin{proposition}\label{prop:prices}
+There are~$\epsilon_0,\xi_0>0$ such that for every nonempty finite set~$I\subset W_n^{-1}\Z\cap[-n^{\epsilon_0},n^{\epsilon_0}]$ and all real prices,
+\begin{equation}\label{eq:prices}
+ \left|\E\min_{z\in I}\{f_z+X_n(z)\}
+   -\E\min_{z\in I}\{f_z+\Bsig(z)\}\right|\le C n^{-\xi_0}\,.
+\end{equation}
+\end{proposition}
+
+The prices are arbitrary. This permits random prices from an independent strip, without requiring the law of the whole profile to be close in total variation.
+
+\begin{proof}
+Write~$X=X_n$ and choose a mesh size~$h$ on the grid nearest to~$n^{-\epsilon}$, with~$0<\epsilon<\min(\delta_1,\xi)/10$ and~$\xi$ from~\eqref{eq:speed}. Thus~$n^{-\delta_1}+n^{-\xi}\le C h^{10}$. Set
+\begin{equation*}
+ m=\lceil h^{-1/2}\rceil\,,\qquad \eta=h^b\,,\qquad 0<b<\min(1/16,\gamma/4)\,,
+\end{equation*}
+where~$\gamma$ is from~\eqref{eq:squares}. Use a spatial range~$[-R,R]$ with~$R=h^{-b/100}$. We will decrease~$\epsilon_0$ so that the required sites lie there.
+
+\step{Preparing the prices}
+Round sites to multiples of~$mh\lceil h^{b/4}/(mh)\rceil$, a spacing comparable to~$h^{b/4}$. Keep the least price at a repeated site. The expected error for either process is at most~$C R^{1/4}h^{b/16}$ by~\eqref{eq:holder} and the Brownian modulus in the same moment norm. There are~$k\le C R h^{-b/4}$ sites remaining. At every interval between consecutive retained sites add a centered normal of variance~$\eta^2$ to the prices of all sites on its right. All these normals are independent of each other and of the profiles. The expected error is at most~$C k\eta$. These choices leave whole groups of~$m$ mesh steps between prices (Figure~\ref{fig:mesh}).
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.95cm,font=\small]
+ \fill[window] (3.3,-.17) rectangle (4.8,.4);
+ \draw[thin] (.3,0)--(10.8,0);
+ \foreach \i in {0,...,35}{\draw ({.3+.3*\i},-.09)--++(0,.18);}
+ \foreach \i in {0,...,7}{\draw[guide] ({.3+1.5*\i},-.16)--++(0,.32);}
+ \foreach \x in {.3,1.8,7.8,10.8}{\fill[black] (\x,0) circle(2.35pt);}
+ \draw[pathA] (.3,.58)--(3.9,.58);
+ \draw[pathB] (3.9,.58)--(10.8,.58);
+ \draw[flow] (3.87,.28)--(4.21,.28);
+ \node[above,lowerline] at (1.95,.58){strip increments};
+ \node[above,upperline] at (7.4,.58){independent normal increments};
+ \draw[decorate,decoration={brace,mirror,amplitude=4pt},guide] (3.3,-.26)--(4.8,-.26);
+ \node[below] at (4.05,-.42){$m$ steps};
+ \draw[decorate,decoration={brace,mirror,amplitude=4pt},guide] (7.8,-.26)--(10.8,-.26);
+ \node[below] at (9.3,-.42){common price shift};
+\end{tikzpicture}
+\caption{A step inside the interval between the second and third price sites (filled dots). The new strip increment replaces the next normal increment. The smoothing variable at this interval moves all prices from the third site onward by the same amount. The second derivatives will be compared over the shaded group of steps.}\label{fig:mesh}
+\end{figure}
+
+\step{Moving from left to right}
+Start at the first retained site, adding~$X$ at that site as a common height. This has zero mean and can replace the initial Brownian height since all changes from a common height pass through the minimum. On the fine mesh to its right, use independent centered normal increments~$N_j$ of variance~$\sigma^2 h$, independent of the strip and prices. Replace them by the actual increments from left to right.
+
+During one interval between price sites, the minimum on the left is~$A=\min_i(f_i'+X(z_i))$, using the shifted prices there. At a step~$z\to z+h$ in this interval, write~$C_z$ for the least remaining price on the right, with normal increments strictly after this step included from~$z+h$ up to each site. Omit from~$C_z$ the smoothing normal of the current interval. Average over this normal alone and put
+\begin{equation*}
+ g(u)=\E_N[\min(0,u+N)]\,,\qquad N\sim\mathcal N(0,\eta^2)\,,\qquad
+ V_z=X(z)+C_z-A\,.
+\end{equation*}
+Thus the change in expected minimum is
+\begin{equation}\label{eq:step}
+ \E\big[g(V_z+\Delta_z)-g(V_z+N_j)\big]\,,\qquad
+ \Delta_z=X(z+h)-X(z)\,.
+\end{equation}
+The step starts at or to the right of every left price site. All sites to the right include the same step. We have~$\|g''\|_\infty\le C/\eta$, $\|g'''\|_\infty\le C/\eta^2$. Taylor's formula and~\eqref{eq:holder} bound the remainder after the quadratic terms by~$C h^{3/2}/\eta^2$.
+
+\step{The first derivative}
+The normal first-order term has mean zero. We claim
+\begin{equation}\label{eq:first}
+ |\E[g'(V_z)\Delta_z]|\le C n^{-\delta_1}/\eta\,.
+\end{equation}
+Condition on all the price shifts other than the one averaged in~$g$, and the remaining normal increments after the step. The prices and~$C_z$ are now fixed. Put~$H=A-X(z)$. Then~$g'(V_z)=\PP(N<H-C_z\mid H,C_z)$. Write~$\rho_\eta$ for the density of~$N$. Since the derivative in~$u$ of~$\min(H,u)$ equals~$\one_{\{u<H\}}$ almost everywhere, integration by parts gives
+\begin{equation*}
+ g'(V_z)=-\int_\R \min(H,u)\,\rho_\eta'(u-C_z)\diff u\,.
+\end{equation*}
+Here~$\min(H,u)=\min(A,X(z)+u)-X(z)$ is exactly a priced test of~\eqref{eq:expanded}, combining repeated offers at~$z$. The density derivative has integral of its absolute value at most~$C/\eta$. This proves~\eqref{eq:first}.
+
+\step{The second derivative}
+Independence of~$N_j$ from~$V_z$ leaves the term~$\tfrac12\E[g''(V_z)(\Delta_z^2-\sigma^2 h)]$. Replace~$\sigma^2h$ by~$v_n(h)$ at cost~$C h^{10}/\eta$ per step by~\eqref{eq:speed}. On a group of~$m$ steps with first position~$z_0$, the left minimum stays fixed and~$C_z-C_{z_0}$ is a sum of at most~$m$ normal increments up to sign. Thus~$\|V_z-V_{z_0}\|_{L^2}\le C\sqrt{mh}$. Freezing~$g''$ at~$V_{z_0}$ costs at most~$C mh\sqrt{mh}/\eta^2$ per group by the fourth moment of each increment. For the frozen term use~\eqref{eq:squares} with lattice step~$hW_n$. Since~$mh W_n\le W_{M_n}$, its absolute contribution is at most~$C mh\,m^{-\gamma}/\eta$.
+
+Summing the errors in~\eqref{eq:step} costs at most
+\begin{equation*}
+ C R\left(h^9/\eta+\sqrt{mh}/\eta^2+m^{-\gamma}/\eta\right)\,.
+\end{equation*}
+This and the two preparation errors are bounded by positive powers of~$h$. Undoing the preparation proves~\eqref{eq:prices}.
+\end{proof}
+\section{The response in lattice units}\label{sec:physical}
+
+We return to integer heights. Take~$X=\Bsig$ with the fixed coefficient of Lemma~\ref{lem:sigma}, independent of all edges, and abbreviate~$G_s(i;X)$ by~$G_s(i)$. Write~$Y_s=X-G_s$, so
+\begin{equation}\label{eq:Y}
+ Y_s(i)=\min_j\{X(j)-L_s(i,j)\}\,.
+\end{equation}
+The normalization appropriate to variance parameter~$\sigma^2$ in~\eqref{eq:deriv} is
+\begin{equation}\label{eq:kappa}
+ \kappa_s=\sigma^{-4}\lim_{R\to\infty}
+      \Cov\left(G_s(0),(X(R)-X(-R))^2\right)\,.
+\end{equation}
+Use integer radii. Lemma~\ref{lem:local} and the same comparison on doublings as in Section~\ref{sec:alpha} show that cutting this limit at~$R\ge W_s$ costs at most
+\begin{equation}\label{eq:cut}
+ C Q_s^3\exp\big(-c (R/W_s)^\omega\big)\,.
+\end{equation}
+Indeed restrict the gain to terminal indices of absolute value at most~$R$. The error in~$L^2$ is at most~$C Q_s\exp(-c(R/W_s)^\omega)$ by the endpoint estimate and the competitor~$j=0$. The~$L^2$ norm of the squared Brownian increment at radii up to~$2R$ is at most~$C R$.
+
+We have
+\begin{equation}\label{eq:halflattice}
+ \lim_{s\to\infty}\kappa_s/Q_s^3=1/2\,.
+\end{equation}
+In fact, take~$R=\nearest{A a_s W_s}$ with~$A$ fixed and large. Divide the gain and the increment by~$b_s Q_s$. By Theorem~\ref{th:A} and strip replacement, the normalized pair converges to~$(D_1^B(0),\Delta_A B)$ for the landscape. The input variance after scaling is~$\sigma^2 a_s/b_s^2\to2$ by~\eqref{eq:speed}. The rounding of~$h_s$ costs a vanishing spatial error. Use Lemma~\ref{lem:local} to restrict the optimization to compact sets and for uniform integrability. Since~$b_s^3/\sigma^4\to1/4$, letting~$A\to\infty$ in~\eqref{eq:cut} and using~\eqref{eq:half} gives~\eqref{eq:halflattice}. The argument holds along arbitrary sequences of slopes under uniform hypotheses.
+
+\subsection{Approximate invariance with prices}
+
+\begin{lemma}\label{lem:invariance}
+For some~$d_0,d_1>0$, all nonempty sets~$I$ of integer sites in~$[-s^{d_0}W_s,s^{d_0}W_s]$ and all prices,
+\begin{equation}\label{eq:invariance}
+ \left|\E\min_{i\in I}\{f_i+Y_s^\circ(i)\}
+          -\E\min_{i\in I}\{f_i+X(i)\}\right|\le C s^{-d_1}Q_s\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put~$M=M_s$ and attach an independent strip of width~$M$ on the right, with profile~$F'_M$. First replace~$X(j)$ in~\eqref{eq:Y} by
+\begin{equation*}
+ X'(j)=F'_M(h_s+j)-F'_M(h_s)\,.
+\end{equation*}
+For either input one may restrict to~$|j|\le 3s^{d_0}W_s$ with error in expected minimum smaller than any inverse power of~$s$. Indeed~\eqref{eq:walk} gives linear loss from each start and the diagonal test in~\eqref{eq:window} has bounded moments in units~$Q_s$. For~$X'$ use~\eqref{eq:holder} on dyadic intervals of radii~$2^l W_s$ about each start. The oscillations are at most~$Z 2^{l/2} Q_s$ on each, whereas the loss is of order~$2^l Q_s$ on its outer half. This gives stretched exponential tails for excursions and for the gain in units~$Q_s$, as for~$X$. Sum over the polynomial number of starts and use Cauchy--Schwarz. The minimum changes by at most the largest individual error, irrespective of the prices.
+
+On this finite window condition on the first strip. The prices at the terminal sites are~$\min_{i\in I}(f_i-L_s(i,j))$. Thus Proposition~\ref{prop:prices} at~$n=s$ bounds the replacement cost by~$C s^{-\xi_0} Q_s$, taking~$d_0<\epsilon_0$. Apply it separately at the anchoring start zero to account for centering.
+
+The new profile, up to a common constant, is
+\begin{equation*}
+ \min_k\{D_s(i,k)-p(k-i)+F'_M(k)\}\,.
+\end{equation*}
+This is the minimum with a prescribed cut. It dominates the ordinary profile~$F_{s+M}(i)$. For the reverse comparison split an ordinary minimizer at its first visit to column~$s$. Its first displacement has transverse size~$Z W_s$ and the whole displacement has transverse size~$Z' W_{s+M}$ by~\eqref{eq:hits}. Thus both pieces have bounded chord slopes except with probability smaller than any inverse power of~$s$, using~\eqref{eq:growth} and~$M\asymp s^{1+\zeta}$. On this event the two free costs can be replaced by strip costs with error at most~$2s^{1/10}$, apart from another such exception by the tail of~$D-T$ and a polynomial count of the possible endpoints. These estimates hold simultaneously on~$I\cup\{0\}$. On the exceptions both minima have polynomial moment bounds by the profile estimate of Section~\ref{sec:input} and prescribed paths. Since~$Q_s\ge c s^{1/4}$, this step costs a negative power in units~$Q_s$.
+
+Finally center at zero and use~\eqref{eq:length} at lengths~$M,s+M$, with~$w=\lceil s^{d_0} W_s\rceil$ and~$A=s^\epsilon$. The ratio~$Q_M/Q_s\ge c s^{\zeta\beta_-}$ allows small fixed~$d_0,\epsilon>0$ and gives another power saving. Proposition~\ref{prop:prices} at~$n=s$ now replaces~$U_M$ by~$X$ on the initial sites. This proves~\eqref{eq:invariance}.
+\end{proof}
+
+The next elementary observation explains why an estimate on expected minima suffices to compare covariances.
+
+\begin{lemma}\label{lem:three}
+For random triples~$V,\widehat V$ suppose the following test has expectations differing by at most~$\epsilon\le1$ for every choice of prices, also if some entries are omitted,
+\begin{equation*}
+ \min(0,V_1+c_1,V_2+c_2,V_3+c_3)\,.
+\end{equation*}
+After clipping each coordinate to~$[-H,H]$, $H\ge1$, the expectations of every monomial of degree at most three differ by at most~$C H^3\sqrt\epsilon$.
+\end{lemma}
+
+\begin{proof}
+For any nonempty subset of coordinates, put~$U=\min_i(V_i-u_i)$ on this subset. The test
+\begin{equation*}
+ \frac{\min(U,h)-\min(U,0)}h\,,\qquad h=\sqrt\epsilon\,,
+\end{equation*}
+has expectation differing by at most~$2\epsilon/h$, by shifting all prices. It lies between the indicators of~$U>h$ and~$U>0$. Write the clipped variables as~$-H+\int_{-H}^H\one_{\{V_i>v\}}\diff v$. In products of these expressions, repeated coordinates use the largest of the corresponding thresholds. Replacing the product of indicators by the test costs at most~$C H^2 h$ after integration, including any factors of~$H$, since some threshold must be within~$h$ of its variable. Integrating the expectation difference costs at most~$C H^3\epsilon/h$. This proves the claim, with~$\epsilon=0$ by passage to the limit.
+\end{proof}
+
+\subsection{Approximate additivity}
+
+\begin{proposition}\label{prop:kadd}
+For integers~$s\le t\le2s$,
+\begin{equation}\label{eq:kadd}
+ |\kappa_{s+t}-\kappa_s-\kappa_t|\le C s^{-c} Q_s^3\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Compose independent strips of lengths~$s,t$, with indices centered successively at~$h_s$ and~$h_t$. Use~$X$ at the far end, independently. Write~$Q=Q_s$, $W=W_s$, $A=s^\epsilon$, $R=\lceil A W\rceil$ for a sufficiently small fixed~$\epsilon>0$. These widths and cost units are comparable at all three lengths by~\eqref{eq:growth}. Use~$\Delta X=X(R)-X(-R)$ and the same convention for other processes.
+
+\step{One cut}
+In the second strip use~$G_t$ and~$Y=Y_t$ as in~\eqref{eq:Y}. The gain with the cut is exactly
+\begin{equation}\label{eq:split}
+ G_t(0)+G\,,\qquad G=\max_j\{L_s(0,j)-Y^\circ(j)\}\,.
+\end{equation}
+Its difference from~$G_{s+t}(0)$ in the same edges has~$L^2$ norm at most~$C s^{1/10}$. Here is the verification.
+
+First use the same terminal credit at every physical site, replacing~$X(k)$ in the cut problem by~$X(k+e)$ where~$e=h_s+h_t-h_{s+t}\in\{-1,0,1\}$. The cut restricts the paths. The maximizing path without a cut stays within~$R$ in transverse coordinates except with probability smaller than any inverse power, by Lemma~\ref{lem:local}. At a visit to column~$s$, both pieces have bounded chord slopes since~$R=o(s)$ by the choice of~$\epsilon$. The uniform~$D-T$ comparison over the possible endpoints then gives error at most~$2s^{1/10}$ with the same type of exception, by replacing both pieces. For either indexing of~$X$ in the cut problem the optimizing terminal index is within~$2R$ with the same probability bound. Indeed projection gives the upper estimate~\eqref{eq:walk}, and testing the two central displacements gives the lower bound by~\eqref{eq:window}. The argument of Lemma~\ref{lem:local} applies also to the shifted Brownian input, with an additional common height of bounded moments. Therefore the cost of the index change is at most~$\max_{|k|\le 2R}|X(k+e)-X(k)|$ on this event, which has~$L^2$ norm~$O(\sqrt{\log(2+R)})$. Both total gains have every fixed moment norm bounded by~$C_r Q$ by the same comparisons. This proves the claimed error, including the exceptions.
+
+Since~$\|(\Delta X)^2\|_{L^2}\le C A Q^2$, this replacement in~\eqref{eq:kappa} costs at most~$C s^{-c}Q^3$ for~$\epsilon$ small. The truncations~\eqref{eq:cut} at~$R$ cost less than any inverse power.
+
+\step{Changing the endpoint increments}
+We have
+\begin{equation}\label{eq:ends}
+ \Cov(G,(\Delta X)^2)=\Cov(G,(\Delta Y)^2)+O_D(s^{-D})\quad\text{for every }D>0\,.
+\end{equation}
+Indeed, by the two-piece version of Lemma~\ref{lem:local} just used, the cut gain is determined up to an arbitrarily small inverse power in~$L^4$ by paths within~$R/10$ of the central line. Use its proof for the whole projected path, which pays for every traversal, testing the central two-piece competitor. Clip the restricted gain at~$\pm A Q$. This and the same construction at zero in the second strip approximate~$G$ by~\eqref{eq:split}. The two gains at~$\pm R$ admit the same approximation in disjoint tubes there. The change in centering from~$h_s$ moves the transverse labels by at most one. Thus the independence argument of Figure~\ref{fig:split} applies to~$Z_R=G_t(R)-G_t(-R)$, which is centered. Split~$\Delta X$ at~$\pm\lfloor R/2\rfloor$. The changes in~$\Cov(G,Z_R^2)$ and~$\Cov(G,Z_R\Delta X)$ from the approximations are negligible in every power since all moment bounds are polynomial. This proves~\eqref{eq:ends}.
+
+\step{Three observations of the profile}
+We compare~$\Cov(G,(\Delta Y)^2)$ with~$\sigma^4\kappa_s$. First restrict the maximum in~\eqref{eq:split} to~$|j|\le R$. The error is again negligible in all fixed moment norms by the path estimate for the cut gain, using the test~$j=0$. Do the same for an independent Brownian input in place of~$Y^\circ$.
+
+Condition on~$L_s$ and consider two triples. The first is
+\begin{equation}\label{eq:triple}
+ \frac1Q\left(\min_{|j|\le R}\{Y^\circ(j)-L_s(0,j)\},
+                        Y^\circ(R),Y^\circ(-R)\right)\,.
+\end{equation}
+In the second, replace~$Y^\circ$ by fresh~$X$. All the tests of Lemma~\ref{lem:three} are priced minima in Lemma~\ref{lem:invariance} for the second strip. Indeed the constant zero is the height at the anchor, and at repeated sites one takes the lowest offered price. The bound is uniform in the price realization, so after averaging the test errors are at most~$C s^{-d_1}$ for~$\epsilon<d_0/2$.
+
+The first entry has bounded moments of every order by the gain estimates, and the other two have~$L^r$ norms at most~$C_r\sqrt A$ by~$Y=X-G_t$. Clip at~$H=A^2$. The loss in moments of degree at most three is smaller than every inverse power of~$s$ by taking a sufficiently high moment. Apply Lemma~\ref{lem:three}. The error in the covariance of the negative first entry with the square of the difference of the other entries is at most~$C H^5 s^{-d_1/2}$ plus the clipping loss, using also the separate first and second moments for the product of means. Choose~$\epsilon$ so small that this is~$O(s^{-c})$. Undo the normalization and apply~\eqref{eq:cut}. This proves~\eqref{eq:kadd}.
+\end{proof}
+
+\subsection{Curvature at a single slope}
+
+\begin{proof}[Proof of Theorem~\ref{th:B}]
+For large~$s$, $\kappa_s\asymp Q_s^3$ by~\eqref{eq:halflattice}. Hence~\eqref{eq:kadd} gives
+\begin{equation*}
+ \frac{\kappa_{2s}}{2\kappa_s}=1+O(s^{-c})\,.
+\end{equation*}
+For every positive integer~$m$ the limit~$d_m=\lim_{k\to\infty}2^{-k}\kappa_{2^k m}$ exists and is positive, by summation of the logarithms from any sufficiently large scale. For large~$m$ we have~$d_m=\kappa_m(1+O(m^{-c}))$. For~$m\le l\le2m$, apply~\eqref{eq:kadd} at~$2^k m,2^k l$ and divide by~$2^k$. The error tends to zero since~$2^{-k}Q_{2^k m}^3$ stays bounded by~\eqref{eq:halflattice}. Thus~$d_{m+l}=d_m+d_l$. Splitting each integer into its two nearest halves gives~$d_m=m d_1$ by induction. Write~$\kappa=d_1$. We have shown
+\begin{equation}\label{eq:phys}
+ \kappa_s/s=\kappa(1+O(s^{-c}))\,,\qquad Q_s^3/s\longrightarrow 2\kappa\,.
+\end{equation}
+Under uniform hypotheses~$\kappa$ is bounded above and away from zero uniformly, by starting at a fixed large length and using the uniform version of~\eqref{eq:halflattice}.
+
+In~\eqref{eq:ratios} use~$v=\pm1$ and~$\dd_\theta(u_n)/u_n^2=n/Q_n^3$. Since~$u_n\downarrow0$ and~$u_{n+1}/u_n\to1$, local uniformity gives
+\begin{equation*}
+ \en(h)=h^2/(2\kappa)+o(h^2)\qquad(h\to0)\,.
+\end{equation*}
+Convexity bounds~$\en'(h)$ between the secant slopes from~$h$ to~$(1\pm\epsilon)h$. Divide by~$h$, take~$h\to0$ and then~$\epsilon\downarrow0$. This gives the classical second derivative~$g''(\theta)=1/\kappa$. The change to fixed units in~\eqref{eq:limit} now follows by deterministic rescaling.
+
+\step{Uniformity on an interval}
+We give details since uniform convergence of~$Q_s^3/s$ alone would give no H\"older exponent. For fixed~$s$, the map~$\theta\mapsto Q_s$ has a polynomial Lipschitz bound. Indeed~$\dd_\theta(v)$ is uniformly Lipschitz in~$\theta$, and if~$Q'\ge Q$ are the two cost scales, convexity gives~$s\dd_\theta((Q')^2/s)\ge (Q')^2/Q$ at the slope of the smaller scale. Thus~$Q'-Q\le C s|\theta'-\theta|$. Also~$p$ is~$1/2$-H\"older.
+
+When the horizons depend on~$\theta$, in~$\sigma_s^2$ use the common horizon~$\lceil s^{1+\zeta}\rceil$ at a power cost by~\eqref{eq:length} as in Lemma~\ref{lem:sigma}. The resulting function of~$\theta$ has a polynomial H\"older bound. To check this, at a fixed integer start compare~$F_m$ at two tilts by testing each optimizing path at the other tilt. The difference is bounded by the tilt difference times the larger absolute optimizing displacement, whose~$L^2$ norm is at most~$C m$ by~\eqref{eq:hits}. Movement of the evaluation site~$W_s$ costs at most~$C\sqrt{|W_s-W_s'|}$ in~$L^2$ at fixed tilt by~\eqref{eq:holder}. The formula for~$\sigma_s$ and the triangle inequality in~$L^2$ prove the claim. Consequently~$\sigma$ is H\"older by~\eqref{eq:speed}. Indeed a uniform error~$O(s^{-c})$ and a modulus~$C s^C |\theta-\theta'|^\eta$ give a positive H\"older exponent by taking~$s$ near a sufficiently small inverse power of~$|\theta-\theta'|$.
+
+Apply this argument also to~$\kappa_s/s$. In~\eqref{eq:kappa} center the transverse terminal index at physical height zero instead of~$h_s$. The limit is unchanged. For example, use the translated Brownian increments~$X(j+h_s)-X(h_s)$ as input in~\eqref{eq:G}. The gain changes by a term~$\pm X(h_s)$, whose covariance with a squared increment vanishes by Gaussian symmetry. For fixed~$s$ shifting the two endpoints by~$h_s$ has no effect after taking the limit, by restriction of the gain to a finite interval and independence of the exterior increments. More explicitly, one can restrict to half the radius as in~\eqref{eq:cut}. For~$R=\lceil s^2\rceil$ both versions of the squared increment cover that interval, with the errors in~\eqref{eq:cut} at half the radius.
+
+Thus up to an error smaller than any inverse power we can use a fixed finite set of physical terminal heights~$|j|\le s^2$ and endpoints~$\pm\lceil s^2\rceil$. Use~$X=\sigma B^1$ with a common Brownian motion. All the corrections~$\ell(s,j)$ vary with polynomial H\"older bounds, as do the random terms in every fixed moment norm by the H\"older bound for~$\sigma$ and Brownian scaling. The maximum preserves these bounds, using the supremum of~$|B^1|$ on the finite interval. The fixed edge costs have polynomial moments by prescribed paths. Hence this finite approximation has a polynomial H\"older bound. Apply~\eqref{eq:phys} and use the uniform lower bound on~$\kappa$ to conclude for~$g''$.
+\end{proof}
+\section{The part of the lattice response that suffices}\label{sec:P}
+
+We now relate~\eqref{Mr} to the response theorem of~\cite{P}. The proof of the two main results above used the estimates in Section~\ref{sec:input} and the stated mean hypotheses. The following implication is separate.
+
+Take~$n=k^{20}$, $L=k^{19}$, $d=\lfloor W_L\rfloor$ and~$M_n=L\lceil n^{1+\zeta}/L\rceil$ for the exponent~$\zeta$ of~\cite[Theorem~22.1]{P}. Write~$F$ for the layered profile at the exact tilt~$p$. This uses the successive independent strips of length~$L$ filling the strip of length~$M_n$, requiring the exit and next entrance to coincide, with no return across the cut. For a finite list of integer starts~$I$ with~$\max I=x$ and deterministic prices, put
+\begin{equation*}
+ S=\min_{i\in I}\{f_i+F(i)\}\,,\qquad S^d=\min_{i\in I}\{f_i+F(i-d)\}\,.
+\end{equation*}
+The upper group consists of just~$z>x$. At constant test function, the response from~\cite[(22.8), (22.11)]{P} is
+\begin{equation*}
+ R(I,f,z)=\frac{\E[(S^d-F(z))^2]-\E[(S-F(z))^2]}{2d}\,.
+\end{equation*}
+For some~$a,\rho>0$ we require just the following estimate, uniformly for lists and sites in~$[-n^a W_n,n^a W_n]$ with~$z-x\ge n^{-a} W_n$,
+\begin{equation}\label{eq:flat}
+ |R(I,f,z)-R(\{x\},0,z)|\le C n^{-\rho}\,.
+\end{equation}
+This is an immediate consequence of~\cite[(22.9)]{P} by subtracting two instances. The common coefficient disappears. Even dependence of this coefficient on the two sites~$x,z$ would be harmless here.
+
+\begin{proposition}\label{prop:response}
+Under Section~\ref{sec:input},~\eqref{eq:flat} and the cost of the cuts in~\cite[(22.13)]{P}, condition~\eqref{Mr} holds for some~$\delta>0$. At integers between successive twentieth powers take the horizon of the smaller power.
+\end{proposition}
+
+\begin{proof}
+Stationarity moves the displacement~$-d$ of the whole lower group to a displacement~$d$ of the upper site in the first square. Thus
+\begin{equation}\label{eq:cancel}
+ R(I,f,z)-R(\{x\},0,z)
+ =-\frac1d\E\big[(S-F(x))(F(z+d)-F(z))\big]\,.
+\end{equation}
+Put~$Q=Q_n$, $W=W_n$. By~\eqref{eq:growth}, $d/W\le C n^{-\beta_-/10}$. Use sites in~$[-n^b W,n^b W]$ with~$0<b<\min(a,\rho,\beta_-/10)/4$. The cut estimate states that the maximum difference between~$F$ and~$F_{M_n}$ in a polynomial window is~$O(n^{1/12})$ in~$L^2$. Subtract~$\min f$ from~$S-F(x)$, which does not change the expectation in~\eqref{eq:cancel}. The result is bounded in absolute value by the largest~$|F(i)-F(x)|$ on the list, hence has~$L^2$ norm at most~$C n^{b/2}Q$ by~\eqref{eq:holder} and the cut estimate.
+
+Take any integer~$y>x$ in the same window. Start at~$z=x+\lceil n^{-a} W\rceil$ and sum~\eqref{eq:cancel} in steps of~$d$ up to the last full step ending at or below~$y$. If~$y$ is before the first step, omit the sum. The accumulated bound after division by~$Q^2$ is~$C n^{b-\rho}$ since the total length is at most~$2n^b W$. The missing displacements have total length at most~$\lceil n^{-a}W\rceil+d$. Their contribution, by Cauchy--Schwarz and the preceding increment estimates, is at most
+\begin{equation*}
+ C n^{b/2}\left(n^{-a/2}+\sqrt{d/W}+n^{1/12}/Q\right)\,.
+\end{equation*}
+Replacing the two remaining layered factors by ordinary ones costs at most~$C n^{b/2+1/12}/Q$ by the same reasoning. Since~$Q\ge c n^{1/4}$, all errors decrease at a power rate. Rescaling prices by~$Q$ gives~\eqref{eq:expanded} for a smaller exponent.
+
+For an intermediate integer the two costs and widths are comparable to those at the smaller twentieth power by~\eqref{eq:growth}. Work at the same physical sites and rescale the prices. A further small decrease of the exponent includes the required window. Finally if~\eqref{eq:expanded} holds with exponent~$\delta_1$, take~$0<\delta<\min(1/4,\delta_1/3)$ and~$l_n=\lfloor n^{-\delta}W_n\rfloor$. Apply it at~$x=0$, $y=l_n/W_n$ and multiply by~$W_n$. This gives~\eqref{Mr}.
+\end{proof}
+\Needspace{16\baselineskip}
+\begin{thebibliography}{DOV}
+\small\raggedright\setlength{\itemsep}{2pt}
+\bibitem[B]{B} \emph{One boundary profile determines the directed landscape}.
+13 December 2026, 13 pp.\par
+{\ttfamily\footnotesize PDF SHA-256 \ 0b2ec5b70d759f3c0852a91183dd76d145c2ea7187c43bc20bc3e1deae703931}
+
+\bibitem[DOV]{DOV} D.~Dauvergne, J.~Ortmann and B.~Vir\'ag,
+\emph{The directed landscape}, Acta Math. \textbf{229} (2022), 201--285.
+\href{https://arxiv.org/abs/1812.00309v7}{arXiv:1812.00309v7}.
+
+\bibitem[DV]{DV} D.~Dauvergne and B.~Vir\'ag,
+\emph{The scaling limit of the longest increasing subsequence}.
+\href{https://arxiv.org/abs/2104.08210v4}{arXiv:2104.08210v4}.
+
+\bibitem[L]{L} \emph{From planar first-passage percolation to the directed landscape}.
+13 December 2026, 28 pp.\par
+{\ttfamily\footnotesize PDF SHA-256 \ fa9eeb49ff2c9f8474657f5115cb0d294459c130bd689f3d9f2952956855961c}
+
+\bibitem[MQR]{MQR} K.~Matetski, J.~Quastel and D.~Remenik,
+\emph{The KPZ fixed point}, Acta Math. \textbf{227} (2021), 115--203.
+\href{https://arxiv.org/abs/1701.00018v3}{arXiv:1701.00018v3}.
+
+\bibitem[P]{P} \emph{Fluctuations and curvature in planar first-passage percolation}.
+13 December 2026, 129 pp.\par
+{\ttfamily\footnotesize PDF SHA-256 \ 6d5fd0f120996524cd9002a6b80b86eb32b7694d6264949584b9e3b9dc49da5d}
+\end{thebibliography}
+\end{document}
