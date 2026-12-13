@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 08:34 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 08:36 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -85,10 +85,10 @@
 | L-SC-7 | Lemma tight (localization) | scales.tex 426–460 | 1,250 | SC-TIGHT-GLOBAL (landed), SC-TIGHT-LOC (landed), SC-TIGHT (running), SC-LIM (landed) | ⏳ in progress |
 | L-SC-8 | Prop balance (penalty derivatives in the limit; Monge ⇒ convex) | scales.tex 461–542 | 3,500 | SC-BAL-SHIFT (planned), SC-BAL-LIMIT (planned), SC-BAL (planned) | · not started |
 | L-SC-9 | identifying the central cost ⇒ Thm main (A) | scales.tex 543–590 | 1,750 | SC-CENTRAL (planned), SC-UPPER (running), SC-CLOSE (landed), SC-CORE (landed), SC-ASM-A (landed), SC-COR (running) | ⏳ in progress |
-| L-SC-10 | Thm regular (B): `d_t(u) ≤ C_ε u^{3/2−ε}`, `R B³ ≥ c n` | scales.tex 595–652 | 1,750 | SC-REGDET (landed), SC-TUBE (planned), SC-FORCE-COV (landed), SC-FORCE (running), SC-ASM-B (landed) | ⏳ in progress |
+| L-SC-10 | Thm regular (B): `d_t(u) ≤ C_ε u^{3/2−ε}`, `R B³ ≥ c n` | scales.tex 595–652 | 1,750 | SC-REGDET (landed), SC-TUBE (running), SC-FORCE-COV (landed), SC-FORCE (running), SC-ASM-B (landed) | ⏳ in progress |
 | L-POW-2 | the upper bound in second differences; contact estimate; Lemma firstC | power.tex 120–219 | 2,500 | POW-CONTACT (planned), POW-MAJORANT (landed), POW-PINCORE (landed) | ⏳ in progress |
 | L-POW-3 | direction control at a contact; Lemma orient | power.tex 220–329 | 3,500 | POW-DIRECT (landed), POW-PINCORE (landed), POW-RARE (planned), POW-TEST (landed) | ⏳ in progress |
-| L-POW-4 | gain on separating pinned routes; Prop gain, Lemmas loss, patch | power.tex 330–483 | 5,000 | POW-COPY (landed), POW-ENDPOINT (planned), POW-GAIN (planned), POW-MONGE (landed), POW-MOVE (planned), POW-PATCH (landed), POW-PINCORE (landed), POW-RAY (landed), POW-SAVE (planned), POW-TRANSFER (planned) | ⏳ in progress |
+| L-POW-4 | gain on separating pinned routes; Prop gain, Lemmas loss, patch | power.tex 330–483 | 5,000 | POW-COPY (landed), POW-ENDPOINT (planned), POW-GAIN (planned), POW-MONGE (landed), POW-MOVE (planned), POW-PATCH (landed), POW-PINCORE (landed), POW-RAY (landed), POW-SAVE (planned), POW-TRANSFER (running) | ⏳ in progress |
 | L-POW-5 | lower bound for errors on an interval of slopes; Prop obstruction, Lemma binary | power.tex 484–571 | 2,500 | POW-MONGE (landed), POW-OBSTRUCT (planned), POW-TREE (planned) | ⏳ in progress |
 | L-POW-6 | shrinking intervals; Lemma iteration, Cor firstwidth | power.tex 572–668 | 2,500 | POW-SHRINK (planned), POW-WIDTH (landed) | ⏳ in progress |
 | L-POW-7 | improved contacts; Lemma rate, Prop allC | power.tex 669–742 | 2,500 | POW-ALLC (planned), POW-MINLAW (landed), POW-RATE (planned), POW-TUBE (planned) | ⏳ in progress |
@@ -99,7 +99,7 @@
 | L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed) | 🟦 landed, audit pending |
 | L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (landed), INT-MOMENTS (landed), INT-RECORD (landed) | 🟦 landed, audit pending |
 | L-INT-7 | Thm main (A), Thm regular (B), Cor power (= A-L3, A-L4a/b) | intrinsic.tex 618–640 | 1,250 | INT-MOMENTS (landed), INT-POWERSCALE (landed), INT-REGULAR (landed) | 🟦 landed, audit pending |
-| L-REG-1 | inputs; extension to ` | regularity.tex 149–174 | 1,000 | REG-INPUTS (planned) | · not started |
+| L-REG-1 | inputs; extension to ` | regularity.tex 149–174 | 1,000 | REG-INPUTS (landed) | 🟦 landed, audit pending |
 | L-REG-2 | the flat minimum `X_n`: existence, `0 ≤ EX_n`, `E(X_n)_+ ≤ CQ_n` (LLN/Borel–Cantelli) | regularity.tex 176–192 | 1,250 | REG-FLAT (landed), REG-FLATMEAN (planned), REG-GREEDY (landed) | ⏳ in progress |
 | L-REG-3 | Lemma short; doubling of `σ = dg&#x27;`; Cor scales (exponents `p₀, P₀, β₀, β₁`) | regularity.tex 194–243 | 2,000 | REG-DOUBLE (planned), REG-POWERS (running) | ⏳ in progress |
 | L-REG-4 | Prop low (exponential lower tail across a strip), Lemma local | regularity.tex 246–318 | 3,500 | REG-CONNECTION (planned), REG-LOCAL (planned), REG-LOW (planned), REG-STOP (planned) | · not started |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 08:34 | `9f1fb338c` | POW-DIRECT-b, REG-INPUTS |
 | 2026-12-13 08:32 | `55a16f194` | SC-CORE, SC-LARGE |
 | 2026-12-13 08:32 | `fe545581d` | INT-REGULAR, SC-ASM-A |
 | 2026-12-13 08:30 | `bded71dfb` | SC-ASM-B |
@@ -283,6 +284,10 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 08:34 | 103,920 | 700 |
+| 2026-12-13 08:34 | 103,475 | 698 |
+| 2026-12-13 08:34 | 103,920 | 700 |
+| 2026-12-13 08:34 | 102,751 | 694 |
 | 2026-12-13 08:32 | 102,751 | 694 |
 | 2026-12-13 08:32 | 102,665 | 693 |
 | 2026-12-13 08:32 | 102,751 | 694 |
@@ -309,7 +314,3 @@
 | 2026-12-13 08:20 | 91,237 | 620 |
 | 2026-12-13 08:20 | 91,237 | 620 |
 | 2026-12-13 08:20 | 90,771 | 617 |
-| 2026-12-13 08:19 | 90,771 | 617 |
-| 2026-12-13 08:19 | 90,771 | 617 |
-| 2026-12-13 08:19 | 89,551 | 608 |
-| 2026-12-13 08:18 | 89,551 | 608 |

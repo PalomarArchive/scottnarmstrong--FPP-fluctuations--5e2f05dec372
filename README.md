@@ -24,14 +24,14 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 08:34 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 08:36 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
-| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 12 of 72 nodes proved · 19 landed, audit pending · 25 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 12 of 72 nodes proved · 20 landed, audit pending · 25 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 12 of 72 nodes proved · 19 landed, audit pending · 25 in progress · 16 not started · 58,092 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 12 of 72 nodes proved · 20 landed, audit pending · 25 in progress · 15 not started · 59,261 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -70,33 +70,36 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (18)
+### Workers now (19)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| COR-CONTACT | Sol medium | codex-2 | 14 min |
-| COR-CROSS | Sol medium | codex-2 | 10 min |
-| INT-CAPS | Sol medium | codex-2 | 0 min |
-| INT-PAIR | Sol medium | codex-2 | 0 min |
-| P-DIRS | Sol medium | codex-2 | 15 min |
-| P-DROP-a | Sol medium | codex-2 | 1 min |
-| P-ERASE | Sol medium | codex-2 | 7 min |
-| P-LARGE | Sol medium | codex-2 | 19 min |
-| POW-FLUC | Sol medium | codex-2 | 3 min |
-| REG-POWERS | Sol medium | codex-2 | 2 min |
-| SC-COR | Sol medium | codex-2 | 1 min |
-| SC-FORCE | Sol medium | codex-2 | 4 min |
-| SC-TIGHT | Sol medium | codex-2 | 6 min |
-| SC-UPPER | Sol medium | codex-2 | 3 min |
-| audit-AUD-39 | Opus | claude-13 | 5 min |
-| audit-AUD-40 | Opus | claude-13 | 6 min |
-| audit-AUD-41 | Opus | claude-14 | 6 min |
-| audit-AUD-44 | Opus | claude-3 | 5 min |
+| COR-CONTACT | Sol medium | codex-2 | 16 min |
+| COR-CROSS | Sol medium | codex-2 | 12 min |
+| INT-CAPS | Sol medium | codex-2 | 2 min |
+| INT-PAIR | Sol medium | codex-2 | 2 min |
+| P-DIRS | Sol medium | codex-2 | 17 min |
+| P-DROP-a | Sol medium | codex-2 | 3 min |
+| P-ERASE | Sol medium | codex-2 | 9 min |
+| P-LARGE | Sol medium | codex-2 | 21 min |
+| POW-DIRECT-c | Sol medium | codex-2 | 1 min |
+| POW-FLUC | Sol medium | codex-2 | 5 min |
+| POW-TRANSFER | Sol medium | codex-2 | 0 min |
+| REG-POWERS | Sol medium | codex-2 | 4 min |
+| SC-COR | Sol medium | codex-2 | 3 min |
+| SC-FORCE | Sol medium | codex-2 | 6 min |
+| SC-TIGHT | Sol medium | codex-2 | 8 min |
+| SC-TUBE | Sol medium | codex-2 | 0 min |
+| SC-UPPER | Sol medium | codex-2 | 5 min |
+| audit-AUD-39 | Opus | claude-13 | 7 min |
+| audit-AUD-44 | Opus | claude-3 | 8 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 08:34 | POW-DIRECT-b | pow_forwardAt_of_regularFrom (orientation from regularity); pow_exists_forwardAt_goodEvent moves to POW-DIRECT-c (needs SC-FORCE) |
+| 08:34 | REG-INPUTS | Packet REG-INPUTS (REG-1) (2 theorems) |
 | 08:32 | SC-CORE | Packet SC-CORE (join the two record regimes) (0 theorems) |
 | 08:32 | SC-LARGE | Packet SC-LARGE (large-parameter record exclusion) (1 theorems) |
 | 08:32 | INT-REGULAR | Packet INT-REGULAR **CONDITIONAL.** (0 theorems) |
@@ -108,20 +111,19 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 08:27 | SC-TIGHT-LOC | Packet SC-TIGHT-LOC (confinement for free and strip paths of bounded reduced cost) (1 theorems) |
 | 08:27 | SC-TIGHT-GLOBAL | global free/strip-kernel shortfall tail (Lemma tight, global part) |
 | 08:23 | COR-TUBE | Packet COR-TUBE (finite lower bound with confinement) (1 theorems) |
-| 08:20 | SC-TRIM | Packet SC-TRIM (remove excursions from free walks at both faces) (1 theorems) |
 
 ### Audits
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-41 | PASS | 08:35 |
+| audit-AUD-40 | PASS | 08:34 |
 | audit-AUD-37 | PASS | 07:23 |
 | audit-AUD-38 | PASS | 07:21 |
 | audit-AUD-36 | PASS | 07:13 |
 | audit-AUD-CMP | PASS | 06:27 |
 | audit-AUD-35 | PASS | 06:27 |
 | audit-AUD-34 | PASS | 05:43 |
-| audit-AUD-33 | FAIL | 05:37 |
-| audit-AUD-32 | PASS | 05:22 |
 
 ![Lean lines](hq/lines.svg)
 
