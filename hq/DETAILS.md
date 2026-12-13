@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 18:42 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 18:44 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 18:43 | `4056a1bec` | CJ-SMOOTH |
+| 2026-12-13 18:42 | `e576e2521` | CJ-BM |
 | 2026-12-13 18:39 | `85e6db0ac` | CJ-MATCH |
 | 2026-12-13 18:32 | `f4aeffd4e` | CJ-ASM-SIZE |
 | 2026-12-13 18:30 | `fb2396858` | CJ-MOVE |
@@ -536,6 +538,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 18:42 | 204,810 | 1276 |
 | 2026-12-13 18:40 | 204,810 | 1276 |
 | 2026-12-13 18:38 | 204,810 | 1276 |
 | 2026-12-13 18:36 | 204,810 | 1276 |
@@ -563,7 +566,6 @@
 | 2026-12-13 17:59 | 204,810 | 1276 |
 | 2026-12-13 17:57 | 204,810 | 1276 |
 | 2026-12-13 17:55 | 204,810 | 1276 |
-| 2026-12-13 17:53 | 204,810 | 1276 |
 | 2026-12-13 17:53 | 204,810 | 1276 |
 | 2026-12-13 17:53 | 204,810 | 1276 |
 
@@ -657,7 +659,7 @@
 | CF-GWALK | F1 | ✅ proved |
 | CF-NET | F1 | ✅ proved |
 | CF-SEPARATE | F1 | ✅ proved |
-| CF-TWIN | F1 | ⏳ in progress |
+| CF-TWIN | F1 | · not started |
 | CG-ATTAIN | G1a | ✅ proved |
 | CG-CENTER | G1a | ✅ proved |
 | CG-CENTERU | G2b | ✅ proved |
@@ -678,7 +680,7 @@
 | CG-WHOLE | G1a | ✅ proved |
 | CJ-ASM-SHAPE | F2 | · not started |
 | CJ-ASM-SIZE | F2 | ◐ conditional (finishing packet pending) |
-| CJ-BM | F2 | · not started |
+| CJ-BM | F2 | ◐ conditional (finishing packet pending) |
 | CJ-CRUDE | F2 | ✅ proved |
 | CJ-DEFS | F2 | ✅ proved |
 | CJ-GAUSS | F2 | ⏳ in progress |
@@ -691,7 +693,7 @@
 | CJ-MOVE | F2 | ◐ conditional (finishing packet pending) |
 | CJ-REPAIR | F2 | ✅ proved |
 | CJ-SHAPE | F2 | · not started |
-| CJ-SMOOTH | F2 | · not started |
+| CJ-SMOOTH | F2 | 🟦 landed, audit pending |
 | CJ-TILTS | F2 | ✅ proved |
 | CK-CYL | G1b | · not started |
 | CK-DEFS | G1b | ✅ proved |
