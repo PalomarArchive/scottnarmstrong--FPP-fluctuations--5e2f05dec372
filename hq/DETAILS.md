@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 11:32 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 11:34 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -76,7 +76,7 @@
 | L-COR-5/6 | regular squares, fresh fillings; Lemma top, eraselemma | corridors.tex 309–404 | 2,500 | COR-CHART (landed), COR-COARSE (landed), COR-CONTACT (landed), COR-ERASE (landed), COR-FILL (landed), COR-PLANAR (landed) | ✅ proved |
 | L-COR-7 | Lemma activation | corridors.tex 405–458 | 1,750 | COR-ACTIVATE (landed), COR-ACTIVATE-b (landed) | ✅ proved |
 | L-COR-8 | counting and iteration ⇒ Thm main `J(h) ≤ C_ε e^{εh}` (l.118–123) | corridors.tex 459–521 | 1,750 | COR-COUNT (landed), COR-MAIN (landed) | ✅ proved |
-| L-COR-9 | Cor move, Cor oblique (the vertical-shift comparisons used by sc/pow/int) | corridors.tex 522–570 | 1,250 | COR-CHARGE (landed), COR-CHART (landed), COR-INCREMENT (landed), COR-MOVE (landed), COR-MOVE-b (landed) | 🟦 landed, audit pending |
+| L-COR-9 | Cor move, Cor oblique (the vertical-shift comparisons used by sc/pow/int) | corridors.tex 522–570 | 1,250 | COR-CHARGE (landed), COR-CHART (landed), COR-INCREMENT (landed), COR-MOVE (landed), COR-MOVE-b (landed) | ✅ proved |
 | L-SC-2 | Lemma scalelem, Lemma swap (deterministic scale comparisons, `B`, shift `B(s,t&#x27;) ≤ C(B + √(s | scales.tex 132–176 | 1,250 | SC-SCALE (landed), SC-SWAP (landed) | ✅ proved |
 | L-SC-3 | records for a contradiction; symmetric transverse width | scales.tex 177–260 | 1,750 | SC-TAIL (landed), SC-WIDTH (landed) | ✅ proved |
 | L-SC-4 | uniform estimates on small cells; Lemma connect | scales.tex 261–303 | 1,750 | SC-PAIR (landed), SC-CONNECT (landed), SC-EXTEND (landed) | ✅ proved |
@@ -102,13 +102,13 @@
 | L-REG-1 | inputs; extension to ` | regularity.tex 149–174 | 1,000 | REG-INPUTS (landed) | ✅ proved |
 | L-REG-2 | the flat minimum `X_n`: existence, `0 ≤ EX_n`, `E(X_n)_+ ≤ CQ_n` (LLN/Borel–Cantelli) | regularity.tex 176–192 | 1,250 | REG-FLAT (landed), REG-FLATMEAN (landed), REG-GREEDY (landed) | ✅ proved |
 | L-REG-3 | Lemma short; doubling of `σ = dg&#x27;`; Cor scales (exponents `p₀, P₀, β₀, β₁`) | regularity.tex 194–243 | 2,000 | REG-DOUBLE (landed), REG-POWERS (landed) | ✅ proved |
-| L-REG-4 | Prop low (exponential lower tail across a strip), Lemma local | regularity.tex 246–318 | 3,500 | REG-CONNECTION (landed), REG-LOCAL (landed), REG-LOW (landed), REG-STOP (landed), REG-ASSEMBLY (landed) | ◐ conditional (finishing packet pending) |
+| L-REG-4 | Prop low (exponential lower tail across a strip), Lemma local | regularity.tex 246–318 | 3,500 | REG-CONNECTION (landed), REG-LOCAL (landed), REG-LOW (landed), REG-STOP (landed), REG-ASSEMBLY (landed) | 🟦 landed, audit pending |
 | L-REG-LT | optional: 3/2 *lower* tail wherever `d_t ≥ cu²` | regularity.tex | 200 | — | · not started |
 | L-REG-5 | Prop mean (`EX_s ≥ c Q_s`); deficits `Z_s`; Lemma soft | regularity.tex 321–372 | 2,500 | REG-CONNECTION (landed), REG-MEAN (landed), REG-SOFT (landed) | ✅ proved |
 | L-REG-6 | the history inequality; mgf bound | regularity.tex 374–406 | 1,250 | REG-HISTORY (landed) | ✅ proved |
-| L-REG-7 | cancellation on a geodesic; the direction fact (l.428); smallhistory | regularity.tex 409–446 | 2,500 | REG-CANCEL (landed), REG-DIRECTION (landed), REG-PATHS (landed) | 🟦 landed, audit pending |
-| L-REG-8 | Thm collision (entropy/Jensen) | regularity.tex 448–467 | 1,250 | REG-COLLISION (landed), REG-PATHS (landed) | ◐ conditional (finishing packet pending) |
-| L-REG-9 | variance test with a predictable multiplier ⇒ Thm main (= A-L1, A-L2) | regularity.tex 470–532 | 2,500 | REG-GAIN (landed), REG-PREDICTABLE (landed) | ◐ conditional (finishing packet pending) |
+| L-REG-7 | cancellation on a geodesic; the direction fact (l.428); smallhistory | regularity.tex 409–446 | 2,500 | REG-CANCEL (landed), REG-DIRECTION (landed), REG-PATHS (landed) | ✅ proved |
+| L-REG-8 | Thm collision (entropy/Jensen) | regularity.tex 448–467 | 1,250 | REG-COLLISION (landed), REG-PATHS (landed) | 🟦 landed, audit pending |
+| L-REG-9 | variance test with a predictable multiplier ⇒ Thm main (= A-L1, A-L2) | regularity.tex 470–532 | 2,500 | REG-GAIN (landed), REG-PREDICTABLE (landed) | 🟦 landed, audit pending |
 | L-APE-2 | comparison for two families (Prop move), local directions (Lemma dirs), contacts for ordered families (modifies lat §§3–6) | aperture.tex 119–295 | 6,000 | P-MOVE (landed), P-DIRS (landed) | ✅ proved |
 | L-APE-3 | scales for a contradiction; Lemma sizes; the symmetric width under (G) | aperture.tex 296–392 | 1,750 | P-GEOM (landed), P-RECORD (landed), P-CELLS-SIZE (landed) | ✅ proved |
 | L-APE-4 | cells; Lemma connect | aperture.tex 393–426 | 1,250 | P-CELLS (landed) | ✅ proved |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 11:33 | `d88403d5e` | FINW-05 |
 | 2026-12-13 11:30 | `4150af8bf` | FINW-04 |
 | 2026-12-13 11:26 | `ac5869ae3` | REG-COLLISION |
 | 2026-12-13 11:25 | `d13ebe2ef` | P-CENTRAL |
@@ -378,6 +379,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 11:33 | 204,650 | 1276 |
+| 2026-12-13 11:33 | 204,650 | 1276 |
+| 2026-12-13 11:32 | 204,464 | 1273 |
 | 2026-12-13 11:30 | 204,464 | 1273 |
 | 2026-12-13 11:30 | 204,464 | 1273 |
 | 2026-12-13 11:29 | 204,464 | 1273 |
@@ -405,6 +409,3 @@
 | 2026-12-13 11:14 | 200,416 | 1252 |
 | 2026-12-13 11:14 | 200,416 | 1252 |
 | 2026-12-13 11:13 | 200,416 | 1252 |
-| 2026-12-13 11:13 | 199,486 | 1234 |
-| 2026-12-13 11:12 | 199,486 | 1234 |
-| 2026-12-13 11:12 | 199,486 | 1234 |
