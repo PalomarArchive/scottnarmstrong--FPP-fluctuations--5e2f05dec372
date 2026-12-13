@@ -1,6 +1,7 @@
 module
 
 public import FPPFluctuations.Lattice.Convex.Defs
+public import FPPFluctuations.Lattice.IntCoordinates.Frame
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import FPPFluctuations.Frozen.Lattice.ScaleRSpec
 import FPPFluctuations.Lattice.Convex.Basic
