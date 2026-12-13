@@ -1,16 +1,16 @@
 # HQ details
 
-*Updated 2026-12-13 01:46 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 01:48 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
 | I-K33 | Planar obstruction: no three disjoint arms (K₃,₃) | used in Lemma top, 151–174 | TOP-a (landed), TOP-b (landed), TOP-c (landed) | ✅ proved |
 | I-VAR | Tail bound ⇒ variance bound | Theorem A, line 70 | VAR (landed) | ✅ proved |
-| I-STRIP | Strip metric d, point-to-line costs V, F, distance geodesics | §1 conventions, 84–97 | STRIP-1 (running) | ⏳ in progress |
+| I-STRIP | Strip metric d, point-to-line costs V, F, distance geodesics | §1 conventions, 84–97 | STRIP-0 (landed), STRIP-1 (running) | ⏳ in progress |
 | I-EXPLORE | Square-array noise and adaptive exploration preserve the law | Prop shift, 133–140 | EXPLORE-1 (running) | ⏳ in progress |
 | G-contacts | Two-source arrival times, types, contacts, J(h), band estimate | §2, 99–120 | STRIP-1 (running) | ⏳ in progress |
 | G-shift | Prop shift: increments of E(F(a)−F(b))² ≤ C J(h₀) | 122–150 | — | · not started |
-| G-top | Lemma top: contacts at close times are close | 152–174 | TOP-d (planned) | · not started |
+| G-top | Lemma top: contacts at close times are close | 152–174 | TOP-d (landed), TOPL (running) | ⏳ in progress |
 | G-cells | Lemma cells | 195–232 | — | · not started |
 | G-tube | Lemma tube | 234–259 | — | · not started |
 | G-arr | Lemma arr | 261–294 | — | · not started |
@@ -35,6 +35,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 01:47 | `f34dbd383` | STRIP-0 |
+| 2026-12-13 01:47 | `9fc5d720d` | TOP-d |
 | 2026-12-13 01:36 | `76d686de6` | TOP-c |
 | 2026-12-13 01:33 | `2fcceccbc` | TOP-b |
 | 2026-12-13 01:33 | `b7a02701b` | freeze1 |
@@ -45,6 +47,11 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 01:47 | 2,774 | 23 |
+| 2026-12-13 01:47 | 2,774 | 23 |
+| 2026-12-13 01:47 | 2,670 | 22 |
+| 2026-12-13 01:46 | 2,670 | 22 |
+| 2026-12-13 01:46 | 2,554 | 21 |
 | 2026-12-13 01:44 | 2,554 | 21 |
 | 2026-12-13 01:42 | 2,554 | 21 |
 | 2026-12-13 01:40 | 2,554 | 21 |

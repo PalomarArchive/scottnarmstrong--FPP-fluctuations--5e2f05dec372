@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 01:46 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 01:48 UTC (refreshed every few minutes).*
 
-**Progress: 2 of 26 graph nodes proved (8%) · 0 landed and awaiting audit · 3 in progress · 21 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. The node list is provisional until the blueprint lands.
+**Progress: 2 of 26 graph nodes proved (8%) · 0 landed and awaiting audit · 4 in progress · 20 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. The node list is provisional until the blueprint lands.
 
 ![progress](hq/progress.svg)
 
@@ -34,17 +34,20 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (2)
+### Workers now (3)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| EXPLORE-1 | Sol medium | codex-2 | 3 min |
-| STRIP-1 | Sol medium | codex-2 | 3 min |
+| EXPLORE-1 | Sol medium | codex-2 | 5 min |
+| STRIP-1 | Sol medium | codex-2 | 5 min |
+| TOPL | Sol medium | codex-2 | 0 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 01:47 | STRIP-0 | strip metric, V, F, two sources and contacts: definitions (shared API, from STRIP-1) |
+| 01:47 | TOP-d | three-arms obstruction with unbounded arms (form used by Lemma top) |
 | 01:36 | TOP-c | unconditional planar three-arms obstruction (assembly of TOP-a, TOP-b) |
 | 01:33 | TOP-b | continuum three-arms lemma from the lattice one (grid sampling) |
 | 01:33 | freeze1 | Freeze A1-A4 (D-1) |
