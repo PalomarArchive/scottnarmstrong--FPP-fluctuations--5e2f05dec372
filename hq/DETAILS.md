@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 11:40 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 11:41 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -120,7 +120,7 @@
 | L-ASM-1 | A-L1, A-L2 from REG-9 (plus small `z` by positivity of the variance, l.524) | assembly | 750 | ASM-L1D (landed), ASM-L2D (landed) | 🟦 landed, audit pending |
 | L-ASM-3 | A-L3, A-L4a, A-L4b from INT-7 | assembly | 500 | ASM-L3D (landed), ASM-L4aD (landed), ASM-L4bD (landed) | ✅ proved |
 | L-ASM-5 | A-L5 from APE-9; A-L6 = A-L4a (p=2) + A-L5 + D-UC | assembly | 400 | P-TAILS (landed) | 🟦 landed, audit pending |
-| L-ASM-D | `…D` forms: build `LatticeSetting` from `hatom` | assembly | 500 | P-TAILS-fin (planned), ASM-L6D (running) | ⏳ in progress |
+| L-ASM-D | `…D` forms: build `LatticeSetting` from `hatom` | assembly | 500 | P-TAILS-fin (planned), ASM-L6D (planned) | · not started |
 
 ## All landings
 
@@ -380,6 +380,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 11:40 | 204,650 | 1276 |
 | 2026-12-13 11:39 | 204,650 | 1276 |
 | 2026-12-13 11:38 | 204,650 | 1276 |
 | 2026-12-13 11:38 | 204,650 | 1276 |
@@ -408,5 +409,4 @@
 | 2026-12-13 11:18 | 202,300 | 1263 |
 | 2026-12-13 11:17 | 202,300 | 1263 |
 | 2026-12-13 11:17 | 202,300 | 1263 |
-| 2026-12-13 11:16 | 202,300 | 1263 |
 | 2026-12-13 11:16 | 202,300 | 1263 |
