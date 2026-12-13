@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 03:18 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 03:20 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -22,27 +22,27 @@
 | G-amp | slow / holder / amp at points; k-step moment | 213–227 | CELL-2b (landed), EPS-POS (landed) | ✅ proved |
 | G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (landed), CELL-3b (landed), CELL-4 (landed), EPS-POS (landed) | ✅ proved |
 | G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (landed), TUBE-F (landed), EPS-POS (landed) | ✅ proved |
-| G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-0 (landed), RATIO-EXT (landed), ARR-A (landed), ARR-B (landed), ARR-C (landed), ARR-E (landed), ARR-LA (planned), ARR-1 (landed), ARR-2 (landed), ARR-3 (landed), ARR-4 (running), ARR-L (planned) | ⏳ in progress |
-| G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1a (landed), NEG-1b (planned) | ⏳ in progress |
-| G-ratio | Prop ratio: (t/s)^ρ ≤ R(t)/R(s) ≤ C(t/s)^{7/10} | 316–354 | RATIO-1a (planned), RATIO-1b (landed), RATIO-2a (landed), RATIO-1c (planned) | ⏳ in progress |
+| G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-0 (landed), RATIO-EXT (landed), ARR-A (landed), ARR-B (landed), ARR-C (landed), ARR-E (landed), ARR-LA (planned), ARR-1 (landed), ARR-2 (landed), ARR-3 (landed), ARR-4 (planned), ARR-L (running) | ⏳ in progress |
+| G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1a (landed), NEG-1b (running) | ⏳ in progress |
+| G-ratio | Prop ratio: (t/s)^ρ ≤ R(t)/R(s) ≤ C(t/s)^{7/10} | 316–354 | RATIO-1a (running), RATIO-1b (landed), RATIO-2a (landed), RATIO-1c (running) | ⏳ in progress |
 | G-exp | Lemma exp: moment and tail at finite lengths | 360–379 | EXP-1 (landed), EXP-2 (planned) | ⏳ in progress |
 | G-shape | Lemma shape | 385–391 | SHAPE-1 (landed) | ✅ proved |
 | G-direction | Lemma direction: cone condition | 393–409 | DIR-1 (landed), DIR-F (landed) | ✅ proved |
-| G-slab | Corollary slab | 411–421 | SLAB-1a2 (landed), SLAB-1b (planned) | ⏳ in progress |
+| G-slab | Corollary slab | 411–421 | SLAB-1a2 (landed), SLAB-1b (running) | ⏳ in progress |
 | G-flat | Lemma flat: E F(0) ≥ n, L⁴ bound, confinement | 423–437 | FLAT-0 (landed), FLAT-1 (landed) | 🟦 landed, audit pending |
-| G-S | Dichotomy (S) | 441–445 | SLAB-1b (planned) | · not started |
+| G-S | Dichotomy (S) | 441–445 | SLAB-1b (running) | ⏳ in progress |
 | G-fast | Lemma fast: fast balls | 447–459 | FAST-1 (landed) | ✅ proved |
 | G-polylower | Prop polylower: q(n) ≥ c n^{1/20} under (S) | 461–487 | POLY-1 (landed) | 🟦 landed, audit pending |
-| G-many | Corollary many: many record scales | 489–499 | MANY-1 (landed), MANY-2 (planned) | ⏳ in progress |
+| G-many | Corollary many: many record scales | 489–499 | MANY-1 (landed), MANY-2 (planned), MANY-2a (landed) | ⏳ in progress |
 | G-parity | Planar parity (side-crossing) lemma | 597–599 | GATE-a (landed) | ✅ proved |
-| G-gate | Prop gate: local change makes p a contact (aff, side, access, last) | 501–663 | GATE-0d (landed), GATE-0 (landed), GATE-b (landed), GATE-c (landed), GATE-d1 (landed), GATE-d2 (landed), GATE-d2F (landed), GATE-e (landed), GATE-F (landed) | 🟦 landed, audit pending |
+| G-gate | Prop gate: local change makes p a contact (aff, side, access, last) | 501–663 | GATE-0d (landed), GATE-0 (landed), GATE-b (landed), GATE-c (landed), GATE-d1 (landed), GATE-d2 (landed), GATE-d2F (landed), GATE-e (landed), GATE-F (landed) | ✅ proved |
 | G-fresh | Lemma fresh | 670–687 | FRESH-1 (planned) | · not started |
 | G-usable | Lemma usable: P(𝒳_p) ≤ exp(−c(log h)²) | 689–728 | USABLE-1 (planned) | · not started |
 | G-boundJ | Prop boundJ: J(h) ≤ C h^C under (S) | 730–786 | BOUNDJ-1 (planned), BOUNDJ-2 (planned), BOUNDJ-3 (planned) | · not started |
 | G-flatinc | E(F(a)−F(b))² ≤ C(1+|a−b|); new maxima are records | 792–796 | FINAL-1a (landed), FINAL-1b (planned) | ⏳ in progress |
 | G-little | Var F(0) = o(Q²) along new maxima; contradiction | 797–806 | FINAL-2 (landed) | 🟦 landed, audit pending |
 | G-tailup | Tail upgrade to (|T−μs|/(Cs^{1/3}))^{3/2} | 808–812 | FINAL-3 (landed) | ✅ proved |
-| G-final | Abstract main theorem; bridges to white noise and Poisson | 788–813 | FINAL-4a (landed), FINAL-4 (planned) | ⏳ in progress |
+| G-final | Abstract main theorem; bridges to white noise and Poisson | 788–813 | FINAL-4a (landed), FINAL-4 (running) | ⏳ in progress |
 | A-roots | Seal the four frozen roots A1–A4 | 53–71 | — | · not started |
 
 ## All landings
@@ -114,6 +114,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 03:18 | 33,457 | 216 |
 | 2026-12-13 03:17 | 33,457 | 216 |
 | 2026-12-13 03:17 | 33,457 | 216 |
 | 2026-12-13 03:16 | 33,428 | 215 |
@@ -142,5 +143,4 @@
 | 2026-12-13 03:04 | 24,884 | 171 |
 | 2026-12-13 03:04 | 24,430 | 168 |
 | 2026-12-13 03:04 | 24,430 | 168 |
-| 2026-12-13 03:03 | 24,242 | 166 |
 | 2026-12-13 03:03 | 24,242 | 166 |

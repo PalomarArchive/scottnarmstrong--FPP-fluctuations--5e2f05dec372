@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 03:18 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 03:20 UTC (refreshed every few minutes).*
 
-**Progress: 23 of 40 graph nodes proved (58%) · 4 landed and awaiting audit · 8 in progress · 5 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 24 of 40 graph nodes proved (60%) · 3 landed and awaiting audit · 9 in progress · 4 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -34,11 +34,18 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (1)
+### Workers now (8)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| ARR-4 | Sol medium | codex-2 | 19 min |
+| ARR-L | Sol medium | codex-2 | 1 min |
+| FINAL-4 | Sol medium | codex-2 | 1 min |
+| NEG-1b | Sol medium | codex-2 | 1 min |
+| RATIO-1a | Sol medium | codex-2 | 1 min |
+| RATIO-1c | Sol medium | codex-2 | 1 min |
+| SLAB-1b | Sol medium | codex-2 | 1 min |
+| audit-AUD-17 | Opus | claude-14 | 0 min |
+| audit-AUD-18 | Opus | claude-3 | 0 min |
 
 ### Recent landings
 
@@ -61,6 +68,7 @@ Gaussian white noise or Poisson noise):
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-19 | no verdict | 03:19 |
 | audit-AUD-16 | PASS | 03:10 |
 | audit-AUD-15 | PASS | 03:09 |
 | audit-AUD-14 | PASS | 02:58 |
@@ -68,7 +76,6 @@ Gaussian white noise or Poisson noise):
 | audit-AUD-13 | PASS | 02:53 |
 | audit-AUD-10 | FAIL | 02:42 |
 | audit-AUD-11 | PASS | 02:42 |
-| audit-AUD-9 | PASS | 02:28 |
 
 ![Lean lines](hq/lines.svg)
 
