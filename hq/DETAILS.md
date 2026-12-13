@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 15:43 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 15:45 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 15:45 | `9ea2268c2` | CA-TILT |
 | 2026-12-13 15:43 | `f88e4e6dc` | CE-MANY |
 | 2026-12-13 15:42 | `9cf5f80f0` | CA-RATE |
 | 2026-12-13 15:41 | `660303cbf` | CJ-LAYER |
@@ -438,6 +439,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 15:43 | 204,810 | 1276 |
 | 2026-12-13 15:41 | 204,810 | 1276 |
 | 2026-12-13 15:39 | 204,810 | 1276 |
 | 2026-12-13 15:37 | 204,810 | 1276 |
@@ -467,7 +469,6 @@
 | 2026-12-13 14:53 | 204,810 | 1276 |
 | 2026-12-13 14:52 | 204,810 | 1276 |
 | 2026-12-13 14:50 | 204,810 | 1276 |
-| 2026-12-13 14:49 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -476,28 +477,28 @@
 | CA-BASIC | A | 🟦 landed, audit pending |
 | CA-DEFS | A | ✅ proved |
 | CA-HATOM | A | 🟦 landed, audit pending |
-| CA-INIT | A | · not started |
+| CA-INIT | A | ⏳ in progress |
 | CA-ITER | A | ⏳ in progress |
 | CA-MAIN | A | ◐ conditional (finishing packet pending) |
 | CA-MONGE | A | 🟦 landed, audit pending |
 | CA-RATE | A | 🟦 landed, audit pending |
-| CA-TILT | A | ⏳ in progress |
-| CB-CELL | B | 🟦 landed, audit pending |
+| CA-TILT | A | 🟦 landed, audit pending |
+| CB-CELL | B | ✅ proved |
 | CB-CENTRAL | B | · not started |
 | CB-DET | B | · not started |
 | CB-FORCE | B | ◐ conditional (finishing packet pending) |
-| CB-FRAME | B | 🟦 landed, audit pending |
-| CB-LARGE | B | 🟦 landed, audit pending |
+| CB-FRAME | B | ✅ proved |
+| CB-LARGE | B | ✅ proved |
 | CB-LOCAL | B | 🟦 landed, audit pending |
 | CB-LOWER | B | 🟦 landed, audit pending |
-| CB-PAIR | B | 🟦 landed, audit pending |
+| CB-PAIR | B | ✅ proved |
 | CB-POSVANISH | B | · not started |
-| CB-RECORD | B | 🟦 landed, audit pending |
+| CB-RECORD | B | ✅ proved |
 | CB-SCALES | B | ✅ proved |
 | CB-SHAPE | B | ✅ proved |
 | CB-SMOOTH | B | ◐ conditional (finishing packet pending) |
 | CB-TIGHT | B | ⏳ in progress |
-| CB-TRIM | B | 🟦 landed, audit pending |
+| CB-TRIM | B | ✅ proved |
 | CB-TUBE | B | · not started |
 | CB-UPPER | B | ◐ conditional (finishing packet pending) |
 | CB-ZERO | B | · not started |
@@ -572,7 +573,7 @@
 | CG-LABELS | G1a | · not started |
 | CG-ONE | G1a | · not started |
 | CG-OPTIONS | G1a | · not started |
-| CG-SHORT | G1a | · not started |
+| CG-SHORT | G1a | ⏳ in progress |
 | CG-TEL | G1a | · not started |
 | CG-TRANSFER | G1a | · not started |
 | CG-WHOLE | G1a | · not started |
@@ -594,7 +595,7 @@
 | CJ-SMOOTH | F2 | · not started |
 | CJ-TILTS | F2 | ◐ conditional (finishing packet pending) |
 | CK-CYL | G1b | · not started |
-| CK-DEFS | G1b | ⏳ in progress |
+| CK-DEFS | G1b | · not started |
 | CK-EFFECT | G1b | · not started |
 | CK-LBOX | G1b | · not started |
 | CK-MAKE | G1b | · not started |
@@ -623,20 +624,20 @@
 | CM-UNITS | G2a | · not started |
 | CM-VMAIN | G2a | · not started |
 | CU-DEF | U1 | ✅ proved |
-| CU-EXPLORE | U1 | 🟦 landed, audit pending |
+| CU-EXPLORE | U1 | ✅ proved |
 | CU-RUNS | U1 | ✅ proved |
-| CU-SHARP | U1 | 🟦 landed, audit pending |
+| CU-SHARP | U1 | ✅ proved |
 | CU-SUPER | U1 | · not started |
-| CU-VDBK | U1 | 🟦 landed, audit pending |
+| CU-VDBK | U1 | ✅ proved |
 | CV-BASE | U2 | ✅ proved |
 | CV-BOX | U2 | ✅ proved |
-| CV-COUNT | U2 | 🟦 landed, audit pending |
+| CV-COUNT | U2 | ✅ proved |
 | CV-HALF | U2 | ✅ proved |
 | CV-HIGHWAY | U2 | ✅ proved |
-| CV-MODB | U2 | 🟦 landed, audit pending |
-| CV-MODU | U2 | 🟦 landed, audit pending |
+| CV-MODB | U2 | ✅ proved |
+| CV-MODU | U2 | ✅ proved |
 | CV-RENORM | U2 | ✅ proved |
-| CV-STRICT | U2 | 🟦 landed, audit pending |
+| CV-STRICT | U2 | ✅ proved |
 | CX-CANCEL | G2b | · not started |
 | CX-COUNT | G2b | · not started |
 | CX-DECIDE | G2b | · not started |
@@ -661,10 +662,10 @@
 | CX-XDEFS | G2b | · not started |
 | CX-YDEFS | G2b | · not started |
 | CX-YMAIN | G2b | · not started |
-| CZ-CHANGE | FOUND | 🟦 landed, audit pending |
+| CZ-CHANGE | FOUND | ✅ proved |
 | CZ-COND | FOUND | ✅ proved |
 | CZ-DEFS | FOUND | ✅ proved |
-| CZ-LAYER | FOUND | 🟦 landed, audit pending |
-| CZ-PRED | FOUND | 🟦 landed, audit pending |
-| CZ-SAMPLE | FOUND | 🟦 landed, audit pending |
+| CZ-LAYER | FOUND | ✅ proved |
+| CZ-PRED | FOUND | ✅ proved |
+| CZ-SAMPLE | FOUND | ✅ proved |
 | CZ-USEFUL | FOUND | ✅ proved |
