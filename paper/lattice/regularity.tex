@@ -1,0 +1,544 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false,colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Curvature and conditional crossings}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Curvature and conditional crossings}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sd}{\operatorname{sd}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Sd}{\Sigma_n}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\subg}{\partial\mu}
+\newcommand{\Tmin}{\tau_*}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\arr}{\mathcal A}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\bK}{\mathcal K}
+\newcommand{\fl}{\mathcal F}
+\newcommand{\prp}{\mathcal P}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dual}{\zeta^0}
+\newcommand{\EP}{\mathsf P}
+\newcommand{\mF}{\mathfrak F}
+\newcommand{\uc}{\mathfrak u}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\ellh}{\mathcal L}
+\newcommand{\Hit}{\mathcal H}
+\newcommand{\mv}{m_{\rm v}}
+\newcommand{\cts}{\mathsf C}
+\newcommand{\dualw}{\mathcal W}
+\newcommand{\pen}{\mathcal P}
+\newcommand{\logp}{\log_+}
+\newcommand{\mx}[1]{|#1|_\infty}
+\newcommand{\fluct}{\mathcal E}
+\newcommand{\reg}{\mathcal N}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\COST}{\mathsf D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\epi}{\operatorname{epi}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PPi}{\mathcal P}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\flooring}{\mathcal G}
+\title{Curvature and conditional crossings\\in planar first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This draft uses the proposed two-sided fluctuation estimate of~\cite{int}. We first deduce that the second derivative measure of the shape in a slope chart is doubling. We then show how the past weights at several scales give information about the present location of the geodesic. This yields a power improvement on a lower bound for conditional collisions. As a consequence we obtain a uniform lower bound on the standard deviation with an exponent strictly above~$1/4$, and a H\"older exponent strictly above~$1/2$ for the derivative of the shape.
+
+\section{Results}
+
+On the unoriented edges of the square lattice take independent nonnegative weights of common law~$\nu$ with essential infimum~$\Tmin$. Write~$T$ for passage time, $\mu$ for the time constant and~$g(t)=\mu(1,t)$. We assume
+\begin{equation}\tag{U}\label{U}
+ \E e^{b\tau_e}<\infty\ \text{for some }b>0,\qquad
+ \begin{cases}
+  \nu(\{0\})<p_c &\text{if }\Tmin=0,\\
+  \nu(\{\Tmin\})<\vec p_c &\text{if }\Tmin>0 ,
+ \end{cases}
+\end{equation}
+where the thresholds are for ordinary and oriented bond percolation, and
+\begin{equation}\tag{S}\label{S}
+ \text{the unit ball of }\mu\text{ is strictly convex}.
+\end{equation}
+These assumptions hold for every law with an exponential moment and~$\nu(\{\Tmin\})<1/2$, using the strict convexity theorem of Armstrong and Bou-Rabee~\cite[Theorem~D]{ABG}. All exponents and constants below can depend on the law. Lengths of physical displacements are Euclidean unless otherwise specified. The problem of conditional collisions is motivated by~\cite{AB1}, and the dependence on curvature by~\cite{AB2}.
+
+\begin{thm}\label{main}
+Assume~\eqref{U} and~\eqref{S}. There are~$\epsilon>0$, $c_1>0$, and~$C<\infty$ such that
+\begin{align}
+ c_1 |z|^{1/4+\epsilon}\le\sd T(0,z)&\le C |z|^{1/2-\epsilon}
+     \qquad(z\in\Z^2\setminus\{0\}),\label{fluc}\\
+ \mu\big|_{\mathbb S^1}&\in C^{1,1/2+\epsilon}.\label{shape}
+\end{align}
+The measure~$\sigma=\diff g'$ has comparable masses on adjacent intervals of equal length in~$[-3/2,3/2]$. In particular it is doubling on this chart.
+\end{thm}
+
+For~$s\ge1$ define as in~\cite{int}
+\[
+ d_t(u)=\tfrac12(g(t+u)+g(t-u))-g(t),\qquad
+ s d_t(R(s,t)^2/s)=R(s,t)>0,\qquad W(s,t)=R(s,t)^2.
+\]
+We write~$Q_s=R(s,t)$, $W_s=W(s,t)$ at a fixed~$t$ and~$[x]$ for nearest integer rounding.
+
+Fix~$|t|\le1$ and a measurably chosen self-avoiding geodesic from zero to~$(n,[nt])$. Let~$Y_i$ be its height at the first visit to column~$i$, and~$\mathcal F_i$ the sigma field of all edges with both endpoints in~$\{x_1\le i\}$. Define
+\[
+ p_i(y)=\PP(Y_i=y\mid \mathcal F_i),\qquad
+ \mathcal I_n=[n/3,2n/3]\cap\Z .
+\]
+Thus~$\E\sum_y p_i(y)^2$ is the probability of equality of the two heights when one keeps the weights in~$\mathcal F_i$ and resamples all the others independently.
+
+\begin{thm}\label{collision}
+Under the same assumptions, for some~$\theta>0$ and all sufficiently large~$n$, uniformly in~$|t|\le1$,
+\begin{equation}\label{coll}
+ \frac1{|\mathcal I_n|}\sum_{i\in\mathcal I_n}\E\sum_y p_i(y)^2
+       \ \ge\ c_1 n^\theta / W_n.
+\end{equation}
+\end{thm}
+
+The scale~$W_n$ is the transverse width in the localization estimate of~\cite{int}. Uniform sampling in a window of this width would give a coincidence probability of order~$1/W_n$. The factor~$n^\theta$ is obtained by testing at a geometric sequence of lengths in the past. It is not expected to be sharp.
+
+\paragraph{Strategy.}
+Take a passage time from a point on one face of a strip to the opposite face, subtracting a supporting linear form from the cost. The mean is nonnegative by concatenation. A negative trial in a nearby direction from~\cite{int} then bounds how sharply the shape can bend on one side compared to the other. We deduce doubling, along with uniform control of costs to the entire opposite face. Next we show that the mean of this minimum has to be positive by an amount comparable with the fluctuation scale.
+
+Given a putative crossing point, divide the past into a sequence of strips growing geometrically in width. For each of these strips we construct a cost with a soft constraint on its starting position. A weighted sum of these costs bounds from below the costs of geodesic segments traced back from the putative crossing. A correction at each smaller scale pays for using the wrong starting point. The corrected variables are independent across the strips and their means stay uniformly positive in their respective units. At the true crossing, however, the sum is small in expectation when averaged over the column, by cancellation of the segment costs. An entropy estimate makes this a lower bound on the collision probability. We finish by testing the variance with weighted sums of local edge variables.
+
+
+\section{Doubling from a comparison with a tilted minimum}\label{doubling}
+
+\subsection{Inputs}
+By~\cite[Theorems~A and~B]{int}, for~$|t|\le1$ and~$T_{n,t}=T(0,(n,[nt]))$,
+\begin{align}
+ c_1 Q_n\le \sd T_{n,t}&\le C Q_n,\qquad
+ \PP(T_{n,t}<n g(t)-c_1 Q_n)\ge c_1,\label{neg}\\
+ \PP(|T_{n,t}-ng(t)|>C x^2 Q_n)&\le e^{-x}\qquad(x\ge1),\label{prior}\\
+ c_1(s/r)^{1/10}\le Q_s/Q_r&\le (s/r)^{1/2}\qquad(s\ge r\ge1),\label{time}\\
+ c_1 s^{1/4}\le Q_s&\le C s^{1/2-\xi}\label{power}
+\end{align}
+for some~$\xi>0$, using~\cite[Theorem~B]{pow} also. We use the estimates on real lengths for scales and sufficiently large integral lengths for the probability statements. Also~$\mu$ is~$C^{1,1/2}$ on the unit circle by~\cite{int}. For~$|t|,|t'|\le2$,
+\begin{equation}\label{shift}
+ R(s,t')\le C\big(R(s,t)+\sqrt{s|t'-t|}\big)
+\end{equation}
+by~\cite[Section~2]{sc}. Estimates~\eqref{neg}--\eqref{power} also hold on~$|t|\le2$ with adjusted constants. For~$1<|t|\le2$ use the symmetry interchanging the axes and take~$s'=[s|t|]$, $t'=1/|t|$, after reflection. At integer~$s$ we have~$[s't']=s$, and~$s'g(t')=s g(t)+O(1)$. The scales at~$(s,t)$ and~$(s',t')$ are comparable by~\cite[Section~2]{sc}, using the same reciprocal slope comparison there for~$R$ and the upper ratio in~\eqref{time}. This proves the claimed extension.
+
+As in~\cite{int}, denote the distance in the strip~$[0,n]\times\R$ with the vertical edges on its faces omitted by~$d$. For endpoints on opposite faces with physical slope of absolute value at most two,
+\begin{equation}\label{free}
+ 0\le d(x,y)-T(x,y)\le C(\log n)^C
+\end{equation}
+except with probability smaller than any inverse power of~$n$. The comparison holds for all bounded slope ranges with constants depending on the range, by the same proof in~\cite[Section~3]{pow} using the lower bound on the first component of the unit direction there. We also use the ordinary estimates of~\cite[Section~2]{pow}, in particular
+\begin{align}
+ 0\le \E T(0,z)-\mu(z)&\le C\sqrt{|z|}\log(2+|z|),\nonumber\\
+ \PP\big(|T(0,z)-\E T(0,z)|>C(\sqrt{|z|v}+v)\big)&\le e^{-v}\quad(v\ge1)
+ \label{ordinary}
+\end{align}
+for nonzero~$z$, the exponential length bound from a fixed vertex for self-avoiding paths of small cost per edge, and the exponential upper bound for sums on prescribed paths.
+
+\subsection{Comparison of the two sides}
+Write
+\[
+ b_t=g'(t),\qquad \ell_t(z)=(g(t)-b_t t)z_1+b_t z_2,\qquad
+ e_t(v)=g(t+v)-g(t)-b_t v .
+\]
+On~$|t|\le 7/4$ we have~$|b_t|\le\mu(e_2)-\kappa$ for some~$\kappa>0$ by strict convexity. Let
+\begin{equation}\label{flat}
+ X_n=\min_{y\in\Z}\{d(0,(n,y))-\ell_t(n,y)\}.
+\end{equation}
+Variants starting at other sites use the same subtraction of~$\ell_t$ of the displacement. Integer translation gives them the same law. Reversing the strip and both coordinates gives the same estimates when tracing back from a point on the later face and subtracting~$\ell_t$ with the displacement still taken in the forward direction.
+
+The minimum in~\eqref{flat} exists almost surely and its value and the chosen endpoint have all moments, by~\eqref{ordinary}, a prescribed competitor and the strict gap in~$|b_t|$. We have
+\begin{equation}\label{flatmean}
+ 0\le \E X_n,\qquad \E (X_n)_+\le C Q_n .
+\end{equation}
+For the lower bound, concatenate greedy optimizers in~$k$ independent consecutive strips, each time starting at the previous endpoint. Reduced costs and displacements of the steps are independent with the same law. By the law of large numbers the endpoints divided by~$k$ converge almost surely to a vector with first coordinate~$n$. The free lower bound~\eqref{ordinary}, applied on a linearly growing box and using Borel--Cantelli, bounds the lower limit of the total reduced cost divided by~$k$ by the norm of this vector minus its supporting form, which is nonnegative. The upper bound follows by the rounded central endpoint, \eqref{prior}, \eqref{free}, and the prescribed path second moment on the exceptional event.
+
+\begin{lemma}\label{short}
+There are~$\delta_0>0$ and~$C<\infty$ such that
+\begin{equation}\label{shortmass}
+ \sigma([t-\delta_0 u,t])\le C\sigma([t,t+u]),\qquad
+ \sigma([t,t+\delta_0 u])\le C\sigma([t-u,t])
+\end{equation}
+for~$|t|\le7/4$ and all sufficiently small~$u>0$.
+\end{lemma}
+
+\begin{proof}
+Prove the first inequality and reflect for the other. Let~$e=e_t(u)>0$, $t'=t+u/2$. For a small fixed~$\delta>0$ set
+\[
+ n=\lceil \delta^2 u/e^2\rceil,\qquad H=\sqrt{nu}.
+\]
+Uniform differentiability gives~$e/u\to0$, hence~$n,H\to\infty$ uniformly. Since~$e_t$ is nonnegative and convex, $d_{t'}(u/2)\le e/2$. Thus
+\[
+ n d_{t'}(u/2)\le ne/2\le\delta H
+\]
+for small~$u$. Testing~$H/\sqrt2$ in the scale equation gives~$R(n,t')\ge H/\sqrt2$ for small~$\delta$. By~\eqref{neg} and~\eqref{free}, with probability at least~$c_1$,
+\[
+ X_n\le n e_t(u/2)-c_2 R(n,t')+O(1)
+      \le -c_3 H .
+\]
+Here we choose~$\delta$ small enough using~$n e\le 2\delta H$, and the constants in~\eqref{neg} are uniform. By~\eqref{flatmean}, $R(n,t)\ge c_4 H$. Hence for a fixed sufficiently small~$a>0$, testing~$\sqrt a H$ in the scale equation at~$t$ gives
+\[
+ d_t(au)\le \sqrt a H/n\le C e .
+\]
+Consequently~$e_t(-au)\le 2C e$. The second half of the integration outwards on~$[t-au,t]$ bounds~$e_t(-au)$ below by~$(au/2)\sigma([t-au/2,t])$, while~$e\le u\sigma([t,t+u])$. This proves the assertion.
+\end{proof}
+
+For adjacent intervals of length~$u$ with common point~$t$, the first inequality in~\eqref{shortmass} controls the first~$\delta_0 u$ of the interval on the left by the mass of the right interval. Then move the common point left by~$\delta_0u$ and use the same inequality with the same~$u$. The right interval in the new comparison is contained in the union already controlled. After at most~$\lceil1/\delta_0\rceil$ steps the whole left interval has been covered. The reverse bound follows in the other direction. This proves the comparability in Theorem~\ref{main} on the stated chart, first for small~$u$ and then by compactness, since~$\sigma$ has no atoms and charges every nonempty open interval there.
+
+\begin{cor}\label{scales}
+There are~$1<p_0\le P_0<\infty$, $0<\beta_0\le\beta_1<1/2$, and~$u_0>0$ such that uniformly for~$|t|\le1$,
+\begin{align}
+ c_1 d_t(u)\le e_t(\pm u)&\le 2d_t(u)\qquad(0<u\le u_0),\label{both}\\
+ c_1(v/u)^{p_0}\le d_t(v)/d_t(u)&\le C(v/u)^{P_0}\qquad(0<u\le v\le u_0),\label{powers}\\
+ c_1(s/r)^{\beta_0}\le Q_s/Q_r&\le C(s/r)^{\beta_1}\qquad(1\le r\le s).
+ \label{scaleexp}
+\end{align}
+\end{cor}
+
+\begin{proof}
+By comparability of adjacent intervals, each of~$e_t(\pm u)$ is comparable to~$u\sigma([t-u,t+u])$, using the inner half on the given side for the lower bound. On doubling~$u$ the mass of the symmetric interval increases by a factor bounded above and bounded away from one, again by the adjacent intervals. Iterating proves~\eqref{both}--\eqref{powers}. At lengths~$s\ge r$ with~$u_r=Q_r^2/r\le u_0$, take~$u_s\le u_r$ by~\eqref{time}. Use~\eqref{powers} on the ratio
+\[
+ \frac{d_t(u_r)}{d_t(u_s)}=\frac{s Q_r}{r Q_s},\qquad
+ \frac{u_r}{u_s}=\frac{s Q_r^2}{r Q_s^2}.
+\]
+Rearrangement gives~\eqref{scaleexp} with~$\beta_0=(p_0-1)/(2p_0-1)$ and~$\beta_1=(P_0-1)/(2P_0-1)$. Enlarge constants for bounded smaller lengths by~\eqref{power}.
+\end{proof}
+
+
+\section{An exponential lower tail across a strip}\label{tails}
+
+In the rest of the proof~$|t|\le1$. Write
+\[
+ P(z)=z_2-t z_1,\qquad
+ A(\pi)=\text{cost of }\pi-\ell_t(\text{displacement of }\pi).
+\]
+In this section allow paths in the full plane. The following uniform estimate, including the possibility of starting anywhere in a cell, will be useful.
+\begin{prop}\label{low}
+Let~$s\ge1$ be integral. For an integer~$1\le k\le s$, outside probability~$C e^{-c_1 k}$ every path~$\pi$ from column zero with initial height in an interval of length~$W_s$ to column~$s$ satisfies, for its displacement~$z$,
+\begin{equation}\label{amplified}
+ A(\pi)\ \ge\ c_2 |P(z)|/Q_s-C k Q_{s/k}.
+\end{equation}
+The interval is fixed arbitrarily before sampling. In particular for every~$v\ge1$,
+\begin{equation}\label{exp}
+ \PP\big(\exists\,\pi:\ A(\pi)< c_2 |P(z)|/Q_s-C v Q_s\big)
+       \le C e^{-c_1 v}.
+\end{equation}
+The same holds for a fixed interval on the terminal face with arbitrary starting height.
+\end{prop}
+
+We first describe uniform local tests. At length~$m$ use~$m,W_m,Q_m$ for the time, transverse and cost units respectively, that is, coordinates~$(r,x)$ give the physical site~$(mr,tmr+W_m x)$. In these units subtract~$\ell_t$ and divide by~$Q_m$. A chord of time~$r>0$ has reduced norm
+\begin{equation}\label{shapecost}
+ \frac{mr}{Q_m} e_t\big(W_m x/(mr)\big).
+\end{equation}
+For~$|x|\le r$ this is at most~$C r$ by convexity. For~$1\le r\le 10$, $|x|\ge10$, and physical slope within~$u_0$ of~$t$, the reduced norm is at least~$c_1|x|^{p_0}$ by~\eqref{both}--\eqref{powers}. At either sign of displacement on the transverse axis we use the same bounds.
+
+For a prescribed pair with~$0<r\le10$ and physical slope of absolute value at most two, the absolute error of the free cost from the norm, in the chosen units, is at most
+\begin{equation}\label{pointtest}
+ C v^2(r^{1/10}+\sqrt{|x|})
+\end{equation}
+outside probability~$e^{-v}$, by~\eqref{prior}, \eqref{shift}, \eqref{time}. We use also the connection bound of~\cite[Section~2]{int}. From an anchor to every vertex in a square of side~$\theta_0 a$ directly ahead at time~$a$, $0<a\le1$, the reduced costs are at most
+\begin{equation}\label{connection}
+ C a^{1/10} v^2
+\end{equation}
+outside probability~$C e^{-v}$ for~$v\ge1$, for~$m$ sufficiently large depending on~$a$. The same holds for connections to a later anchor. Here~$\theta_0>0$ is a fixed small constant. The change to~$\ell_t$ from the central secant used in that estimate costs at most~$C a+O(1/Q_m)$ on these connections. Recall that~\eqref{connection} follows by using the nested dyadic squares and~\eqref{pointtest} at parameter~$v+C_1(j+1)$ for the~$O(4^{j+1})$ pairs at depth~$j$. For strip costs between two faces use also~\eqref{free}, at an extra failure probability tending to zero. For any fixed bounded positive~$a>1$ the same conclusion with a changed constant follows either by subdivision or by taking length~$[am]$ as reference and using~\eqref{scaleexp}.
+
+\begin{lemma}\label{local}
+Take a large fixed~$D$, set~$a=D^{4/5}$, and choose~$m$ sufficiently large depending on~$D$. Partition the scaled plane into cells of a fixed small side~$\theta_1>0$. For any starting cell, consider all pairs with first point there and displacement satisfying~$|r|\le1$, $|x|\le D+1$. Except with probability~$\le C\exp(-c_1 D^{c_2})$, all the free costs for those displacements are at least~$-a/2$ in reduced units. When~$|x|\ge D$ or~$r=-1$ they are at least~$20a$.
+\end{lemma}
+
+\begin{proof}
+Cover both endpoint cells by squares as in~\eqref{connection}, using anchors two units before and after the respective squares. The possible second points use~$O(D)$ cells, and the number of anchors per cell is bounded by an absolute constant. By triangle inequality and the connection estimates, all the costs are bounded below by the reduced norm of the anchor displacement minus~$C v^2(1+\sqrt D)$, using~\eqref{pointtest}. Indeed the anchor time lies between~$2$ and~$6$ and the transverse displacement changes by~$O(1)$. For fixed~$D$ all slopes in these comparisons lie in the needed neighborhood for large~$m$. Take~$v=D^{1/10}$. The error is then~$O(D^{7/10})$, and the anchor norm after reduction is nonnegative, at least~$c_1 D^{p_0}$ for~$|x|\ge D$. The failure probability is as stated by a union bound. Finally if~$r=-1$, nonnegativity of the raw costs gives a reduced lower bound of~$(mg(t)-C(D+1)W_m)/Q_m$, tending uniformly to infinity by~\eqref{power}. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{low}]
+It suffices to treat a self-avoiding path witnessing failure. Fix a large~$D$ as in Lemma~\ref{local}, then take~$m=\lfloor s/k\rfloor$ at least a sufficiently large fixed~$m_0$. Cut the path successively at the first of the following from the last cut, using the units~$m,W_m,Q_m$.
+\begin{enumerate}
+\item The absolute time displacement reaches~$1$ or the absolute transverse displacement reaches or exceeds~$D$.
+\item The reduced cost accumulated since the last cut is at most~$-a$.
+\item The path ends.
+\end{enumerate}
+The test stops at vertices. A single edge changes the transverse position by at most~$2/W_m$. Since the raw weights are nonnegative, every piece has reduced cost at least~$-a-C/Q_m\ge-2a$. Call a piece bad if its reduced cost is at most~$-a$ or if it exits transversely or at time~$-1$ with reduced cost below~$10a$. A given bad piece certifies a decreasing event of probability at most~$C e^{-c_1 D^{c_2}}$ for its starting cell, by Lemma~\ref{local}. For the first alternative just require a path of the indicated low cost between allowed endpoints. The first-hit and previous cost conditions need not be imposed. For the other alternative require the indicated endpoints and upper threshold. Witnesses on different pieces use disjoint edges.
+
+Write~$j$ for the number of pieces, $b$ for the number of bad pieces and~$g$ for the number of good transverse or backward exits. Every other piece except possibly the last advances by one unit of time. Thus the number of such other pieces is at most~$2k+g+b+1$, since~$s/m\le2k$ and each piece has absolute time displacement at most one. Hence
+\begin{equation}\label{count}
+ j\le 2k+2g+2b+1,\qquad
+ A(\pi)/Q_m\ge 10ag-2a(j-g),\qquad |P(z)|\le j(D+1)W_m .
+\end{equation}
+In particular if~$b\le(j+k)/100$, then~$A(\pi)/Q_m\ge c_3 a j-C a k$ by direct substitution. As~$Q_m\le Q_s$, this implies~\eqref{amplified} with constants depending on the fixed~$D$. A violation requires~$b>(j+k)/100$.
+
+The number of possible first cells is at most~$C(1+W_s/W_m)\le C(1+k)$ by~\eqref{time}. From each cell there are at most~$C D$ next cells. Use the disjoint occurrence inequality~\cite[Section~2]{cor} for the path events, with a union bound over these lists and the possible bad indices. For fixed~$j$ the probability of the required violations is at most
+\[
+ C(1+k)(C D)^j\big(C e^{-c_1D^{c_2}}\big)^{(j+k)/100}.
+\]
+Take~$D$ sufficiently large, then sum over~$j\ge1$. This gives the stated bound. Stopping at a negative threshold in addition to the spatial exits is important here, as it bounds how much a single bad piece can lower the cost.
+
+When~$s/k<m_0+1$ use directly the ordinary lower tail for long displacements. In fact for all~$v\ge s/(m_0+1)$, with~$C_0$ sufficiently large, the probability of any path in question with
+\[
+ A(\pi)< c_2 |P(z)|/Q_s-C_0 v
+\]
+is at most~$C e^{-c_1 v}$. To check this take~$c_2$ small enough using~$Q_s\ge c_3$ and~$|b_t|\le\mu(e_2)-\kappa$. For~$|P(z)|\ge C_1s$ the excess of the norm over~$\ell_t+c_2|P|/Q_s$ is at least~$c_4 |P(z)|$. For smaller displacements choose~$C_0$ so the asserted violation is impossible by nonnegativity of weights. In the first range the same nonnegativity requires~$s+|P(z)|\ge c_5 C_0 v$ for any violation, so~\eqref{ordinary} and a sum over possible heights give the estimate. This proves~\eqref{amplified} also in the remaining range, adjusting~$C$ by the lower bound on~$Q_{s/k}$. Take~$k=\lceil v\rceil$ for~$v\le s$ and use the direct bound for larger~$v$ to obtain~\eqref{exp}. Reversal by rotation gives the last assertion.
+\end{proof}
+
+
+\section{Positive mean cost to a free endpoint}\label{positive}
+
+\begin{prop}\label{mean}
+There are~$c_1,C>0$ such that uniformly in the chosen slopes and all sufficiently large~$s$,
+\begin{equation}\label{meanbound}
+ \E X_s\ge c_1 Q_s,\qquad \E |X_s|^4\le C Q_s^4 .
+\end{equation}
+\end{prop}
+
+\begin{proof}
+The moment bound follows from~\eqref{exp} for negative costs, and from~\eqref{prior}, \eqref{free} and the prescribed path moments on exceptions for the upper tail. Also~$\Var X_s\ge c_2 Q_s^2$ by~\eqref{neg}, \eqref{free} and~\eqref{flatmean}. Suppose~$\E X_s/Q_s\to0$ along a sequence. For each fixed integer~$k$ concatenate greedy crossings of~$k$ successive independent strips of length~$s$. The sum~$H$ of their reduced costs has the law of a sum of~$k$ independent copies of~$X_s$, by translation invariance conditionally on the previous strips. We have
+\[
+ 0\le H-X_{ks},\qquad \E(H-X_{ks})\le k\E X_s=o(Q_s)
+\]
+for fixed~$k$, by~\eqref{flatmean}. By the moment bound and~\eqref{scaleexp}, the difference divided by~$Q_s$ has bounded fourth moment at each fixed~$k$, so tends to zero in~$L^2$. Therefore
+\[
+ c_2 k\le\liminf\frac{\Var X_{ks}}{Q_s^2}\le C k^{2\beta_1}.
+\]
+Taking~$k$ large contradicts~$\beta_1<1/2$. This gives the positive lower bound.
+\end{proof}
+
+We will apply this result in disjoint strips in the past of a column. State the next estimates in either time orientation, subtracting~$\ell_t$ of the forward displacement. Fix a reference line of slope~$t$ and denote by~$x,z$ the physical transverse offsets of the two vertices from this line, in traversal order. The grids of offsets need not contain zero. Write~$D_s(x,z)$ for the strip distance minus the linear subtraction. For a fixed number~$M>0$ let
+\begin{equation}\label{mark}
+ G_s=\inf_{x,z}\left\{D_s(x,z)/Q_s+M |x|/W_s\right\}.
+\end{equation}
+There are~$a_0>0$ and a nonnegative variable~$Z_s$ of this strip such that, simultaneously,
+\begin{equation}\label{correct}
+ D_s(x,z)/Q_s\ge -Z_s+a_0 |z|/W_s-2a_0|x|/W_s,\qquad
+ \E\exp(c_1 Z_s)\le C .
+\end{equation}
+To see this apply~\eqref{exp} to each starting interval~$[i W_s,(i+1)W_s]$ with parameter~$v+\epsilon_* |i|$. The inequalities then hold simultaneously except with probability~$C e^{-c_1 v}$, since~$\sum_i e^{-c_1\epsilon_*|i|}<\infty$. Use~$|z-x|\ge |z|-|x|$ and take~$\epsilon_*$ sufficiently small. One can define~$Z_s$ as the positive part of the largest deficit in~\eqref{correct}. This depends only on the indicated strip since the strip costs dominate the free costs.
+
+\begin{lemma}\label{soft}
+For some fixed sufficiently large~$M$ in~\eqref{mark}, uniformly for large~$s$ and all reference lines,
+\begin{equation}\label{Gmean}
+ \E G_s\ge c_2>0,\qquad \E |G_s|^2\le C,\qquad G_s\ge -Z_s .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take~$M>2a_0+1$. Then~\eqref{correct} gives the last bound, existence of a minimizing pair and
+\[
+ (M-2a_0)|x|/W_s\le G_s+Z_s
+\]
+for every minimizing initial offset~$x$. The positive part is controlled by choosing the starting site nearest the reference line and using~\eqref{meanbound}, with a penalty at most~$M/W_s$. Thus the second moment is bounded uniformly in~$M$ for~$s$ sufficiently large depending on~$M$.
+
+Prepend a strip of length~$r=[\delta s]$, for a small fixed~$\delta>0$. Use the site nearest the extended reference line as the new start. If~$|x|\le c_3\delta W_s$ with~$c_3$ sufficiently small, the starting point in the original strip can be reached from this site at cost minus the supporting form at most~$C\delta^{1/10} v^2 Q_s$ by~\eqref{connection}, with failure probability at most~$C e^{-v}+o(1)$ simultaneously over these starting points. Use strip costs in this bound. A path from the new start to the final face via the minimizing pair gives
+\[
+ X_{s+r}/Q_s\le G_s+C\delta^{1/10}v^2
+\]
+on this event and the indicated location condition, since we can omit the nonnegative penalty. For any small probability tolerance choose~$v$ large, then~$\delta$ small and finally~$M$ large so the two failures have probability below the tolerance for all large~$s$. The exceptional contribution to the mean comparison is bounded by a constant times the square root of the tolerance, by~\eqref{meanbound}, \eqref{time} and the second moment just established. Since~$\E X_{s+r}/Q_s\ge c_1$, this proves the first assertion by those choices.
+\end{proof}
+
+\section{Testing a proposed crossing from its past}\label{history}
+
+Fix an integer~$L$ sufficiently large in terms of~$M$ and the law. Use lengths
+\[
+ s_0=0,\qquad s_j=L^{j-1}\lceil n^{1/4}\rceil
+       \quad(1\le j\le k),\qquad r_j=s_j-s_{j-1},
+\]
+where~$k$ is maximal with~$s_k\le n^{1/2}$. In particular~$k\ge c_L\log n$ for large~$n$. Set~$q_j=Q_{r_j}$ and~$w_j=q_j^2$. For~$i\in\mathcal I_n$ and a proposed crossing height~$y\in\Z$, use the reference line through~$(i,y)$ of slope~$t$. In the strip from column~$i-s_{j-1}$ back to column~$i-s_j$ use~$G_j,Z_j$ of~\eqref{mark}--\eqref{correct} at length~$r_j$ in this traversal order. They are functions of~$\mathcal F_i$ and for fixed~$i,y$ the pairs are independent as~$j$ varies. We use both bounds
+\begin{align}
+ D_{r_j}(x,z)&\ge q_j G_j-M |x|/q_j,\label{outer}\\
+ D_{r_j}(x,z)&\ge -q_j Z_j+a_0|z|/q_j-2a_0|x|/q_j .\label{inner}
+\end{align}
+
+By~\eqref{time} take~$L$ so large that for all~$j<k$,
+\[
+ q_{j+1}/q_j\ge (M+2a_0)/a_0,\qquad
+ \sum_{l>j} q_j/q_l\le \epsilon_0
+\]
+for a sufficiently small fixed~$\epsilon_0>0$. For any offsets~$x_0,\ldots,x_k$ at these successive cuts with~$x_0=0$, apply~\eqref{outer} to the last step of the first~$l$ steps and~\eqref{inner} to all its predecessors. The coefficients of the intermediate absolute offsets in the resulting lower bound are nonnegative. Hence
+\begin{align}
+ \sum_{l=1}^k \frac{1}{q_l}\sum_{j=1}^l D_{r_j}(x_{j-1},x_j)
+ &\ge\sum_{l=1}^k\left(G_l-\sum_{j<l}\frac{q_j}{q_l}Z_j\right)\nonumber\\
+ &\ge H_i(y),\qquad
+ H_i(y)=\sum_{j=1}^k (G_j-\epsilon_0 Z_j).
+ \label{historyineq}
+\end{align}
+
+Choose~$\epsilon_0$ small enough using~\eqref{Gmean}, \eqref{correct}, so that each summand has expectation at least~$c_2/2$. Its negative part has a uniformly bounded exponential moment, and its positive part a uniformly bounded second moment. By Taylor's inequality for the exponential, for some fixed~$\lambda,\gamma>0$,
+\begin{equation}\label{mgf}
+ \E e^{-\lambda H_i(y)}\le e^{-\gamma k}
+        \qquad(i\in\mathcal I_n,\ y\in\Z).
+\end{equation}
+Indeed on the positive half-line use~$e^{-u}\le 1-u+u^2/2$, and on the negative half-line bound the quadratic remainder by~$u^2e^{|u|}$. Take~$\lambda$ small enough and multiply the resulting one-step bounds. Also~$\E H_i(y)^2\le C k^2$ uniformly.
+
+
+\subsection{Cancellation on a geodesic}
+
+Write~$\pi$ for the chosen geodesic and~$A_j$ for the cost on it up to its first hit of column~$j$ minus~$\ell_t(j,Y_j)$. Use~$A_0=0$. For all the interior columns,
+\begin{equation}\label{part}
+ |\E A_j|\le C Q_n\qquad (0<j<n).
+\end{equation}
+The lower bound follows from~\eqref{exp} applied from the initial vertex. For the upper bound apply it to the remaining portion ending at the prescribed final vertex with length~$n-j$, using also~\eqref{prior} for the full cost. The linear terms cancel up to the endpoint rounding and~$Q_j,Q_{n-j}\le Q_n$.
+
+Fix a small~$\eta_0>0$ to be chosen later and write
+\[
+ \mathcal Y_i=\{y\in\Z:|y-ti|\le n^{\eta_0} W_n\}.
+\]
+Uniformly for the indices in~$\mathcal I_n$, $Y_i\notin\mathcal Y_i$ has probability smaller than any inverse power of~$n$. In fact~\eqref{exp} at the two ends gives, except with probability~$C e^{-c_1 v}$,
+\[
+ T_{n,t}-\ell_t(n,[nt])\ge
+    c_2 |Y_i-ti|/Q_n-C v Q_n .
+\]
+Compare with~\eqref{prior} and use~$v$ a sufficiently small multiple of~$n^{\eta_0/2}$.
+
+We record the geometric fact needed in this and the next section. For some sufficiently large~$D_0$, except with probability smaller than any inverse power of~$n$, the path stays within distance~$C n$ of zero and every displacement along it of length at least~$(\log n)^{D_0}$, oriented in path order, has direction within~$o(1)$ of~$(1,t)/|(1,t)|$. Indeed the first assertion follows from~\eqref{ordinary} and the length bound. Impose the local free tests of~\cite[Section~3]{pow} with relative accuracy~$r^{-1/10}$ at all dyadic scales above~$(\log n)^{D_0}/10$ at all vertices of this box. The exponential bounds there give the required failure probability. At any vertex on the path the displacement to or from another vertex at distance at least~$n/3$ has norm minus support~$o(n)$ by the global cost comparison and the free lower tests on the other pieces, giving the direction by strict convexity. At smaller radii at least one side of the vertex reaches~$n/2$. Compare supporting vectors on this side at successive doubled radii using the triangle excess~$O(r^{9/10})$, then compare with displacements on the other side at comparable distances. By~\cite[Section~3]{pow} each change is~$O(r^{-1/50})$, summable, and the map from a direction to its supporting vector has a uniformly continuous inverse. This proves the fact, with no restriction that the geodesic be directed.
+
+For a fixed~$i$, use the actual first hits at~$i,i-s_1,\ldots,i-s_k$ as the successive positions for~\eqref{historyineq}, tracing backwards along~$\pi$. Their consecutive longitudinal distances are at least~$n^{1/4}$, and their slopes in the forward orientation have absolute value at most two on the event just described. Therefore by~\eqref{free}, simultaneously for the polynomially many possible pairs, the strip costs are at most the free costs plus~$C(\log n)^C$, with an additional exceptional probability smaller than any inverse power. The geodesic subpaths realize the free costs. We obtain
+\begin{equation}\label{testpath}
+ H_i(Y_i)\le\sum_{l=1}^k (A_i-A_{i-s_l})/q_l+o(1),
+\end{equation}
+since~$q_l\ge c_1 n^{1/16}$ by~\eqref{power}. This estimate holds on the indicated high-probability event.
+
+It follows that
+\begin{equation}\label{smallhistory}
+ \frac1{|\mathcal I_n|}\sum_{i\in\mathcal I_n}
+ \E\big[\one_{\{Y_i\in\mathcal Y_i\}} H_i(Y_i)\big]\le o(k).
+\end{equation}
+For the exceptional contribution on the left use~$\E H_i(y)^2\le C k^2$ and the polynomial number of heights in~$\mathcal Y_i$. On the right each~$A_j$ has polynomial second moment, by comparison with the prescribed path cost for the full cost and the exponential bound on excessive path radius. Thus we can take unrestricted expectations there. For each fixed~$l$, cancellation of the sum in~$i$ leaves at most~$2s_l$ terms of expectation bounded by~\eqref{part}. After averaging and dividing by~$q_l$ the total bound is
+\[
+ C \sum_{l=1}^k\frac{s_l Q_n}{n q_l}
+ \le C\sum_{l=1}^k\sqrt{s_l/n}=o(1)
+\]
+by~\eqref{time}. This proves~\eqref{smallhistory}.
+
+\subsection{The conditional collision bound}
+
+\begin{proof}[Proof of Theorem~\ref{collision}]
+Use the finite reference measure consisting of the ordinary probability law on environments, the uniform law on~$i\in\mathcal I_n$, and counting measure on~$y\in\mathcal Y_i$. Write its integral as~$\int$. On this space let~$p=p_i(y)$ and~$H=H_i(y)$. Then
+\[
+ a_n=\int p=1-o(1),\qquad
+ \int pH\le o(k),\qquad \int e^{-\lambda H}\le C n^{\eta_0} W_n e^{-\gamma k}.
+\]
+Here the second assertion uses~\eqref{smallhistory} and the past measurability of~$H$, and the third uses~\eqref{mgf}. With~$f=p/a_n$ a probability density, Jensen's inequality twice gives
+\[
+ \log\int f^2\ \ge\ \int f\log f
+ \ \ge\ -\lambda \int fH-\log\int e^{-\lambda H}.
+\]
+For the last inequality apply concavity of the logarithm to~$e^{-\lambda H}/f$ on~$\{f>0\}$ under density~$f$. Thus
+\begin{equation}\label{trunc}
+ \frac1{|\mathcal I_n|}\sum_{i\in\mathcal I_n}\ \sum_{y\in\mathcal Y_i}
+        \E p_i(y)^2\ge c_1 W_n^{-1} n^{-\eta_0}\exp(\gamma k-o(k)).
+\end{equation}
+Take~$\eta_0$ sufficiently small after fixing~$L,\gamma$, using~$k\ge c_L\log n$ with~$c_L>0$. This proves~\eqref{coll}, including the restriction to~$\mathcal Y_i$.
+\end{proof}
+
+
+\section{The gain in the variance test}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The strict comparison in~\cite[Section~2]{cor} gives a threshold~$v_*>\Tmin$ such that increasing every weight at least~$v_*$ by one increases the norm by at least a fixed positive number on the Euclidean unit circle. Use the original weights for all paths and for~$\mathcal F_i$. Write
+\[
+ B_e=\one_{\{\tau_e\ge v_*\}}-\PP(\tau_e\ge v_*),\qquad
+ b=\lceil(\log n)^{D_0+2}\rceil .
+\]
+For~$i\in\mathcal I_n$, $y\in\mathcal Y_i$, let~$E_i(y)$ consist of edges with both endpoints in
+\[
+ \{z\in\Z^2:i<z_1<i+b,\ |z_2-y|\le 10b\}.
+\]
+Define
+\[
+ V_i=\sum_{y\in\mathcal Y_i}p_i(y)\sum_{e\in E_i(y)}B_e,\qquad
+ V=\sum_{i\in\mathcal I_n}V_i,\qquad
+ S_n=\sum_{i\in\mathcal I_n}\ \sum_{y\in\mathcal Y_i}\E p_i(y)^2.
+\]
+We have~$\E[V_i\mid\mathcal F_i]=0$ and~$V_i$ is~$\mathcal F_{i+b}$-measurable. Conditional independence of the fresh edges gives
+\[
+ \E[V_i^2\mid\mathcal F_i]\le
+ \sum_e\left(\sum_{y:e\in E_i(y)}p_i(y)\right)^2
+ \le C b^3 \sum_{y\in\mathcal Y_i}p_i(y)^2.
+\]
+Indeed an edge belongs to at most~$C b$ boxes for this~$i$, and each box has at most~$C b^2$ edges. The~$V_i$ within each residue class modulo~$b$ are orthogonal. Cauchy--Schwarz over the classes gives
+\begin{equation}\label{V}
+ \E V^2\le C b^4 S_n .
+\end{equation}
+
+Write~$N_i(y)$ for the number of edges of~$\pi$ in~$E_i(y)$ with weight at least~$v_*$. As in~\cite[proof of Theorem~B]{sc}, now with a predictable multiplier, we have
+\begin{equation}\label{cov}
+ \Cov(T_{n,t},V_i)\ge c_1\sum_{y\in\mathcal Y_i}\E[p_i(y)N_i(y)] .
+\end{equation}
+Indeed, for each term with edge~$e$ condition on all weights except~$\tau_e$. The nonnegative factor~$p_i(y)$ is fixed and~$B_e$ is centered. Use half the expected product of the differences of the passage time and the indicator between two independent values of~$\tau_e$. The product is nonnegative by monotonicity. When the first weight is at least~$v_*$ on the chosen geodesic and the second is at most~$(v_*+\Tmin)/2$, the passage time drops by at least~$(v_*-\Tmin)/2$ on testing the same path. The second sample has the indicated property with fixed positive probability. This proves~\eqref{cov}.
+
+Simultaneously for all~$i\in\mathcal I_n$, except with probability smaller than any inverse power of~$n$,
+\begin{equation}\label{Ni}
+ N_i(Y_i)\ge c_2 b \quad\text{whenever }Y_i\in\mathcal Y_i .
+\end{equation}
+To check this, consider the subpath from the last visit to column~$i+\lfloor b/4\rfloor$ before the first visit to~$i+\lfloor3b/4\rfloor$, to that latter visit. This occurs after the first visit to~$i$. Every vertex of the subpath has displacement of length at least~$\lfloor b/4\rfloor$ from~$(i,Y_i)$ and longitudinal displacement at most~$b$. By the direction estimate in Section~\ref{history} the whole subpath is in the box defining~$E_i(Y_i)$. Between its endpoints the increase in free distance under the above change of weights is at most the number of such edges on the subpath by testing it. It is at least~$c_2 b$ by the strict comparison and~\eqref{ordinary} for both laws. These estimates apply simultaneously to all pairs of separation at least~$b/3$ in the ball of radius~$C n$, by a union bound, which proves~\eqref{Ni}.
+
+On summing~\eqref{cov} we may retain just the terms with~$y=Y_i$. Since
+\[
+ \E[\one_{\{Y_i=y\}} p_i(y)]=\E p_i(y)^2,
+\]
+and the exceptions in~\eqref{Ni} contribute negligibly, we have~$\Cov(T_{n,t},V)\ge c_3 b S_n$ for large~$n$, using~\eqref{trunc}. Thus~\eqref{V}, Cauchy--Schwarz and Theorem~\ref{collision} with the height restriction give
+\begin{equation}\label{improve}
+ C Q_n^2\ge\Var T_{n,t}\ge c_4 b^{-2} S_n
+       \ge c_5 b^{-2} n^{1+\theta}/Q_n^2 .
+\end{equation}
+Decreasing~$\theta$ if necessary, this yields
+\[
+ Q_n\ge c_6 n^\beta,\qquad \beta=1/4+\theta/8<1/3 .
+\]
+Use~\eqref{neg} for the lower bound on the standard deviation, and~\eqref{prior} and~\eqref{power} for the upper bound. Reflecting and interchanging the axes gives the assertion for all sufficiently large~$|z|$. For each of the remaining displacements the variance is positive. In fact, a shortest lattice path can have all its weights at most~$\Tmin+\delta$ with positive probability. On a separate positive probability event, all edges meeting a ball of radius~$2|z|_1$ about the origin have weights at least~$\Tmin+2\delta$. Every route then pays at least~$|z|_1(\Tmin+2\delta)$. Take~$\delta>0$ small enough using~\eqref{U}.
+
+The lower bound for~$Q_s$ passes to real lengths by monotonicity. At~$s=u/d_t(u)^2$ for small~$u>0$ the scale equation gives
+\[
+ \frac{u}{d_t(u)}=Q_s\ge c_6\left(\frac{u}{d_t(u)^2}\right)^\beta,\qquad
+ d_t(u)\le C u^{(1-\beta)/(1-2\beta)} .
+\]
+The exponent on the right is strictly greater than~$3/2$. For~$t,t+u\in[-1,1]$ use the secant between them. Its differences from the two derivatives are bounded by~$2d_t(u)/u$ and~$2d_{t+u}(u)/u$, respectively. This proves the claimed H\"older bound in the chart. The symmetry and homogeneity of~$\mu$ then give~\eqref{shape}, reducing~$\epsilon$ to fit all the estimates. The assertion on~$\sigma$ was established in Section~\ref{doubling}.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AB1} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}.
+\bibitem{AB2} S.~Armstrong and A.~Bou-Rabee, \emph{Curvature and variance in lattice first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/CurvatureVariance.pdf}{version at \texttt{95ee324}}.
+\bibitem{ABG} S.~Armstrong and A.~Bou-Rabee, \emph{Geodesics and the limit shape in planar first-passage percolation}, \href{https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf}{version at \texttt{9e730be}}.
+\bibitem{cor} \emph{Contacts without curvature in planar lattice first-passage percolation}, companion research draft.
+\bibitem{sc} \emph{A shape-dependent fluctuation bound for planar lattice first-passage percolation}, companion research draft.
+\bibitem{pow} \emph{A power bound on the flatness of the shape in planar first-passage percolation}, companion research draft.
+\bibitem{int} \emph{The fluctuation scale from a single second difference in planar first-passage percolation}, companion research draft.
+\end{thebibliography}
+\end{document}
