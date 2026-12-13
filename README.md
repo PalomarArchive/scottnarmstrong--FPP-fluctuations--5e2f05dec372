@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 04:02 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 04:04 UTC (refreshed every few minutes).*
 
 **Progress: 34 of 40 graph nodes proved (85%) · 1 landed and awaiting audit · 4 in progress · 1 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -34,27 +34,23 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (17)
+### Workers now (13)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| BOUNDJ-B | Sol medium | codex-2 | 1 min |
-| BOUNDJ-C | Sol medium | codex-2 | 1 min |
-| BOUNDJ-E | Sol medium | codex-2 | 1 min |
-| BOUNDJ-G | Sol medium | codex-2 | 0 min |
-| BOUNDJ-K | Sol medium | codex-2 | 1 min |
-| BOUNDJ-M | Sol medium | codex-2 | 1 min |
-| BOUNDJ-R | Sol medium | codex-2 | 0 min |
-| BOUNDJ-W | Sol medium | codex-2 | 1 min |
-| FRESH-a | Sol medium | codex-2 | 1 min |
-| FRESH-b | Sol medium | codex-2 | 1 min |
-| FRESH-c | Sol medium | codex-2 | 1 min |
-| USABLE-a | Sol medium | codex-2 | 1 min |
-| USABLE-b | Sol medium | codex-2 | 1 min |
-| USABLE-c | Sol medium | codex-2 | 1 min |
-| USABLE-d | Sol medium | codex-2 | 0 min |
-| USABLE-s | Sol medium | codex-2 | 1 min |
-| audit-AUD-24 | Opus | claude-3 | 0 min |
+| BOUNDJ-B | Sol medium | codex-2 | 3 min |
+| BOUNDJ-E | Sol medium | codex-2 | 3 min |
+| BOUNDJ-G | Sol medium | codex-2 | 2 min |
+| BOUNDJ-K | Sol medium | codex-2 | 3 min |
+| BOUNDJ-M | Sol medium | codex-2 | 3 min |
+| BOUNDJ-R | Sol medium | codex-2 | 2 min |
+| FRESH-a | Sol medium | codex-2 | 3 min |
+| FRESH-b | Sol medium | codex-2 | 3 min |
+| FRESH-c | Sol medium | codex-2 | 3 min |
+| USABLE-a | Sol medium | codex-2 | 3 min |
+| USABLE-b | Sol medium | codex-2 | 3 min |
+| USABLE-d | Sol medium | codex-2 | 3 min |
+| audit-AUD-24 | Opus | claude-3 | 2 min |
 
 ### Recent landings
 
