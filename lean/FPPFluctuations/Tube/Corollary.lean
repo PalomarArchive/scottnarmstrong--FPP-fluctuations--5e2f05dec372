@@ -68,7 +68,7 @@ private theorem tube_vertical_le {s t₀ y₀ y₁ L₁ T : ℝ} (hs : 0 < s) (h
 in the corollary (tube2), pinned draft lines 236–240. -/
 theorem tube2_of_trialScale_of_cells (m M : ℝ)
     (hCell : cell_estimate.{u} m M) (hRect : rectangle_estimate.{u} m M) :
-    ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ 1 → ∃ C c₀ ε₀ L₀ D : ℝ, 0 < c₀ ∧ 0 < D ∧
+    ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ 1 → ∃ C c₀ ε₀ L₀ D : ℝ, 0 < c₀ ∧ 0 < D ∧ 0 < ε₀ ∧
     ∀ (X : Setting.{u} 1) (_ : X.IsNormalized) (_ : 0 < m)
     (_ : ∀ ω x, m ≤ X.ρ ω x ∧ X.ρ ω x ≤ M) (L A : ℝ), L₀ ≤ L → TrialScale X L A → A ≤ ε₀ * L →
     ∀ s : ℝ, c₁ * L ≤ s → s ≤ L → ∀ t₀ y₀ y₁ H : ℝ, |y₁ - y₀| ≤ s → 1 ≤ H →
@@ -78,17 +78,17 @@ theorem tube2_of_trialScale_of_cells (m M : ℝ)
             D * (|y₁ - y₀| + H * trialW L A s) < |trv (γ.toFun t) - y₀|} ≤
       ENNReal.ofReal (C * Real.exp (-c₀ * H ^ 2)) := by
   intro c₁ hc₁ hc₁'
-  obtain ⟨C, c₀, ε, Lmin, hc₀, hTube⟩ := tube_of_trialScale_of_cells m M hCell hRect c₁ hc₁ hc₁'
+  obtain ⟨C, c₀, ε, Lmin, hc₀, hε, hTube⟩ := tube_of_trialScale_of_cells m M hCell hRect c₁ hc₁ hc₁'
   by_cases hm : 0 < m
   swap
-  · exact ⟨C, c₀, ε, Lmin, 1, hc₀, one_pos, fun _ _ h => (hm h).elim⟩
+  · exact ⟨C, c₀, ε, Lmin, 1, hc₀, one_pos, hε, fun _ _ h => (hm h).elim⟩
   let D := 2 + (3 * max M 0 + 1) / m
   have hD : 2 ≤ D := by
     have h : 0 ≤ (3 * max M 0 + 1) / m := by positivity
     dsimp [D]
     linarith
   refine ⟨C, c₀, min ε (c₁ / 4096 ^ 2), max Lmin (1 / c₁), D, hc₀,
-    (by norm_num : (0 : ℝ) < 2).trans_le hD, ?_⟩
+    (by norm_num : (0 : ℝ) < 2).trans_le hD, lt_min hε (by positivity), ?_⟩
   intro X hX _ hρ L A hL hT hA s hcs hsL t₀ y₀ y₁ H hy hH
   have hL₀ : 0 ≤ L := zero_le_one.trans hT.1
   have hA₁ := hA.trans (mul_le_mul_of_nonneg_right (min_le_left _ _) hL₀)

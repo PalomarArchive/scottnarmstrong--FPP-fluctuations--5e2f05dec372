@@ -252,7 +252,7 @@ theorem lintegral_exp_rectDev_of_chain (m M : ℝ)
     simpa only [Finset.range_zero, Finset.sum_empty] using connect_sum_le_series ha ha₁ 0
   have hK : 0 < K := by dsimp only [K]; positivity
   have hD : 0 < D := by dsimp only [D]; positivity
-  refine ⟨1 / D, 2, 1, 256 / c₁, by positivity, ?_⟩
+  refine ⟨1 / D, 2, 1, 256 / c₁, by positivity, one_pos, ?_⟩
   intro X hn hm hρ L A hL htrial _hsmall s hs hsL p q I J hd hI hJ hdi hdj hli hlj
   have hs₂₅₆ : 256 ≤ s := by
     have h := (div_le_iff₀ hc₁).mp hL

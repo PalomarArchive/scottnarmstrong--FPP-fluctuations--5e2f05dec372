@@ -19,7 +19,7 @@ universe u
 229–230, in the trial-scale form of CELL-3. -/
 def cell_estimate (m M : ℝ) : Prop :=
   ∀ B lam c₁ : ℝ, 0 < B → 0 < lam → 0 < c₁ → c₁ ≤ 1 →
-    ∃ C ε₀ L₀ : ℝ, ∀ (X : Setting.{u} 1) (_ : X.IsNormalized) (_ : 0 < m)
+    ∃ C ε₀ L₀ : ℝ, 0 < ε₀ ∧ ∀ (X : Setting.{u} 1) (_ : X.IsNormalized) (_ : 0 < m)
     (_ : ∀ ω x, m ≤ X.ρ ω x ∧ X.ρ ω x ≤ M) (L A : ℝ),
     L₀ ≤ L → TrialScale X L A → A ≤ ε₀ * L →
     ∀ s : ℝ, c₁ * L ≤ s → s ≤ L → ∀ t₀ y₀ y₁ ℓ₀ ℓ₁ : ℝ,
@@ -33,7 +33,7 @@ def cell_estimate (m M : ℝ) : Prop :=
 can be any fixed bound, as required for the extended chords. -/
 def rectangle_estimate (m M : ℝ) : Prop :=
   ∀ C₀ c₁ c₂ : ℝ, 0 < C₀ → 0 < c₁ → c₁ ≤ c₂ →
-    ∃ lam C ε₀ L₀ : ℝ, 0 < lam ∧
+    ∃ lam C ε₀ L₀ : ℝ, 0 < lam ∧ 0 < ε₀ ∧
     ∀ (X : Setting.{u} 1) (_ : X.IsNormalized) (_ : 0 < m)
     (_ : ∀ ω x, m ≤ X.ρ ω x ∧ X.ρ ω x ≤ M) (L A : ℝ),
     L₀ ≤ L → TrialScale X L A → A ≤ ε₀ * L →

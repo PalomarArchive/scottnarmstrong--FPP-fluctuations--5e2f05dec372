@@ -56,7 +56,7 @@ private theorem tube_error_budget {D H J : ℝ} (hD : 1 ≤ D) :
 Lemma `cells` as explicit inputs. -/
 theorem tube_of_trialScale_of_cells (m M : ℝ)
     (hCell : cell_estimate.{u} m M) (hRect : rectangle_estimate.{u} m M) :
-    ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ 1 → ∃ C c₀ ε₀ L₀ : ℝ, 0 < c₀ ∧
+    ∀ c₁ : ℝ, 0 < c₁ → c₁ ≤ 1 → ∃ C c₀ ε₀ L₀ : ℝ, 0 < c₀ ∧ 0 < ε₀ ∧
     ∀ (X : Setting.{u} 1) (_ : X.IsNormalized) (_ : 0 < m)
     (_ : ∀ ω x, m ≤ X.ρ ω x ∧ X.ρ ω x ≤ M) (L A : ℝ), L₀ ≤ L → TrialScale X L A → A ≤ ε₀ * L →
     ∀ s : ℝ, c₁ * L ≤ s → s ≤ L → ∀ t₀ y₀ y₁ H : ℝ, |y₁ - y₀| ≤ s → 1 ≤ H →
@@ -68,7 +68,7 @@ theorem tube_of_trialScale_of_cells (m M : ℝ)
   intro c₁ hc₁ hc₁'
   by_cases hm : 0 < m
   swap
-  · exact ⟨1, 1, 1, 1, one_pos, fun _ _ h => (hm h).elim⟩
+  · exact ⟨1, 1, 1, 1, one_pos, one_pos, fun _ _ h => (hm h).elim⟩
   let R := 2 + (3 * max M 0 + 1) / m
   let D := 8 * R + 8
   let δ := 1 / (100 * D)
@@ -79,8 +79,8 @@ theorem tube_of_trialScale_of_cells (m M : ℝ)
   have hD : 1 ≤ D := by dsimp [D]; linarith
   have hD₀ : 0 < D := zero_lt_one.trans_le hD
   have hδ : 0 < δ := by dsimp [δ]; positivity
-  obtain ⟨Cc, εc, Lc, hCell⟩ := hCell 1 1 c₁ one_pos one_pos hc₁ hc₁'
-  obtain ⟨lam, Cr, εr, Lr, hlam, hRect⟩ := hRect 1 c₁ D one_pos hc₁ (hc₁'.trans hD)
+  obtain ⟨Cc, εc, Lc, hεc_pos, hCell⟩ := hCell 1 1 c₁ one_pos one_pos hc₁ hc₁'
+  obtain ⟨lam, Cr, εr, Lr, hlam, hεr_pos, hRect⟩ := hRect 1 c₁ D one_pos hc₁ (hc₁'.trans hD)
   let k := min 1 (lam / D)
   let C' := max 1 (max Cc Cr)
   have hk : 0 < k := lt_min one_pos (div_pos hlam hD₀)
@@ -90,7 +90,7 @@ theorem tube_of_trialScale_of_cells (m M : ℝ)
   have hK : 0 < K := by dsimp [K]; positivity
   let C := tubeCoverConstant C' k δ K
   refine ⟨C, k * δ, min (c₁ / 4096 ^ 2) (min εc εr), max (1 / c₁) (max Lc Lr),
-    mul_pos hk hδ, ?_⟩
+    mul_pos hk hδ, lt_min (by positivity) (lt_min hεc_pos hεr_pos), ?_⟩
   intro X hX _ hρ L A hL hT hA s hcs hsL t₀ y₀ y₁ H hy hH
   have hA₁ : A ≤ c₁ / 4096 ^ 2 * L :=
     hA.trans (mul_le_mul_of_nonneg_right (min_le_left _ _) (zero_le_one.trans hT.1))

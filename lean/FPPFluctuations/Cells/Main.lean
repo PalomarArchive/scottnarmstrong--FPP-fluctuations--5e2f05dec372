@@ -303,7 +303,7 @@ theorem lintegral_exp_cellDev_of_chain (m M : ℝ)
       TrialScale X L A → ∀ (k : ℕ), 1 ≤ k → ∀ l : ℝ, (k : ℝ) * L ≤ l → l ≤ 2 * k * L →
         ∫⁻ ω, ENNReal.ofReal (Real.exp (θ * |X.TRV l ω - l| / A)) ∂X.P ≤ ENNReal.ofReal (C ^ k)) :
     ∀ B lam c₁ : ℝ, 0 < B → 0 < lam → 0 < c₁ →
-    c₁ ≤ 1 → ∃ C ε₀ L₀ : ℝ, ∀ (X : Setting.{u} 1) (_ : X.IsNormalized) (_ : 0 < m)
+    c₁ ≤ 1 → ∃ C ε₀ L₀ : ℝ, 0 < ε₀ ∧ ∀ (X : Setting.{u} 1) (_ : X.IsNormalized) (_ : 0 < m)
     (_ : ∀ ω x, m ≤ X.ρ ω x ∧ X.ρ ω x ≤ M) (L A : ℝ), L₀ ≤ L → TrialScale X L A → A ≤ ε₀ * L →
     ∀ s : ℝ, c₁ * L ≤ s → s ≤ L → ∀ t₀ y₀ y₁ ℓ₀ ℓ₁ : ℝ, ℓ₀ ≤ trialW L A s → ℓ₁ ≤ trialW L A s →
       |y₁ - y₀| ≤ B * s →
@@ -323,7 +323,7 @@ theorem lintegral_exp_cellDev_of_chain (m M : ℝ)
   let K := 4 * (G * D ^ 2 * τ ^ rhoExp) + 1
   let C' := max 2 C
   refine ⟨Real.exp (lam * K) * (6 * C'), c₁ * (τ / 8) ^ 2, max L₁ (16 / (τ * c₁)),
-    fun X hn hm hρ L A hL₀ htrial hsmall s hs hsL t₀ y₀ y₁ ℓ₀ ℓ₁ hℓ₀ hℓ₁ hy => ?_⟩
+    by positivity, fun X hn hm hρ L A hL₀ htrial hsmall s hs hsL t₀ y₀ y₁ ℓ₀ ℓ₁ hℓ₀ hℓ₁ hy => ?_⟩
   have hL : 0 < L := zero_lt_one.trans_le htrial.1
   have hA : 0 < A := (Real.rpow_pos_of_pos hL _).trans_le htrial.2.1
   have hs₀ : 0 < s := (mul_pos hc₁ hL).trans_le hs
@@ -497,7 +497,7 @@ theorem cell_estimate_of_chain (m M : ℝ)
 
 /-- Lemma `cells` (l.195–232) for cells: exponential moments at every parameter `λ`, all ratios `c₁ ≤ s/L ≤ 1`. -/
 theorem lintegral_exp_cellDev_of_trialScale (m M : ℝ) : ∀ B lam c₁ : ℝ, 0 < B → 0 < lam → 0 < c₁ →
-    c₁ ≤ 1 → ∃ C ε₀ L₀ : ℝ, ∀ (X : Setting.{u} 1) (_ : X.IsNormalized) (_ : 0 < m)
+    c₁ ≤ 1 → ∃ C ε₀ L₀ : ℝ, 0 < ε₀ ∧ ∀ (X : Setting.{u} 1) (_ : X.IsNormalized) (_ : 0 < m)
     (_ : ∀ ω x, m ≤ X.ρ ω x ∧ X.ρ ω x ≤ M) (L A : ℝ), L₀ ≤ L → TrialScale X L A → A ≤ ε₀ * L →
     ∀ s : ℝ, c₁ * L ≤ s → s ≤ L → ∀ t₀ y₀ y₁ ℓ₀ ℓ₁ : ℝ, ℓ₀ ≤ trialW L A s → ℓ₁ ≤ trialW L A s →
       |y₁ - y₀| ≤ B * s →
