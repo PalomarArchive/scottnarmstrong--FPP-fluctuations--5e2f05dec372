@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 09:54 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 09:55 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -61,7 +61,7 @@
 | L-X-FKG | Harris–FKG for monotone events of product laws on `ℝ≥0^E` (finite, then limit) | infrastructure intr l.403–406 | 400 | X-BKFKG (landed) | ✅ proved |
 | L-X-BK | BK for decreasing cheap-path events, with atoms (uniform coordinates) | infrastructure reg l.307; cor l.155; lat §7 | 600 | X-BKFKG (landed) | ✅ proved |
 | L-X-PLANAR | planar ordering of routes, `K_{3,3}` obstruction, crossing/Monge interchange | infrastructure lat l.252–264; ape l.237; pow §4 | 3,000 | P-PLANAR (landed) | ✅ proved |
-| L-X-EXPL | Dijkstra exploration with predictable labels; translated-field coupling preserving the law; relative entropy of predictable lowering | infrastructure lat l.265–287, 323–354; ape l.269, 288; intr l.273 | 4,000 | P-LIK (landed), P-EXPL (landed), P-EXPL-CHART (landed) | 🟦 landed, audit pending |
+| L-X-EXPL | Dijkstra exploration with predictable labels; translated-field coupling preserving the law; relative entropy of predictable lowering | infrastructure lat l.265–287, 323–354; ape l.269, 288; intr l.273 | 4,000 | P-LIK (landed), P-EXPL (landed), P-EXPL-CHART (landed) | ✅ proved |
 | L-X-LOC | local tests `𝒳(p,R)`, regularity above `l`, Lemma directions, Cor freeapprox, erasure | infrastructure lat l.164–222; pow §3; cor §§5–6 | 4,000 | P-LOC (landed) | ✅ proved |
 | L-X-LIM | random closed sets in the compactification: convergence in law, Skorokhod, positive association in the limit | infrastructure intr l.389–417 | 4,500 | P-LIM (landed), INT-HYPER (landed) | ✅ proved |
 | L-LAT-2 | standard estimates, strict comparison (via X-SC), curvature consequences (only for aperture), local tests, Lemma directions, Cor freeapprox | lattice.tex 120–222 | 2,500 | P-LOC (landed), P-CRUDE (landed) | ✅ proved |
@@ -95,7 +95,7 @@
 | L-POW-8 | Thm shape (A), Thm fluc (B) (= A-L7) | power.tex 743–760 | 1,000 | POW-DEDUCE (landed), POW-FLUC (landed), POW-SHAPE (planned) | ⏳ in progress |
 | L-INT-2 | coordinates; Lemma cell (connections, cell lower bounds with stretched-exponential `Z_i`, localization) | intrinsic.tex 156–262 | 3,500 | INT-CAPS (landed), INT-CELL (landed), INT-COORD (landed), INT-PAIR (landed), INT-COORD-b (landed) | ◐ conditional (finishing packet pending) |
 | L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), POW-ENDPOINT (landed), POW-MOVE (planned), POW-SAVE (running), INT-SOFT (landed), INT-NOMEET-FRAME (landed), INT-NOMEET-SCALE (landed), INT-NOMEET-DOMAIN (landed), INT-NOMEET-SEPARATION (landed), INT-NOMEET-LOSS (landed), INT-NOMEET-SAVE (landed), INT-NOMEET-FINAL (landed), INT-PIN (planned), INT-STRIP-WINDOW (planned), INT-PIN-SWITCH (planned), INT-PIN-GAIN (planned) | ⏳ in progress |
-| L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | INT-EPI (landed), INT-EPIPROPS (landed), INT-LAWS (landed), INT-LIMIT-LOGIC (landed), INT-SUPPORT (planned), INT-ZERO-IND (planned), INT-LIMIT-GEOM (planned), INT-LIMIT-ASSOC (planned), INT-LIMIT-POINT (planned), INT-LIMIT-MONGE (planned), INT-SUPPORT-JOIN (planned), INT-ZERO-SOFT (planned), INT-ZERO-OPT (planned) | ⏳ in progress |
+| L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | INT-EPI (landed), INT-EPIPROPS (landed), INT-LAWS (landed), INT-LIMIT-LOGIC (landed), INT-SUPPORT (planned), INT-ZERO-IND (planned), INT-LIMIT-GEOM (planned), INT-LIMIT-ASSOC (running), INT-LIMIT-POINT (planned), INT-LIMIT-MONGE (planned), INT-SUPPORT-JOIN (planned), INT-ZERO-SOFT (planned), INT-ZERO-OPT (planned) | ⏳ in progress |
 | L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed), INT-CHAIN (planned), INT-FIXED-ZERO (planned), INT-NEAR-DIAG (planned), INT-RETURN (planned), INT-CHAIN-DISCRETE (planned), INT-ZERO-LOCAL (planned), INT-RETURN-LOWER (planned), INT-RETURN-PIN (planned) | ⏳ in progress |
 | L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (landed), INT-MOMENTS (landed), INT-RECORD (landed), INT-WINDOW (landed), INT-LOCAL-CAPS (landed), INT-CUTS (landed), INT-LOCAL-TESTS (running), INT-VARIANCE (landed), INT-COMPARE (planned), INT-MOMENTS-b (landed) | ⏳ in progress |
 | L-INT-7 | Thm main (A), Thm regular (B), Cor power (= A-L3, A-L4a/b) | intrinsic.tex 618–640 | 1,250 | INT-MOMENTS (landed), INT-POWERSCALE (landed), INT-REGULAR (landed), INT-GROWTH (landed), INT-NEGATIVE (planned), INT-MAIN (landed), INT-MAIN-ASSEMBLY (landed), INT-POWER-ASSEMBLY (landed) | ⏳ in progress |
@@ -113,7 +113,7 @@
 | L-APE-3 | scales for a contradiction; Lemma sizes; the symmetric width under (G) | aperture.tex 296–392 | 1,750 | P-GEOM (landed), P-RECORD (landed), P-CELLS-SIZE (landed) | ✅ proved |
 | L-APE-4 | cells; Lemma connect | aperture.tex 393–426 | 1,250 | P-CELLS (landed) | ✅ proved |
 | L-APE-5 | large values of the tail parameter | aperture.tex 427–479 | 1,750 | P-SUMTAIL (landed), P-LARGE-UPPER (landed), P-LARGE (landed) | ✅ proved |
-| L-APE-6 | penalties; Lemma tight | aperture.tex 480–531 | 1,750 | P-TIGHT-LOC (landed), P-TIGHT (landed) | 🟦 landed, audit pending |
+| L-APE-6 | penalties; Lemma tight | aperture.tex 480–531 | 1,750 | P-TIGHT-LOC (landed), P-TIGHT (landed) | ✅ proved |
 | L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | P-LIM (landed), P-BAL-a (planned), P-BAL-b (planned) | ⏳ in progress |
 | L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | P-CENTRAL (planned), P-TAILS-BLOCK (landed) | ⏳ in progress |
 | L-APE-9 | Thm tails (= A-L5) | aperture.tex 653–695 | 1,250 | P-TAILS (landed) | ◐ conditional (finishing packet pending) |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 09:55 | `669300f06` | COR-CHARGE-fin |
 | 2026-12-13 09:53 | `e783b4fd5` | POW-CONTACT-fin |
 | 2026-12-13 09:52 | `72e8cee31` | COR-MAIN-fin, INT-LOCAL-CAPS |
 | 2026-12-13 09:51 | `37b4b0413` | COR-MOVE-b-fin, INT-VARIANCE, POW-ALLC-fin |
@@ -336,6 +337,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 09:55 | 168,158 | 1040 |
+| 2026-12-13 09:55 | 168,158 | 1040 |
+| 2026-12-13 09:54 | 168,127 | 1039 |
 | 2026-12-13 09:54 | 168,127 | 1039 |
 | 2026-12-13 09:53 | 168,127 | 1039 |
 | 2026-12-13 09:53 | 168,127 | 1039 |
@@ -363,6 +367,3 @@
 | 2026-12-13 09:45 | 163,557 | 1013 |
 | 2026-12-13 09:45 | 163,557 | 1013 |
 | 2026-12-13 09:44 | 163,557 | 1013 |
-| 2026-12-13 09:44 | 161,514 | 1000 |
-| 2026-12-13 09:43 | 161,514 | 1000 |
-| 2026-12-13 09:42 | 161,514 | 1000 |
