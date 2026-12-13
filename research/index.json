@@ -801,7 +801,9 @@
       "tex": "archive/20261213T211224Z/growth.tex",
       "pdf_sha256": "1ebadc03ca8f4b9588c23f7e2ca43936b6387400d09ccf44e5077360585ef1a9",
       "tex_sha256": "53ee65f15cebe82330ea6eb3182e1c9a067638a54f3d70254c8282684a313746",
-      "block_heights": [],
+      "block_heights": [
+        980035
+      ],
       "historical_digest": false
     },
     {
@@ -812,7 +814,9 @@
       "tex": "archive/20261213T211228Z/planar.tex",
       "pdf_sha256": "89ed46f1e298b00bc44d802d030ee3865c5a71d3e1604c462ef07d4ed08f099d",
       "tex_sha256": "fb1d9c136d11f6f80f856682066ae00e55769121cfc7f50b5070f757f267c0ed",
-      "block_heights": [],
+      "block_heights": [
+        980035
+      ],
       "historical_digest": false
     },
     {
@@ -823,7 +827,9 @@
       "tex": "archive/20261213T211230Z/landscape.tex",
       "pdf_sha256": "7536d8d9cf52c6f0ffe8eace9c77431daa4362ead2e77faf43309e6c2c37260a",
       "tex_sha256": "603b377f3a0378ff5ce6538f29fd9501177a3480501a250c8a72e3fd2d16e70d",
-      "block_heights": [],
+      "block_heights": [
+        980035
+      ],
       "historical_digest": false
     },
     {
@@ -1165,28 +1171,34 @@
       "folder": "archive/20261213T211224Z",
       "submitted_utc": "2026-12-13 21:12:24",
       "manifest_sha256": "50a5e6beb66fd2038d5002391a99305dae73aaf74c0cb36e8f5797e193f8cf76",
-      "last_check_utc": "2026-12-13T21:24:59+00:00",
+      "last_check_utc": "2026-12-13T22:09:51+00:00",
       "files": 3,
-      "confirmed": 0,
-      "heights": []
+      "confirmed": 3,
+      "heights": [
+        980035
+      ]
     },
     "B30": {
       "folder": "archive/20261213T211228Z",
       "submitted_utc": "2026-12-13 21:12:28",
       "manifest_sha256": "77c1886a979d0d5242154aabed358f145e1a854ecceb7cc8faa41be7b8dfeaed",
-      "last_check_utc": "2026-12-13T21:12:30+00:00",
+      "last_check_utc": "2026-12-13T22:09:56+00:00",
       "files": 3,
-      "confirmed": 0,
-      "heights": []
+      "confirmed": 3,
+      "heights": [
+        980035
+      ]
     },
     "B31": {
       "folder": "archive/20261213T211230Z",
       "submitted_utc": "2026-12-13 21:12:30",
       "manifest_sha256": "d666b1a1c0ae592a59f5625543db136be80e471a7c25ccc665edfd1894c74ed3",
-      "last_check_utc": "2026-12-13T21:12:31+00:00",
+      "last_check_utc": "2026-12-13T22:09:57+00:00",
       "files": 3,
-      "confirmed": 0,
-      "heights": []
+      "confirmed": 3,
+      "heights": [
+        980035
+      ]
     },
     "B32": {
       "folder": "archive/20261213T213238Z",
@@ -1354,6 +1366,13 @@
       "block_time_utc": "2026-12-13T20:05:32+00:00",
       "merkle_root": "9afee557a6e03198364b615381169b2d9b9e1f0d38b2119a46aea1a377efc08c",
       "header_hex": "00603d303055e8558effe710fd26d847252c778704d40a3fad48010000000000000000008cc0ef77a3a1ae469a11b2380d1f9e9b2d9b168153614b369831e0a657e5fe9a8cfa1e6b09170217d7d46063"
+    },
+    "980035": {
+      "height": 980035,
+      "block_hash": "00000000000000000001bb3c282d29aa7cce91db8200df76287514154516d24c",
+      "block_time_utc": "2026-12-13T21:24:07+00:00",
+      "merkle_root": "f990debd16966cf905be83c9514bf601b3e981ac64297ba274a45e5a79f3d16b",
+      "header_hex": "00c0a323020548e7106a8583d88749bd66ef201df4cebb7cad96010000000000000000006bd1f3795a5ea474a27b2964ac81e9b301f64b51c983be05f96c9616bdde90f9f70c1f6b091702177ddd76d6"
     }
   }
 }
