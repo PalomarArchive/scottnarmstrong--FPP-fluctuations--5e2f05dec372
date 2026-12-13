@@ -1,0 +1,409 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false,colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Conditional collisions at individual lattice sites}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Conditional collisions at individual lattice sites}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sd}{\operatorname{sd}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Sd}{\Sigma_n}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\subg}{\partial\mu}
+\newcommand{\Tmin}{\tau_*}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\arr}{\mathcal A}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\bK}{\mathcal K}
+\newcommand{\fl}{\mathcal F}
+\newcommand{\prp}{\mathcal P}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dual}{\zeta^0}
+\newcommand{\EP}{\mathsf P}
+\newcommand{\mF}{\mathfrak F}
+\newcommand{\uc}{\mathfrak u}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\ellh}{\mathcal L}
+\newcommand{\Hit}{\mathcal H}
+\newcommand{\mv}{m_{\rm v}}
+\newcommand{\cts}{\mathsf C}
+\newcommand{\dualw}{\mathcal W}
+\newcommand{\pen}{\mathcal P}
+\newcommand{\logp}{\log_+}
+\newcommand{\mx}[1]{|#1|_\infty}
+\newcommand{\fluct}{\mathcal E}
+\newcommand{\reg}{\mathcal N}
+\newcommand{\clip}{\operatorname{clip}}
+\newcommand{\pos}{\operatorname{pos}}
+\newcommand{\COST}{\mathsf D}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\epi}{\operatorname{epi}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\PPi}{\mathcal P}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\flooring}{\mathcal G}
+
+\newcommand{\ct}{\mathcal C}
+\newcommand{\rr}{\mathcal R}
+\newcommand{\vv}{\mathcal V}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Vis}{\mathcal H}
+\newcommand{\fail}{\mathsf{Fail}}
+\newcommand{\far}{\mathsf{Far}}
+\newcommand{\good}{\mathsf{Good}}
+\newcommand{\bx}{\mathsf{B}}
+\newcommand{\thresn}{n^{1/100}}
+\newcommand{\si}{S_I}
+\newcommand{\ti}{T_n}
+\newcommand{\mt}{M_I}
+\newcommand{\cutn}{n^{1/4}}
+\newcommand{\bd}{\partial}
+\newcommand{\nnorm}[1]{\left\|#1\right\|_{I}}
+\title{Conditional collisions at individual lattice sites\\in planar first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent We propose a two-sided estimate for the probability of a collision when one keeps all the weights up to a prescribed column and resamples the rest. We record the height of the \emph{first} visit to that column. The sum of the probabilities over a fixed interior fraction of the columns is comparable to the variance of the passage time. This uses the preceding shape and fluctuation drafts, including their two-sided estimates. It gives an equivalent form of the all-direction $1/3$ question using two continuations of a single environment.
+
+\section{Statements}
+
+Put independent nonnegative weights of common law~$\nu$ on the unoriented edges of the square lattice, with~$m=\inf\operatorname{supp}\nu$. Assume
+\begin{equation}\label{U}\tag{U}
+ \E e^{b_*\tau_e}<\infty\quad\text{for some }b_*>0,\qquad
+ \begin{cases}
+  \nu(\{0\})<p_c &\text{if }m=0,\\
+  \nu(\{m\})<\vec p_c &\text{if }m>0 .
+ \end{cases}
+\end{equation}
+The thresholds are for ordinary and oriented bond percolation. Write~$T$ for passage time and~$\mu$ for the time constant. Use the notation
+\begin{align*}
+ g(t)&=\mu(1,t),\qquad d_t(u)=\tfrac12(g(t+u)+g(t-u))-g(t),\\
+ s\,d_t(R(s,t)^2/s)&=R(s,t)>0,\qquad Q_s=R(s,t)\quad(s\ge1)
+\end{align*}
+at a fixed~$|t|\le1$. Let~$z_n=(n,[nt])$ with nearest integer rounding, $\ti=T(0,z_n)$, and choose a self-avoiding geodesic~$\pi$ by any fixed measurable rule depending on the weights.
+
+Let~$Y_i$ be the height of the first hit of column~$i$ on~$\pi$, and let~$\FF_i$ be generated by all edges with both endpoints in~$\{x_1\le i\}$. Define
+\begin{equation}\label{p}
+ p_i(y)=\PP(Y_i=y\mid \FF_i),\qquad
+ \si=\sum_{i\in I}\sum_{y\in\Z}\E p_i(y)^2 .
+\end{equation}
+The inner sum is the probability that the heights agree in two samples conditionally independent given~$\FF_i$. All costs here are free passage times, including in the definition of the chosen paths.
+
+\begin{thm}\label{main}
+Assume~\eqref{U}. For every~$0<\alpha<\beta<1$, put~$I=[\alpha n,\beta n]\cap\Z$. For large~$n$, uniformly in~$|t|\le1$,
+\begin{equation}\label{result}
+ c_{\alpha,\beta} Q_n^2\le\si\le S_{[1,n]\cap\Z}\le C Q_n^2 .
+\end{equation}
+In particular each sum here is comparable to~$\Var \ti$.
+\end{thm}
+
+For the upper bound~$\sd\ti\le C n^{1/3}$, Theorem~\ref{main} gives the equivalent estimate
+\begin{equation}\label{target}
+ \frac1{|I|}\sum_{i\in I}\sum_y\E p_i(y)^2\le \frac C{Q_n}.
+\end{equation}
+Indeed, by the proposed comparison~$\sd\ti\asymp Q_n$ the two statements both reduce to~$Q_n^3\le Cn$. The reverse inequalities have the same equivalence. In particular at any direction with~$d_t(u)\asymp u^2$ the mean collision probability is comparable to~$n^{-1/3}$. The theorem alone leaves~\eqref{target} open for general directions.
+
+\paragraph{Strategy.}
+The problem was motivated by the martingale estimates of~\cite{AB1,AB2}. The estimate of~\cite{ov} concerns a chain of large isotropic slabs with a fixed number of steps. For individual lattice sites one must allow the path to enter a revealed column many times. In one direction the variance is tested with indicators of large edge weights in rectangles a fixed distance ahead of the crossing. In the other direction the variance in a middle interval is bounded above by the sum of squared conditional probabilities of \emph{all} visits, by resampling one edge at a time. We show that both arguments can use the first visit, with fixed constants.
+
+The point that requires care is the cost of exceptional local geometry in a sum of squares. A union bound over the whole geodesic would introduce a growing cutoff. We erase the local exception in a fresh sample and pay for a connection through the erased box by a saving farther ahead. A sequence of disjoint strips in the future gives many chances to make this saving. Since the remote change uses only future edges, the exceptional probability can be extracted from the square of a conditional probability.
+
+\section{Inputs and a local test}\label{inputs}
+
+We use Theorem~A of~\cite{use} for strict convexity, Theorems~A and~B of~\cite{int} and Theorem~A of~\cite{reg} for the following consequences, with positive constants uniform on~$|t|\le1$.
+\begin{align}
+ c_1 Q_n\le \sd\ti &\le C Q_n,\qquad
+ \PP(\ti<ng(t)-c_1 Q_n)\ge c_1,\label{maininput}\\
+ \E|\ti-ng(t)|&\le C Q_n,\qquad Q_n\ge c_2\cutn ,\label{UI}\\
+ Q_r\le Q_s&\le\sqrt{s/r}\,Q_r\quad(1\le r\le s).
+ \label{ratio}
+\end{align}
+The first two lines apply at sufficiently large integral lengths. Also~$\mu$ is~$C^{1,1/4}$ on the unit circle. For a chord with lattice displacement~$z\ne0$, reflect and interchange axes so that its coordinates are~$(l,l t')$, where~$l=|z|_\infty$ and~$|t'|\le1$. Write
+\[
+ q(z,k)=R(l/k,t')\quad(1\le k\le l).
+\]
+We use the lower tail proved by cutting paths also at drops in the cost minus its supporting form~\cite[Proposition~3.1]{reg}. In particular
+\begin{equation}\label{low}
+ \PP(T(0,z)<\mu(z)-C_0 k q(z,k))\le C e^{-c_1 k}
+       \qquad(k=1,\ldots,l).
+\end{equation}
+We keep~$C_0$ fixed.
+
+Use the ordinary estimates of~\cite[Section~2]{cor}. In particular, increasing by one each weight at least~$v_*$ for a suitable~$v_*>m$ increases the norm by at least~$c_1$ on the unit circle. Write~$T^+,\mu^+$ for this distance and norm. From a deterministic vertex, the probability of a simple path of length at least~$l$ with cost at most~$c_2 l$ is at most~$C e^{-c_3 l}$. The exponential moment also gives an exponential upper tail for prescribed simple paths above a sufficiently large multiple of their length. Finally, for crossings of a strip of longitudinal length~$l$ at bounded slopes the strip distance, omitting vertical edges on both faces, differs from the free distance by at most~$C(\log l)^C$ except with probability smaller than any inverse power of~$l$, by~\cite[Section~3]{pow}.
+
+\subsection{Local geometry}
+
+Use~$\bx(z,r)$ for the lattice square of maximum radius~$r$ about~$z$. For dyadic~$r\ge1$ let~$\fail(z,r)$ be the failure of a local test, measurable in the edges internal to~$\bx(z,C_1 r)$, with
+\begin{equation}\label{bad}
+ \PP(\fail(z,r))\le C e^{-c_1 r^{1/2}} .
+\end{equation}
+When the test passes we require
+\begin{equation}\label{regular}
+ |T(x,x')-\mu(x'-x)|+|T^+(x,x')-\mu^+(x'-x)|\le C r^{9/10}
+ \qquad(x,x'\in\bx(z,20r)).
+\end{equation}
+For construction use the ordinary estimates in~\cite[Section~2]{cor} for both laws, testing all pairs in the displayed square with paths confined to the enlarged square. Impose also the absence of paths to its boundary from the smaller square of cost below~$C_2 r$, with~$C_2$ larger than all the norm costs divided by~$r$ plus one. The length bound allows~$C_1$ large enough for these tests by a union bound, and then the tested distances are the free ones. The fixed constants can be increased for bounded~$r$.
+
+Take a global event~$\good_n$ that the length of~$\pi$ is at most~$C_3 n$ and the tests pass at every center in~$\bx(0,3C_3 n)$ at all dyadic radii at least~$\thresn$. Its failure probability is smaller than every inverse power of~$n$, by~\eqref{bad} and the preceding estimates. The length has second moment~$O(n^2)$ by the same length and upper tail bounds.
+
+\begin{lemma}\label{dir}
+Let~$z=(i,y)$, with~$1\le i\le n$, and let~$r$ be dyadic, sufficiently large and at most~$\thresn$. On~$\good_n$ suppose~$\pi$ meets~$\bx(z,r)$ and all tests at~$z$ at dyadic sizes strictly above~$r$ pass. If~$v$ is any vertex of the path in that box, every displacement from~$v$ to another vertex at Euclidean distance at least~$r/8$, oriented in path order, has positive first component and slope differing from~$t$ by at most~$1/100$.
+\end{lemma}
+
+\begin{proof}
+We detail the propagation argument of~\cite[Section~3]{pow}. Denote by~$\zeta(e)$ the supporting vector at a unit vector~$e$. For two unit vectors,
+\[
+ |\zeta(e)-\zeta(e')|\le C\big(\mu(e)-\zeta(e')\cdot e\big)^{1/5}.
+\]
+Test the nonnegative function~$\mu-\zeta(e')\cdot(\,\cdot\,)$ at~$e$ moved a distance~$a\le1/2$ opposite its gradient. The gradient is bounded by the value at~$e$ divided by~$a$ plus~$Ca^{1/4}$. Optimization proves the bound.
+
+At distances at least~$n/3$ compare the oriented displacement with the full chord by cutting the geodesic at its two ends and using~\eqref{regular} at radius comparable to~$n$. The norm excess above the supporting form for the chord is~$O(n^{9/10})$ on each part. At smaller distances use on one side of~$v$ in path order a sequence of vertices at doubled radii up to~$n/3$ with bounded rounding. Such a side exists since an endpoint is at least~$n/2$ away. For any two of the oriented displacements from~$v$ with comparable lengths~$s\ge r/8$, the triangle excess is~$O(s^{9/10})$ by the tests at~$z$ at radii comparable to~$s$ and strictly above~$r$. On the same side, subtract the support of the longer subpath's displacement in this triangle. On opposite sides subtract the support of the sum of the two oriented displacements. A zero sum is excluded by the small triangle error. It follows that the two supporting vectors differ by~$O(s^{-1/50})$. This comparison includes the given displacement at the initial radius, on either side of~$v$. The errors along the doubled radii sum to~$O(r^{-1/50})$. The support map on the circle has a uniformly continuous inverse on its image by strict convexity. Increasing the cutoff on~$r$ proves the assertion, including the bounded rounding of the full chord.
+\end{proof}
+
+
+\section{Paying for a local change with future edges}\label{remote}
+
+For the next sections let~$I$ be any subset of the integers~$1\le i\le n-\cutn$. For an array of events~$A(z)$ indexed by~$z=(i,y)$ define
+\[
+ \nnorm A^2=\sum_{i\in I}\sum_{y\in\Z}\E\big[\PP(A(i,y)\mid\FF_i)^2\big].
+\]
+In particular a union of events costs at most the sum of these norms. Put
+\begin{equation}\label{M}
+ \Vis_R(z)=\{\pi\text{ meets }\bx(z,R)\},\qquad
+ \vv_R=\nnorm{\Vis_R}^2,\qquad
+ \mt=\sup_{R\ge1} R^{-500}\vv_R .
+\end{equation}
+The number of possible centers on a sample is bounded by~$C R^2(1+\length(\pi))$ by counting centers at each visited vertex, with~$\length$ counting edges. Hence~$\vv_R\le C n R^2$, even by bounding squares by first powers. In particular~$\mt$ is finite. We use~$O_A(n^{-A})$ for bounds valid for every fixed~$A>0$ with constants allowed to depend on~$A$.
+
+For a large dyadic~$r\le\thresn$ consider the event
+\begin{equation}\label{last}
+ \arr_r(z)=\Vis_r(z)\cap\good_n\cap\fail(z,r)
+   \cap \bigcap_{\substack{r'>r\\r'\text{ dyadic}}}\fail(z,r')^c .
+\end{equation}
+The following estimate is the main point of the proof.
+\begin{prop}\label{erase}
+For some~$c_1>0$, uniformly in the above choices,
+\begin{equation}\label{eraseout}
+ \nnorm{\arr_r}\le C e^{-c_1(\log r)^2}\mt^{1/2}+O_A(n^{-A}).
+\end{equation}
+\end{prop}
+
+\subsection{Trials on a prescribed strip in the future}
+
+For~$z=(i,y)$ and a large positive integer~$h$ consider chords from~$u$ on column~$i+h$ to~$v$ on column~$i+2h$ in the rectangle
+\[
+ D_h(z)=\{i+h\le x_1\le i+2h,\ |x_2-y|\le 5h\}.
+\]
+We need only pairs with slope of absolute value at most two. Write~$k=\lceil K\log h\rceil$ with~$K$ large and fixed. Let~$\BB_h(z)$ be the event of a path in~$D_h(z)$ for one such pair costing less than
+\begin{equation}\label{old}
+ \mu(v-u)-C_0 k q(v-u,k).
+\end{equation}
+There are~$O(h^2)$ pairs. By~\eqref{low}, take~$K$ large enough that
+\begin{equation}\label{BR}
+ \PP(\BB_h(z))\le h^{-10}
+\end{equation}
+for all sufficiently large~$h$. This event is internal to the rectangle, giving independence at lengths in a geometric sequence of ratio~$16$ for a fixed center.
+
+For each of the prescribed pairs there is a decreasing event~$L(u,v)$ on edges internal to
+\[
+ D^*_h(z)=\{i+h/2\le x_1\le i+5h/2,\ |x_2-y|\le 8h\}
+\]
+of probability at least~$h^{-C_4}$, on which a path in this larger rectangle costs at most
+\begin{equation}\label{new}
+ \mu(v-u)-(C_0+2)k q(v-u,k) .
+\end{equation}
+Indeed, divide the chord into~$J k$ equal parts for a sufficiently large fixed integer~$J$, and round the sites on the chord. In the chart used to define~$q$, each longitudinal length~$l'$ is within two of~$l/(Jk)$, with~$l=|v-u|_\infty$. The target of the corresponding displacement differs by a bounded amount from the rounded site on the original slope in that chart. By~\eqref{maininput} and prescribed bounded connections each free step costs at most its unrounded norm cost minus~$c_1 R(l',t')$ with probability at least~$c_1$ for large~$h$. By~\eqref{ratio},
+\[
+ R(l',t')\ge (2J)^{-1/2} q(v-u,k).
+\]
+The cost events can require confinement to~$D_h^*(z)$, still with probability at least~$c_1/2$, by the length bound since the step lengths are~$o(h)$ and there is a fixed multiple of~$h$ clearance. Intersect the events by positive association. The total saving reaches the amount in~\eqref{new} on taking~$J$ large enough, and~$(c_1/2)^{Jk}\ge h^{-C_4}$ after increasing~$C_4$. We use the existence of this cheap connection as~$L(u,v)$.
+
+\subsection{Searching over the lengths}
+
+Set~$r_j=r^{10^j}$ for~$j\ge0$. Use every stage up to and including the last~$j_*$ with~$r_{j_*}\le\thresn$. At stage~$j$ test the lengths
+\[
+ \mathcal L_j=\{16^a:a\in\Z,\ r_j^6\le16^a\le r_j^8\}.
+\]
+The stage succeeds if~$\BB_h(z)$ fails for at least one such~$h$. By~\eqref{BR} and independence, the probability of failure of a fixed stage is at most~$C e^{-c_2(\log r_j)^2}$. The last stage has~$r_{j_*}>n^{1/1000}$. Its failure, intersected with~$\arr_r(z)$, has array norm~$O_A(n^{-A})$ since~$\good_n$ restricts the center to a polynomial size box.
+
+For the first successful stage~$j$, the old field has a rare event~$E_j(z)$ in the square~$\bx(z,C_5 r_j)$. Use~$\fail(z,r)$ at~$j=0$ and failure of the previous stage at~$j>0$. Take~$C_5>C_1+10$ so that these events use only internal edges of the square. In particular,
+\begin{equation}\label{rare}
+ \PP(E_j(z))\le C e^{-c_3(\log r_j)^2}.
+\end{equation}
+Here the constant absorbs the factor~$10$ between successive logarithms. We will erase the edges of this square, called the core below.
+
+On~$\arr_r(z)$ choose a visit of~$\pi$ to~$\bx(z,r)$, and after it use any successful length~$h\in\mathcal L_j$. There is a first subsequent hit of column~$i+2h$ since~$2h\le 2n^{8/100}<\cutn$ for large~$n$. Take the portion from the last preceding hit of~$i+h$ to that hit of~$i+2h$. Denote its endpoints by~$u,v$. Every vertex of this portion is in~$D_h(z)$ by Lemma~\ref{dir}, applied from the visit to~$\bx(z,r)$. Its endpoint displacement has slope within~$1/10$ of~$t$ by subtracting the two displacements from that visit, since~$r/h\to0$ uniformly as the cutoff on~$r$ increases. Hence the portion costs at least~\eqref{old}.
+
+The core is left for the last time before~$u$. Indeed, any return to the core after~$u$ would give a subpath from the chosen visit to that return, through~$u$, with endpoint separation~$O(r_j)$ and cost at least~$c_4 h$. The latter bound follows from~\eqref{regular} at radius comparable to~$h$ about~$z$ for the displacement to~$u$. At that same radius the free cost between the endpoints is at most~$C r_j+C h^{9/10}$, a contradiction for large~$r$. All these larger-radius tests pass on~$\arr_r(z)$.
+
+\subsection{Resampling and conditioning}
+
+Fix~$i,y,j,h,u,v$. Let~$A(z)$ be the part of~$\arr_r(z)$ with the indicated first successful stage, successful length and chord endpoints. We may choose the first visit and first successful length in fixed orders. For the moment all choices, including the displacements of the endpoints from~$z$, are fixed before the resampling.
+
+In a new field use independent fresh values on all core edges. In~$D_h^*(z)$ use weights coupled coordinatewise below the original ones with marginal law conditioned on~$L(u,v)$. These changes have disjoint supports. For the latter coupling, sample the original and the conditioned arrays successively using common independent uniforms in a fixed order on the finite rectangle. At each step of the conditioned sampling the density relative to the original single-edge law is proportional to the conditional probability of the decreasing event, a nonincreasing function of the new weight. Quantile coupling thus gives the coordinatewise ordering, including for atomic laws. One can equivalently use the conditional law of this coupling given the old array to implement the change. It uses no information from outside that rectangle. Leave all other weights unchanged.
+
+For an old realization in~$A(z)$, replace the piece between the first and last visits of~$\pi$ to the core by a prescribed coordinate path in it. The fresh expense is at most~$C_6 r_j$ with conditional probability at least~$1/2$, by a uniform bound on the length and Markov's inequality. This includes visits at the initial endpoint. The old portion from~$u$ to~$v$ can be replaced by the connection of~\eqref{new}, with saving at least~$2k q(v-u,k)$. By~\eqref{UI} this exceeds~$2 C_6 r_j$ for large~$r$, since~$h\ge r_j^6$. Keep all remaining edges of the old path, which have not increased in cost. The resulting walk strictly improves on the old distance. Thus with conditional probability at least~$1/2$ the new geodesic must visit~$\bx(z,C_7 h)$, since any path avoiding this square has its old cost. This conclusion holds for every choice rule in the new field.
+
+Let~$\FF_i^o$ be the sigma field of the edges in~$\FF_i$ outside the set of core edges. Since~$D^*_h(z)$ lies strictly ahead of column~$i$, the preceding coupling gives
+\begin{equation}\label{factor}
+ \PP(A(z)\mid\FF_i)\le
+  2h^{C_4}\PP(E_j(z)\mid\FF_i)\,
+          \PP(\Vis_{C_7h}(z)\mid\FF_i^o).
+\end{equation}
+To verify this, take the conditional probability of the joint event consisting of the old~$A(z)$ and the new visit. This is at least half the conditional probability on the left. Retain only~$E_j(z)$ in the old field. Given~$\FF_i$, its remaining random coordinates are old core weights, independent of all the inputs for the new field. The latter has the ordinary law given~$\FF_i^o$ with the extra conditioning on~$L(u,v)$, which costs at most~$h^{C_4}$ for the probability of any event. This proves~\eqref{factor}. In particular the conditioning on a cheap connection is made for \emph{fixed} endpoints on future edges.
+
+The two factors after~$2h^{C_4}$ in~\eqref{factor} are independent, since the first depends only on the past part of the core. On squaring, use the first power for that factor and conditional Jensen for the last. We obtain, for each fixed choice of the indices and endpoint displacements,
+\begin{equation}\label{energy}
+ \sum_{i\in I,y\in\Z}\E\big[\PP(A(z)\mid\FF_i)^2\big]
+   \le C h^{2C_4} e^{-c_3(\log r_j)^2}\vv_{C_7h}.
+\end{equation}
+For each stage the number of lengths and chord labels is at most a fixed power of~$r_j$. Use~$\vv_{C_7h}\le (C_7h)^{500}\mt$ and the triangle inequality for the array norm. All polynomial factors are absorbed by decreasing the constant in~\eqref{rare}, since~$h\le r_j^8$. Summing over~$j$ and including failure of the last stage proves Proposition~\ref{erase}.
+
+
+\section{Replacing visits by first hits}
+
+\begin{lemma}\label{close}
+Uniformly over~$I\subseteq[1,n-\cutn]\cap\Z$,
+\begin{equation}\label{MI}
+ \mt\le C(1+\si).
+\end{equation}
+Moreover, for every sufficiently large fixed dyadic~$b$, for large~$n$ let
+\[
+ B_i(y)=\{Y_i=y\}\cap
+ \left(\good_n^c\ \cup\
+  \bigcup_{\substack{r\ge b\\r\text{ dyadic}}}\fail((i,y),r)\right).
+\]
+Then
+\begin{equation}\label{BI}
+ \nnorm B\le C e^{-c_1(\log b)^2}(1+\si)^{1/2}+O_A(n^{-A}) .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a large dyadic cutoff~$b_0$. For~$1\le R<\thresn/4$ take the smallest dyadic~$l\ge\max(b_0,R)$, with~$n$ large enough that~$l\le\thresn$. If~$\Vis_R(z)$ occurs, we have on~$\good_n$ either~$|Y_i-y|\le C l$ or one of the events~$\arr_r(z)$ with dyadic~$r>l$. In fact if all the larger tests pass, consider the displacement between the visit and the first hit. Its first component has absolute value at most~$R$. Thus Lemma~\ref{dir} bounds its length by~$C l$, also if it is below the cutoff in that lemma. Otherwise take the largest failed radius, necessarily below~$\thresn$ by~$\good_n$ since the center must lie in the global box.
+
+For the event~$|Y_i-y|\le C l$ the array norm is at most~$C' l\sqrt{\si}$, by summing the translates in height of the first hit event. The contribution with~$\good_n^c$ is~$O_A(n^{-A})$ in that norm, since the total count is bounded by~$C R^2(1+\length(\pi))$ and we can use Cauchy--Schwarz and the second moment of the length. Proposition~\ref{erase} now gives
+\[
+ \vv_R^{1/2}\le C' l\sqrt{\si}+C e^{-c_2(\log l)^2}\mt^{1/2}
+                      +O_A(n^{-A}).
+\]
+If~$R\ge\thresn/4$, use~$\vv_R\le C n R^2$, which gives~$R^{-250}\vv_R^{1/2}\le1$ for large~$n$. Divide the last display by~$R^{250}$ and take the supremum. Fix~$b_0$ so the coefficient of~$\mt^{1/2}$ on the right is at most~$1/2$. This proves~\eqref{MI}. On~$B_i(y)\cap\good_n$ take the largest failed radius, at least~$b$, and use Proposition~\ref{erase} and~\eqref{MI}. The global exceptions again have negligible norm, giving~\eqref{BI}.
+\end{proof}
+
+\section{The two variance inequalities}
+
+\subsection{Testing with fresh edges}
+
+We prove the upper bound in~\eqref{result} by taking~$I=[1,n-\cutn]\cap\Z$. For a large fixed dyadic~$b$ let~$E_i(y)$ consist of edges with both endpoints in
+\[
+ \{x:i<x_1<i+b,\ |x_2-y|\le 10b\}.
+\]
+Define~$N_i(y)$ to be the number of edges of~$\pi$ in~$E_i(y)$ with weight at least~$v_*$. Outside~$B_i(y)$ defined with this~$b$, whenever~$Y_i=y$ we have
+\begin{equation}\label{count}
+ N_i(y)\ge c_1 b .
+\end{equation}
+Indeed, use the subpath from the last visit to column~$i+b/4$ before the first hit of~$i+3b/4$, up to that first hit. Lemma~\ref{dir} at~$(i,y)$ with~$r=b$ puts it in the displayed box. The increase in the free cost between the endpoints is at least~$c_1 b$ by~\eqref{regular} at radius~$b$ and strict comparison. Testing the same subpath in the increased weights proves~\eqref{count}.
+
+Write~$B_e^*=\one_{\{\tau_e\ge v_*\}}-\PP(\tau_e\ge v_*)$ and let
+\[
+ V_i=\sum_{y\in\Z}p_i(y)\sum_{e\in E_i(y)}B_e^*,\qquad V=\sum_{i\in I}V_i .
+\]
+We have~$\E[V_i\mid\FF_i]=0$ and~$V_i$ is~$\FF_{i+b}$-measurable. Conditional independence gives
+\[
+ \E[V_i^2\mid\FF_i]\le
+  \sum_e\left(\sum_{y:e\in E_i(y)}p_i(y)\right)^2
+ \le C b^3\sum_y p_i(y)^2
+\]
+since each edge occurs in at most~$C b$ boxes for fixed~$i$ and each box has at most~$C b^2$ edges. The series also converge by absolute bounds since~$\sum_y p_i(y)=1$. Within each residue class modulo~$b$ the variables~$V_i$ are orthogonal. Cauchy--Schwarz over the classes gives~$\E V^2\le C b^4\si$.
+
+For an edge in~$E_i(y)$ condition on all other weights. The multiplier~$p_i(y)$ is then fixed. Half the expected product of the differences of~$\ti$ and the high-weight indicator between two independent values of the edge gives their conditional covariance. The product is nonnegative. When the edge is used by~$\pi$ at weight at least~$v_*$ and the second sample is at most~$(v_*+m)/2$, testing the same path decreases the cost by at least~$(v_*-m)/2$. Summing gives
+\[
+ \Cov(\ti,V)\ge c_2\sum_{i\in I,y\in\Z}\E[p_i(y)N_i(y)].
+\]
+Retain~$y=Y_i$ only. The first hit contributes~$\E[\one_{\{Y_i=y\}}p_i(y)]=\E p_i(y)^2$. Therefore~\eqref{count} and Cauchy--Schwarz give
+\[
+ \Cov(\ti,V)\ge c_3 b\big(\si-\sqrt{\si}\,\nnorm B\big).
+\]
+Take~$b$ sufficiently large and fixed. If~$\si\ge1$, the loss in parentheses is at most~$\si/2$ by~\eqref{BI} for large~$n$. Hence~$\si\le C b^2\Var\ti\le C' Q_n^2$. The same final bound holds for~$\si<1$. The last~$\lceil\cutn\rceil$ columns cost at most one each in~\eqref{p}. By~\eqref{UI} this proves the required upper bound for the whole sum.
+
+\subsection{Variance contributed by an interior interval}
+
+Now take~$I=[\alpha n,\beta n]\cap\Z$ as in the theorem. Let~$a=\min I-1$, $d=\max I$ and~$M_i=\E[\ti\mid\FF_i]$. We claim
+\begin{equation}\label{bulk}
+ \E(M_d-M_a)^2\ge c_{\alpha,\beta} Q_n^2 .
+\end{equation}
+Use the strip between~$a$ and~$d$ with the two rounded sites on the chord of slope~$t$ as endpoints. Given any fixed large~$H$, with probability bounded below by a positive constant depending on~$H,\alpha,\beta$, its strip cost is at most
+\begin{equation}\label{cheap}
+ (d-a)g(t)-H Q_n .
+\end{equation}
+To see this split the strip into a sufficiently large fixed number~$J$ of comparable strips and use the sites obtained by rounding on the same line. By~\eqref{maininput}, the free to strip comparison and bounded rounding, each strip of length~$l$ gives a saving at least~$c_1 Q_l$ with probability at least~$c_1$ for large~$n$. The omitted vertical edges make the strips independent. By~\eqref{ratio} the savings sum to at least~$c_{\alpha,\beta}\sqrt J\, Q_n$, giving~\eqref{cheap}.
+
+Denote the event in~\eqref{cheap} by~$G$. It is~$\FF_d$-measurable and independent of~$\FF_a$. Join the two ends of the crossing to the fixed endpoints by costs in the two remaining strips with their vertical face edges omitted. The sum of their means is at most~$(n-d+a)g(t)+C Q_n$ by~\eqref{UI}, the strip comparison and prescribed path moments on exceptions. These costs are independent of~$G$. Thus~$\E[\ti\mid G]\le ng(t)-2Q_n$ on taking~$H$ sufficiently large, whereas~$\E\ti\ge ng(t)-O(1)$ by subadditivity. Testing~$M_d-M_a$ against~$\one_G$ now proves~\eqref{bulk} by Cauchy--Schwarz.
+
+Conditionally on~$\FF_{i-1}$ the new edges of layer~$i$ are independent. These are the horizontal edges from column~$i-1$ to~$i$ and the vertical edges on~$i$. Apply variance tensorization to~$M_i$ in those edges, using independent replacements one at a time. If~$M_i^{(e)}$ uses a fresh~$\tau'_e$, then
+\[
+ (M_i^{(e)}-M_i)_+\le \tau'_e\,\PP(e\in\pi\mid\FF_i).
+\]
+Indeed use the same future in the two costs and test the old simple geodesic. By exchangeability the expected square of this positive part equals half the expected squared difference. Tensorization for the countable layer follows by applying the finite inequality to conditional expectations on increasing finite sets and using conditional Jensen and~$L^2$ convergence. It follows that
+\begin{align*}
+ \E(M_d-M_a)^2
+ &=\sum_{i\in I}\E(M_i-M_{i-1})^2\\
+ &\le \E\tau_e^2\sum_{i\in I}\ \sum_{e\text{ in layer }i}
+          \E\big[\PP(e\in\pi\mid\FF_i)^2\big]
+ \le C\vv_1.
+\end{align*}
+For the last inequality assign each edge to one of its endpoints on column~$i$, with bounded multiplicity. By~\eqref{M} and~\eqref{MI}, $\vv_1\le C(1+\si)$. Comparison with~\eqref{bulk} proves the lower bound in~\eqref{result} since~$Q_n\to\infty$ uniformly. This completes the proof of Theorem~\ref{main}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AB1} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}.
+\bibitem{AB2} S.~Armstrong and A.~Bou-Rabee, \emph{Curvature and variance in lattice first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/CurvatureVariance.pdf}{version at \texttt{95ee324}}.
+\bibitem{ov} \emph{Conditional collisions at the fluctuation scale in planar isotropic first-passage percolation}, companion research draft.
+\bibitem{cor} \emph{Contacts without curvature in planar lattice first-passage percolation}, companion research draft.
+\bibitem{pow} \emph{A power bound on the flatness of the shape in planar first-passage percolation}, companion research draft.
+\bibitem{int} \emph{The fluctuation scale from a single second difference in planar first-passage percolation}, companion research draft.
+\bibitem{reg} \emph{Curvature and conditional crossings in planar first-passage percolation}, companion research draft.
+\bibitem{use} \emph{Shape regularity for useful laws in planar first-passage percolation}, companion research draft.
+\end{thebibliography}
+\end{document}

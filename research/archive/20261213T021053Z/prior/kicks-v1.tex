@@ -1,0 +1,423 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Ordered paths in a Gaussian potential}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Ordered paths in a Gaussian potential}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\osc}{\operatorname{osc}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\EB}{\E_{\lambda}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Real}{\mathbb R}
+\newcommand{\brac}[1]{\left\langle #1\right\rangle}
+\title{A spatial increment estimate for ordered paths\\in a Gaussian potential}
+\author{\normalsize Research note \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This note considers a directed passage problem in one spatial dimension. Paths pay a quadratic kinetic cost and see independent smooth Gaussian potentials at integer times. An integration by parts expresses the spatial derivative of a height covariance in terms of two optimal paths. The paths need never meet. We estimate the contribution of close encounters by following a concave function of their separation. The resulting spatial bound gives an upper bound of order~$n^{1/3}$ for point-to-point fluctuations. The arguments use time layers and the quadratic cost. The undirected random density model of~\cite{AB} requires additional work.
+
+\section{The action}
+
+Let~$(V_i)_{i\in\Z}$ be independent copies of a centered stationary smooth Gaussian process on~$\R$ with covariance~$R(x-y)$. For~$m<n$ and fixed endpoints~$x_m=x$, $x_n=y$, set
+\begin{equation}\label{act}
+ T_{m,n}(x,y)=\min_{x_{m+1},\ldots,x_{n-1}}\sum_{i=m}^{n-1}
+ \left(\tfrac12(x_{i+1}-x_i)^2+V_i(x_i)\right)\,.
+\end{equation}
+Write~$T_n=T_{0,n}(0,0)$ and~$F_n(x)=\min_y T_{0,n}(x,y)$. The last step in the free-end problem has zero displacement. Thus the same path minimizes the action through time~$n-1$ with a potential at its last position.
+
+We assume~$R$ is even and smooth, zero for~$|r|\ge1$, with
+\begin{equation}\label{cov}
+ k(r)=-R'(r)=r\psi(r)\quad (r\ge0)\,,
+\end{equation}
+where~$\psi$ is smooth, positive and strictly decreasing on~$(0,1)$, zero on~$[1,\infty)$, with~$\psi'(0)=0$ and~$\psi''(0)<0$. We will also use a linear Gaussian perturbation on bounded intervals. Namely, for each compact interval~$J$ the process restricted to~$J$ can be written as~$V_*(z)+g z$ with~$g$ a nondegenerate centered Gaussian independent of~$V_*$. We assume such a representation exists. Our proof uses only the law of this restriction when the coordinate at that time is constrained to~$J$.
+
+\begin{thm}\label{main}
+There are~$\mu\in\R$ and~$C<\infty$ depending only on the process such that for every~$n\ge1$,
+\begin{equation}\label{goal}
+ \E\exp\left(\frac{|T_n-\mu n|}{C n^{1/3}}\right)\le 2\,.
+\end{equation}
+For all~$x,y,\lambda\in\R$,
+\begin{equation}\label{spatial}
+ \E\exp\big(\lambda(F_n(x)-F_n(y))\big)\le \exp\big(C\lambda^2 |x-y|\big)\,.
+\end{equation}
+\end{thm}
+
+\paragraph{Example.}
+Take a nonnegative smooth radial function~$f$ on~$\R^3$ supported in the ball of radius~$1/2$, positive inside and strictly decreasing in radius there, with negative radial derivative away from zero in the interior. Put~$g_0=f*f$ and
+\begin{equation*}
+ R(r)=\int_{\R^2} g_0(r,u)\,\diff u
+     =2\pi\int_{|r|}^1 t g_0(te_1)\,\diff t\qquad (|r|\le1)\,.
+\end{equation*}
+In the notation of~\eqref{cov}, $\psi(r)=2\pi g_0(re_1)$. Strict decrease of~$g_0$ up to radius one follows by writing the convolution as a mixture of intersection volumes of two balls. The volumes are nonincreasing with center separation, and strictly decreasing for radii with partial overlap, a set of positive mixing measure at each interior separation. The second derivative at zero along the first coordinate equals~$-\int|\partial_1 f|^2$. If~$f_0(t)=\int_{\R^2}f(t,u)\,\diff u$, then~$R=f_0*f_0$, so one can take~$V=f_0*\omega$ for white noise~$\omega$ on~$\R$. Projecting this white noise onto the function~$z\one_{J+[-1,1]}(z)$ supplies a nonzero independent linear term on~$J$.
+
+\paragraph{The main estimate.}
+For two starts~$a<b$ write~$P_i,Q_i$ for their free-end minimizing positions in the same environment, with~$P_0=a$, $Q_0=b$. Set
+\begin{equation*}
+ d_i=Q_i-P_i\,,\qquad W=F_n(b)-F_n(a)\,,\qquad
+ \EB Z=\frac{\E[Z\exp(\lambda W)]}{\E\exp(\lambda W)}\,.
+\end{equation*}
+We will prove
+\begin{equation}\label{occupation}
+ \sum_{i=1}^{n-1}\EB k(d_i)\le C
+\end{equation}
+uniformly in~$a,b,n,\lambda$. The kernel~$k$ vanishes for separations at least one and is proportional to the separation near zero. The sum measures time spent close while the two paths still react differently to changes in the potential.
+
+We use the skew Gaussian integration by parts of the kind used for Brownian polymer models in~\cite{RSZZ}. A new issue arises here because the smooth minimizers from distinct starts stay strictly ordered. At a change of optimizer between two possible positions, the relative force of the two paths leads to the three-point coefficient
+\begin{equation}\label{tri}
+ L(u,v)=k(u)+k(v)-k(u+v)
+ =u\big(\psi(u)-\psi(u+v)\big)+v\big(\psi(v)-\psi(u+v)\big)\ge0
+\end{equation}
+for~$u,v\ge0$. This sign bounds the cumulative change of separation. A second integration by parts will remove a factor involving the random second derivatives at the minimizing positions.
+
+\section{Minimizers and the force}
+
+On every fixed finite set of times the fields and their first few derivatives grow at most linearly, with a random multiplier having Gaussian tails. Indeed, on a unit interval bound the supremum of a derivative by its absolute value at the left endpoint plus the integral of the absolute next derivative. Gaussian moments and Minkowski's inequality give~$L^p$ norms at most~$C\sqrt p$ for~$p\ge1$. Sum the resulting tails over integer intervals with thresholds proportional to one plus the distance from zero. The same proof gives a bound by~$U(1+|z|)^{1/2}$ at every position~$z$ with such a multiplier~$U$. We use this latter bound where exponential integrability is needed. The kinetic term dominates this growth for each fixed length and bounded set of starts. Consequently minimizing lists exist, are confined in a random bounded set, and have all polynomial moments. The absolute minima have all exponential moments, since the negative part is bounded by~$C_n(1+U^{4/3})$ and a fixed competitor bounds the positive part. These bounds hold as well for a restriction of one coordinate to a compact interval containing zero, or to a grid in the interval containing zero, by choosing competitors through zero.
+
+The linear perturbation on each compact interval ensures almost sure uniqueness for prescribed starts and a fixed or a free endpoint. In fact for each interior coordinate, constrain it to~$[-M,M]$, and condition on all randomness except its linear coefficient. The minimum is a concave function of that coefficient. At differentiability every optimizer has the same value of the coordinate. Exhaust by integer~$M$ and repeat for each coordinate. This proof includes the last free position. When we fix a single intermediate position to lie in a finite grid, the same argument applies to the remaining coordinates for each candidate and the minimizing candidate is unique almost surely. We may choose all the paths measurably by compact approximation.
+
+Minimizers to ordered endpoints are ordered at intermediate times. Crossing two steps strictly increases the sum of their quadratic costs, so sorting the two lists preserves optimality and rules out strict crossings. The same applies with a free common terminal line. For an interior coordinate the Euler equation is
+\begin{equation*}
+ x_{i+1}-2x_i+x_{i-1}=V_i'(x_i)\,.
+\end{equation*}
+At a common position, exchanging tails would preserve optimality, and the Euler equation then forces agreement of both neighboring positions. Continuing backwards rules out contact at a free coordinate for distinct starts. In particular with strictly reversed endpoint ordering the exchange inequality for the two optimal values is strict. This follows either from a strict crossing step or from exchanging tails at a contact and applying the Euler equation if the exchanged lists were also optimal. This strict inequality will ensure that the two optimizers cannot both switch across the same pair of candidates. For the unrestricted free trajectories~$d_i>0$ and~$d_n=d_{n-1}$.
+
+Define
+\begin{equation}\label{force}
+ A_i=V_i'(Q_i)-V_i'(P_i)\qquad(1\le i\le n-1)\,.
+\end{equation}
+Subtracting the Euler equations and summing from~$i$ to~$n-1$ gives the identity
+\begin{equation}\label{newton}
+ d_{i-1}-d_i=\sum_{j=i}^{n-1} A_j\,.
+\end{equation}
+
+\begin{lemma}\label{spatialid}
+For~$a<b$ one has
+\begin{equation}\label{stein}
+ \partial_b\log\E\exp(\lambda W)
+ =\lambda^2\sum_{j=0}^{n-1}\EB k(d_j)\,.
+\end{equation}
+It suffices to interpret derivatives almost everywhere.
+\end{lemma}
+
+\begin{proof}
+Translation of the entire environment by~$V_j(z)\mapsto V_j(z+t)$ translates the starting point by~$t$ in each value. Differentiating the value from~$b$ gives~$\sum_{j=0}^{n-1}V_j'(Q_j)$ by uniqueness and compactness of minimizers. Only~$F_n(b)$ is differentiated on the left of~\eqref{stein}. The growth bounds above justify differentiation after averaging, or integration in~$b$ followed by Fubini.
+
+For a fixed~$j\ge1$, condition on all other layers and restrict the position at~$j$ to a finite grid. In expressions involving this grid use the grid-constrained values and paths. Gaussian integration by parts gives
+\begin{equation*}
+ \E\big[V'_j(Q_j)e^{\lambda W}\big]=\lambda \E\big[k(d_j)e^{\lambda W}\big]\,.
+\end{equation*}
+To see the formula, on a cell of potential values with optimizers at~$p,q$ the derivative of~$W$ with respect to the vector of grid values is the difference of the two coordinate vectors at~$q,p$. Its pairing with the covariances of~$V'_j(q)$ is~$R'(0)-R'(q-p)=k(q-p)$. At a switch of~$Q_j$ from~$q$ to~$q'$ the additional surface term vanishes. The covariance of~$V'_j(q')-V'_j(q)$ with~$V_j(q)-V_j(q')$ is zero by oddness of~$R'$. There is no jump at a switch only of~$P_j$. The grid covariance matrix is positive definite, since the nonzero compactly supported covariance has a continuous nonnegative spectral density positive on some interval, and distinct exponentials are linearly independent there. The integration by parts is therefore ordinary Gaussian integration on polyhedra. One may include the derivatives by linear regression on the grid values. Intersections of distinct switching hyperplanes have zero surface measure.
+
+Let the grids become dense in expanding intervals. The constrained optima converge to the unique unrestricted ones by compactness, and the integrable growth bounds apply. At~$j=0$ the two positions are fixed, and the same identity follows directly. Summing proves~\eqref{stein}.
+\end{proof}
+
+
+\section{Changes of optimizer}\label{switch}
+
+In this section fix a layer~$j\ge1$. We again restrict the coordinate there to a finite grid and condition on all the other layers. An incoming list to a given grid point and the minimizing continuation after it are independent of the potential being varied. The prefix to any grid point is selected uniquely almost surely in the other layers, simultaneously for the countable grids we use. Write~$e_z$ for the coordinate vector at a grid point~$z$. A change of selected point from~$x$ to~$x'$ as the cost at~$x$ rises occurs on a hyperplane with normal~$e_x-e_{x'}$. Use surface measure divided by the length of this normal, times the Gaussian density and the continuous weight~$e^{\lambda W}$, as the positive measure on the switching face. A switch of one optimizer between two specified points cannot occur on a whole face of simultaneous switching of the other between those points, by the strict exchange inequality for the prefixes.
+
+\begin{lemma}\label{sign}
+If~$B$ is a bounded continuous nonnegative function of~$d_0,\ldots,d_j$ nonincreasing in every argument, then
+\begin{equation}\label{forceplus}
+ \EB[B A_j]\ge0\,.
+\end{equation}
+On the finite grid, before dividing by the normalizing expectation, the integral is the sum over switching faces of
+\begin{equation}\label{face}
+ L(u,v)(B_{\rm small}-B_{\rm large})
+\end{equation}
+against the positive face measures. Here~$u$ is the distance moved by the switching optimizer, and the two possibilities for~$d_j$ are~$v$ and~$v+u$, called small and large, respectively.
+\end{lemma}
+
+\begin{proof}
+On the interior of each selection cell the covariance pairing of~$V'_j(q)-V'_j(p)$ with~$e_q-e_p$ is zero, so differentiating~$e^{\lambda W}$ gives no term. The response of the selected derivative alone to a switch is zero in the normal direction, as in Lemma~\ref{spatialid}. For a switch of the left path between~$x$ and~$x+u$, with the right path at~$x+u+v$, the covariance of the force difference with~$V_j(x)-V_j(x+u)$ is
+\begin{equation*}
+ R'(u+v)-R'(v)-R'(u)=L(u,v)\,,
+\end{equation*}
+evaluated on either side. The indicated normal points toward the smaller separation. For a switch of the right path, the same computation with the normal toward the smaller separation gives the identical factor. All preceding separations also decrease weakly toward that side, by ordering of the incoming paths. This proves~\eqref{face}. Positivity follows by~\eqref{tri}, and exhaustion of the grids proves~\eqref{forceplus}.
+\end{proof}
+
+Choose a smooth nonnegative decreasing function~$h$ on~$(0,\infty)$ with~$h'(r)=-1/r$ on~$(0,4]$ and~$h=0$ on~$[8,\infty)$. Put~$h_\eps(r)=h(r+\eps)$ for~$0<\eps<1/10$ and
+\begin{equation*}
+ \Phi_\eps(r)=\int_0^r h_\eps(t)\,\diff t\,,\qquad
+ H_\eps(d,w)=\int_0^1 h_\eps((1-t)d+tw)\,\diff t\,.
+\end{equation*}
+Thus~$\Phi_\eps$ is nonnegative, concave and uniformly bounded. Write~$H_i=H_\eps(d_i,d_{i-1})$. For~$i\le j$, Lemma~\ref{sign} gives~$\EB[H_i A_j]\ge0$. By~\eqref{newton},
+\begin{equation}\label{telescope}
+ 0\le \sum_{i=1}^{n-1}\EB[H_i A_i]
+ \le\sum_{i=1}^{n-1}\EB[H_i(d_{i-1}-d_i)]
+ =\EB[\Phi_\eps(d_0)-\Phi_\eps(d_{n-1})]\le C\,.
+\end{equation}
+Using instead~$h_\eps(d_{i-1})$ in the positivity assertion shows
+\begin{equation}\label{loss}
+ \sum_{i=1}^{n-1}\EB\big[\Phi_\eps(d_{i-1})+
+ h_\eps(d_{i-1})(d_i-d_{i-1})-\Phi_\eps(d_i)\big]\le C\,.
+\end{equation}
+Every summand is nonnegative. Letting~$\eps\downarrow0$ and using Fatou, the expression inside brackets is bounded below in the limit by~$c d_i$ for~$0<d_i\le1$ and~$d_{i-1}\notin[d_i/2,2d_i]$. Indeed integrate the curvature~$1/t$ over the intervening half or double interval. Since~$k(d)\le C d\one_{\{d<1\}}$, this gives
+\begin{equation}\label{incomparable}
+ \sum_i\EB\big[k(d_i)\one_{\{d_{i-1}\notin[d_i/2,2d_i]\}}\big]\le C\,.
+\end{equation}
+It remains to estimate close pairs whose separation changes relatively little.
+
+\section{Response to a linear perturbation}\label{response}
+
+Define
+\begin{equation}\label{edef}
+ e(r)=k'(0)-k'(r)=R''(r)-R''(0)\,.
+\end{equation}
+It satisfies~$e(r)\asymp\min(r^2,1)$ for~$r>0$, since~$k'(r)=\psi(r)+r\psi'(r)$ and~$\psi''(0)<0$. Also~$|e'(r)|\le C\min(r,1)$.
+
+\begin{lemma}\label{susceptibility}
+Put~$B_i=\{0<d_i<1,\ d_i/2\le d_{i-1}\le2d_i\}$. Then
+\begin{equation}\label{inverse}
+ \sum_i\EB\left[
+ k(d_i)\one_{B_i}
+ \left(\frac{1}{2+V_i''(P_i)}+\frac{1}{2+V_i''(Q_i)}\right)
+ \right]\le C\,.
+\end{equation}
+The denominators are positive almost surely.
+\end{lemma}
+
+\begin{proof}
+Fix~$i$ and restrict just the~$i$th position to~$[-M,M]$. Use the linear decomposition~$V_i(z)=V_*(z)+gz$ there. We first work conditionally on all randomness except~$g$, whose density is denoted by~$p$. For either starting point the selected~$i$th coordinate is nonincreasing in~$g$. At almost every~$g$ it is uniquely selected and differentiable as a function of~$g$. The preceding coordinate is nonincreasing as well by prefix ordering. We can choose monotone versions, since the incoming optimizers to any two distinct ordered positions are ordered. For almost every realization of the conditioned variables, uniqueness of the entire constrained list holds for almost every~$g$ by Fubini, using the coordinate argument of Section~2 for the other positions as well.
+
+Consider a differentiability point with selected position~$z$ in the interior, and denote its absolute slope by~$\sigma$. Holding all neighbors fixed, the second derivative of the action at~$z$ is at most~$2+V_i''(z)$, and is nonnegative. In the last free layer there is just one kinetic term. The minimum~$m(g)$ has derivative equal to the selected coordinate almost everywhere. Consequently
+\begin{equation*}
+ m(g+t)=m(g)+zt-\tfrac12\sigma t^2+o(t^2)
+\end{equation*}
+by integrating the monotone coordinate near this differentiability point. Test the perturbed action at the old optimizer with~$z$ changed to~$z-ct$, for any~$c>0$. Stationarity in this coordinate gives
+\begin{equation*}
+ \sigma\ge2c-c^2(2+V_i''(z))\,.
+\end{equation*}
+Finiteness excludes a zero denominator, and optimizing in~$c$ gives~$\sigma\ge1/(2+V_i''(z))$.
+
+We justify the passage from switches on finite grids to the response just computed. Take nested grids in~$[-M,M]$ containing zero and of mesh tending to zero. On each grid the integral in~\eqref{face} for~$H_i$ can be written, after expectation in the conditioned variables, as the expectation of the sum
+\begin{equation}\label{density}
+ \sum_{\text{switches }g_*}
+ p(g_*)e^{\lambda W(g_*)}
+ \frac{L(u,v)}{u}\big(H_{\rm small}-H_{\rm large}\big)\,.
+\end{equation}
+Indeed, for a face with difference of the two costs equal to zero, that difference has slope of absolute value~$u$ in~$g$. Integrating the hyperplane measure of Section~\ref{switch} in this direction gives~$p(g_*)/u$. This also follows by replacing the delta mass of the difference by~$\one_{\{|{\rm difference}|<t\}}/(2t)$ and sending~$t$ to zero. There are finitely many faces and the remaining tied boundaries have zero surface measure. The factor involving~$W$ is continuous across the face. The grid law is nondegenerate, so for almost every conditioning the line of variation does not hit an intersection of distinct face hyperplanes.
+
+At a switch from larger to smaller separation write the corresponding prior separations as~$w'\ge w$. Positivity and monotonicity show that the contribution in~\eqref{density} is at least the jump size~$u$ times
+\begin{equation}\label{ratio}
+ p(g_*)e^{\lambda W(g_*)}
+ \frac{L(u,v)}{u}\,
+ \frac{H_\eps(v,w)-H_\eps(v+u,w)}{u}\,.
+\end{equation}
+For a switch in the other direction the labels small and large still refer to the separations, and this bound is unchanged. At a point~$g$ of unique constrained optimizers, every converging sequence of nearby grid optima converges to the same lists. This holds for the whole lists by coercivity and compactness, including both choices at a tie. Hence as the grid is refined and~$g_*\to g$, the coefficient~\eqref{ratio} tends to
+\begin{equation}\label{coeff}
+ p(g)e^{\lambda W(g)} e(d_i)\big(-\partial_1 H_\eps(d_i,d_{i-1})\big)\,.
+\end{equation}
+
+For precision, view~\eqref{density} as a positive measure in~$g$. The jump sizes~$u$ for a fixed path form the variation measure of its grid coordinate. These variation measures converge on bounded intervals with continuity endpoints to the variation measure of the limiting monotone coordinate, by convergence at uniqueness points and monotonicity. The density of the absolutely continuous part of the limit is~$\sigma$. To obtain the lower bound for~\eqref{density}, restrict to any bounded open interval. Along a subsequence giving a finite lower limit of its masses, extract a further subsequence converging vaguely there. At each uniqueness point the coefficient~\eqref{ratio} is bounded below on some neighborhood, for all sufficiently fine grids, by~\eqref{coeff} at that point minus any prescribed positive error. Test with nonnegative continuous functions supported in the neighborhood. The limiting measure therefore dominates this constant times the sum of the two coordinate variation measures there, when the constant is positive. Taking densities at almost every point and then shrinking the error bounds its density below by~\eqref{coeff} times the sum of the two absolute slopes. The same integral lower bound is automatic if the lower limit is infinite. Exhaust the real line. This argument uses only the absolutely continuous parts and discards any positive singular contributions.
+
+Fatou's lemma in the conditioned variables and convergence of the grid expectation of~$H_i A_i e^{\lambda W}$ now bound the integral of~\eqref{coeff} times the slopes by the latter expectation for the compact constraint. Restrict on the lower side to interior selected positions, and use the inverse curvature bound. Let~$M\to\infty$ through integers. The constrained optima eventually agree with the unrestricted ones, and the left side involving the force converges by the growth bounds. On the nonnegative side use Fatou again. Finally, on~$B_i$,
+\begin{equation*}
+ e(d_i)\big(-\partial_1 H_\eps(d_i,d_{i-1})\big)
+ \ge \frac{c d_i^2}{2d_i+\eps}\,.
+\end{equation*}
+Let~$\eps\downarrow0$, divide by~$\E e^{\lambda W}$ and sum using~\eqref{telescope}. This proves~\eqref{inverse}.
+\end{proof}
+
+
+\section{Removing the random curvature}
+
+An estimate of the largest second derivative over the whole region explored by the paths would introduce a logarithmic loss. We need the curvature only at positions where the paths are close and their previous separation is comparable. There the same switching faces that occur in~\eqref{telescope} control the curvature.
+
+Choose smooth functions~$\chi,\rho$ taking values in~$[0,1]$, with~$\chi=1$ on~$[1/2,2]$, $\chi=0$ outside~$[1/3,3]$, $\rho=0$ up to one and~$\rho=1$ from two onward. For~$d>0$, $w\ge0$, let
+\begin{equation*}
+ f_\eps(d,w)=k(d)\chi(w/d)\rho(d/\eps)\,,\qquad f_\eps(0,w)=0\,.
+\end{equation*}
+The functions have uniformly bounded Lipschitz constants since~$k(d)\le C d$.
+
+\begin{lemma}\label{algebra}
+Let~$u>0$, $v\ge0$, $c_1=u+v$ and~$0\le w\le w'$. Abbreviate~$f_v=f_\eps(v,w)$, $f_c=f_\eps(c_1,w')$ and~$\Delta H=H_\eps(v,w)-H_\eps(c_1,w')$. Then
+\begin{equation}\label{compare}
+ \left|e(u)(f_v+f_c)+(e(c_1)-e(v))(f_v-f_c)\right|
+ \le C L(u,v)\Delta H\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Assume some cutoff is active, so~$v<1$. If~$0<u\le v/2$, then~$L(u,v)\ge c u v^2$ by the first term of~\eqref{tri}, since~$u\le v/2$ and~$\psi(v/2)-\psi(v)\ge c v^2$. The left side is at most
+\begin{equation*}
+ C u^2 v+C u v\min\{v,u+w'-w\}
+\end{equation*}
+by the bounds after~\eqref{edef} and Lipschitz continuity. We claim~$\Delta H\ge c\min(1,(u+w'-w)/v)$. Activity gives~$\eps\le 3v/2$ and~$w\le 9v/2$. Integrate the difference defining~$\Delta H$ over~$1/8\le t\le1/4$. The smaller argument of~$h$ there is at most~$2v+\eps$ and the increase is at least~$(u+w'-w)/8$. Use the first~$\min(v,(u+w'-w)/8)$ of this increase, where the argument stays below four. The derivative rule for~$h$ gives the claim, proving~\eqref{compare} in this case.
+
+If~$u\ge v/2$, we have~$\Delta H\ge c$ whenever a cutoff is active. If~$f_v>0$, then~$w\le3v$ and~$\eps\le v$. In the same range of~$t$ use an increase of~$v/4$ at arguments of size at most~$3v$. If~$f_c>0$, then~$w'\le3c_1$, $\eps\le c_1$ and~$u\ge c_1/3$. The full increase of the first coordinate in the integral gives the assertion.
+
+For~$0<v\le1/2$ and~$u\ge v/2$, the second term of~\eqref{tri} yields~$L(u,v)\ge c v\min(u^2,1)$. This follows from the quadratic decrease of~$\psi$ near zero and strict decrease away from zero, using~$v\le2u$. The coefficient of~$f_v$ on the left of~\eqref{compare} is~$O(\min(u^2,1))$. The coefficient of~$f_c$ is~$e(u)+e(v)-e(c_1)$, of size at most~$C v\min(u,1)$. Use~$f_v\le C v$ and~$f_c\le C\min(u,1)$. When~$v=0$ both sides vanish. Finally, for~$1/2\le v<1$ and~$u\ge v/2$, if~$c_1\ge1$ then~$f_c=0$ and~$L(u,v)\ge k(v)$. If~$c_1<1$, both~$u,v$ are at least~$1/4$ and~$L$ is bounded below by a positive constant on this compact range. These estimates prove~\eqref{compare}.
+\end{proof}
+
+\begin{lemma}\label{curvature}
+Uniformly in~$n,a,b,\lambda$,
+\begin{equation}\label{hessian}
+ \left|\sum_i\EB\left[
+ k(d_i)\chi(d_{i-1}/d_i)\big(V_i''(P_i)+V_i''(Q_i)\big)
+ \right]\right|\le C\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use first~$f_\eps(d_i,d_{i-1})$ in place of~$k(d_i)\chi(d_{i-1}/d_i)$. On a finite grid in layer~$i$, integrate by parts with the sum of the two second derivatives. Differentiating~$e^{\lambda W}$ costs zero, since
+\begin{equation*}
+ \operatorname{Cov}\big(V''(p)+V''(q),\,V(q)-V(p)\big)=0
+\end{equation*}
+at any fixed~$p,q$. For a left switch between~$x$ and~$x+u$ with right position~$x+u+v$, the normal covariance after switching toward the smaller separation is
+\begin{equation*}
+ R''(u)-R''(0)+R''(u+v)-R''(v)=e(u)+e(u+v)-e(v)\,.
+\end{equation*}
+Before switching, the first two terms change sign. Thus the signed surface coefficient is exactly the expression inside the absolute value in~\eqref{compare}. A right switch gives the same formula by reflection, with the normal again toward smaller separation. The preceding separations satisfy~$w\le w'$ by prefix ordering. Lemmas~\ref{algebra} and~\ref{sign} bound the absolute expectation for this layer by~$C\EB[H_i A_i]$. Pass to the unrestricted positions by the same convergence as in Lemma~\ref{sign}. Sum over layers and apply~\eqref{telescope}. The growth bounds permit~$\eps\downarrow0$ at fixed~$n$.
+\end{proof}
+
+\begin{proof}[Proof of the spatial assertion of Theorem~\ref{main}]
+Let~$I=\sum_{i=1}^{n-1}\EB k(d_i)$ and~$b_i=2+V_i''(P_i)$. Both~$b_i$ and its analogue for~$Q_i$ are positive almost surely. By~\eqref{hessian},
+\begin{equation*}
+ \sum_i\EB\big[k(d_i)\one_{B_i} b_i\big]\le C+4I\,.
+\end{equation*}
+By Cauchy--Schwarz and~\eqref{inverse}, the contribution to~$I$ from~$B_i$ is at most~$C(1+I)^{1/2}$. The rest is bounded by~\eqref{incomparable}. This proves~\eqref{occupation}. Add the bounded term~$k(d_0)$ and integrate~\eqref{stein} from~$a$ to~$b$. Replacing~$\lambda$ by its negative when needed proves~\eqref{spatial}.
+\end{proof}
+
+
+\section{Passage to point costs}\label{points}
+
+We prove~\eqref{goal} by adapting the scale induction of~\cite{AB}. The quadratic action permits arbitrary slopes. In particular
+\begin{equation}\label{shear}
+ S_{m,n}(x,y)=T_{m,n}(x,y)-\frac{(y-x)^2}{2(n-m)}
+\end{equation}
+is stationary as a function of its two coordinates under separate translations. Translate each layer by the linear interpolation of the two translations. The joint law of the potentials is unchanged and the kinetic cross term telescopes, giving the assertion. Costs compose exactly by minimization at each cut, with independence of successive intervals.
+
+\paragraph{Choice of scale.}
+The mean~$\E T_n$ is subadditive and bounded below by~$-Cn$. For the lower bound partition space into unit cells indexed by integers. A step between cells~$j,k$ costs at least~$c(j-k)^2-C-Z_i(j)$, where~$Z_i(j)=\sup_{[j,j+1]}|V_i|$ has an exponential moment. Exponentiate the negative sum on each prescribed sequence of cells. Independence across times and summation over the successive differences yield~$\E e^{-T_n}\le C^n$. Thus~$\mu=\lim_n \E T_n/n$ is finite and~$\E T_n\ge\mu n$. Also
+\begin{equation}\label{start}
+ \ps{T_n-\mu n}=o(n)\,.
+\end{equation}
+In fact Efron--Stein applied to whole layers gives~$\Var T_n\le C n$. On resampling, the positive cost increase is bounded by the sum of absolute old and new potentials at the original position. The new one has bounded second moment. For the old ones, the sum of squared values on the optimizer is at most~$C n$ in expectation. To see this, for small fixed~$\delta$ the union bound just used, with~$\delta Z_i(j)^2$ replacing~$Z_i(j)$ and any small fixed coefficient on~$(j-k)^2$, gives
+\begin{equation*}
+ \E\sup_{j_0=0,j_1,\ldots,j_n}
+ \sum_{i=0}^{n-1}\big(\delta Z_i(j_i)^2-c_1(j_{i+1}-j_i)^2\big)\le C n\,.
+\end{equation*}
+Absorb the displacement sum using the lower bound on the action along the optimizer, $Z\le(\delta/2)Z^2+C_\delta$, and~$\E T_n\le0$, taking~$c_1$ sufficiently small. Hence~$T_n/n\to\mu$ in probability. The exponential lower tail above and the straight competitor for the upper tail yield uniform integrability of~$\exp(A|T_n/n-\mu|)$ as~$n\to\infty$ at every fixed~$A$, proving~\eqref{start}.
+
+Subtract~$\mu(n-m)$ from the action on each interval, retaining the notation~$T_{m,n}$, $S_{m,n}$, $T_n$ and~$F_n$ for these centered costs. If~\eqref{goal} fails, take~$A\to\infty$ and a first integer~$N$ such that
+\begin{equation}\label{first}
+ Q_s=A s^{1/3}\,,\quad W_s=\sqrt{sQ_s}\,,\qquad
+ \ps{T_s}\le Q_s\quad(1\le s<N)\,,\qquad \ps{T_N}>Q_N\,.
+\end{equation}
+Then~$N\to\infty$ and~$Q_N/N\to0$.
+
+\begin{lemma}\label{box}
+For every~$s\le N$ and intervals~$I,J$ of length at most~$W_s$,
+\begin{equation}\label{boxbound}
+ \ps{\sup_{I\times J}|S_{0,s}|}\le C Q_s\,.
+\end{equation}
+For~$s=N$ this can be strengthened, for each fixed~$B>0$, to
+\begin{equation}\label{expbox}
+ \E\exp\big(B\sup_{I\times J}|S_{0,s}|/Q_s\big)\le C_B\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Short connections.}
+For a length~$t\le N$ from zero to any endpoint~$y$ with~$|y|\le D W_t$, use dyadic subdivision of the endpoint interval. At generation~$j$ assign to each center~$y_j$ the position~$y_j$ at time~$t-\lceil t2^{-j}\rceil$. Stop when the remaining length first becomes one, then take the final step. The root is zero. A step from generation~$j$ to~$j+1$ has duration between fixed positive multiples of~$t2^{-j}$ and displacement at most~$C D W_t 2^{-j}$. Its deterministic kinetic cost is at most~$C D^2 Q_t 2^{-j}$. Its random error has norm at most~$C Q_t 2^{-j/3}$ by~\eqref{first} and~\eqref{shear}, since each duration is less than~$N$ for~$t\ge2$. The maximum over all steps at that generation costs another factor~$C(j+1)$. The final unit step has the same kinetic bound up to constants, and its potential is estimated by the finite maximum at the preceding centers. For the reversed construction the endpoint potential on this unit step ranges over~$|y|\le D W_t$. Its absolute maximum has~$\psi_1$ norm at most~$C\sqrt{\log(2+D W_t)}$ by the unit-interval Gaussian bounds. These arguments include~$t=1$ by just using a single step. In particular for fixed~$D$ the maximum positive connection cost, in either direction, has norm~$C_D Q_t$. More precisely the deterministic part of the upper bound is at most~$C D^2Q_t+C$, and the random part has norm~$C(Q_t+\sqrt{\log(2+D W_t)})$ with~$C$ independent of~$D$.
+
+\emph{Boxes.}
+By~\eqref{shear} take both intervals centered at zero. For~$8\le s\le N/2$ use short connections of length~$t=\lfloor s/4\rfloor$ at both ends. Extending to the points at zero spatial coordinate at times~$-t$ and~$s+t$ gives a lower bound using~$T_{-t,s+t}(0,0)$ minus the connections. Shortening to times~$t,s-t$ gives an upper bound using~$T_{t,s-t}(0,0)$ plus the connections. The kinetic subtraction in~\eqref{shear} costs at most~$C Q_s$. This proves~\eqref{boxbound} on these lengths. For~$1\le s<8$, use the same extension with~$t=1$ for the lower bound, and the straight paths with their potentials bounded over the two cells and their convex hull for the upper bound.
+
+\emph{Sharper tails.}
+For~$N/2\le l\le 2N$ divide the interval into~$m$ almost equal integer lengths~$a_i$ differing by at most one, with~$m$ sufficiently large and fixed. Use cells of width~$w=W_{\lfloor l/m\rfloor}$ and put~$q=Q_{\lfloor l/m\rfloor}$. For cell indices~$j,k$ a step costs at least
+\begin{equation*}
+ c q |j-k|^2-C q-Z_i(j,k)\,,\qquad \ps{Z_i(j,k)}\le C q\,,
+\end{equation*}
+by~\eqref{boxbound} at the shorter lengths. Exponentiating the negative sum divided by~$C_1 q$ and summing over the cell sequences from zero gives~$\E\exp(-T_l/(C_1 q))\le C_2^m$ by independence and the summability of~$\exp(-c|j-k|^2)$. The upper tail follows by using the fixed row at zero. The constants are independent of fixed~$m$, while~$q/Q_l\le m^{-1/3}$. Thus point errors at these lengths admit any fixed exponential parameter on scale~$Q_l$. This completes the earlier extension and shortening argument at~$s>N/2$, using~\eqref{first} as well at shorter central lengths.
+
+At~$s=N$, use~$t=\lfloor\tau N\rfloor$ in the same argument. The short connections have~$D\le C\tau^{-2/3}$ and the random part of their bound has norm~$C\tau^{1/3}Q_N+o(Q_N)$ for every fixed~$\tau>0$. Choose~$\tau$ small in terms of~$B$, use the improved point estimates on both central lengths and apply Hölder's inequality. This gives~\eqref{expbox}.
+\end{proof}
+
+
+\begin{lemma}\label{confine}
+For the free path from zero at length~$N$, with~$Q=Q_N$, $W_*=W_N$,
+\begin{equation*}
+ \ps{F_N(0)}\le C Q\,,\qquad
+ \PP\left(\max_{0\le i\le N}|P_i|>H W_*\right)\le C e^{-cH^2}\quad(H\ge1)\,.
+\end{equation*}
+Here~$P$ denotes the minimizing path from zero.
+\end{lemma}
+
+\begin{proof}
+Cover the terminal line by cells of width~$W_*$ indexed by integers~$j$. The cost to each is bounded below by~$c Q j^2-C Q-Z_j$ with~$\ps{Z_j}\le C Q$, by~\eqref{boxbound}. The zero endpoint and summation of the tails give the first assertion and the Gaussian bound for~$|P_N|/W_*$.
+
+Bisect each interval of integer length at least two at its integer midpoint, rounding down. An optimal path between any two endpoints of an interval of length~$s$ lies, at the midpoint, within~$M W_s$ of linear interpolation outside probability~$C e^{-cM^2}$, simultaneously for endpoints in any given two cells of width~$W_s$. Indeed the kinetic loss at displacement~$z$ is at least~$2z^2/s$. Cover the possible midpoint positions by cells of width~$W_s$ centered relative to the interpolation of the cell centers. The two shorter time lengths are at least~$s/3$, so their errors use boundedly many cells each. Apply~\eqref{boxbound} to those costs and to the direct cost and sum over the midpoint cells outside the stated range.
+
+At generation~$j$ test all endpoint cells in~$[-C_0 H W_*,C_0 H W_*]$ with~$M=H(j+1)$. There are at most~$C 2^j(1+C_0 H 2^{2j/3})^2$ tests there, including the number of intervals. The sum of their exceptional probabilities is at most~$C_{C_0} e^{-cH^2}$. Starting with~$|P_N|\le H W_*$, the cumulative displacement from endpoint interpolation is at most~$C H W_*\sum_{j\ge0}(j+1)2^{-2j/3}$. Thus choosing~$C_0$ large keeps the recursively constructed positions in the tested region. Increasing constants gives the stated result.
+\end{proof}
+
+\begin{proof}[Proof of the point assertion of Theorem~\ref{main}]
+Compare~$F_N(0)$ and~$F_N(4H W_*)$ for fixed~$H$ large. Restrict each free path to a spatial strip of half-width~$H W_*$ about its own start. These costs are independent for large~$N$ by the compact support of~$R$. They agree with the originals on the respective confinement events. Clipping both the original and restricted normalized costs at~$\pm H$ gives independent approximations to the original normalized costs with~$L^2$ errors tending to zero as~$H$ grows, by Lemma~\ref{confine}. Thus the covariance divided by~$Q^2$ tends to zero in this order of limits. By~\eqref{spatial} the second moment of their free difference is at most~$C H W_*$. Since~$W_*/Q^2=A^{-3/2}$, we get
+\begin{equation}\label{flatcon}
+ F_N(0)=b_N+o_{\PP}(Q)\,,\qquad b_N=\E F_N(0)\,.
+\end{equation}
+This holds uniformly over starts in~$[-W_*,W_*]$. For example, on the successive dyadic meshes of this interval the maximum increment to a parent point has~$L^2$ norm at most~$C\sqrt{(j+1)2^{-j}W_*}$ at generation~$j$, by~\eqref{spatial}. Sum over generations and use continuity. The resulting~$O(\sqrt{W_*})$ is~$o(Q)$.
+
+\paragraph{Terminal tilt.}
+For each~$v\in\R$ the variable
+\begin{equation*}
+ \min_y\left(T_{0,N}(0,y)-v y+\tfrac12 N v^2\right)
+\end{equation*}
+has the law of~$F_N(0)$ by~\eqref{shear}. If~$|P_N|\ge h W_*$ for fixed~$h>0$, one of the two choices~$v=\pm h W_*/N$ gives a value at most~$F_N(0)-h^2 Q/2$. By~\eqref{flatcon} this event has probability tending to zero. Consequently~$P_N=o_{\PP}(W_*)$.
+
+Retain the optimal prefix up to~$N-t$ with~$t=\lfloor\tau N\rfloor$ for small fixed~$\tau>0$. On~$|P_{N-t}|\le H W_*$ and~$|P_N|\le h W_*$, changing the last endpoint to zero costs at most~$C_H hQ/\tau$ in kinetic difference for~$h\le1$. The random errors of both terminal connections are bounded by the maximum over polynomially many pairs of cells in~$H$ and~$1/\tau$, with norm~$C_H \tau^{1/3}\log(2/\tau)Q$ by~\eqref{boxbound}. Choose~$H$ large, then~$\tau$ small, then~$h$ small. Thus~$T_N=b_N+o_{\PP}(Q)$. By~\eqref{expbox}, uniform integrability and~$\E T_N\ge0$ give~$b_N\ge-o(Q)$.
+
+\paragraph{Mean.}
+If~$b_N\ge4\eps Q$ along a subsequence for some~$\eps>0$, let~$Y(j,k)$ be the infimum of~$T_{0,N}$ between the cells of width~$W_*$ centered at~$jW_*,kW_*$. It dominates the infimum of the free cost over the starting cell, so uniformly in~$j,k$,
+\begin{equation*}
+ \PP(Y(j,k)<3\eps Q)\longrightarrow0\,.
+\end{equation*}
+For fixed~$p\ge1$ put~$B_d(p)=\E\exp(p(2\eps Q-Y(0,d))/Q)$. By~\eqref{expbox} and the kinetic term,~$B_d(p)\le C_{p,\eps}\exp(-c p d^2)$. The contribution from~$Y(0,d)<3\eps Q$ tends to zero for fixed~$d,p$, using the bound at~$2p$. On the complementary event compare with~$p=1$. Dominated summation gives
+\begin{equation*}
+ \limsup_N\sum_d B_d(p)\le e^{-(p-1)\eps}\limsup_N\sum_d B_d(1)\,.
+\end{equation*}
+Fix~$p$ and then~$N$ large enough to have~$\sum_d B_d(p)<1$. For any~$m$ independent successive intervals of length~$N$, sum over all cell sequences from zero. Exact composition yields
+\begin{equation*}
+ \E\exp\big(p(2m\eps Q-T_{mN})/Q\big)\le\left(\sum_d B_d(p)\right)^m\le1\,.
+\end{equation*}
+Jensen's inequality gives~$\E T_{mN}\ge 2m\eps Q$, contradicting the definition of~$\mu$ after centering. Therefore~$b_N=o(Q)$ and~$T_N/Q\to0$ in probability. Equation~\eqref{expbox} now implies~$\E\exp(|T_N|/Q)\to1$, contradicting~\eqref{first}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}, also \href{https://arxiv.org/abs/2610.42124}{arXiv:2610.42124}.
+\bibitem{RSZZ} F.~Rassoul-Agha, X.~Shen, R.~Zhang and G.~Zheng, \emph{Coalescence and fluctuations of O'Connell--Yor polymers via the free-energy correlation profile}, \href{https://arxiv.org/abs/2609.02064}{arXiv:2609.02064}.
+\end{thebibliography}
+\end{document}
+

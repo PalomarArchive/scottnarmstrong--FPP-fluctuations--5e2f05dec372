@@ -1,0 +1,410 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Matching lower bound for a planar scalar metric}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Lower bound for a planar scalar metric}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sd}{\operatorname{sd}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Sd}{\Sigma_n}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dX}{\mathfrak X}
+\newcommand{\act}{\mathcal G}
+\title{A matching fluctuation lower bound\\for a planar scalar metric}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This draft continues the two-source argument of~\cite{up} for the scalar metric of Armstrong and Bou-Rabee~\cite{AB}. We propose a variance lower bound of order~$n^{2/3}$ if there is a strictly favorable crossing on even one fixed scale. The proof moves one source away from the other. The gap between their translated regions supplies independent noise in which a favorable crossing can improve the old minimum. Because a single noise square can affect the metric on both sides of the interface, the proof needs a crossing with a large expected saving. We obtain it by choosing from many possible scales.
+
+\section{Setting and result}
+
+Let~$\omega$ be Gaussian white noise or a homogeneous Poisson process in~$\R^2$. The scalar density~$\varrho(\omega,x)$ is jointly Borel, determined at~$x$ by the noise in its closed unit ball, equivariant under translations and rotations and bounded above and below by positive constants. Write~$T$ for the distance obtained by minimizing the integral of the density against arclength, using the infimum over rectifiable curves. Rescale costs so that~$\lim_{s\to\infty}s^{-1}\E T(0,se_1)=1$. Denote the lower and upper density bounds after rescaling by~$m,M$ and put~$T_s=T(0,se_1)$. Assume the following condition of~\cite{up}.
+\begin{description}
+\item[(S)] For some~$s_0,b_0,\kappa_0>0$, with positive probability the cost from~$0$ to~$s_0e_1$ in~$[0,s_0]\times[-b_0,b_0]$, with the density set to~$M$ in its boundary layer of width one, is strictly less than~$(1-\kappa_0)s_0$.
+\end{description}
+
+\begin{thm}\label{both}
+Under \textup{(S)}, for some~$c_1,C>0$ and all sufficiently large real~$n$,
+\begin{equation}\label{goal}
+ c_1 n^{2/3}\le \Var T_n\le C n^{2/3}.
+\end{equation}
+\end{thm}
+The upper bound is Theorem~A of~\cite{up}. If \textup{(S)} fails, Corollary~9.1 of that draft instead gives a bound by every strictly positive power for the error in exponential norm. The distinction is necessary at least for constant densities.
+
+\subsection{Estimates from the upper bound}
+
+We recall the notation and main inputs. For~$s\ge1$ put
+\begin{align}
+ q(s)&=\ps{T_s-s},\qquad \ps{X}=\inf\{b>0:\E e^{|X|/b}\le2\},\nonumber\\
+ R(t)&=t^\rho\max\big(1,\max_{1\le s\le t}q(s)s^{-\rho}\big),
+ \qquad w(t)=\sqrt{tR(t)},\qquad \rho=1/100 .\label{scale}
+\end{align}
+Call a length~$s$ a record if~$q(s)=R(s)$. By~\cite[Sections~3, 4 and 8]{up}, with~$\beta=7/10$,
+\begin{align}
+ (t/s)^\rho&\le R(t)/R(s)\le C(t/s)^\beta\qquad(1\le s\le t),\label{growth}\\
+ c_1 s^{1/20}&\le q(s)\le C s^{1/3}\qquad(s\text{ large}).\label{qbd}
+\end{align}
+For every sufficiently large~$L$ there are records in at least~$c_1\log L$ dyadic intervals contained in~$[L^{100},L^{4000}]$. At each sufficiently large record~$s$, with probability at least~$p_1>0$, one can cross from zero to~$se_1$ inside the rectangle of length~$s$ and half-width~$B_1 w(s)$ centered about the chord at cost at most~$s-g R(s)$, where~$g>0$ is fixed, even with the upper density in the unit boundary layer~\cite[Corollary~4.4]{up}. This event uses only the noise of the rectangle.
+
+Use the strip~$\Sigma_n=[0,n]\times\R$ with density set to~$M$ at distance at most one from either face, and write~$d$ for its intrinsic distance and~$V$ for distance to the terminal face. Let~$F(a)=V((0,a))$. We use geodesics for the \emph{distance}, with lengths defined by partition sums. As explained in~\cite[Section~1]{up}, the deterministic metric bounds give compactness, existence and measurable choices. The scalar integral itself need not attain the infimum. The metric lengths of subpaths on open sets of agreement of densities are identical by locality and the deterministic bounds. In particular every minimizing subpath has Euclidean length at most~$M/m$ times the distance between its endpoints in the Euclidean metric. We use completed sigma fields throughout.
+
+For~$a<b$ and~$c\in\R$ set
+\begin{align}
+ A(x)&=d((0,a),x),\qquad B(x)=c+d((0,b),x),\nonumber\\
+ D(x)&=\min(A(x),B(x)),\qquad U=\min(F(a),F(b)+c).\label{arrival}
+\end{align}
+A point has strict type~$A$ if~$A(x)<B(x)$, with the opposite definition for~$B$. An incoming minimizing path to such a point from its preferred source stays entirely of that strict type. A contact at~$p\in\Z^2\cap\Sigma_n$ with allowance~$h\ge1$ means the event
+\begin{equation}\label{contact}
+ E_p(h,c)=\left\{D(p)+V(p)\le U+h,\ 
+       \text{both strict types occur within distance~$h$ of~$p$}\right\},
+\end{equation}
+where the last distance is Euclidean. We use the polynomial estimate of~\cite[Proposition~7.1]{up},
+\begin{equation}\label{J}
+ J(h)=\int_\R\sum_p\PP(E_p(h,c))\,\diff c\le C h^C .
+\end{equation}
+
+\begin{lemma}\label{erase}
+Suppose for each fixed~$p,c$ an event~$\mathcal E_{p,c}$, possibly using auxiliary randomness, has conditional probability at most~$\varepsilon$ given the original noise outside~$B(p,d_0)$. For~$1\le h\le d_0$, the contribution to~\eqref{J} with this extra condition, over~$p$ farther than~$C_* d_0$ from both sources, is at most~$C\varepsilon d_0^C$. If the event does not depend on~$c$, the distance condition on~$p$ can be omitted. Here~$C_*$ is a fixed sufficiently large constant.
+\end{lemma}
+
+\begin{proof}
+Given the exterior, suppose a filling gives~$E_p(h,c)$. Under \emph{every} other filling, all point and line costs change by at most~$C d_0$ by connecting the first and last visits to the enlarged ball with a straight segment. Both strict witnesses can be followed backwards on their minimizing prefixes to arrival time~$D(p)-(4M+4)d_0$, using their old arrival times. If~$C_*$ is large this time occurs on both prefixes by the distance from the sources. These two positions are within~$C d_0$ of~$p$ by the lower metric bound. Their types remain strict because every first visit to the enlarged ball in either field has arrival time at least~$D(p)-M(d_0+2)$, working with~$d_0$ large or increasing the constants. This proves~$E_p(C d_0,c)$ for the fresh field. The argument works even at the faces by convexity of the strip. Take the conditional probability of~$\mathcal E_{p,c}$ and then use~\eqref{J}. For centers near a source and events independent of~$c$, count~$O(d_0^2)$ labels and use the necessary condition~$|F(a)-F(b)-c|\le(1+2M)h$ from~\cite[(2.5)]{up}.
+\end{proof}
+
+\subsection{A coarse directional estimate}
+
+Use the following regularity at a label~$p$. For all dyadic radii~$r\ge l$ require the free costs in a ball of radius~$C_0 r$ about~$p$ to differ from Euclidean lengths by at most~$r^{0.9}$. The fixed~$C_0$ may be large. Each individual failure has probability at most~$C e^{-c_1 r^\sigma}$ and uses only noise in a fixed multiple of this ball by~\cite[Lemma~4.2]{up} and the density bounds. For~$n\ge c_1' r$ with fixed~$c_1'>0$, the same argument as there gives errors~$C r^{0.96}$ for all strip costs on the smaller ball of radius~$r$ on these events. This follows by moving endpoints inward a distance at most~$2r^{0.95}$ and dividing the chord into pieces of length~$c_2 r^{0.95}$. Enlarging dyadic radii permits estimates on fixed multiples of~$r$.
+
+\begin{lemma}\label{rough}
+At~$p$ regular in this sense above~$l$, suppose a route within a fixed tolerance of the optimal cost from its source to the terminal line contains a point~$z$ within a fixed bounded distance of~$p$. For any earlier point~$x$ of the route at distance~$r\ge l$ from~$z$, the angle between~$z-x$ and~$e_1$ is at most~$C r^{-\kappa}$ for some fixed~$\kappa>0$, which can be taken to be~$1/100$. The same holds with~$x-z$ for a later point.
+\end{lemma}
+
+\begin{proof}
+All relevant curves have length at most~$C(n+1)$ by the deterministic metric bounds and the horizontal competitor. If~$r\ge l$ occurs, then~$n\ge c_1 l$ for~$l$ large. Use the strip estimates at a fixed multiple of~$n$ to compare the total route with the horizontal endpoint and to bound the cost below after cutting at~$x$ and~$z$. The Euclidean length excess over horizontal projection of each resulting chord is at most~$C n^{0.96}$. Thus the assertion holds with exponent~$0.02$ for~$r\ge n/3$. At smaller radii at least one side of the route from~$z$ reaches distance~$n/2$. For a point at radius~$r$ on this side compare with a point farther along that side at radius~$2r$, or with its endpoint if the radius to the endpoint is between~$r$ and~$2r$. One can always take the doubled radius for~$r<n/4$, and use the endpoint for~$n/4\le r<n/3$. Each such triangle has excess~$C r^{0.96}$ by the strip estimates and optimality up to fixed tolerance. The angle between the two displacements from~$z$ is~$O(r^{-0.02})$ by the cosine law. Sum along doublings. For a point on the shorter side compare with a point at the same radius on the longer side, using the triangle through~$z$. This proves the assertion.
+\end{proof}
+
+\section{The cost of separating the sources}
+
+For a large fixed integer~$R_*$, move~$a$ to~$a-R_*$, keeping the other source and the starting times. Write~$\widetilde U$ for the corresponding minimum in a coupled new field. Use the exploration of~\cite[Proposition~2.1]{up} with the sign and size of the translation changed. For clarity we recall the construction.
+
+Partition the noise into half-open unit squares with integer corners. For each square use its closed two-neighborhood intersected with the strip. Reveal the squares with nonempty neighborhoods in order of first arrival of either source to that neighborhood, labeling a square by the first source reaching it. The choice of the next square and its label can be made from the preceding observations alone. Indeed one can temporarily set the density to~$M$ on the union of the unread neighborhoods. Outside the union the density is determined, and first arrival to this closed union is unchanged. For almost every~$c$ almost surely each square label has a point of its strict type in the neighborhood. This follows by excluding the countably many starting time differences giving a tie in the minimum over a neighborhood in the old field.
+
+Send the noise of~$A$ squares to their translates by~$-R_* e_2$, that of~$B$ squares to themselves. If the destination is already used, discard the square. Fill the unused destinations independently. Equivalently assign an independent auxiliary square~$\sigma_J$ to the potential destination~$J-R_*e_2$ for every old square~$J$, using that auxiliary noise if the destination is unused. The new field has the original law, by predictability of the exploration. This holds also for white noise by using its independent restrictions to unit squares as in~\cite{up}. The laws outside the relevant squares can be filled independently.
+
+We use another field, on the \emph{old} coordinates. Denote by~$\omega^A$ the noise obtained by keeping all~$A$ squares and replacing each~$B$ square~$J$ by~$\sigma_J$. This field has the original law too. More particularly, on any fixed finite set of squares it has the original product law conditional on the old noise outside that set. To see this, condition on the exterior and skip over its squares in the exploration, reading the interior in the resulting predictable order. At each step the decision whether to use the original square or its independent substitute in~$\omega^A$ is made before either is observed. One can generate the selected one by reading an independent array in this predictable order and use a separate independent array for the unselected one. This proves the claim without conditioning on the full array of labels. On squares outside the exploration use independent substitutes in~$\omega^A$.
+
+\begin{lemma}\label{loss}
+There is a nonnegative function~$L(c)$ of the old field satisfying
+\begin{equation}\label{integral}
+ \int_\R \E L(c)\,\diff c\le C_b
+\end{equation}
+uniformly in~$R_*$ sufficiently large, $n$ and the sources, with the following property. A route from one source to the terminal line with total time at most~$U+b_*$, of that strict type throughout, which is the concatenation of at most two minimizing pieces, can be transferred at expense at most~$L(c)$. Here~$b_*$ is any fixed positive constant. The same charge bounds the expense on disjoint portions of this route. For~$A$ we translate by~$-R_* e_2$, and for~$B$ we use the unchanged route.
+\end{lemma}
+
+\begin{proof}
+At any point on the path it suffices to copy the squares meeting the closed ball of radius~$3/2$ as intended. Then the old and transferred densities agree in a neighborhood in corresponding coordinates by locality, and metric lengths agree locally. On the other portions the cost is bounded above by~$M$ times Euclidean length. Formally one can use the two length measures on the arclength parameter, both dominated by~$M$ times Lebesgue measure and agreeing on the open set of local agreement. Each piece spends bounded arclength in a closed unit cell by the bounds on subpath lengths.
+
+Let~$p$ be the coordinatewise floor of a path point where a required copy failed. If the square itself had the opposite label, we have~$E_p(C_b,c)$ by proximity and near-optimality, and the total expected charge integrated over~$c$ is bounded by~\eqref{J}. Otherwise a square of the opposite label a vertical distance~$R_*$ away has already occupied the destination. For a path of type~$A$, there is then a strict~$B$ point within bounded distance of the path point translated down by~$R_*$. Its incoming strict prefix misses the whole route. The vertical ray down from this~$B$ point must meet the route. Indeed extend the two sources to the left and the terminal point to the right of the strip, and truncate the ray below all paths. If no intersection occurred, two disjoint curves in a rectangle would join alternating boundary points. One can use polygonal approximations preserving compact disjointness. For a path of type~$B$ use the upward ray from the~$A$ point. The route therefore has a second point of longitudinal coordinate differing by~$O(1)$ and vertical coordinate differing by at least~$R_*-O(1)$ from the original point.
+
+By Lemma~\ref{rough}, $p$ fails regularity above~$\sqrt{R_*}$, and it is a contact at allowance~$C_b R_*$. For each failed dyadic radius~$r\ge\sqrt{R_*}$ apply Lemma~\ref{erase} with erasure radius~$C_b'(r+R_*)$, including centers near the sources since the failure is independent of~$c$. The cost is at most~$C(r+R_*)^C e^{-c_1 r^\sigma}$. This is summable uniformly in~$R_*$. Charging a constant per indicated label for each kind of failure proves~\eqref{integral}.
+\end{proof}
+
+
+\section{Choosing a scale with accurate local costs}\label{tests}
+
+We prepare a local estimate in the two fields~$\omega$ and~$\omega^A$. In this section coordinates are relative to a fixed label~$p$, writing~$\xi=x_1-p_1$ and~$\eta=x_2-p_2$. The random variables for a single field are defined with its \emph{free} metric. Write~$r_j=2^j$ for~$j\ge0$. Fix small positive constants
+\begin{equation*}
+ \tau=\varepsilon=\rho/10 .
+\end{equation*}
+For~$c_0>0$ sufficiently small depending on~$m,M$ define
+\begin{equation}\label{Z}
+ Z_j=\sup_{\substack{r_j\le |x-p|\le2r_j\\ |x-y|\le c_0 r_j}}
+ \frac{\big|T(x,y)-|x-y|\big|}
+ {R(r_j)\big(1+(|\eta(x)|+|\eta(y)|)/w(r_j)\big)^\tau}.
+\end{equation}
+
+\begin{lemma}\label{ann}
+The norms~$\ps{Z_j}$ are bounded uniformly. Each~$Z_j$ for all large~$j$ uses only noise in the annulus of radii~$r_j/2$ and~$4r_j$ about~$p$.
+\end{lemma}
+
+\begin{proof}
+The locality assertion follows from~$m,M$ by taking~$c_0$ small. The bounded initial indices have deterministic bounds. To prove the norm estimate take~$r=r_j$ and first consider chords of length between~$u$ and~$2u$, with dyadic~$1\le u\le r$. Bound the two absolute transverse positions by~$J w(r)$, where~$J\ge1$ is dyadic. Cover the relevant region by rectangles of transverse width~$c_2 w(u)$ and longitudinal length
+\begin{equation*}
+ c_2 u\,w(u)/(J w(r)).
+\end{equation*}
+For~$u$ sufficiently large and~$c_2$ small these are short compared with~$u$. For any two of them containing such a chord, both are within transverse distance~$C w(u)$ of the line of their center chord. Indeed the sine of the angle to the horizontal is bounded by~$C J w(r)/u$. The number of pairs is at most a fixed power of~$2J r/u$, by~\eqref{growth}. The rotated rectangle estimate of~\cite[Lemma~3.1]{up} with reference length~$u$ gives an exponential norm~$C R(u)$ for the supremum of the absolute error for each pair. The bound also follows from the deterministic metric bounds at bounded~$u$. Taking the maximum over the pairs costs a factor~$C\log(2J r/u)$.
+
+Group positions by the smallest dyadic~$J$ covering them. After division in~\eqref{Z}, we may sum these estimates since
+\begin{equation*}
+ \sum_{u\le r}\sum_{J\ge1}(u/r)^\rho J^{-\tau}\log(2Jr/u)\le C
+\end{equation*}
+on the dyadic sets. Chords shorter than one satisfy a constant bound directly. This proves the lemma.
+\end{proof}
+
+Take a large number~$L$ and let~$D_*$ be the first dyadic number at least~$L^{1000000}$. Take a fixed positive integer~$k$, to be chosen large independently of~$L$. Use records~$s$ in the range from~$L^{100}$ to~$L^{4000}$, one in each of the dyadic intervals from~\eqref{qbd} and the assertion following it. Set
+\begin{equation}\label{units}
+ l=ks,\qquad H=kR(s),\qquad w=k w(s)=\sqrt{lH},\qquad i=\lfloor\log_2 l\rfloor .
+\end{equation}
+Keep only one such record per~$i$, giving an index set~$\cI$ with
+\begin{equation*}
+ c_1\log L\le|\cI|\le C\log L .
+\end{equation*}
+Indeed multiplication by the same~$k$ allows at most a bounded number of selected records from distinct original intervals to give the same index. The constants in the count are independent of~$k$.
+
+For an index~$i$ require
+\begin{equation}\label{test}
+ Z_j\le B\,2^{\varepsilon |j-i|}\qquad
+ (0\le j\le \log_2 D_*+C_0').
+\end{equation}
+Here~$C_0'$ is a fixed sufficiently large integer so the estimates below can use fixed enlargements of balls up to radius~$D_*$. We take~$B\ge1$ large.
+
+\begin{lemma}\label{failure}
+For any~$A_0<\infty$ one can take~$B$ large enough, independently of~$k$, so that for a single field the probability that at least one third of the indices fail~\eqref{test} is at most~$L^{-A_0}$ for sufficiently large~$L$. In particular, at centers~$p$ farther than~$D_*^2$ from the sources, the integrated contribution in~\eqref{J} at any fixed allowance~$h$ of having no index passing~\eqref{test} in both~$\omega$ and~$\omega^A$ is~$o_L(1)$ for a fixed sufficiently large~$B$.
+\end{lemma}
+
+\begin{proof}
+For each~$j$ count the indices that fail by reason of~$Z_j$, writing~$N_j$ for the count. By Lemma~\ref{ann},
+\begin{equation*}
+ \PP(N_j\ge u)\le C\exp(-c_1 B\,2^{\varepsilon (u-2)/2})\qquad(u\ge1).
+\end{equation*}
+Indeed among~$u$ distinct integers one has distance at least~$(u-2)/2$ from~$j$. Thus~$\E e^{c_2 B N_j}\le 1+C e^{-c_3 B}$ for some fixed~$c_2,c_3>0$. The finitely many initial indices in Lemma~\ref{ann} can be made harmless by increasing~$B$. Within each residue class modulo a fixed integer the remaining counts are independent. If at least one third of the indices fail, then~$\sum_j N_j\ge c_1\log L$. There are at most~$C\log L$ values of~$j$, with fixed constants. Exponentiate within the residue classes to obtain the first assertion.
+
+All tests use only the noise of a fixed multiple of~$B(p,D_*)$. For~$\omega^A$ their joint law conditional on the old noise outside a slightly larger ball is the ordinary law, by the conditional observation about~$\omega^A$ and the use of entire noise squares. Thus failure of at least one third in either field has conditional probability at most~$2L^{-A_0}$. Apply Lemma~\ref{erase} with erasure radius~$C D_*$ and~$A_0$ large enough to beat its polynomial cost. This proves the second assertion.
+\end{proof}
+
+\subsection{Consequences at a passing index}
+
+In the following bounds a subscript on~$C$ indicates parameters on which the constant is allowed to depend in addition to the model. We keep the dependence on~$k$ separate from~$B$.
+
+\begin{lemma}\label{chords}
+If~\eqref{test} holds in a field, for dyadic~$r=r_j\le D_*$ put~$b_j=B\,2^{\varepsilon|j-i|}$. In~$B(p,C_0 r)$ for fixed~$C_0$ we have
+\begin{equation}\label{chord}
+ |T(x,y)-|x-y||\le C b_j^2 R(r)
+ \big(1+(|\eta(x)|+|\eta(y)|)/w(r)\big)^\tau .
+\end{equation}
+Here~$C_0'$ in~\eqref{test} can be fixed in advance depending only on the fixed enlargement and the metric bounds.
+\end{lemma}
+
+\begin{proof}
+Follow either the straight chord or a distance-minimizing path, which stays in a ball of radius~$C r$. Cut into pieces with starting radius between~$r_d$ and~$2r_d$ and Euclidean displacement~$c_0 r_d$, stopping also at the endpoint or at the unit ball. Treat the portion from first to last visit to the unit ball as one piece with bounded error. There are~$O(1)$ pieces per radius, since the total Euclidean length between first and last visits to the ball of radius~$3r_d$ is at most~$C r_d$. For either path let~$Y$ be the largest absolute transverse coordinate attained. The sum of errors allowed by the tests on its pieces is at most
+\begin{equation}\label{sumerr}
+ C b_j R(r)(1+Y/w(r))^\tau.
+\end{equation}
+Indeed, for~$d\le j$, we use~$b_d\le b_j 2^{\varepsilon(j-d)}$, $R(r_d)\le2^{-\rho(j-d)}R(r)$ and~$w(r)/w(r_d)\le C 2^{(1+\beta)(j-d)/2}$. The resulting series converges by our choice of~$\tau,\varepsilon$, and only a bounded number of larger radii occur.
+
+On the segment use the sum of distances on the pieces for an upper bound, with~$Y\le Y_0=\max(|\eta(x)|,|\eta(y)|)$. On the minimizing path include the point of maximum transverse distance as an additional cut, or start the subdivision anew on each side of that point. The sum of Euclidean lengths is at least~$|x-y|+c_1 (Y-Y_0)^2/r$ by the Euclidean excess through this point. For example its distance to the segment is at least~$Y-Y_0$, and the two distances through it sum to at most~$C r$. The upper comparison and~\eqref{sumerr} give
+\begin{equation*}
+ ((Y-Y_0)/w(r))^2\le C b_j(1+Y/w(r))^\tau .
+\end{equation*}
+Thus~$Y/w(r)\le C(1+Y_0/w(r)+b_j)$ since~$\tau<1$. Substituting into~\eqref{sumerr} proves~\eqref{chord}.
+\end{proof}
+
+\begin{lemma}\label{align}
+Suppose~$p$ is farther than~$D_*^2$ from both faces, is regular for Lemma~\ref{rough} above~$D_*/2$, and~\eqref{test} holds at~$i$ in the old field. Consider a route as in Lemma~\ref{rough} through~$z$ within bounded distance of~$p$. For all points~$x$ on it with~$-5l\le\xi(x)\le-l$,
+\begin{equation}\label{aligned}
+ |\eta(x)|\le C_B w(l).
+\end{equation}
+The constant can be taken independently of~$k$.
+\end{lemma}
+
+\begin{proof}
+Free and strip costs in all the balls used in this argument agree by the metric bounds and the distance from the faces. For~$r\in[l/2,D_*]$ set~$j=\lfloor\log_2 r\rfloor$ and~$\alpha_j=w(r_j)/r_j$. Use the unit vector~$v(x)$ pointing from~$z$ towards~$x$ for later points of the route, and from~$x$ to~$z$ for earlier points, where~$|x-z|=r$. Let~$M_1$ be the maximum, or supremum, of
+\begin{equation}\label{anglequot}
+ \frac{|v(x)-e_1|}{D_*^{-\kappa}+ 2^{2\varepsilon |j-i|}\alpha_j}
+\end{equation}
+over both sides at these radii. For~$r\ge D_*/2$ in this range the quotient is bounded by Lemma~\ref{rough}.
+
+For~$r<D_*/2$ use on the same side of~$z$ a point~$y$ farther along that side at radius~$2r$. Such a point exists since both endpoints are farther than~$D_*$. The Euclidean triangle through~$x$ has excess bounded by the errors in~\eqref{chord} on the three connections and a constant tolerance. By the cosine law and~\eqref{anglequot},
+\begin{align}\label{stepangle}
+ |v(x)-v(y)|\le C B 2^{\varepsilon |j-i|}\alpha_j
+ \big[1+M_1(D_*^{-\kappa}/\alpha_j+2^{2\varepsilon |j-i|})\big]^{\tau/2} .
+\end{align}
+Indeed~$|\eta(x)|/w(r_j)$ and~$|\eta(y)|/w(r_j)$ are bounded by a constant times the bracket, since adjacent values of~$\alpha_j$ are comparable. The bounded initial displacement from~$p$ and the tolerance are absorbed in the constant.
+
+Sum~\eqref{stepangle} along successive doublings up to~$D_*/2$. For~$d\ge j$ we have~$\alpha_d/\alpha_j\le C2^{-(1-\beta)(d-j)/2}$ by~\eqref{growth}. More explicitly, apart from~$C B (1+M_1)^{\tau/2}$ the terms to sum are bounded by
+\begin{equation*}
+ 2^{(1+\tau)\varepsilon |d-i|}\alpha_d
+ + 2^{\varepsilon |d-i|}\alpha_d^{1-\tau/2}D_*^{-\kappa\tau/2}.
+\end{equation*}
+Each series is bounded by a constant times the term at~$j$ by geometric decay. The sum is at most a constant times the denominator of~\eqref{anglequot}, by the weighted arithmetic-geometric mean inequality. Thus~$M_1\le C+C B(1+M_1)^{\tau/2}$, so~$M_1\le C_B$.
+
+Uniformly for~$r\ge l/2$ up to~$D_*$ the resulting angle is small for large~$L$, since~$w(l)/l\to0$ and the decay exponent~$(1-\beta)/2$ exceeds~$2\varepsilon$. Beyond~$D_*$ use Lemma~\ref{rough}. Hence a point of the indicated longitudinal range is at distance between~$l/2$ and~$C l$ from~$z$. For these radii~$D_*^{-\kappa}\le w(l)/l$, by the choice of~$D_*$ and~$l\le k L^{4000}$. Inserting this in~\eqref{anglequot} gives~\eqref{aligned}.
+\end{proof}
+
+
+\section{The gain from fresh noise}
+
+Suppose~$P,Q$ are the chosen minimizing distance paths for~$F(a),F(b)$ and~$\Delta=F(a)-F(b)$. Fix a large constant~$b_0'$ and use starting time differences
+\begin{equation}\label{time}
+ \Delta+b_0'<c<\Delta+b_0'+1 .
+\end{equation}
+Use the tolerance~$b_*=b_0'+1$ in Lemma~\ref{loss}. Suppose~$Q$ starts in strict type~$B$ and enters strict type~$A$. Along~$Q$ the function~$A-B$ is nonincreasing, since~$B$ increases by distance length. For fixed old field, the path~$Q$ is chosen independently of~$c$, so except for countably many~$c$ there is no nontrivial interval of equality, by monotonicity. There is a switch point~$z$ with strict~$B$ before and strict~$A$ after it. Take a point~$z'$ of strict type~$A$ immediately after, at distance length at most one from~$z$. A minimizing~$A$ prefix to~$z'$ followed by~$Q$ from there onwards gives a strict~$A$ route~$P_*$ of total time at most~$U+b_*$. Put~$p=\lfloor z\rfloor$ coordinatewise. We have~$E_p(h_0,c)$ for fixed~$h_0$ depending only on the tolerance and density bounds. Indeed use the strict points on either side of~$z$ and the cost of~$Q$ through~$z$.
+
+Assume that~$p$ is farther than~$D_*^2$ from the faces, regular above~$D_*/2$ as in Lemma~\ref{rough}, and passes~\eqref{test} in both fields at an index~$i$. We show how to improve the transferred route with the aid of a resampling at that index. We take~$R_*\ge D_*^2$.
+
+\begin{prop}\label{saver}
+There are a small fixed~$\lambda>0$ and a sufficiently large fixed~$k$ such that the following holds for all large~$L$. On the assumptions just given, a specified finite set of unused destination squares can be filled afresh, with conditional probability at least~$p_1^k$ of giving
+\begin{equation}\label{gain}
+ \widetilde U\le U+L(c)-gH/2 .
+\end{equation}
+The set is determined by~$p$ and~$i$. The values of~$\widetilde U$ in~\eqref{gain} refer to the field after this fresh filling.
+\end{prop}
+
+\begin{proof}
+We first record that the error in~\eqref{chord} in either field for~$|x-p|,|y-p|\le C l$ and~$|\eta(x)|,|\eta(y)|\le C w$ is at most~$\delta_k H$, where~$\delta_k\to0$ as~$k\to\infty$ after~$B$. In fact~$w/w(l)=\sqrt{H/R(l)}$ and~$R(l)/H\le C k^{\beta-1}$ by~\eqref{growth}. The error divided by~$H$ is thus at most~$C B^2 k^{-(1-\beta)(1-\tau/2)}$. By Lemma~\ref{align} the two routes~$Q,P_*$ satisfy
+\begin{equation}\label{lowpos}
+ |\eta|\le \delta_k w\qquad(-5l\le\xi\le-l),
+\end{equation}
+after increasing~$\delta_k$ by another quantity tending to zero. This applies to~$P_*$ using~$z'$ in the lemma. These estimates are uniform for all large~$L$ at each fixed~$k$.
+
+\paragraph{The exposed rectangle.}
+Use coordinates relative to~$p$ and put
+\begin{equation}\label{exposed}
+ \cR=\{-3l\le\xi\le-2l,\quad \lambda w/2\le\eta\le3\lambda w/2\}.
+\end{equation}
+Take~$k$ sufficiently large after~$\lambda$ that~$\delta_k<\lambda/10$. Every point~$x$ of the ten-neighborhood of~$\cR$ has strict type~$B$. Indeed at its longitudinal coordinate there is a point~$q$ of~$Q$ before the switch. By~\eqref{lowpos}, the cost of the vertical connection is~$O(w)=o(l)$ as~$L\to\infty$. But~$D(q)\le D(z)-m l$ for large~$L$. Thus~$D(x)\le D(z)-m l/2$. Any minimizing arrival at~$x$ from the first source cannot meet the strict~$B$ part of~$Q$. It also cannot meet the part after the switch, since all along that part~$D\ge D(z)-b_*$ by near-optimality. The upward vertical ray from~$x$ misses~$Q$ by~\eqref{lowpos}. This contradicts the alternating boundary endpoints argument of Lemma~\ref{loss}, with the sources reversed. This proves strict type~$B$.
+
+For any fixed sufficiently large~$C_1$, every point of the translate of~$B(p,C_1 l)$ down by~$R_*$ has strict type~$A$ in the old field. Its downward vertical ray misses~$P_*$ by Lemma~\ref{rough}, since all points on that ray are at transverse distance~$\ge R_*-C_1l-O(1)$ from~$z'$ and at longitudinal distance~$O(l)$ from it. A strict~$B$ prefix, or any minimizing arrival from the second source, would have to meet~$P_*$, which is strictly of type~$A$. The metric at these points and on the ray is the strip metric, since only transverse coordinates change.
+
+It follows that in this ball, with a fixed margin removed at its boundary, the field after translation, pulled back to the original coordinates, agrees with~$\omega^A$. In fact all destination squares there have old label~$A$, so none is filled in place by~$B$. An old~$A$ square is copied exactly, and an old~$B$ square has the independent fill~$\sigma_J$ at its translated position. In particular every square meeting~$\cR$ has old label~$B$ by the strict assertion in its ten-neighborhood, and its translated destination is unused before the independent fills. These are the specified squares of the proposition.
+
+\paragraph{Connections in the field~$\omega^A$.}
+Take~$x_-,x_+$ on~$P_*$ in path order at~$\xi=-4l,-l$, respectively, before the visit to~$z'$. Such points exist by the distance from the initial face. Let~$u_-,u_+$ be the two longitudinal face centers of~$\cR$ in order. Define
+\begin{equation*}
+ v_-=u_--\gamma H e_1,\qquad v_+=u_++\gamma H e_1
+\end{equation*}
+where~$\gamma>0$ is fixed small compared with~$g/(1+M)$. In the free metric of~$\omega^A$ connect~$x_-$ to~$v_-$ and~$v_+$ to~$x_+$. Each connection costs at most
+\begin{equation}\label{connector}
+ l-\gamma H+C\lambda^2 H+\delta_k H ,
+\end{equation}
+by~\eqref{lowpos}, the Euclidean chord formula and~\eqref{chord}, increasing the error~$\delta_k$ by a constant factor if needed. By the deterministic metric bounds all minimizing connections here stay in~$B(p,C_1 l)$ with a margin on taking~$C_1$ sufficiently large in terms of~$m,M$. The connections stay outside the ten-neighborhood of~$\cR$. Otherwise even reaching that neighborhood from the corresponding~$x_\pm$ costs at least~$l-10-\delta_k H$ by~\eqref{chord}. This contradicts~\eqref{connector} on choosing~$\lambda$ small after~$\gamma$, $k$ large after~$\lambda,B$, and~$L$ large. Thus these connections remain available in the translated field after arbitrary fresh filling of the specified squares.
+
+\paragraph{Crossing the rectangle.}
+Fill the specified squares afresh and independently. In translated coordinates place~$k$ consecutive rectangles of length~$s$ and half-width~$B_1 w(s)$ on the chord~$[u_-,u_+]$. They fit inside~$\cR$ because~$w=k w(s)$ and~$k$ is sufficiently large. They have disjoint interiors, and their favorable events use just the new fillings. With probability at least~$p_1^k$ there is a crossing at cost at most~$l-gH$, using the upper density in each unit boundary layer.
+
+Join this crossing to the two connections by straight segments of total cost at most~$2 M\gamma H$. The old portion from~$x_-$ to~$x_+$ cost at least~$3l-\delta_k H$ by~\eqref{chord}. Outside that portion use the transfer of Lemma~\ref{loss}. Its charge depends only on the old field, and remains valid after every choice of unused fillings. Thus
+\begin{equation*}
+ \widetilde U\le U+b_*+L(c)-gH+
+                (2M\gamma+C\lambda^2+C\delta_k)H .
+\end{equation*}
+Our choices, first~$\gamma$ then~$\lambda$ then~$k$ then~$L$, can make the final multiple smaller than~$g/3$ and~$b_*\le gH/6$. This proves~\eqref{gain}.
+\end{proof}
+
+
+\section{Meetings and a positive increment}
+
+\begin{lemma}\label{meet}
+Take a diverging sequence of records~$n$. Along a subsequence there are~$\delta_0,p_0>0$ with the following property. Put~$W=w(n)$. Uniformly for~$r=b-a\in[\delta_0 W,2\delta_0 W]$ and any large \emph{fixed} depth~$d_0$, the paths~$P,Q$ from the preceding section, stopped at their first visits to the line of longitudinal coordinate~$n-d_0$, pass within Euclidean distance ten of each other with probability at least~$p_0$ for all sufficiently large~$n$.
+\end{lemma}
+
+\begin{proof}
+At records, the normalized variables~$(F(a)-n)/R(n)$ have bounded fourth moments and expectations~$\ge0$ by~\cite[Lemma~4.5]{up}. They have probability bounded away from zero of being at most~$-g$ by the favorable rectangle event. Pass to a subsequence with a nonconstant limiting law. The normalized flat fields on the transverse scale~$W$ are equicontinuous in probability on compact intervals. We recall the details. For free costs between the two faces, this follows for compact transverse windows from the modulus in~\cite[Lemma~3.3]{up}. Minimizing over the final point is legitimate there after first restricting to a larger compact window. Indeed, cover the fixed starting window by finitely many cells of length~$W$ and the final line by cells of that length indexed by~$j\in\Z$. The free lower estimate for relevant endpoints, in units~$R(n)$ above~$n$, is~$c_1 j^2-C-U_j$ with~$\ps{U_j}\le C$ by~\cite[Lemma~3.1]{up}. Only endpoint differences up to~$C n$ are relevant by the metric bounds, and an upper competitor uses the horizontal endpoint. Sum these tails. Free and strip costs differ by~$o(R(n))$ in probability uniformly on each fixed pair of windows. For this, apply the free endpoint cones of~\cite[Lemma~4.3]{up} on a unit net of endpoint pairs after rotating the chord, at radius~$(\log n)^C$ with~$C$ large. All these directions tend uniformly to~$e_1$. With high probability the optimizing connection is inside the strip away from the boundary layers outside the endpoint balls, so one can change its ends as in~\cite[Corollary~4.4]{up}. The bounded effect of unit rounding extends the comparison. This proves the claimed modulus.
+
+Choose a continuity point~$u$ where the limiting distribution function has value~$p_2\in(0,1)$, and put~$a_n=n+u R(n)$. Choosing a slightly smaller continuity point of probability strictly greater than~$p_2^2$ and using the modulus, for some small fixed~$\delta_0>0$ we have
+\begin{equation}\label{joint}
+ \PP(F(a)\le a_n,\ F(b)\le a_n)\ge p_2^2+c_2
+\end{equation}
+uniformly for the stated~$r$.
+
+On this joint event, if the stopped paths remain farther than ten apart, they give disjoint local witnesses of costs less than~$a_n+1$ to the intermediate line. Here are details for the arbitrary Borel dependence on the noise. At each start use as events the existence of an integral path of cost~$<a_n+1$ to the intermediate line inside a specified finite union of closed unit grid squares intersected with the strip. Use the original strip density including its terminal modification, and allow these paths to go on either side of the intermediate line. Each event is determined by the noise squares whose closures are within distance one of this union. Only a fixed deterministic large box is needed at given~$n,a,b$ by the metric bounds. For each stopped distance path take the union of closed squares meeting its closed~$1/4$-neighborhood. All its determining squares are within distance~$1/4+2\sqrt{2}+1<5$ of the path. The path can be approximated in cost there by concatenating short integral competitors along a fine partition, using~$m,M$ to keep them in the neighborhood. Thus the two events hold with disjoint determining sets.
+
+The van den Berg--Kesten--Reimer inequality gives for the probability of such disjoint occurrence an upper bound by the product of the probabilities of the unions for the respective starts. Indeed this is a finite collection of events in independent coordinates, each with a specified determining set. Approximate each in probability using finite partitions of its own coordinates and apply the finite-product inequality to the unions, then let the approximation errors tend to zero. This also covers completed sigma fields~\cite{BKR}. Each union implies a full strip cost less than~$a_n+1+M d_0$ by straight completion. Hence the product is at most~$p_2^2+o(1)$ for any fixed~$d_0$. This and~\eqref{joint} prove the lemma.
+\end{proof}
+
+Put~$C_n(r)=\tfrac12\E[(F(a)-F(a+r))^2]$, independent of~$a$ by transverse stationarity. We now sum the expected gains.
+
+\begin{prop}\label{pos}
+Along the subsequence of Lemma~\ref{meet}, for a fixed sufficiently large integer~$R_*$ one has
+\begin{equation}\label{posinc}
+ C_n(r+R_*)-C_n(r)\ge1
+\end{equation}
+for all~$r$ in the interval of that lemma, for all sufficiently large~$n$.
+\end{prop}
+
+\begin{proof}
+Choose~$b_0'>20M+2$ in~\eqref{time}. At every point of~$P$ the unshifted difference~$A(x)-d((0,b),x)$ is at most~$\Delta$ by testing the other source along its suffix. Thus any point of~$Q$ within distance ten of~$P$ has strict type~$A$ at every~$c$ in~\eqref{time}. At~$(0,b)$ itself the type is~$B$ throughout this interval except on an event of probability tending to zero, since~$m r\le d((0,a),(0,b))$ and~$\Delta=O_{\PP}(R(n))$ with~$R(n)/r\to0$ by Lemma~\ref{meet} and its proof.
+
+Take~$d_0=3D_*^2$ in Lemma~\ref{meet}, fixed when letting~$n$ grow. Hence with probability at least~$p_0-o_n(1)$ a switch occurs at depth at least~$d_0$ from the terminal face throughout~\eqref{time}, except for null values of~$c$. The switch is also farther than~$2D_*^2$ from the initial face with probability tending to one on this event. Indeed the two routes through~$z,z'$ are within fixed tolerance of their respective optima, and at least one of the source displacements to these points is larger than~$r/3$. Apply the initial cone estimate of~\cite[Lemma~4.3]{up} at radius~$r/3$ at both sources. These estimates are uniform in the indicated range of~$r$.
+
+Integrate in~$c$ over~\eqref{time}, of length one. The switch gives a contact at fixed allowance~$h_0$. The integral of the probability of failure of coarse regularity at its label above~$D_*/2$ tends to zero with~$L$ by Lemma~\ref{erase} on the individual dyadic failures. By Lemma~\ref{failure} the same holds for absence of a common passing index for the old and auxiliary fields. Thus the joint probability of the hypotheses of Proposition~\ref{saver}, integrated in~$c$, is at least~$p_0/2$ for all sufficiently large~$L$ and then~$n$. Here~$B$ was chosen in Lemma~\ref{failure}, and then~$k$ in Proposition~\ref{saver}, both fixed before taking~$L$ large.
+
+We justify using a scale that depends on the independent fills. Put
+\begin{equation*}
+ Z(c)=U+L(c)-\widetilde U\ge0
+\end{equation*}
+in the original coupling. Conditional on the old field the switch label~$p$, when defined, is fixed. For each~$i$ separately, redraw the independent fills of the destinations specified in Proposition~\ref{saver} which are unused. This operation preserves the conditional distribution of the new field given the old one. If the switch is absent take the identity operation. When the hypotheses for this index hold, the conditional expectation of~$Z(c)$ after redrawing, given the old field and the initial draws, is at least~$p_1^k gH/2$ by Proposition~\ref{saver}. Indeed the original loss charge is unaffected. Sum over the indices and take expectations. We obtain
+\begin{equation}\label{benefit}
+ \int_\R \E Z(c)\,\diff c
+ \ge \frac{p_0 p_1^k g}{4|\cI|}\min_{i\in\cI} H_i ,
+\end{equation}
+where~$H_i$ denotes~$H$ in~\eqref{units}. This diverges as~$L\to\infty$ by~\eqref{qbd} and the range of records. In particular choose~$L$ so large that the right side exceeds the uniform bound in~\eqref{integral} by at least one. We can then fix~$R_*\ge D_*^2$.
+
+Finally the integration of the two minima gives
+\begin{equation*}
+ C_n(r)-C_n(r+R_*)=\int_\R(\E\widetilde U-\E U)\,\diff c .
+\end{equation*}
+This follows by integrating on~$[-K,K]$ beyond the bounds on the cost differences and using the marginal stationarity, as in~\cite[Proposition~2.1]{up}. The integral of the difference of the expectations is constant once~$K$ is large, and~$Z(c)$ is nonnegative, so the use of~\eqref{benefit} follows by monotone convergence. Equations~\eqref{integral} and~\eqref{benefit} give~\eqref{posinc}.
+\end{proof}
+
+\section{Passage to every length}
+
+\begin{proof}[Proof of Theorem~\ref{both}]
+First~$q(n)\ge c_1 n^{1/3}$ at all sufficiently large records. Otherwise take a sequence of records with~$q(n)/n^{1/3}\to0$ and use the subsequence supplied by Lemma~\ref{meet}. Sum~\eqref{posinc} at step~$R_*$ across the interval there. At its last separation this gives~$C_n(r)\ge c_2 W$ with~$W=w(n)$. But~$C_n(r)\le C q(n)^2$ by the flat moment bound at records. This contradicts~$q(n)^2/W=(q(n)/n^{1/3})^{3/2}\to0$.
+
+Records are unbounded by~\eqref{qbd} since~$\rho<1/20$. Every sufficiently large~$x$ has a record in~$[c_3 x,x]$. Indeed if~$x$ is between records let~$s,N$ be the last one before and the first one after. The record set is closed since~$q$ is continuous by the deterministic metric bounds. The running maximum in~\eqref{scale} is constant between the records, so
+\begin{equation*}
+ c_1 N^{1/3}\le q(N)=q(s)(N/s)^\rho\le C s^{1/3}(N/s)^\rho .
+\end{equation*}
+Thus~$s\ge c_3 N$.
+
+Choose a small fixed~$\varepsilon_0>0$, then for a general large~$n$ a record~$s\in[c_3\varepsilon_0 n,\varepsilon_0 n]$. Concatenate~$j=\lfloor n/s\rfloor$ of the favorable crossings at~$s$. They can be used in independent successive strips and give a saving of at least~$c_4 j s^{1/3}$. In the remaining strip of width~$n-js<s$ one can join the prescribed axial endpoints at cost at most~$n-js+C s^{1/3}$ with probability at least~$1/2$, independently of the preceding strips. To see this use the upper bound~\eqref{qbd} and the endpoint modification of~\cite[Corollary~4.4]{up} for sufficiently large remaining lengths, using the full strip. For bounded lengths use the deterministic upper bound. Each strip uses the upper density in its unit boundary layer, so all these crossings can be concatenated for the free metric. For~$\varepsilon_0$ sufficiently small this yields
+\begin{equation*}
+ \PP(T_n\le n-c_5 n^{1/3})\ge c_6>0 ,
+\end{equation*}
+since~$j$ is bounded above by a fixed constant. By~$\E T_n\ge n$ this proves the required lower bound on the variance.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{up} \emph{Two sources and the fluctuation scale in planar first-passage percolation}, companion research draft.
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}.
+\bibitem{BKR} R.~Arratia, S.~Garibaldi and A.~W.~Hales, \emph{The van den Berg--Kesten--Reimer operator and inequality for infinite spaces}, \href{https://doi.org/10.3150/16-BEJ883}{Bernoulli \textbf{24} (2018)}, \href{https://arxiv.org/abs/1508.05337}{arXiv:1508.05337}.
+\bibitem{out} \emph{A lower bound from separating two sources in planar lattice first-passage percolation}, parallel research draft. The separation argument for lattice paths prompted the construction used here.
+\end{thebibliography}
+\end{document}

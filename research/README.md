@@ -1,0 +1,157 @@
+# Planar first-passage percolation research
+
+**32 drafts and 9 earlier versions.** Last receipt check 2026-12-13 at 05:01:35 UTC. Individual Bitcoin proofs have been checked for 25 of 41 PDFs.
+The first Bitcoin manifest also covers the original digest records for 9 earlier versions whose individual confirmations are pending.
+
+These are proposed proofs and working notes. Paper hashes establish version identity. A timestamp gives evidence of prior existence. Mathematical review and Lean verification are separate questions.
+
+- For the planar scalar upper bound begin with [growth.pdf](archive/20261213T021053Z/growth.pdf). The [formalization input](../paper/growth.tex) is pinned separately in [paper/SHA256SUMS](../paper/SHA256SUMS). Its copy in this archive is [growth v2](archive/20261213T021053Z/growth.tex).
+- For the square lattice begin with [intrinsic.pdf](archive/20261213T030608Z/intrinsic.pdf). The proposed scale is determined by the symmetric second difference of the shape. A two-sided quadratic estimate would give the one-third power in every direction. Establishing that estimate for all useful laws remains open. See the [separate lattice pins](../paper/lattice/SHA256SUMS) for the subset used in the formalization.
+- See the [reading guide](GUIDE.md) for hypotheses, dependencies, and cautions. The [machine-readable index](index.json) contains both TeX and PDF digests, receipt batches and Bitcoin headers.
+- See [Bitcoin timestamps](#bitcoin-timestamps) and [verification](#verification) below. Each row links to one archived PDF, its matching TeX file, and its individual receipt. Batch IDs give the UTC submission times in the timestamp table.
+
+## Planar isotropic scalar metric
+
+- [growth](archive/20261213T021053Z/growth.pdf) — Two sources and the fluctuation scale. Upper bound under Assumption A in dimension two. The version pinned for Lean is v2.
+- [separating](archive/20261213T021053Z/separating.pdf) — Matching lower bound under the additional favorable crossing condition (S).
+- [overlap](archive/20261213T021053Z/overlap.pdf) — Conditional entrance and exit collisions, averaged over the slabs.
+
+| Draft | Source | SHA-256 of PDF | Receipt | Bitcoin block heights |
+|---|---|---|---|---|
+| [growth v2](archive/20261213T021053Z/growth.pdf) | [TeX](archive/20261213T021053Z/growth.tex) | `b96e56fa481194883635d6ccfb312cf36720edfe58764af897d345d5f09c9131` | [B01 .ots](archive/20261213T021053Z/growth.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [separating v2](archive/20261213T021053Z/separating.pdf) | [TeX](archive/20261213T021053Z/separating.tex) | `904538b5a0294b9bec22960141c2112aedc51615defc1fd3655e11c99be8491e` | [B01 .ots](archive/20261213T021053Z/separating.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [overlap v1](archive/20261213T021053Z/overlap.pdf) | [TeX](archive/20261213T021053Z/overlap.tex) | `0fa7d088f2de5f12a842a7c05649e4ff6eff148fac22b8fac046f846f757950e` | [B01 .ots](archive/20261213T021053Z/overlap.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+
+## Square lattice
+
+- [useful](archive/20261213T034728Z/useful.pdf) — Qualitative shape regularity for useful laws. Extension of the arguments of Armstrong and Bou-Rabee.
+- [corridors](archive/20261213T021053Z/corridors.pdf) — Contact counts and shifts without a curvature hypothesis.
+- [scales](archive/20261213T021053Z/scales.pdf) — Shape-dependent upper estimate and quantitative shape regularity.
+- [power](archive/20261213T023235Z/power.pdf) — Power bound on the flatness of the shape.
+- [intrinsic](archive/20261213T030608Z/intrinsic.pdf) — Two-sided fluctuation scale from a single second difference.
+- [regularity](archive/20261213T032255Z/regularity.pdf) — Doubling of the curvature measure and a further improvement in differentiability.
+- [microscopic](archive/20261213T040629Z/microscopic.pdf) — Conditional collisions at individual lattice sites.
+- [profiles](archive/20261213T042020Z/profiles.pdf) — Tilted strip profiles. The Brownian comparison in Theorem B remains an additional hypothesis.
+- [directions](archive/20261213T044444Z/directions.pdf) — Uniform one-third fluctuations on a fixed positive-dimensional set in each arc and cubic averages over supporting normals.
+- [crowding](archive/20261213T050134Z/crowding.pdf) — Cost of disjoint paths, a midpoint bound and two-sided coalescence estimates in strips.
+- [peano](archive/20261213T021053Z/peano.pdf) — Two-sided bounds at a point of positive quadratic expansion.
+- [support](archive/20261213T021053Z/support.pdf) — Upper bound under a quadratic lower bound on symmetric second differences.
+- [aperture](archive/20261213T021053Z/aperture.pdf) — Endpoint penalties and an upper bound under two different one-sided power estimates.
+- [lattice](archive/20261213T021053Z/lattice.pdf) — Two-source competition under the earlier curvature hypotheses.
+- [outward](archive/20261213T021053Z/outward.pdf) — Lower bound by separation under the earlier curvature hypotheses.
+
+| Draft | Source | SHA-256 of PDF | Receipt | Bitcoin block heights |
+|---|---|---|---|---|
+| [useful v1](archive/20261213T034728Z/useful.pdf) | [TeX](archive/20261213T034728Z/useful.tex) | `1ec853e1124e3f9b59e85567cfc85ae66ed2971bd4475d9071cafba4165a3b0b` | [B05 .ots](archive/20261213T034728Z/useful.pdf.ots) | Pending |
+| [corridors v2](archive/20261213T021053Z/corridors.pdf) | [TeX](archive/20261213T021053Z/corridors.tex) | `99c148aad649ee2993d181f5a1b80f2932998cab9144711b5837599260008a64` | [B01 .ots](archive/20261213T021053Z/corridors.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [scales v2](archive/20261213T021053Z/scales.pdf) | [TeX](archive/20261213T021053Z/scales.tex) | `9e84be2967f6b045894f350db2ac3ff20fe7124b905569a3a5252231f67d940b` | [B01 .ots](archive/20261213T021053Z/scales.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [power v1](archive/20261213T023235Z/power.pdf) | [TeX](archive/20261213T023235Z/power.tex) | `0ad62ae891799af98ffe72c446ccd2b8a984b93ee998ef20321e76b18117aaa9` | [B02 .ots](archive/20261213T023235Z/power.pdf.ots) | [979910](https://mempool.space/block/000000000000000000012ed933d918e050f2c4af4636f45f72d6555c581bc406) |
+| [intrinsic v1](archive/20261213T030608Z/intrinsic.pdf) | [TeX](archive/20261213T030608Z/intrinsic.tex) | `6055bf11ab5de997e344c28a74f59b64c9c0e9e041b030e1d801f04e8d82f00d` | [B03 .ots](archive/20261213T030608Z/intrinsic.pdf.ots) | Pending |
+| [regularity v1](archive/20261213T032255Z/regularity.pdf) | [TeX](archive/20261213T032255Z/regularity.tex) | `5f12da6b5eb54140320f2cc8e04ce721ac6d7a1b927beed93c989aedfc635194` | [B04 .ots](archive/20261213T032255Z/regularity.pdf.ots) | Pending |
+| [microscopic v1](archive/20261213T040629Z/microscopic.pdf) | [TeX](archive/20261213T040629Z/microscopic.tex) | `a6b41751038f1b893dda96743dae6b142f35f3e323f4117e2f1d5083f86a753f` | [B06 .ots](archive/20261213T040629Z/microscopic.pdf.ots) | Pending |
+| [profiles v1](archive/20261213T042020Z/profiles.pdf) | [TeX](archive/20261213T042020Z/profiles.tex) | `334b4693851a7dc3cad50883bc5cd68224ffd632d7cc3b7a65e2ce82b220520c` | [B07 .ots](archive/20261213T042020Z/profiles.pdf.ots) | Pending |
+| [directions v1](archive/20261213T044444Z/directions.pdf) | [TeX](archive/20261213T044444Z/directions.tex) | `0f4a89e25d8a516a0ac706c47b204ab4cd8b7d896434b1dae9cf50affe99a6f3` | [B09 .ots](archive/20261213T044444Z/directions.pdf.ots) | Pending |
+| [crowding v1](archive/20261213T050134Z/crowding.pdf) | [TeX](archive/20261213T050134Z/crowding.tex) | `179bab3f4e53c17930dab84c1db2c94bedc67953828b1c33b5c842da4b6987da` | [B10 .ots](archive/20261213T050134Z/crowding.pdf.ots) | Pending |
+| [peano v1](archive/20261213T021053Z/peano.pdf) | [TeX](archive/20261213T021053Z/peano.tex) | `081064efe473b7acd7857daf47eb2ee9cb923fd0e5baebeb9e160f0b48ea555b` | [B01 .ots](archive/20261213T021053Z/peano.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [support v1](archive/20261213T021053Z/support.pdf) | [TeX](archive/20261213T021053Z/support.tex) | `c805b2d2e81dead613e8d9c3a7d36f1d6e3efb14b638279824bf081ca476525a` | [B01 .ots](archive/20261213T021053Z/support.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [aperture v2](archive/20261213T021053Z/aperture.pdf) | [TeX](archive/20261213T021053Z/aperture.tex) | `cc8101507032873ee118c23028e86325e478a3caf4b5950e030c978d5a86095d` | [B01 .ots](archive/20261213T021053Z/aperture.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [lattice v2](archive/20261213T021053Z/lattice.pdf) | [TeX](archive/20261213T021053Z/lattice.tex) | `42cebf8f7f6de4f1284a4bcda4e2a6926eeee693ea059e6494da529ae9627b9e` | [B01 .ots](archive/20261213T021053Z/lattice.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [outward v2](archive/20261213T021053Z/outward.pdf) | [TeX](archive/20261213T021053Z/outward.tex) | `9392fe46ba295347df64c07f01b292d28446f6765099a3f447fdd1a4be576a69` | [B01 .ots](archive/20261213T021053Z/outward.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+
+## Earlier approaches to fluctuations and collisions
+
+- [fluctuations](archive/20261213T021053Z/fluctuations.pdf) — Angular errors in the comparison with the two source papers.
+- [separation](archive/20261213T021053Z/separation.pdf) — Power decay after resampling. A precursor to the sharper claim in overlap.
+- [collision](archive/20261213T021053Z/collision.pdf) — A cut in the directed landscape and an earlier reduction for isotropic FPP.
+- [variation](archive/20261213T021053Z/variation.pdf) — Quadratic variation of profile differences. Includes an open correlation estimate.
+- [predictions](archive/20261213T021053Z/predictions.pdf) — Two predictions of one crossing. Includes an open comparison.
+- [shears](archive/20261213T021053Z/shears.pdf) — Shears and the exponent with an arbitrarily small power loss.
+
+| Draft | Source | SHA-256 of PDF | Receipt | Bitcoin block heights |
+|---|---|---|---|---|
+| [fluctuations v1](archive/20261213T021053Z/fluctuations.pdf) | [TeX](archive/20261213T021053Z/fluctuations.tex) | `2e6e6ca4d847ec802ff8277e801fc54380930d580bcb39536500aeb6520bf3b6` | [B01 .ots](archive/20261213T021053Z/fluctuations.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [separation v1](archive/20261213T021053Z/separation.pdf) | [TeX](archive/20261213T021053Z/separation.tex) | `02687f6dbe7d2696118e73336a5bcc7a5dc0597029953377181978de36a4239c` | [B01 .ots](archive/20261213T021053Z/separation.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [collision v1](archive/20261213T021053Z/collision.pdf) | [TeX](archive/20261213T021053Z/collision.tex) | `91bdd194a65f990989fa56cec5bc7d0fac1c460f00c58110879bda41c73f6ed6` | [B01 .ots](archive/20261213T021053Z/collision.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [variation v1](archive/20261213T021053Z/variation.pdf) | [TeX](archive/20261213T021053Z/variation.tex) | `7d6452b74d2a30cff8c58e35560ed1054b395bb9cc9f40f1d860a55734e24a57` | [B01 .ots](archive/20261213T021053Z/variation.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [predictions v1](archive/20261213T021053Z/predictions.pdf) | [TeX](archive/20261213T021053Z/predictions.tex) | `758e46cb5cb41d9dcf490e0b11e7c96e9c05c24ae70ada505be616603e18264b` | [B01 .ots](archive/20261213T021053Z/predictions.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [shears v2](archive/20261213T021053Z/shears.pdf) | [TeX](archive/20261213T021053Z/shears.tex) | `ec05bcb33974896b2ab334380cf08dd9ed5d9e9918e8a1c7349d3e7d805ef466` | [B01 .ots](archive/20261213T021053Z/shears.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+
+## Poisson points, discounted links and directed Gaussian potentials
+
+- [links](archive/20261213T021053Z/links.pdf) — Flat passage times and short discounted links.
+- [euclidean](archive/20261213T021053Z/euclidean.pdf) — Fluctuation bound for the Howard–Newman model with a logarithmic loss.
+- [linear](archive/20261213T021053Z/linear.pdf) — Asymptotically linear Euclidean cost.
+- [rotations](archive/20261213T021053Z/rotations.pdf) — Rotations and the first common vertex.
+- [powers](archive/20261213T021053Z/powers.pdf) — Short steps for Euclidean costs with powers strictly between 3/2 and 2.
+- [kicks](archive/20261213T021053Z/kicks.pdf) — Spatial increments for ordered paths in a Gaussian potential.
+- [lower](archive/20261213T021053Z/lower.pdf) — Fluctuation lower bound in the directed Gaussian model with a logarithmic loss.
+- [contact](archive/20261213T021053Z/contact.pdf) — Curvature at a first encounter in the directed Gaussian model.
+
+| Draft | Source | SHA-256 of PDF | Receipt | Bitcoin block heights |
+|---|---|---|---|---|
+| [links v1](archive/20261213T021053Z/links.pdf) | [TeX](archive/20261213T021053Z/links.tex) | `e451590ae2929d42c33fc4f253a1911de35feebb8853755456a53007f9f5f981` | [B01 .ots](archive/20261213T021053Z/links.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [euclidean v1](archive/20261213T021053Z/euclidean.pdf) | [TeX](archive/20261213T021053Z/euclidean.tex) | `092ebaf264fbba280dde5a9b9d59d3df677b531f9b9ffedafe48b2d92254603b` | [B01 .ots](archive/20261213T021053Z/euclidean.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [linear v1](archive/20261213T021053Z/linear.pdf) | [TeX](archive/20261213T021053Z/linear.tex) | `94bebe64052475511c36e80669b45e0c7a257c8653d2937c7ac3880519964008` | [B01 .ots](archive/20261213T021053Z/linear.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [rotations v2](archive/20261213T021053Z/rotations.pdf) | [TeX](archive/20261213T021053Z/rotations.tex) | `f930bc9ce6eb984483b7d141d0af25e715f745d82d995a92126be6529429de85` | [B01 .ots](archive/20261213T021053Z/rotations.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [powers v1](archive/20261213T021053Z/powers.pdf) | [TeX](archive/20261213T021053Z/powers.tex) | `ec804a6b7b89511e1cfbc9701f47db4bad9a587e4d8460f02d5db0c831a7eb85` | [B01 .ots](archive/20261213T021053Z/powers.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [kicks v1](archive/20261213T021053Z/kicks.pdf) | [TeX](archive/20261213T021053Z/kicks.tex) | `75919fa19dace54522f0df9bf5b3b041dbedb0f8c31186384b7683de399f5bb5` | [B01 .ots](archive/20261213T021053Z/kicks.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [lower v1](archive/20261213T021053Z/lower.pdf) | [TeX](archive/20261213T021053Z/lower.tex) | `644cb1efe0ee99dc67506237c397323e800dcd5e6857a188c09dcda377d81c75` | [B01 .ots](archive/20261213T021053Z/lower.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [contact v1](archive/20261213T021053Z/contact.pdf) | [TeX](archive/20261213T021053Z/contact.tex) | `faa9e4b0aeb3887e7d977dc6dde4679780f9b296954f6f784de1e3bcd14f76a7` | [B01 .ots](archive/20261213T021053Z/contact.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+
+## Earlier versions
+
+The first submission included earlier TeX sources and their original SHA-256 lists in [the prior directory](archive/20261213T021053Z/prior/). Nine original PDF files had been replaced before that submission. They were reproduced from the frozen sources and retained only after exact comparison with those lists. Their original digests are authenticated by the B01 manifest. B08 contains the matching PDF bytes, sources and additional individual receipts. The PDF metadata date is separate from the Bitcoin timestamp.
+
+| Draft | Source | SHA-256 of PDF | Receipt | Bitcoin block heights |
+|---|---|---|---|---|
+| [aperture v1](archive/20261213T042706Z/aperture-v1.pdf) | [TeX](archive/20261213T042706Z/aperture-v1.tex) | `78603a2ea05773819ae7e3b1cb7543fc403ac42373f057baf86d91d28e50a838` | [B08 .ots](archive/20261213T042706Z/aperture-v1.pdf.ots) | Pending<br>Digest via [B01](#bitcoin-timestamps) |
+| [corridors v1](archive/20261213T042706Z/corridors-v1.pdf) | [TeX](archive/20261213T042706Z/corridors-v1.tex) | `6788d000f0cf26456e3ad6b94258659894bfe43fbc5d35980d65ef5e54e29986` | [B08 .ots](archive/20261213T042706Z/corridors-v1.pdf.ots) | Pending<br>Digest via [B01](#bitcoin-timestamps) |
+| [growth v1](archive/20261213T042706Z/growth-v1.pdf) | [TeX](archive/20261213T042706Z/growth-v1.tex) | `f0683a1dd61f205393467e0469ef64e6dd4bd02aeaf5771ce43381b1966b8968` | [B08 .ots](archive/20261213T042706Z/growth-v1.pdf.ots) | Pending<br>Digest via [B01](#bitcoin-timestamps) |
+| [lattice v1](archive/20261213T042706Z/lattice-v1.pdf) | [TeX](archive/20261213T042706Z/lattice-v1.tex) | `736fc10dfb8d0e2650eafb1b5bfa70c814caff9d8bda4269e8732d7d9bddc440` | [B08 .ots](archive/20261213T042706Z/lattice-v1.pdf.ots) | Pending<br>Digest via [B01](#bitcoin-timestamps) |
+| [outward v1](archive/20261213T042706Z/outward-v1.pdf) | [TeX](archive/20261213T042706Z/outward-v1.tex) | `561a7f39dc8d416645dfeb74afca662caf8c0965a6ece7a4c819974be19458ab` | [B08 .ots](archive/20261213T042706Z/outward-v1.pdf.ots) | Pending<br>Digest via [B01](#bitcoin-timestamps) |
+| [rotations v1](archive/20261213T042706Z/rotations-v1.pdf) | [TeX](archive/20261213T042706Z/rotations-v1.tex) | `40080c6e37c2a1ac7e6dddd0d4e6b4c70395fa2afee1d878361a5f3aebbda465` | [B08 .ots](archive/20261213T042706Z/rotations-v1.pdf.ots) | Pending<br>Digest via [B01](#bitcoin-timestamps) |
+| [scales v1](archive/20261213T042706Z/scales-v1.pdf) | [TeX](archive/20261213T042706Z/scales-v1.tex) | `33ae7a962d959f1625dccf859e70ad19f786b084f62516c2bda6b6d56b660b93` | [B08 .ots](archive/20261213T042706Z/scales-v1.pdf.ots) | Pending<br>Digest via [B01](#bitcoin-timestamps) |
+| [separating v1](archive/20261213T042706Z/separating-v1.pdf) | [TeX](archive/20261213T042706Z/separating-v1.tex) | `4f7dfb7f3fc8be4f982b177c7b5384abda8ac4954493a72cba8005fc8a2e66df` | [B08 .ots](archive/20261213T042706Z/separating-v1.pdf.ots) | Pending<br>Digest via [B01](#bitcoin-timestamps) |
+| [shears v1](archive/20261213T042706Z/shears-v1.pdf) | [TeX](archive/20261213T042706Z/shears-v1.tex) | `739a4d55d852e0fea85e20c457e8e28a563bb10f27d6c2dcbceccf248ecc7d93` | [B08 .ots](archive/20261213T042706Z/shears-v1.pdf.ots) | Pending<br>Digest via [B01](#bitcoin-timestamps) |
+
+## Bitcoin timestamps
+
+Submissions used [OpenTimestamps](https://opentimestamps.org/). Only blinded commitments went to the calendars. The first column identifies the receipt batch. Local submission times are recorded in UTC. The block times below come from the Bitcoin headers. A pending receipt does not yet supply a confirmed Bitcoin timestamp.
+
+| Batch | Submitted in UTC | PDF, TeX and manifest proofs checked against Bitcoin | SHA-256 list and receipt | Block heights for manifest |
+|---|---|---|---|---|
+| [B01](archive/20261213T021053Z/) | 2026-12-13 02:10:53 | [49 / 49](archive/20261213T021053Z/report.json) | [List](archive/20261213T021053Z/SHA256SUMS) · [.ots](archive/20261213T021053Z/SHA256SUMS.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
+| [B02](archive/20261213T023235Z/) | 2026-12-13 02:32:35 | [3 / 3](archive/20261213T023235Z/report.json) | [List](archive/20261213T023235Z/SHA256SUMS) · [.ots](archive/20261213T023235Z/SHA256SUMS.ots) | [979910](https://mempool.space/block/000000000000000000012ed933d918e050f2c4af4636f45f72d6555c581bc406) |
+| [B03](archive/20261213T030608Z/) | 2026-12-13 03:06:08 | [0 / 3](archive/20261213T030608Z/report.json) | [List](archive/20261213T030608Z/SHA256SUMS) · [.ots](archive/20261213T030608Z/SHA256SUMS.ots) | Pending |
+| [B04](archive/20261213T032255Z/) | 2026-12-13 03:22:55 | [0 / 3](archive/20261213T032255Z/report.json) | [List](archive/20261213T032255Z/SHA256SUMS) · [.ots](archive/20261213T032255Z/SHA256SUMS.ots) | Pending |
+| [B05](archive/20261213T034728Z/) | 2026-12-13 03:47:28 | [0 / 3](archive/20261213T034728Z/report.json) | [List](archive/20261213T034728Z/SHA256SUMS) · [.ots](archive/20261213T034728Z/SHA256SUMS.ots) | Pending |
+| [B06](archive/20261213T040629Z/) | 2026-12-13 04:06:29 | [0 / 3](archive/20261213T040629Z/report.json) | [List](archive/20261213T040629Z/SHA256SUMS) · [.ots](archive/20261213T040629Z/SHA256SUMS.ots) | Pending |
+| [B07](archive/20261213T042020Z/) | 2026-12-13 04:20:20 | [0 / 3](archive/20261213T042020Z/report.json) | [List](archive/20261213T042020Z/SHA256SUMS) · [.ots](archive/20261213T042020Z/SHA256SUMS.ots) | Pending |
+| [B08](archive/20261213T042706Z/) | 2026-12-13 04:27:06 | [0 / 19](archive/20261213T042706Z/report.json) | [List](archive/20261213T042706Z/SHA256SUMS) · [.ots](archive/20261213T042706Z/SHA256SUMS.ots) | Pending |
+| [B09](archive/20261213T044444Z/) | 2026-12-13 04:44:44 | [0 / 3](archive/20261213T044444Z/report.json) | [List](archive/20261213T044444Z/SHA256SUMS) · [.ots](archive/20261213T044444Z/SHA256SUMS.ots) | Pending |
+| [B10](archive/20261213T050134Z/) | 2026-12-13 05:01:34 | [0 / 3](archive/20261213T050134Z/report.json) | [List](archive/20261213T050134Z/SHA256SUMS) · [.ots](archive/20261213T050134Z/SHA256SUMS.ots) | Pending |
+
+| Height | Block header time in UTC | Bitcoin block hash |
+|---|---|---|
+| [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) | 2026-12-13 02:19:23 | `000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092` |
+| [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) | 2026-12-13 02:28:59 | `000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f` |
+| [979910](https://mempool.space/block/000000000000000000012ed933d918e050f2c4af4636f45f72d6555c581bc406) | 2026-12-13 02:37:45 | `000000000000000000012ed933d918e050f2c4af4636f45f72d6555c581bc406` |
+
+For each confirmed receipt the local check recomputed SHA-256, replayed the OpenTimestamps operations, and checked the Merkle root, header hash and proof of work. The height and header were compared with [Blockstream](https://blockstream.info/) and [mempool.space](https://mempool.space/). This check relies on the services for chain membership. No local full node was used.
+
+## Verification
+
+From this directory, check the frozen files with standard utilities. The root list includes the archived documents, their receipt files, the batch manifests, the reports and the index.
+
+```sh
+sha256sum --check SHA256SUMS
+python3 verify.py
+```
+
+The second command checks the index, covers all archived PDFs and TeX sources, and validates header hashes and proof of work offline. To replay the receipts as well, run `python3 verify.py --receipts` in a Python environment containing [opentimestamps-client](https://github.com/opentimestamps/opentimestamps-client). To validate a confirmed receipt against the Bitcoin chain independently, use `ots verify` with your own synchronized Bitcoin Core node. For example,
+
+```sh
+ots verify archive/20261213T021053Z/growth.pdf.ots
+```
+
+Keep the original bytes for verification. A fresh LaTeX build can have a different hash due to embedded metadata. A paper revision receives its own archive entry. The root index and receipt files can be updated as calendar proofs mature.

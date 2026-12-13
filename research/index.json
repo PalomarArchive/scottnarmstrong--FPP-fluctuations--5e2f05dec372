@@ -1,0 +1,649 @@
+{
+  "editions": [
+    {
+      "paper": "aperture",
+      "version": 2,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/aperture.pdf",
+      "tex": "archive/20261213T021053Z/aperture.tex",
+      "pdf_sha256": "cc8101507032873ee118c23028e86325e478a3caf4b5950e030c978d5a86095d",
+      "tex_sha256": "fbb41bf6815ba247f1155ef8d8d7e6032d5b4967918577d3e897c60f70779a3d",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "collision",
+      "version": 1,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/collision.pdf",
+      "tex": "archive/20261213T021053Z/collision.tex",
+      "pdf_sha256": "91bdd194a65f990989fa56cec5bc7d0fac1c460f00c58110879bda41c73f6ed6",
+      "tex_sha256": "db59149630910593f791fe105adf887f9adabcd89dd48a0a79682b504846385f",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "contact",
+      "version": 1,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/contact.pdf",
+      "tex": "archive/20261213T021053Z/contact.tex",
+      "pdf_sha256": "faa9e4b0aeb3887e7d977dc6dde4679780f9b296954f6f784de1e3bcd14f76a7",
+      "tex_sha256": "53532ca2601dadcb681e4694ab3d3ba880c08a28a4b69c947ea9556bede01a7b",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "corridors",
+      "version": 2,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/corridors.pdf",
+      "tex": "archive/20261213T021053Z/corridors.tex",
+      "pdf_sha256": "99c148aad649ee2993d181f5a1b80f2932998cab9144711b5837599260008a64",
+      "tex_sha256": "b0de40bc7cb2474c488d145f85dd5ba3901310df62df84b8ec7b38e8e138f89b",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "euclidean",
+      "version": 1,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/euclidean.pdf",
+      "tex": "archive/20261213T021053Z/euclidean.tex",
+      "pdf_sha256": "092ebaf264fbba280dde5a9b9d59d3df677b531f9b9ffedafe48b2d92254603b",
+      "tex_sha256": "98229787287b971cdc6f9de434e800a85d4841ec8d66faad88a2a92cf3311791",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "fluctuations",
+      "version": 1,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/fluctuations.pdf",
+      "tex": "archive/20261213T021053Z/fluctuations.tex",
+      "pdf_sha256": "2e6e6ca4d847ec802ff8277e801fc54380930d580bcb39536500aeb6520bf3b6",
+      "tex_sha256": "6669c465b4abdde9351f0894cf82b166136b789abcaa4b73aeafb6f8e73c8f4c",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "growth",
+      "version": 2,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/growth.pdf",
+      "tex": "archive/20261213T021053Z/growth.tex",
+      "pdf_sha256": "b96e56fa481194883635d6ccfb312cf36720edfe58764af897d345d5f09c9131",
+      "tex_sha256": "2b8d81a4c56c36b61d931f4c1be9f2c800199c5ed0b1d85dd019cba59f1046ce",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "kicks",
+      "version": 1,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/kicks.pdf",
+      "tex": "archive/20261213T021053Z/kicks.tex",
+      "pdf_sha256": "75919fa19dace54522f0df9bf5b3b041dbedb0f8c31186384b7683de399f5bb5",
+      "tex_sha256": "0caa0e795e59654edbafc77e3684d97a7fe6de4835b772afe2f9e73c2b4dc9b5",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "lattice",
+      "version": 2,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/lattice.pdf",
+      "tex": "archive/20261213T021053Z/lattice.tex",
+      "pdf_sha256": "42cebf8f7f6de4f1284a4bcda4e2a6926eeee693ea059e6494da529ae9627b9e",
+      "tex_sha256": "fb267a37a68820b9f90c4a39e9427f15189ccf97d9fe0914ecc997d8a778cfb5",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "linear",
+      "version": 1,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/linear.pdf",
+      "tex": "archive/20261213T021053Z/linear.tex",
+      "pdf_sha256": "94bebe64052475511c36e80669b45e0c7a257c8653d2937c7ac3880519964008",
+      "tex_sha256": "2dca3685254fa3c464a80379e7a487acb4f396300dbdb4e62fae2cd2315f6bd0",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "links",
+      "version": 1,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/links.pdf",
+      "tex": "archive/20261213T021053Z/links.tex",
+      "pdf_sha256": "e451590ae2929d42c33fc4f253a1911de35feebb8853755456a53007f9f5f981",
+      "tex_sha256": "bb75d935f66540792a1c2999a6746362f3ec5112737075f6b9fb172cdad03a5b",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "lower",
+      "version": 1,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/lower.pdf",
+      "tex": "archive/20261213T021053Z/lower.tex",
+      "pdf_sha256": "644cb1efe0ee99dc67506237c397323e800dcd5e6857a188c09dcda377d81c75",
+      "tex_sha256": "3635bc79d58e0087280420faa6efdf0eea63c30fdd2e88b603226ab3b5b9cd3d",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "outward",
+      "version": 2,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/outward.pdf",
+      "tex": "archive/20261213T021053Z/outward.tex",
+      "pdf_sha256": "9392fe46ba295347df64c07f01b292d28446f6765099a3f447fdd1a4be576a69",
+      "tex_sha256": "28521881326fbd8ac7fba3fc2a920bd67a484dc24d3cf1a3b53111dc0141949f",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "overlap",
+      "version": 1,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/overlap.pdf",
+      "tex": "archive/20261213T021053Z/overlap.tex",
+      "pdf_sha256": "0fa7d088f2de5f12a842a7c05649e4ff6eff148fac22b8fac046f846f757950e",
+      "tex_sha256": "8735c06e3fe5f9a328c8672918db655398fd9c7cd01f3f35c9e0e6c900377c53",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "peano",
+      "version": 1,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/peano.pdf",
+      "tex": "archive/20261213T021053Z/peano.tex",
+      "pdf_sha256": "081064efe473b7acd7857daf47eb2ee9cb923fd0e5baebeb9e160f0b48ea555b",
+      "tex_sha256": "ecd2a6fbe9705870bd732231fc749f1fd9cd88f6b7c03f38f3a18a16fd9616c3",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "powers",
+      "version": 1,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/powers.pdf",
+      "tex": "archive/20261213T021053Z/powers.tex",
+      "pdf_sha256": "ec804a6b7b89511e1cfbc9701f47db4bad9a587e4d8460f02d5db0c831a7eb85",
+      "tex_sha256": "f6879bfd5b650a2488e71396e85186c1101f11b7a4585da0db39c19e51e4d384",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "predictions",
+      "version": 1,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/predictions.pdf",
+      "tex": "archive/20261213T021053Z/predictions.tex",
+      "pdf_sha256": "758e46cb5cb41d9dcf490e0b11e7c96e9c05c24ae70ada505be616603e18264b",
+      "tex_sha256": "e2a8ab6a60224c03ee820acdc40f866f98b548551ec6407b7d9a96dd2b58b771",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "rotations",
+      "version": 2,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/rotations.pdf",
+      "tex": "archive/20261213T021053Z/rotations.tex",
+      "pdf_sha256": "f930bc9ce6eb984483b7d141d0af25e715f745d82d995a92126be6529429de85",
+      "tex_sha256": "e0fa549de9bd7ea37e610509a82e1df9e13f02cd4fb8dbb68624e9001be37e44",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "scales",
+      "version": 2,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/scales.pdf",
+      "tex": "archive/20261213T021053Z/scales.tex",
+      "pdf_sha256": "9e84be2967f6b045894f350db2ac3ff20fe7124b905569a3a5252231f67d940b",
+      "tex_sha256": "4aeaedfef0701b2e6cb54973d3b620043e5ed397cfc672c48e0f0c01b2afb55c",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "separating",
+      "version": 2,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/separating.pdf",
+      "tex": "archive/20261213T021053Z/separating.tex",
+      "pdf_sha256": "904538b5a0294b9bec22960141c2112aedc51615defc1fd3655e11c99be8491e",
+      "tex_sha256": "26244dd35be05507c59236cc2f8c5f6fca8f7fe385b26396180246f06c205fd6",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "separation",
+      "version": 1,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/separation.pdf",
+      "tex": "archive/20261213T021053Z/separation.tex",
+      "pdf_sha256": "02687f6dbe7d2696118e73336a5bcc7a5dc0597029953377181978de36a4239c",
+      "tex_sha256": "2cd859d0c4746f346ad823f5584f432ffff91862f3be6aad52a5b8742277a32c",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "shears",
+      "version": 2,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/shears.pdf",
+      "tex": "archive/20261213T021053Z/shears.tex",
+      "pdf_sha256": "ec05bcb33974896b2ab334380cf08dd9ed5d9e9918e8a1c7349d3e7d805ef466",
+      "tex_sha256": "5421dfd3a279ad2707a26f408e9d23b5205ebdde6391256d47782a60d563323d",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "support",
+      "version": 1,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/support.pdf",
+      "tex": "archive/20261213T021053Z/support.tex",
+      "pdf_sha256": "c805b2d2e81dead613e8d9c3a7d36f1d6e3efb14b638279824bf081ca476525a",
+      "tex_sha256": "8b29c24696e09f427839e4e2cacf5f11f50774d15eea43975b619f821105e6ba",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "variation",
+      "version": 1,
+      "batch": "B01",
+      "pdf": "archive/20261213T021053Z/variation.pdf",
+      "tex": "archive/20261213T021053Z/variation.tex",
+      "pdf_sha256": "7d6452b74d2a30cff8c58e35560ed1054b395bb9cc9f40f1d860a55734e24a57",
+      "tex_sha256": "a48f20a0a2371ef68e94f67d0c5d31b62fba8023c358486448687267290acb02",
+      "block_heights": [
+        979904,
+        979907
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "power",
+      "version": 1,
+      "batch": "B02",
+      "pdf": "archive/20261213T023235Z/power.pdf",
+      "tex": "archive/20261213T023235Z/power.tex",
+      "pdf_sha256": "0ad62ae891799af98ffe72c446ccd2b8a984b93ee998ef20321e76b18117aaa9",
+      "tex_sha256": "e20775ca29a735a2109d429fd6f1f5e0ce116546d89e94ba69175dcc342f68a0",
+      "block_heights": [
+        979910
+      ],
+      "historical_digest": false
+    },
+    {
+      "paper": "intrinsic",
+      "version": 1,
+      "batch": "B03",
+      "pdf": "archive/20261213T030608Z/intrinsic.pdf",
+      "tex": "archive/20261213T030608Z/intrinsic.tex",
+      "pdf_sha256": "6055bf11ab5de997e344c28a74f59b64c9c0e9e041b030e1d801f04e8d82f00d",
+      "tex_sha256": "12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
+      "block_heights": [],
+      "historical_digest": false
+    },
+    {
+      "paper": "regularity",
+      "version": 1,
+      "batch": "B04",
+      "pdf": "archive/20261213T032255Z/regularity.pdf",
+      "tex": "archive/20261213T032255Z/regularity.tex",
+      "pdf_sha256": "5f12da6b5eb54140320f2cc8e04ce721ac6d7a1b927beed93c989aedfc635194",
+      "tex_sha256": "efd07f9f7f52dc1aa1480f3f418c9001a15a0aef7a314dba2f393d2c5f434491",
+      "block_heights": [],
+      "historical_digest": false
+    },
+    {
+      "paper": "useful",
+      "version": 1,
+      "batch": "B05",
+      "pdf": "archive/20261213T034728Z/useful.pdf",
+      "tex": "archive/20261213T034728Z/useful.tex",
+      "pdf_sha256": "1ec853e1124e3f9b59e85567cfc85ae66ed2971bd4475d9071cafba4165a3b0b",
+      "tex_sha256": "12f33edd9fcfdf256770718bb25edbe806c42085b8aefca2556b2d7c69887dca",
+      "block_heights": [],
+      "historical_digest": false
+    },
+    {
+      "paper": "microscopic",
+      "version": 1,
+      "batch": "B06",
+      "pdf": "archive/20261213T040629Z/microscopic.pdf",
+      "tex": "archive/20261213T040629Z/microscopic.tex",
+      "pdf_sha256": "a6b41751038f1b893dda96743dae6b142f35f3e323f4117e2f1d5083f86a753f",
+      "tex_sha256": "621edf3af52bc983bd3897ac7b0ae4d946715b9805646f705b609246b91e3504",
+      "block_heights": [],
+      "historical_digest": false
+    },
+    {
+      "paper": "profiles",
+      "version": 1,
+      "batch": "B07",
+      "pdf": "archive/20261213T042020Z/profiles.pdf",
+      "tex": "archive/20261213T042020Z/profiles.tex",
+      "pdf_sha256": "334b4693851a7dc3cad50883bc5cd68224ffd632d7cc3b7a65e2ce82b220520c",
+      "tex_sha256": "5015afb1d0e9d13c96e87097c646972a95e7b36a81a6e0960b37cfa88acadf37",
+      "block_heights": [],
+      "historical_digest": false
+    },
+    {
+      "paper": "aperture",
+      "version": 1,
+      "batch": "B08",
+      "pdf": "archive/20261213T042706Z/aperture-v1.pdf",
+      "tex": "archive/20261213T042706Z/aperture-v1.tex",
+      "pdf_sha256": "78603a2ea05773819ae7e3b1cb7543fc403ac42373f057baf86d91d28e50a838",
+      "tex_sha256": "12ef531efca6938e20f889a26060d22fb82ef6f63bdd0a712ede98b527dc7607",
+      "block_heights": [],
+      "historical_digest": true
+    },
+    {
+      "paper": "corridors",
+      "version": 1,
+      "batch": "B08",
+      "pdf": "archive/20261213T042706Z/corridors-v1.pdf",
+      "tex": "archive/20261213T042706Z/corridors-v1.tex",
+      "pdf_sha256": "6788d000f0cf26456e3ad6b94258659894bfe43fbc5d35980d65ef5e54e29986",
+      "tex_sha256": "f4f061e4a2bb459ad034638b3876a57cc3ca764026a8a68556d6b3789aa137d9",
+      "block_heights": [],
+      "historical_digest": true
+    },
+    {
+      "paper": "growth",
+      "version": 1,
+      "batch": "B08",
+      "pdf": "archive/20261213T042706Z/growth-v1.pdf",
+      "tex": "archive/20261213T042706Z/growth-v1.tex",
+      "pdf_sha256": "f0683a1dd61f205393467e0469ef64e6dd4bd02aeaf5771ce43381b1966b8968",
+      "tex_sha256": "cda2114a9599e2ac9d092a1b90666496d1c7d014edcb195d044a925dc4b78df0",
+      "block_heights": [],
+      "historical_digest": true
+    },
+    {
+      "paper": "lattice",
+      "version": 1,
+      "batch": "B08",
+      "pdf": "archive/20261213T042706Z/lattice-v1.pdf",
+      "tex": "archive/20261213T042706Z/lattice-v1.tex",
+      "pdf_sha256": "736fc10dfb8d0e2650eafb1b5bfa70c814caff9d8bda4269e8732d7d9bddc440",
+      "tex_sha256": "cf3c4d7f343eeab02a57034bc6646972e7e900c72ea09c44e1fd662d28ef0cdf",
+      "block_heights": [],
+      "historical_digest": true
+    },
+    {
+      "paper": "outward",
+      "version": 1,
+      "batch": "B08",
+      "pdf": "archive/20261213T042706Z/outward-v1.pdf",
+      "tex": "archive/20261213T042706Z/outward-v1.tex",
+      "pdf_sha256": "561a7f39dc8d416645dfeb74afca662caf8c0965a6ece7a4c819974be19458ab",
+      "tex_sha256": "c0a28707618348a97710bfae3447979eebd6a3f9460a4f2652f13f1f33113d66",
+      "block_heights": [],
+      "historical_digest": true
+    },
+    {
+      "paper": "rotations",
+      "version": 1,
+      "batch": "B08",
+      "pdf": "archive/20261213T042706Z/rotations-v1.pdf",
+      "tex": "archive/20261213T042706Z/rotations-v1.tex",
+      "pdf_sha256": "40080c6e37c2a1ac7e6dddd0d4e6b4c70395fa2afee1d878361a5f3aebbda465",
+      "tex_sha256": "6dd1031726eeefa79011a614d4fbd6823bf3a9949e39257379782129a8521f4d",
+      "block_heights": [],
+      "historical_digest": true
+    },
+    {
+      "paper": "scales",
+      "version": 1,
+      "batch": "B08",
+      "pdf": "archive/20261213T042706Z/scales-v1.pdf",
+      "tex": "archive/20261213T042706Z/scales-v1.tex",
+      "pdf_sha256": "33ae7a962d959f1625dccf859e70ad19f786b084f62516c2bda6b6d56b660b93",
+      "tex_sha256": "b60d02207d4073585490c34170340cc4fa2def5e255dcfb4993b99869949ce82",
+      "block_heights": [],
+      "historical_digest": true
+    },
+    {
+      "paper": "separating",
+      "version": 1,
+      "batch": "B08",
+      "pdf": "archive/20261213T042706Z/separating-v1.pdf",
+      "tex": "archive/20261213T042706Z/separating-v1.tex",
+      "pdf_sha256": "4f7dfb7f3fc8be4f982b177c7b5384abda8ac4954493a72cba8005fc8a2e66df",
+      "tex_sha256": "7016efc28d6f4ba24781ebf57b3e9c114e5ebf5d94fab206f9f8b06bcac9c0d0",
+      "block_heights": [],
+      "historical_digest": true
+    },
+    {
+      "paper": "shears",
+      "version": 1,
+      "batch": "B08",
+      "pdf": "archive/20261213T042706Z/shears-v1.pdf",
+      "tex": "archive/20261213T042706Z/shears-v1.tex",
+      "pdf_sha256": "739a4d55d852e0fea85e20c457e8e28a563bb10f27d6c2dcbceccf248ecc7d93",
+      "tex_sha256": "a9713304a72cbfa4416613fc5c080ce8365785c472f64ab64c3aa957b8d87c65",
+      "block_heights": [],
+      "historical_digest": true
+    },
+    {
+      "paper": "directions",
+      "version": 1,
+      "batch": "B09",
+      "pdf": "archive/20261213T044444Z/directions.pdf",
+      "tex": "archive/20261213T044444Z/directions.tex",
+      "pdf_sha256": "0f4a89e25d8a516a0ac706c47b204ab4cd8b7d896434b1dae9cf50affe99a6f3",
+      "tex_sha256": "be0b413cec90499352b513bc866a94ca74a8d4063e30da2b2b6e295139b4ede4",
+      "block_heights": [],
+      "historical_digest": false
+    },
+    {
+      "paper": "crowding",
+      "version": 1,
+      "batch": "B10",
+      "pdf": "archive/20261213T050134Z/crowding.pdf",
+      "tex": "archive/20261213T050134Z/crowding.tex",
+      "pdf_sha256": "179bab3f4e53c17930dab84c1db2c94bedc67953828b1c33b5c842da4b6987da",
+      "tex_sha256": "07be512bd342f909d0d93442912c8ff90c93a802d1d135cc7a7900c5ae3bab8f",
+      "block_heights": [],
+      "historical_digest": false
+    }
+  ],
+  "batches": {
+    "B01": {
+      "folder": "archive/20261213T021053Z",
+      "submitted_utc": "2026-12-13 02:10:53",
+      "manifest_sha256": "a978e943c3edc713b28570140be8c22b77ae2cdbbcfd0f330600c6d4f9da9a5e",
+      "last_check_utc": "2026-12-13T02:54:03+00:00",
+      "files": 49,
+      "confirmed": 49,
+      "heights": [
+        979904,
+        979907
+      ]
+    },
+    "B02": {
+      "folder": "archive/20261213T023235Z",
+      "submitted_utc": "2026-12-13 02:32:35",
+      "manifest_sha256": "573ae4cac70c72fa76ad3c7d0d30019c01d645115c3deb2694cf2d6ddab7e82f",
+      "last_check_utc": "2026-12-13T03:40:52+00:00",
+      "files": 3,
+      "confirmed": 3,
+      "heights": [
+        979910
+      ]
+    },
+    "B03": {
+      "folder": "archive/20261213T030608Z",
+      "submitted_utc": "2026-12-13 03:06:08",
+      "manifest_sha256": "b6a984beb70dbd098475cd3681aca1fc34d3dc27a89f770d251e5e27d3ae232c",
+      "last_check_utc": "2026-12-13T04:21:44+00:00",
+      "files": 3,
+      "confirmed": 0,
+      "heights": []
+    },
+    "B04": {
+      "folder": "archive/20261213T032255Z",
+      "submitted_utc": "2026-12-13 03:22:55",
+      "manifest_sha256": "ed91da4bd3f87dff8ea5510b264b4325052dfb3f3ffc3c2b1aca5b2de19621f6",
+      "last_check_utc": "2026-12-13T04:21:45+00:00",
+      "files": 3,
+      "confirmed": 0,
+      "heights": []
+    },
+    "B05": {
+      "folder": "archive/20261213T034728Z",
+      "submitted_utc": "2026-12-13 03:47:28",
+      "manifest_sha256": "c5273f175329ea728ade32daa58e93d52d807179b98075570c0dcbe94993e8b9",
+      "last_check_utc": "2026-12-13T04:21:46+00:00",
+      "files": 3,
+      "confirmed": 0,
+      "heights": []
+    },
+    "B06": {
+      "folder": "archive/20261213T040629Z",
+      "submitted_utc": "2026-12-13 04:06:29",
+      "manifest_sha256": "ca4a86a6da8f3c3790158d3ead722071240e66e9dd1f8a02a5397f3b47ca483a",
+      "last_check_utc": "2026-12-13T04:06:31+00:00",
+      "files": 3,
+      "confirmed": 0,
+      "heights": []
+    },
+    "B07": {
+      "folder": "archive/20261213T042020Z",
+      "submitted_utc": "2026-12-13 04:20:20",
+      "manifest_sha256": "b59d533b7ba4a13600df13a990b1798b67f9d62fc345cc92cb3b20026f452658",
+      "last_check_utc": "2026-12-13T04:20:22+00:00",
+      "files": 3,
+      "confirmed": 0,
+      "heights": []
+    },
+    "B08": {
+      "folder": "archive/20261213T042706Z",
+      "submitted_utc": "2026-12-13 04:27:06",
+      "manifest_sha256": "e629563db844d78988b1870b5261859d4a93abe1e0d26a6ead80c7874fce6610",
+      "last_check_utc": "2026-12-13T04:27:10+00:00",
+      "files": 19,
+      "confirmed": 0,
+      "heights": []
+    },
+    "B09": {
+      "folder": "archive/20261213T044444Z",
+      "submitted_utc": "2026-12-13 04:44:44",
+      "manifest_sha256": "021f569198a256d85c051c5cbc95e20aa96fddf7285d01ed7ebba62e22237190",
+      "last_check_utc": "2026-12-13T04:44:46+00:00",
+      "files": 3,
+      "confirmed": 0,
+      "heights": []
+    },
+    "B10": {
+      "folder": "archive/20261213T050134Z",
+      "submitted_utc": "2026-12-13 05:01:34",
+      "manifest_sha256": "5c5c7f9ad65dbed80c8f0e9da73b19c883be5a2960fadf8ae41d40f216052167",
+      "last_check_utc": "2026-12-13T05:01:35+00:00",
+      "files": 3,
+      "confirmed": 0,
+      "heights": []
+    }
+  },
+  "bitcoin_headers": {
+    "979907": {
+      "height": 979907,
+      "block_hash": "000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f",
+      "block_time_utc": "2026-12-13T02:28:59+00:00",
+      "merkle_root": "577f5940b67bb7db95967383ee3f5c8af8020381a487bd20f06325f26a1a6312",
+      "header_hex": "00e05823b2a83e5bc0844aec2ea741acf5d71c466e5e75b24d390000000000000000000012631a6af22563f020bd87a4810302f88a5c3fee83739695dbb77bb640597f57eb021e6b091702177ed1f97e"
+    },
+    "979904": {
+      "height": 979904,
+      "block_hash": "000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092",
+      "block_time_utc": "2026-12-13T02:19:23+00:00",
+      "merkle_root": "9ad7da01f7de3c4c897fba8542b4a2cdf652376443d62e367c1b3b1bee60850f",
+      "header_hex": "00e0ff3f3a2749516b58548f7684f7ffb858c3476ef08da76868000000000000000000000f8560ee1b3b1b7c362ed643643752f6cda2b44285ba7f894c3cdef701dad79aab001e6b09170217d90293a8"
+    },
+    "979910": {
+      "height": 979910,
+      "block_hash": "000000000000000000012ed933d918e050f2c4af4636f45f72d6555c581bc406",
+      "block_time_utc": "2026-12-13T02:37:45+00:00",
+      "merkle_root": "0b6f8cae3e30cd2e9bb23fdbb256eedbeebc995c8f2dd53e65a94d7c17af06dd",
+      "header_hex": "000010208c421fe4688f8e832ed117c9f5fb2d5462e67287ca2f00000000000000000000dd06af177c4da9653ed52d8f5c99bceedbee56b2db3fb29b2ecd303eae8c6f0bf9041e6b09170217c2b1a872"
+    }
+  }
+}

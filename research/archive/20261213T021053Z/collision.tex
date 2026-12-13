@@ -1,0 +1,361 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Collision estimates at a transverse cut}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Collision estimates at a transverse cut}\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\op}{\mathcal O_1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\Ang}{\operatorname{ang}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lat}{\textup{[L]}}
+\newcommand{\iso}{\textup{[I]}}
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{thm}[prop]{Theorem}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\KL}{\operatorname{KL}}
+\numberwithin{equation}{section}
+\title{Collision estimates at a transverse cut}
+\author{\normalsize Research note for discussion \quad\textbullet\quad Proposed proofs}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent Two optimal paths have a common environment up to a cut and independent environments afterwards. How often do they enter the last common slab through the same cell? We obtain the order~$K^{-1/3}$ for the directed landscape, including the distinction between the entrance and the exit of the slab. For planar isotropic first-passage percolation (FPP) we reduce the question to simultaneous inequalities at~$O(\log K)$ displacements on a line. The estimate for these inequalities in FPP remains open. A separate note~\cite{sep} proposes a power bound for FPP with an unspecified positive exponent. In particular this note does not prove the KPZ exponent for the models of Armstrong and Bou-Rabee~\cite{AB}.
+
+\section{The common environment}
+
+Use independent unit-time increments of the directed landscape~$\cL$ on the time interval~$[0,K]$, where~$K\ge 2$ is an integer. Let~$\Pi$ be the geodesic from~$(0,0)$ to~$(0,K)$, and~$\cF_i$ the environment through time~$i$. For a real random variable~$X$, put
+\begin{equation*}
+ H_i(X)=\E\sum_{j\in\Z}\PP\big(X\in[j,j+1)\mid\cF_i\big)^2\,.
+\end{equation*}
+This is the probability of equal cell indices for two copies conditionally independent given~$\cF_i$. The time and space units correspond to the length of one slab and its natural transverse scale.
+
+\begin{thm}\label{DL}
+There are absolute constants~$0<c<C<\infty$ such that
+\begin{equation}\label{exact}
+ c K^{-1/3}\le \frac1K\sum_{i=1}^K H_i(\Pi(i-1))\le C K^{-1/3}\,.
+\end{equation}
+The same bounds hold with~$\Pi(i)$ in place of~$\Pi(i-1)$.
+\end{thm}
+
+The exponent comes from three independent profiles. At the cut the objective functions for the two maximizers are~$A+B_1$ and~$A+B_2$. In their Brownian comparison the shared~$A$ gives correlation~$1/2$. The constraints on both profiles correspond to a wedge of angle~$2\pi/3$. A particular cell in a window of width~$D$ costs a factor~$D^{-3/4}$ on each side. Summing over the cells gives~$D^{-1/2}$. Here~$D$ is of order~$K^{2/3}$ in the middle of the time interval. For the entrance estimate a whole additional shared slab intervenes. We keep its random cost in the calculation to avoid a logarithmic loss.
+
+\section{A Brownian estimate}\label{wedge}
+
+Let~$Z$ be planar Brownian motion whose covariance matrix per unit time has diagonal entries~$4$ and off-diagonal entries~$2$. Write~$\mathbf e=(1,1)$. After applying the inverse square root of the covariance, the negative quadrant is a wedge~$W$ of angle~$2\pi/3$, since the two transformed negative axes have inner product equal to minus one half the product of their lengths. Write~$p=\pi/(2\pi/3)=3/2$.
+
+\begin{lemma}\label{drift}
+For~$D>0$, $u\ge0$, $d\in\R$ and two independent copies~$Z_1,Z_2$,
+\begin{align}
+ &\PP\big(Z_1(t)+dt\mathbf e\le u\mathbf e,\ 
+ Z_2(t)-dt\mathbf e\le u\mathbf e\ \text{for }0\le t\le D\big)\notag\\
+ &\hspace{12mm}\le C (1+|d|\sqrt D)^p
+ (u/\sqrt D)^{2p}\exp(-c d^2D+C|d|u)\,.\label{driftbound}
+\end{align}
+Inequalities between vectors are coordinatewise.
+\end{lemma}
+
+\begin{proof}
+First, for standard planar Brownian motion started at radius~$r\le 1/2$ inside~$W$, the probability of surviving in~$W$ to time one is at most~$Cr^p$. Indeed the probability of reaching the unit circle before the rays is bounded by~$Cr^p$ by the harmonic extension of one on the arc and zero on the rays. In polar coordinates with angle~$\theta$ measured from one ray this extension is
+\begin{equation*}
+ \frac4\pi\sum_{k\ge1,\ k\ {\rm odd}}\frac{r^{kp}\sin(kp\theta)}{k}\,.
+\end{equation*}
+The expected exit time from the truncated wedge is also at most~$Cr^p$. A nonnegative supersolution, now with angle~$\phi$ measured from the bisector and~$\omega=2\pi/3$, is
+\begin{equation*}
+ C r^p\cos(p\phi)+\frac{r^2}{2}\left(\frac{\cos(2\phi)}{\cos\omega}-1\right)\,.
+\end{equation*}
+Applying the Brownian generator~$\frac12\Delta$ gives~$-1$. The second term vanishes linearly at the rays and~$p<2$, so a fixed~$C$ suffices. Optional stopping gives the claim, first away from the vertex and then by a limit. The survival bound follows by Markov's inequality.
+
+By scaling take~$D=1$ and~$d\ge0$. On the adverse side the drift likelihood up to time one is~$\exp(d\,\mathbf e^\top\Sigma^{-1}Z(1)-d^2\mathbf e^\top\Sigma^{-1}\mathbf e/2)$, where~$\Sigma$ is the covariance above. On the survival event for the driftless path this is bounded by~$\exp(Cdu-cd^2)$, since~$\Sigma^{-1}\mathbf e$ has positive entries. This gives the first factor~$C u^p\exp(Cdu-cd^2)$.
+
+On the favorable side keep only the time interval of length~$(1+d)^{-2}$. After scaling its drift is bounded and its initial distance from the vertex is comparable to~$r=u(1+d)$. A bounded drift changes the survival upper bound~$Cr^p$ by at most a constant factor. For small~$r$, on paths staying inside the unit circle the likelihood is bounded. On paths reaching it before the rays, stop at the hit, where the likelihood is again bounded, and use the arc estimate. For larger~$r$ just use one. Multiplying proves~\eqref{driftbound}.
+\end{proof}
+
+We will also need a lower bound. For driftless~$Z$ from zero, the event of strictly negative coordinates throughout~$[h,t]$, with both coordinates bounded away from zero at~$t$ and the path bounded up to~$t$, has probability at least~$c h^{p/2}$ for~$t\in[3/4,5/4]$ and small~$h$. The bounds on the endpoint and path here can be chosen as fixed constants. To verify this, require at~$h$ a point of radius comparable to~$\sqrt h$ in a central subcone, with the path bounded up to~$h$. Brownian scaling gives constant probability. Starting there, the chance of hitting the middle third of a circular arc of small fixed radius~$a$ before the rays is at least~$c(\sqrt h/a)^p$. This follows from the same sine expansion with boundary data the indicator of the middle third, whose first coefficient is positive. By the exit-time estimate the chance of taking more than~$1/4$ time to exit this sector is at most~$Ca^2(\sqrt h/a)^p$. Choose~$a$ small, then use a fixed positive probability of staying in an interior ball up to the final time. This proves the lower bound. For three independent scalar Brownian motions of variance rate two producing~$Z$ by taking the two sums, we can also require all three motions to stay bounded. The unused orthogonal coordinate is an independent Brownian motion.
+
+
+\section{The upper bound with one shared slab}\label{upper}
+
+Write~$a=i-1$, $b=K-i$, $m=\min(a,b)$ and~$D=m^{2/3}$. Take~$m\ge(\log K)^3$ and~$K$ large. The other cuts contribute at most~$O((1+\log^3 K)/K)$ to the average. By metric composition and independence of increments~\cite[Definition 10.1 and Lemma 10.2]{DOV}, two copies with the same environment up to time~$i$ choose pairs~$(x_l,y_l)$, $l=1,2$, maximizing
+\begin{equation}\label{twocuts}
+ A(x)+S(x,y)+B_l(y)\,.
+\end{equation}
+Here~$A$ is the profile from the start to time~$a$, $S$ is the shared unit Airy sheet from time~$a$ to time~$i$, and~$B_l$ are independent profiles to the terminal point. These four objects are independent. The times of the profiles~$A,B_1,B_2$ are~$a,b,b$, respectively. A time~$s$ profile has the law of
+\begin{equation}\label{profile}
+ s^{1/3}\cA_1(x/s^{2/3})-x^2/s\,,
+\end{equation}
+where~$\cA_1$ is the stationary top Airy line. We use spatial reflection for the reversed profile, harmless by reversibility of the Airy process. The maximizers are a.s. unique for these deterministic endpoints~\cite[Theorem 1.7]{DOV}.
+
+By the modulus of continuity in that theorem and scaling to duration~$K$, except with probability at most~$K^{-10}$ we have
+\begin{equation}\label{window}
+ |x_l|\le D^2/2,\qquad |y_l-x_l|\le \eta D/4,\qquad l=1,2
+\end{equation}
+for any fixed small~$\eta>0$ and all sufficiently large~$K$. Indeed, compare~$x_l$ with the nearer endpoint at time distance at most~$m+1$. The modulus at distance~$s$ is bounded by~$C_* s^{2/3}\log^{1/3}(2K/s)$ with~$\PP(C_*>u)\le C e^{-cu^3}$. Apply it also with~$s=1$.
+
+\paragraph{Comparison at a single cell.}
+Fix an integer~$j$ with~$|j|\le D^2$, and write~$I=[j,j+1]$. Consider the event that both~$x_l$ are in~$I$ and both~$y_l$ are within~$\eta D/2$ of~$j$. Sort it by the integer
+\begin{equation*}
+ r=\max\{2,\lceil |y_1-j|\rceil,\lceil |y_2-j|\rceil\}\le\eta D\,.
+\end{equation*}
+Let~$U_r$ be the sum of the three maximum absolute profile increments relative to~$j$ on~$[j-r,j+r]$. Put
+\begin{equation*}
+ M_l=\max_{|z-j|\le 2D}\big(A(z)+B_l(z)-A(j)-B_l(j)\big)\,,
+\end{equation*}
+and choose a maximizing~$z_l$ using just those profiles. A competitor in~\eqref{twocuts} uses~$x=y=z_l$. For the chosen paths the short sheet costs at most a random constant minus~$c|y_l-x_l|^2$. More precisely the nonnegative random variable
+\begin{equation*}
+ V_0=1+\sup_{x\in I,\,y\in\R}\big(S(x,y)+|y-x|^2/2\big)_+
+             +\sum_{l=1}^2(-S(z_l,z_l))_+
+\end{equation*}
+satisfies~$\PP(V_0>v\mid A,B_1,B_2)\le C\exp(-cv^{3/2})$. For the supremum, spatial and skew stationarity of the parabolically corrected sheet~\cite[Lemma 10.2]{DOV} give its supremum on every translated unit square the same tail as on the square at the origin. On that square~\cite[Corollary 10.7]{DOV} gives the required exponent. Translate~$I$ to~$[0,1]$ and split the second coordinate into unit intervals indexed by~$k$. Summing~$Ce^{-c(v+c'k^2)^{3/2}}$ for~$|k|\ge 3$ gives the bound. The diagonal terms use independence from the profiles.
+
+Consequently on the cell event
+\begin{equation}\label{necessary-cell}
+ \max_l M_l\le U_r+V_0,\qquad c r^2\le U_r+V_0\,.
+\end{equation}
+For the second inequality use~$M_l\ge0$ for the path with the larger displacement, decreasing~$c$ for bounded~$r$. Both inequalities become easier as~$V_0$ increases. Thus for an upper bound on the probability for a given~$j,r$ we can replace~$V_0$ by an independent~$V$ with tail~$\min(1,C e^{-cv^{3/2}})$. This comparison conditions on the entire three profiles. It does not require independence of the sheet value at a random maximizer of~\eqref{twocuts}.
+
+\paragraph{Replacing the three profiles.}
+On~$[j-2D,j+2D]$, after subtracting their values at~$j$, the profile laws are dominated, with a universal multiplicative constant, by independent two-sided Brownian motions of variance rate two with respective linear drifts
+\begin{equation}\label{drifts}
+ -2(j-2D)/a,\quad -2(j-2D)/b,\quad -2(j-2D)/b\,.
+\end{equation}
+Indeed, start at~$j-2D$, use stationarity in~\eqref{profile}, and expand the parabola about the left endpoint. The remaining parabolic Airy increments are observed for rescaled length~$4D/s^{2/3}\le4$. Apply Dauvergne's bounded density theorem~\cite[Corollary 1.3]{Dau} on~$[0,4]$, restrict and rescale. Reanchoring at~$j$ preserves the domination. In particular no density constant depends on the cut, its transverse position or~$K$.
+
+The two sums in these Brownian coordinates have the same drift~$d=-2(j-2D)(a^{-1}+b^{-1})$. Write~$q=|d|\sqrt D$. Then~$q$ is comparable to~$|j-2D|/D$ since~$m=D^{3/2}$. The three individual drift magnitudes are at most~$|d|$. On the central window~$[j-r,j+r]$ we have
+\begin{equation*}
+ U_r\le C(\sqrt r\,G+|d|r),\qquad \PP(G>u)\le C e^{-cu^2}
+\end{equation*}
+by Brownian scaling and reflection. Use a~$G$ measurable on that window and independent of~$V$.
+
+Conditional on the central window and~$V$, the increments for a distance~$D$ outward from its two ends are independent copies of the pair in Lemma~\ref{drift}, with opposite drifts. By~\eqref{necessary-cell} both must stay below~$2U_r+V$. Writing~$H=1+2U_r+V$, the probability for~$j,r$ is therefore bounded by
+\begin{equation}\label{weight}
+ C D^{-3/2}(1+q)^p
+ \E\left[H^3\one_{\{H\ge c r^2\}}
+ \exp\left(-c_0 q^2+C_0 q H/\sqrt D\right)\right]\,.
+\end{equation}
+In this expression we can restrict to~$V\le\eta' D^2$ at the cost of adding~$C e^{-c_{\eta'}D^3}$ to the probability, by making the restriction before applying Lemma~\ref{drift}.
+
+Here is the integrability check. For arbitrarily small fixed~$\sigma>0$, take~$\eta,\eta'$ sufficiently small. Young's inequality,~$r\le\eta D$ and~$V^2/D\le\sqrt{\eta'}V^{3/2}$ on the restricted event give
+\begin{equation*}
+ C_0 q H/\sqrt D\le c_0 q^2/2+\sigma(G^2+V^{3/2})+C_\sigma\,.
+\end{equation*}
+Also~$H\ge c r^2$ forces~$G^2+V^{3/2}+q^2\ge c' r^3-C$, by bounding the three terms~$\sqrt r\,G$, $qr/\sqrt D$ and~$V$ separately. Absorb the polynomial factors into the remaining exponential moments. This gives
+\begin{equation}\label{cellbound}
+ C D^{-3/2}e^{-c(q^2+r^3)}+C e^{-c_{\eta'}D^3}
+\end{equation}
+as an upper bound for the cell event at~$j,r$. The sum of~$e^{-cq^2}$ over~$j$ is at most~$CD$, so the probability is at most~$C D^{-1/2}+K^{-10}$ after summation and~\eqref{window}. This is~$C m^{-1/3}+K^{-10}$.
+
+For the exit cell, use~$a=i$, $b=K-i$ and the single maximizations of~$A+B_l$. There is no intervening sheet. Take~$r=2$, $V$ a fixed large constant and use only the first inequality in~\eqref{necessary-cell}. The same bound follows. Summation over the cuts proves both upper bounds in Theorem~\ref{DL}.
+
+
+\section{The lower bound}
+
+It suffices to prove a lower bound at the exit for~$i/K\in[1/3,2/3]$. Indeed, for each cell indicator conditional Jensen gives~$H_i(\Pi(i-1))\ge H_{i-1}(\Pi(i-1))$. Normalize the full time interval to~$[0,1]$. The cell size becomes~$\delta=K^{-2/3}$. The three independent profiles in~\eqref{profile} have durations in~$[1/3,2/3]$.
+
+Realize each profile as the top of its own scaled parabolic Airy line ensemble. Condition on its exterior outside~$(-2,2)$ and on all lower curves. By the Brownian Gibbs property, as stated in~\cite[Section 1]{Dau}, the conditional laws are independent variance-two Brownian bridges conditioned to stay above the respective second curves. The variance rate stays two under the time and space changes in~\eqref{profile}.
+
+We can restrict the conditioning data to an event of uniformly positive probability on which all the following hold for fixed~$L<\infty$ and~$\kappa>0$.
+\begin{itemize}
+\item All six top endpoints have absolute value at most~$L$. All top values outside the interval and all second curves on the interval are bounded above by~$L$.
+\item Within distance~$\kappa$ of either endpoint the second curve is below the top endpoint value there by at least~$\kappa$.
+\end{itemize}
+Indeed the durations range over a compact subset of~$(0,\infty)$. Use independent unscaled ensembles and dilate them for all these durations. On compact sets the curves are continuous and strictly ordered, and the parabolic top goes to minus infinity at infinity, for example by~\cite[Corollary 10.7]{DOV} applied to its profile law. Thus increasing~$L$ and decreasing~$\kappa$ gives the assertion.
+
+Fix a cell centered at~$x\in[-1/4,1/4]$. We show that both maxima belong to the interior of this cell with conditional probability at least~$c\delta^{3/2}$. For a lower bound work with unconditioned bridges and require them to clear their lower curves. The normalizing probability is at most one. Require their three values at~$x$ to lie in~$[H,H+1]$ for a large fixed~$H$. This has probability bounded below uniformly by the Gaussian densities.
+
+On~$[-1,1]$ on either side of~$x$, measure the three increments outward from~$x$. Under independent Brownian motions require the two sums to be strictly negative from distance~$\delta/3$ until reaching the respective end of~$[-1,1]$. Require also the fixed bound on all increments and the strict negative margins at the ends provided by the lower bound in Section~\ref{wedge}. This costs at least~$c\delta^{3/4}$ on each side. It also gives a uniform lower bound up to constants for the bridges to the prescribed endpoints at~$\pm2$. In fact the density factor is a product of ratios of Gaussian transition densities, with remaining duration one and all positions in a fixed compact set. Take~$H$ larger than~$L$ plus the increment bound plus two.
+
+On each of the two remaining unit intervals one can connect to the given endpoints above the barriers, keeping both sums strictly below their values at~$x$. For example, interpolate first to three common heights~$L+1$ by the time the distance to the endpoint is~$\kappa/2$, and then interpolate to the prescribed endpoints. On the first part every individual value exceeds~$L$, and on the second part the endpoint condition on the lower curve applies. The two sums retain a uniform strict margin by linearity. A small fixed tube about these piecewise linear connectors has uniformly positive bridge probability, by the Gaussian midpoint densities at the specified split and Brownian bridge small-ball probabilities. The sums outside~$[-2,2]$ are below their values at~$x$ as well.
+
+The events of both maxima in a given cell are disjoint over the cells. Summing over at least~$c/\delta$ of them gives~$c\delta^{1/2}=cK^{-1/3}$ for each of the indicated cuts. This proves Theorem~\ref{DL}, adjusting constants for bounded~$K$.
+
+
+\paragraph{The continuous cut.}
+For a geodesic~$X$ from zero to zero in time one, let~$X'$ share the landscape through~$t$ and have independent future. Then
+\begin{equation}\label{continuous}
+ c\sqrt r\le\int_0^1\PP(|X_t-X'_t|\le r)\,\diff t\le C\sqrt r
+ \qquad (0<r<1)\,.
+\end{equation}
+Indeed, rescale to duration~$K=r^{-3/2}$ so the distance threshold becomes one. Equality of unit cell indices implies distance at most one. Conversely, distance at most one implies equal or neighboring indices, whose conditional probability is at most three times the sum of squared conditional cell masses by Cauchy--Schwarz. The exit proof used only the two profile durations and applies at real cuts~$u=Kt$. Its upper bound for~$m=\min(u,K-u)\ge(\log K)^3$ is~$C m^{-1/3}+K^{-10}$. Integrate it in~$u$ and divide by~$K$, charging one on the omitted end intervals. The lower bound above holds throughout the middle third. This gives~\eqref{continuous} for small~$r$, and monotonicity handles the rest. In particular the limsup in~\cite[(9.4)]{sep} is a limit equal to~$1/2$ in this model.
+
+\section{What suffices in planar isotropic FPP}\label{FPP}
+
+We return to Assumption~A of~\cite{AB} in dimension two, with the time constant normalized to one. The argument here uses no hypothesis on a scaling limit. Fix~$1/3\le\chi<1/2$ and set
+\begin{equation*}
+ Q_s=A s^\chi,\qquad W_s=\sqrt{s Q_s},\qquad \xi=(1+\chi)/2,\qquad
+ \alpha=\chi/\xi\,.
+\end{equation*}
+In this section~$A\ge1$ is the induction prefactor. Suppose~\cite[(3.1), (3.3)]{AB} hold with this~$Q$, that is,~$\ps{T_s-s}\le Q_s$ for~$1\le s\le N/2$ and~$Q_N\le C\sqrt{N\log(2+N)}$. Use~$Kn\in[N/8,N]$, with~$K$ large and then~$N$ sufficiently large depending on~$K$. Every estimate below is uniform in the allowed~$A$. We use the free passage time~$T$, the slab times of~\cite[(1.3)]{AB} and the original minimum~$F$ of~\cite[(1.4)]{AB}. The estimates in Sections~4--5 of that paper apply with~$1/3$ in place of~$2/5$ in the summable dyadic bounds, the choice of the fixed subdivision in Lemma~4.4 and the endpoint modulus of Lemma~5.2.
+
+For each cut~$1\le i<K$ write~$m=\min(i,K-i)$ and~$D=m^\xi$. Define~$P_i(z)$ as minus the passage time from the initial point to~$(in,zW_n)$ restricted to the single broad slab of width~$in$. Independently construct~$R_{i,1}(z)$ and~$R_{i,2}(z)$ as minus the times from this point to the terminal point in two independent copies of the remaining broad slab. Put
+\begin{equation*}
+ U_{i,l}(z)=P_i(z)+R_{i,l}(z),\qquad l=1,2\,.
+\end{equation*}
+The shared profile is independent of the two remaining profiles. For the unit-width entrance cells in these transverse coordinates, let~$\cC_K$ be the average collision probability of the minimizing chain, with independent futures after slab~$i$, as in~\eqref{exact}. Define~$\cC_K^{\rm out}$ using exit cells instead.
+
+\paragraph{A sparse test.}
+Fix~$\Delta>0$ and use the radii
+\begin{equation*}
+ r_k=(\log K)^{10}\exp(k\Delta),\qquad
+ k\in\Z_{\ge0},\quad r_k\le D/(\log K)^{10}\,.
+\end{equation*}
+For an integer~$j$ and a fixed large~$C_0$ let~$E_{ij}$ be the event
+\begin{equation}\label{sparse}
+ U_{i,l}(j\pm r_k)-U_{i,l}(j)\le C_0 Q_n\log K
+ \qquad\text{for both signs, both~$l$ and every~$k$ above}\,.
+\end{equation}
+This only asks about differences relative to a predetermined point. It makes no reference to a random maximizer, a path selected by tie breaking or a path exposed by a filtration.
+
+\begin{prop}\label{reduction}
+For~$C_0$ sufficiently large depending on the law,
+\begin{equation}\label{reductionbound}
+ \max(\cC_K,\cC_K^{\rm out})\le C K^{-1/2}+
+ \frac1K\sum_{\substack{1\le i<K\\m\ge \sqrt K}}\ 
+ \sum_{|j|\le C_0 D\sqrt{\log K}}\PP(E_{ij})\,.
+\end{equation}
+Consequently if for each~$\eps>0$ some fixed~$\Delta>0$ gives, on this range,
+\begin{equation}\label{missing}
+ \PP(E_{ij})\le C_\eps D^{-3/2+\eps}\,,
+\end{equation}
+then~$\max(\cC_K,\cC_K^{\rm out})\le K^{-\xi/2+o(1)}$. If~\eqref{missing} holds for each~$\chi\in(1/3,1/2)$ at scales with~$\Var T_{Kn}\ge c Q_{Kn}^2$ for every fixed~$c>0$, then for each such~$\chi$,
+\begin{equation}\label{conditional-kpz}
+ \ps{T(0,x)-|x|}\le C_\chi |x|^\chi\qquad (|x|\ge1)\,.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Couple two rows with the same first~$i$ slabs and independent remaining slabs. Write~$X_j$ for the transverse coordinate of the selected chain at face~$j$ in units of~$W_n$ in either row. For each cut there is an event of probability at least~$1-C K^{-10}$ on which both rows satisfy
+\begin{equation}\label{pathmod}
+ |X_i|\le C m^\xi\sqrt{\log K},\qquad |X_i-X_{i-1}|\le C\sqrt{\log K}\,.
+\end{equation}
+Here is a derivation. By~\cite[(4.6)]{AB}, all positions lie in~$[-CK,CK]$ except with probability~$Ce^{-cK}$. Also~$0\le F-T_{Kn}\le Q_n$ with the required probability by~\cite[(2.3)]{AB}, since~$N$ can be taken large after~$K$. On every pair of faces in the window, at separation~$ln$, all free times differ from the chord length by at most~$C Q_{ln}\log K$ by~\cite[Proposition 4.2]{AB} and a union bound over polynomially many cube pairs. The slopes are small since~$K W_n/n\to0$ for fixed~$K$.
+
+For any three successive or nonconsecutive chain points~$u,x,v$ in order,~$T(u,x)+T(x,v)-T(u,v)\le F-T_{Kn}$ by concatenation. If the middle face splits~$l$ steps into proportions between~$1/3$ and~$2/3$, the uniform convexity of~$s\mapsto\sqrt{1+s^2}$ at these slopes puts the middle point within~$C W_{ln}\sqrt{\log K}$ of the chord. For an interval anchored at the initial face of length~$l\le K/2$, double it until its length lies in~$[K/2,K]$. At this largest scale use the excess bound on the full chord, which bounds the absolute displacement by~$C W_{Kn}\sqrt{\log K}$ even for an unbalanced split, by the quadratic lower bound on each piece. At every halving the normalized displacement is multiplied by~$2^{\xi-1}<1$ plus an additive~$C\sqrt{\log K}$. The reversed argument handles the other endpoint. This proves the first inequality in~\eqref{pathmod}. For the second recursively bisect the full interval into floor and ceiling halves, following the child containing the prescribed unit step. The contraction is at most~$(2/3)^{1-\xi}$.
+
+Write~$F_l,T_l^{\rm full}$ for the two full-row quantities and~$X_i^{(l)}$ for their exit positions. Concatenating the small-slab paths in each of the broad slabs shows that~$F_l\ge -U_{i,l}(X_i^{(l)})$. Conversely, for every~$z$,
+\begin{equation}\label{compare}
+ F_l\le T_l^{\rm full}+Q_n\le -U_{i,l}(z)+Q_n
+\end{equation}
+on the good event. Thus each exit is an approximate maximizer of the respective sum with a single error bound holding for every competitor.
+
+If the entrances coincide in one cell, choose its integer left endpoint~$j$. If the exits coincide in one cell, choose that cell instead. By~\eqref{pathmod} both exits are within~$C\sqrt{\log K}$ of~$j$, and~$|j|\le C D\sqrt{\log K}$. At~$m\ge\sqrt K$ this neighborhood fits inside a constant number of cubes of width~$W_{mn}$. To control the cost change on moving from the exit to~$j$ we need an error of order~$Q_n\log K$. The following local argument gives it.
+
+On either side of the cut, keep the selected chain beyond the adjacent step, and replace that step to join at~$j$. This gives an upper bound on the sum of the two broad slab costs at~$j$ by~$F_l+C Q_n\log K$. Indeed, both old and new adjacent chords have transverse length at most~$C W_n\sqrt{\log K}$ by~\eqref{pathmod} applied to the two steps. Their lengths are between~$n$ and~$n+C Q_n\log K$. The small-slab passage times are uniformly within~$C Q_n\log K$ of these lengths by~\cite[Proposition 4.2]{AB} and the same polynomial union bound. Costs in a broad slab are at most the concatenated small-slab costs. Combining this bound with~\eqref{compare} proves~\eqref{sparse}. Union over~$j$ and average over~$i$, discarding the~$O(\sqrt K)$ end cuts, to obtain~\eqref{reductionbound}.
+
+The sum under~\eqref{missing} is bounded by
+\begin{equation*}
+ C_\eps \sqrt{\log K}\,K^{-1}\sum_{m\le K}m^{-\xi(1/2-\eps)}
+ \le C'_\eps \sqrt{\log K}\,K^{-\xi(1/2-\eps)}\,.
+\end{equation*}
+For the last implication use the conditional variance estimate in Proposition~2 of the accompanying note~\cite{note}, proved there by revealing slabs in order and applying Efron--Stein on the cells in the current slab. It gives
+\begin{equation}\label{previous}
+ \Var F\le C K Q_n^2\big((\log K)^3\cC_K+K^{-2}\big)\,.
+\end{equation}
+The same proof uses~$\cC_K^{\rm out}$ since~\eqref{pathmod} localizes a contributing cell near either end of the step, together with the tube estimate~\cite[Lemma 5.1]{AB}. The power of~$K$ in the resulting bound divided by~$Q_{Kn}^2$ is
+\begin{equation*}
+ 1-2\chi-\xi/2=(3-9\chi)/4<0\,.
+\end{equation*}
+If the induction fails,~\cite[Section 7]{AB} forces~$\Var T_{Kn}\ge cQ_{Kn}^2$ for some~$Kn\in[N/8,N]$, with~$c$ fixed. The difference between~$F$ and~$T_{Kn}$ is negligible in~$L^2$ by~\cite[(2.3)]{AB}. This contradicts~\eqref{previous} for large~$K$, proving the implication.
+\end{proof}
+
+
+\section{The cost of observing only logarithmically many radii}
+
+The exponent in~\eqref{missing} is the Brownian one even with the indicated sparse sampling. This is relevant because an estimate of ranks at separated scales could hold without a comparison of path laws.
+
+\begin{lemma}\label{ou}
+Take three independent two-sided standard Brownian motions~$B_0,B_1,B_2$ started at zero, with independent positive and negative halves. For any~$\eps>0$ there are~$\Delta>0$ and~$h>0$ such that
+\begin{equation}\label{Brownian-test}
+ \PP\left(\frac{B_0(\pm r_k)+B_l(\pm r_k)}{\sqrt{r_k}}\le h
+ \ \text{for both signs, }l=1,2,\text{ and all }k\right)
+ \le C_\eps D^{-3/2+\eps}
+\end{equation}
+on the range of Proposition~\ref{reduction}.
+\end{lemma}
+
+\begin{proof}
+Divide the pair by its covariance square root. In logarithmic radius the resulting normalized process on each half is standard stationary planar Ornstein--Uhlenbeck with covariance~$e^{-|t-s|/2}\operatorname{Id}$. Let~$\nu$ be standard Gaussian measure on the plane,~$P_t$ its transition semigroup, and~$W_h$ the wedge obtained by transforming the shifted quadrant~$(-\infty,h]^2$. The restriction of~$P_\Delta$ to this wedge is~$T_{\Delta,h}=\one_{W_h}P_\Delta\one_{W_h}$ on~$L^2(\nu)$. The probability on one half at~$k=0,\ldots,n$ is at most~$\|T_{\Delta,h}\|^n$ by the Markov property.
+
+We verify that
+\begin{equation}\label{spectral}
+ \lim_{\Delta\downarrow0}\frac{1-\|T_{\Delta,0}\|}{\Delta}
+ =\inf_{\substack{\|f\|_{L^2(\nu)}=1\\f\in H^1_0(W,\nu)}}
+ \frac12\int |\nabla f|^2\,\diff\nu=\frac p2=\frac34\,.
+\end{equation}
+Here~$H^1_0$ denotes the closure of smooth compactly supported functions in the Gaussian Sobolev norm. The positive function~$u=r^p\sin(p\theta)$ vanishes on the rays, is harmonic, and obeys~$(\Delta_{\rm space}-x\cdot\nabla)u=-p u$. Integration by parts for smooth compactly supported~$f$ gives
+\begin{equation*}
+ \int (|\nabla f|^2-p f^2)\,\diff\nu=\int u^2|\nabla(f/u)|^2\,\diff\nu\,.
+\end{equation*}
+The zero extension of~$u$ belongs to the form domain, by cutting off at infinity and using its zero trace on the wedge. This proves the second equality.
+
+For the first equality, expand a unit vector supported in~$W$ in orthogonal Gaussian Hermite degrees~$f_j$. The quadratic form of~$(I-P_\Delta)/\Delta$ is
+\begin{equation*}
+ \sum_{j\ge0}\frac{1-e^{-j\Delta/2}}{\Delta}\|f_j\|_2^2\,.
+\end{equation*}
+The Hermite eigenvalues follow by applying the Gaussian transition to the generating function~$\exp(v\cdot x-|v|^2/2)$. The limiting sum is the Gaussian Dirichlet form by differentiation of the same polynomials. Testing the zero extension of~$u$ gives the upper limit. For the lower limit, unit near-minimizers with bounded form have squared mass in degrees~$j\ge J$ at most~$C/J$ once~$\Delta\le1/J$. Each degree is finite dimensional. A subsequence therefore converges strongly to a unit vector supported in~$W$. Passing to the limit on each finite set of degrees and then letting~$J$ increase gives the lower bound. The limit belongs to~$H^1_0(W,\nu)$ by the zero extension characterization on a Lipschitz wedge, using cutoffs to reduce to bounded sets. Positivity and self-adjointness of~$P_\Delta$ identify the variational quotient with the left side of~\eqref{spectral}.
+
+For fixed~$\Delta>0$, $P_\Delta$ is compact by the same Hermite expansion. The wedge projections converge strongly as~$h\downarrow0$, so~$T_{\Delta,h}\to T_{\Delta,0}$ in operator norm. Choose~$\Delta$ small and then~$h$ small so that the norm is at most~$\exp(-(3/4-\eps/4)\Delta)$. The two halves are independent and~$n\Delta\ge\log D-20\log\log K-\Delta$. Since~$D\ge K^{\xi/2}$, the logarithmic factors are absorbed by the remaining~$\eps/2$ in the exponent. This proves~\eqref{Brownian-test}.
+\end{proof}
+
+For example, consider the two sums of the three increments in~\eqref{sparse}, divided by~$Q_n r_k^\alpha$. For large~$K$ their required threshold is at most~$h$ since~$\alpha\ge1/2$. It suffices to compare the probability that these normalized pairs belong to~$(-\infty,h]^2$ at all the indicated radii with the corresponding probability in Lemma~\ref{ou}, up to a factor~$D^{o(1)}$. Such a comparison for FPP is not established here.
+
+\section{An obstruction to a direct Brownian comparison}\label{obstruction}
+
+The path comparison used in Section~\ref{upper} has a specific problem away from~$\chi=1/3$. It can be ruled out at the proposed normalization using the induction estimates themselves.
+
+\begin{prop}\label{smooth}
+Under the induction hypotheses of Section~\ref{FPP}, take a sequence of slab widths~$s\to\infty$ with~$s\in[N/8,N]$. Let
+\begin{equation*}
+ f_s(x)=\frac{T_S(0,(s,xW_s))-T_S(0,(s,0))}{Q_s}\,,\qquad -1\le x\le1\,,
+\end{equation*}
+where~$S$ is the slab between the two faces. Any subsequential weak limit in~$C([-1,1])$ has a.s. Hölder continuous paths of every order less than~$\alpha=2\chi/(1+\chi)$. For~$\chi>1/3$ its law is singular with respect to Brownian motion of any fixed positive variance rate, also after a deterministic smooth drift.
+\end{prop}
+
+\begin{proof}
+Fix~$x,y$ with~$h=|x-y|\in(0,1/4]$ and take~$J=\lceil h^{-1/\xi}\rceil$, $l=s/J$. Thus~$hW_s\le C W_l$. Use~\cite[(2.2)]{AB} to work with free times, paying~$o_s(Q_s)$ in every fixed moment. For the free path to~$(s,xW_s)$ consider its crossing of the face at~$s-l$. With probability at least~$1-C_B J^{-B}$ for any fixed~$B$, for large~$s$ depending on~$J,B$, the crossing of a path within one of minimizing has transverse distance at most~$C_B W_l\sqrt{\log(2J)}$ from the endpoint. Here is the verification.
+
+First confine the path to transverse distance~$C_B W_s\sqrt{\log(2J)}$ of its chord. One can use the proof of~\cite[Lemma 5.1]{AB} for free near-geodesics, since its upper bound only needs a path of cost at most the slab time plus one, and its lower bound uses free times. The length bound confines free paths to the same enlarged box. At all pairs of distinct faces spaced by multiples of~$l$, in this window, take the simultaneous bounds of~\cite[Proposition 4.2]{AB} with error~$C_B Q_{kl}\log(2J)$ at separation~$kl$. There are at most polynomially many pairs of cubes in~$J$, and slopes are small for~$s$ sufficiently large. Choose first crossings in order and the actual endpoints. Subpath optimality up to one gives the chord excess estimate used in~\eqref{pathmod}. Follow the last child of each bisection. The initial normalized displacement is at most one, so the same contraction gives the asserted bound.
+
+Reroute the last piece to~$(s,yW_s)$. Its two random errors cost~$C_B Q_l\log(2J)$ by the same uniform bounds, enlarging the window if necessary. The two deterministic lengths differ by at most~$C_B W_l^2\log(2J)/l$. Repeat from the other endpoint. On the exceptional event use Hölder's inequality and the bounded moments of~$\sup |f_s|$ from~\cite[Proposition 4.2]{AB}. Taking~$B$ sufficiently large depending on~$q$ proves
+\begin{equation*}
+ \limsup_{s\to\infty}\norm{f_s(x)-f_s(y)}_{L^q}
+ \le C_q h^\alpha\log(2/h)\qquad (1\le q<\infty)\,.
+\end{equation*}
+The same bound for any limit follows by lower semicontinuity. Kolmogorov continuity with arbitrarily large~$q$ proves the assertion. For~$\alpha>1/2$, these paths have zero quadratic variation along dyadic partitions, whereas Brownian motion with smooth drift has positive quadratic variation.
+\end{proof}
+
+In particular one cannot have uniform domination of these rescaled laws by a fixed Brownian law along a converging sequence with~$\chi>1/3$. The discrete inequalities~\eqref{sparse} are a weaker demand. The missing step is a bound on their joint probability over both signs and over the radii. Marginal concentration alone does not give that bound. Even the conditional implication~\eqref{conditional-kpz} would give an upper exponent, leaving control at~$\chi=1/3$ without losses and a matching lower bound as separate problems.
+
+\begin{thebibliography}{9}
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}, also \href{https://arxiv.org/abs/2610.42124}{arXiv:2610.42124}.
+\bibitem{Dau} D.~Dauvergne, \emph{Wiener densities for the Airy line ensemble}, \href{https://arxiv.org/abs/2302.00097v4}{arXiv:2302.00097v4}.
+\bibitem{DOV} D.~Dauvergne, J.~Ortmann and B.~Vir\'ag, \emph{The directed landscape}, \href{https://arxiv.org/abs/1812.00309}{arXiv:1812.00309}.
+\bibitem{note} \emph{Angular errors and the fluctuation exponent in first-passage percolation}, accompanying research note, Section~7, Proposition~2. Proposed argument, not independently verified.
+\bibitem{sep} \emph{Power decay of collisions after resampling the future in planar isotropic first-passage percolation}, accompanying research note.
+\end{thebibliography}
+\end{document}

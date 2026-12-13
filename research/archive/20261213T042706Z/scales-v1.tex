@@ -1,0 +1,597 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false,colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={A shape-dependent bound for planar lattice passage times}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small A shape-dependent bound on the square lattice}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sd}{\operatorname{sd}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Sd}{\Sigma_n}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\subg}{\partial\mu}
+\newcommand{\Tmin}{\tau_*}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\arr}{\mathcal A}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\bK}{\mathcal K}
+\newcommand{\fl}{\mathcal F}
+\newcommand{\prp}{\mathcal P}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\dual}{\zeta^0}
+\newcommand{\EP}{\mathsf P}
+\newcommand{\mF}{\mathfrak F}
+\newcommand{\uc}{\mathfrak u}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\ellh}{\mathcal L}
+\newcommand{\Hit}{\mathcal H}
+\title{A shape-dependent fluctuation bound\\for planar lattice first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This draft proposes an upper bound in all directions at once for planar lattice passage times. The scale in the bound is defined directly from the time constant by inverting symmetric second differences. Strict convexity suffices for the argument. In particular no power lower bound on the second differences is imposed. The result gives a power improvement on the diffusive scale wherever the second differences admit a power lower bound, and the one-third power in particular at a quadratic lower bound. We use the comparison of ordered starting offers proved in the companion note~\cite{cor}.
+
+\section{Results}
+
+The unoriented nearest-neighbor edges of~$\Z^2$ have independent weights with common law~$\nu$ on~$[0,\infty)$. Put~$\Tmin=\inf\operatorname{supp}\nu$ and assume
+\begin{equation}\tag{U}\label{W}
+ \E e^{b\tau_e}<\infty\ \text{for some }b>0,\qquad
+ \begin{cases}
+  \nu(\{0\})<p_c &\text{if }\Tmin=0,\\
+  \nu(\{\Tmin\})<\vec p_c &\text{if }\Tmin>0 .
+ \end{cases}
+\end{equation}
+The thresholds are those for ordinary and oriented bond percolation on~$\Z^2$. Write~$T(x,y)$ for the minimum path cost, $\mu$ for the time constant norm and~$g(t)=\mu(1,t)$. Assume that
+\begin{equation}\tag{S}\label{S}
+ \text{the unit ball of }\mu\text{ is strictly convex.}
+\end{equation}
+In particular the hypotheses hold for \emph{every law with an exponential moment and~$\nu(\{\Tmin\})<1/2$}, by Theorem D of the preprint~\cite{ABG} and the two percolation thresholds. We use~$C,c_1,c_2,\ldots$ for positive constants that may change between uses, and the maximum norm for distances between lattice points.
+
+For real~$s\ge1$ and~$t\in\R$ define
+\begin{equation}\label{f}
+ d_t(u)=\tfrac12(g(t+u)+g(t-u)-2g(t)),\qquad
+ s\,d_t\big(R(s,t)^2/s\big)=R(s,t),\qquad R(s,t)>0.
+\end{equation}
+This equation has a unique positive solution. Thus at transverse displacement~$R^2$ the symmetric difference in cost of the two ends of a chord of longitudinal length~$s$ is~$R$ in the convention of~\eqref{f}. To account for smaller scales set, for any fixed~$0<\rho<1/2$,
+\begin{equation}\label{base}
+ B(s,t)=\sup_{1\le m\le s}(s/m)^\rho R(m,t).
+\end{equation}
+
+\begin{thm}\label{main}
+Assume~\eqref{W} and~\eqref{S}. For all~$n\ge1$ and~$nt\in\Z$ with~$|t|\le2$, and~$x\ge1$,
+\begin{equation}\label{goal}
+ \PP\left(\left|T(0,(n,nt))-n g(t)\right|> C x^2 B(n,t)\right)\le e^{-x}.
+\end{equation}
+Here~$n$ is integral. In particular, uniformly in these directions,
+\[
+ \operatorname{sd}T(0,(n,nt))+\E T(0,(n,nt))-n g(t)\le C B(n,t),
+ \qquad B(n,t)=o(\sqrt n).
+\]
+Constants can depend on the law and~$\rho$.
+\end{thm}
+
+\begin{cor}\label{powers}
+Suppose for some~$|t_0|\le1$, $p>1$ and~$c_0>0$ that
+\begin{equation}\label{power}
+ d_{t_0}(u)\ge c_0 u^p \quad\text{for all sufficiently small }u>0 .
+\end{equation}
+With~$\chi=(p-1)/(2p-1)$, under the same law and shape hypotheses, for all~$n,t$ as in Theorem~\ref{main},
+\begin{equation}\label{pp}
+ \operatorname{sd}T(0,(n,nt))+\E T(0,(n,nt))-n g(t)
+ \le C\big(n^\chi+\sqrt{n|t-t_0|}\big) .
+\end{equation}
+In particular this gives the bound~$C_H n^\chi$ throughout~$|nt-nt_0|\le H n^{2\chi}$. The case~$p=2$ gives~$\chi=1/3$ and~$2\chi=2/3$.
+\end{cor}
+
+There is also a version of~\eqref{pp} in terms of just one second difference at each~$n$. Indeed the proof below gives~$R(m,t)\le\min(R(n,t),C\sqrt m)$ for~$1\le m\le n$, $|t|\le2$. Thus
+\begin{equation}\label{single}
+ B(n,t)\le C n^\rho R(n,t)^{1-2\rho}
+\end{equation}
+by interpolation, with no regularity assumption on the dependence of~$R$ on length.
+
+
+\paragraph{Strategy.}
+In~\cite{sup} we used the endpoint comparison of~\cite{cor} with a power bound on the second differences, building on the problem in~\cite{AB}. We need that comparison at a transverse scale~$w$ much smaller than the square of a candidate fluctuation scale~$Q$. We choose~$w$ by the rule~$n d_t(w/n)=Q$. If~$Q$ is much larger than~$R(n,t)$ then~$w\ll Q^2$ by convexity. There is a difficulty when comparing to a slightly different slope at a shorter length. The new shape might be much flatter. We vary the equation defining~$R$ itself as we increase the candidate scale. The resulting family is stable under exactly the changes of slope required by the proof.
+
+We give the argument in full except for the contact comparison. In a hypothetical sequence of failures of~\eqref{goal}, divide costs by~$Q$ after subtracting a linear function and use~$w$ as the unit of transverse position. Penalize the start and end heights and consider the minimum as a function of the two penalty centers. We show that its limiting value is deterministic and convex in the difference of the centers. Indeed, translating one of two competing families of paths costs little enough in expectation that the sum of the two penalty derivatives vanishes at a minimizing pair in the limit. The limit therefore depends only on the relative position of the centers. Restricting to independent, far apart transverse windows gives determinism. A planar crossing argument gives convexity. Finally we use long paths to bound the limiting value at equal centers, then join back to prescribed endpoints.
+
+\section{Comparisons of scales}
+
+For~$A\ge1$ and real~$s\ge1$ define the scales with an additional parameter by
+\begin{equation}\label{qA}
+ s\,d_t\big(R_A(s,t)^2/(A^2 s)\big)=R_A(s,t)>0,\qquad
+ B_A(s,t)=\sup_{1\le m\le s}(s/m)^\rho R_A(m,t).
+\end{equation}
+Thus~$R_1=R$ and~$B_1=B$. All estimates in this section are uniform on~$|t|,|t'|\le 4$.
+
+\begin{lemma}\label{scalelem}
+The scales are well defined and satisfy
+\begin{align}
+ c_1 A^2\le R_A(s,t)&\le C(A^2+A\sqrt s),\label{roughR}\\
+ R_A(s,t)\le R_A(r s,t)&\le\sqrt r\,R_A(s,t) &&(r\ge1),\label{timeR}\\
+ r^\rho B_A(s,t)\le B_A(r s,t)&\le\sqrt r\,B_A(s,t) &&(r\ge1),\label{timeB}\\
+ b B_A(s,t)\le B_{b A}(s,t)&\le b^2 B_A(s,t) &&(b\ge1),\label{amplitude}\\
+ B_A(s,t')&\le C\big(B_A(s,t)+A\sqrt{s|t'-t|}\big).\label{shiftR}
+\end{align}
+In particular~$B(s,t)=o(\sqrt s)$ uniformly.
+\end{lemma}
+
+\begin{proof}
+The even function~$d_t$ is convex, zero at zero, and positive elsewhere. It satisfies~$d_t(u)\le C u$ for~$u>0$ and~$d_t(u)\ge c_1u$ for~$u$ sufficiently large. Therefore the left side in the equation for~$R_A$, divided by the candidate value of~$R_A$, increases strictly and continuously from zero to infinity. The two linear bounds give~\eqref{roughR}. To prove~\eqref{timeR}, test the candidates~$R_A(s,t)$ and~$\sqrt r R_A(s,t)$ at length~$rs$, using~$d_t(u/r)\le d_t(u)/r$ for the first. Separating~$m\le s$ and~$s\le m\le rs$ in the supremum gives~\eqref{timeB}. Testing~$bR_A(s,t)$ and~$b^2 R_A(s,t)$ at parameter~$bA$ proves the analog of~\eqref{amplitude} for~$R_A$, which gives~\eqref{amplitude}.
+
+For~$D=|t'-t|$, $u\ge5D$, one has
+\begin{equation}\label{shiftf}
+ d_{t'}(u)\ge\tfrac23 d_t(u-D).
+\end{equation}
+Subtract any supporting line to~$g$ at~$t$ to leave a nonnegative function~$g_*$. The larger of~$g_*(t'\pm u)$ is at least~$6g_*(t')$ by convexity on the ray from~$t$ through~$t'$ (automatic for~$D=0$). Their sum is at least~$2d_t(u-D)$ by monotonicity on either side of~$t$. Subtracting~$2g_*(t')$ gives~\eqref{shiftf}. Test~$C_0(R_A(s,t)+A\sqrt{s D})$ in~\eqref{qA} at~$t'$. The argument of~$d_{t'}$ is at least~$5D$ and at least~$C_0^2 R_A(s,t)^2/(A^2s)$. Since~$d_t$ grows at least linearly under dilation,~\eqref{shiftf} shows that the left side in~\eqref{qA} is at least the candidate when~$C_0$ is large. More explicitly, writing the candidate as~$k R_A(s,t)$ with~$k\ge C_0$, the left side is at least~$(8/15)k^2 R_A(s,t)$. This proves the shift estimate for~$R_A$. Take the supremum using~$\rho<1/2$ for~\eqref{shiftR}.
+
+For each fixed~$\epsilon>0$, $d_t(\epsilon)$ has a positive minimum on the compact set of slopes by~\eqref{S}. Hence~$R(s,t)^2/s\to0$ uniformly by~\eqref{qA} and~\eqref{roughR}. Use~\eqref{single} to finish.
+\end{proof}
+
+\begin{proof}[Deduction of Corollary~\ref{powers} from Theorem~\ref{main}]
+Take~$0<\rho\le\chi$. Substitution in~\eqref{f} using~\eqref{power} gives~$R(s,t_0)\le C s^\chi$, hence~$B(s,t_0)\le C s^\chi$. Apply~\eqref{shiftR} and integrate~\eqref{goal}.
+\end{proof}
+
+\begin{lemma}\label{swap}
+For~$1\le|t|\le4$, the two scales~$B_A(s,t)$ and~$B_A(s,1/|t|)$ are comparable.
+\end{lemma}
+
+\begin{proof}
+Reflect to take~$t>0$. By symmetry and homogeneity~$g(t)=t g(1/t)$. On~$1/4\le t\le4$, let~$L$ support~$g$ at~$t$. Then~$vL(1/v)$ for~$v>0$ extends linearly to a supporting line at~$1/t$. Thus, subtracting these lines, at~$v=1/t\pm u$ the nonnegative remainder equals~$v$ times the remainder at~$1/v$ in the original coordinates. For~$0<u\le1/8$ the two latter points are on opposite sides of~$t$, each at distance at least~$c_1 u$. Monotonicity of the remainders gives~$d_{1/t}(u)\ge c_2 d_t(c_1 u)$. The same form of inequality holds at larger~$u$ by the uniform upper linear bound and the uniform positive lower bound on~$d_{1/t}(u)/u$ there from strict convexity. Interchange~$t,1/t$ for the reverse bound. Testing fixed multiples of~$R_A(s,t)$ and~$R_A(s,1/t)$ now proves comparability by the same calculation as for~\eqref{shiftR}. This passes to the suprema.
+\end{proof}
+
+\section{Scales for a contradiction}\label{records}
+
+For clarity we record the concentration estimates needed here. With~$r=|z|\ge1$,
+\begin{align}
+ 0\le \E T(0,z)-\mu(z)&\le C\sqrt r\log(2+r),\nonumber\\
+ \PP\big(|T(0,z)-\E T(0,z)|>C(\sqrt{rv}+v)\big)&\le e^{-v}\qquad(v\ge1).
+ \label{basic}
+\end{align}
+The first is the usual nonrandom error bound in~\cite{AB,cor}. Here is the entropy argument for the second. Restrict to paths with at most~$\lceil C_1 r\rceil$ edges, and write~$T_*$ for this minimum. This changes the cost with probability at most~$C e^{-c_1 r}$ by the prescribed path and length bounds of~\cite[Section~2]{cor}. Moreover the change is dominated by the cost on a prescribed path with at most~$2r$ edges. Thus its tail satisfies the second estimate of~\eqref{basic} up to changes of constants, using the exponential tail on that path above~$C r$.
+
+For~$Z=e^{\lambda T_*}$ denote by~$Z^i$ the version with edge~$i$ independently resampled. By entropy tensorization and conditional Jensen,
+\[
+ \operatorname{Ent}(Z)
+ \le\tfrac12\E\sum_i (Z^i-Z)(\log Z^i-\log Z)
+ \le C r\lambda^2 \E Z
+ \qquad(|\lambda|\le c_1).
+\]
+Here~$\operatorname{Ent}(Z)=\E[Z\log Z]-\E[Z]\log\E[Z]$. For the last inequality, by exchangeability use just the terms with~$T_*^i>T_*$. They require an edge on a chosen old minimizing path, and the increase is bounded by the independent fresh weight~$\sigma_i$. Each product is at most~$Z\lambda^2\sigma_i^2 e^{|\lambda|\sigma_i}$, before using that path indicator. This proves the estimate by~\eqref{W}. Integrating the derivative of~$\lambda^{-1}\log\E Z$ from zero gives~$\log \E e^{\lambda(T_*-\E T_*)}\le C r\lambda^2$ for either sign of~$\lambda$. This proves~\eqref{basic}.
+
+
+At integral~$s$ let~$a(s)$ be the infimum of~$a\ge1$ for which, for every~$|t|\le2$ with~$st\in\Z$ and every~$x\ge1$,
+\begin{equation}\label{trial}
+ \PP\big(|T(0,(s,st))-s g(t)|>B_{a x}(s,t)\big)\le e^{-x}.
+\end{equation}
+This infimum is admissible by continuity in the parameter from~\eqref{amplitude} and continuity from below of probabilities. By~\eqref{basic} and~$B_{a x}(s,t)\ge c_1 s^\rho(a x)^2$ from the length one term, $a(s)\le C s^{1/4-\rho/2}\sqrt{\log(2+s)}$. We will show that~$a(s)$ is bounded, which implies~\eqref{goal} by~\eqref{amplitude}.
+
+Suppose it is unbounded, and put
+\[
+ \alpha=\tfrac14-\tfrac{\rho}4,\qquad
+ \gamma=\tfrac12+2\alpha=1-\tfrac{\rho}2<1.
+\]
+There are arbitrarily large records~$n$ with~$A=a(n)\to\infty$ such that
+\begin{equation}\label{reg}
+ a(s)\le A\max(1,(s/n)^\alpha)\qquad(s\ge1).
+\end{equation}
+Indeed, starting from any running maximum, maximize~$a(s)/s^\alpha$ at or beyond it, using decay at infinity. At such~$n$ take~$t,x$ witnessing failure with~$A/2$. Write
+\[
+ z=A x,\qquad Q=B_z(n,t).
+\]
+Since~$B_{z/2}(n,t)\ge Q/4$, for~$c_0=1/4$ this gives
+\begin{equation}\label{fail}
+ \PP(|T(0,(n,nt))-ng(t)|>c_0 Q)>e^{-x}.
+\end{equation}
+Take a subsequence so that~$t\to t_*$ with~$|t_*|\le2$. All limits below are through the record sequence.
+
+\subsection{The symmetric transverse width}
+
+Let~$u>0$ be the solution of
+\begin{equation}\label{sym}
+ d_t(u)=Q/n,\qquad w=nu,\qquad p=\frac{g(t+u)-g(t-u)}{2u}.
+\end{equation}
+We have
+\begin{align}
+ &x=o(n),\qquad Q=o(n),\qquad w=o(n),\nonumber\\
+ &c_1 z^2 n^\rho\le Q,\qquad c_1 Q\le w\le Q^2/z^2,\qquad
+ |p|+Q/w\le\mu(e_2).\label{width}
+\end{align}
+Indeed, by~\eqref{basic} and~\eqref{fail},
+\[
+ Q\le C\big(\sqrt n\log(2+n)+\sqrt{nx}+x\big).
+\]
+Together with~$Q\ge c_1 z^2 n^\rho$ this gives~$x=o(n)$ and~$Q=o(n)$. Strict convexity and~\eqref{sym} give~$u\to0$. The one-sided secants at~$t$ are~$p\pm Q/w$ and each has absolute value at most~$\mu(e_2)$. Finally~$Q\ge R_z(n,t)$, so monotonicity of the defining ratio for~\eqref{qA} gives~$n d_t(Q^2/(z^2 n))\ge Q$. This proves the claimed upper bound for~$w$.
+
+In coordinates~$(r,y)$ a lattice site has physical coordinates
+\begin{equation}\label{coords}
+ (nr,tnr+w y).
+\end{equation}
+For a displacement in these coordinates subtract the linear expression
+\[
+ \ellh_p(r,y)=nr g(t)+p w y
+\]
+from a cost and divide by~$Q$. Call the result its reduced cost. We also use~$\ellh_{p_*}$ for any fixed~$p_*\in\partial g(t)$. The deterministic reduced shape at~$(1,v)$ is
+\begin{equation}\label{shape}
+ f(v)=\frac{n}{Q}(g(t+u v)-g(t)-p u v).
+\end{equation}
+Thus~$f(0)=0$, $f(\pm1)=1$ and
+\begin{equation}\label{coerc}
+ |f(v)|\le |v|\quad(|v|\le1),\qquad
+ f(v)\ge |v|\quad(|v|\ge1),\qquad
+ |p-p_*|w/Q\le1 .
+\end{equation}
+These follow by convexity and the slopes of the two secants. For~$r>0$ the reduced shape equals~$r f(y/r)$, which is always at least~$|y|-2r$. With~$p_*$ in place of~$p$ it is nonnegative.
+
+
+\section{Uniform estimates on small cells}\label{cells}
+
+
+
+Set~$B_*(v)=\max(v,v^2)$ for~$v>0$ and~$P_0(r)=r^\rho$ when~$0<r\le1$, $P_0(r)=r^\gamma$ when~$r>1$. For a fixed pair with displacement~$(r,y)$, $s=nr\ge1$ and absolute physical slope at most three, the error from~$\mu$ in units of~$Q$ is at most
+\begin{equation}\label{pair}
+ C B_*(v/x)P(r,y),\qquad
+ P(r,y)=P_0(r)+\max(1,r^\alpha)\sqrt{|y|}
+\end{equation}
+except on an event of probability~$\le e^{-v}$, for~$v\ge1$. Indeed the physical slope is~$t'=t+u y/r$. By~\eqref{trial}, \eqref{reg}, before dividing by~$Q$, the threshold can be taken to be
+\[
+ C B_*(v/x)\,B_{z\max(1,r^\alpha)}(s,t').
+\]
+Here we used~\eqref{amplitude} in both directions. If~$2<|t'|\le3$ first swap the two coordinate axes and reflect, using~\eqref{trial} at length~$s|t'|$, then use Lemma~\ref{swap} and~\eqref{timeB}, \eqref{amplitude}. Now apply~\eqref{shiftR}. The first term with slope~$t$ is at most~$P_0(r)Q$ by~\eqref{timeB} and~\eqref{amplitude}. The second term uses
+\[
+ z\sqrt{s|t'-t|}=z\sqrt{w|y|}\le Q\sqrt{|y|}
+\]
+by~\eqref{width}. This proves~\eqref{pair}. In particular~$P(r,y)\le C r^\rho$ for~$0<r\le1$ and~$|y|\le C r$. Also~$P(r,y)\le C M^\gamma$ for~$1\le r\le C M$, $|y|\le C M$, $M\ge1$.
+
+Here are two useful consequences. All cells in the rest of the proof are in the coordinates~\eqref{coords}. Fixed points used as anchors can be rounded to nearest physical vertices. Throughout this section~$a\in(0,1]$ is fixed when sending~$n$ to infinity. We include the error from rounding in the estimates.
+
+\begin{lemma}\label{connect}
+Take a square of side~$\theta a$ centered at~$(r_0,y_0)$ and an anchor at~$(r_0-a,y_0)$, where~$\theta>0$ is a sufficiently small fixed constant. Uniformly for all lattice sites in the square, the free cost from the anchor minus~$\ellh_p$ of the actual displacement, divided by~$Q$, is at most
+\begin{equation}\label{connector}
+ C\theta a+C a^\rho B_*(v/x)
+\end{equation}
+except on an event of probability~$\le C e^{-v}$, for~$v\ge1$ and all sufficiently large~$n$. The same holds for connections to a later anchor and with~$p_*$ in place of~$p$. The constants are independent of~$a,\theta$.
+\end{lemma}
+
+\begin{proof}
+Subdivide the square dyadically in both variables. At depth~$j$ assign to each subsquare its center moved back by~$a 2^{-j}$ in time, so the root is the anchor. Round to lattice sites. Follow the nested chain for each point until~$na2^{-j}$ is between a large fixed constant and twice that constant. The displacements before rounding have time comparable to~$a2^{-j}$ and transverse component of absolute value~$\le C\theta a 2^{-j}$ at a parent of depth~$j$. In particular~\eqref{coerc} gives reduced shape cost at most~$C\theta a2^{-j}$. Rounding adds~$O(1/Q)$ per piece by Lipschitz continuity of~$\mu$ and boundedness of the coefficients. Take the stopping constant large enough for the physical slopes after rounding to have absolute value below three, since~$|t|\le2$ and~$u\to0$. In~\eqref{pair} the extra transverse displacement from rounding is~$O(1/w)$. This term also gives a bound~$C (a2^{-j})^\rho B_*(v/x)$. Indeed the additional term~$C/\sqrt w$ in~$P$ is at most~$C n^{-\rho/2}$ by~\eqref{width}, which alone is insufficient at the last scales. Use instead~\eqref{shiftR} before the last relaxation in~\eqref{pair}. For the additional slope~$O((na2^{-j})^{-1})$ the cost in units of~$Q$ is at most~$C z/Q\le C n^{-\rho}$ before the factor~$B_*$.
+
+Use~\eqref{pair} with~$v+C_1(j+1)$ for the~$O(4^{j+1})$ pairs at this depth. The bound sums to~$C a^\rho B_*(v/x)$ since~$B_*((v+C_1(j+1))/x)\le C(j+1)^2 B_*(v/x)$. The last bounded physical distances can be connected by prescribed paths for cost~$C(v+\log(2+n))$ simultaneously outside probability~$C e^{-v}$, by~\eqref{W}. This and the rounding errors divided by~$Q$ are absorbed for all large~$n$, since~$Q B_*(v/x)\ge c_1 n^\rho A^2 v$. Summing the deterministic errors proves~\eqref{connector}. Time reversal with negation of the transverse displacement proves the other orientation.
+\end{proof}
+
+We give details about the lower estimates obtained by extension since they will be used on paths with no predetermined direction. Let two cells have centers differing by~$(r,y)$ and sides at most~$\theta a$. Extend to a fixed anchor at time~$a$ earlier than the first center on its line of slope~$t$ and one at time~$a$ later than the second on its line of slope~$t$. If~$r+2a\ge c_1 a$ and the extended slope stays within~$[-3,3]$ after rounding, then uniformly for pairs in the two cells the reduced free costs are bounded below by
+\begin{equation}\label{extend}
+ (r+2a) f\big(y/(r+2a)\big)-C\theta a
+       - C B_*(v/x)\big(a^\rho+P(r+2a,y)\big)-O(1/Q)
+\end{equation}
+except on an event of probability~$\le C e^{-v}$. Here~$P$ is the factor in parentheses in~\eqref{pair}. Indeed, subtract the two upper connectors of Lemma~\ref{connect} from the free time between the anchors. Use~\eqref{pair} for that time, taking~$n$ sufficiently large. Constants can depend on~$c_1$ in the comparison of the rounded parameters. With~$p_*$ in place of~$p$ we can use zero in place of the first term. When the event being bounded asks for the existence of an unusually cheap path between the cells, the certificate consists just of the edges of the path. The anchors used to estimate its probability are not needed to certify the event.
+
+
+\section{Large values of the tail parameter}\label{large}
+
+We show that~$x$ in~\eqref{fail} stays bounded. Suppose along a subsequence~$x\to\infty$. Write~$k$ for a large fixed integer. We use constants independent of~$k$ until choosing~$n$ sufficiently large after~$k$.
+
+\subsection{The cost of a collection of steps}
+
+We spell out the probability calculation used twice below. Suppose there are at most~$C_0 k$ tests. Each positive error in units of~$Q$ is bounded above by
+\begin{equation}\label{unit}
+ C k^{-\rho} B_*(v/x)
+\end{equation}
+except with probability at most~$C e^{-v}$ for every~$v\ge1$. Assume that for thresholds on any subset of the tests the joint event being estimated costs at most the product of those tail bounds raised to a fixed positive power. This holds for events of disjoint occurrence of cheap paths by the van den Berg--Kesten inequality~\cite[Section~2]{cor}. It also holds for a bounded number of classes independent within each class, by H\"older's inequality.
+
+For any~$d>0$, the probability that the indicated errors add up to at least~$d$ is at most
+\begin{equation}\label{sumtail}
+ C_{k,C_0,d} \exp(-c(C_0,d) k^{\rho/2}x)
+\end{equation}
+for large~$n$ at each fixed~$k$. More precisely we bound the union of the corresponding joint threshold events. Truncate each error at~$d$, round down to multiples of~$d/(4C_0 k)$, decreasing once more if needed for strict inequalities, and sum over the finitely many lists. The remaining positive thresholds~$u_i$ have sum~$\ge d/2$. By inverting~\eqref{unit} each threshold gives an exponent at least
+\[
+ c_1 x\min\{k^\rho u_i,(k^\rho u_i)^{1/2}\}.
+\]
+It is legitimate to take the corresponding~$v\ge1$ since~$x\to\infty$ at fixed~$k$. If at least~$d/4$ comes from~$k^\rho u_i\le1$, sum the linear terms. Otherwise use~$\sum_i\sqrt{u_i}\ge\sqrt{\sum_i u_i}$ on the other terms. Both give a total exponent at least~$c(C_0,d)k^{\rho/2} x$ before adjusting for the fixed power in the joint bound.
+
+For an upper deviation in~\eqref{fail}, concatenate~$k$ chords on the prescribed straight line with longitudinal lengths~$n/k$ up to rounding. Take the connecting paths inside balls of radius~$C n/k$ about the successive starting points. For a fixed sufficiently large~$C$, except with probability~$C k e^{-c_1 n/k}$ these restrictions do not increase the costs by Kesten's length bound and the prescribed path estimate. The restricted costs depend on independent sets of weights within each of a bounded number of classes. Thus for the finitely many thresholds just used the single chord bounds~\eqref{unit} apply, by~\eqref{pair} and~$x=o(n)$, adding the exceptional probability to each marginal. Rounding has total error~$O(k/Q)$. Equation~\eqref{sumtail} bounds the upper probability by~$o(e^{-x})$ on choosing~$k$ large.
+
+
+\subsection{Steps small in both coordinates}
+
+For a lower deviation it is important to cut also when the transverse displacement becomes large. Otherwise, the term~$\sqrt{|y|}$ in~\eqref{pair} could be large even for short time steps.
+
+Follow a self-avoiding geodesic from~$(0,0)$ to~$(1,0)$ in~\eqref{coords}. Cut at the first vertex where the displacement from the previous cut has maximum norm at least~$1/k$ in these coordinates. Stop at the endpoint or after~$M k$ full pieces, whichever occurs first. Here~$M$ is a large fixed integer to be chosen before~$k$. If the cap is not reached, include the possible short last piece. Otherwise reserve the entire remainder for a separate estimate. Displacements have overshoot~$o(1/k)$ since~$w,n\to\infty$ at fixed~$k$. Assign each cut to a cell of a fixed square grid of side~$\theta a$, where~$a=1/(20k)$ and~$\theta>0$ is sufficiently small. The lists of cells are in a fixed bounded set depending on~$M$, and there are only finitely many at fixed~$M,k,\theta$.
+
+Let~$(r_i,y_i)$ denote the displacement of one cut piece, excluding the reserved remainder. We have the following two simultaneous types of lower estimates, used separately depending on the list. In each estimate the random deficits have marginal bounds~\eqref{unit} for a fixed pair of cells. Each deficit event can be taken to be the existence of a cheap path for that pair.
+\begin{enumerate}
+\item Subtracting~$\ellh_{p_*}$, every piece has reduced cost at least~$-C\theta/k$ up to the random deficit.
+\item Subtracting~$\ellh_p$, every full piece has reduced cost at least
+\begin{equation}\label{positive}
+ c_1/k-C_1 r_i
+\end{equation}
+up to its random deficit, where~$c_1,C_1$ are absolute positive constants.
+\end{enumerate}
+Indeed if the time difference~$r$ of the cell centers is below~$-a$, nonnegativity of the unadjusted cost suffices. The negative longitudinal term has absolute size at least~$c_2 n/k$ in physical units, whereas~$w+Q=o(n)$. Otherwise apply~\eqref{extend}. The extended longitudinal displacement is at least~$a$, at most~$2/k$, and the absolute transverse displacement is at most~$2/k$. This gives~\eqref{unit} for the errors. For the first assertion use the nonnegative shape after subtracting the support. For the second, if~$r_i\le1/(3k)$, a full piece in this case has transverse displacement at least~$1/k$ in absolute value. Thus the extended slope in normalized coordinates has absolute value above one, and~\eqref{coerc} gives a shape term at least~$(1-C\theta)/k$. For~$r_i>1/(3k)$ the shape term is bounded below by~$-2/k$. These observations prove~\eqref{positive}, for example by taking~$C_1=12$, $c_1=1/10$ and then~$\theta$ small. The errors in the thresholds from using cell centers in~\eqref{positive} can be absorbed by decreasing~$c_1$. For the first assertion, the fixed~$O(1/Q)$ term can be absorbed in~$C\theta/k$.
+
+If the cap is not reached, use the first assertion and choose~$\theta$ so small that the total deterministic loss is below~$c_0/2$. For a lower deviation by~$c_0 Q$ the sum of random deficits must then exceed~$c_0/2$. The original path certifies the positive deficits with disjoint edge sets. For example, take as a test the positive part of the largest shortfall from the claimed deterministic bound over pairs in the two specified cells, with the actual reduced cost and time difference for each pair. The deficit along the path itself has that test as an upper bound. When lower thresholds for the shortfalls along the path are imposed together, the corresponding cheap path events occur disjointly. This justifies~\eqref{sumtail}, including repeated labels. The inequality for arbitrary weight laws follows by finite boxes, monotone quantization and strict inequalities as in~\cite[Section~2]{cor}.
+
+If the cap is reached, let~$(r',y')$ be the displacement of the remainder. Then~$|r'|,|y'|\le M+2$. Summing~\eqref{positive} gives a deterministic bound of at least~$c_1 M-C_1(1-r')$. If~$r'<-1$, nonnegativity gives a reduced cost for the remainder exceeding any fixed constant for large~$n$ at fixed~$M$. For~$r'\ge-1$ extend the two endpoint cells by one time unit on each side as in~\eqref{extend}, with~$v=4x$. The extension can use cells of side~$\theta a$ as before. Outside an event of probability~$C_{M,k,\theta}e^{-4x}$, the reduced cost of the remainder is at least
+\[
+ -(r'+3)-C (M+3)^\gamma.
+\]
+Indeed~$f\ge-1$, the extended longitudinal length is bounded below by a positive constant, and~\eqref{pair} applies. Thus the sum of deterministic bounds in this case exceeds one when~$M$ is sufficiently large, since~$C_1\ge1$. Again~\eqref{sumtail} applies to the full pieces.
+
+Choose~$M$, then~$\theta$, then~$k$ so that the exponential rate in~\eqref{sumtail} is greater than two. The finite list factors do not affect the result as~$x\to\infty$. The entire lower probability is~$o(e^{-x})$. This contradicts~\eqref{fail} and proves that~$x$ stays bounded.
+
+
+
+
+
+
+\section{Choosing the two penalties}\label{penalties}
+
+We now have~$x$ bounded along the records. Pass to a subsequence so that~$p$ and~$Q/w$ converge. In physical coordinates the linear function subtracted from the costs is given by the vector
+\[
+ \zeta=(g(t)-tp,p).
+\]
+Its limit supports~$\mu$ in direction~$(1,t_*)$, since~$p$ is a secant between slopes tending to~$t_*$. Thus by~\eqref{S}, for~$m_v=\mu(e_2)$ one has
+\begin{equation}\label{vstrict}
+ |p|\le m_v-\kappa_0
+\end{equation}
+for fixed~$\kappa_0>0$ on this subsequence, for all large~$n$. Indeed there is a uniform positive gap above the limiting support on every compact set of unit directions excluding~$(1,t_*)/|(1,t_*)|$.
+
+\subsection{Endpoint costs}
+
+Consider a strip~$0\le x_1\le N$ with~$N/n\to h\in(0,\infty)$. Omit edges along both faces and denote the strip passage time by~$d$. For integer heights~$i,j$ write
+\[
+ X=i/w,\qquad Y=(j-t N)/w,\qquad
+ K_N(X,Y)=
+ \frac{d((0,i),(N,j))-\zeta\cdot(N,j-i)}{Q}.
+\]
+The free kernel has~$T$ in place of~$d$. Define
+\begin{equation}\label{moll}
+ U_N(a,b)=\inf_{X,Y}
+ \left(K_N(X,Y)+\varphi_1(X-a)+\varphi_2(Y-b)\right).
+\end{equation}
+The infimum uses these grids. Here are the two choices, with parameters fixed as~$n$ tends to infinity and~$0<\lambda\le1$.
+\begin{enumerate}
+\item If~$Q/w\to0$, take~$M\ge1$ and use
+\begin{equation}\label{sympen}
+ \varphi_1(s)=\varphi_2(s)=M\sqrt{\lambda^2+s^2}.
+\end{equation}
+\item If~$Q/w\to d_*>0$, then for~$0<\delta<d_*/4$ use
+\begin{align}
+ \varphi_1(s)&=\frac{w}{Q}\left((m_v-\delta)\sqrt{\lambda^2+s^2}-p s\right),\nonumber\\
+ \varphi_2(s)&=\frac{w}{Q}\left((m_v-\delta)\sqrt{\lambda^2+s^2}+p s\right).
+ \label{asympen}
+\end{align}
+\end{enumerate}
+The notation~$\varphi_i$ allows dependence on~$n$. Both are smooth strictly convex, with uniformly bounded first and second derivatives for fixed parameters. They obey
+\begin{gather}
+ \varphi_i(s)\ge \tfrac12|s|,\qquad
+ \varphi_1(0)=\varphi_2(0)=:\lambda_N\longrightarrow\lambda_\infty,\label{penlb}\\
+ \left|p+\tfrac{Q}{w}\varphi'_1(s)\right|,\
+ \left|-p+\tfrac{Q}{w}\varphi'_2(s)\right|\le m_v-\kappa
+ \qquad(s\in\R)
+ \label{penlip}
+\end{gather}
+for some~$\kappa>0$ and all sufficiently large~$n$. For the second choice use~$m_v-|p|\ge Q/w$ in the first assertion. In both cases $\lambda_\infty$ can be made arbitrarily small with~$\lambda$.
+
+\subsection{Removing excursions at the two faces}\label{trim}
+
+The two Lipschitz bounds~\eqref{penlip} are for the physical starting offer and terminal cost. They show that a free path from the initial to the terminal face with endpoints~$X,Y$ satisfies
+\begin{equation}\label{trimineq}
+  \text{reduced cost of the path}
+  +\varphi_1(X-a)+\varphi_2(Y-b)\ \ge\ U_N(a,b)-o_\PP(1).
+\end{equation}
+Here the error is uniform over all such paths in a fixed polynomial-size box in physical space and all~$a,b$ for fixed penalty parameters. We write~$o_\PP(1)$ for a quantity tending to zero in probability.
+
+Indeed retain the subpath from the last visit to the initial face before the first visit to the terminal face, to that first visit. The retained path stays in the strip and uses no edges on its faces, since longitudinal coordinates change by at most one. Each removed part joins two vertices on the same face with some height difference~$l_1$. With probability tending to one, simultaneously for all possible pairs in the box its cost is at least
+\[
+ (m_v-\kappa)|l_1|-C_\kappa\log^2(2+n).
+\]
+To see this, for~$|l_1|$ at least a large multiple of~$\log^2(2+n)$ apply the lower bound in~\eqref{basic} and a union bound, and for smaller displacements use nonnegativity. By~\eqref{penlip} this pays, up to~$O_\kappa(\log^2(2+n)/Q)=o(1)$ in reduced units, for changing to the two new endpoints in the penalized objective, including the linear subtraction. This proves~\eqref{trimineq}. In particular a free minimizing path between any two endpoints of polynomial size can be used in this argument, by the length bound with high probability. No estimate on its direction at the faces is needed.
+
+
+\section{Localization of penalized paths}\label{loc}
+
+\begin{lemma}\label{tight}
+The minima in~\eqref{moll} are attained and integrable for large~$n$. The functions~$U_N$ are tight for local uniform convergence. For centers in compact windows the minimizing endpoints and all scaled transverse positions of their strip paths are bounded in probability. For the first choice~\eqref{sympen}, minimizing endpoints at~$(0,0)$ satisfy
+\begin{equation}\label{collapse}
+ (M-\tfrac14)(|X|+|Y|)\le 2M\lambda+M/w+Z_N
+\end{equation}
+on events of probability tending to one at each fixed~$M,\lambda$, with~$Z_N$ bounded in probability independently of~$M,\lambda$. For~\eqref{asympen} the same statement holds with~$1/4$ in place of~$M-1/4$ on the left and~$C\lambda+C/w$ in place of the first two terms on the right, independently of~$\delta,\lambda$.
+\end{lemma}
+
+\begin{proof}
+We first prove
+\begin{equation}\label{global2}
+ K_N(X,Y)\ge c_2 |X-Y|-Z'_N-\tfrac14(|X|+|Y|)
+ \quad\text{for all }X,Y
+\end{equation}
+with~$Z'_N$ bounded in probability. It suffices to prove the same lower bound for the free kernel.
+
+On the range~$|w(Y-X)|\le c_3 n$ for fixed small~$c_3>0$, apply~\eqref{extend} with~$a=1$ in the scaled coordinates. Group~$X,Y$ by their integer parts~$d_1,d_2$. Each unit interval on a face is covered by a bounded number of original cells of small fixed side in these coordinates. The time difference of the cell centers differs from~$N/n$ by at most~$C c_3$ plus the cell error. Thus the extended time is between one and~$C_h$, and the physical slope after extension is strictly between~$-3,3$ for small~$c_3$. The shape term is at least~$|X-Y|-C_h$. The coefficient of~$B_*(v_0/x)$ for tail parameter~$v_0$ is at most~$C_h(1+|d_1-d_2|^{1/2})$. The tails of errors exceeding a fixed fraction of~$1+|d_1|+|d_2|$ are summable over~$d_1,d_2$, since~$B_*(v_0/x)\le v_0^2$ for~$v_0\ge1$. Increasing an additive allowance thus makes the total failure probability tend to zero uniformly in large~$n$.
+
+For~$|w(Y-X)|>c_3 n$ put~$s=n+w|Y-X|$. By the strict gap off the limiting ray the deterministic excess over~$\zeta$ is at least~$c_4s$, and the physical length is at most~$C_hs$. Since~$Q/w\le C$, a violation of~\eqref{global2} with~$Z'_N=0$ and small~$c_2$ requires a lower deviation from the norm at least
+\[
+ c_5(s+Q|X|+Q|Y|).
+\]
+The probabilities from~\eqref{basic} sum to zero in the limit by the exponential decay in this displayed quantity. Indeed the number of pairs with~$w(|X|+|Y|)\le s'$ grows at most quadratically in~$1+s'$, and~$w/Q\le C n$. This also gives an integrable random allowance for fixed~$n$ in~\eqref{global2}. Indeed the positive shortfall per pair is bounded by~$C(n+w|X|+w|Y|)$ by nonnegativity in physical units. In the first range the cell probabilities with added allowance~$l$ give a summable bound of the form~$C_h\exp(-c_h(1+l+|d_1|+|d_2|)^{1/4})$ for each cell pair for all sufficiently large~$l$. Thus~\eqref{global2} with~\eqref{penlb} and a prescribed test pair proves attainment and integrability.
+
+Use the free minimizing path with~$X=0$, $j$ nearest to~$tN$. Its reduced cost is bounded in probability by~\eqref{pair}, the deterministic shape term being~$O(1/Q)$ from rounding. By~\eqref{trimineq} this gives
+\[
+ U_N(0,0)\le 2\lambda_N+\|\varphi'_2\|_\infty/w+O_\PP(1).
+\]
+The bound on the free cost is independent of the penalties, and the error from trimming tends to zero at each fixed choice. The derivative is bounded by~$M$ in~\eqref{sympen} and uniformly bounded in~\eqref{asympen}. Combining with~\eqref{global2} gives the asserted endpoint bounds. This argument also works at centers shifted from zero by~$O(1/w)$, with a constant multiple of the rounding error. Boundedness in probability of~$U_N(0,0)$ and the deterministic Lipschitz bounds for~$U_N$ now give tightness. The endpoints stay bounded in probability uniformly on compact windows by~\eqref{global2}.
+
+For path localization fix bounded windows for~$X,Y$ and an upper bound on the reduced path cost. Cut the path at any point with coordinates~$(r,Z)$ in~\eqref{coords}, $0\le r\le N/n$. Both pieces are bounded below by the free costs to that point. On~$|w Z|\le c_3 n$ cover the possible cuts by cells of a fixed small side in the scaled coordinates and apply~\eqref{extend} with~$a=1$ to the two pieces. In each unit transverse band the number of cells is bounded by a constant depending on~$h$ in these coordinates. As above, for each piece the shape term is at least~$|Z|-C$ and the coefficient of~$B_*(v_0/x)$ is at most~$C(1+|Z|^{1/2})$. These estimates include cuts next to either face. The failure probabilities of a lower bound~$|Z|/2$ are summable over large bands. For~$|w Z|>c_3 n$ each displacement stays at a fixed angle from the limiting ray. For~$s=n+w|Z|$, the deterministic excess in physical units is at least~$c_4 s$. A shortfall below~$c_5|Z|$ in reduced units has probability~$C\exp(-c_6 s)$ or less by~\eqref{basic}, for~$c_5$ sufficiently small since~$Q/w\le C$. We may sum over all lattice vertices and the polynomially many possible endpoints. This proves path localization. The proof also covers cuts of free paths at any points lying between the two longitudinal faces, for the same cost and endpoint bounds.
+\end{proof}
+
+\section{Balance of the endpoint derivatives}
+
+\begin{prop}\label{balance}
+Every subsequential limit of~$U_N$ is a deterministic function of~$b-a$, convex in that variable.
+\end{prop}
+
+\begin{proof}
+Pass to a further subsequence so that~$U_N$ converges in law locally uniformly to~$U_\infty$. It is enough to identify this limit. Let~$M_0\ge1$ be a fixed uniform bound on the absolute values of both penalty derivatives. For Lebesgue almost every~$a,b$ the limiting function is almost surely differentiable there by the Lipschitz bound, Rademacher's theorem and Fubini's theorem. At such a point put
+\[
+ P_1=-\partial_a U_\infty(a,b),\qquad P_2=-\partial_b U_\infty(a,b).
+\]
+We will show
+\begin{equation}\label{zero}
+ \E[(P_1+P_2)(M_0+1-P_i)]=0\quad (i=1,2),\qquad
+ \E[P_1+P_2]=0 .
+\end{equation}
+
+Write~$C_*,O_*$ for constants allowed to depend on the fixed parameters of the penalties. Let~$\xi\downarrow0$ depend on~$n$ so slowly that~$w/(\xi Q^2)\to0$, possible by~\eqref{width}. Replace the first penalty in~\eqref{moll} by
+\begin{equation}\label{two}
+ \min\big(\varphi_1(X-a+\xi),\ \varphi_1(X-a-\xi)+2\xi r\big),
+ \qquad -M_0-1\le r\le M_0+1 .
+\end{equation}
+Use a measurable minimizing pair~$X_r,Y_r$, and let~$A_r$ be the event that the first offer wins. The change in the objective is bounded by~$C_{M_0}\xi$ uniformly. For fixed~$r$, and also jointly with an independent uniform~$r$ in this interval, we have
+\begin{equation}\label{gradconv}
+ \big(\varphi'_1(X_r-a),\varphi'_2(Y_r-b)\big)
+ \ \Longrightarrow\ (P_1,P_2)
+\end{equation}
+jointly with the cost function and, in the latter case, with~$r$. To verify this, take a joint subsequential limit of the function, the bounded derivatives and~$r$. The chosen pair gives an additive~$O_{M_0}(\xi)$ approximation for the original minimum at~$(a,b)$. Testing it at~$(a+s,b+t')$ bounds the increment of~$U_N$ from above by
+\[
+ -s\varphi'_1(X_r-a)-t'\varphi'_2(Y_r-b)+C_*(s^2+(t')^2)+C_{M_0}\xi.
+\]
+Pass to the limit for rational~$s,t'$ and use differentiability. The limiting pair is necessarily as in~\eqref{gradconv}. In particular it is independent of the uniform~$r$. The winning inequality in~\eqref{two} now gives, jointly for this random~$r$,
+\begin{equation}\label{wins}
+ \one_{A_r}\ \Longrightarrow\ \one_{\{P_1<r\}},
+\end{equation}
+since the difference quotient of the two penalties without the lag differs from~$\varphi'_1$ by~$O(\xi)$ uniformly and~$\PP(P_1=r)=0$.
+
+Use the vertical shift comparison of~\cite[Section~9]{cor} in physical units, using the given strip orientation. The offers, apart from the lag~$c=2\xi Qr$, and the terminal cost are
+\begin{align*}
+ G_1(i)&=p i+Q\varphi_1(i/w-a+\xi),\\
+ G_2(i)&=p i+Q\varphi_1(i/w-a-\xi),\\
+ F(j)&=-p j+Q\varphi_2((j-tN)/w-b).
+\end{align*}
+The omitted constant in the objective is deterministic and independent of the endpoints. Strict convexity of~$\varphi_1$ makes~$G_1-G_2$ strictly increasing. By~\eqref{penlip} these three functions have Lipschitz constants at most~$m_v-\kappa$. Thus for starts restricted to a finite interval in the old field the expected minimum over all starts is bounded above by the old restricted expectation plus the expected changes of the two endpoint costs on a first-family win and a nonnegative expected charge. The integral of the expected charge over all~$c$ is bounded by a constant depending on~$\kappa$ and the law, uniformly in the interval. A shift~$\sigma=\pm1$ of both chosen endpoints has no linear expense since the two linear terms cancel. The change for a winner of type one is therefore
+\[
+ \frac{\sigma Q}{w}\big(\varphi'_1(X_r-a+\xi)+\varphi'_2(Y_r-b)\big)
+       +O_*(Q/(w)^2)
+\]
+in physical units.
+
+We justify the limit in this comparison. First truncate the starts in the old field to~$I=[-L,L]\cap\Z$. The new unrestricted minimum has the same expectation as the original unrestricted minimum. Subtract the old truncated expectation, integrate in~$r$ and then let~$L\to\infty$ at fixed~$n$. The minimum expectations converge by monotonicity and the integrable bounds of Lemma~\ref{tight} for the bounded perturbation~\eqref{two}. For each realization and~$r$ all minimizing pairs lie in a bounded set, so we may use the same fixed tie rule and the indicators and bounded derivatives converge too. After dividing by~$Q/w$, the expected integrated charge is at most~$C w/(\xi Q^2)$. Using both signs gives
+\begin{equation}\label{avgshift}
+ \left|\int_{-M_0-1}^{M_0+1}\E\left[\one_{A_r}
+ \big(\varphi'_1(X_r-a+\xi)+\varphi'_2(Y_r-b)\big)\right]\diff r\right|
+ \le C_*\left(\frac{1}{w}+\frac{w}{\xi Q^2}\right).
+\end{equation}
+The limit by~\eqref{gradconv} and~\eqref{wins} gives the first identity in~\eqref{zero} for~$i=1$. The argument in reverse, starting from the terminal face, gives it for~$i=2$. Explicitly rotate the strip by~$\pi$ and translate to start on its left face again. The new transverse coordinates are the negatives of the former ones, up to a common deterministic translation. Use the two penalties in reversed order with their arguments negated. This is the same pair of functions by~\eqref{sympen} or~\eqref{asympen}. The two derivatives become~$-P_2,-P_1$ in this argument. This gives
+\[
+ \E[(-P_2-P_1)(M_0+1+P_2)]=0 .
+\]
+Finally the law of~$U_N$ is invariant under a simultaneous shift of~$a,b$ by any integer multiple of~$1/w$. The limit is thus stationary under all simultaneous shifts. Taking expectations of bounded difference quotients gives~$\E[P_1+P_2]=0$. This last argument requires no integrability assumption on~$U_\infty$ itself, since identically distributed random variables with bounded difference have mean difference zero by truncation. It converts the reversed identity to the assertion in~\eqref{zero}.
+
+It follows that~$\E(P_1+P_2)^2=0$. By Fubini's theorem the directional derivative of~$U_\infty$ along~$(1,1)$ vanishes almost everywhere almost surely. Absolute continuity on lines, first on almost every such line and then continuity, give
+\begin{equation}\label{pathinv}
+ U_\infty(a+h',b+h')=U_\infty(a,b)
+ \qquad(a,b,h'\in\R)
+\end{equation}
+in the same realization.
+
+For any fixed centers we can restrict both endpoints and the paths in~\eqref{moll} to a transverse window of radius~$L$ about the reference chord in scaled coordinates with error probability tending to zero as~$L\to\infty$, taking~$n\to\infty$ first. This is Lemma~\ref{tight}. At centers shifted by~$\lceil4L w\rceil/w$ the corresponding restricted variables are independent of the first ones, and the same error probability applies by translation invariance. Apply this to a bounded continuous strictly increasing function of the cost. By~\eqref{pathinv} the limiting covariance for every fixed~$L$ equals the variance at the original centers, but by restriction the covariance tends to zero as~$L\to\infty$. This proves determinism, simultaneously at all points by continuity.
+
+For~$X_1<X_2$ and~$Y_1<Y_2$ strip planarity gives
+\[
+ K_N(X_1,Y_1)+K_N(X_2,Y_2)
+ \le K_N(X_1,Y_2)+K_N(X_2,Y_1)
+\]
+by interchanging tails at an intersection. The linear centering cancels. The same Monge inequality holds for the kernels~$\varphi_1(X-a)$ and~$\varphi_2(Y-b)$ by convexity, and is preserved under composition by taking minima of sums. Indeed for two crossing endpoint pairs, if the two intermediate points are in increasing order interchange their continuations using the second kernel inequality, and if in decreasing order interchange their beginnings using the first. Thus~$U_N$ and its limit are Monge. For a continuous function of~$b-a$ this implies convexity by taking equal increments of~$a,b$ in the inequality.
+\end{proof}
+
+
+
+
+\section{Identifying the central cost}
+
+Fix the parameters in~\eqref{moll} and any limit of~$U_N$ with~$N/n\to h>0$. Write it as~$H(b-a)$. We claim that
+\begin{equation}\label{value}
+ H(0)\le 2\lambda_\infty .
+\end{equation}
+This holds without needing to identify~$H$ away from zero.
+
+Let~$k$ be a fixed integer with~$kh\ge2$. Consider the free cost from zero to the vertex at longitudinal coordinate~$k N$ with height nearest to~$t kN$. Subtract the same linear function and divide by~$Q$, denoting the result by~$Y_k$. By~\eqref{pair} in the scaled coordinates and boundedness of~$x$ on the present sequence,
+\begin{equation}\label{sublinear}
+ \limsup_{n\to\infty}\E Y_k\le C(kh)^\gamma,
+\end{equation}
+with uniform integrability at each fixed~$k$. The rounding error from the exact central direction is~$O(1/Q)$. The transverse coordinates at cuts between the two longitudinal faces of a free minimizing path are tight in the units~$w$ by the last part of the proof of Lemma~\ref{tight} applied directly to this chord.
+
+Cut at successive first hits of the~$k-1$ intermediate faces. Write~$X_j$ for the transverse coordinate relative to the reference chord in~\eqref{coords} on the~$j$th face, including~$X_0=0$ and~$X_k=o(1)$. By~\eqref{trimineq} with penalty centers at the actual cut positions, the reduced cost of each resulting piece is bounded below by
+\[
+ U_N^{(j)}(X_{j-1},X_j)-2\lambda_N-o_{\PP}(1).
+\]
+Here the penalty functionals of the~$k$ strips have the law of~$U_N$ up to a common translation in the two arguments of size~$O(1/w)$ from the grid phase. This follows by translation by the integer part of the reference height at the left of each strip. They converge locally uniformly in probability to the same deterministic function of the difference. Since the cut positions are tight, convexity gives
+\[
+ Y_k\ge \sum_{j=1}^k H(X_j-X_{j-1})-2k\lambda_\infty-o_{\PP}(1)
+       \ge k H(X_k/k)-2k\lambda_\infty-o_{\PP}(1).
+\]
+Using uniform integrability,~\eqref{sublinear} implies~$k(H(0)-2\lambda_\infty)\le C(kh)^\gamma$. This proves~\eqref{value} on letting~$k$ tend to infinity.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First suppose~$Q/w\to0$. Use the penalties~\eqref{sympen}. Put two cuts at longitudinal distances~$s=\lfloor\tau n\rfloor$ from either end of the chord, for small fixed~$\tau>0$. The full longitudinal length~$n$ is integral since~$(n,nt)$ is a lattice vector. Apply~\eqref{moll} in the middle strip with~$N=n-2s$ and the two centers on the reference chord. Rounding the initial reference height has only the~$O(1/w)$ common translation effect above. From tightness and~\eqref{value}, for fixed~$M,\lambda,\tau$ the reduced cost between the selected endpoints is at most~$2M\lambda+o_{\PP}(1)$ in the sense that the positive part of its excess tends to zero in probability. This follows by taking a subsequence for any alleged violation and using Proposition~\ref{balance}.
+
+Fix a small probability tolerance~$\epsilon_0>0$. By~\eqref{collapse}, for any fixed~$\tau$ we may take~$M$ sufficiently large and then~$\lambda$ sufficiently small so both endpoints are within transverse distance~$\theta\tau/8$ of the reference chord in~\eqref{coords} with probability at least~$1-\epsilon_0$ for large~$n$. Here~$\theta$ is fixed as in Lemma~\ref{connect}. The quantity~$2M\lambda$ can be made arbitrarily small. Connect these endpoints to the original ones by two free paths. By~\eqref{coords} both selected endpoints lie in the squares of Lemma~\ref{connect} in the scaled coordinates with~$a=s/n$. The lemma bounds the sum of their reduced connection costs by
+\[
+ C\theta\tau+C\tau^\rho B_*(v_0/x)
+\]
+outside probability~$C e^{-v_0}$. Take~$v_0$ large in terms of~$\epsilon_0$ and~$\tau$ sufficiently small before fixing~$M,\lambda$ as above. The linear subtractions telescope. Thus
+\begin{equation}\label{upper}
+ Q^{-1}(T(0,(n,nt))-ng(t))_+\longrightarrow0
+ \quad\text{in probability}.
+\end{equation}
+
+Now suppose~$Q/w\to d_*>0$. Use the full strip with~$N=n$ and the penalties~\eqref{asympen}. At fixed~$\lambda,\delta$, every subsequential limit of~$U_n(0,0)$ is at most~$2\lambda_\infty$ by~\eqref{value}. For minimizing~$X,Y$ connect the original endpoints by free paths on the two ends of the route, with vertical displacements~$wX,-wY$. On bounded windows the two free costs are at most~$m_v w(|X|+|Y|)+o_\PP(Q)$ in sum, uniformly by~\eqref{basic} since~$w=O(Q)$ and~$Q\ge c_1 n^\rho$. Thus the reduced costs of these connections are at most
+\[
+ \varphi_1(X)+\varphi_2(Y)+(\delta w/Q)(|X|+|Y|)+o_\PP(1).
+\]
+The two endpoint positions are bounded in probability uniformly as~$\lambda,\delta$ decrease, with~$n$ tending to infinity first, by Lemma~\ref{tight}. For any probability tolerance choose a fixed window giving that tolerance, then~$\delta$ small and~$\lambda$ small. The bound~\eqref{upper} follows again.
+
+In both cases the signed quantities before taking the positive part in~\eqref{upper} are uniformly integrable by~\eqref{trial}, \eqref{reg}, and have nonnegative expectation by subadditivity. Consequently they tend to zero in~$L^1$. This contradicts~\eqref{fail} for bounded~$x$, proving that the~$a(s)$ are bounded. Equation~\eqref{trial} is then~\eqref{goal} after a constant adjustment.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Curvature and variance in lattice first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/CurvatureVariance.pdf}{version at \texttt{95ee324}}.
+\bibitem{ABG} S.~Armstrong and A.~Bou-Rabee, \emph{Geodesics and the limit shape in planar first-passage percolation}, \href{https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf}{version at \texttt{9e730be}}.
+\bibitem{cor} \emph{Contacts without curvature in planar lattice first-passage percolation}, companion research draft.
+\bibitem{sup} \emph{The fluctuation scale at directions with a quadratic lower bound on second differences}, companion research draft.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,501 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={A bound at the first encounter}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small A bound at the first encounter}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\osc}{\operatorname{osc}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\EB}{\E_{\lambda}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Real}{\mathbb R}
+\newcommand{\brac}[1]{\left\langle #1\right\rangle}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\elln}{\ell}
+
+\newcommand{\ct}{\mathsf c}
+\newcommand{\dd}{\mathsf d}
+\newcommand{\wo}{\mathcal W}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\KK}{\mathcal K}
+\newcommand{\YY}{\mathcal Y}
+\newcommand{\vk}{\varkappa}
+\newcommand{\zz}{\mathfrak z}
+\newcommand{\MC}{M_{\ct}}
+\newcommand{\MD}{M_{\dd}}
+\newcommand{\lc}{l_{\ct}}
+\newcommand{\ld}{l_{\dd}}
+\title{Curvature at a first encounter and two-sided fluctuation bounds\\for ordered paths in Gaussian potentials}
+\author{\normalsize Research note \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This note continues the argument in~\cite{lower}. A bound on the largest second derivative over a region containing the optimizers costs a logarithm. We instead estimate the chance of a large second derivative at a time when two optimizers first come close. The proof uses a change of the environment both earlier and later than the encounter. We move the difference of the two minima through its old value and pay for the variation by an occupation estimate from~\cite{kick}. We work only with the directed Gaussian action specified below.
+
+\section{Statements}
+
+For integer times~$a<b$ use independent potentials~$V_i=f_0*\omega_i$ on~$\R$, with~$\omega_i$ real Gaussian white noise. As in~\cite{lower}, take
+\begin{equation*}
+ f_0(x)=\int_{\R^2}f(x,y)\diff y
+\end{equation*}
+for a smooth radial~$f$ supported in the ball of radius~$1/2$ in~$\R^3$, positive inside with strictly negative radial derivative up to the boundary, away from zero. The passage costs are
+\begin{equation*}
+ T_{a,b}(x,y)=\min_{z_a=x,z_b=y}\ \sum_{i=a}^{b-1}
+ \left(\tfrac12(z_{i+1}-z_i)^2+V_i(z_i)-\mu\right),
+\end{equation*}
+with the linear rate~$\mu$ from~\cite{kick}. Put~$T_n=T_{0,n}(0,0)$ and~$F_n(x)=\min_y T_{0,n}(x,y)$.
+
+\begin{thm}\label{both}
+There are~$c,C>0$ such that at every~$n\ge1$, for~$Y=T_n$ and for~$Y=F_n(0)$,
+\begin{equation}\label{goal}
+ \sd Y\ge c n^{1/3}\,,\qquad
+ \E\exp\left(\left(\frac{|Y|}{C n^{1/3}}\right)^{3/2}\right)\le 2\,.
+\end{equation}
+\end{thm}
+
+For free minimizers~$P,Q$ from~$0,r$, where~$r>0$, set~$d_i=Q_i-P_i$. Use the facts in~\cite[Section~2]{kick} that the two lists are unique almost surely, $d_i>0$, and their positions satisfy the Euler equation, with~$d_n=d_{n-1}$. In particular
+\begin{equation}\label{eq}
+ d_{j-1}+d_{j+1}=2d_j+V'_j(Q_j)-V'_j(P_j)\qquad(1\le j<n)\,.
+\end{equation}
+Set~$a_n=\lfloor n^{1/20}\rfloor$. The main estimate is the following.
+
+\begin{thm}\label{contact}
+Let~$E_{n,r}(K)$ be the event that at some~$a_n\le j\le n-a_n$ one has
+\begin{equation}\label{event}
+ d_{j-1}\ge1/2\,,\quad d_j\le1/2\,,\quad
+ \max_{[P_j,Q_j]} |V_j''|>K\,.
+\end{equation}
+Then
+\begin{equation}\label{tight}
+ \lim_{K\to\infty}\limsup_{n\to\infty}
+ \ \sup_{1\le r\le n}\PP(E_{n,r}(K))=0\,.
+\end{equation}
+\end{thm}
+
+Here is the purpose of the changes of environment. We resample a rare configuration near~$j$. In a much larger window choose three disjoint time blocks, two before and one after~$j$. In the later block a low passage forces both new paths to visit a prescribed tube twice at well-separated times. This localizes both paths throughout the window by the Euler equation. Earlier, in turn, we make a low passage strictly to the left of the first old path and strictly to the right of the second. Ordering makes the new difference of costs bracket the old one. During the interpolation between these two changes, its variation is small when the new paths are close. That factor is essential since the new paths can have become close far earlier.
+
+\section{Cost estimates and occupation}\label{inputs}
+
+Write~$K_t(x,y)=(y-x)^2/(2t)$ and~$S_{a,b}=T_{a,b}-K_{b-a}$. Separate translations of the endpoints preserve the law of this corrected field, by a linear shear of the independent layers. We record three estimates including their dependence on the scales.
+
+
+\begin{lemma}\label{tails}
+For~$Y$ as in Theorem~\ref{both}, $\PP(|Y|>u n^{1/3})\le C e^{-c u^{3/2}}$ for~$u\ge1$.
+\end{lemma}
+
+\begin{proof}
+Use the exponential upper bound of~\cite{kick} and the cell estimate of~\cite[Lemma~2.1]{lower} with scale~$C t^{1/3}$. Divide the length~$n$ into~$k\le n$ integer parts as equal as possible and put~$s=\lfloor n/k\rfloor$. Use cells of width~$s^{2/3}$ centered at multiples of that width. Every step from cell~$i$ to cell~$j$ costs at least
+\begin{equation*}
+ c s^{1/3}(i-j)^2-C s^{1/3}-Z(i,j)\,,\qquad \ps{Z(i,j)}\le C s^{1/3}\,,
+\end{equation*}
+where~$\ps X=\inf\{b>0:\E e^{|X|/b}\le2\}$. Exponentiate the negative sum divided by~$C_1 s^{1/3}$, then sum over the cell sequences from the origin. Independence bounds the expectation of the resulting sum by~$C_2^k$. For the positive tail use the fixed row through zero. Thus
+\begin{equation*}
+ \E\exp\left(|Y|/(C_1 s^{1/3})\right)\le 2 C_2^k\,.
+\end{equation*}
+For large~$u$ up to~$n^{2/3}$ take~$k=\lfloor \delta u^{3/2}\rfloor$ with~$\delta$ small. The bound follows since~$u k^{1/3}\ge c\delta^{-2/3} k$.
+
+For larger~$u$ we give the Gaussian estimate directly. Interpolate between two independent copies by~$\omega\cos t+\omega'\sin t$, $0\le t\le\pi/2$. Almost surely the minimum is Lipschitz on this interval, by the compactness bounds of~\cite[Section~2]{kick} applied to both copies. At almost every~$t$ the derivative is the sum of the differentiated potentials at the optimizing positions, by uniqueness and compactness. At fixed~$t$, the differentiated noises are independent of the current ones. Thus the sum is centered normal of variance~$n\int f_0^2$. Jensen's inequality, first with the independent copy and then in the integral of the derivative, gives~$\E e^{\lambda(Y-\E Y)}\le\exp(C n\lambda^2)$. Use~$|\E Y|\le C n^{1/3}$ and~$u^2 n^{-1/3}\ge u^{3/2}$ in this range. Changing constants covers bounded~$u$.
+\end{proof}
+
+Define~$q(m)=\ps{T_m}$ and fix~$0<\rho<1/6$. Call~$m$ a record if~$q(m)/m^\rho$ is at least all earlier ratios.
+
+\begin{lemma}\label{negative}
+Every interval~$[x,x^2]$ for sufficiently large~$x$ contains a record. There are constants~$c_0,p_0>0$ and~$C_0<\infty$ such that at every sufficiently large record~$m$
+\begin{equation}\label{rough}
+ q(m)\ge c m^{1/3}/\log m\,,
+\end{equation}
+and with probability at least~$p_0$ some path with~$z_0=z_m=0$ has cost at most~$-c_0 q(m)$ and satisfies~$\max_i |z_i|\le C_0 m^{2/3}$.
+\end{lemma}
+
+\begin{proof}
+We use the logarithmic lower bound of~\cite{lower}, which has a separate proof using a maximum of second derivatives. In particular~$q(t)\ge c t^{1/3}/\log t$ for all large~$t$. If there were no record in~$[x,x^2]$, the upper bound~$q(t)\le C t^{1/3}$ from~\cite{kick} would give
+\begin{equation*}
+ q(\lfloor x^2\rfloor)\le C x^{1/3-\rho} x^{2\rho}\,,
+\end{equation*}
+a contradiction.
+
+It remains to show that~$\PP(T_m\le-c_0 q(m))$ stays positive for some fixed~$c_0$ along records. Suppose otherwise. On a sequence of records the negative part of~$T_m/q(m)$ tends to zero in probability. Use units~$q(m)$ for cost and~$\sqrt{m q(m)}$ for space. The second moment lower bound of~\cite[Lemma~2.3]{lower} and the fourth moment upper bound there imply that for fixed~$b,p>0$
+\begin{equation*}
+ \PP(T_m/q(m)>2b)>2p
+\end{equation*}
+along this sequence. The fields~$S_{0,m}$ in the same units are equicontinuous in probability on fixed compact squares. This is the endpoint argument of~\cite[Lemma~2.2]{lower} applied to either endpoint uniformly in the other, since the confinement and the bounds on the short end pieces used there hold simultaneously for both endpoint cells. Thus on each fixed compact square the supremum of the negative part tends to zero in probability, by stationarity at a fixed finite mesh. For some sufficiently small fixed~$h>0$ the infimum on~$[-2h,2h]^2$ exceeds~$b$ with probability at least~$p$.
+
+Use cells of width~$h$ in these units centered at~$h\Z$. For fixed~$k$ let~$Y_d$ be the infimum in units of~$q(m)$ of the total cost in~$k$ consecutive slabs of length~$m$, from cell zero to cell~$d$. For every fixed~$\lambda>0$,
+\begin{equation}\label{laplace}
+ \E e^{-\lambda Y_d}\le C_{k,h,\lambda}\exp(-c\lambda h^2 d^2/k)\,.
+\end{equation}
+Indeed, for each cell step of index difference~$a$, the kinetic cost is at least~$c h^2 a^2-C h^2$. The supremum of~$|S|$ in the two cells admits all fixed exponential parameters uniformly for large~$m$, by~\cite[Lemma~2.1]{lower}. Sum over the intermediate cell indices using independence and retain half the quadratic penalty. The same calculation shows that for fixed~$d$ one can restrict all intermediate positions to a large compact set with arbitrarily small error in the negative exponential moment.
+
+On that set the cost is at least half the sum of squared displacements minus an error tending to zero in probability. For~$|d|>1$ this gives a strictly positive lower bound in the limit. Moreover with probability at least~$1-(1-p)^k$ some slab has corrected cost above~$b$ on~$[-2h,2h]^2$. Any trajectory from cell zero either pays this or moves outside~$[-2h,2h]$, incurring kinetic cost at least~$h^2/(2k)$. Using~\eqref{laplace} at twice the parameter for uniform integrability, and exhausting the compact sets, gives
+\begin{equation*}
+ \limsup_{\lambda\to\infty}\limsup_{m\to\infty}
+ \sum_{d\in\Z}\E e^{-\lambda Y_d}\le 3(1-p)^k\,.
+\end{equation*}
+For the summation one can take the limit superior in~$m$ at fixed~$\lambda$ using~\eqref{laplace}, then use the bound~$\exp(-\lambda h^2(|d|-1)^2/(2k))$ on those limits for~$|d|>1$.
+
+Choose~$k$ such that the bound~$3(1-p)^k$ is less than one. For fixed large~$\lambda$ and then large~$m$ on the sequence the sum is some~$a<1$. Subdivide~$Nkm$ into~$N$ such groups and sum over cell sequences at their boundaries. Independence yields~$\E\exp(-\lambda T_{Nkm}/q(m))\le a^N$. Jensen's inequality contradicts~$\E T_s/s\to0$. This gives the asserted probability for~$T_m$. Confinement from~\cite[Lemma~2.1]{lower} then supplies~$C_0$.
+\end{proof}
+
+\begin{lemma}\label{occ}
+For~$D\ge2$,
+\begin{equation}\label{band}
+ \sum_{i=1}^{n-1}\E\left[
+ \min(d_i,1)\one_{\{d_i,d_{i-1},\, |V_i''(P_i)|\le D\}}\right]\le C D^3\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For~$d_i\le1/2$ use~\cite[Section~5]{kick}, which bounds~$\sum_i \E k(d_i)$ for~$k=-\frac{\diff}{\diff r}\E[V_0(0)V_0(r)]$, with~$k(r)\ge c r$ on~$[0,1/2]$. For larger~$d_i$ use the same test as in~\cite[Lemma~4.1]{kick} with the decreasing function~$h(x)=(2D-x)_+$ and zero exponential parameter. More explicitly, put
+\begin{equation*}
+ H(d,w)=\int_0^1 h((1-s)d+sw)\diff s\,,\qquad A_i=V'_i(Q_i)-V'_i(P_i)\,.
+\end{equation*}
+The telescoping estimate of~\cite[Section~3]{kick} gives~$\sum_i\E[H(d_i,d_{i-1})A_i]\le\int_0^\infty h=2D^2$. In the density lower bound for each of these terms in the proof of the cited Lemma~4.1, restrict to~$1/2\le d_i\le D$, $d_{i-1}\le D$. There~$-\partial_1H=1/2$ and~$k'(0)-k'(d_i)\ge c$. Thus the resulting sum bounds~$c\sum_i \E[\one_{\{1/2\le d_i\le D,\, d_{i-1}\le D\}}/(2+V_i''(P_i))]$ from above. The denominator is positive almost surely. This proves~\eqref{band}.
+\end{proof}
+
+
+\section{Changes in a single time block}\label{block}
+
+We specify the changes, including their cost in probability. Let~$S$ be a large integer. Take a deterministic record~$m$ in~$[S^{1/8},S^{1/4}]$ and write~$b=\log m$ in the rest of the block argument. Use
+\begin{equation*}
+ \MD=\lceil b^{120}\rceil,\quad \MC=\lceil b^{240}\rceil,\qquad
+ \ld=m\MD,\quad \lc=m\MC\,.
+\end{equation*}
+In this section~$l=m M$ is either of these lengths. The index~$\dd$ will be used to change the difference of the minima, and~$\ct$ to keep the two paths in a common region. In particular~$3l<S^{1/3}$ for large~$S$. All the following specifications are in a fixed frame. We will also use them in frames translated by an affine function of time. We always use the kinetic cost in the chosen frame.
+
+Take a block of~$3l$ steps with time indices~$0,\ldots,3l$ for convenience. Potentials belong to left endpoints of steps. For this section restrict trajectories to~$[-S^{10},S^{10}]$ and consider all cost functions on pairs of integer times in the block with spatial endpoints in~$[-S^7,S^7]$. For any choice of fields in the block, write
+\begin{equation*}
+ B_{u,v}(x,y)=T^{\rm res}_{u,v}(x,y)-K_{v-u}(x,y)\qquad(0\le u<v\le 3l)
+\end{equation*}
+for these corrected, restricted costs. Write~$\|B\|_*$ for the supremum of their absolute values over all these arguments.
+
+For a pair of integers~$a_0,a_1$ of absolute value at most~$S^6$, let~$\gamma$ be the line joining them at times~$0,3l$. Put
+\begin{equation*}
+ w=l^{2/3} b^3,\qquad
+ z(t)=\gamma(t)+\sigma\,20w\,,\qquad
+ I_t=[z(t)-w-1,z(t)+w+1]\,,
+\end{equation*}
+where~$\sigma=-1$ or~$+1$ for type~$\dd$, and~$\sigma=0$ for type~$\ct$. Only in the central interval~$l\le t<2l$, and only on the interval of white noise~$[z(t)-w,z(t)+w]$ at each such time, replace the original white noise~$\omega$ by
+\begin{equation}\label{interpolate}
+ \omega\cos\theta+\widetilde\omega\sin\theta\,,\qquad 0\le\theta\le\pi/2\,,
+\end{equation}
+where the tilde denotes fresh independent white noise. The change to the potential is supported in~$I_t$. Use a superscript~$\theta$ for the altered costs and potentials. For type~$\ct$ only~$\theta=\pi/2$ will be used, written~$\theta=*$ below.
+
+\paragraph{Success of a change.}
+Use the constant~$c_0$ of Lemma~\ref{negative}. For both types require
+\begin{equation}\label{trial}
+ B^*_{l,2l}(z(l),z(2l))\le -c_0 M q(m)\,.
+\end{equation}
+For type~$\dd$, require in addition
+\begin{equation}\label{dirt}
+ \sup_\theta\|B^\theta\|_*\le m^{1/3}b^{130}\,.
+\end{equation}
+For type~$\ct$ require
+\begin{align}
+ \sup_{u,v,x,y} B^*_{u,v}(x,y)&\le l^{1/3} b^2\,,\label{upperc}\\
+ \inf_{\substack{u,v,x,y\\0<v-u\le l/b^8}} B^*_{u,v}(x,y)&>-\tfrac14 c_0 M q(m)\,.\label{shortc}
+\end{align}
+For both types require the following additional elementary bounds. The contributions to the potentials of both the old and the fresh white noises on the replaced intervals, and their first two spatial derivatives, are bounded by~$b^{500}$, everywhere. Also the original potentials and those derivatives are bounded by~$b^{500}$ on~$[-S^{10},S^{10}]$ in the block.
+
+\begin{lemma}\label{regular}
+With probability tending to one as~$S\to\infty$ the block is regular in the following sense.
+\begin{enumerate}
+\item In the original field~$\|B\|_*\le l^{1/3}b^2$.
+\item For every one of the indicated choices of~$a_0,a_1,\sigma$, conditional on the old field of white noises in the block, the change succeeds with probability at least~$\exp(-C_1 M)$ in the fresh noise.
+\end{enumerate}
+These conditions can be tested using only the original white noise of the block in~$[-S^{10}-2,S^{10}+2]$.
+\end{lemma}
+
+\begin{proof}
+We detail the probability estimates for the simultaneous conditions. For the unaltered field or for any one deterministic tube and fixed~$\theta$, the unconditional law is unchanged. For~$1\le t\le3l$, at fixed time pair at distance~$t$ and fixed spatial pair in the indicated ranges,
+\begin{equation}\label{tailblock}
+ \PP(|B^\theta_{u,u+t}(x,y)|>A)\le
+ C\exp(-c A^{3/2}/\sqrt t)+C\exp(-c S^2)
+\end{equation}
+for~$A\ge1$. For the unrestricted cost this follows from shear and Lemma~\ref{tails}. The restriction incurs at most the last error. In fact outside an event of that size the absolute potential on each layer is at most~$C(S+|x|^{1/20})$ everywhere, by the Gaussian unit-interval bound of~\cite[Section~2]{kick} and summation. The same holds for derivatives up to order two. On this event a path reaching absolute position~$D\ge S^{10}$ has kinetic cost at least~$(D-S^7)^2/(6l)$ and its other terms are bounded in absolute value by~$C l(S+D^{1/20}+1)$ if~$D$ is its maximum absolute position. The straight competitor costs at most~$C S^{14}$, so no such path can be optimal.
+
+For simultaneous estimates the number of tube labels and times is polynomial in~$S$. One can also use spatial and angular meshes with only polynomially many points. Indeed, the elementary potential bounds in the specification of success fail with probability at most~$C S^C \exp(-c b^{1000})$, simultaneously over the labels with independent fresh noises if desired. The unit-interval argument applies to a spatial restriction of white noise since variances of the convolved derivatives only decrease. On these bounds the potentials, their derivatives in space and their derivatives in~$\theta$ are polynomially bounded in the box. Changing either endpoint of a list keeping all interior coordinates fixed gives a polynomial Lipschitz bound for the restricted cost there, and the same holds for changing~$\theta$ and for the kinetic subtraction. For example meshes of spacing~$S^{-40}$ have error less than one for large~$S$. We can use half the thresholds in~\eqref{tailblock} on these meshes.
+
+It follows that the old regularity bound and the bound in~\eqref{upperc} each fail with probability at most~$C S^C e^{-c b^3}+C S^C e^{-c S^2}$, allowing the elementary exceptional events as well. The failure probability for~\eqref{dirt} is at most~$\exp(-c b^{134})$, since the exponent for the longest intervals is bounded below by~$c b^{195-60}$. For~\eqref{shortc} the exponent is at least
+\begin{equation*}
+ c\,\frac{(M m^{1/3}/b)^{3/2}}{\sqrt{l/b^8}}
+ =c M b^{5/2}
+\end{equation*}
+by~\eqref{rough}. All the elementary exceptional probabilities are smaller than~$\exp(-c b^{500})$.
+
+Independently of the old field, the fresh input in the tube gives~\eqref{trial} with probability at least~$p_0^M$. To see this, concatenate the events of Lemma~\ref{negative} in consecutive intervals of length~$m$ along the chord~$z$. By shear the corrected contributions add and each path stays within~$C_0 m^{2/3}$ of~$z$, so all its potentials come from the fresh input. This sufficient event is decreasing in the fresh white noise under nonnegative perturbations. So is~\eqref{upperc} at fixed old input since~$f_0\ge0$. They are positively associated. For a direct justification project the fresh noise on a fine dyadic spatial grid as in~\cite[Lemma~3.2 and Proposition~4.2]{lower}. The convolved fields converge uniformly in probability on the fixed compact intervals, and the coefficients of the independent Gaussian coordinates are nonnegative. The association inequality follows first for continuous monotone functions of the restricted costs and their suprema, by conditioning on independent coordinates, and then for closed inequalities by approximation. The sufficient event can be defined by constrained minima along the indicated narrow tubes.
+
+By Markov's inequality outside a set of old inputs of probability tending to zero, simultaneously for all the polynomially many labels, the conditional failure probability of~\eqref{upperc} is at most~$1/2$. For the other conditions apart from~\eqref{trial} and~\eqref{upperc}, their combined conditional failure probability is at most~$p_0^M/4$ by the stronger estimates just proved and Markov's inequality. Use association for the two decreasing events together before subtracting the latter error. This gives success probability at least~$p_0^M/4$ for either type, proving the lemma including locality by the spatial restriction.
+\end{proof}
+
+
+\section{Comparison inside a regular block}\label{compare}
+
+In this section assume regularity and success. In applying the comparisons all points under discussion on the old optimizers within the block will lie in~$[-S^5,S^5]$. All subpaths between contacts with the altered tube will lie in~$[-S^{10},S^{10}]$ on the new optimizers. We check these facts below. In particular all costs for such comparisons can be taken with the indicated restriction.
+
+Let~$Z$ be an old optimal list in the block with endpoints~$x_0,x_1$ rounded to~$a_0,a_1$ within one. By the old bound on~$\|B\|_*$ applied at each time~$t$ and by a competitor for the whole chord,
+\begin{equation}\label{tubeold}
+ |Z_t-\gamma(t)|\le 1+C l^{2/3} b\,.
+\end{equation}
+Indeed, the sum of the two kinetic costs to and from~$Z_t$ exceeds the direct kinetic cost by at least the squared deviation from the chord divided by~$6l$, and the allowed excess is~$3 l^{1/3}b^2$. The same comparison gives
+\begin{equation}\label{oldchord}
+ |\operatorname{cost}_{\rm old}(Z)-K_{3l}(x_0,x_1)|\le l^{1/3}b^2\,.
+\end{equation}
+
+\paragraph{Directional block.}
+Here~$l=\ld$. With~$\sigma=-1$ the whole modification is strictly to the left of the old list, and with~$\sigma=+1$ it is strictly to the right, by~\eqref{tubeold}. At~$\theta=\pi/2$ one can replace the part of~$Z$ in the block to save at least
+\begin{equation}\label{savingD}
+ A=\tfrac12 c_0 \MD q(m)\ge c m^{1/3} b^{119}\,.
+\end{equation}
+Use~\eqref{trial} and connect from and to the old endpoints over the two buffers of length~$l$ where the noise is unchanged. The additional kinetic cost is at most~$C w^2/l$ by subtracting the straight line through the endpoints, so the error including~\eqref{oldchord} is at most~$C l^{1/3} b^6=o(A)$.
+
+Conversely, for any interpolation parameter a new route can be converted back to the old noise at an increase in cost at most
+\begin{equation}\label{costD}
+ J=3 m^{1/3} b^{130}\,.
+\end{equation}
+Take its first and last contacts~$u\le v$ with the sets~$I_t$ during the changed times. If there are none the cost is unchanged. For~$u<v$ replace the intervening list by an old minimum with the same positions at~$u,v$. Apply~\eqref{dirt} and the old regularity bound. The potential at~$v$ needs a separate comparison since the action on~$[u,v]$ omits it. Its change costs at most~$3 b^{500}$, which also handles~$u=v$. This proves~\eqref{costD} for large~$m$ subject to the restriction above.
+
+\paragraph{Common block.}
+Here~$l=\lc$, $\sigma=0$, and we use the fully replaced tube. Define
+\begin{equation}\label{defD}
+ D=\max_{\substack{l\le u<v\le2l\\ x\in I_u,\ y\in I_v}}
+        \big(-B^*_{u,v}(x,y)\big)\ge c_0 \MC q(m)\ge c m^{1/3} b^{239}
+\end{equation}
+by~\eqref{trial}. The subinterval maximizing the saving has length at least~$l/b^8$ by~\eqref{shortc}. The following errors suffice throughout,
+\begin{equation}\label{errC}
+ E=m^{1/3}b^{100}=o(A)\,,\qquad J=o(D)\,.
+\end{equation}
+Every new route subject to the restriction can be converted back to the old noise with an increase of at most~$D+E$. Moreover if it has no two contacts at times more than~$l/b^8$ apart, that increase is at most~$D/4+E$. Use the same first and last contact argument with~\eqref{defD}, \eqref{shortc} and the old regularity bound.
+
+Finally, the old route~$Z$ can realize a saving of at least~$D-E$. Connect its endpoints to~$x,y$ of a maximizing choice in~\eqref{defD}, and use the new minimizing list on that interval. Both connectors have lengths at least~$l$. They can include changed potentials, so use~\eqref{upperc} for their upper bounds. After subtracting the chord from~$x_0$ to~$x_1$, the two added positions have absolute value at most~$w+2$. Thus the excess kinetic cost over the three pieces is at most~$C w^2 b^8/l$. Together with the endpoint comparisons this costs at most~$C l^{1/3} b^{14}=o(E)$. These statements compare the same saving~$D$ for achieving a low value and for excluding any substantially larger advantage to a competitor.
+
+
+\section{Choosing the scales and the labels}\label{labels}
+
+Fix~$n,r,j$ as in Theorem~\ref{contact}. For integers~$p,v$ use the frame with original position~$p+v(i-j)+x$ for position~$x$ at time~$i$. Translating the white noise into this frame layer by layer preserves its law. The kinetic cross terms on any interval are determined by its endpoints. Therefore comparisons with fixed endpoints hold in this frame, including the Euler equation. We compare free values throughout in the original coordinates.
+
+For a dyadic integer~$s$ use the following local tests.
+\begin{enumerate}
+\item In the layers~$|i-j|\le s$ in~$[0,n-1]$, for~$|x|\le s^{20}$, the potentials and their first two derivatives have absolute values at most~$s$ in the frame. Require this also when the white noise at that layer is restricted to any interval.
+\item When~$[j-s,j+s]\subset[0,n]$, choose~$m$ as in Section~\ref{block} with~$S=s$. Use three time bands
+\begin{equation*}
+ [j-s,j-3s/4]\,,\qquad [j-s/2,j-s/4]\,,\qquad
+ [j+s/4,j+s/2]\,.
+\end{equation*}
+Partition from the left in each band into disjoint blocks of~$3l$ steps, ignoring the remainder. For the first two bands take~$l=\ld$, and for the last take~$l=\lc$. In each band require at least one regular block of its type. Omit this second test if the window does not fit.
+\end{enumerate}
+Call the failure of any test~$\BB_s(j,p,v)$. It is determined by the white noise in~$|i-j|\le s$, $|x|\le s^{20}+2$, which we call the patch at~$s$. Uniformly for deterministic labels,
+\begin{equation}\label{bad}
+ \PP(\BB_s(j,p,v))\le C e^{-c\sqrt s}\,.
+\end{equation}
+For the first test use the unit interval Gaussian bound including arbitrary interval restrictions. For instance on each spatial unit interval the absolute integral of a translate of~$f_0^{(k)}$ against the white noise restricted to any subinterval of its support is bounded by a constant times the supremum of the Brownian primitive on the enlarged unit interval. This follows by integration by parts using the bounded variation of~$f_0^{(k)}$. The bound for the Brownian supremum follows by reflection. For the second test, the blocks independently have probability at least~$1/2$ of being regular by Lemma~\ref{regular}, and there are at least~$c s^{2/3}$ in each band.
+
+Consider an encounter with~$d_{j-1}\ge1/2$ and~$d_j\le1/2$. Let~$p,v$ be the nearest integers to~$P_j$ and~$P_j-P_{j-1}$, with fixed choices at ties. Except for an event of probability tending to zero uniformly in~$1\le r\le n$, all these labels have absolute value at most~$n^3$, by the confinement bound for~$P$ in~\cite[Lemma~2.1]{lower}. Put~$s_n=\lceil(\log(2+n))^6\rceil$. By~\eqref{bad} and a union bound, also except for a probability tending to zero, no dyadic~$s\ge s_n$ is bad at any such time or label.
+
+Take~$K$ large. On~\eqref{event} the first test fails at the largest dyadic integer at most~$K$, since the two positions at~$j$ are within one of zero in the frame. Thus after the preceding exclusions the largest bad dyadic scale~$R$ satisfies
+\begin{equation}\label{size}
+ K/2\le R<s_n\,.
+\end{equation}
+Use the good scale
+\begin{equation}\label{big}
+ S=R^{512}\,,\qquad m\ge R^{64}\,.
+\end{equation}
+For large~$n$ the time window~$[j-S,j+S]$ fits since~$s_n^{512}=o(a_n)$. From this point on use the lengths and exponents at~$S$. All constants in bounds polynomial in~$S$ are independent of~$n,r,j,p,v$.
+
+Here are a few consequences in the chosen frame. The first test at~$2R$ and~\eqref{eq} give~$d_{j-1},d_{j+1}\le C R$. Thus both old lists have positions bounded by~$C R$ at~$j-1,j$. The first test at~$S$ and the Euler equation then bound their positions by~$S^5$ throughout~$[j-S,j+S]$. Indeed, up to a first exit their second differences are at most~$S$, so two summations give a bound~$C S^3$. For the unrestricted original potential, at all these times, the good scales~$S,2S,\ldots$ give
+\begin{equation}\label{grow}
+ |V_i(x)|+|V_i'(x)|+|V_i''(x)|\le C(S+|x|^{1/20})
+\end{equation}
+with the frame understood. This follows by taking the smallest of those scales whose spatial range contains~$x$.
+
+In the first band choose a regular directional block, taking~$a_0,a_1$ nearest the endpoint positions of~$P$ in the frame, and~$\sigma=-1$. In the second make the same choices with~$Q$ and~$\sigma=+1$. In the third use the common block with~$P$. Keep the block choices and rounded endpoints as labels. Also retain a label~$y_*$ on the mesh~$1/100$ within~$1/100$ of~$P_{j-1}$ in the frame. It has absolute value at most two with our choice of~$p,v$. For fixed~$j,p,v,R$ the number of these additional labels is polynomial in~$S$. All selections admit measurable choices by compact approximation.
+
+\section{Bracketing the old cost difference}\label{swing}
+
+Keep all the labels fixed. Replace the white noise in the patch at~$R$ by independent white noise. This includes the time~$j-1$. Require the fresh contributions on the patch to the potentials and their first two derivatives to be bounded by~$R$ everywhere. This has probability at least~$1/2$ by the same Gaussian bound as before. By the old first test at~$2R$, this replacement changes the cost of any list by at most~$C R^2$. The patch is disjoint in time from the three selected blocks.
+
+Independently perform the three changes from Section~\ref{block}. Require success for each. The conditional probability of all four requirements given an eligible old configuration is at least
+\begin{equation}\label{entropy}
+ \exp(-C b^{240})\,.
+\end{equation}
+Use the fully replaced common tube and the fresh patch throughout. Interpolate from the fully replaced first tube back to its old noise, keeping the second tube old. Then interpolate the second tube to its fully replaced value while the first remains old. Use~$t\in[0,\pi]$ for the combined parameter, at unit speed in the angle~\eqref{interpolate}. Let~$F',G'$ be the new free minima at an arbitrary parameter and~$F,G$ the original minima for the respective starts~$0,r$. Put
+\begin{equation*}
+ W=F-G\,,\qquad W'(t)=F'-G'\,.
+\end{equation*}
+Here the prime denotes a new value and we write~$\dot W'$ for its derivative in~$t$.
+
+\begin{lemma}\label{bracket}
+On the above requirements
+\begin{equation}\label{ineq}
+ W'(0)\le W\le W'(\pi)\,.
+\end{equation}
+For every parameter both new minimizing lists have positions of absolute value at most~$S^9$ in the frame on~$[j-S,j+S]$. At those positions their potential second derivatives are bounded by~$C S$.
+\end{lemma}
+
+\begin{proof}
+The growth estimate~\eqref{grow} persists for the new environment with an enlarged constant, by the patch and block bounds. Thus between any two contacts with a single modified tube a new minimizer stays in~$[-S^{10},S^{10}]$ in the frame, by exactly the kinetic comparison in the proof of~\eqref{tailblock}. This justifies the restriction in Section~\ref{compare}. The bounds on the old optimizers were already checked.
+
+Both starts can realize the common saving~$D$ up to an error~$E+O(R^2)$. For the first use~$P$ with the common replacement described in Section~\ref{compare}. For the second use~$Q$ through time~$j-1$ and~$P$ from~$j$ onward, with the same replacement. The excess old cost of the switch is at most~$d_{j-1}d_j\le C R$ since the exchange and the reverse exchange have nonnegative excesses summing to this product. The two lists used before~$j$ are unaffected by either directional tube by~\eqref{tubeold} and the order~$P<Q$. Hence
+\begin{equation}\label{common}
+ F'\le F-D+E+C R^2\,,\qquad G'\le G-D+E+C R^2\,.
+\end{equation}
+Recall that~$D$ in~\eqref{defD} is determined by the common block only.
+
+Conversely, an optimizer without two contacts in the common block more than~$\lc/b^8$ apart could be used in the original environment with an increase of at most
+\begin{equation*}
+ D/4+E+2J+C R^2
+\end{equation*}
+by the comparisons of Section~\ref{compare} on disjoint time intervals. This contradicts~\eqref{common} for large~$R$. Each optimizer therefore has two such contacts. Their positions have absolute value at most~$S^7$, and the segment between them stays in the restriction box. The first derivatives there are at most~$C S$ by~\eqref{grow}. Thus the average step between the two visits has absolute value at most~$2S^7$, and the Euler equation bounds each step between them by~$2S^7+C S^2$. Continue in both directions up to the first exit from~$[-S^9,S^9]$. The same second difference bound gives positions at most~$C S^8$ throughout, ruling out that exit. Apply~\eqref{grow} once more to get the second derivative bound.
+
+At~$t=0$ the first start can also save~$A$ in its own directional block, by~\eqref{savingD}. Thus~$F'\le F-D+E+C R^2-A$. If the new list from the second start avoids the first tube, then~$G'\ge G-D-E-C R^2$ by conversion to the old noise. Since~$A>2E+2C R^2$ for large~$R$, this gives the left side of~\eqref{ineq}.
+
+If that list contacts the tube it goes strictly to the left of the old~$P$. Consider its first step from weakly to the right of~$P$ to strictly to its left. Through the departing positions of this step both prefixes see unchanged potentials, since the only change so far lies strictly to the left of~$P$. Exchange tails across the step. The sorted assignment cannot increase the sum of the two squared step costs. It gives a new route from the first start and an old route from the second, so
+\begin{equation*}
+ F'+G\le F+G'\,.
+\end{equation*}
+This also gives the left inequality without any separation assumption on the new paths. At~$t=\pi$ the same comparison with the roles reversed uses the second directional tube to the right of the old~$Q$. This proves~\eqref{ineq}.
+\end{proof}
+
+
+\section{Counting encounters by variation of the difference}\label{count}
+
+Fix deterministic labels~$\alpha$ consisting of~$j,p,v,R$ and the remaining choices in Section~\ref{labels}, with~\eqref{size} and the required room for the~$S$ window. Write~$\AAc_\alpha$ for the event that the encounter and the scale choices described there occur with these labels. It suffices to include~$d_{j-1}\ge1/2$, $d_j\le1/2$ and the largest bad scale condition, together with the position and block choices. We suppress the dependence on~$n,r$. Write~$P^t,Q^t$ for the minimizing lists at parameter~$t$ in the modified environment defined by these deterministic labels, and~$d_i^t=Q_i^t-P_i^t$. These lists are taken in original coordinates.
+
+For any~$t$ put
+\begin{equation}\label{local}
+ \mathcal L_\alpha(t)=\left\{
+ \begin{array}{l}
+  |Z_i-p-v(i-j)|\le S^9,\quad |(V_i^t)''(Z_i)|\le S^2\\
+  \text{for }Z=P^t,Q^t\ \text{and every }|i-j|\le S
+ \end{array}\right\},
+\end{equation}
+where~$V_i^t$ denotes the modified potential in the original coordinates. We use only interior times, which is ensured by~$S=o(a_n)$ in the range considered, for large~$n$. Set
+\begin{equation}\label{weight}
+ Z_\alpha^*=\int_0^\pi \one_{\mathcal L_\alpha(t)}
+ \sum_{|i-j|< S}\min(1,d_i^t)\diff t\,.
+\end{equation}
+This variable uses only the old noise outside the patch at~$R$ and the fresh samples.
+
+\begin{prop}\label{coarea}
+Uniformly over these labels and for sufficiently large~$R$,
+\begin{equation}\label{crucial}
+ \PP(\AAc_\alpha)\le e^{-c\sqrt R}\,\E Z_\alpha^*\,.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+For fixed labels the interpolated white noise has the original law at each fixed~$t$, since the patch and the changed tubes are deterministic disjoint sets. Almost surely the free costs are absolutely continuous functions of~$t$, and at almost every~$t$ the optimizing lists are unique with derivative of each cost given by the derivative of the potential terms evaluated on its list. This follows as in Lemma~\ref{tails}. On success all the differentiated potentials and their first spatial derivatives have absolute values at most~$2b^{500}$, since only the directional tubes vary. By Lemma~\ref{bracket}, on~$\AAc_\alpha$ with successful changes the difference~$W$ belongs to the interval between~$W'(0)$ and~$W'(\pi)$, and
+\begin{equation}\label{length}
+ |W'(\pi)-W'(0)|\le\int_0^\pi|\dot W'(t)|\diff t
+ \le 4 b^{500} Z_\alpha^*\,.
+\end{equation}
+The mean value bound in space is what gives the factor~$d_i^t$ at small gaps. Thus the original~$W$ must lie in an interval of length~$4 b^{500}Z_\alpha^*$ beginning at~$W'(0)$. Both this interval and its length are determined without the old patch.
+
+Condition on the exterior and on the fresh samples. To bound the probability in the old patch, take a fixed nonnegative smooth unit vector in~$L^2(\R)$ supported on~$[-1/100,1/100]$, translate it to the label~$y_*$ in the frame and denote the corresponding white noise coordinate at time~$j-1$ by~$g$. This is a standard Gaussian independent of the orthogonal remainder. Its coefficient in the potential is the translate~$h$ of the convolution of the unit vector with~$f_0$. On~$\AAc_\alpha$ the first optimizer at~$j-1$ is within~$1/100$ of~$y_*$, and the second is at distance at least~$49/100$. The infimum of~$h$ on the first range exceeds the supremum on the second by an absolute positive constant depending on~$f_0$ and the probe. Indeed~$f_0$ decreases strictly on~$(0,1/2)$.
+
+Fix the remainder and consider any two values~$g_1<g_2$ with the required labels. The increase of the minimum from the first start is at least~$(g_2-g_1)h(P_{j-1}(g_2))$ in frame coordinates, by testing the list minimizing at~$g_2$ in the environment at~$g_1$. The increase from the other start is at most~$(g_2-g_1)h(Q_{j-1}(g_1))$. Therefore
+\begin{equation*}
+ W(g_2)-W(g_1)\ge c(g_2-g_1)\,.
+\end{equation*}
+It follows that the set of possible~$g$ satisfying all the requirements has Lebesgue measure at most~$C b^{500}Z_\alpha^*$, whether or not this set is connected.
+
+We also need the probability gain from~$\BB_R(j,p,v)$. The failure of the block test at~$R$ depends on none of the time~$j-1$ layer and has probability at most~$C e^{-c\sqrt R}$ in the old patch. For the other test the contribution of the chosen unit vector to every tested quantity, including every interval restriction, is bounded by~$C|g|$. Thus failure implies either~$|g|\ge c R$ or that the orthogonal remainder fails the first test with threshold~$R/2$. This last event has probability at most~$C e^{-cR^2}$, by subtracting the one Gaussian coordinate in the original estimate. All these probabilities in the remainder are unchanged by conditioning on the exterior and the fresh samples. On~$|g|\ge c R$ the Gaussian density is at most~$C e^{-c'R^2}$. Integrating the length bound first in~$g$ and then in the remainder gives
+\begin{equation*}
+ \PP(\AAc_\alpha\ \text{and successful changes})
+ \le C b^{500} e^{-c\sqrt R}\E Z_\alpha^*\,.
+\end{equation*}
+The lower probability~\eqref{entropy} holds conditionally on every eligible old input up to null sets. Since~$b=O(\log R)$, we obtain~\eqref{crucial} with a smaller~$c$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{contact}]
+Fix~$R$ and sum~$\E Z_\alpha^*$ over the labels at that scale. For each fixed label and parameter the modified environment has the original law. Hence after taking expectation we can use the same pair of unmodified paths in every term, with~\eqref{local} imposed for the corresponding label. For each~$j$ the two positions of the first list at~$j,j-1$ determine~$p,v$ to within~$C S^9$ on that event. There are at most polynomially many other labels for fixed~$p,v,j,R$. For each~$i$ there are at most~$2S+1$ possible~$j$ in~\eqref{weight}, and the event gives
+\begin{equation*}
+ d_i,d_{i-1}\le 2 S^9\,,\qquad |V_i''(P_i)|\le S^2\,.
+\end{equation*}
+Consequently
+\begin{equation}\label{sum}
+ \sum_{\alpha:\ {\rm scale}\ R}\E Z_\alpha^*
+ \le C S^C\sum_{i=1}^{n-1}\E\left[
+   \min(1,d_i)\one_{\{d_i,d_{i-1}, |V_i''(P_i)|\le 2S^9\}}
+ \right]\le C R^C
+\end{equation}
+by~\eqref{band} and~\eqref{big}. In particular there is no factor~$n$ from the time of the encounter. Using~\eqref{crucial} and the exclusions before~\eqref{size} now yields
+\begin{equation*}
+ \limsup_{n\to\infty}\sup_{1\le r\le n}\PP(E_{n,r}(K))
+ \le C\sum_{R\ge K/2,\ {\rm dyadic}} R^C e^{-c\sqrt R}\,.
+\end{equation*}
+This tends to zero.
+\end{proof}
+
+
+\section{Passage to the lower bound}
+
+\begin{proof}[Proof of Theorem~\ref{both}]
+The upper moment follows from Lemma~\ref{tails}. Consider a sequence of record lengths~$n$. Put~$q=q(n)$ and~$w_n=\sqrt{n q}$. At these lengths~$F_n(0)/q$ is bounded in fourth moment and has variance bounded away from zero by~\cite[Section~2]{lower}. We recall why with positive probability the two paths get within~$1/2$ during the time range of Theorem~\ref{contact}.
+
+Pass to a subsequence on which~$F_n(0)/q$ converges in law, necessarily to a nonconstant limit. At some continuity point~$u$ its distribution function takes a value~$p\in(0,1)$. For~$r\in[\delta w_n,2\delta w_n]$, with~$\delta$ small and fixed, equicontinuity in probability from~\cite[Lemma~2.2]{lower} gives uniformly
+\begin{equation}\label{positive}
+ \PP(F_n(0),F_n(r)\le u q)>p^2+c_1
+\end{equation}
+for large~$n$, with some~$c_1>0$. Indeed one can first decrease the threshold slightly to another continuity point with distribution function greater than~$(p+p^2)/2$, then require the difference to be smaller than the threshold change.
+
+The disjoint occurrence proof of~\cite[Lemma~3.2]{lower} gives
+\begin{equation*}
+ \PP(F_n(0),F_n(r)\le u q,\ d_i\ge1/2\ \text{for }a_n\le i\le n-a_n)
+ \le p^2+o(1)\,.
+\end{equation*}
+Here we allow both lists to omit the potentials also on the first and last~$a_n$ layers. On the high probability event in that proof the increase of the two test thresholds, including the cost to restore all omissions, is at most~$C(a_n+\log n)\sqrt{\log n}=o(q)$ by~\eqref{rough}. The disjoint witnesses on retained layers are identical to the ones there. Also~$d_{a_n}>1$ with probability tending to one uniformly in these starts. Indeed the expected sum of squared steps on either optimizer is at most~$C n$ by the cell sum estimate in~\cite[Section~6]{kick}, which uses only the straight upper competitor and is unchanged for the free endpoint. Each initial displacement has second moment at most~$C a_n n=o(w_n^2)$.
+
+It follows that, with probability bounded away from zero, there is a step~$j$ with~$d_{j-1}\ge1/2$, $d_j<1/2$ and~$a_n\le j\le n-a_n$. By Theorem~\ref{contact} we can require in addition that~$|V_j''|\le K$ between the two positions for a fixed sufficiently large~$K$. By~\eqref{eq}, $d_j\ge1/(4+2K)$. Thus, uniformly in the chosen interval of starting separations,
+\begin{equation*}
+ \sum_{i=0}^{n-1}\E k(d_i)\ge c_2>0\,.
+\end{equation*}
+The spatial covariance identity of~\cite[Section~3]{lower} reads
+\begin{equation*}
+ \tfrac12\E[(F_n(v)-F_n(0))^2]
+ =\int_0^v\sum_{i=0}^{n-1}\E k(d_i(r))\diff r\,,
+\end{equation*}
+where we have displayed the dependence on~$r$. Using the upper second moment at~$v=2\delta w_n$ gives~$C q^2\ge c_2\delta w_n$. Hence~$q\ge c n^{1/3}$ at the records. The subsequence argument proves uniformity since it applies in particular to any putative sequence with~$q/n^{1/3}\to0$.
+
+For arbitrary large~$n$, let~$m$ be the last record at or below~$n$, and~$N$ the next one. As in the last proof of~\cite{lower}, the improved moment estimate at the first new length gives
+\begin{equation*}
+ c N^{1/3}\le q(N)\le C q(m)(N/m)^\rho
+       \le C' m^{1/3}(N/m)^\rho\,.
+\end{equation*}
+Indeed take~$D=q(m)m^{-\rho}$ in~\cite[Lemma~2.1]{lower}. Thus~$m\ge c' N$. At~$m$ both standard deviations are at least~$c q(m)$ by~\cite[Lemma~2.3]{lower}. The transfer to every later length in~\cite[Proposition~4.2]{lower} gives the same bound at~$n$. This proves~\eqref{goal}, decreasing~$c$ for bounded lengths using the independent start potential.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{kick} \emph{A spatial increment estimate for ordered paths in a Gaussian potential}, companion research note.
+\bibitem{lower} \emph{A lower fluctuation bound for ordered paths in independent Gaussian potentials}, companion research note.
+\end{thebibliography}
+\end{document}

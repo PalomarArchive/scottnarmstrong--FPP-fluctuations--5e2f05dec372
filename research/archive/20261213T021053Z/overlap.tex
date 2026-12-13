@@ -1,0 +1,437 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Conditional collisions in a planar scalar metric}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Conditional collisions in a planar scalar metric}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sd}{\operatorname{sd}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Sd}{\Sigma_n}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dX}{\mathfrak X}
+\newcommand{\act}{\mathcal G}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Hit}{\mathsf H}
+\newcommand{\Good}{\mathsf G}
+\newcommand{\Exc}{\mathsf E}
+\newcommand{\kin}{\mathsf k}
+\newcommand{\nonepass}{\mathsf N}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\cond}{\,\middle|\,}
+\newcommand{\arr}[1]{\left\|#1\right\|_{\rm a}}
+\newcommand{\ls}{\limsup_{n\to\infty}}
+\title{Conditional collisions at the fluctuation scale\\in planar isotropic first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent When the future slabs of a minimizing chain are resampled, how often does the chain stay in the same transverse cell at the last shared step? We propose a two-sided estimate of order~$K^{-1/3}$, averaged over the~$K$ possible steps. We use both fluctuation estimates from the companion drafts~\cite{up,down}. The new part here is a comparison between conditional probabilities of visits and martingale variances. It deals with visits in exceptional environments under the \emph{squares} of the conditional weights, which is needed to avoid logarithmic losses.
+
+\section{Setting and statement}
+
+Use Assumption~A of Armstrong and Bou-Rabee~\cite{AB} in dimension two. The random scalar density is jointly Borel, determined at each point by Gaussian white noise or a homogeneous Poisson process in the closed unit ball there and equivariant under translations and rotations. Rescale to time constant one, and write~$m,M$ for positive deterministic lower and upper bounds, using the supremum for~$M$. The cost~$T$ is the infimum of the density integral against arclength. For a closed strip or rectangle the restricted cost uses only curves in it and replaces the density by~$M$ in the unit boundary layer. Assume the following condition of~\cite{up,down}.
+\begin{description}
+\item[(S)] For some~$a,b>0$ the restricted cost from~$0$ to~$ae_1$ in~$[0,a]\times[-b,b]$ is strictly less than~$a$ with positive probability.
+\end{description}
+
+Let~$K\ge2$ be an integer. In the minimum~\cite[(1.4)]{AB} from~$0$ to~$Kne_1$ write the face positions as~$(in,n^{2/3}X_i)$ with~$X_0=X_K=0$. Each step uses its own restricted strip of width~$n$. The only chain constraint is~$|X_i-X_{i-1}|\le n^{1/3}/4$ for every~$i$. Choose any minimizing chain measurably from the strip noises, and denote its cost by~$F$. Let~$\cF_i$ be the noise through step~$i$, with~$\cF_0$ trivial. For~$J_j=[j,j+1)$ and~$j\in\Z$ put
+\[
+ a^-_{ij}=\PP(X_{i-1}\in J_j\mid\cF_i),
+ \qquad a^+_{ij}=\PP(X_i\in J_j\mid\cF_i),
+ \qquad P_i^\pm=\E\sum_j(a^\pm_{ij})^2 .
+\]
+Thus~$P_i^-$ is the probability that in two copies with the same first~$i$ slabs and independent later slabs the two entrances to step~$i$ lie in the same cell. The same choice rule is used in each copy. Use the exits for~$P_i^+$.
+
+\begin{thm}\label{main}
+There are constants~$c,C>0$ depending only on the law such that, for every~$K$ and all sufficiently large~$n$ depending also on~$K$,
+\begin{equation}\label{goal}
+ c K^{-1/3}\le\frac1K\sum_{i=1}^K P_i^\pm\le C K^{-1/3}
+\end{equation}
+for each choice of sign.
+\end{thm}
+
+One may use any family of partitions into intervals with lengths between fixed positive constants in the rescaled coordinates. Indeed the numbers of cells of either partition meeting any cell of the other are bounded. Apply Cauchy--Schwarz to the sum of the probabilities of the meeting cells, in both directions. In particular consider the earlier formulation~\cite{earlier} with~$s^\chi A$ as trial cost scale, $A\ge1$, $\chi\ge1/3$ and~$\Var T(0,Kne_1)\ge c_0 A^2(Kn)^{2\chi}$. The upper bound from~\cite{up} implies~$1\le A n^{\chi-1/3}\le C(c_0)$. Thus the estimate also applies at cell width~$\sqrt{A n^{1+\chi}}$ in physical coordinates. The condition~\textup{(S)} then holds by~\cite[Corollary~9.1]{up} when such parameters exist at unbounded lengths.
+
+\paragraph{Proof strategy.}
+Use coordinates in units of~$n$ longitudinally and~$n^{2/3}$ transversely. Subtract the physical longitudinal displacement from costs and divide by~$n^{1/3}$. Put~$Y=(F-Kn)/n^{1/3}$. We use
+\begin{equation}\label{var}
+ c K^{2/3}\le \Var Y\le C K^{2/3}.
+\end{equation}
+This holds for all sufficiently large~$n$ at each fixed~$K$ by~\cite[(2.3)]{AB} and the two companion drafts.
+
+For each step choose a minimizing path for the strip \emph{distance} between the selected endpoints. Let~$\Hit_{ij}$ be the event that the step visits~$[j-2,j+2]$ in the transverse coordinate. Put
+\begin{equation}\label{v}
+ \arr{b}^2=\sum_{i=1}^K\sum_{j\in\Z}\E b_{ij}^2,\qquad
+ V=\arr{\PP(\Hit_{ij}\mid\cF_i)}^2,\qquad P^\pm=\arr{a^\pm}^2 .
+\end{equation}
+Both~$P^\pm$ lie between one and~$V$. We will bound~$V$ by a constant times \emph{either}~$P^\pm$. Further, in this squared norm we can weight a visit by a local travel cost and still get a bound by~$C\sqrt V$. With that estimate in hand, resampling one cell gives~$\Var Y\le C V$ by conditional Efron--Stein. Conversely we test each martingale increment against a weighted count of cheap crossings of the middle third of its step. The weights are the conditional exit probabilities for the preceding step. The resulting inequality gives~$P^+\le C(1+\Var Y)$.
+
+All limits below are as~$n\to\infty$ at fixed~$K$. Bounds on limiting upper probabilities are uniform in~$K$. We keep the original variables throughout, so we need no uniqueness in a scaling limit.
+
+
+\section{Estimates for fixed chords}
+
+We recall the metric conventions of~\cite[Section~1]{up}. We use completed sigma fields. Restricted distances are continuous in their endpoints and measurable by projection from bounded-speed Lipschitz curves for the sublevel tests. Distance geodesics exist by compactness, taking limits of curves whose integrals decrease to the infimum. Their lengths are defined by partition sums in the metric, including on each subpath. No attainment of the infimum by the integral itself is required. Such geodesics can be selected measurably by the closed conditions on distances at rational parameter values with a fixed constant-speed convention. Where two densities agree on an open set relative to the strip, metric lengths agree there by the deterministic metric bounds. Interior comparisons between a rectangle and the containing strip use this fact away from the added sides. The choices of paths in~\eqref{v} are made from the original noises only.
+
+For an interval~$I$ of~$l$ whole steps let~$D_I(x,y)$ be the minimum chain cost there between transverse endpoints~$x,y$, centered and scaled as for~$Y$. A path for this minimum means a minimizing chain together with any strip distance geodesics realizing its steps. A subchain between two of its cuts is minimizing. On a single step we also use the unrestricted choice of endpoint displacement, still in the strip. For the first or last third of a step use the corresponding narrower strip with no constraint on displacement. For these pieces set~$l=1/3$. Write
+\[
+ \kin_l(x,y)=\frac{(y-x)^2}{2l},\qquad
+ R_I(x,y)=\sup_{\pi,z}\operatorname{dist}(z,[x\wedge y,x\vee y]),
+\]
+where~$z$ runs over the transverse coordinates visited on all paths~$\pi$ for the minimum. The deterministic bounds ensure compactness at each fixed pair. All endpoints in a fixed bounded set are admissible for large~$n$.
+
+\begin{lemma}\label{cells}
+For~$x,y$ in two fixed intervals of length~$l^{2/3}$, respectively, and~$u\ge1$,
+\begin{equation}\label{cell}
+ \ls\PP\left(\sup_{x,y}
+ \left(\frac{|D_I(x,y)-\kin_l(x,y)|}{l^{1/3}}+
+       \frac{R_I(x,y)}{l^{2/3}}\right)>u\right)
+ \le C e^{-cu}.
+\end{equation}
+The same holds for transverse distance at any specified cut from the \emph{linear interpolation} there, with the normalization of~$R_I$.
+\end{lemma}
+
+\begin{proof}
+Theorem~A of~\cite{up} supplies~$\|T(0,se_1)-s\|_{\psi_1}\le C s^{1/3}$ for~$s\ge1$, where~$\|U\|_{\psi_1}=\inf\{b>0:\E e^{|U|/b}\le2\}$. The usual face estimates of~\cite[Proposition~4.2 and Lemma~5.1]{AB} apply with this scale. To specify the version needed here, for a chord of physical longitudinal length~$s$ and absolute slope at most~$1/2$, the free error from Euclidean length over the two cells of width~$s^{2/3}$ has~$\psi_1$ norm at most~$C s^{1/3}$. The same holds for a single strip by~\cite[(2.2)]{AB}. For any curve confined to the longitudinal slab with free metric length at most the free distance plus~$s^{1/3}$, the transverse deviation from the interpolating line divided by~$s^{2/3}$ has tail~$C e^{-cu^2}$ uniformly over those endpoints. In this last assertion it suffices to have the bound on sums of free distances after cutting the curve at any one point.
+
+Here are details on the use of these estimates. The cell bound follows by the short dyadic connectors in~\cite[Lemma~3.1]{up}, with the upper envelope~$C s^{1/3}$ at every length. A connector of dyadic scale~$2^{-k}s$ uses error~$O((2^{-k}s)^{1/3}(k+1))$ in exponential norm, summable over~$k$. For the tube bound extend both ends to fixed points farther along the central line by a fixed multiple of~$s$. The two connectors together with the original upper cost have excess over the extended length bounded by~$s^{1/3}$ times a variable of bounded exponential norm. Indeed the linear parts of the length changes cancel and the quadratic parts are~$O(s^{1/3})$. At any intermediate point in the slab, the sum of the two Euclidean lengths to the extension points exceeds the extended length by at least~$c d^2/s$ for distance~$d$ to the central line, since all relevant distances are~$O(s)$ by the deterministic bounds. Use the rectangle estimate in~\cite[Lemma~3.1]{up} for the two free times. In a transverse band at distances~$[h,h+1]s^{2/3}$ from the central line, the region can be covered for either time by~$C(1+h)$ rectangles with cost error of norm~$C s^{1/3}$. Indeed take longitudinal length~$c s/(1+h)$ and transverse width~$c s^{2/3}$, rotating to the radial direction from the respective extension point, whose angle from the central line is~$O((1+h)s^{-1/3})$. The resulting transverse projection is~$O(s^{2/3})$. Sum the tails as in~\cite[Lemma~3.2]{up}. This proof allows a fixed multiple of~$s^{1/3}$ additional cost and proves the cut version too.
+
+For fixed~$l$ the minimum over whole steps differs from the free time by~$o_{\PP}(n^{1/3})$ in physical units uniformly on the fixed endpoint sets. In the proof of~\cite[(2.3)]{AB} use the simultaneous endpoint cones of Lemma~2.2 there on a ball of radius~$C_l n$ and the strip comparisons for the steps. The total endpoint slope tends to zero, so successive first hits of the cuts have slopes at most~$1/4$ with probability tending to one. The error is~$O_{\PP}(l\log^2(2+ln))$. For each path realizing a chain, every free distance partition sum is bounded by the chain cost, by the upper boundary modification. The tube estimate therefore applies. Finally the centered Euclidean length divided by~$n^{1/3}$ tends uniformly on the fixed sets to~$\kin_l(x,y)$. This proves~\eqref{cell}.
+\end{proof}
+
+We will use two favorable events. Their probabilities need only be positive constants, possibly very small.
+
+\begin{lemma}\label{gain}
+The following two events have positive probability uniformly over the indicated lengths.
+\begin{enumerate}
+\item For every~$H>0$ there is an event~$G_{ij}$ determined by the noise in the middle third of step~$i$ and transverse interval~$[j-1/2,j+1/2]$, of probability~$p_H(n)$ bounded below for all large~$n$. It gives a crossing between the two centers at transverse position~$j$ with centered scaled cost at most~$-H$, even with the unit upper boundary modification of the rectangle.
+\item Fix~$D\ge1$. In any~$S$ consecutive whole steps with~$S$ a power of two, restrict to a transverse interval about~$j$ of radius~$C_D S^{2/3}$, with the same upper boundary convention for each step. With probability at least~$p_D>0$ for large~$n$ this region admits, simultaneously for every two endpoints in~$[j-D S^{2/3},j+D S^{2/3}]$, a chain of centered scaled cost at most~$-(D+1)S^{1/3}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By the last section of~\cite{down}, at every sufficiently large physical length~$s$,
+\begin{equation}\label{neg}
+ \PP(T(0,se_1)<s-g s^{1/3})\ge p
+\end{equation}
+for fixed~$g,p>0$. By the strip comparison and tube estimate, this remains true with smaller constants in a rectangle of half-width~$B s^{2/3}$ and the upper boundary convention, for fixed sufficiently large~$B$. In detail, use the strip minimum and take~$B$ large enough that with probability at least~$1-p/4$ all its minimizing distance paths avoid the new sides by more than two. The metric lengths of these paths are unchanged. Split an axial length~$s$ into~$k$ equal parts and use independent such rectangles on those parts. This gives a saving~$g' k^{2/3}s^{1/3}$ within half-width~$B k^{-2/3}s^{2/3}$ with probability at least~$(p')^k$ for every fixed~$k$ and all large~$s$. This proves part 1 and gives~\eqref{neg} with any fixed coefficient and a correspondingly smaller positive probability.
+
+For~$S\ge4$ use the first and last quarters for connections to and from transverse position~$j$. By Lemma~\ref{cells} on finitely many cells depending only on~$D$, each quarter gives all the required connections for centered scaled cost~$\le C(D) S^{1/3}$ within transverse distance~$C(D) S^{2/3}$ of~$j$ with probability at least~$1/2$. Apply the strengthened~\eqref{neg} in the middle half, with a coefficient large enough to pay for both connections and the claimed saving. Transfer to the chain there by the fixed-length comparison in Lemma~\ref{cells}, allowing one extra unit of~$S^{1/3}$ in the coefficient. Use that lemma again to enlarge the transverse radius until the loss in probability is less than half the positive bound. Take further room at the sides for the boundary modification. The three restricted events are independent, since they use disjoint time interiors. For~$S=1$ use thirds as in part 1 with the two outside connections furnished by the same estimates. The endpoints satisfy the one-step displacement constraint for large~$n$. For~$S=2$ use two one-step events with enlarged constants and the intermediate position~$j$. All constants can be fixed independently of~$S$, with the threshold on~$n$ allowed to depend on~$S$.
+\end{proof}
+
+
+\section{Visits and costs}
+
+Write~$x=X_{i-1}$, $y=X_i$ when testing step~$i$, and~$D_i$ for its cost. Denote by~$D_i^{\,f}$ and~$D_i^{\,b}$ the costs of the first and last thirds, respectively. Let~$\eta_{ij}$ be independent fresh noise for the block~$J_j$ across step~$i$, and denote the full step cost after its replacement by~$D_i^{\,j}$. All these distances use the same centering and division as in Section~2. Define
+\begin{align}
+ L_{ij}={}&1+\max_{z\text{ on step }i}|z-j|+
+    \pos{-D_i(x,y)}+\pos{D_i^{\,j}(x,y)}\nonumber\\
+ &\hspace{20mm}+\pos{D_i^{\,f}(x,j)}+\pos{D_i^{\,b}(j,y)} ,
+ \qquad \cA_{ij}=\cF_i\vee\sigma(\eta_{ij}).
+ \label{L}
+\end{align}
+The maximum is over transverse coordinates of the chosen path. There is no restriction on displacements of the third-step connections. We prove the following weighted bound.
+
+\begin{prop}\label{weighted}
+For every fixed~$q>0$ and all~$n$ sufficiently large after~$K$,
+\begin{equation}\label{weightedbound}
+ \arr{\E[L_{ij}^q\one_{\Hit_{ij}}\mid\cA_{ij}]}\le C_q\sqrt V .
+\end{equation}
+\end{prop}
+
+Some elementary tail and integrability facts will also be useful. For fixed~$K$ and every~$q>0$ we have uniform integrability as~$n\to\infty$ of
+\begin{equation}\label{ui}
+ \sum_{i,j}\one_{\Hit_{ij}} L_{ij}^q.
+\end{equation}
+Indeed, for each unit step and unit cell pair~$a,b$ of absolute physical slope at most~$1/3$ between centers, consider the supremum of the absolute error from Euclidean length in scaled units, also with a block~$j$ resampled. Include the tube radii in the original strips in transverse units. Include corresponding costs in the thirds, using the same slope cutoff for their own lengths. These have bounded exponential norm by the single strip estimates in Lemma~\ref{cells}, subdividing cells a bounded number of times. Thus all these variables are bounded by
+\[
+ Z_K\log(2+|a|+|b|+|j|),\qquad \|Z_K\|_{\psi_1}\le C_K ,
+\]
+using~$j=0$ when there is no replacement. We can take~$Z_K\ge1$. For~$R=\max_i|X_i|$, the sum of the excess Euclidean step lengths in scaled units is at least~$c R^2/K$ by convexity and the slope cutoff in the chain. Compare with the chain having every~$X_i=0$. This gives
+\[
+ c R^2/K\le C K Z_K\log(2+R),
+\]
+since all chosen step cell pairs are included for large~$n$. Thus~$R$ and then the absolute values of all visited coordinates are bounded by a fixed polynomial in~$Z_K$ depending on~$K$. For third-step pairs beyond the cutoff the straight segment gives a centered scaled upper bound~$C(1+|x-j|^2+|y-j|^2)$, since the displacement in such a pair is at least~$c n^{1/3}$ in transverse units. Within the cutoff the kinetic upper bound holds up to the stated errors. This proves~\eqref{ui} and allows us to restrict the indices~$j$ and the costs to bounded sets before taking limits at fixed~$K$. In particular~$V$ is bounded at fixed~$K$ by conditional Jensen.
+
+\begin{lemma}\label{terminal}
+For~$1\le t\le K$ integral and~$u\ge1$,
+\begin{equation}\label{end}
+ \ls\PP\big(|X_{K-t}|>u t^{2/3}\big)\le C e^{-cu}.
+\end{equation}
+For~$N=K-i+1$ and every fixed~$q>0$,
+\begin{equation}\label{poly}
+ \ls\E\left[\left(\sum_j\one_{\Hit_{ij}} L_{ij}^q\right)^2\right]\le C_q N^{C_q}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Test the position at remaining times~$r_h=2^h t$ up to the last~$r_h\le K$, with thresholds~$u(1+h/h_0) r_h^{2/3}$, where~$2^{-1/3}(1+1/h_0)<1$. If there is a violation take the largest violating~$h$. At the last time in this list it is bounded in probability by~$C\exp(-c u(1+h/h_0))$ in the limit by the tube estimate on the whole path. Otherwise the midpoint deviation on the final~$2r_h$ steps exceeds~$c u(1+h/h_0)r_h^{2/3}$ by linear interpolation. The initial position of that interval is in the next threshold window. Cover it by~$C(1+u(1+h/h_0))$ cells of width~$(2r_h)^{2/3}$ and apply Lemma~\ref{cells}. Summation proves~\eqref{end}.
+
+For~\eqref{poly}, outside a limiting upper probability~$C e^{-cu}$ both step endpoints have absolute value~$\le C u N^{2/3}$. For every possible unit cell pair there, bound the tube radius by~$u$ using Lemma~\ref{cells}. This restricts~$|j|$ for hits to~$C u N^{2/3}$. On these windows bound every cost error in~\eqref{L} by~$u$ as well, including all the resampled costs, using their marginal laws. The total limiting upper probability discarded is~$C(uN)^C e^{-cu}$. The square in~\eqref{poly} is otherwise at most~$C_q(u N)^{C_q}$. Sum over dyadic~$u$ using~\eqref{ui}, first truncating the random variable and then removing the truncation.
+\end{proof}
+
+
+\section{Finding a useful length after a visit}\label{lengths}
+
+Fix~$i,j$, write time zero for the start of step~$i$, and put~$x_u=X_{i-1+u}$. In this section coordinates are relative to~$j$ when we take absolute values of displacements. For a dyadic~$S=2^m\le N=K-i+1$ call the length~$S$ \emph{good} if
+\begin{equation}\label{good}
+ \max_{z\text{ on first }S\text{ steps}} |z-j|\le D S^{2/3}
+ \quad\text{and}\quad
+ \sum_{u=1}^{S}D_{i-1+u}(x_{u-1},x_u)\ge-D S^{1/3}.
+\end{equation}
+We will choose~$D$ large but fixed. If the length is good, resampling in a larger region has a chance bounded below of improving the old route. We need strong estimates when many lengths fail before the first good one. They must be local, since ultimately the cost of the estimate has to be proportional to~$V$.
+
+\subsection{Independent tests}
+
+Consider the intervals~$I_0=[0,1]$ and~$I_b=[2^{b-1},2^b]$ for~$1\le b\le m$, with lengths~$l_b$. Fix a bounded endpoint window~$[j-U,j+U]$. Put~$\tau=\varepsilon=1/100$ and let~$Z_b\ge1$ be one plus the supremum of
+\begin{equation}\label{Z}
+ \frac{l_b^{-1/3}|D_{I_b}(v,w)-\kin_{l_b}(v,w)|+
+       l_b^{-2/3}R_{I_b}(v,w)}
+      {(1+l_b^{-2/3}(|v-j|+|w-j|))^\tau}
+\end{equation}
+over the window at both ends. These variables are independent as~$b$ varies. Their limiting upper tails are bounded by~$C e^{-cu}$ at~$u\ge1$, uniformly in the chosen window, by covering with cells, using~\eqref{cell} and summing the exponential bounds. Put
+\[
+ B_h=\max_{0\le b\le m}2^{-\varepsilon |b-h|} Z_b.
+\]
+For every~$A>0$ one can choose~$B_*>0$ such that
+\begin{equation}\label{spoil}
+ \ls\PP\left(\min_{0\le h\le\lfloor m/2\rfloor} B_h>B_*\right)
+ \le C_A S^{-A}.
+\end{equation}
+Indeed a variable~$Z_b$ can spoil at most
+\[
+ W_b=\one_{\{Z_b>B_*\}}\big(1+2\varepsilon^{-1}\log_2(Z_b/B_*)\big)
+\]
+indices. The event in~\eqref{spoil} requires~$\sum W_b\ge(m+1)/2$. For any fixed~$\lambda>0$, the limiting upper expectation of~$\exp(\lambda\min(W_b,m+1))$ is at most~$1+o_{B_*\to\infty}(1)$ uniformly in~$m$ by summing the tail bounds at the finitely many integer thresholds, rounding the positive values up. Truncating at~$m+1$ preserves the implication. Use independence and the exponential Markov inequality, choosing~$\lambda$ large before~$B_*$.
+
+\begin{lemma}\label{propag}
+Suppose a minimizing path for the first~$S$ steps has a visit~$\Hit_{ij}$ on the first step, with its positions at the ends of the intervals~$I_b$ in the window. Put~$a=|x_0-j|$ and~$d_h=2^{-2h/3}|x_{2^h}-x_0|$. For~$0\le h\le m$,
+\begin{equation}\label{prop}
+ 2^{-2h/3}a+d_h\le C\big((4/5)^{m-h}d_m+B_h^2\big).
+\end{equation}
+In particular if~$d_m\le C_0 S^{1/20}$ for any fixed~$C_0$ and some~$h\le m/2$ satisfies~$B_h\le B_*$, length~$2^h$ is good for~$D\ge D_0(B_*)$ and sufficiently large~$S$ depending also on~$C_0$.
+\end{lemma}
+
+\begin{proof}
+Fix~$h$ and put~$l=2^h$. Let~$r$ be the maximum of~$l^{-2/3}|x_u-j|$ over~$u=0,1,2,4,\dots,l$. Let~$E$ be the sum of the kinetic energies of the selected chords on~$I_b$, $b\le h$. The actual cost differs from~$E$ by at most
+\begin{equation}\label{error}
+ C l^{1/3} B_h (1+r)^\tau .
+\end{equation}
+Indeed~$Z_b\le 2^{\varepsilon(h-b)}B_h$ for~$b\le h$ and the factors in the sum decay geometrically since~$1/3-\varepsilon-2\tau/3>0$. The same error works on the competitor using the linear interpolation from~$x_0$ to~$x_l$ at these cuts. All these points are in the window, and the interval minima for them can be concatenated for large~$n$. By optimality
+\[
+ 0\le E-\kin_l(x_0,x_l)\le C l^{1/3}B_h(1+r)^\tau.
+\]
+The deviation at each of the cuts from interpolation is at most~$\sqrt{2l(E-\kin_l(x_0,x_l))}$ by Cauchy--Schwarz applied to the piecewise linear velocities minus the chord velocity. Consequently
+\[
+ r\le a/l^{2/3}+d_h+C\sqrt{B_h}(1+r)^{\tau/2},
+ \qquad
+ r\le C\big(a/l^{2/3}+d_h+B_h\big).
+\]
+For~$h\ge1$ apply the deviation bound to the midpoint. For any sufficiently small fixed~$\alpha>0$ we obtain
+\begin{equation}\label{iterate}
+ d_{h-1}\le \tfrac45 d_h+\alpha 2^{-2h/3}a+C_\alpha B_h^2,
+\end{equation}
+since the coefficient for interpolation is~$2^{-1/3}<4/5$ and the remaining term is at most~$C\sqrt{B_h}(1+a/l^{2/3}+d_h+B_h)^{\tau/2}$. The visit on the first step and its tube bound in~\eqref{Z} give
+\[
+ a\le 2+d_0+C B_0(1+2a+d_0)^\tau
+ \le 2+d_0+\tfrac14(a+d_0)+C'B_0^2,
+\]
+hence~$a\le2d_0+C B_0^2$. Iterate~\eqref{iterate} down to~$h$. This gives
+\[
+ d_h\le (4/5)^{m-h}d_m+C\alpha 2^{-2h/3}a+C_\alpha' B_h^2 ,
+\]
+using~$B_b\le 2^{\varepsilon |b-h|}B_h$. At~$h=0$ absorb the term in~$a$ by fixing~$\alpha$ sufficiently small. Substitute the resulting bound back, using~$2^{-2h/3}B_0^2\le B_h^2$. This proves~\eqref{prop}.
+
+Under the last hypotheses of the lemma the first term on the right of~\eqref{prop} tends to zero since~$(4/5)^{1/2}2^{1/20}<1$. Thus~$r$ is bounded in terms of~$B_*$. Equation~\eqref{error} gives the required lower bound on cost. The tube bounds on all~$I_b$, $b\le h$, give maximal distance from~$j$ at most
+\[
+ l^{2/3}\big(r+C B_h(1+r)^\tau\big)
+\]
+over those pieces, by the same geometric estimates. This proves~\eqref{good}.
+\end{proof}
+
+
+\subsection{Local certificates and the last few steps}
+
+For~$B\ge1$ let~$A_{ijSB}$ be the event of~$\Hit_{ij}$, $L_{ij}>B$, with~$S$ the first good dyadic length. Let~$\nonepass_{ij}$ be the event of~$\Hit_{ij}$ with no good dyadic length up to~$N$. Define
+\begin{equation}\label{region}
+ R=C_*(D)(S^2+B^2),\qquad \cR=[0,S]\times[j-R,j+R]
+\end{equation}
+in the local coordinates, where~$C_*(D)$ is large enough for Lemma~\ref{gain} and~$R\ge 10(1+D)S^{2/3}$.
+
+\begin{lemma}\label{local}
+For every~$A>0$ we can fix~$D$ so that both of the following hold.
+\begin{enumerate}
+\item There is an event~$\Exc_{ijSB}$ depending only on the noise in~$\cR$ and the mark~$\eta_{ij}$ such that~$A_{ijSB}\subset\Exc_{ijSB}$ and
+\begin{equation}\label{cert}
+ \ls\PP(\Exc_{ijSB})\le C_A(S+B)^{-A}.
+\end{equation}
+\item We have
+\begin{equation}\label{none}
+ \ls\PP\big(\text{some }j\text{ has }\nonepass_{ij}\big)\le C_A N^{-A}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In~$\cR$ add the upper density in the unit layer of the two new sides, including for all third-step and resampled costs. Use as certificate the existence, between \emph{some} pair of endpoints of this rectangle on its two time faces, of a minimizing path for these restricted steps satisfying the visit, having first good length~$S$, and with~$L_{ij}>B$ using the restricted versions of the costs. This is measurable in the indicated variables. One can use the continuous distance functions as random elements, a compact bounded-speed path space and projection for the existence assertion. With the convention at the new sides, every such distance depends only on the indicated noise.
+
+An actual selected path on~$A_{ijSB}$ stays well inside the transverse sides. Its step lengths are unchanged and it is still minimizing between its endpoints since added restrictions only increase costs. The three terms in~\eqref{L} involving other, possibly resampled, connections can only increase. This proves the inclusion for large~$n$.
+
+To estimate the certificate probability, use the ordinary law on the whole plane. For endpoints in the inner window~$[j-D S^{2/3},j+D S^{2/3}]$, restricted and ordinary costs for the whole interval agree simultaneously off an event with limiting upper probability
+\begin{equation}\label{wide}
+ C_D S^C\exp(-c R/S^{2/3}).
+\end{equation}
+Indeed this follows from Lemma~\ref{cells} on cell pairs and the margin at the sides. The same exceptional bound suffices for the three additional connections in~\eqref{L}, including the replacement by~$\eta_{ij}$ by its marginal law. On agreement for the whole interval any realizing restricted path is also an ordinary minimizing path. Its lengths can only decrease when removing the sides, and no decrease is possible since the minimum is unchanged.
+
+Use Lemma~\ref{propag} with~$U=D S^{2/3}$ and~$d_m\le2D$. For large~$S$, a certificate with all lengths below~$S$ failing implies the event in~\eqref{spoil} outside~\eqref{wide}. Thus the probability has limiting upper bound~$C_{A'}S^{-A'}$ for any prescribed~$A'$, by choosing~$B_*$ and then~$D$ large enough, with constants enlarged for bounded~$S$. When~$B\ge C_D' S^4$, the spatial term of~\eqref{L} and the kinetic terms for the three upper costs together are at most~$B/2-1$ on the certificate, for sufficiently large~$C_D'$. Apply Lemma~\ref{cells} on unit cell pairs in the inner window to the four cost errors. This gives the additional bound~$C_D S^C e^{-cB}$ outside~\eqref{wide}. The latter exceptional probability is itself smaller than any required inverse power of~$S+B$. Taking~$A'\ge4A$ proves~\eqref{cert}.
+
+For~\eqref{none}, take~$S=2^m$ the largest dyadic at most~$N$. Except on an event of limiting upper probability~$C S^C e^{-c S^{1/20}}$, all cuts through time~$S$ have absolute transverse positions~$\le C S^{2/3+1/20}$ by~\eqref{end}, including the fixed terminal point if needed. The first step also stays in such a window, with a larger constant, by Lemma~\ref{cells} on polynomially many pairs. There are now only~$C S^C$ possible visited labels~$j$. For each use Lemma~\ref{propag} with a window of radius~$C S^{2/3+1/20}$ enlarged to include all the indicated positions relative to~$j$. Here~$d_m\le C_0 S^{1/20}$. For large~$S$, failure at every length implies the event in~\eqref{spoil}. Increasing~$A'$ in the preceding choice if necessary to pay for the labels gives~\eqref{none}.
+\end{proof}
+
+
+\section{Comparison under the conditional squares}
+
+\begin{proof}[Proof of Proposition~\ref{weighted}]
+Fix~$q$ and choose~$A$ in Lemma~\ref{local} sufficiently large in terms of~$q$ and the exponent in~\eqref{poly}. On~$\nonepass_{ij}$, by conditional Jensen the contribution to the squared norm for this part alone is at most
+\[
+ \sum_i\E\left[\one_{\{\exists j:\nonepass_{ij}\}}
+       \sum_j\one_{\Hit_{ij}} L_{ij}^{2q}\right].
+\]
+Its limiting upper bound is at most a constant independent of~$K$ by Cauchy--Schwarz,~\eqref{poly} and~\eqref{none}, summing over~$N$. This is sufficient since~$V\ge1$.
+
+Fix~$S,B$ as in Lemma~\ref{local}. Write~$\cH_{ij}$ for the sigma field of all the original noises through step~$i$ \emph{outside}~$\cR$, and~$\zeta$ for the noise through~$i$ inside~$\cR$ together with~$\eta_{ij}$. Then~$\cA_{ij}=\cH_{ij}\vee\sigma(\zeta)$. Let~$U_{ij}$ be the event of a visit by the selected path within~$[j-R-2,j+R+2]$ in any of the~$S$ steps, and put
+\[
+ b_{ij}=\PP(U_{ij}\mid\cH_{ij}),\qquad
+ e_{ij}=\PP(\Exc_{ijSB}\mid\zeta).
+\]
+We claim the comparison
+\begin{equation}\label{erase}
+ \PP(A_{ijSB}\mid\cA_{ij})\le p_D^{-1} e_{ij} b_{ij}.
+\end{equation}
+
+To see this, first fix the entire original exterior of~$\cR$, including later steps. If a filling realizes~$A_{ijSB}$, its selected segment has endpoints in the inner window and centered scaled cost at least~$-D S^{1/3}$. Now take an independent filling in~$\cR$. With probability at least~$p_D$ the event in part 2 of Lemma~\ref{gain} holds. It gives a competitor between the very same endpoints and makes the full minimum strictly lower than for the original filling. The other steps are untouched and all chain constraints are preserved. Every new minimizing path must then have~$U_{ij}$, since any path avoiding the enlarged region would be available with the same metric length also under the original filling. Thus for this exterior the conditional probability of~$U_{ij}$ is at least~$p_D$. More precisely this implication is needed only for exteriors with strictly positive conditional probability of~$A_{ijSB}$, so choices on null sections do not matter.
+
+Given this exterior and~$\zeta$, the conditional probability of~$A_{ijSB}$ is at most~$e_{ij}$ by locality of the certificate and independence. For exteriors where its probability before observing~$\zeta$ is zero, it remains zero almost surely. We may therefore multiply the bound~$e_{ij}$ by~$p_D^{-1}$ times the probability of~$U_{ij}$ conditional on the entire exterior. Integrate over the future exterior, independent of~$\zeta$ given~$\cH_{ij}$, to obtain~\eqref{erase}. In particular~$e_{ij}$ and~$b_{ij}$ are independent and~$\E e_{ij}^2\le\PP(\Exc_{ijSB})$. This is where it matters that the exceptional event has a local certificate.
+
+Set the arrays for this~$S$ equal to zero at steps with~$N<S$. The probability estimate in~\eqref{cert} is uniform in~$i,j$ for large~$n$ at each fixed~$K,S,B$ by translation of the certificate. Moreover
+\begin{equation}\label{count}
+ \arr{b}^2\le C S^2 (1+R)^2 V .
+\end{equation}
+Indeed~$U_{ij}$ is covered by~$\Hit_{i+d,l}$ with~$0\le d<S$ and~$|l-j|\le R+4$. Use Cauchy--Schwarz over these at most~$C S(1+R)$ terms, and for each term use conditional Jensen since~$\cH_{ij}\subset\cF_{i+d}$. In the sum over~$i,j$ each new index has at most the same multiplicity.
+
+It follows from~\eqref{erase}--\eqref{count} that
+\begin{equation}\label{sum}
+ \ls\frac{\arr{\PP(A_{ijSB}\mid\cA_{ij})}}{\sqrt V}
+ \le C_{A,D} S(1+R)(S+B)^{-A/2}.
+\end{equation}
+Sum in the array norm over dyadic~$S$ and dyadic~$B\ge1$, multiplying by~$(2B)^q$ to cover~$B<L_{ij}\le 2B$. The sum converges with a bound independent of~$K$ for~$A$ sufficiently large by~\eqref{region}. This argument applies first to any finite truncation in~$B$. Its remainder for fixed~$K$ tends to zero in the limiting upper norm by conditional Jensen and~\eqref{ui} with a larger power. The terms with~$L_{ij}\le1$ have norm at most~$\sqrt V$ since~$\eta_{ij}$ is independent of the original path and~$\cF_i$. This proves~\eqref{weightedbound} after enlarging the constant.
+\end{proof}
+
+\begin{cor}\label{vp}
+For all sufficiently large~$n$ after~$K$,
+\begin{equation}\label{compare}
+ P^\pm\le V\le C P^\pm .
+\end{equation}
+\end{cor}
+
+\begin{proof}
+For~$L_{ij}\le B$ a visit implies both endpoints are within~$B$ of~$j$. In the array norm its conditional probability given~$\cF_i$ is bounded by~$C(1+B)\sqrt{P^\pm}$ by summing the neighboring cell probabilities. For~$L_{ij}>B$ the contribution has norm at most~$C B^{-1}\sqrt V$ by Proposition~\ref{weighted} and conditional Jensen. Fix~$B$ large enough to absorb this in~$\sqrt V$.
+\end{proof}
+
+
+\section{Testing the martingale increments}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let~$Y^{ij}$ be the centered scaled cost after replacing block~$J_j$ in step~$i$ by~$\eta_{ij}$. By variance decomposition over the steps and conditional Efron--Stein in each step,
+\begin{equation}\label{lower}
+ \Var Y\le \sum_{i,j}
+    \E\left[\left(\E[\pos{Y^{ij}-Y}\mid\cA_{ij}]\right)^2\right].
+\end{equation}
+In detail, conditional on~$\cF_{i-1}$ apply one-sided Efron--Stein to the function of step~$i$ obtained by integrating out the future. Couple the futures identically in a block difference and use convexity of the positive part. Only finitely many blocks can affect the paths at fixed~$n,K$, by the displacement constraints and deterministic metric bounds. A positive increase requires~$\Hit_{ij}$ by locality on the old distance path. Evaluating at the old chain bounds it by~$L_{ij}$. Proposition~\ref{weighted} gives~$\Var Y\le C V$.
+
+For the other direction put
+\[
+ a_{ij}=\PP(X_{i-1}\in J_j\mid\cF_{i-1}).
+\]
+We have~$\arr{a}^2=1+\sum_{i=1}^{K-1}P_i^+=P^+$ because the first and last positions are deterministic. For~$H>0$ to be fixed, take~$G_{ij}$ from Lemma~\ref{gain}, put~$p=p_H(n)$, and define
+\[
+ Z=\sum_{i,j}a_{ij}\big(1-\one_{G_{ij}}/p\big).
+\]
+Each inner sum has conditional mean zero given~$\cF_{i-1}$. The middle rectangles in that step have disjoint interiors, and the noises are independent of the past. Thus
+\begin{equation}\label{upper}
+ \E[YZ]\le \sqrt{\Var Y\,\Var Z}
+       \le C_H\sqrt{\Var Y\,P^+}.
+\end{equation}
+
+For each~$i,j$ separately replace the noise of the middle rectangle by a sample conditional on~$G_{ij}$, independent of all the original noises, and denote the result for~$Y$ by~$\widehat Y^{ij}$. Since the weight is measurable before step~$i$, we obtain
+\begin{equation}\label{cov}
+ \E[YZ]=\sum_{i,j}\E[a_{ij}(Y-\widehat Y^{ij})].
+\end{equation}
+In the modified step connect the two original endpoints to the ends of the crossing from~$G_{ij}$, using the costs of the first and last thirds. Their unit upper boundary layers ensure the validity of these connections regardless of the new noise. The endpoints of the step do not change, so the displacement constraint is satisfied. On~$\Hit_{ij}$ this gives
+\[
+ Y-\widehat Y^{ij}\ge H-L_{ij}.
+\]
+Off~$\Hit_{ij}$ the old path can simply be used, with no increase. In particular
+\[
+ Y-\widehat Y^{ij}\ge H\one_{\{X_{i-1}\in J_j\}}-
+             L_{ij}\one_{\Hit_{ij}}.
+\]
+The cost of the error term is independent of the chosen~$H$. Indeed, using conditional Jensen, Proposition~\ref{weighted} and Corollary~\ref{vp}, we get
+\begin{align*}
+ \E[YZ]
+ &\ge H P^+-\sqrt{P^+}\,
+       \arr{\E[L_{ij}\one_{\Hit_{ij}}\mid\cF_{i-1}]}\\
+ &\ge H P^+-C\sqrt{P^+ V}\ge (H-C')P^+ .
+\end{align*}
+Choose~$H>C'+1$ and apply~\eqref{upper}. We have proved
+\[
+ c V\le\Var Y\le C V,\qquad c V\le P^\pm\le V .
+\]
+Combining with~\eqref{var} and dividing by~$K$ proves~\eqref{goal}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}.
+\bibitem{up} \emph{Two sources and the fluctuation scale in planar first-passage percolation}, companion research draft.
+\bibitem{down} \emph{A matching fluctuation lower bound for a planar scalar metric}, companion research draft.
+\bibitem{earlier} \emph{Power decay of collisions after resampling the future in planar isotropic first-passage percolation}, earlier research note. It treats the same collisions with an unspecified power.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,130 @@
+{
+  "checked_at_utc": "2026-12-13T04:27:10+00:00",
+  "manifest_sha256": "e629563db844d78988b1870b5261859d4a93abe1e0d26a6ead80c7874fce6610",
+  "file_count": 19,
+  "bitcoin_proof_count": 0,
+  "pending_attestations": {
+    "https://finney.calendar.eternitywall.com": 19,
+    "https://bob.btc.calendar.opentimestamps.org": 19,
+    "https://alice.btc.calendar.opentimestamps.org": 19,
+    "https://btc.calendar.catallaxy.com": 19
+  },
+  "headers": [],
+  "proofs": [
+    {
+      "file": "SHA256SUMS",
+      "sha256": "e629563db844d78988b1870b5261859d4a93abe1e0d26a6ead80c7874fce6610",
+      "proof_sha256": "77e88b477b5d6c31b3a9ea1bdf2805ef7a0011e0a1fd0135b9856ba0add5b9f0",
+      "block_heights": []
+    },
+    {
+      "file": "aperture-v1.pdf",
+      "sha256": "78603a2ea05773819ae7e3b1cb7543fc403ac42373f057baf86d91d28e50a838",
+      "proof_sha256": "5e7ab71ac4a99873560ce310c980ef2f89f9ae313fbe11be5efb9f56b6d4a8f8",
+      "block_heights": []
+    },
+    {
+      "file": "corridors-v1.pdf",
+      "sha256": "6788d000f0cf26456e3ad6b94258659894bfe43fbc5d35980d65ef5e54e29986",
+      "proof_sha256": "99ae01c196ae087dd6d63d64e48dff199e5a83131626df921a14e41acef155f8",
+      "block_heights": []
+    },
+    {
+      "file": "growth-v1.pdf",
+      "sha256": "f0683a1dd61f205393467e0469ef64e6dd4bd02aeaf5771ce43381b1966b8968",
+      "proof_sha256": "9f3b0c30d6b51511b8979472e37622562baf78394d15b9d03d2c9a03f9387199",
+      "block_heights": []
+    },
+    {
+      "file": "lattice-v1.pdf",
+      "sha256": "736fc10dfb8d0e2650eafb1b5bfa70c814caff9d8bda4269e8732d7d9bddc440",
+      "proof_sha256": "02eec85935a6497a0d1b0f422dd1d19c16a11a98aaff1f5fae2e2eac7f449955",
+      "block_heights": []
+    },
+    {
+      "file": "outward-v1.pdf",
+      "sha256": "561a7f39dc8d416645dfeb74afca662caf8c0965a6ece7a4c819974be19458ab",
+      "proof_sha256": "a91da5ec7a45c0c480da748ce1aee8c4e954635996c28e89cca4424a6ab0c36a",
+      "block_heights": []
+    },
+    {
+      "file": "rotations-v1.pdf",
+      "sha256": "40080c6e37c2a1ac7e6dddd0d4e6b4c70395fa2afee1d878361a5f3aebbda465",
+      "proof_sha256": "cc452ca2d11922076b1c704f030b704d3d46af092a02afdaa650424a753f35e7",
+      "block_heights": []
+    },
+    {
+      "file": "scales-v1.pdf",
+      "sha256": "33ae7a962d959f1625dccf859e70ad19f786b084f62516c2bda6b6d56b660b93",
+      "proof_sha256": "bb02813a62da50f35c38fc56fa4492190b0147cfc19be5ce793a4a5af75caeb3",
+      "block_heights": []
+    },
+    {
+      "file": "separating-v1.pdf",
+      "sha256": "4f7dfb7f3fc8be4f982b177c7b5384abda8ac4954493a72cba8005fc8a2e66df",
+      "proof_sha256": "5b83ed573fbd97edbdaba4a5d7f049998831252dc8cbcf1c3c2feb1982a8dc3d",
+      "block_heights": []
+    },
+    {
+      "file": "shears-v1.pdf",
+      "sha256": "739a4d55d852e0fea85e20c457e8e28a563bb10f27d6c2dcbceccf248ecc7d93",
+      "proof_sha256": "972d2a3d8ed8b10b73a1417d958f97fa18ce41f222ebec0ed27f46242678da15",
+      "block_heights": []
+    },
+    {
+      "file": "aperture-v1.tex",
+      "sha256": "12ef531efca6938e20f889a26060d22fb82ef6f63bdd0a712ede98b527dc7607",
+      "proof_sha256": "c6244f4eac8fe820d7bbd3935eeacfb740c2ca56d7cc84902bbd611cd66e0bc4",
+      "block_heights": []
+    },
+    {
+      "file": "corridors-v1.tex",
+      "sha256": "f4f061e4a2bb459ad034638b3876a57cc3ca764026a8a68556d6b3789aa137d9",
+      "proof_sha256": "1189b7fcfeca503978a19731bee6aa4cb1f9aa1dfefacd5f758c4c44bf81660d",
+      "block_heights": []
+    },
+    {
+      "file": "growth-v1.tex",
+      "sha256": "cda2114a9599e2ac9d092a1b90666496d1c7d014edcb195d044a925dc4b78df0",
+      "proof_sha256": "aa56dc0ee86564eda2a19df91a005d0fb6783b7f6c1fbbc2ca54c3a2570f1c06",
+      "block_heights": []
+    },
+    {
+      "file": "lattice-v1.tex",
+      "sha256": "cf3c4d7f343eeab02a57034bc6646972e7e900c72ea09c44e1fd662d28ef0cdf",
+      "proof_sha256": "a2a070ae5597267367ac5f948cf25e24316c93a1616bb13a0d20b8ef3d6e76aa",
+      "block_heights": []
+    },
+    {
+      "file": "outward-v1.tex",
+      "sha256": "c0a28707618348a97710bfae3447979eebd6a3f9460a4f2652f13f1f33113d66",
+      "proof_sha256": "eec639661c723356d0fd0b74274a9a15ec399838f5264bb7d75b057d2359b991",
+      "block_heights": []
+    },
+    {
+      "file": "rotations-v1.tex",
+      "sha256": "6dd1031726eeefa79011a614d4fbd6823bf3a9949e39257379782129a8521f4d",
+      "proof_sha256": "937da4a08801a78062749f9d38f1f59da4f944f2d23629d424d3ade8c2b7ef02",
+      "block_heights": []
+    },
+    {
+      "file": "scales-v1.tex",
+      "sha256": "b60d02207d4073585490c34170340cc4fa2def5e255dcfb4993b99869949ce82",
+      "proof_sha256": "a29bc216440540e6c252d8b902534bd1cba20f2da1a38307930d707abc1335ba",
+      "block_heights": []
+    },
+    {
+      "file": "separating-v1.tex",
+      "sha256": "7016efc28d6f4ba24781ebf57b3e9c114e5ebf5d94fab206f9f8b06bcac9c0d0",
+      "proof_sha256": "1ddaca77c567bfc51bdf4e93165f49b46cd5b750d7f8a6e766303bf59d00a00c",
+      "block_heights": []
+    },
+    {
+      "file": "shears-v1.tex",
+      "sha256": "a9713304a72cbfa4416613fc5c080ce8365785c472f64ab64c3aa957b8d87c65",
+      "proof_sha256": "04a75627060789d9d531f429e1f16f603f062d6d05eb766168342f2a708e593e",
+      "block_heights": []
+    }
+  ],
+  "verification": "Local SHA-256 and OTS receipt checks. No confirmed Bitcoin attestation yet."
+}

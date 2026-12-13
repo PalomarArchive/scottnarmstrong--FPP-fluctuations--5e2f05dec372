@@ -1,0 +1,451 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Angular errors and the fluctuation exponent in first-passage percolation}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Angular errors and the fluctuation exponent}\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\op}{\mathcal O_1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\Ang}{\operatorname{ang}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lat}{\textup{[L]}}
+\newcommand{\iso}{\textup{[I]}}
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}[prop]{Lemma}
+\numberwithin{equation}{section}
+\title{Angular errors and the fluctuation exponent\\in first-passage percolation}
+\author{\normalsize Research note for discussion \quad\textbullet\quad Proposed proof}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1.5em}
+\noindent This note modifies the two arguments of Armstrong and Bou-Rabee at revision~\href{https://github.com/nitromannitol/FPP-variance/tree/95ee324efc21343ba0149ef092418dffaf728ace}{\texttt{95ee324}}. We denote the \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/CurvatureVariance.pdf}{lattice paper} by~\lat\ and the \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{isotropic paper} by~\iso. The proposed extensions have not been independently checked or formalized in Lean. Throughout, $\ps{X}$ is the least~$q$ such that~$\E\exp(|X|/q)\le 2$, with the usual convention at zero. We write~$X\le\op(q)$ for~$\ps{X_+}\le q$.
+
+\section{Proposed bounds}
+
+The lattice argument in~\lat\ uses a power remainder in the expansion of the time constant to control every slope visited by a long geodesic. One can instead let the error grow quadratically away from the direction of interest. The important choice is a \emph{linear subtraction} from the quadratic error. It pays for optimizing the locations where the geodesic crosses the slab faces.
+
+\begin{prop}\label{main}
+For every~$d\ge2$ there exists~$\gamma_d>0$ with the following properties. Put~$\chi=1/2-\gamma_d$.
+\begin{itemize}
+\item Under Assumption~A of~\iso, for~$|x|\ge1$,
+\begin{equation*}
+ \ps{T(0,x)-\mu |x|}\le C |x|^\chi\,.
+\end{equation*}
+\item Under~\textup{(W)} of~\lat, suppose that at a unit vector~$\xi$, on~$\xi^\perp$, the time constant has an expansion
+\begin{equation*}
+ \mu(\xi+h)=\mu(\xi)+\ell_H(h)+q_H(h)+o(|h|^2)
+\end{equation*}
+with~$\ell_H$ linear and~$q_H$ positive definite quadratic. For every fixed~$D<\infty$ and every~$x\in\Z^d$, $r=|x|\ge1$, with~$\dist(x,\R_+\xi)\le D r^{(1+\chi)/2}$,
+\begin{equation}\label{central}
+ \ps{T(0,x)-\mu(x)}\le C_D r^\chi\,.
+\end{equation}
+If the remainder is bounded by~$\Lambda |h|^{2+\delta}$ as in~\textup{(Curv)} of~\lat, then for~$\dist(x,\R_+\xi)=u\le r^{3/4}$,
+\begin{equation}\label{tube}
+ \ps{T(0,x)-\mu(x)}
+ \le C\big(r^\chi+r(u/r)^{2+\delta}\big)
+ \le 2C r^{1/2-\min(\gamma_d,\delta/4)}\,.
+\end{equation}
+\end{itemize}
+The prefactors may depend on the law and the indicated geometric data, including the modulus in the little-$o$ assumption. They are uniform for common bounds on these data and the ellipticity of~$q_H$.
+\end{prop}
+
+The proposed choice, for every sufficiently large integer~$K$ depending only on~$d$, is
+\begin{equation}\label{gamma}
+ \gamma_d=\frac{\log\log K}{2000d\log K}\,.
+\end{equation}
+This compares the savings at a common large scale ratio~$K$ with~$1/K$ in~\iso\ and~$\delta/K$ in~\lat. There is no numerical estimate here of the first admissible~$K$. The variance upper bounds have twice the powers of the moment bounds. In particular, the argument still falls short of a planar~$1/3$ fluctuation exponent. The existence of a lattice direction with the stated expansion is a separate question.
+
+\paragraph{The two changes.}
+Section~\ref{angular} gives the induction with an angular error. Sections~\ref{geom}--\ref{local} derive the estimates needed to use it. Section~\ref{variance} makes the variance gain in Section~6 of both papers quantitative. Its argument can also be used by itself with the original estimates between cubes and for transverse deviations. Section~\ref{close} treats the mean and closes the induction. Section~\ref{collision} gives a separate conditional criterion for the planar exponent.
+
+\section{An angular error that improves under subdivision}\label{angular}
+
+Use the coordinates of~\lat, Lemma~2.1, writing the chosen ray as~$(1,t_0)$. That lemma also works with a little-$o$ remainder, by the same projection formula. Take the positive square root~$B$ of its matrix~$\Sigma$. In coordinates
+\begin{equation*}
+ (s,z)=(s,B(y-st_*))\,,
+\end{equation*}
+where~$t_*$ is a fixed nearby slope, the quadratic approximation to~$\mu$ takes the form
+\begin{equation*}
+ P(s,z)=\ell(s,z)+|z|^2/s\,.
+\end{equation*}
+Here~$\ell$ is linear and depends on~$t_*$, since we have expanded the quadratic polynomial about~$t_*$. Write~$\mu$ also for the norm in these coordinates. For every small~$\rho>0$, in a fixed neighborhood of zero in slope, we have
+\begin{equation}\label{shape}
+ |\mu(s,z)-P(s,z)|\le \rho |z|^2/s+e s\,.
+\end{equation}
+For~$t_*=t_0$ take~$e=0$. Under~\textup{(Curv)}, take~$e=C|t_*-t_0|^{2+\delta}$, using~$|a+b|^{2+\delta}\le 8(|a|^{2+\delta}+|b|^{2+\delta})$ and shrinking the neighborhood. In~\iso\ normalize the speed to one, take~$t_*=0$, $B=2^{-1/2}\operatorname{Id}$ and~$e=0$. In both settings lattice rounding errors, when present, are bounded by a model-dependent constant in these coordinates.
+
+Use integer lengths up to a fixed horizon~$X$ and set
+\begin{equation}\label{scales}
+ Q_s=A s^\chi,\qquad W_s=(sQ_s)^{1/2},\qquad a=(1-\chi)/2,\qquad
+ A\ge 1,\qquad eX^{1-\chi}\le \rho A\,.
+\end{equation}
+We take~$.49\le\chi<.5$. For a vector~$(s,z)$ write~$w=z/W_s$. Fix~$b=10^{-4}$ and a large radius~$R$ to be chosen after~$K$. Set
+\begin{equation}\label{D}
+ D(w)=b(|w|^2-R|w|)_+\,.
+\end{equation}
+Our induction claim for all slopes~$|z|/s\le s^{-.15}$ is
+\begin{equation}\label{IH}
+ |T(0,(s,z))-P(s,z)|\le Q_s D(w)+\op(Q_s)\,.
+\end{equation}
+We always restrict to actual endpoints. In the continuum integer lengths suffice by boundedness of the density. Choose~$\rho$ sufficiently small after~$R$, in particular~$\rho(1+R)^2\ll1$. Constants in the estimates on the scales~$Q_s,W_s$ below depend only on~$d$ unless otherwise specified. The threshold on the length may depend on all fixed parameters and the model, uniformly in~$A$ and~$X$. Thus bounded rounding costs can always be absorbed into an arbitrarily small multiple of~$Q_s$ at large lengths.
+
+\paragraph{The gain at large slopes.}
+Let~$M$ be a fixed integer, $m=M^a\ge 4$, and divide a displacement of length~$Mn$ and normalized transverse vector~$w$ into~$M$ pieces of length~$n$. Their normalized transverse vectors~$v_i$ have average~$\bar v=w/m$, and~$M Q_n=m^2 Q_{Mn}$. The function
+\begin{equation*}
+ g(u)=
+ \begin{cases}
+ u^2 & 0\le u\le R/2\,,\\
+ Ru-R^2/4 & u>R/2
+ \end{cases}
+\end{equation*}
+is convex and nondecreasing. Since~$|v|^2-D(v)\ge (1-b)|v|^2+b g(|v|)$, Jensen's inequality gives
+\begin{align}
+ Q_n\sum_i (|v_i|^2-D(v_i))
+ &\ge Q_{Mn}\big((1-b)|w|^2+b m^2 g(|w|/m)\big)
+      +(1-b)Q_n\sum_i|v_i-\bar v|^2\,.\label{gain}
+\end{align}
+For~$|w|\ge 2R$, $m^2g(|w|/m)\ge 2R|w|$. Indeed the ratio to~$|w|$ is nondecreasing and equals~$2R$ at~$2R$. This leaves~$bR|w|Q_{Mn}$ beyond the desired lower bound. On a straight chain the upper error is~$m^2 D(w/m)Q_{Mn}$, which leaves at least the same amount. With just~$b|w|^2$ in~\eqref{D}, neither calculation would leave anything.
+
+\paragraph{Reduction at the induction length.}
+Suppose~\eqref{IH} holds below~$N\le X$. The classical bounds of~\lat, (2.5) and Lemma~2.3, or~\iso, Lemma~2.1, settle the step if~$Q_N\ge C_{\rm law}\sqrt{N\log(2+N)}$ with a sufficiently large prefactor. Indeed~\eqref{shape} costs at most~$Q_N(D(w)+1/8)$ by reducing~$\rho$. In the remaining case, uniformly at lengths~$s$ within fixed factors of~$N$,
+\begin{equation}\label{nontriv}
+ s^{.49}\le Q_s\le s^{.51},\qquad e\le C\rho Q_s/s\,.
+\end{equation}
+The constant in the second bound is at most~$3$ for~$s\le4N$. Also, for~$s$ in this range of comparable lengths and~$s^{-.19}\le |z|/s\le s^{-.15}$, the classical estimates give~\eqref{IH} directly. In fact~$|z|^2/s\ge s^{.62}$, and the classical error is bounded by~$C_{\rm law}(\sqrt{s}\,U+U^2)$ with~$U\le\log s+\mathcal O_2(C_{\rm law})$. Young's inequality bounds this by~$(b/4)|z|^2/s+\op(o(Q_s))$. Here~$\mathcal O_2(c)$ means a variable whose square is~$\op(c^2)$ in absolute value. We use this direct estimate also for lengths just beyond~$N$.
+
+
+\section{Slabs and changes of direction}\label{geom}
+
+Use the independent slab passage times of~\lat, Section~2, and~\iso, (1.3). Denote a single such time by~$T_S$. In a row of~$J$ slabs of width~$n$ and overall slope~$t$ in the new coordinates, let~$F$ be the minimum of the sum of the slab costs subject to the given endpoints and
+\begin{equation}\label{cut}
+ |z_i-z_{i-1}-nt|\le n^{1-.17}\,.
+\end{equation}
+We use either a fixed number of slabs or~$J=n$. In the latter case assume~$|t|\le n^{-.23}$, and in the former~$|t|\le C_J n^{-.19}$. Here and below a fixed number may depend on~$K$. We use~$n$ comparable to~$N$. The following comparisons suffice.
+\begin{align}
+ 0\le \sup_{u,v}(T_S(u,v)-T(u,v)) &\le \op(o(Q_n))\,,\label{single}\\
+ 0\le F-T &\le C_{\rm law}J n^{.16}
+ \quad\text{except with probability at most }C_{\rm law}\exp(-c_{\rm law}n^{.08})\,.\label{row}
+\end{align}
+In~\eqref{single}, take pairs on opposite faces of slope at most~$3n^{-.16}$ in norm in any box of polynomial size, with a fixed polynomial degree. For~\eqref{row}, $T$ joins the ends of the row. The exceptional set contributes~$o(JQ_n)$ in every fixed~$L^p$ to the difference by the straight chain bound. For fixed~$J$ it contributes~$\op(o(Q_n))$ to~$(\mu-T)_+$ by the classical Gaussian lower tail and Cauchy--Schwarz in exponential norms, since~$n^{1/2-.04}=o(Q_n)$.
+
+Here are details of the geometric comparison, since a power remainder in~\lat, Lemma~2.4, cannot be assumed. On the event of~\lat, Lemma~2.3, with parameter~$S_0\ge C_{\rm law}\log n$, the classical error on every chord~$x$ is at most~$C_{\rm law}(S_0 |x|^{1/2}+S_0^2)$. Enlarge the ambient box by a fixed polynomial factor if necessary. The proof of that lemma uses only a union bound and~\textup{(W)}. The same event in the continuum follows from~\iso, Lemma~2.1, a unit net and boundedness of the density. Its failure probability is at most~$C_{\rm law}e^{-c_{\rm law}S_0^2}$. The length of any minimizing path or continuum path within one of the minimum is bounded by~$C_{\rm law}(|x|+S_0^2)$, as in those papers. Slab connectors between two points at distance~$l$ cost at most~$C_{\rm law}(l+S_0^2)$. We use boxes large enough to contain all these paths for~$S_0\le n^2$.
+
+On a geodesic, split a chord of length~$l$ and small slope~$v$ at a vertex into two chords of lengths at most~$C_{\rm law}l$, where~$l\ge S_0^2$. If a child chord has length at least~$c_{\rm law}l$, its direction differs from the parent's by at most
+\begin{equation}\label{angles}
+ C_{\rm law}\big(S_0^{1/2} l^{-1/4}+\sqrt{\rho}\,|v|+\sqrt e\big)\,.
+\end{equation}
+Indeed, for a supporting form~$\zeta$ of~$\mu$ at~$(1,v)$, the two second differences in the proof of~\lat, Lemma~2.2, and~\eqref{shape} give
+\begin{equation*}
+ \mu(1,v+h)-\zeta(1,v+h)\ge c |h|^2-C(\rho |v|^2+e)
+\end{equation*}
+for small~$v,h$. For arbitrary unit directions, add a fixed small multiple of the direction to~$(1,v)$ and use subadditivity of~$\mu-\zeta$ as in~\lat, (2.3). This gives a lower bound by a constant times the squared angle minus~$C_{\rm law}(\rho |v|^2+e)$, with the opposite direction handled by positivity of the norm. The sum of the two deficits is at most~$C_{\rm law}S_0\sqrt l$ by subpath optimality, also for continuum paths within one. This proves~\eqref{angles}. To keep the angular constants independent of the radius in~\eqref{shape}, one can keep the local lower bound for small angles and use a fixed positive lower bound outside that neighborhood. For instance, for a unit vector~$u$ away from the forward and backward directions, apply the local bound at~$(1,v)+\beta u$ with a fixed sufficiently small~$\beta>0$. The deficit there is bounded below by a positive constant times~$\beta^2$ for~$v,e$ sufficiently small. Divide by~$\beta$ using subadditivity. Near the backward direction use positivity at the forward vector and the uniform Lipschitz bound on the supporting form. In its uses below the right side tends to zero, so only the local constant enters the iteration.
+
+For clarity, fix an endpoint and a point of the path at distance~$l_0\ge n^{.05}S_0^2$ from it. Between that point and the other endpoint take successive first hits of spheres with radii~$2^j l_0$ up to the chord length, allowing bounded overshoots. Include the other endpoint as the last point. If~$l_0$ exceeds the chord length, use the whole chord directly, since path length is bounded by a constant times chord length at these scales. Reading the chords from largest to smallest, consecutive lengths are comparable. The slope recurrence from~\eqref{angles} multiplies by at most~$1+C_{\rm law}\sqrt{\rho}$ at each step. Choose~$\rho$ so small that the total factor for~$O(\log n)$ steps is at most~$n^{.003}$. The geometric sum of the first errors and the sum of the last errors give the slope bound
+\begin{equation}\label{rough}
+ C_{\rm law}n^{.003}\big(|v_{\rm initial}|+\sqrt e\log n+S_0^{1/2} l_0^{-1/4}\big)\,.
+\end{equation}
+It tends to zero under the stated cutoffs, justifying the iteration by induction. In the case~$l_0$ exceeds the chord length, the length bound gives comparability whenever the initial chord is longer than~$S_0^2$ by a sufficiently large factor, and otherwise such a point cannot occur.
+
+At distances at least~$n^{.05} S_0^2$ from both endpoints the path is therefore strictly inside its slab, at distance greater than one from the faces. Replacing the two ends costs at most~$C_{\rm law}n^{.05}S_0^2$, also when the straight connector is used for a short chord. Taking the least good integer~$S_0$ gives~\eqref{single}, since~$S_0^2\le C_{\rm law}\log^2 n+\op(C_{\rm law})$. For~$S_0>n^2$ one may use the prescribed path bound on the same classical event, without any directional estimate.
+
+For~\eqref{row}, take~$S_0=n^{.04}$. At distances at least~$n$ the error from the last term of~\eqref{rough} before the prefactor is at most~$n^{-.23}$. Apply~\eqref{rough} from the terminal point to each first face crossing and then from each such crossing toward the next, on the remaining subpath. The resulting slopes are bounded by~$C_{\rm law,J} n^{-.19+.006}$ for fixed~$J$, and by~$C_{\rm law} n^{-.23+.006}$ for~$J=n$. These estimates imply~\eqref{cut}. Replacing each piece by a slab crossing costs at most~$C_{\rm law}n^{.13}$, proving~\eqref{row}. For continuum near-minimizers apply this argument with error at most one. This proof also confines free geodesics with initial slope~$O_R(W_n/n)$ to transverse distance at most~$n^{.82}$ from their line and longitudinal overshoot at most~$C_{\rm law}n^{.13}$ on the same event. For distances below~$n$ this follows by multiplying~\eqref{rough} by~$l_0$ before maximizing. For a slab geodesic use its free excess~$C_{\rm law}n^{.13}$ instead of one, increasing~$S_0$ to~$C_{\rm law}n^{.065}$ in~\eqref{rough}. This still gives transverse distance at most~$n^{.82}$. Later we only need this last confinement for slab paths, which have no longitudinal overshoot.
+
+
+\section{Passage times between cubes}\label{local}
+
+Write~$P_t(s,z)=\ell(s,z)+2t\cdot z-s|t|^2$. The identity
+\begin{equation}\label{tan}
+ P(s,z)-P_t(s,z)=|z-st|^2/s
+\end{equation}
+removes all first-order transverse terms. We give details of both the large-slope estimate, where the coefficient of~$D$ matters, and the estimates with constants independent of~$R$ near the chosen slope. In what follows a unit cube on a face at scale~$s$ has side~$W_s$ in the~$z$ coordinates. Centers need not be lattice points.
+
+\paragraph{The short connectors.}
+For a length~$l<N$ and a box about the end of a segment of slope~$t$, allow transverse width~$U$ in coordinates~$z-qt$ at longitudinal coordinate~$q$, and longitudinal half-width~$l/64$. From the fixed start to every endpoint in the box we have
+\begin{equation}\label{connector}
+ T-P_t\le C(l|t|^2+U^2/l)+\op(C Q_l)\,.
+\end{equation}
+Here~$l$ is at least~$N^{.8}$ up to fixed factors, and~$|t|+U/l\le C_* l^{-.16}$, with~$C_*$ fixed. The same holds for a fixed end. If~$U\le C_* W_l$ and~$l|t|/W_l\le R/4$, we can omit~$l|t|^2$ in~\eqref{connector} with constants depending on the width factor, for~$R$ large compared with that factor.
+
+To see this, use the dyadic boxes of~\iso, Lemma~4.1, in the sheared coordinates. The point of a generation~$j$ box is its center moved back by~$2^{-j}l$ along the slope. Each step has longitudinal length between~$.45\cdot 2^{-j}l$ and~$.55\cdot 2^{-j}l$ before rounding, and transverse deviation from that slope at most~$C_d 2^{-j}U$. Stop at length~$l^{.1}$ and round the points to the lattice. The rounding changes the slopes by~$O_{\rm law}((2^{-j}l)^{-1})$, so all steps are inside the induction cone. By~\eqref{tan} and~$D(v)\le b|v|^2$, the deterministic costs are bounded by~$C2^{-j}(l|t|^2+U^2/l)+O_{\rm law}(1)$ per generation along a chain. In the sharper case~$D$ vanishes on every step since the normalized tilt decreases and the transverse correction is bounded by~$C_d C_*$. The maxima of the random errors are~$\op(C(1+j)2^{-.49j}Q_l)$ by a union bound over~$2^{d(j+1)}$ steps. The remaining connectors cost~$\op(C_{\rm law}l^{.1}\log l)$ uniformly by prescribed paths or the density bound. This proves~\eqref{connector}. Lengths and centers throughout may be rounded by bounded amounts. For the sharper version the coefficient~$1/4$ can be replaced by~$1/2$ by increasing the required~$R$.
+
+\paragraph{A lower bound with the exact coefficient.}
+Let~$n$ be comparable to~$N$ with~$2n<N$. Take two unit cubes with center displacement~$(n,W_n v)$, $W_n|v|/n\le 3 n^{-.17}$. For their points~$u,u'$,
+\begin{equation}\label{coarse}
+ \inf_{u,u'}\big(T(u,u')-\ell(u'-u)\big)
+ \ge Q_n\big(|v|^2-D(v)-C(1+|v|)\big)-\op(CQ_n)\,.
+\end{equation}
+Extend the two centers backwards and forwards at slope zero by~$l=\lfloor n/(16(1+|v|))\rfloor$. Apply~\eqref{IH} between the exterior points, subtracting the short connectors~\eqref{connector} with~$U=C_d W_n$. Since~$W_n\ge n^{.745}$, $l\gtrsim n^{.915}$ and~$W_n/l\le C n^{-.17}$. The change of kinetic cost and the two connector costs are bounded by~$C Q_n(1+|v|)$ up to the stated random errors. The angular error at the longer length with transverse displacement unchanged can only decrease, since
+\begin{equation*}
+ Q_sD(z/W_s)=b\big(|z|^2/s-R\sqrt{Q_s/s}\,|z|\big)_+
+\end{equation*}
+decreases in~$s$ wherever positive. Bounded rounding perturbations here cost~$o(Q_n)$ uniformly, for fixed~$R$. This proves~\eqref{coarse}.
+
+For~$|v|\le R/4$, the stronger two-sided estimate
+\begin{equation}\label{sharp}
+ \sup_{u,u'} |T(u,u')-P(u'-u)|\le \op(C Q_n)
+\end{equation}
+follows by using interior and exterior points at distance~$n/16$ along the center slope~$t=W_n v/n$. Apply the sharper connector estimate,~\eqref{IH} on the middle chords and~\eqref{tan}. It holds also for cubes of any fixed multiple of unit size with the corresponding constant, and for~$T_S$ by~\eqref{single}. For~$|v|>R/4$, moving from the center vector to the actual vector in~\eqref{coarse} costs at most~$C_d(1+|v|)Q_n$, since~$R\le4|v|$. Thus both estimates give lower bounds in terms of actual displacements.
+
+\paragraph{Subdivision.}
+Fix an absolute number~$B_0=10^4$. Choose~$M$ depending only on~$d$ so large that~$m=M^a\ge 100 B_0$ and the tail coefficient below is at most~$1/200$. Consider lengths~$s$ comparable to~$N$, up to~$4N$. First take~$s=Mn$ and~$|t|=W_s|w|/s\le 2s^{-.19}$. Use cubes centered on the line of slope~$t$ shifted by~$W_n k$, $k\in\Z^{d-1}$, at the successive faces. For a chain let~$k_i$ be the successive cube indices, $k_0=k_M=0$, and~$v_i$ its actual normalized steps. Then~$|v_i-\bar v-(k_i-k_{i-1})|\le C_d$. The slab errors in~\eqref{coarse} or~\eqref{sharp} for a fixed sequence of cubes are independent, using~$T_S\ge T$ and taking the positive deficit of the slab infimum as the error. For any fixed~$\theta>0$ the sum of those errors along every admissible chain is at most
+\begin{equation}\label{union}
+ Q_n\left(C_\theta M+\theta\sum_i |v_i-\bar v|^2\right)+\op(C_\theta Q_n)\,.
+\end{equation}
+Indeed, exponentiate at parameter~$c_\theta/Q_n$, subtract the squared increments, and sum over index sequences. The sum is bounded by~$(C\sum_{j\in\Z^{d-1}} e^{-c_\theta |j|^2})^M$. This also proves the corresponding upper bound for the single straight rounded chain using~\eqref{IH} and~\eqref{single}.
+
+For~$|w|\ge 2R$, the deterministic loss~$C\sum_i(1+|v_i|)$ in~\eqref{coarse} is bounded by
+\begin{equation*}
+ C_\theta M(1+|\bar v|)+\theta\sum_i|v_i-\bar v|^2\,.
+\end{equation*}
+Take~$\theta=1/16$. By~\eqref{gain}, the remaining~$bR|w|Q_s$ absorbs~$C_\theta M Q_n(1+|\bar v|)$ for~$R$ sufficiently large after~$M$. The corresponding upper estimate follows on the straight chain. For~$|w|\le B_0 R$, $|\bar v|\le R/100$. Use~\eqref{sharp} for small steps. On the other cube pairs the sum of~$D(v_i)$ and~$C(1+|v_i|)$ is at most~$|v_i-\bar v|^2/4$ per step for large~$R$, since~$|v_i|\ge R/4-C_d$. The kinetic identity~\eqref{tan} absorbs these losses and~\eqref{union}, retaining a positive multiple of the squared increments.
+
+Returning from~$F$ to~$T$ by~\eqref{row} on the good event, and using~\eqref{shape} and the exceptional-set estimate after~\eqref{row} on the complement, gives
+\begin{align}
+ |T-P|&\le Q_s D(w)+\op(Q_s/50) && (|w|\ge 2R)\,,\label{outer}\\
+ |T-P|&\le C_d Q_s+\op(Q_s/50) && (|w|\le B_0 R)\,.\label{pre}
+\end{align}
+In~\eqref{outer} the exceptional deterministic error~$\rho Q_s(|w|^2+3)$ is below~$D(w)Q_s$ and in~\eqref{pre} it is bounded by~$Q_s$. Upper bounds use~$T\le F$ everywhere. The random coefficient before the final comparison is at most~$C_\theta M^{-\chi}$ in units of~$Q_s$, explaining the choice of~$M$. For lengths not divisible by~$M$ use the nearest shorter multiple and a rounded endpoint on the same line. The error in time is~$\op(C_{\rm law}M)$ and the deterministic changes are~$o(Q_s)$, since the slope is bounded and~$M,R$ fixed. The two ranges overlap, so the thresholds can be taken with slack (for example~$1.9R$ and~$2B_0R$ with a slightly smaller surplus in~\eqref{gain}). The classical estimate following~\eqref{nontriv} covers larger physical slopes up to~$s^{-.15}$ in~\eqref{outer}.
+
+\paragraph{Uniform local estimates.}
+For lengths~$n$ comparable to~$N$, $n\le N$, and center slope~$t$ with~$n|t|/W_n\le 20R$, we will use the following three estimates on pairs of unit cubes. The same estimates hold on cubes of side~$4W_n$. With~$V$ denoting either~$T$ or~$T_S$, put~$H(u,v)=V(u,v)-P_t(v-u)$. Let~$U$ be one plus the maximal transverse deviation from the center line in units~$W_n$ of all slab geodesics for the cubes, using near-geodesics in the continuum. For each fixed finite~$p\ge1$ we have
+\begin{align}
+ \sup |H|&\le\op(C Q_n)\,,\label{local1}\\
+ \norm{U}_{L^p}&\le C_p\,,\label{local2}\\
+ \norm{\sup |H(u,v)-H(u',v')|}_{L^p}
+ &\le C_p h^{1/10} Q_n\,,\label{local3}
+\end{align}
+where the last supremum is for moves of each endpoint by at most~$hW_n$ on its face. Here~$h\in(0,1)$ is fixed before the lower threshold on~$N$. We take~$R$ sufficiently large depending on the smallest~$h$ used below.
+
+For~\eqref{local1} use the interior and exterior construction for~\eqref{sharp} with~\eqref{pre} on the middle chords. For the connectors of length~$n/16$, if their normalized tilt is larger than~$R/4$, split the longitudinal length into a fixed number of equal parts so large that each part has normalized tilt below~$R/8$. Use~\eqref{IH} for the fixed pieces and the sharper~\eqref{connector} for the last, whose width in its own units is a fixed constant. This argument works also with longitudinal thickening by a small fixed fraction of the last piece along~$t$.
+
+For~\eqref{local2}, extend the center segment a distance~$n/8$ at both ends along~$t$, to~$a_-,a_+$. The preceding estimates bound the extended path cost above by~$P_t(a_+-a_-)+\op(CQ_n)$. To test a visit to a transverse shell~$jW_n\le |z-qt|\le(j+1)W_n$ relative to the center line, cover it in the slab by at most~$C(1+j)^d$ boxes of transverse width~$W_n$ and longitudinal width~$c_d n$ along~$t$, with~$c_d$ sufficiently small for the preceding thickening. For a box with center~$x$, let~$x^\pm$ be its translates by~$\pm (n/32)(1,t)$. For~$y$ in the box use
+\begin{equation*}
+ T(a_-,y)\ge T(a_-,x^+)-T(y,x^+),\qquad
+ T(y,a_+)\ge T(x^-,a_+)-T(x^-,y)\,.
+\end{equation*}
+Round the anchors if necessary. The two short terms have excess over~$P_t$ at most~$\op(C Q_n)$ by the connector construction. For the long terms~\eqref{tan} supplies at least~$c j^2 Q_n-CQ_n$. Apply~\eqref{pre} when the normalized slope is at most~$B_0R$. Otherwise the baseline tilt contributes at most~$40R$ to that vector, so~\eqref{outer} loses at most~$4b$ times the corresponding kinetic excess. On the confinement event of Section~\ref{geom} all needed slopes are at most~$C n^{-.18}$, within the range of these estimates. Thus the probability of a visit on that event is bounded by~$C(1+j)^d e^{-c j^2}$. Off it, the path length bounds in~\lat, Section~2, or bounded density in~\iso, and Hölder's inequality give a vanishing contribution to every fixed moment.
+
+For free paths the same shell proof applies with the longitudinal interval enlarged by~$n/32$ at each end, by Section~\ref{geom}. To prove~\eqref{local3}, use free paths and transfer to the slab by~\eqref{single}. Set~$\lambda=h^{1/3}$ for small~$h$. Except on an event of probability at most~$C_p\lambda^{2p}$, the paths stay within~$\lambda^{-1} W_n$ of the center line, by the moment bound. Reroute the first and last pieces of longitudinal length~$\lceil\lambda n\rceil$ as in~\lat, Lemma~5.2. The old and new pieces have endpoints in at most~$C\lambda^{-C_d}$ pairs of unit cubes at this shorter scale. Their normalized slopes are at most~$20R\lambda^a+C_d\lambda^{-2}$ up to rounding. Take~$R$ large after~$h$. Apply~\eqref{local1} at the shorter scale, subtracting~$P$ by~\eqref{tan}. The maximal random cost is bounded in~$L^p$ by~$C_p Q_n\lambda^{.49}\log(2/\lambda)$. The changes in~$P-P_t$ cost at most~$C h\lambda^{-2} Q_n$ by~\eqref{tan}. The exceptional event costs~$C_p\lambda Q_n$ by~\eqref{local1} and Hölder. This proves~\eqref{local3}, using~\eqref{local1} alone for larger~$h$.
+
+
+\section{A quantitative gain in the variance}\label{variance}
+
+Let~$s\in[N/8,N]$ and~$|w|\le 5R$. We claim that, with~$K$ large and then~$R,N$ sufficiently large in that order,
+\begin{equation}\label{var}
+ \Var T\le C_d(\log K)^{-1/(480d)}K Q_n^2+ C_d K^{-.01}Q_s^2\,,\qquad n=\lfloor s/K\rfloor\,.
+\end{equation}
+We may assume~$s=Kn$, by the bounded rounding argument with~$K$ in place of~$M$. The allowance~$5R$ can be enlarged to~$6R$ in the proof. Only the local estimates and slab comparisons enter the argument below. We detail how the constants in Section~6 of~\iso\ change.
+
+\paragraph{Truncating the chain.}
+Use~\eqref{cut} and write~$k_i$ for the cube indices in the frame of the overall slope~$t$. For exact translation covariance on the lattice, use as transverse basis the columns obtained by rounding the matrix~$W_n B^{-1}$ in the original coordinates. In normalized transverse coordinates the basis matrix tends to the identity, so the resulting cells are contained in cubes of twice the side and have uniformly comparable distances. Use the same basis on every face, with origin on the center line, and cubes centered on the shifted grid, so the two end indices are zero. In the continuum use the identity in normalized units. For the chain use closed cubes and minimize jointly over positions and compatible indices, breaking ties lexicographically in relative coordinates. Only finitely many indices occur by~\eqref{cut}. Each feasible set for fixed indices is compact and the continuum slab costs are Lipschitz in the endpoints. This gives a measurable choice, for example by successively minimizing coordinates on the compact minimizer set. Use half-open cells only to partition the noise.
+
+As in~\eqref{union}, the small-step and large-step bounds give, on the minimizing chain,
+\begin{equation}\label{energy}
+ \sum_{i=1}^K|k_i-k_{i-1}|^2\le C_d K+\op(C_d)\,.
+\end{equation}
+Indeed, the normalized tilt of a single straight step is at most~$6R K^{-a}\le R/100$ for large~$K$. The lower bound retaining the squared deviations is compared with the straight-chain upper bound. We may impose the additional constraint~$|k_i-k_{i-1}|\le K$ on every step, and henceforth call this minimum~$F$. The probability of a change is at most~$C e^{-cK^2}$ by~\eqref{energy}, and~\eqref{energy} still holds for the new minimizer by the same comparison. The straight chain and the lower bound with the squared term dropped bound both minima relative to~$P$ in~$L^4$ by~$CKQ_n$. Consequently, by~\eqref{row},
+\begin{equation}\label{Fdiff}
+ \norm{F-T}_{L^2}\le C K e^{-cK^2}Q_n+o_N(Q_n)\,.
+\end{equation}
+The constraint preserves translation covariance when the grid is translated with the endpoints. All cube pairs now needed for a step have normalized tilt below~$R/4$, by choosing~$R\gg_d K$.
+
+\paragraph{Block influences.}
+Partition each slab into blocks of side~$L$ cells in the sheared frame, with independent uniform integer grid offsets modulo~$L$ in each slab. Use the midpoint convention of~\lat\ for lattice edges. We work conditionally on the offsets unless averaging is specified. The blocks contain independent variables, the restrictions of the noise. A resampling in~$G$ can be unconditional or conditional on a label of its own noise, with independent auxiliary randomness for the different blocks. Superscript~$G$ denotes such a resampling. For a cube pair~$j,k$ in slab~$i$, put
+\begin{equation*}
+ Y_i(j,k)=Q_n^{-2}\sum_{G\text{ in }i}
+ \left(\sup_{u,v}(T_S^G(u,v)-T_S(u,v))_+\right)^2\,.
+\end{equation*}
+Set arrays to zero on unused pairs. Enlarge the deviation variable~$U_i(j,k)$ of~\eqref{local2} by a fixed dimension-dependent factor and additive constant so that all affected cells have index within distance~$U_i(j,k)$ of~$[j,k]$. This follows from locality, since an increase requires an old minimizing or near-minimizing path meeting the changed region. The extra range of one in~\iso\ is covered by the additive constant. As in~\iso\ and~\lat, Lemma~6.1,
+\begin{equation}\label{Y}
+ \norm{Y_i(j,k)}_{L^{32d}}\le C_d(1+|k-j|)\,.
+\end{equation}
+Indeed, charge a contributing block to each of its cells meeting the tube. For a cell of index~$z$, Hölder,~\eqref{local1} in both environments, and~\eqref{local2} at sufficiently high fixed moment bound its contribution in~$L^{32d}$ by~$C(1+\dist(z,[j,k]))^{-4d}$. Sum over the cells. This bound is uniform over labels and offsets.
+
+Write a star for evaluation at the selected pair of the minimizing chain. Lemma~2.4 of~\iso\ and~\eqref{energy} give the following bounds, also with the independent offsets included.
+\begin{equation}\label{path}
+ \E\sum_i \big((U_i^*)^2+(Y_i^*)^{3/2}\big)\le CK,\qquad
+ \sum_G\E (F^G-F)^2\le CKQ_n^2\,.
+\end{equation}
+For the first inequality apply that lemma to~$U_i^2/C$ and to~$(Y_i^{3/2}-|k-j|^2)_+/C$. For~$r=|k-j|\ge1$, the~$4d$ moment of the positive part before division is at most~$r^{-24d}\E Y_i^{24d}\le C_d$ by~\eqref{Y}. For~$r=0$ use~\eqref{Y} directly. The second inequality follows by evaluating each resampled minimum on the original chain and using exchangeability, as in~\iso, (6.3).
+
+\paragraph{Finite labels.}
+For each block we need a label~$X_G$ that approximates the field~$(T_S-P_t)/Q_n$ for pairs on its faces at distance at least~$\sqrt L$ cells from the sides. We claim an~$L^{8d}$ bound~$C/L$ for the supremum of the error there, and a lower bound~$\alpha$ on nonzero atom probabilities with
+\begin{equation}\label{atom}
+ \log(1/\alpha)\le C_d L^{65d}\,.
+\end{equation}
+Use the conditional expectation of the field given the block, as in~\lat, Lemma~6.2. Replacing everything outside it by an independent copy changes the field only if a tube in either environment reaches the boundary. On the region with half the stated margin this event has probability at most~$C_{p,d}L^{2(d-1)-p/2}$ by~\eqref{local2}. The field has supremum bounded in each fixed moment by~$C_{p,d}(L^2+\log(2+L))$ by~\eqref{tan} and~\eqref{local1} on the~$O_d(L^{2(d-1)})$ cube pairs. Jensen and Hölder therefore give error at most~$C/L$ for the conditional expectation by taking~$p$ sufficiently large.
+
+Mesh both faces at spacing~$L^{-30}$ in cell units, choosing representatives inside each nonempty mesh box. On each covering cube pair the~$L^{8d}$ modulus of the field at this spacing is at most~$C(L^{-3}+L\cdot L^{-30})$ by~\eqref{local3} and~\eqref{tan}, changing from the pair's slope to~$t$. Taking the maximum costs a factor at most~$C L^{1/4}$. Conditional Jensen preserves the estimate. Clip to~$[-L^4,L^4]$ and round at spacing~$L^{-1}$. The clipping error is at most~$C/L$ in~$L^{8d}$ by the preceding higher moments. The log of the number~$J_0$ of possible arrays is at most~$C_d L^{62(d-1)}\log(2+L)$. Merge atoms of probability less than~$J_0^{-1} L^{-48d}$ into a most probable atom. The extra error is at most~$3L^4 L^{-6}$. This proves~\eqref{atom}. All choices can be made covariant under translations by whole blocks, by using the same relative coordinates and translated versions of the conditional expectations. For continuum cost suprema one can use countable dense endpoint nets by continuity. For the path suprema one can use the completion of the slab law. Indeed, length-bounded curves admit uniformly Lipschitz parametrizations on~$[0,1]$, and the integral of a bounded Borel density along such a curve is Borel in the curve and environment, using difference quotients for the speed. Use a jointly measurable version of the slab costs obtained by Lipschitz extension from a countable dense set, agreeing for all endpoints off a single null event. Existence of a near-minimizer with a specified strict excursion is then analytic up to a null set, as in the repository's \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/docs/FORMALIZATION-NOTES.md}{formalization notes}, Section~4.
+
+\paragraph{Boundary errors along the chosen chain.}
+Use label-conditional resampling. Call a selected pair bad if its first cell center is within~$C_d(1+|k-j|+\sqrt L)$ cells of a block boundary or~$U_i^*>\sqrt L$. The chain is independent of the offsets. Thus~\eqref{energy},~\eqref{path} and averaging over the offsets give
+\begin{equation*}
+ \E\sum_i \one_{\rm bad}\le CK L^{-1/2},\qquad
+ \E\sum_i Y_i^* \one_{\rm bad}\le CK L^{-1/6}\,.
+\end{equation*}
+The second estimate is Hölder on the product of the probability space and counting measure, using the~$3/2$ moment in~\eqref{path}. On a good pair only the block containing its first center contributes. Both endpoint cubes are in the approximation region and its label is unchanged. For each fixed pair define an array entry equal to twice the sum of the two squared uniform approximation errors for this block before and after resampling, setting it to zero if the cubes are not in the region. Its~$L^{4d}$ norm is at most~$C L^{-2}$. Lemma~2.4 of~\iso\ with~\eqref{energy} bounds the expected selected sum by~$CK L^{-2}$. Hence, including the offsets in the expectation,
+\begin{equation}\label{conditional}
+ \sum_G\E (F^G-F)^2\le CKQ_n^2 L^{-1/6}\,.
+\end{equation}
+Estimating the frequency of bad pairs \emph{after} selection avoids taking a high root of their probability separately at every cube pair.
+
+\paragraph{Entropy.}
+The constant~$4/\alpha$ in~\iso, Proposition~1.3, can be replaced by~$C\log(2/\alpha)$. For one variable normalize~$\E g^2=1$ and put~$u=|g|$. Since~$u\le \alpha^{-1/2}$,
+\begin{equation*}
+ u^2\log u^2-u^2+1\le C\log(2/\alpha)(u-1)^2\,.
+\end{equation*}
+The ratio is bounded on~$[0,2]$ by continuity at one, and for~$u\ge2$ use~$u\le2(u-1)$. Now~$\E(u-1)^2=2(1-\E u)\le2\Var(g)$. This proves the requisite logarithmic Sobolev inequality. For completeness, if~$D_j f$ are Doob differences, entropy tensorization and orthogonality yield
+\begin{equation*}
+ \sum_j\Ent((D_j f)^2)\le C\log(2/\alpha)\sum_i\E(f-\E_i f)^2\,.
+\end{equation*}
+Indeed~$I-\E_i$ commutes with each difference operator on the product. Jensen under the density proportional to~$(D_j f)^2$ gives the lower bound~$\E(D_j f)^2\log(\E(D_j f)^2/(\E|D_j f|)^2)$ for each entropy. Sum by the log-sum inequality and use~$\E|D_j f|\le\E|f-\E_j f|$. Finite-coordinate conditioning and convergence in~$L^2$ give the countable case.
+
+\paragraph{Translation average.}
+Take~$H_0=\lceil K^{2/3}\rceil$ translates by successive multiples of one transverse block vector, and let~$\bar F$ be their average. For fixed offsets set~$f=\E[\bar F\mid (X_G)_G]$. Conditional Efron--Stein, Jensen, stationarity and~\eqref{conditional} bound the expected conditional variance, averaged over offsets, by~$CKQ_n^2 L^{-1/6}$. For fixed offsets, unconditional resampling gives
+\begin{equation*}
+ \sum_G\E(f-\E_G f)^2\le CKQ_n^2,\qquad
+ \sum_G(\E|f-\E_G f|)^2\le CK^{-1/6}K Q_n^2\,.
+\end{equation*}
+For the first bound apply Jensen and~\eqref{path}. For the second, resampling can change a translated minimum only if the block meets its old or new tube. For a uniform translate the probability is at most~$C K^{1/2}/H_0$, since one tube meets at most~$C(1+|k_i-k_{i-1}|+U_i^*)$ translates of a block, with expectation at most~$C\sqrt K$ by~\eqref{energy} and~\eqref{path}. Apply Cauchy--Schwarz jointly in the translate and the noise before summing, as in~\iso, Lemma~6.4.
+
+The entropy inequality just proved, splitting according as~$\Var f$ is below or above~$K^{-1/12}KQ_n^2$, now yields
+\begin{equation}\label{averaged}
+ \Var\bar F\le C_d KQ_n^2
+ \left(L^{-1/6}+K^{-1/12}+\frac{L^{65d}}{\log K}\right)\,.
+\end{equation}
+Take~$L=\lfloor(\log K)^{1/(80d)}\rfloor$. The translations have size at most~$C L K^{2/3}W_n\le K^{-.06}W_s$ for large~$K$, since~$(1+\chi)/2\ge .745$. By~\eqref{local3} with~$h=K^{-.06}$ and~\eqref{Fdiff}, the~$L^2$ error relative to~$T$ is at most~$C K^{-.006}Q_s$ for large~$N$. The linear form cancels for simultaneous shifts. This proves~\eqref{var}.
+
+\paragraph{Use with the original induction.}
+The same calculation from~\eqref{energy} through~\eqref{averaged} uses only the estimates in Sections~4--6 of~\iso\ or~\lat, with their original model-dependent constants. In~\iso\ subtract the Euclidean chord length in the modulus estimate and use the fixed baseline linear form on each block. The variation of their difference at mesh spacing~$h$ is~$O(LhQ_n)$ by differentiating the Euclidean norm. The explicit estimates at the end of both proofs of Lemma~5.2 give~$O(h^{1/10})$ for~$\chi\ge .49$. Thus this calculation does not require the angular modification for the continuum theorem.
+
+
+\section{The mean and the exponent}\label{close}
+
+At~$\chi=1/2-\gamma_d$ from~\eqref{gamma}, we have
+\begin{equation}\label{pay}
+ K Q_n^2/Q_{Kn}^2=K^{2\gamma_d}=(\log K)^{1/(1000d)}\,.
+\end{equation}
+Thus~\eqref{var} gives~$\Var(T)/Q_s^2\le\eta_K$ uniformly on its stated range, with~$\eta_K\to0$. The deterministic constant in~\eqref{pre} is independent of~$K,R$, so it also gives~$\E\exp(8|T-\E T|/Q_s)\le C_d$. Applying~$e^x-1\le xe^x$ and Cauchy--Schwarz yields
+\begin{equation}\label{centered}
+ \ps{T-\E T}\le Q_s/4
+\end{equation}
+for large~$K$. We still have to compare the mean with~$P$.
+
+Take a target of length~$N$ with~$|w|\le 2R$. Put~$s=\lfloor N/4\rfloor$ and let~$(s,st)$ be a rounded quarter displacement on the same line, so~$s|t|/W_s\le 2R$ for large~$N$. We show
+\begin{equation}\label{mean}
+ \E T(0,(s,st))-P(s,st)\le Q_s/100\,.
+\end{equation}
+Suppose this fails. By~\eqref{local3} with a sufficiently small fixed~$h_0=h_0(d)$, changing the transverse endpoint by at most~$h_0 W_s$ leaves the mean at least~$Q_s/200$ above~$P_t$. For larger changes~$W_s v$, the inequalities~$\E T\ge\mu$,~\eqref{shape} and~\eqref{tan} give
+\begin{equation*}
+ \E T(0,(s,st+W_s v))-P_t(s,st+W_s v)
+ \ge Q_s\big((1-2\rho)|v|^2-\rho(8R^2+1)\big)\,.
+\end{equation*}
+Choose~$\rho$ so small that the last error is less than~$h_0^2/8$. The two estimates together give a lower bound~$c_0 Q_s(1+|v|^2)$ for some~$c_0=c_0(d)>0$ on all steps allowed by~\eqref{cut}.
+
+Use~$s$ independent slabs of width~$s$ from zero to~$(s^2,s^2t)$, with cube indices in the frame of~$t$. For any fixed sufficiently small~$\theta>0$ depending only on~$d$, there is~$c_1=c_1(d)>0$ independent of~$\theta$ such that the arrays
+\begin{equation}\label{meanarray}
+ Z_i(j,k)=\left(c_1+2\theta|k-j|^2-
+  \inf_{u,u'}\frac{T_S(u,u')-P_t(u'-u)}{Q_s}\right)_+
+\end{equation}
+have~$L^{4d}$ norm at most~$\theta$ for large~$K,R,N$, in that order. The infimum may be restricted to admissible steps. To see this, first take~$|k-j|\le R$. Every endpoint pair has normalized transverse displacement of norm at most~$4R$ relative to the original axis. The variance bound and the uniform moment bound~\eqref{pre} make the~$L^{4d}$ norm of the centered free time divided by~$Q_s$ as small as desired by interpolation with~$L^{8d}$. A mesh of fixed small relative spacing on this pair of cubes, followed by~\eqref{local3} with the pair's slope, gives the same conclusion for the supremum. The linear form disappears after centering. The fixed mesh size depends on~$\theta,d$ alone. The comparison~\eqref{single} transfers the bound to the independent slab times with centering by the free means. Since~$1+|v|^2\ge c_d(1+|k-j|^2)$, the asserted bound follows by choosing~$c_1,\theta$ small. The comparison to independent slab times matters because the free passage times for adjacent slabs need not be independent.
+
+For~$|k-j|>R$ use~\eqref{coarse} directly (with~$2s<N$). The center tilt relative to the original axis has norm at most~$2R+|k-j|$, so~$D$ costs at most~$9b|k-j|^2$. The kinetic excess over~$P_t$ is at least~$(|k-j|-C_d)_+^2 Q_s$, and the linear error is bounded by~$C_d(1+|k-j|)Q_s$. Thus~$Z_i(j,k)\le (Y-c |k-j|^2)_+$ with~$Y\le\op(C_d)$. Its~$L^{4d}$ norm is below~$\theta$ for large~$R$. This proves the claim without any variance estimate for these distant slopes.
+
+Apply~\iso, Lemma~2.4, to~$Z_i/\theta$ and sum~\eqref{meanarray} along the minimizing chain. The result is
+\begin{equation*}
+ \E F-sP(s,st)\ge (c_1-C_d\theta)sQ_s\,.
+\end{equation*}
+On the other hand~\eqref{row}, the classical mean bound at length~$s^2$, homogeneity of~$\mu$, and~\eqref{shape} give
+\begin{equation*}
+ \E F-sP(s,st)\le \rho(4R^2+1)s Q_s+o(sQ_s)\,.
+\end{equation*}
+This is impossible for~$C_d\theta<c_1/4$ and~$\rho(4R^2+1)<c_1/4$. This proves~\eqref{mean}.
+
+Subadditivity through four copies of the rounded displacement, with a final bounded connector, gives~$\E T-P\le 4Q_s/100+O_{\rm law}(1)$ at the target. For the other side use~$\E T\ge\mu$ and~\eqref{shape}. Hence~$|\E T-P|\le Q_N/8$ for large~$N$, and~\eqref{centered} proves~\eqref{IH} since~$1/4+1/(8\log 2)<1$. For~$|w|\ge 2R$ the step was proved in~\eqref{outer}.
+
+\paragraph{Choice of constants.}
+First choose~$M$ in the preliminary estimates, then fix the parameters~$h_0,c_0,c_1,\theta$ in the mean argument and the fixed mesh it needs. All of these choices depend only on~$d$. Take~$K$ large for~\eqref{pay}, the variance threshold for that mesh and~\eqref{centered}. Then take~$R$ sufficiently large for the subdivision, the truncation, the finitely many moduli and the distant pairs in~\eqref{meanarray}. Take~$\rho$ small as required in the geometry and mean arguments. Finally choose a common large length threshold and~$A_0$ to cover shorter lengths by prescribed paths. None of the large-length estimates required an upper bound on~$A$ other than the automatic reduction~\eqref{nontriv}. The neighborhood in~\eqref{shape} is fixed before the large length threshold. All comparisons are uniform in nearby centers~$t_*$ with the stated shape bounds.
+
+For a point in~\eqref{central}, take~$t_*=t_0$ and increase~$A_0$ depending on~$D$ so that~$|w|\le R$. For~\eqref{tube}, choose~$t_*$ to be the slope of the \emph{target} and take~$X$ to be its first coordinate. Keep this center fixed throughout the induction up to~$X$, and use
+\begin{equation*}
+ A=\max\{A_0,\rho^{-1}e X^{1-\chi}\}\,.
+\end{equation*}
+Then~$w=0$ at the target and~$Q_X\le A_0 X^\chi+\rho^{-1}e X$. Since~$X$ is comparable to~$r$ and~$|t_*-t_0|\le C_d u/r$, this gives~\eqref{tube} by~\eqref{shape}. In the continuum take the target on the axis by rotation, and absorb the bounded terminal rounding and the time normalization into the prefactor. This concludes the proposed proof of Proposition~\ref{main}.
+
+\section{A conditional route to the planar exponent}\label{collision}
+With these local estimates, the numerical requirement on the variance step at a trial exponent~$\chi$ is transparent. A bound by~$C K Q_n^2 K^{-\beta}$ suffices when~$\beta>1-2\chi$, provided the local and comparison errors at that trial exponent are negligible. At~$\chi=1/3$ the factor~$K^{1/3}$ must be neutralized, and a small constant is needed at equality. Even for a fixed alphabet the entropy calculation in~\eqref{averaged} gives only a logarithm. A power gain at that step would require another argument. The specific auxiliary exponents in Section~\ref{geom} were chosen for~$\chi\ge .49$.
+
+Here is one specific probability whose control would suffice. We restrict this reduction to the isotropic paper, so that its slab comparison is available at every trial exponent. Use the original continuum minimum~$F$ in~\iso, (1.4), with no truncation. Write~$\mathcal F_i$ for all noise in the first~$i$ slabs and~$J_{i-1}$ for the index of the unit cube of side~$W_n$ at which its selected chain enters slab~$i$. Use the measurable tie convention of~\iso. Define
+\begin{equation}\label{overlap}
+ p_{ij}=\PP(J_{i-1}=j\mid\mathcal F_i),\qquad
+ \mathcal C_K=\frac1K\sum_{i=1}^K\E\sum_j p_{ij}^2\,.
+\end{equation}
+This is the average probability of equal entrance cubes for two minimizers whose first~$i$ slabs agree and whose remaining slabs are independent. The shared noise includes the slab being tested.
+
+\begin{prop}\label{conditionalprop}
+Fix~$1/3\le\chi<1/2$. In the setting of~\iso, (3.1) and (3.3), with~$Q_s=As^\chi$ and~$Kn\in[N/8,N]$, for every~$B'>0$ and all sufficiently large~$K$ and then~$N$,
+\begin{equation}\label{criterion}
+ \Var F\le C_{B',d,\mathrm{law}} KQ_n^2
+ \big((\log K)^{d+1}\mathcal C_K+K^{-B'}\big)\,.
+\end{equation}
+Moreover, if the induction conclusion~\iso, (3.2), fails at~$N$, there is some~$Kn\in[N/8,N]$ for which
+\begin{equation}\label{necessary}
+ \mathcal C_K\ge c_{d,\mathrm{law}}\frac{K^{2\chi-1}}{(\log K)^{d+1}}\,.
+\end{equation}
+In particular, to prove~$\ps{T(0,x)-\mu|x|}\le C_\chi |x|^\chi$ for each~$\chi\in(1/3,1/2)$ and~$|x|\ge1$, it would suffice to show~$\mathcal C_K\le K^{-1/3+o(1)}$ uniformly at the scales in question where~$\Var T_{Kn}\ge c Q_{Kn}^2$, for every fixed~$c>0$.
+\end{prop}
+
+\begin{proof}
+The estimates of~\iso, Sections~4--5, hold at these trial exponents. In Lemma~4.1 use the summable series~$\sum_j (1+j)2^{-j/3}$, in Lemma~4.4 choose the fixed subdivision with~$C_1M^{-1/3}$ small, and in Lemma~5.2 replace~$\lambda^{2/5}$ by~$\lambda^{1/3}$. The comparison error in~\iso, (2.3), is negligible for fixed~$K$ as~$N$ grows. Use the cells of width~$W_n$ as noise blocks, with unconditional resampling. As in~\eqref{path}, $\E\sum_i(Y_i^*)^{3/2}\le CK$. Indeed~\iso, (4.6), gives the requisite energy bound, and the proof of~\iso, Lemma~6.1, gives~\eqref{Y} with the higher moment by the same Gaussian tube tail and exponential passage-time bound. These estimates apply to the untruncated chain in~\iso.
+
+The Doob variance decomposition followed by Efron--Stein on the cells of the current slab gives
+\begin{equation}\label{future}
+ \Var F\le \frac12\sum_{i,G\subset S_i}
+ \E\left[\left(\E[F^G-F\mid\mathcal F_i,\omega'_G]\right)^2\right],
+\end{equation}
+where~$\omega'_G$ is a fresh copy. Indeed, condition on~$\mathcal F_{i-1}$ and take the variance in slab~$i$ of the function obtained by integrating out the future. By exchangeability the right side is at most twice the sum with the inner difference replaced by its positive part and the factor~$1/2$ retained.
+
+We detail the localization needed to sum~\eqref{future}. Given any fixed~$D'>0$, outside an event of probability at most~$K^{-D'}$, every positive difference in slab~$i$ has size at most~$C_{D'}Q_n\log K$ and its cell index is within~$C_{D'}\sqrt{\log K}$ of~$J_{i-1}$. To see this, first use~\iso, (4.6), and Cauchy--Schwarz to confine all chain points to transverse distance~$CK W_n$ except with probability~$Ce^{-cK}$. For every pair of distinct faces and all points in those windows,~\iso, Proposition~4.2, gives
+\begin{equation*}
+ |T(u,v)-|v-u||\le C_{D'}Q_{ln}\log K
+\end{equation*}
+simultaneously, where~$l$ is the number of slabs between the faces. Indeed there are only polynomially many pairs of cubes of side~$W_{ln}$, and their slopes are small for~$N$ large after~$K$. By~\iso, (2.3), we can also require~$F-T\le Q_n$ with the indicated probability.
+
+For any three chain points~$u,x,v$ in order, the triangle inequality gives~$T(u,x)+T(x,v)\le T(u,v)+F-T$, with the last~$T$ denoting the full passage time. Split any interval of~$l\ge2$ slabs into~$\lfloor l/2\rfloor$ and~$\lceil l/2\rceil$ slabs. The Euclidean excess of the two pieces is at most~$C_{D'}Q_{ln}\log K$. Since the Hessian of~$z\mapsto\sqrt{1+|z|^2}$ is bounded below by a positive constant at these slopes, the middle point lies within~$C_{D'}W_{ln}\sqrt{\log K}$ of the linear interpolation. Recursing from the full chord gives
+\begin{equation*}
+ |J_i-J_{i-1}|\le C_{D'}\sqrt{\log K}\,.
+\end{equation*}
+In detail, the normalized transverse displacement of a child of relative length~$r\in[1/3,2/3]$ is bounded by~$r^{(1-\chi)/2}$ times the parent's normalized displacement plus~$C_{D'}\sqrt{\log K}$. The geometric sum is bounded. The tube estimate~\iso, (5.1), on the polynomially many possible cube pairs now localizes every contributing cell. Proposition~4.2 of~\iso\ in the original and the polynomially many relevant resampled environments bounds the increases on these pairs. This proves the claimed localization, with constants enlarged for the finite union bounds.
+
+Split the positive differences into good and exceptional parts. Conditional Jensen bounds the sum of the exceptional squares by~$C Q_n^2\E[\one_{\rm exceptional}\sum_i Y_i^*]\le C K Q_n^2 K^{-D'/3}$. No count of cells is needed on that event. On the good event the conditional expectation of the positive part for cell~$z$ is at most
+\begin{equation*}
+ C_{D'}Q_n\log K\sum_{|j-z|\le C_{D'}\sqrt{\log K}}p_{ij}\,,
+\end{equation*}
+since the original chain is independent of the fresh copy given~$\mathcal F_i$. Squaring and summing over~$z$ costs the square of the number of indices in this ball, at most~$C_{D',d}(\log K)^{d-1}$, times~$\sum_j p_{ij}^2$. Take~$D'>3B'$ to obtain~\eqref{criterion}.
+
+By~\iso, Section~7, if~$\Var T_s/Q_s^2$ is smaller than a fixed sufficiently small constant for every~$s\in[N/8,N]$, the induction step holds. Indeed its mean argument uses just these small variances, the cube estimates and the endpoint modulus. The exponential interpolation uses Lemma~4.4 with the changed subdivision above. Thus failure forces~$\Var T_{Kn}\ge c Q_{Kn}^2$ somewhere in this range. By~\iso, (2.3), the~$L^2$ cost of replacing~$T_{Kn}$ by~$F$ is negligible after~$K$ is fixed. Now use~\eqref{criterion} with~$B'=2$ and~$Q_{Kn}^2/(KQ_n^2)=K^{2\chi-1}$ to obtain~\eqref{necessary}. The proposed upper estimate contradicts this for large~$K$ whenever~$\chi>1/3$, giving the stated implication by induction.
+\end{proof}
+
+The restriction to scales with appreciable normalized variance is essential. For constant density the minimizer is straight and~$\mathcal C_K=1$ despite zero variance. Even with randomness, a trial scale~$Q_n$ much larger than the true fluctuations can make the cubes too wide to detect separation.
+
+The decay of~$\mathcal C_K$ on the restricted range in Proposition~\ref{conditionalprop} is an open step in this approach. An unconditional estimate on the position of one geodesic would not suffice. The conditional probabilities in~\eqref{overlap} can concentrate even when the unconditional location is spread over many cubes. Also, the criterion with a subpower loss would give the upper exponent only, leaving the endpoint scale and matching lower bounds unresolved.
+\end{document}

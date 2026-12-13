@@ -1,0 +1,231 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Two predictions of the same crossing}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Two predictions of the same crossing}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\osc}{\operatorname{osc}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\EE}{\mathbb E_{\rm visit}}
+\newcommand{\TT}{\overline T}
+\title{Two predictions of the same crossing\\in planar first-passage percolation}
+\author{\normalsize Research note \quad\textbullet\quad Proposed arguments for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent Work under Assumption~A of Armstrong and Bou-Rabee~\cite{AB} in dimension two. We seek the upper bound
+\begin{equation}\label{goal}
+ \E\exp\left[\left(\frac{|T(0,se_1)-\mu s|}{C s^{1/3}}\right)^{3/2}\right]\le2
+ \qquad(s\ge1)
+\end{equation}
+for the scalar length metric. We prove a square-root bound for a mixed moment of two conditional probabilities of a path visiting a square. This is the scale needed in the variance argument. A one-sided moment occurs there. We quantify the imbalance between the two predictions that would be necessary for~\eqref{goal} to fail. The comparison needed to exclude this imbalance is open.
+
+\section{Predictions at a visited square}
+
+Fix~$s\ge1$, $1\le W\le s$ and~$0<\delta<1/10$. Independently of the noise choose~$U$ uniformly in
+\begin{equation*}
+ [-\delta s,\delta s]\times[-\delta W,\delta W]\,.
+\end{equation*}
+Use the original free passage times, and define the averaged cost
+\begin{equation*}
+ \TT=\E_U T(U,U+se_1)\,.
+\end{equation*}
+The longitudinal averaging will allow a direct area bound, including any repeated visits to a transverse line. The noise restrictions to the unit squares~$z+[0,1)^2$, $z\in\Z^2$, are independent. Work with a finite set~$\cZ$ containing all relevant squares, as specified below. All estimates are uniform in the deterministic order chosen on~$\cZ$.
+
+We use a visit indicator~$I_z$ for the square at~$z$. It records visits with a bounded enlargement, using a cover of a near-minimizing path, chosen before translating the grid of the cover. Define
+\begin{equation}\label{pq}
+ p_z=\PP(I_z=1\mid\cA_z)\,,\qquad q_z=\PP(I_z=1\mid\cB_z)\,.
+\end{equation}
+Here~$\cA_z$ contains the noise through~$z$ in the chosen order, including~$z$, and~$\cB_z$ the noise strictly after~$z$. Neither includes~$U$. For example one can go by increasing longitudinal coordinate and then upward within each column. The independence of these two sigma fields at a fixed~$z$ is essential. For a family of functions~$Y_z$, put
+\begin{equation}\label{visit}
+ M=\sum_z\E I_z\,,\qquad
+ \EE Y=\frac1M\sum_z\E[I_z Y_z]\,.
+\end{equation}
+Thus the expectation samples a visit from the joint law of the environment and the translation. A path with more visited squares is proportionally more likely to be sampled.
+
+\begin{thm}\label{mixed}
+With the construction below, $s\le M\le C s$. For any deterministic order,
+\begin{equation}\label{bounds}
+ \EE[pq]\le \frac{C_\delta}{W}\,,\qquad
+ \EE\sqrt{pq}\le \frac{C_\delta}{\sqrt W}\,,\qquad
+ \Var\TT\le C s\,\EE p\,.
+\end{equation}
+In particular
+\begin{equation}\label{odds}
+ \Var\TT
+ \le C_\delta\,\frac{s}{\sqrt W}
+       \left(\EE\frac{p}{q+1/W}\right)^{1/2}.
+\end{equation}
+For~$B\ge1$ one also has
+\begin{equation}\label{trunc}
+ \Var\TT\le C_\delta s\left(
+ \sqrt{\frac B W}+\EE\big[p\,\one_{\{p>B(q+1/W)\}}\big]\right).
+\end{equation}
+\end{thm}
+
+The quantity~$M\EE p=\sum_z \E p_z^2$ counts common visits in expectation, with the two samples at~$z$ sharing the first part of the noise and independently resampling the rest and the translation. Reversing the order gives another pair of predictions, with the current square still assigned to the first prediction.
+
+\paragraph{Choice of visits.}
+Normalize the time constant to one, and let~$m_0,M_0$ be positive deterministic lower and upper bounds on the normalized density. Every path within one of optimal from zero to~$se_1$ has length at most~$C s$ and stays in~$B(0,Cs)$. It can be covered by at most~$C s$ closed unit grid squares there, enlarging the ball by a fixed amount. This follows by covering successive pieces of arclength at most one by balls of radius one.
+
+For the problem from zero, use a fixed finite ordering of all unions of at most this many closed squares in the enlarged region. Choose the first union on which the infimum of path costs equals the unrestricted one, restricting also to lengths at most~$C s$ with the preceding bound. Such a union exists by finiteness and arbitrarily accurate approximation. This is measurable with completed sigma fields. Indeed the strict cost sublevel events for paths in a given closed union are projections of Borel sets, using paths parametrized with a fixed speed bound as in~\cite[Section~3]{flat}. Apply the rule in the environment seen from~$U$ and translate the resulting union back by~$U$. Write~$\cS$ for the translated set, and put~$I_z=1$ when the closed square at~$z$ is within distance two of~$\cS$, setting it to zero otherwise. Take~$\cZ$ large enough to include the deterministic containing box for all such squares and the noise needed for the choices. This requires only~$O(s^2)$ squares.
+
+\begin{proof}[Proof of Theorem~\ref{mixed}]
+The construction gives~$s\le\sum_z I_z\le C s$ for every sample by projection on the longitudinal axis and the cover bound. In addition
+\begin{equation}\label{marginal}
+ m_z:=\E I_z\le \frac{C_\delta}{W}\,.
+\end{equation}
+Indeed the untranslated cover in the shifted environment has law independent of~$U$, by stationarity. For any one of its squares a set of translations of bounded area can generate a visit to a prescribed~$z$. Sum over the~$C s$ squares and divide by the sampling area~$4\delta^2 sW$.
+
+By independence, $\E[p_z q_z]=m_z^2$. Consequently
+\begin{equation*}
+ \EE[pq]\le M^{-1}\sum_z m_z^2\le C_\delta/W\,.
+\end{equation*}
+Cauchy--Schwarz gives the geometric mean bound.
+
+Resample one unit square~$z$ and use a superscript~$z$ for the new costs. For every fixed translation the positive increase of the cost is at most~$C I_z$. In fact if~$I_z=0$ arbitrarily accurate paths in~$\cS$ are unaffected by locality. Otherwise replace the portion between first and last visits to the closed two-neighborhood of the square by a straight segment, at a cost bounded by the diameter times~$M_0$. Approximating the infimum proves the claim without choosing a measurable individual path. Thus for the martingale difference~$D_z$ of~$\TT$ in the prescribed order,
+\begin{equation*}
+ (-D_z)_+\le \E[(\TT^z-\TT)_+\mid\cA_z]\le C p_z\,.
+\end{equation*}
+For the variance use conditional resampling before Jensen. Given the noise strictly before~$z$, the two conditional averages with independent copies of the present square are exchangeable. Half the expected squared difference equals the expected square of its positive part. This gives
+\begin{equation*}
+ \E D_z^2
+ \le\E\left[\left(\E[(\TT^z-\TT)_+\mid \cA_z,\omega_z']\right)^2\right]
+ \le C\E p_z^2\,,
+\end{equation*}
+where~$\omega_z'$ is the independent copy. Sum over the squares and use~$\E p_z^2=\E[I_z p_z]$ to get~\eqref{bounds}.
+
+Finally~$\EE[p(q+1/W)]\le C_\delta/W$. Write~$p$ as the product of the square roots of~$p(q+1/W)$ and~$p/(q+1/W)$ and apply Cauchy--Schwarz for~\eqref{odds}. On~$p\le B(q+1/W)$ use the same factorization with the second factor bounded by~$\sqrt B$. This proves~\eqref{trunc}.
+\end{proof}
+
+
+\section{An obstruction at the exponent one third}
+
+We now specialize~\eqref{bounds} to a putative failure of the upper bound. The following conclusion is for actual unit squares in the original metric. There is no logarithmic loss from estimating the passage across a slab.
+
+\begin{thm}\label{obstruction}
+If~\eqref{goal} fails, there are a fixed~$\delta>0$ and sequences~$A\to\infty$, $s\to\infty$ with
+\begin{equation*}
+ Q=A s^{1/3}\,,\qquad W=\sqrt{sQ}=o(s)\,,\qquad
+ \Var\TT\ge c Q^2\,.
+\end{equation*}
+On this same sequence, for every deterministic order of the squares,
+\begin{align}
+ \sqrt W\,\EE p&\ge c A^{9/4}\,,&
+ \sqrt W\,\EE\sqrt{pq}&\le C_\delta\,,\label{asym}\\
+ \EE\frac{p}{q+1/W}&\ge c A^{9/2}\,,&
+ \EE\big[p\,\one_{\{p>c_1 A^{9/2}(q+1/W)\}}\big]&\ge c_2 Q^2/s\,.\label{severe}
+\end{align}
+The constants are positive and independent of the order.
+\end{thm}
+
+For instance it suffices for~\eqref{goal} that for every sufficiently small fixed~$\delta$ and every~$s^{2/3}\le W\le s/2$, there exists a deterministic order with
+\begin{equation}\label{suff}
+ \EE\frac{p}{q+1/W}\le C_\delta
+\end{equation}
+uniformly for sufficiently large~$s$. More generally a bound~$o((W/s^{2/3})^9)$ when~$W/s^{2/3}\to\infty$ and~$W/s\to0$ suffices. One can also fix~$W=s^{2/3}$ throughout in~\eqref{suff}, as the proof below shows.
+
+\begin{lemma}\label{choice}
+On failure of~\eqref{goal}, there is a sequence of trial scales~$Q_l=A l^{1/3}$, $A\to\infty$, and lengths~$s\to\infty$ such that~$Q_s/s\to0$,
+\begin{equation}\label{nondeg}
+ \Var T(0,se_1)\ge c Q_s^2\,,
+\end{equation}
+and the cell, confinement and amplified moment estimates of~\cite[Sections~3--4]{flat} hold at all fixed comparable lengths. The weaker cell estimate at sufficiently short fixed fractions has constants independent of the fraction.
+\end{lemma}
+
+\begin{proof}
+The last section of~\cite{linear} upgrades a uniform~$\psi_1$ bound at exponent~$1/3$ to~\eqref{goal}. Thus take the first equality at~$N$ in~$\ps{T(0,le_1)-l}\le Q_l$ for~$1\le l\le N$, as in~\cite[Section~3]{flat}. Use Lemmas~3.1, 4.1 and~4.2 there, which precede the use of spatial increment estimates. In particular~$Q_N/N\to0$. If all point variances at lengths~$l/N\to1$ were~$o(Q_N^2)$, the cost from zero to the line at distance~$N$ would have variance~$o(Q_N^2)$. Indeed restrict its endpoints to a fixed large multiple of~$\sqrt{N Q_N}$ and use a finite mesh there. Each mesh cost has length ratio tending to one. The infimum over this mesh concentrates about the infimum of the expectations. The endpoint modulus follows by cutting off a small fixed fraction at the end as in~\cite[Lemma~4.2]{flat}, using tube confinement for the fixed window by extending both ends of the chord. The mesh contains the perpendicular point, so the normalized fourth moments of both infima relative to~$N$ are bounded. This proves the variance assertion by taking the mesh finer and the window larger, as in~\cite[Theorem~A]{rot}.
+
+By stationarity, the starting point modulus and the tilted lines argument of~\cite[Section~4]{flat}, the line costs uniformly over a starting interval of width~$\sqrt{NQ_N}$, and the perpendicular point cost, would all differ from the line mean by~$o(Q_N)$ in probability. Section~5 there then gives the contradiction to first equality, by estimating the bias and using uniform integrability. This proves~\eqref{nondeg} at some lengths~$s/N\to1$ after extraction.
+\end{proof}
+
+\begin{lemma}\label{translation}
+On the sequence in Lemma~\ref{choice}, with~$W_s=\sqrt{sQ_s}$,
+\begin{equation}\label{translate}
+ \lim_{\delta\downarrow0}\limsup_{s\to\infty}
+ \sup_{\substack{|u_1|\le\delta s\\ |u_2|\le\delta W_s}}
+ Q_s^{-1}\norm{T(u,u+se_1)-T(0,se_1)}_{L^2}=0\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put~$W=W_s$ and~$Q=Q_s$. Fix~$H$ large. With failure probability at most~$C e^{-cH^2}$, all paths within one of minimizing from zero to~$se_1$ stay in~$|x_2|\le H W$ by~\cite[Lemma~4.1]{flat}. Fix~$0<\tau<1/8$ and take~$0<\delta<\tau/2$. Cut at first hits of the two faces at~$\tau s,(1-\tau)s$, with transverse coordinates~$y,z$. Keep the middle piece, and join the shifted endpoints to the cuts. The cost increase is bounded by the sum of the two changes in free connection costs, up to the approximation error. Indeed each old piece costs at least its free cost.
+
+For the Euclidean part of these costs the projection changes~$-u_1,u_1$ cancel. The change in the remaining excess is at most~$C_H\delta Q/\tau^2$. To check this, for~$a\ge\tau s/2$ and~$|b|\le(H+1)W$ the absolute derivatives of~$\sqrt{a^2+b^2}-a$ in~$a,b$ are bounded by~$C_H W^2/(\tau s)^2$ and~$C_H W/(\tau s)$ respectively. Apply the mean value bound to the two connections.
+
+At each deterministic~$u$ the four random cost errors, uniformly for~$|y|,|z|\le H W$, have maximum with~$\psi_1$ norm at most
+\begin{equation*}
+ C_H \tau^{1/3}\log(2/\tau) Q\,.
+\end{equation*}
+Use the weak cell estimate in~\cite[Lemma~3.1]{flat} with step lengths between~$\tau s/2$ and~$2\tau s$. The number of cells is at most~$C_H\tau^{-2/3}$ and the slopes tend to zero uniformly at fixed~$H,\tau$. The threshold on~$s$ can depend on these two parameters. Reverse the comparison using confinement about the shifted axis. The complement of confinement contributes at most~$C e^{-c' H^2}$ in normalized~$L^2$ by the fourth moments at length~$s$. Consequently the inner limit superior in~\eqref{translate} is at most
+\begin{equation*}
+ C e^{-c'H^2}+C_H\big(\delta/\tau^2+\tau^{1/3}\log(2/\tau)\big)\,.
+\end{equation*}
+Send~$\delta$ to zero, then~$\tau$ to zero, and finally~$H$ to infinity. The supremum over translations is outside the norm throughout.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{obstruction}]
+By Lemmas~\ref{choice} and~\ref{translation}, for a sufficiently small fixed~$\delta>0$ the standard deviation of~$\TT$ is at least half the lower bound for that of~$T(0,se_1)$, by the triangle inequality and stationarity. Now apply Theorem~\ref{mixed}, observing that
+\begin{equation*}
+ \sqrt{W_s}\, Q_s^2/s=A^{9/4}\,.
+\end{equation*}
+Use~\eqref{trunc} with~$B=c_1 A^{9/2}$ and~$c_1$ small enough to absorb its first term. This gives~\eqref{asym} and~\eqref{severe}. If one instead takes~$W=s^{2/3}$ in defining~$\TT$, the translation estimate still applies and~\eqref{odds} gives the diverging lower bound~$c A^4$ in place of~$c A^{9/2}$. This proves the last assertion following the theorem.
+\end{proof}
+
+
+\section{What independence alone gives}
+
+With~$m_z$ as in~\eqref{marginal}, there is an exact normalization at the sampled square,
+\begin{equation*}
+ \EE \frac{p q}{m}\le1\,.
+\end{equation*}
+Terms with~$m_z=0$ can be left out. This follows by the same independence calculation, dividing the~$z$th term by~$m_z$. Both~$p,q$ are positive almost surely at a visit. Jensen's inequality gives
+\begin{equation*}
+ \EE[-\log p-\log q]\ge \EE[-\log m]\ge \log W-C_\delta\,.
+\end{equation*}
+The sum of the two logarithmic losses is therefore large. A path can still be much more predictable from one side than from the other.
+
+Take independent pairs~$(J_1,U_1),(J_2,U_2)$ with~$J_i$ uniform on~$\{1,\ldots,k\}$ and~$U_i$ uniform on~$[0,1]$, all coordinates independent. Visit the single index~$J_i$ with larger~$U_i$. Each marginal is~$1/k$. Conditional on the first pair and on the second pair separately, the two predictions at index~$j$ are
+\begin{equation*}
+ p_j=U_1\one_{\{J_1=j\}}+(1-U_1)/k\,,\qquad
+ q_j=U_2\one_{\{J_2=j\}}+(1-U_2)/k\,.
+\end{equation*}
+At a visit~$\EE p=\sum_j \E p_j^2\ge1/3$, despite symmetry between the two data sets and~$\EE[pq]\le1/k$. This example has no passage metric. It shows why the mixed estimate cannot simply replace the one-sided term in the variance decomposition. Theorem~\ref{obstruction} requires the imbalance to survive every order of revealing the spatial noise of an actual metric.
+
+\begin{thebibliography}{9}
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}, also \href{https://arxiv.org/abs/2610.42124}{arXiv:2610.42124}.
+\bibitem{flat} \emph{Flat passage times and the exponent one third in planar first-passage percolation}, companion research note.
+\bibitem{linear} \emph{The exponent one third for Euclidean FPP with an asymptotically linear edge cost}, companion research note.
+\bibitem{rot} \emph{Rotations and the first common vertex in planar first-passage percolation}, companion research note.
+\end{thebibliography}
+\end{document}

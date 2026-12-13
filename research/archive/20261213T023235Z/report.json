@@ -1,0 +1,52 @@
+{
+  "checked_at_utc": "2026-12-13T03:40:52+00:00",
+  "manifest_sha256": "573ae4cac70c72fa76ad3c7d0d30019c01d645115c3deb2694cf2d6ddab7e82f",
+  "file_count": 3,
+  "bitcoin_proof_count": 3,
+  "pending_attestations": {
+    "https://btc.calendar.catallaxy.com": 3,
+    "https://finney.calendar.eternitywall.com": 3,
+    "https://bob.btc.calendar.opentimestamps.org": 3,
+    "https://alice.btc.calendar.opentimestamps.org": 3
+  },
+  "headers": [
+    {
+      "height": 979910,
+      "block_hash": "000000000000000000012ed933d918e050f2c4af4636f45f72d6555c581bc406",
+      "block_time_utc": "2026-12-13T02:37:45+00:00",
+      "merkle_root": "0b6f8cae3e30cd2e9bb23fdbb256eedbeebc995c8f2dd53e65a94d7c17af06dd",
+      "header_hex": "000010208c421fe4688f8e832ed117c9f5fb2d5462e67287ca2f00000000000000000000dd06af177c4da9653ed52d8f5c99bceedbee56b2db3fb29b2ecd303eae8c6f0bf9041e6b09170217c2b1a872"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "SHA256SUMS",
+      "sha256": "573ae4cac70c72fa76ad3c7d0d30019c01d645115c3deb2694cf2d6ddab7e82f",
+      "proof_sha256": "8ab6e6df33c37f53c6cc2c304bc06980f6c71a0b06b61ff67c82bd2aacf37070",
+      "block_heights": [
+        979910
+      ]
+    },
+    {
+      "file": "power.pdf",
+      "sha256": "0ad62ae891799af98ffe72c446ccd2b8a984b93ee998ef20321e76b18117aaa9",
+      "proof_sha256": "d789af9943f8421db5210c2ebbe450f1f3bf76665a068a9ae3fedcc40602f1d9",
+      "block_heights": [
+        979910
+      ]
+    },
+    {
+      "file": "power.tex",
+      "sha256": "e20775ca29a735a2109d429fd6f1f5e0ce116546d89e94ba69175dcc342f68a0",
+      "proof_sha256": "1f8bfcebd113e041986139ae25873581a201b1ce2b75bdad4c4da988e9fe5bb0",
+      "block_heights": [
+        979910
+      ]
+    }
+  ],
+  "verification": "Local SHA-256, OTS tree replay, header Merkle root and proof of work. Header and height checked via Blockstream and mempool.space, without local full-node chain validation.",
+  "tips": {
+    "https://blockstream.info/api": 979915,
+    "https://mempool.space/api": 979915
+  }
+}

@@ -1,0 +1,524 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false,colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={A lower bound from separating two sources}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Separating two sources}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\sd}{\operatorname{sd}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\Sd}{\Sigma_n}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\subg}{\partial\mu}
+\newcommand{\Tmin}{\tau_*}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\arr}{\mathcal A}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\bK}{\mathcal K}
+\newcommand{\fl}{\mathcal F}
+\newcommand{\prp}{\mathcal P}
+\newcommand{\SD}{\operatorname{sd}}
+\title{A lower bound from separating two sources\\in planar lattice first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This note uses the companion draft~\cite{up} on the square lattice. We propose a matching lower bound in a curved direction outside the percolation cone. There are two issues. First we need a positive gain on separating the starting points of two point-to-line problems whose geodesics meet. Second we need to detect fluctuations on a prescribed ray if we know that there are fluctuations somewhere in a window of slopes. For the second issue we use a rigidity argument based on positive association, planarity and independence on disjoint spatial intervals.
+
+\section{Setting and statement}
+
+As in~\cite{up}, give the unoriented edges of~$\Z^2$ independent nonnegative weights of common law~$\nu$ with~$\nu(\{0\})<p_c(\Z^2)$ and~$\int e^{b x}\,\diff\nu(x)<\infty$ for some~$b>0$. Write~$T$ for passage time, $\mu$ for the time constant, $\Tmin=\inf\operatorname{supp}\nu$ and~$g(t)=\mu(1,t)$. Assume that~$|t_0|\le1$ and
+\begin{equation}\label{ass}
+ \begin{split}
+ g(t_0+u)&=g(t_0)+b_0 u+a u^2+O(|u|^{p_0})\quad(u\to0),\\
+ g(t_0)&>\Tmin(1+|t_0|),\qquad a>0,\quad p_0=2+\delta,\quad 0<\delta\le1.
+ \end{split}
+\end{equation}
+The first condition follows from (Curv) in~\cite{AB}. The second excludes the directions where the shape cost equals the least possible path cost per unit distance. Neither condition will be derived here.
+
+\begin{thm}\label{main}
+Under these assumptions, for every fixed~$L<\infty$ there are~$c_1,C>0$ such that
+\begin{equation}\label{two}
+ c_1 n^{2/3}\le\Var T(0,(n,y))\le C n^{2/3}
+ \quad\text{for all sufficiently large $n$ and } |y-nt_0|\le L n^{2/3}.
+\end{equation}
+\end{thm}
+
+The upper bound follows from~\cite[Theorem~A]{up}. We give an outline of the lower bound. We compare flat costs for two sources on the initial face of a strip. When the old geodesics meet, a small range of starting times makes one of the geodesics switch from one preferred source to the other. We move one part of the environment away from the other and fill the gap independently. At a switch the new weights in the gap can produce a saving. Far from switches we need to control the expense of this movement. Planarity implies an expense can occur only where a near-minimizer has two points at nearly the same longitudinal coordinate and separated by about the amount of the movement. Taking a sufficiently large, fixed movement makes this error small in comparison with the saving.
+
+At suitable lengths write~$Q$ for the size of the cost errors and~$W=\sqrt{nQ}$. The disjoint occurrence inequality gives a positive chance of a meeting for source separations of order~$W$ when the normalized flat costs have a nonconstant limit law. Summing the gains forces~$Q^2\ge c_1 W$, as in the spatial covariance argument for directed Gaussian actions. We apply this on successively wider windows of slopes. It gives nonconstant limiting costs \emph{somewhere} at the natural scales~$n^{1/3},n^{2/3}$.
+
+We then show that if the point cost were deterministic in the limit at even one specified displacement, the entire limiting family of point costs would be deterministic. In suitable coordinates all costs would be nonnegative and waiting at fixed position would be free. We could then compose across spatial intervals in place of time intervals. A variance estimate from the independence of these spatial intervals completes the argument.
+
+\subsection{Notation from the upper bound}
+
+We recall the portion of~\cite{up} used in the proof. In~$[0,n]\times\R$ omit the vertical edges on the faces, write~$d$ for the strip distance, and use~$s_i=(0,i)$. For~$\zeta\in\partial\mu(1,t)$ define
+\begin{equation*}
+ V(x)=\min_z\big(d(x,(n,z))-\zeta\cdot(n,z)\big),\qquad F(i)=V(s_i)+\zeta_2 i .
+\end{equation*}
+Throughout the two-source argument take~$|t-t_0|\le C n^{-\alpha}$ for a fixed~$\alpha>0$. We work at sufficiently large~$n$; all bounds may depend on the constants in this restriction. For~$i<j$ and~$c\in\R$ let
+\begin{align*}
+ A(x)&=\zeta_2 i+d(s_i,x),& B(x)&=\zeta_2 j+c+d(s_j,x),\\
+ D(x)&=\min(A(x),B(x)),& U&=\min(F(i),F(j)+c).
+\end{align*}
+A strict type is the source attaining this minimum strictly. We work for almost every~$c$, so that all types are strict almost surely, including that of the terminal winner. A minimizing prefix to a vertex from its strict source stays entirely of that type. For a strip vertex~$p$, let~$E_p(h,c)$ mean that~$D(p)+V(p)\le U+h$ and that there are vertices of both types at~$d$-distance at most~$h$ from~$p$.
+
+We use the local tests and the erasure lemma of~\cite[Sections~2, 4 and 6]{up}. A vertex is regular above~$l$ if it passes the tests at all dyadic radii~$\ge l$. The following forms of those estimates are useful. For~$r\ge l$, throughout a ball of radius~$C_0 r$ about a regular vertex, with any fixed~$C_0$,
+\begin{align}
+ d(x,y)&\ge\mu(y-x)-C r^{0.6},\qquad
+ d(x,y)\le C(|x-y|+r^{0.6}),\label{rough}\\
+ |d(x,y)-\mu(y-x)|&\le C r^{0.85}\qquad(r\le C_0 n).\label{shape}
+\end{align}
+We include the upper bound in~\eqref{rough} for the cost of each straight vertical segment where allowed, as in the prescribed path tests. There are constants~$C,c_1,\sigma>0$ such that
+\begin{align}
+ \int_\R \sum_p\PP(E_p(h,c))\,\diff c&\le C h^C,\label{J}\\
+ \int_\R \sum_p\PP(E_p(h,c),\ p\text{ fails regularity above }l)\,\diff c
+ &\le C\exp(-c_1 l^\sigma)\quad(l\ge h\ge1).\label{erase}
+\end{align}
+In particular the sum in~\eqref{erase} uses the largest failing dyadic radius and increases the contact allowance to a constant times that radius. The probability bound at each radius absorbs all powers from~\eqref{J}. We also use the curvature bounds in~\cite[Section~2]{up}. In particular
+\begin{equation}\label{coerc}
+ |\zeta_2|\le\mu(e_2)-c_1,\quad
+ \mu(z)-\zeta\cdot z\ge c_1 |z|\angle(z,(1,t))^2-C|z|\,|t-t_0|^{p_0}.
+\end{equation}
+
+\section{Geometry on the two sides of a contact}
+
+In this section a route from a source to the terminal face is within tolerance~$b$ if its cost, including the terminal and starting adjustments, is at most~$b$ above the optimum from that source. This includes walks which need not be simple. Each subwalk has cost at most~$b$ above the distance between its endpoints. Write~$e=(1,t_0)/|(1,t_0)|$.
+
+\begin{lemma}\label{cone}
+Let~$p$ be regular above~$l$ and let a route within a fixed tolerance~$b$ contain a vertex~$z$ within distance two of~$p$. If~$n\ge l$ then, uniformly as~$l\to\infty$, every earlier vertex~$x$ with~$|x-z|\ge l$ has direction~$(z-x)/|z-x|=e+o(1)$. For later vertices at such distance, the direction~$(x-z)/|x-z|$ is~$e+o(1)$. If~$n<l$ all vertices on the route are within~$C l$ of~$p$.
+\end{lemma}
+
+\begin{proof}
+Denote the source by~$s$ and terminal vertex by~$y$. First both~$s$ and~$y$ are within distance~$C(n+l^{0.6}+b)$ of~$p$. Indeed, let~$r=l+|s-p|+|y-p|$. An upper bound for the cost adjusted by~$-\zeta\cdot(y-s)$ is~$C(n+r^{0.6})+b$ by the prescribed horizontal competitor using~\eqref{rough}. A lower bound through~$z$ is
+\begin{equation*}
+ (\mu(e_2)-|\zeta_2|)(|s_2-z_2|+|y_2-z_2|)-C n-C r^{0.6}
+\end{equation*}
+by~\eqref{rough} and the triangle inequality for the norm. This proves the assertion by~\eqref{coerc}. The unadjusted cost is then bounded by~$C(n+l^{0.6}+b)$, and applying~\eqref{rough} to displacements from~$z$ bounds all positions by the same order. This proves the last assertion of the lemma.
+
+When~$n\ge l$ we can compare with the rounded endpoint of slope~$t$ from~$s$ by~\eqref{shape} at radius comparable with~$n$. The adjusted cost is at most~$C n^{0.85}+b$. Decomposing at~$z$ and any further vertex into at most three segments and using the lower estimates shows that for every oriented displacement~$v$ from an earlier vertex to~$z$ or from~$z$ to a later vertex,
+\begin{equation*}
+ \mu(v)-\zeta\cdot v\le C n^{0.85}+b .
+\end{equation*}
+Thus all such displacements of length at least~$n/3$ have direction within~$C n^{-\eta_0}$ of~$e$ for some~$\eta_0>0$ by~\eqref{coerc}.
+
+At least one side of the route from~$z$ reaches distance~$n/2$, by the two longitudinal positions of the endpoints. On this side use successive doublings of the radius from any radius between~$l$ and~$n/3$ as in~\cite[Lemma~2.1]{up}. For clarity, two displacements of comparable lengths of order~$r$, one up to the other from~$z$ on this side, give a triangle of~$\mu$-excess at most~$C r^{0.85}+b$ by~\eqref{shape}. Apply~\eqref{coerc} at the slope of the longer displacement, orienting both in route order. The error of the shorter slope from~$t_0$ is bounded by the longer slope error~$u$ plus~$C(r^{-0.075}+u^{1+\delta/2})$. Double to the first radius at least~$n/3$ if possible, otherwise use the endpoint at distance at least~$n/2$. Backwards summation gives an error~$O(r^{-\eta})$ for any~$0<\eta<\min(0.075,\eta_0)$ by induction, since the sums of~$r^{-0.075}$ and~$r^{-\eta(1+\delta/2)}$ are of smaller order.
+
+For a displacement on the other side at length~$l\le r<n/3$, take a displacement on this first side at distance~$r$ up to one step. The two together have~$\mu$-triangle excess~$o(r)$ uniformly. The first direction tends to~$e$. By compactness the other one must as well. Indeed equality in the triangle inequality at two nonzero vectors requires a common supporting plane. At~$e$ that plane is unique and exposes just the ray of~$e$ by~\eqref{coerc} at~$t_0$. This proves both estimates.
+\end{proof}
+
+We will use the following planar observation on the grid. If a route~$P$ runs from the lower source to the terminal face, a path from the upper source disjoint from~$P$ can reach a vertex~$x$ only if the vertical ray down from~$x$ meets~$P$. For a route from the upper source use the opposite orientation. To see the first assertion extend the path by the ray and continue outside a large rectangle containing the original paths. Together with the left face at the two sources, the cyclic ordering of the boundary endpoints forces intersection. More explicitly, in a large rectangle truncated just below all the vertices, the two pairs of boundary endpoints alternate. One can first extend the sources and the terminal point a short distance outside their respective faces. The planar crossing assertion applies also to walks by loop removal. At lattice vertices a geometric crossing of nearest-neighbor paths gives a common vertex. The ray is only a geometric device and need not be an allowed strip path.
+
+
+\section{Moving the lower source down}
+
+Let~$R$ be a large positive integer. Follow the predictable exploration of~\cite[Proposition~3.2]{up}. Reveal edges in order of reaching their first endpoint by growth with times~$D$. Before revealing the weight, label the edge by the strict type of this endpoint, using a fixed order in ties. For edges labeled~$A$ prescribe translation by~$-R e_2$, and for~$B$ prescribe no translation. Send the weight to its destination if unused, discard otherwise, and fill unused destinations independently. Exactly as for the inward shift, reading a presampled destination array when available and independent auxiliary samples otherwise proves the new field has the original law. We may also generate the old field first and condition on it, leaving the unused destinations independent. Write~$\widetilde U$ for the terminal minimum in the new field with starts~$i-R,j$ and the same~$c$, adjusting the first starting time as in the definition of~$F$.
+
+\begin{lemma}\label{loss}
+There is a nonnegative function~$L_R(c)$ of the old field with
+\begin{equation}\label{small}
+ \int_\R \E L_R(c)\,\diff c\le C e^{-c_1 R^{\sigma_1}}
+\end{equation}
+for some~$\sigma_1>0$. Any route of total adjusted cost at most~$U+2$, starting from its own source, of one strict type throughout, and using each vertex at most twice, can be transferred at expense at most~$L_R(c)$. Here we translate a route of type~$A$ by~$-R e_2$ and leave one of type~$B$ in place. In particular~$\widetilde U\le U+L_R(c)$.
+\end{lemma}
+
+\begin{proof}
+For a route of type~$A$, each of its edges has label~$A$. An expense at an edge starting at~$p$ requires a label~$B$ on the edge~$R$ directly below. Its first reached endpoint~$x$ has a strict~$B$ prefix, disjoint from the entire original route. The planar observation shows that some point of the route lies vertically below~$x$, at longitudinal distance at most one from~$p_1$ and transverse distance at least~$R-1$ from~$p_2$. Thus~$p$ fails regularity above~$\sqrt R$ by Lemma~\ref{cone} for~$z=p$. In case~$n<\sqrt R$ use the last assertion of that lemma. The argument for~$B$ is the reverse, with the opposite edge~$R$ above. The linear adjustments cancel in transferring the route.
+
+Let~$H_{p,R}$ be ten plus the sum of strip weights incident to vertices within horizontal distance three and vertical distance~$R+3$ of~$p$. This covers the conflicting weight and bounds~$d(p,x)$ by using a vertical segment, shifting inside the strip if necessary. Also~$D(p)+V(p)\le U+2$. Thus a sufficient charge is
+\begin{equation*}
+ L_R(c)=2\sum_p H_{p,R}\one_{E_p(H_{p,R},c)}
+              \one_{\{p\text{ fails regularity above }\sqrt R\}}.
+\end{equation*}
+
+Here is the detail for using~\eqref{erase} when the contact allowance is larger than the first test radius. Round~$R^2$ up to a dyadic~$b_*$, and first bound~$H_{p,R}\le b_*$. For centers failing regularity above~$b_*$ use~\eqref{erase} at that scale. For the other centers the union of failing tests between~$\sqrt R$ and~$b_*$ has probability at most~$C e^{-c_1 R^{\sigma/2}}$ after decreasing~$\sigma$ if necessary, and is measurable in the erasure square at~$b_*$. The erasure lemma~\cite[Lemma~4.1]{up} bounds the integrated count by this probability times~$C(b_*^3+J(C b_*))$, with~$J$ the integral in~\eqref{J}. This absorbs the extra factor~$2b_*$. For~$H_{p,R}>b_*$ use dyadic ranges~$(b/2,b]$. At each~$b$ use~\eqref{erase} above~$b$ and otherwise erase the local event~$H_{p,R}>b/2$ at~$b$, of probability at most~$C e^{-c_1 b}$ by the exponential moment and the~$O(R)$ edge count. The polynomial bound~\eqref{J} proves~\eqref{small}.
+\end{proof}
+
+\subsection{The gain at a change of type}
+
+For a given~$i,j$ take self-avoiding geodesics~$P,Q$ for~$F(i),F(j)$, chosen measurably. Let~$\mathcal M$ denote the event that the paths have a common vertex. Write
+\begin{equation*}
+ \Delta=F(i)-F(j),\qquad C_n(r)=\tfrac12\E[(F(i)-F(i+r))^2] .
+\end{equation*}
+The latter does not depend on~$i$. We show how to gain by separating the starts when~$\mathcal M$ is sufficiently probable.
+
+\begin{prop}\label{separate}
+Suppose, for starting separations~$r=j-i$ tending to infinity along a sequence, that
+\begin{equation}\label{meet}
+ \PP(\mathcal M)\ge p_*>0,\qquad \Delta/r\longrightarrow0\ \text{in probability}.
+\end{equation}
+There are a fixed integer~$R$ and~$b_*>0$ such that eventually
+\begin{equation}\label{increase}
+ C_n(r+R)-C_n(r)\ge b_* .
+\end{equation}
+The constants and conclusion are uniform over a family of separations when~\eqref{meet} and divergence of~$r$ hold uniformly.
+\end{prop}
+
+\begin{proof}
+Use~$\Delta+1<c<\Delta+2$. The winning type is~$A$. With probability tending to one uniformly in this interval the initial vertex~$s_j$ has type~$B$. Indeed
+\begin{equation*}
+ A(s_j)-B(s_j)=d(s_i,s_j)-\zeta_2 r-c
+\end{equation*}
+is positive by~\eqref{coerc}, the free lower bound at distance~$r$ in probability, and~\eqref{meet}. This means precisely that the probability of positivity for the whole interval tends to one.
+
+On~$\mathcal M$ there is an~$A$ vertex on~$Q$ since all vertices of~$P$ have strict type~$A$. Along~$Q$ the difference~$A-B$ is nonincreasing by the triangle inequality. Take the last strict~$B$ vertex~$p$ and its successor~$w$ of type~$A$. Let~$P_*$ be a minimizing~$A$ prefix to~$w$ followed by~$Q$ from~$w$ onwards. It is of strict type~$A$ throughout and has adjusted cost at most~$U+2$. We use simple pieces, so each vertex is visited at most twice. Also~$p$ is a contact at allowance at most~$2+\tau_{\{p,w\}}$, where~$\tau_{\{p,w\}}$ is the weight of the connecting edge.
+
+Choose a large fixed integer~$S$ and put~$l=\sqrt S$. Except for a contribution to the integrated probability tending to zero with~$S$, we may assume that~$p$ is regular above~$l$. Indeed the contact with allowance~$\le l$ is handled by~\eqref{erase}. For a larger allowance use dyadic upper bounds~$h$ and the local event that an incident weight exceeds~$h/2-2$, as in the proof of Lemma~\ref{loss}, with erasure radius~$h$. This bounds the integrated probability by~$C e^{-c_1 l^{\sigma_1}}$ even when the location of~$p$ depends on~$c$ and the whole environment. In particular with~$S$ sufficiently large and all sufficiently large members of the sequence, the integrated probability of the meeting and switch with this regularity is at least~$p_*/2$. The interval for~$c$ has length one in every realization.
+
+Use coordinates~$\xi=x_1-p_1$, $\eta=x_2-p_2-t_0\xi$. By Lemma~\ref{cone} applied to~$Q$ at~$p$ and to~$P_*$ at~$w$, each point of either route in a longitudinal range~$|\xi|\le 4S$ has~$|\eta|=o(S)$, uniformly as~$S$ grows. Indeed for distances at least~$l$ the longitudinal component controls the distance, and the remaining points have distance~$O(l)$. Also~$p_1>4S$ eventually for fixed sufficiently large~$S$, since otherwise these bounds at the two sources would bound~$r$ by~$C S$. In using this reasoning one can take~$n\ge l$, as~$n$ tends to infinity in the intended application. If~$n<l$ the last assertion of Lemma~\ref{cone} also gives~$r\le C l$.
+
+Choose a small fixed~$\varepsilon>0$ depending only on the gap in~\eqref{ass} and the law, and take~$S$ sufficiently large after this choice. Consider the band
+\begin{equation}\label{band}
+ -2S-2\le\xi\le -S+2,\qquad
+ \varepsilon S/2\le\eta\le 2\varepsilon S .
+\end{equation}
+All its vertices are of strict type~$B$. To verify this, take a vertex~$x$ in the band and a point~$q$ on the prefix of~$Q$ to~$p$ at the same longitudinal coordinate. Such a point exists by the starting position. Since~$q$ has~$|\eta(q)|=o(S)$, \eqref{rough} gives~$d(q,x)\le C\varepsilon S+o(S)$, and~$d(q,p)\ge c_1 S$ by~\eqref{shape}. Hence
+\begin{equation}\label{strictB}
+ D(x)\le D(q)+d(q,x)\le D(p)-c_2 S .
+\end{equation}
+If an~$A$ prefix reached~$x$ optimally it could not meet the strict~$B$ prefix to~$p$. On the rest of~$Q$ we have~$D\ge D(p)-2$ by its near-optimality, so~\eqref{strictB} excludes any such meeting as well. The upward ray from~$x$ misses~$Q$ by the transverse estimate. The planar observation applied to~$Q$ is a contradiction.
+
+For~$R\ge C S$ sufficiently large, every vertex in the larger band~$-2S-3\le\xi\le-S+3$, $|\eta|\le 3\varepsilon S$ has its translate~$R$ below of type~$A$. Indeed the downward ray from the translate misses~$P_*$, and a strict~$B$ prefix cannot meet~$P_*$. This proves the assertion by the other orientation of the planar observation. It follows that every edge internal to~\eqref{band} has a translated destination which is unused. It cannot be filled in place by~$B$, and its only translated preimage has label~$B$. For an edge in the larger band the weight at the translated destination is either its own copy or a fresh sample.
+
+In~\eqref{band} connect the vertices at~$\xi=-2S,-S$ nearest to~$\eta=\varepsilon S$ by a shortest lattice path following the segment to within a bounded distance. This is possible by ordering the monotone horizontal and vertical steps according to the rounded linear interpolation. At both ends connect vertically to vertices of~$P_*$ on the same longitudinal lines, choosing them in path order. They are within~$o(S)$ of~$\eta=0$ and exist before the visit to~$w$. All edges needed lie in the larger band. Require the fresh weights at the translated destinations of this detour to be at most~$\Tmin+\varepsilon$ whenever fresh. Given the old field, the probability of this is at least~$p_S>0$ uniformly, since only~$C S$ independent samples are specified. The two vertical connectors cost at most~$C\varepsilon S+o(S)$, by the prescribed path upper tests for the old weights plus the bound on fresh ones. The middle part costs at most
+\begin{equation*}
+ (\Tmin+\varepsilon)\big(S(1+|t_0|)+O(1)\big) .
+\end{equation*}
+The old portion between the chosen vertices of~$P_*$ costs at least~$S g(t_0)-o(S)$ by~\eqref{shape}. By~\eqref{ass} take~$\varepsilon$ sufficiently small and then~$S$ sufficiently large that the saving exceeds four. The rest of~$P_*$ can be transferred with total expense at most~$L_R(c)$ by the edgewise proof of Lemma~\ref{loss}. We obtain
+\begin{equation*}
+ \widetilde U-U\le L_R(c)-2
+\end{equation*}
+on this success, and always~$\widetilde U-U\le L_R(c)$.
+
+Integrate the expectations as in~\cite[Proposition~3.2]{up}, first over bounded intervals then over the real line. Stationarity gives
+\begin{equation*}
+ C_n(r)-C_n(r+R)\le C e^{-c_1 R^{\sigma_1}}-p_* p_S .
+\end{equation*}
+After fixing~$S$, take~$R$ sufficiently large so the first term is at most~$p_*p_S/2$. This proves~\eqref{increase}.
+\end{proof}
+
+
+\section{A nonconstant flat cost forces the one-third power}
+
+We use the following notation for the scales. For integer~$s\ge1$, slope~$t$ and~$\zeta\in\partial\mu(1,t)$ define, as in~\cite[Section~8]{up},
+\begin{equation}\label{q}
+ q(s,t,\zeta)=\ps{\max\left(
+  |T(0,(s,[st]))-\mu(s,[st])|,
+  \sup_{z\in\Z}\{\zeta\cdot(s,z)-T(0,(s,z))\}_+\right)} .
+\end{equation}
+Write~$[x]$ for a fixed nearest integer rounding and~$\ps X=\inf\{b>0:\E\exp(|X|/b)\le2\}$. In particular the upper bound in the companion draft is
+\begin{equation}\label{known}
+ q(s,t,\zeta)\le C\big(s^{1/3}+s|t-t_0|^{p_0}\big)
+\end{equation}
+for~$t$ close to~$t_0$.
+
+\subsection{Consequences of estimates at shorter lengths}
+
+We state exactly which scale estimates we use from~\cite{up}, including how to apply the proofs there when the estimates are assumed only below half the reference length. Suppose along~$n\to\infty$ we have~$n^\rho\le Q\le C n^{1/3}$ for a fixed~$0<\rho\le1/3$, and set~$W=\sqrt{nQ}$, $\theta=W/n$. Assume
+\begin{align}
+ &n |t-t_0|^{p_0}=o(Q),\label{smallrem}\\
+ &q(s,t',\zeta')\le C(s/n)^\rho Q,\quad
+ 1\le s\le n/2,\quad |t'-t|\le M\theta,\quad \zeta'\in\partial\mu(1,t') ,
+ \label{recordbound}
+\end{align}
+where for every fixed~$M$ the constant is the same and~$n$ is sufficiently large depending on~$M$. Let~$\zeta_v$ be any supporting plane at~$(1,t+v\theta)$, and~$\zeta=\zeta_0$. Consider the free field
+\begin{equation}\label{field}
+ D^n(x,y)=Q^{-1}\big(T((0,[xW]),(n,[nt]+[yW]))
+                 -\zeta\cdot(n,[nt]+[yW]-[xW])\big)
+\end{equation}
+with continuous interpolation from the spatial grid.
+
+\begin{lemma}\label{compact}
+Under~\eqref{smallrem}--\eqref{recordbound}, the following hold.
+\begin{enumerate}
+\item The fields~$D^n$ are tight locally uniformly. The variables inside the norm in~\eqref{q} at~$(n,t,\zeta)$ divided by~$Q$ have bounded exponential moments of every fixed order. In particular~$q(n,t,\zeta)\le C Q$.
+\item On a subsequence giving a limiting continuous field~$D_{0,1}$, the strip flat costs with tilt~$\zeta_v$ from~$(0,[xW])$, divided by~$Q$, converge jointly with the field, locally uniformly in~$x$ after interpolation, to
+\begin{equation}\label{flat}
+ f_v(x)=\min_y\big(D_{0,1}(x,y)-2a v(y-x)+a v^2\big)
+\end{equation}
+for each fixed~$v$. The same holds for free flat costs. The normalized strip costs at zero have bounded second moments.
+\item If~$q(n,t,\zeta)\ge c_1 Q$ along this subsequence, some rational~$v$ gives a nonconstant random variable~$f_v(0)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+These are the arguments of~\cite[Sections~8--9]{up}. We detail the dependence on the assumptions. For fixed~$M$ the expansion errors~$n|t'-t_0|^{p_0}$ are~$o(Q)$ by~\eqref{smallrem} and~$n\theta^{p_0}/Q=\theta^\delta$. The support expansions in~\cite[(8.11)--(8.12)]{up} apply. At a length~$s$ with fixed positive ratio to~$n$, use
+\begin{equation}\label{short}
+ Q_s=(s/n)^\rho Q,\qquad W_s=\sqrt{s Q_s}.
+\end{equation}
+In the proof of the connection estimate~\cite[Lemma~8.1]{up}, subdivide the first finitely many longer steps along their own chords until all steps have lengths at most~$n/2$. The summable dyadic error is~$C\sum_j(j+1)2^{-j\rho}Q_s$, and bounded-length final connections have maximum error~$O(\log n)=o(Q_s)$ in exponential norm. The linear lower bound~\cite[(8.20)]{up} is needed initially only at~$s\le n/4$, so the extension of a chord by~$[s/4]$ uses only~\eqref{recordbound}. The two supports at slopes~$t'\pm W_s/s$ are within a fixed multiple of~$\theta$ of~$t$ and give a penalty of order~$Q_s$ per transverse cell. The disjoint occurrence sum~\cite[(7.1)]{up} on a sufficiently large fixed number of steps now gives the lower tail at all parameters at any fixed length ratio. The upper tail uses the fixed row of shorter connections in bounded boxes. This proves~\cite[Lemma~8.2]{up} here. It gives the first moment assertion and the confinement and compactness argument of~\cite[Lemma~9.1]{up}, with~$\rho$ in the modulus in place of its scale exponent.
+
+In particular minimizers stay in a bounded window in the rescaled coordinates with arbitrarily high probability. Free and strip costs there differ by~$o(Q)$ in probability by~\cite[(2.13)]{up}. This applies since~\eqref{smallrem} forces~$|t-t_0|$ to decay as a power, as does~$\theta$. Removing the deterministic change of support gives~\eqref{flat}. The strip second moment follows by the same comparison, using the point cost as an upper competitor and the superpolynomial probability of failure of the strip estimate.
+
+For the last assertion, suppose~$f_v(0)$ is deterministic for every rational~$v$. By spatial stationarity and continuity~$f_v$ is then the same constant everywhere. Its value is zero by the last two arguments of~\cite[Lemma~9.2]{up}. In detail, the expectation of the adjusted strip minimum is nonnegative by concatenation, giving a nonnegative constant. The sum over terminal cells of the exponential expectations of minus the reduced cell minima, at parameter~$\lambda/Q$ for each~$\lambda>0$, is at least one by~\cite[(7.2)]{up}. This passes to the limit with a summable bound~$C_{\lambda,v}e^{-c_1\lambda |j|}$ in the cell index~$j$ by the linear estimate and amplification just recalled, for cell widths~$\lfloor W\rfloor$. A strictly positive constant would send the sum to zero as~$\lambda\to\infty$. Hence~$f_v\equiv0$. The supremum over rational~$v$ gives~$D_{0,1}(x,y)\ge a(y-x)^2$. Equality must hold at~$y=x+v$ since the minimum in~\eqref{flat} is attained, and hence everywhere. Both quantities inside the norm at length~$n$ in~\eqref{q} divided by~$Q$ now tend to zero in probability, and hence in exponential norm by the all-parameter bounds. This contradicts the hypothesis.
+\end{proof}
+
+\begin{prop}\label{forced}
+Under the assumptions of Lemma~\ref{compact}, if~$q(n,t,\zeta)\ge c_1Q$ along a sequence, then~$\liminf Q/n^{1/3}>0$.
+\end{prop}
+
+\begin{proof}
+Suppose instead~$Q/n^{1/3}\to0$ on a subsequence. Pass to the field limit and take~$v$ from the last assertion of the lemma. Use~$F$ at tilt~$\zeta_v$. At some continuity point~$u$ of the distribution function of~$f_v(0)$ its value is~$p\in(0,1)$. For~$\varepsilon>0$ small enough and~$r\in[\varepsilon W,2\varepsilon W]$ an integer,
+\begin{equation}\label{meetingprob}
+ \PP(F(0)\le u Q,\ F(r)\le u Q)\ge p^2+c_2
+\end{equation}
+for large~$n$, uniformly in~$r$. Indeed choose a slightly smaller continuity point of probability strictly greater than~$p^2$, and use the modulus in probability of the flat fields at zero. If the two chosen geodesics on~\eqref{meetingprob} have no common vertex they give disjoint occurrence of the two decreasing events, by their disjoint edge sets. Its probability is bounded by the product~$p^2+o(1)$ by the van den Berg--Kesten inequality, as in~\cite[Section~7]{up}. Hence the meeting probability is bounded below. Also~$(F(0)-F(r))/r\to0$ in probability uniformly since~$Q/W\to0$.
+
+Apply Proposition~\ref{separate} with its fixed~$R$ for these separations. Summing~\eqref{increase} on an arithmetic progression in this interval with step~$R$ gives~$C_n(r')\ge c_3 W$ at its last separation. But~$C_n(r')\le C Q^2$ by Lemma~\ref{compact} and stationarity, impossible since~$Q^2/W=(Q/n^{1/3})^{3/2}\to0$.
+\end{proof}
+
+\section{Nontriviality in a window of slopes}
+
+\begin{lemma}\label{start}
+For all sufficiently large~$n$,
+\begin{equation*}
+ \SD T(0,(n,[nt_0]))\ge c_1 n^{1/6}.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+We give the usual covariance argument with the tube width supplied by the upper bound. Let~$T_n$ denote the indicated cost, and fix a self-avoiding geodesic~$\pi$. Take~$v>\Tmin$ of positive upper tail as in~\cite[Section~2]{up}, so that increasing every weight~$\ge v$ by one gives a strictly larger time constant near~$t_0$. For any edge~$e$,
+\begin{equation}\label{covedge}
+ \Cov(T_n,\one_{\{\tau_e\ge v\}})
+ \ge c_1\PP(e\in\pi,\ \tau_e\ge v).
+\end{equation}
+Indeed condition on the other weights and compare two independent samples at~$e$. For the higher sample at least~$v$ and in the geodesic, the reduction when using the smaller sample at most~$(\Tmin+v)/2$ is at least~$(v-\Tmin)/2$, by testing the old path. The other contributions to the two-copy formula for covariance are nonnegative.
+
+Use~\eqref{known} at~$Q=n^{1/3}$, $t=t_0$, $\rho=1/3$ in Lemma~\ref{compact} and its confinement estimate. With probability at least~$3/4$, all points of~$\pi$ between longitudinal cuts zero and~$n$ are within transverse distance~$C n^{2/3}$ of the line of slope~$t_0$ through zero. The segment between the last hit of~$[n/4]$ before the first hit of~$[3n/4]$ and this latter hit stays between these cuts. On this event it has direction tending to~$t_0$. With probability tending to one the free shape estimates hold for both weight laws throughout the fixed containing box. Thus this segment contains at least~$c_2 n$ edges with weight at least~$v$, by testing it in the increased weights and using~\cite[(2.3)]{up}. Sum~\eqref{covedge} over the~$O(n^{5/3})$ edges in the tube. Cauchy--Schwarz and independence of the indicators give~$\SD T_n\ge c_3 n/n^{5/6}$.
+\end{proof}
+
+For~$1/6\le\beta\le1/3$ set~$b_\beta=(1-\beta)/2$ and let
+\begin{equation}\label{star}
+ q_\beta(s)=\sup\{ q(s,t,\zeta): |t-t_0|\le s^{-b_\beta},\ \zeta\in\partial\mu(1,t)\}.
+\end{equation}
+Use only~$s\ge s_0$ sufficiently large for all the slope windows to be in the allowed neighborhood. Fix~$0<\rho<\beta$. Call~$n$ a record if~$q_\beta(n)n^{-\rho}$ attains the largest value so far from~$s_0$ onwards.
+
+\begin{prop}\label{records}
+For~$\beta=1/3$ there exists~$0<\rho<1/3$ such that there are unbounded records, at each sufficiently large record
+\begin{equation}\label{big}
+ q_\beta(n)\ge c_1 n^{1/3},
+\end{equation}
+and the ratios of consecutive records are bounded.
+\end{prop}
+
+\begin{proof}
+Suppose first for some~$\beta_0\ge1/6$ that there are arbitrarily large~$s$ with~$q_{\beta_0}(s)\ge c_1 s^{\beta_0}$. This holds at~$1/6$ by Lemma~\ref{start}. Choose~$\beta_0<\beta\le1/3$ with~$\beta-\beta_0\le\delta/20$, and~$0<\rho<\beta_0$ with~$\beta_0-\rho<\delta/20$. Then
+\begin{equation}\label{exps}
+ 1-p_0 b_\beta=\beta-\delta b_\beta<\rho.
+\end{equation}
+The new windows contain the old ones, so~$q_\beta(s)s^{-\rho}$ is unbounded, giving unbounded records.
+
+At these records we must have~$q_\beta(n)\ge c_2 n^\beta$. Otherwise pass to a sequence of records with~$Q=q_\beta(n)=o(n^\beta)$, choosing~$t,\zeta$ in~\eqref{star} within a factor two of the supremum. We have~$Q\ge n^\rho$ eventually, and~\eqref{smallrem} by~\eqref{exps}. Also~$\theta=\sqrt{Q/n}=o(n^{-b_\beta})$. For any fixed~$M$, when~$s\le n/2$ and~$s\ge s_0$ the interval~$|t'-t|\le M\theta$ is inside~$|t'-t_0|\le s^{-b_\beta}$ for all sufficiently large~$n$. By the record property this gives~\eqref{recordbound}. For the bounded initial lengths it follows from~\cite[(8.2)]{up}. Proposition~\ref{forced} is a contradiction. This proves the claimed lower bound at records. Finitely many such steps give unbounded records and~\eqref{big} at~$\beta=1/3$.
+
+Now fix these last exponents. By~\eqref{known}, $q_\beta(s)\le C s^{1/3}$. Suppose consecutive records~$m<n$ had~$m/n\to0$. Then
+\begin{equation*}
+ B_n=\max_{s_0\le s\le n/2} (n/s)^\rho q_\beta(s)
+ \le C n^\rho m^{1/3-\rho}=o(n^{1/3})
+\end{equation*}
+by the record at~$m$ and the absence of another before~$n$. Take~$Q=\max(B_n,n^\rho)$ and~$t,\zeta$ within a factor two of the supremum at~$n$. The same aperture and remainder estimates prove~\eqref{smallrem}--\eqref{recordbound} at this~$Q$. Lemma~\ref{compact} gives~$q_\beta(n)\le C Q$, contradicting~\eqref{big}.
+\end{proof}
+
+
+\section{The limiting family at the natural scale}\label{limiting}
+
+Set~$Q=n^{1/3}$, $W=n^{2/3}$, and fix~$\zeta$ supporting~$\mu$ at~$(1,t_0)$. For~$u<v$ let
+\begin{equation}\label{Duv}
+ \begin{split}
+ z_n(u,x)&=([nu],[t_0[nu]]+[Wx]),\\
+ D^n_{u,v}(x,y)&=Q^{-1}
+ \big(T(z_n(u,x),z_n(v,y))-\zeta\cdot(z_n(v,y)-z_n(u,x))\big),\\
+ K_r(x,y)&=a(y-x)^2/r .
+ \end{split}
+\end{equation}
+Use continuous spatial interpolation as before. We give the needed limit construction to specify the independence statements used below.
+
+\begin{prop}\label{array}
+Along any sequence~$n\to\infty$ there is a subsequence giving joint local uniform convergence in distribution in the space variables for all dyadic time pairs, to fields with a continuous extension~$D_{u,v}(x,y)$ for~$u<v$. The following properties hold.
+\begin{enumerate}
+\item The family is stationary under translations of time and space. Fields on intervals with disjoint time interiors are independent. Evaluations of the fields are positively associated.
+\item With~$r=v-u$ we have for all fixed arguments
+\begin{equation}\label{mean}
+ K_r(x,y)\le \E D_{u,v}(x,y),\qquad
+ \ps{D_{u,v}(x,y)-K_r(x,y)}\le C r^{1/3}.
+\end{equation}
+\item For every~$u<b<v$ we have
+\begin{equation}\label{compose}
+ D_{u,v}(x,y)=\min_z\big(D_{u,b}(x,z)+D_{b,v}(z,y)\big).
+\end{equation}
+For each pair of endpoints there is a continuous minimizing path, meaning that equality holds through its positions for every partition of the time interval.
+\item The family cannot be equal almost surely to~$K$ everywhere.
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+For each fixed pair of times the compactness argument of Lemma~\ref{compact} applies with longitudinal length~$[nv]-[nu]$ and its own natural scales, by~\eqref{known}. Use a diagonal subsequence. In these units any fixed transverse slope shift in the limit corresponds to~$O(n^{-1/3})$ before passage to the limit. The term from~$p_0>2$ is negligible. The deterministic shape correction tends to~$K$ by~\eqref{ass}. This gives~\eqref{mean} for dyadic times with the same constant for every fixed duration and spatial arguments, by~\eqref{known} and~$\E T\ge\mu$. The same exponential norm bound holds for the supremum of the absolute correction on any pair of intervals of length~$r^{2/3}$ by~\cite[(8.18)]{up}. Indeed the constants there are uniform in the fixed multiple of the slope window, with the threshold allowed to depend on that multiple. The constants for arbitrary~$r$ here are identical up to bounded factors since one uses the actual step length as the reference length.
+
+For fixed dyadic times composition follows from cutting free paths at the intermediate cut, using confinement to a compact transverse window with arbitrarily high probability. The exponentially bounded cell errors imply coercivity of the intermediate minimization by summation over integer cells. Thus we get~\eqref{compose}, first for fixed arguments then simultaneously in the spatial arguments by continuity. Positive association for every finite family of evaluations follows by passing the product measure inequality for increasing functions to the limit. Stationarity for dyadic time translations and all spatial translations follows from lattice stationarity, since bounded rounding errors affect fixed point costs by~$o(Q)$ in probability. For independence in time one may use Corollary~2.2 of~\cite{up}, in the form of its estimate (2.13). Every finite set of point evaluations at these slopes can be replaced by the corresponding strip costs with error~$o(Q)$ in probability, using disjoint edge sets for consecutive time intervals. Thus independence passes to the limiting fields.
+
+\paragraph{Continuity and paths.}
+We supply details to permit use of random crossing times. Work on a bounded time interval. For all elementary dyadic intervals of length~$r=2^{-j}\le1$ simultaneously, almost surely
+\begin{equation}\label{dyadic}
+ |D_{u,u+r}(x,y)-K_r(x,y)|
+ \le Z r^{1/3}\log(2+r^{-1}+|x|+|y|)
+\end{equation}
+for some finite random~$Z$ and all~$x,y$. Indeed sum the preceding cell bounds over times and cell indices at each depth. The actual probability bound for violating~\eqref{dyadic} with a given large~$Z$ is summable in~$j$ and tends to zero as~$Z$ increases, since there are~$O(r^{-1})$ times and each spatial index advances by~$r^{2/3}$.
+
+The same bound with a larger random constant holds for all dyadic endpoints at distance~$r\le1$. Decompose into elementary intervals, at most two of each length. For the upper bound use linear interpolation of the spatial endpoints. For the lower bound evaluate a minimizing list and put~$P=\sum K_{r_i}(x_{i-1},x_i)$ along the list. All positions are within~$C\sqrt{rP}$ of~$x$, and~$P\ge K_r(x,y)$. Summing~\eqref{dyadic} bounds the cost below by
+\begin{equation*}
+ P-CZ r^{1/3}\log(2+r^{-1}+|x|+\sqrt{rP}) .
+\end{equation*}
+Use~$\sqrt{rP}\le C|y-x|+\sqrt{r(P-K_r(x,y))}$. The extra logarithmic term is absorbed by~$P-K_r(x,y)$ plus~$C Z^2 r^{5/3}$, by~$\log(1+b)\le b$ and completing the square. This proves the claimed extension. On bounded intervals with lengths at least one the same argument using also unit pieces gives the corresponding bound with constants depending on the time range.
+
+These bounds give uniform continuity on compact subsets with duration bounded below. In fact for compact outer endpoints all intermediate minimizing positions are in a fixed random compact set, by~\eqref{compose} and the bounds on the two terms, since the total quadratic cost dominates logarithmic growth. To vary a final point and time, take a common dyadic cut at distance comparable to~$\tau$ from both final times and use the minimizing position for each comparison. The error of the kinetic approximation is~$O_Z(\tau^{1/3}\log(2/\tau))$ on the compact set. For fixed~$\tau$ the kinetic differences tend uniformly to zero with the change in endpoints. Compare at the initial end in the same way. This gives the continuous extension, with~\eqref{compose} by compactness, and extends the law assertions by limits. A minimizing path can now be obtained by nested bisection. All intermediate positions are bounded, and for any two nested-mesh points at time distance~$h$ the connecting cost is bounded above by a finite random constant using the total cost and lower bounds on the two remaining pieces. Thus their displacement is at most~$C_Z\sqrt{h}$ by~\eqref{dyadic} extended by continuity. The resulting continuous path minimizes at every partition.
+
+\paragraph{Moving deterministic times.}
+For clarity the limit also identifies any finite list of point evaluations at deterministic times converging to fixed times of positive duration, and spatial arguments converging in compact sets. Indeed prelimit confinement is uniform for each such list, and comparison at fixed cuts a distance~$\tau n$ from each end gives the same modulus in probability as in~\cite[Lemma~9.1]{up}. At a common cut compare the two remaining free costs after subtraction of the supporting plane. For endpoints in a fixed tube, their errors about the kinetic terms are~$O(\tau^{1/3}\log(2/\tau))$ in norm in units~$Q$, by~\cite[(8.18)]{up} on polynomially many cell pairs in~$1/\tau$. The kinetic differences converge to the differences of~$K$ at fixed~$\tau$ by~\eqref{ass}. This comparison works also between a moving time and nearby dyadic times by taking the distance of these times to zero first at fixed~$\tau$, and then letting~$\tau$ decrease. The spatial modulus on compact sets for the moving pairs is unchanged. This proves the stated identification.
+
+\paragraph{Nontriviality.}
+For the given sequence of~$n$ choose the last record~$m$ in Proposition~\ref{records} at or before~$n$. Along a further subsequence~$m/n\to r\in(0,1]$. At length~$m$ take~$t_m,\zeta_m$ realizing at least half the supremum in~\eqref{star} for~$\beta=1/3$. Extract so that~$(t_m-t_0)n^{1/3}$ converges to a finite number~$b$. By the moving-time assertion the normalized reduced cost field at this duration converges to~$D_{0,r}$. The change to~$\zeta_m$ subtracts the linear function~$2ab(y-x)-a r b^2$ in the limit by the support expansion. The free flat minimum with its new tilt converges as well, by the linear coercivity of~\cite[(8.16)--(8.17)]{up} at reference length~$m$. If the entire family were deterministic~$K$, then both errors in~\eqref{q} at~$(m,t_m,\zeta_m)$ would tend to zero in probability in units~$m^{1/3}$. They have bounded exponential moments of every fixed order in these units by Lemma~\ref{compact} with~$Q=m^{1/3}$ and~$\rho=1/3$. Thus~$q(m,t_m,\zeta_m)=o(m^{1/3})$, contradicting~\eqref{big}.
+\end{proof}
+
+
+\section{Rigidity if one cost is deterministic}
+
+Fix~$b\in\R$ and change coordinates by setting
+\begin{equation}\label{changed}
+ G_{s,t}(x,y)=D_{s,t}(x+bs,y+bt)-2ab(y-x)-a b^2(t-s).
+\end{equation}
+All assertions of Proposition~\ref{array} hold for~$G$ since the subtracted terms are additive, the kinetic correction transforms by exactly these terms, and stationarity is joint in space and time. This is just a coordinate change. No invariance in law under this transformation is used. We will show that~$G_{0,1}(0,0)$ cannot be deterministic.
+
+\begin{lemma}\label{idle}
+If~$G_{0,1}(0,0)$ is deterministic, almost surely for all~$s<t$ and~$x,y$,
+\begin{equation}\label{zero}
+ G_{s,t}(x,y)\ge0,\qquad G_{s,t}(x,x)=0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write the deterministic value as~$c_0\ge0$ by~\eqref{mean}. By stationarity and continuity every return to its initial spatial coordinate in time one has cost at least~$c_0$. We first show by doubling that any such return in time~$r=2^k$, $k\ge0$, costs at least~$r c_0$.
+
+Suppose this is known for duration~$r$. Take a minimizing path~$X$ for a return from~$x$ at time zero to~$x$ at time~$2r$. There is some~$u\in[0,r]$ for which~$X(u)=X(u+r)$, since the continuous function~$X(v+r)-X(v)$ has opposite values at the endpoints. This middle part costs at least~$r c_0$. For every~$0<u<r$ and~$z$ we also have
+\begin{equation}\label{complement}
+ G_{0,u}(x,z)+G_{u+r,2r}(z,x)\ge r c_0 .
+\end{equation}
+Indeed, for fixed~$u$ the two fields are independent and have the laws of consecutive fields of the indicated lengths. Use composition and the assumed return bound, and then continuity to obtain~\eqref{complement} simultaneously for all arguments. If~$u=0$ or~$r$ just apply the original duration~$r$ bound twice. This proves the doubling step, extending to all starting times by stationarity and continuity. The upper mean in~\eqref{mean} at large dyadic durations forces~$c_0=0$.
+
+Now if~$G_{0,t}(0,z)<-\varepsilon$ has positive probability for some fixed~$t,z$ and~$\varepsilon>0$, concatenate~$k$ such events in successive independent intervals with successive displacements~$z$. For a large fixed~$B>0$ take~$k=\lfloor 2^j/(B+t)\rfloor$, followed by a return in time~$r=2^j-kt\ge B k$. By~\eqref{mean} its expected cost is at most~$a k^2 z^2/r+C r^{1/3}<k\varepsilon$ on first choosing~$B$ large and then~$j$ large. Independently of the preceding pieces this return costs less than~$k\varepsilon$ with positive probability. Composition contradicts the dyadic lower bound. This proves nonnegativity simultaneously by continuity.
+
+For~$0<t<1$ there is almost surely a~$y$ with~$G_{0,t}(0,y)=0$, since the unit return costs zero and all terms in its composition are nonnegative. At any fixed~$y\ne0$, \eqref{mean} gives positive probability of a strictly positive cost. If the same holds at zero, continuity gives, about each~$y$, a deterministic closed neighborhood on which the cost is bounded below by a positive constant with positive probability. Also, by the logarithmic bound~\eqref{dyadic} and its extension, for some large~$H$ the cost is at least one everywhere on~$|y|>H$ with positive probability. Take a finite cover of~$[-H,H]$ by the interiors of the neighborhoods. By positive association all these events, including the tail event, have positive probability of occurring together. Indeed each is a countable intersection of increasing coordinate events by continuity, and the inequality passes from finite intersections. This contradicts the required zero. Thus~$G_{0,t}(0,0)=0$ almost surely. Stationarity, continuity and composition give~\eqref{zero}.
+\end{proof}
+
+We give details about the spatial independence required when~\eqref{zero} holds. It uses independence of the \emph{original lattice weights}, in addition to the properties of the limit in Proposition~\ref{array}.
+
+\begin{lemma}\label{spatial}
+Assume~\eqref{zero}. For a finite collection of compact spatial intervals with disjoint interiors, the collections of~$G_{s,t}(x,y)$ with~$x,y$ in each interval and all~$s<t$ are independent between intervals.
+\end{lemma}
+
+\begin{proof}
+First, for~$x<y$ and an arbitrary time partition, the composition minimum from~$x$ to~$y$ can be taken over positions in~$[x,y]$. Indeed start with a minimizing path and between the last visit to~$x$ before the first visit to~$y$ and that first visit keep the original path. Before and after this portion wait at~$x$ and~$y$, respectively. By~\eqref{zero} the modified path is minimizing, by testing at the two joining times and any additional cuts. The reversed case is the same.
+
+It suffices first to use intervals separated by a positive distance~$d_0$ and finitely many pairs of endpoints and dyadic times in each. Fix a fine dyadic time mesh of size~$h$ containing all these times. Each requested quantity is given by the minimum of a finite sum of step fields with the positions confined to its own interval. We show that the step fields on this mesh and these spatial intervals can be approximated in the prelimit by fields independent between the intervals. We quantify the error before passing to the limit.
+
+In the coordinates~\eqref{changed} the prelimit transverse coordinate of a lattice point~$(p,q)$ is
+\begin{equation*}
+ \frac{q-t_0 p}{n^{2/3}}-b p/n .
+\end{equation*}
+For each spatial interval restrict the lattice metric to edges whose endpoints have this coordinate in its~$d_0/3$ enlargement. The restrictions use disjoint sets of edges. For fixed~$h$, all the step costs between grid positions in any one of the original intervals agree with the restricted ones except with probability whose upper limit as~$n\to\infty$ is at most
+\begin{equation}\label{localprob}
+ C h^{-C}\exp(-c_1 d_0/h^{2/3})
+\end{equation}
+for sufficiently small~$h$. This estimate is for a bounded time range and a fixed collection of intervals.
+
+Here are the details of the confinement used in~\eqref{localprob}. Cover each spatial interval on each cut by~$O(1+h^{-2/3})$ cells of physical size~$(hn)^{2/3}$, allowing a bounded margin for rounding. For each pair use its own center chord slope~$t'$, differing from~$t_0$ by at most~$C_h n^{-1/3}$. At reference length~$hn$ the cell estimates of~\cite[Lemma~8.2]{up} have uniform constants, with~$n$ sufficiently large depending on~$h$. This follows from~\eqref{known}, since~$hn\,|t'-t_0|^{p_0}=o((hn)^{1/3})$ for each fixed~$h$. The proof of~\cite[Lemma~9.1]{up} then gives
+\begin{equation*}
+ \limsup_{n\to\infty}\PP\left(
+ \begin{array}{c}
+ \text{some geodesic between the two cells deviates vertically}\\
+ \text{from their chord by more than }H(hn)^{2/3}
+ \text{ between the cuts}
+ \end{array}\right)\le C e^{-c_1 H}.
+\end{equation*}
+Indeed the extended chord competitor has an exponential upper tail and the lower bound for visiting cell row~$j$ grows linearly in~$|j|$ with exponentially bounded error, in the step units. Summing over~$|j|\ge H$ gives the bound. Any portions outside the cuts are within polylogarithmic distance of the corresponding endpoints except with probability tending to zero, by the free endpoint cones in~\cite[Lemma~2.1]{up}, uniformly over these polynomially many lattice pairs for fixed~$h$. In the displayed transverse coordinate both endpoints of each chord lie in the original interval up to~$O(h^{2/3})$. Its entire segment therefore lies there with the same margin. Taking~$H=c_2 d_0/h^{2/3}$ and summing over time steps and cell pairs proves~\eqref{localprob}.
+
+At fixed~$h$, the minima over the intermediate positions in the compact intervals of sums of unrestricted prelimit step costs converge jointly to the requested quantities. This follows by locally uniform convergence and continuous minimization, using the lattice grids tending to dense sets and allowing the bounded rounding of arguments from~\eqref{changed}. For a product of bounded continuous tests of these minima, one per interval, the difference between the joint expectation and the product of expectations is bounded in the limit by a constant times~\eqref{localprob}, since the restricted versions are independent. Send~$h\downarrow0$. This gives independence, and continuity extends it to all times and spatial arguments. Intervals sharing endpoints follow by first shrinking them and taking limits. A singleton interval uses only zero costs by~\eqref{zero}.
+\end{proof}
+
+\begin{prop}\label{det}
+The return cost~$G_{0,1}(0,0)$ has strictly positive variance.
+\end{prop}
+
+\begin{proof}
+Otherwise Lemmas~\ref{idle} and~\ref{spatial} apply. Fix~$x<y$, $T>0$. Divide the spatial interval into~$m$ equal parts~$[x_{i-1},x_i]$ of width~$d=(y-x)/m$. Since waiting costs zero, enlarging any time interval only decreases the cost for the same spatial endpoints. By continuity a minimizing path visits the successive positions in order at some successive times. Thus
+\begin{equation}\label{super}
+ G_{0,T}(x,y)\ge\sum_{i=1}^m G_{0,T}(x_{i-1},x_i).
+\end{equation}
+For~$d\le t^{2/3}$ this gives
+\begin{equation}\label{meanmove}
+ \E G_{0,t}(0,d)\le C d\,t^{-1/3}
+\end{equation}
+by applying~\eqref{super} with~$\lfloor t^{2/3}/d\rfloor$ parts of width~$d$ and using~\eqref{mean} at their total displacement. We emphasize that this uses only stationarity, not spatial independence.
+
+Set~$r=d^{5/4}$, so~$mr\to0$. Define
+\begin{equation}\label{duration}
+ U_m=\min_{\substack{0=t_0'<t_1'<\cdots<t_m'=T\\ t_i'-t_{i-1}'\ge r}}
+       \sum_{i=1}^m G_{t_{i-1}',t_i'}(x_{i-1},x_i).
+\end{equation}
+For large~$m$ the time simplex is nonempty and compact. Its value lies above~$G_{0,T}(x,y)$. It is also stochastically bounded above by~$G_{0,T-mr}(x,y)$. To see this, by Lemma~\ref{spatial} independently stationary time translations of the spatial intervals preserve the joint law, including the deterministic shift by~$-(i-1)r$ on part~$i$. In this shifted version of~\eqref{duration} take the crossing times~$s_i$ from a minimizing path on~$[0,T-mr]$, with~$s_0=0$, $s_m=T-mr$, and test at~$t_i'=s_i+i r$. The shifted time interval in part~$i$ is~$[s_{i-1},s_i+r]$, which permits the old crossing followed by waiting. This proves the stochastic bound. By continuity~$U_m$ converges in law to~$G_{0,T}(x,y)$.
+
+We bound the variance by resampling each independent spatial interval in~\eqref{duration}. The positive increase is bounded by the supremum of the new cost in that part over time intervals of length at least~$r$ in~$[0,T]$, by nonnegativity. Each contains a member of a fixed grid of at most~$C_T/r$ intervals of length~$r/3$, so the supremum is bounded by the maximum over that grid. For the cost on one grid interval, divide it further into~$k=\lceil C_T'\log(2/d)\rceil$ equal intervals. By waiting we can use the minimum of these~$k$ costs, which are independent in time. For large~$m$, $d\le(r/(3k))^{2/3}$, and~\eqref{meanmove} and Markov's inequality give
+\begin{equation*}
+ \PP\big(G_{s,s+r/3}(0,d)>u C d (k/r)^{1/3}\big)\le (2u)^{-k},\qquad u\ge1 .
+\end{equation*}
+A union bound on the grid, with~$C_T'$ sufficiently large, and integration give a second moment at most~$C_T d^2(k/r)^{2/3}$ for the supremum. The Efron--Stein inequality therefore yields
+\begin{equation*}
+ \Var U_m\le C_T m d^2(k/r)^{2/3}
+ \le C_{T,x,y} d^{1/6}\log^{2/3}(2/d)\longrightarrow0 .
+\end{equation*}
+Consequently~$G_{0,T}(x,y)$ is deterministic. The same proof in decreasing order applies for~$x>y$.
+
+By stationarity and continuity all fields are deterministic simultaneously. For a fixed spatial velocity~$v$ the deterministic cost at time~$T$ and displacement~$Tv$ is in fact~$aT v^2$. The lower bound is~\eqref{mean}. For the reverse inequality one can bisect a minimizing path of duration~$2T$ and displacement~$2Tv$ exactly as in the proof of Lemma~\ref{idle}, now subtracting the linear motion~$v t$ from its spatial position. The middle piece of duration~$T$ has displacement~$Tv$, and so does the concatenation of the two remaining pieces after translation. By deterministic stationarity and composition their combined cost is at least twice the cost at~$(T,Tv)$. Iterate and use the upper bound~\eqref{mean} at large durations. This proves equality with~$K$ everywhere, which also gives~$D=K$ by~\eqref{changed}. This contradicts Proposition~\ref{array}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+If the lower bound failed there would be a sequence with~$(y-nt_0)n^{-2/3}\to b$ finite and~$n^{-2/3}\Var T(0,(n,y))\to0$. By Proposition~\ref{array}, after extracting, the normalized cost with the plane subtracted converges to~$D_{0,1}(0,b)$. This variable must be deterministic, by tightness and convergence of the variances to zero. Then~$G_{0,1}(0,0)=D_{0,1}(0,b)-ab^2$ is deterministic as well, contradicting Proposition~\ref{det}. This completes the proof.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{up} \emph{Competition and the fluctuation scale on the square lattice}, companion research draft.
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Curvature and variance in lattice first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/CurvatureVariance.pdf}{version at \texttt{95ee324}}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,283 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Lower bounds for ordered paths}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Lower bounds for ordered paths}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\osc}{\operatorname{osc}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\EB}{\E_{\lambda}}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Real}{\mathbb R}
+\newcommand{\brac}[1]{\left\langle #1\right\rangle}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\elln}{\ell}
+\title{A lower fluctuation bound for ordered paths\\in independent Gaussian potentials}
+\author{\normalsize Research note \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This note concerns a directed model in one space dimension. We use the upper bound and the spatial covariance identity of the companion note~\cite{kick}. We prove a lower bound with the same power of~$n$ and a logarithmic loss. The proof uses a comparison of low-cost paths with disjoint witnesses and a way to transfer a fluctuation lower bound to all later times using a tilted parabola.
+
+\section{Statement}
+
+At integer times use independent stationary Gaussian potentials~$V_i=f_0*\omega_i$ on the real line, with~$\omega_i$ independent white noises, precisely as in the example of~\cite[Section~1]{kick}. Thus~$f_0(x)=\int_{\R^2} f(x,z)\diff z$ with~$f$ smooth, radial, supported on the closed ball of radius~$1/2$ in~$\R^3$, positive inside and with strictly negative radial derivative on~$(0,1/2)$. In particular~$f_0$ is nonnegative. Put
+\begin{equation*}
+ T_{a,b}(x,y)=\min_{z_a=x,z_b=y}\sum_{i=a}^{b-1}
+ \left(\tfrac12(z_{i+1}-z_i)^2+V_i(z_i)-\mu\right)\,,
+\end{equation*}
+where~$\mu$ is the limiting mean cost per step before centering. Write~$T_n=T_{0,n}(0,0)$ and~$F_n(x)=\min_y T_{0,n}(x,y)$. We use~$\sd$ for standard deviation and~$\elln(n)=\log(2+n)$.
+
+\begin{thm}\label{main}
+For every~$\eps>0$, there are constants~$c_\eps,C>0$ such that for every integer~$n\ge1$ and~$Y_n=T_n$ or~$F_n(0)$,
+\begin{equation}\label{twosided}
+ c_\eps n^{1/3}\elln(n)^{-1/3-\eps}
+ \le \sd Y_n\le C n^{1/3}\,.
+\end{equation}
+In particular the limit of~$\log\sd Y_n/\log n$ is~$1/3$.
+\end{thm}
+
+The upper bound follows from~\cite[Theorem~A and Section~6]{kick}. We give the lower argument. Positivity at each fixed length follows, for instance, from the independent summand~$V_0(0)$. We only have to consider large lengths.
+
+\section{Scales at which the cost is large relative to shorter lengths}\label{scale}
+
+Set~$\ps{X}=\inf\{a>0:\E\exp(|X|/a)\le2\}$ and
+\begin{equation*}
+ q(n)=\ps{T_n}\,,\qquad S_{a,b}(x,y)=T_{a,b}(x,y)-\frac{(y-x)^2}{2(b-a)}\,.
+\end{equation*}
+The field~$S_{a,b}$ is stationary in both arguments separately by translating the potentials in each layer by linearly interpolated displacements. In particular any single value has the law of~$T_{b-a}$. The cells below are spatial intervals.
+
+\begin{lemma}\label{est}
+Fix~$0<\rho\le1/3$. Assume that
+\begin{equation}\label{regular}
+ Q_s=D s^\rho\,,\quad W_s=\sqrt{sQ_s}\,,\qquad
+ q(s)\le Q_s\quad(1\le s<N)\,,\qquad
+ q(1)\le D\,,\quad Q_N\le C_* N^{1/3}\,.
+\end{equation}
+Then for all~$s\le N$ and intervals~$I,J$ of length at most~$W_s$,
+\begin{equation}\label{cells}
+ \ps{\sup_{I\times J}|S_{0,s}|}\le C Q_s\,.
+\end{equation}
+At~$s=N$ we also have~$\E\exp(B\sup_{I\times J}|S_{0,N}|/Q_N)\le C_B$ for each fixed~$B>0$. At length~$N$ the maximum deviation of an optimizing path from zero to a free endpoint, or to zero, exceeds~$H W_N$ with probability at most~$C e^{-cH^2}$ for~$H\ge1$. The same holds for a path between endpoints in zero-centered cells of length at most~$2W_N$, simultaneously over both endpoints. Moreover~$\ps{F_N(0)}\le C Q_N$.
+\end{lemma}
+
+\begin{proof}
+These are the estimates of~\cite[Lemmas~6.1 and 6.2]{kick} with a different scale exponent. We detail the uniformity needed here. In the dyadic connections of duration~$s$ across transverse distance~$A W_s$, the deterministic cost at level~$j$ is bounded by~$C A^2 Q_s2^{-j}$. The maximum positive error has norm~$C(1+j)2^{-j\rho}Q_s$, by~\eqref{regular} and the law of~$S$. The terminal unit step with variable potential costs at most an additional~$C\sqrt{\log(2+A W_s)}$ in norm by Gaussian bounds on unit cells. This is at most~$C_A Q_s$ since~$D\ge q(1)>0$. Extension and shortening by connections of a quarter of the duration now give~\eqref{cells} up to~$N/2$. As in the cited proof, divide longer intervals of duration between~$N/2$ and~$2N$ into~$m$ almost equal pieces. For~$m$ fixed and large the negative exponential moment of the cost, divided by~$C Q_{\lfloor s/m\rfloor}$, is at most~$C_1^m$, by independence and summing the exponential of the negative quadratic penalty over cell steps. The positive moment has the same bound on a fixed row. The factor~$m^{-\rho}$ in the scale permits any fixed exponential parameter. Taking sufficiently short fixed fractions for the two end connections gives the assertion at~$N$, exactly as in the proof of~\cite[Lemma~6.1]{kick}.
+
+The endpoint bound follows from~\eqref{cells} and the quadratic penalty, summing over all possible terminal cells. For the interior bound recursively test midpoints as in~\cite[Lemma~6.2]{kick}. The number of tests at generation~$j$ is now at most~$C 2^j(1+C_0 H 2^{j(1+\rho)/2})^2$ and the error probabilities for the normalized threshold~$H(j+1)$ are at most~$C e^{-cH^2(j+1)^2}$. The sum of the allowed displacements is bounded by~$C H W_N\sum_j(j+1)2^{-j(1+\rho)/2}$. This argument includes all the indicated endpoint pairs.
+\end{proof}
+
+
+\begin{lemma}\label{mod}
+Under~\eqref{regular}, in units of~$Q_N$ for cost and~$W_N$ for space, the fields~$F_N(x)$ and~$S_{0,N}(0,x)$ are equicontinuous in probability on fixed compact intervals as~$N\to\infty$.
+\end{lemma}
+
+\begin{proof}
+For~$F_N$ we need confinement for all starts in the given window. This follows by the confinement of the two extreme paths and ordering, or by the terminal cell estimate simultaneously for the starting cell followed by the uniform midpoint estimates. The latter method also handles~$S_{0,N}(0,x)$, with any fixed enlargement of the window. Fix~$H$ so that the paths stay in~$[-H W_N,H W_N]$ with probability as close to one as prescribed.
+
+Move an endpoint by at most~$h W_N$ and change its adjacent piece of length~$t=\lfloor\delta N\rfloor$ with~$\delta$ small and fixed. On confinement, the kinetic difference is at most~$C_H h Q_N/\delta$ for~$h<1$. The random error in the comparison is bounded by twice a maximum of~$|S|$ over polynomially many pairs of cells in~$H,1/\delta$, with norm at most~$C_H\delta^\rho\log(2/\delta)Q_N$ by~\eqref{cells}. Compare in both directions. The change in the kinetic subtraction of~$S_{0,N}$ itself is bounded by~$C_H h Q_N$. Choose first~$\delta$, then~$h$ small.
+\end{proof}
+
+From now on fix~$0<\rho<1/6$ and call~$N$ a record if
+\begin{equation*}
+ \frac{q(N)}{N^\rho}\ge\max_{s\le N}\frac{q(s)}{s^\rho}\,.
+\end{equation*}
+For such lengths take~$D=q(N)/N^\rho$ in~\eqref{regular} and write~$Q=q(N)$ and~$W=\sqrt{NQ}$. The upper bound in~\cite{kick} gives the required~$C_*$. The constants in what follows may depend on~$\rho$.
+
+\begin{lemma}\label{nd}
+For all sufficiently large record lengths,
+\begin{equation}\label{nondeg}
+ \min\{\sd T_N,\sd F_N(0)\}\ge c Q\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose first~$\sd T_N=o(Q)$ on a sequence of records. By the one-point law of~$S_{0,N}$ the same concentration holds on a fixed finite mesh of terminal points. By Lemma~\ref{mod}, the error from the common mean is uniformly~$o_{\PP}(Q)$ in any fixed window in rescaled units. The endpoint bound in Lemma~\ref{est} and minimization with the quadratic term imply~$\sd F_N(0)=o(Q)$, using the fourth moments from that lemma.
+
+Now if~$\sd F_N(0)=o(Q)$, with~$b_N=\E F_N(0)$, Lemma~\ref{mod} and stationarity imply
+\begin{equation}\label{small}
+ \sup_{|x|\le W}|F_N(x)-b_N|=o_{\PP}(Q)\,.
+\end{equation}
+By shear the minimum of~$T_{0,N}(0,y)-v y+N v^2/2$ over~$y$ has the law of~$F_N(0)$. For~$v=\pm h W/N$, one of the two minima is at most~$F_N(0)-h^2 Q/2$ if the original optimal endpoint has absolute value at least~$h W$. Consequently the endpoint is~$o_{\PP}(W)$, so~$T_N=b_N+o_{\PP}(Q)$ by Lemma~\ref{mod}. Uniform integrability and~$\E T_N\ge0$ give~$b_N\ge-o(Q)$.
+
+For the other direction, the argument for the mean in~\cite[Section~6]{kick} applies directly. Indeed if~$b_N\ge4\eta Q$ for fixed~$\eta>0$, write~$Y(j,k)$ for the minimum between width~$W$ cells centered at~$jW,kW$. For every fixed~$d$, $Y(0,d)\ge3\eta Q$ with probability tending to one by~\eqref{small}. Lemma~\ref{est} gives~$\E\exp(p(2\eta-Y(0,d)/Q))\le C_{p,\eta}\exp(-c p d^2)$ for every fixed~$p\ge1$. On~$Y(0,d)\ge3\eta Q$ this exponential is at most the one with~$p=1$ times~$e^{-(p-1)\eta}$. On the complement use the bound with~$2p$ and Cauchy--Schwarz. Thus for fixed sufficiently large~$p$, then large~$N$, the sum of these expectations over~$d$ is less than one. Independent composition over~$m$ such slabs, summing over the cell sequences from zero, gives~$\E T_{mN}\ge 2m\eta Q$ by Jensen's inequality, contrary to the definition of~$\mu$. Hence~$b_N=o(Q)$.
+
+This would give~$\E\exp(|T_N|/Q)\to1$ by the improved exponential moments, contradicting~$Q=q(N)$, where this expectation is two. This proves~\eqref{nondeg}.
+\end{proof}
+
+\paragraph{There are arbitrarily large records.}
+In fact~$q(n)\ge c n^{1/6}$ at all lengths. Use Lemma~\ref{est} with the upper scale~$C s^{1/3}$ to obtain confinement for the point optimizer in~$[-H n^{2/3},H n^{2/3}]$ with probability at least~$1/2$ for a fixed~$H$. Let~$Z$ be the sum of the white noises on this interval enlarged by one at both ends, over all~$n$ layers. Then~$\Var Z\le C n^{5/3}$. Shifting each white noise by constant density on this enlarged interval adds to each potential a bounded nonnegative function, equal to~$\int f_0>0$ on the original interval. One-dimensional Gaussian integration by parts in the direction of~$Z$ gives~$\operatorname{Cov}(Z,T_n)\ge c n$. Indeed the derivative under this shift is the sum of the added functions on the unique minimizer, by compactness, with absolute value bounded by~$C n$. Thus~$\sd T_n\ge c n^{1/6}$ by Cauchy--Schwarz.
+
+
+\section{Turning correlation into a close encounter}\label{bk}
+
+Let~$P_i,Q_i$ be the free minimizing positions from~$0$ and~$r>0$ at length~$N$, with~$d_i=Q_i-P_i$. The two trajectories stay strictly ordered. For the covariance~$R$ of a single kick put~$k=-R'$ on~$[0,\infty)$. We will use the identity
+\begin{equation}\label{spatial}
+ \tfrac12\E[(F_N(v)-F_N(0))^2]
+ =\int_0^v K_N(r)\,\diff r\,,\qquad
+ K_N(r)=\sum_{i=0}^{N-1}\E k(d_i)\,.
+\end{equation}
+This follows by integrating~\cite[Lemma~2.1]{kick} and comparing the second order terms at zero exponential parameter. The fixed-length growth bounds there justify the comparison. Recall that~$k\ge0$, with~$k(d)\ge c d$ on~$[0,1/2]$.
+
+\begin{lemma}\label{count}
+Uniformly in~$r>0$,
+\begin{equation}\label{band}
+ \sum_{i=1}^{N-1}\E\left[
+ \frac{\one_{\{1/2\le d_i\le 2\}}}{1+|V_i''(P_i)|}
+ \right]\le C\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We detail how to use the intermediate estimates in~\cite[Sections~3--4]{kick} beyond the support of~$k$. Use zero exponential parameter. In the proof of Lemma~4.1 there, before the final restriction to the event~$B_i$, the estimate from the density of the variation measure and the telescoping bound gives
+\begin{equation}\label{fromkick}
+ \sum_{i=1}^{N-1}
+ \E\left[\frac{\big(k'(0)-k'(d_i)\big)
+      (-\partial_1 H_\epsilon(d_i,d_{i-1}))}{2+V_i''(P_i)}\right]\le C\,.
+\end{equation}
+Here~$H_\epsilon(d,w)=\int_0^1 h(\epsilon+(1-t)d+tw)\diff t$ with~$h$ nonincreasing, $h'(x)=-1/x$ up to four and~$h=0$ from eight on. The denominators in~\eqref{fromkick} are positive. On~$1/2\le d_i\le2$, $d_{i-1}\le8$, both factors in the numerator have fixed positive lower bounds, taking~$\epsilon=1/20$ and integrating over~$0\le t\le1/8$ for the second factor. For~$d_{i-1}>8$, $d_i\le2$ use the sum of the concavity losses in~\cite[Section~3]{kick}. At each such index the loss is at least~$\int_{2+\epsilon}^4 h(x)\diff x>0$. This proves~\eqref{band}.
+\end{proof}
+
+Define~$p_N(t)=\PP(F_N(0)\le t)$. We need the following version of the disjoint occurrence estimate.
+
+\begin{lemma}\label{bklemma}
+There are~$u_N=O(\elln(N)^2)$ such that uniformly for~$t\in\R$ and~$2<r\le N$,
+\begin{equation}\label{bkeq}
+ \PP\big(F_N(0),F_N(r)\le t,\ d_i\ge1/2\ (1\le i<N)\big)
+ \le p_N(t+u_N)^2+o(1)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+With probability tending to one uniformly in the stated starts, both paths lie in~$[-N^2,N^2]$ by confinement on the upper scale. There the absolute values of all the potentials and their second derivatives are at most~$C\sqrt{\elln(N)}$ with probability tending to one, by the unit-cell Gaussian bounds. On these events~\eqref{band} and Markov's inequality show that with another~$o(1)$ error there are at most~$m=\lceil\elln(N)\rceil$ indices with~$1/2\le d_i\le 2$.
+
+In the event on the left of~\eqref{bkeq}, omit the potentials at those indices on both lists. The two costs increase by at most~$C m\sqrt{\elln(N)}$, and the white noise intervals needed to evaluate them at all remaining times are disjoint between the two paths. The term~$-\mu$ need never be omitted.
+
+Here is a precise product-space justification. For a single start use the event that there exists a list in the compact region with at most~$m$ potentials omitted and cost at most~$t+C m\sqrt{\elln(N)}+1$. The list and the omissions can be chosen separately for the two events. First approximate every white noise by its projection onto functions constant on cells of a common fine dyadic grid in the enlarged region. The convolved fields converge uniformly in probability on the compact region for fixed~$N$. Indeed the variance of the error at each point is the squared projection error of a translate of~$f_0$, and the same holds for the first derivative with~$f_0'$. Both converge uniformly by compactness, and bounding the supremum by the value at one point plus the integral of the absolute derivative proves the claim. The interval indicators used for white noise projection have nonnegative convolution coefficients. Replace the finitely many independent standard normal variables, with sign chosen to make small potentials favorable, by inverse distribution functions at the midpoints of dyadic uniform cells, using independent fair bits. Taking enough bits gives the same uniform approximation in probability.
+
+The resulting existence events are increasing events of the bits. The two fixed lists with omitted indices above witness disjoint occurrence for fine enough grids whenever the uniform errors in their costs are below one. In fact their retained sites at a common time are more than two apart, while~$f_0$ is supported on~$[-1/2,1/2]$. Thus the sets of bits needed to evaluate the lists are disjoint. The elementary binary van den Berg--Kesten inequality bounds the probability by the product of the two single-event probabilities. For clarity, if~$A_j,B_j$ are the sections at the last bit~$j$, the zero section of disjoint occurrence is~$A_0\square B_0$. The one section is contained in the union of~$A_1\square B_0$ and~$A_0\square B_1$, whose intersection contains~$A_0\square B_0$. Induction bounds the probability by~$(\PP(A_1)\PP(B_0)+\PP(A_0)\PP(B_1))/2\le\PP(A)\PP(B)$.
+
+On the high probability event bounding the potentials, each approximated single event implies~$F_N(x)\le t+2 C m\sqrt{\elln(N)}+2$ at its start~$x$, when the uniform error in costs is below one. Restore the omitted potentials to see this. Taking the approximation error probabilities to zero for each~$N$ proves~\eqref{bkeq}.
+\end{proof}
+
+\begin{prop}\label{recbound}
+For all sufficiently large record lengths,
+\begin{equation}\label{lowerrec}
+ Q\ge c N^{1/3}\elln(N)^{-1/3}\,.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+If the claim fails, pass to a sequence of records with~$Q/(N^{1/3}\elln(N)^{-1/3})\to0$. Take a subsequential distributional limit of~$F_N(0)/Q$. It is nonconstant by Lemmas~\ref{est} and~\ref{nd} and uniform integrability of squares. Choose a continuity point~$u$ of its distribution function with probability~$p$ to the left strictly between zero and one. For some sufficiently small fixed~$\delta_1>0$, by Lemma~\ref{mod}, uniformly for~$\delta_1 W\le r\le2\delta_1 W$ and sufficiently large~$N$ on the sequence,
+\begin{equation*}
+ \PP(F_N(0),F_N(r)\le u Q)\ge p^2+c
+\end{equation*}
+for some~$c>0$. For instance first choose a continuity point just below~$u$ with probability greater than~$(p+p^2)/2$, then require the difference of the two costs to be less than the change in threshold. Since~$u_N=o(Q)$, Lemma~\ref{bklemma} gives
+\begin{equation*}
+ \PP\big(\min_{1\le i<N} d_i<1/2\big)\ge c/2\,.
+\end{equation*}
+On the high probability event in that proof let~$j$ be the first such index when it exists. The Euler equation, with~$d_N=d_{N-1}$, implies
+\begin{equation}\label{jump}
+ 1/2\le d_{j-1}=2d_j-d_{j+1}+V'_j(Q_j)-V'_j(P_j)
+ \le (2+C\sqrt{\elln(N)})d_j\,.
+\end{equation}
+Hence~$K_N(r)\ge c'/\sqrt{\elln(N)}$ throughout the interval. Integrating~\eqref{spatial} and using Lemma~\ref{est} gives~$C Q^2\ge c W/\sqrt{\elln(N)}$. As~$W=\sqrt{NQ}$ this contradicts the choice of sequence.
+\end{proof}
+
+
+\section{Transferring a lower bound to every later length}\label{later}
+
+The following observation applies to an arbitrary stationary random profile under a quadratic penalty. No independence or small-scale regularity within that profile is required.
+
+\begin{lemma}\label{tilt}
+Let~$B$ be a continuous stationary process with~$B(x)=o(x^2)$ as~$|x|\to\infty$ almost surely. Set~$H(x)=B(x)+x^2/(2l)$ with~$0<l<\infty$, and let~$x_0$ be its leftmost minimizer, with~$\E|x_0|<\infty$. For any~$v>0$ and~$A>0$, with probability at least~$1-2/A$ one has simultaneously
+\begin{equation}\label{tiltbound}
+ H(x)\ge H(x_0)+ v\big(|x-x_0|-A lv\big)\qquad(x\in\R)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The leftmost minimizers of~$H(x)-v x$ and~$H(x)+v x$ are~$x_+,x_-$ with~$x_-\le x_0\le x_+$. By stationarity and completing the square~$x_\pm$ have the laws of~$x_0\pm lv$. Thus~$\E(x_+-x_-)=2lv$. On~$x_+-x_-\le A lv$ use~$H(x)\ge H(x_+)+v(x-x_+)$ for~$x\ge x_0$, and the other tilt below~$x_0$.
+\end{proof}
+
+\begin{prop}\label{propag}
+For every sufficiently large record length~$N$ and every~$n>N$, one has
+\begin{equation}\label{transfer}
+ \min\{\sd T_n,\sd F_n(0)\}\ge c\, q(N)\,.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+If there were a violating sequence, pass to a subsequence of records on which~$T_N/Q$ has a limit in distribution. By~\eqref{nondeg} and the moment estimates it is nonconstant. Consequently there exist fixed~$u<v$ and~$p>0$ such that
+\begin{equation}\label{twoquantiles}
+ \PP(T_N\le u Q)\ge p\,,\qquad \PP(T_N>v Q)\ge p\,.
+\end{equation}
+Take~$b=(u+v)/2$. For the point case use the stationary process~$B(x)=S_{N,n}(x,0)$ and~$1/l=1/N+1/(n-N)$. For the free case take~$B(x)=\min_y T_{N,n}(x,y)$ and~$l=N$. Both processes are independent of~$S(x):=S_{0,N}(0,x)$. Exact composition in either case gives
+\begin{equation*}
+ Y_n=\min_x\big(S(x)+H(x)\big)\,,\qquad H(x)=B(x)+x^2/(2l)\,.
+\end{equation*}
+The hypotheses of Lemma~\ref{tilt} hold. For each fixed time length the absolute supremum of~$B$ on a unit interval has an exponential moment, by the compact-start growth bounds of~\cite[Section~2]{kick} and stationarity. Summing the resulting tails over the unit intervals gives subquadratic growth and integrability of the minimizer.
+
+Condition on~$B$ in the event of Lemma~\ref{tilt} with~$A=8$ and tilt~$Q/W$. This event has probability at least~$3/4$. Since~$l Q/W\le W$, we have
+\begin{equation*}
+ H(x)\ge M+Q\max(0,|x-x_0|/W-8)\,,\qquad M=H(x_0)\,.
+\end{equation*}
+Testing at~$x_0$ gives conditional probability at least~$p$ that~$Y_n\le M+u Q$.
+
+For a high value it suffices to have~$S(x)\ge b Q$ throughout~$|x-x_0|\le D_1 W$ and~$S(x)+H(x)\ge M+b Q$ outside that interval. The outside requirement has conditional probability at least~$1/2$ for a fixed sufficiently large~$D_1$, by summing~\eqref{cells} on successive width~$W$ intervals, using the linear lower bound just obtained. Each interval of width~$h W$ in the inside region satisfies the inside requirement there with probability at least~$p/2$ for small fixed~$h$, by~\eqref{twoquantiles}, stationarity of~$S$ and Lemma~\ref{mod}. Cover the inside region by a bounded number of such intervals.
+
+These events for~$S$ are positively associated. Indeed each value of~$S$ is nondecreasing in the underlying white noise under nonnegative perturbations because~$f_0\ge0$. For a direct justification first take a finite set of endpoints and restrict the minimizing coordinates to a large box. The finite approximations of Lemma~\ref{bklemma}, with positive sign for the white noises, give nondecreasing functions of independent bits, for which nonnegative covariance follows by conditioning on the last bit and induction. Pass to the limit for bounded continuous nondecreasing tests, then let the box grow. Approximate closed upper thresholds from below in the threshold variable and impose countably many tests by continuity of~$S$. This proves the claimed product lower bound for the intersection, including the outside requirement. Thus~$\PP(Y_n\ge M+b Q\mid B)$ is bounded below by a fixed positive number on the indicated event of~$B$.
+
+The conditional variance is at least~$c Q^2$ there by taking two independent samples conditionally on~$B$. This gives the contradiction and proves~\eqref{transfer}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let~$m$ be the last record at or below~$n$ and~$N$ the next one. These exist at large~$n$ and tend to infinity. With~$D=q(m)m^{-\rho}$ we have~$q(s)\le D s^\rho$ for~$s<N$. Also~$D N^\rho\le C N^{1/3}$ by the upper bound at~$m$. Lemma~\ref{est} and Proposition~\ref{recbound} give
+\begin{equation*}
+ c N^{1/3}\elln(N)^{-1/3}\le q(N)
+ \le C q(m)(N/m)^\rho
+ \le C' m^{1/3}(N/m)^\rho\,.
+\end{equation*}
+It follows that~$m/N\ge c\elln(N)^{-1/(1-3\rho)}$, and hence
+\begin{equation*}
+ q(m)\ge c m^\rho N^{1/3-\rho}\elln(N)^{-1/3}
+ \ge c' n^{1/3}\elln(n)^{-1/(3(1-3\rho))}\,.
+\end{equation*}
+Use Lemma~\ref{nd} at~$n=m$ and Proposition~\ref{propag} otherwise. Choosing~$\rho>0$ small in terms of~$\eps$ proves~\eqref{twosided}.
+\end{proof}
+
+The logarithm in the record bound enters at~\eqref{jump}, which uses a maximum of Gaussian second derivatives over the whole region. A uniform positive lower bound on the chance that the first entry below~$1/2$ occurs with bounded local second derivative, for the pairs with the positive encounter probability in Proposition~\ref{recbound}, would give~$Q\ge c N^{1/3}$ there. The same proof of transfer would then give constant-factor lower bounds at all lengths.
+
+\begin{thebibliography}{9}
+\bibitem{kick} \emph{A spatial increment estimate for ordered paths in a Gaussian potential}, companion research note.
+\end{thebibliography}
+\end{document}

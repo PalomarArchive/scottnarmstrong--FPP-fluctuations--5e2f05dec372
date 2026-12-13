@@ -1,0 +1,318 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Flat passage times and the exponent one third}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Flat passage times and the exponent one third}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\osc}{\operatorname{osc}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\numberwithin{equation}{section}
+\title{Flat passage times and the exponent one third\\in planar first-passage percolation}
+\author{\normalsize Research note \quad\textbullet\quad Proposed proofs for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent Let~$T$ be a random metric on the plane and write points as~$(t,x)$. Consider the cost from a point to a line,
+\begin{equation*}
+ F_s(x)=\inf_{y\in\R}T\big((0,x),(s,y)\big)\,.
+\end{equation*}
+We give a sufficient condition for fluctuations of order at most~$s^{1/3}$ under the hypotheses of Armstrong and Bou-Rabee~\cite{AB}. The condition concerns spatial increments of~$F_s$. We establish it for a different isotropic FPP model in which a Poisson process supplies short discounted links. The proof uses a cancellation at the first link two minimizing paths have in common. Its extension to random scalar densities is open in this note.
+
+\section{Two statements}
+
+In the scalar model of~\cite[Assumption A]{AB}, travel along a rectifiable curve costs the integral of a density against arclength. The density is a jointly Borel function of the point and of Gaussian white noise or a homogeneous Poisson process in the plane. It is bounded between deterministic positive constants, depends only on the noise within unit distance, and is equivariant under translations and rotations. Passage time is the infimum of travel costs. In both models write~$T_s=T(0,se_1)$ and~$\mu=\lim_{s\to\infty}\E T_s/s$.
+
+\begin{thm}\label{crit}
+In the scalar model, suppose that for a constant~$C$,
+\begin{equation}\label{increments}
+ \E\big(F_s(r)-F_s(0)\big)^2\le C(1+r)\qquad (s\ge 1,\ 0\le r\le s)\,.
+\end{equation}
+Then for some~$C'<\infty$ and all~$s\ge1$,
+\begin{equation}\label{target}
+ \E\exp\left(\frac{|T_s-\mu s|}{C's^{1/3}}\right)\le 2\,.
+\end{equation}
+The same implication holds in the model defined below.
+\end{thm}
+
+For a trial fluctuation scale~$Q$, the relevant width is~$W=\sqrt{sQ}$. Two parallel passage times separated by a large multiple of~$W$ can be approximated by independent variables. Thus~\eqref{increments} gives small fluctuations of the line costs compared with~$Q$ when~$W\ll Q^2$, precisely the case~$Q\gg s^{1/3}$. Tilting the line by a small angle then confines its optimal endpoint to a much narrower interval. This gives access to point costs. We give the details, including the estimate of the mean, in Sections~\ref{trial}--\ref{bias}.
+
+\paragraph{Poisson links.}
+Take a homogeneous Poisson process of finite intensity on~$\R^2$. Each center~$z$ carries an independent mark~$(p,q,c)$ with a common law invariant under simultaneous rotations of~$p,q$. For a fixed~$\eta>0$ assume
+\begin{equation*}
+ |p|,|q|\le 1\,,\qquad 0<\eta |p-q|\le c\le |p-q|\,.
+\end{equation*}
+Ordinary travel between any two points costs their Euclidean distance. One may also travel between~$z+p$ and~$z+q$ in either direction at cost~$c$. The traveler must take the entire link to receive the discount. The metric is the minimum over finite itineraries of the sum of ordinary costs and link costs.
+
+\begin{thm}\label{links}
+For Poisson links, for all~$s>0$, $x,y,\lambda\in\R$,
+\begin{equation}\label{mgf}
+ \E\exp\big(\lambda(F_s(x)-F_s(y))\big)\le \exp\big(4\lambda^2|x-y|\big)\,.
+\end{equation}
+In particular~\eqref{target} holds and~$\Var T_s\le C s^{2/3}$ for~$s\ge1$.
+\end{thm}
+
+At a fixed positive discount, a link can have travel time strictly below the cost of every continuous path between its endpoints measured by the local length element of the metric. In a bounded region there are only finitely many relevant links and their costs are positive. At sufficiently small distances the metric there agrees with the Euclidean metric. Thus the model with genuine discounts differs from a length metric. In particular Theorem~\ref{links} does not verify~\eqref{increments} for Assumption~A.
+
+\section{The first shared link}\label{stokes}
+
+The argument is motivated by the antisymmetric integration by parts for Brownian polymer models in~\cite{RSZZ}. Here the two variables of integration are a transverse position and an extra toll on a single link. The toll is used only in the proof. There is no density or regularity assumption on the marks.
+
+For points and target lines in a fixed bounded range of distances from the origin, with starting points in a fixed compact set, the straight route gives a uniform cost bound. Every itinerary of at most that cost has total Euclidean length, including the lengths of its links, bounded by the cost divided by~$\eta$. We take~$\eta\le1$. Hence a deterministic rectangle contains all relevant centers strictly in its interior, even if any of the discounts are reduced. A minimizing itinerary can be taken simple, since any portion between repeated visits to a point can be deleted. In particular each link occurs at most once. There are finitely many ordered lists of oriented links to consider, with straight connections and a shortest ordinary segment from the last endpoint to the line. An empty list is allowed.
+
+Fix two starts~$x,y$ and abbreviate~$F=F_s(x)$, $G=F_s(y)$. Condition on the number of centers in the rectangle, label them uniformly and fix the marks. Their positions are independent and uniform. For one of these centers write~$v$ for its transverse coordinate, and add~$u\in[0,b]$ to its cost, where~$b=|p-q|-c$. Write~$F^u,G^u$ for the resulting minima, suppressing the label. Each candidate using this link has the form
+\begin{equation*}
+ a(v)+u\,,\qquad \operatorname{Lip}(a)\le 2\,,
+\end{equation*}
+since only the ordinary costs entering and leaving the link can vary. Every candidate avoiding the link is constant in both variables. At~$u=b$ the link is redundant.
+
+\begin{lemma}\label{ibp}
+Let~$f,g$ be smooth real functions. Conditional on the other positions, the marks and the longitudinal coordinate of this center, one has
+\begin{equation}\label{det}
+ -\E_v\big[\partial_v f(F)\,g(G)\big]
+ =\E_v\int_0^b f'(F^u)g'(G^u)
+ \big(F^u_v G^u_u-F^u_u G^u_v\big)\,\diff u\,,
+\end{equation}
+where subscripts denote partial derivatives and~$\E_v$ is uniform integration in~$v$.
+\end{lemma}
+
+\begin{proof}
+Put~$A=f(F^u)$, $B=g(G^u)$. The integrand is~$\partial_u(A_v B)-\partial_v(A_u B)$. At the top edge~$A_v=0$ and at both vertical edges~$A_u=0$, so integrated over the rectangle this gives the bottom boundary with the indicated sign. For Lipschitz functions the identity follows by extending them by projection onto the rectangle and mollifying. The interior gradients converge almost everywhere and are uniformly bounded. On each edge the traces converge uniformly and their tangential derivatives converge weakly against continuous functions, by integration by parts and the uniform Lipschitz bound. These facts give convergence of all the boundary integrals. When~$b=0$ both sides vanish.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{links}, assuming Theorem~\ref{crit}]
+Take~$f(z)=e^{\lambda z}$ and~$g(z)=e^{-\lambda z}$. In the interior of the rectangle of integration, almost everywhere a nonzero determinant requires both optima to use the chosen link. Indeed a minimum using no such link has both derivatives zero wherever differentiable. At a tie with a differentiable candidate the gradients agree whenever the minimum is differentiable. The exceptional sets are null by the finite list description and Lipschitz continuity.
+
+If the link is used for~$u>0$, then at zero toll every minimizer uses it. Conversely, as long as it is optimal to use it, every zero-toll minimizer using it remains optimal, with exactly~$u$ added to the cost. In particular at a nonzero determinant
+\begin{equation}\label{both}
+ F^u-G^u=F-G\,,\qquad F^u_u=G^u_u=1\,.
+\end{equation}
+
+Choose two zero-toll minimizing lists which coincide from the first shared link onward, if there is any. To justify this choice, the remaining cost to the line from any visited point is the same on every minimizing route through it. It strictly decreases on a link, so a shared link has the same orientation on both paths. Shared links are visited in the same order, and the two tails after the first one can be taken equal. The resulting paths minimize, and a repeated traversal would give a positive-cost loop.
+
+For any later shared link, both the preceding and the following ordinary segments agree on the two lists. At a nonzero determinant these very lists would minimize at toll~$u$, by~\eqref{both} and the preceding argument. Their derivatives in~$v$ agree, contradicting a nonzero determinant. This reasoning applies simultaneously for almost every configuration and almost every toll for each of the finitely many labels, by Fubini's theorem. For the first shared link the determinant has absolute value at most four. More precisely, the outgoing segments agree, so the two incoming segments give a bound of two. Since~$b\le2$, summing the absolute values of the integrals on the right of~\eqref{det} before expectation gives at most
+\begin{equation*}
+ 4\lambda^2 \exp\big(\lambda(F-G)\big)\,.
+\end{equation*}
+
+Translate all the centers a common distance in the transverse direction. This equals translating the start by the opposite amount, since the target line stays fixed. Consequently~$\partial_x f(F)=-\sum_i\partial_{v_i} f(F)$ almost everywhere in the starts and centers. The rectangle can be fixed for starts in any compact interval, with room for these small translations. The bounded costs and the Lipschitz dependence on the starts give absolute continuity and differentiation under expectation almost everywhere. Applying~\eqref{det} and removing the conditioning now gives, for fixed~$y$ and almost every~$x$,
+\begin{equation*}
+ \left|\partial_x \log \E\exp\big(\lambda(F_s(x)-F_s(y))\big)\right|\le 4\lambda^2\,.
+\end{equation*}
+Integration from~$y$ to~$x$ proves~\eqref{mgf}. Expanding at~$\lambda=0$ gives~\eqref{increments}, so Theorem~\ref{crit} applies. The second moment bound follows by expanding~\eqref{target}.
+\end{proof}
+
+\section{Estimates at a trial scale}\label{trial}
+
+We prove Theorem~\ref{crit} for both models. We use the induction on exponential moments, chaining over boxes and geometric confinement of~\cite[Sections~3--5]{AB}. We supply the estimates because the links can skip points on a cut, and because we need the trial exponent exactly~$1/3$. For concentration of sums along a prescribed sequence of boxes it is enough to use finitely many independent subfamilies. The estimates below involve only free costs.
+
+\paragraph{Metric facts.}
+Rescale all costs by~$1/\mu$. Positivity and finiteness of~$\mu$ follow from the deterministic comparison with distance and existence follows from subadditivity of~$\E T_s$. After rescaling, for some~$0<m\le1\le M<\infty$,
+\begin{equation}\label{metric}
+ m|v-w|\le T(v,w)\le M|v-w|\,,\qquad \E T_s\ge s\,.
+\end{equation}
+The same lower bound by~$m$ times Euclidean length holds along any path, drawing a straight segment for each link. A path within one of optimal therefore stays in a ball of radius~$C(1+|v-w|)$ about~$v$. Its length is at most that radius. For a line use its distance from the start in place of~$|v-w|$. Costs between points of such bounded separation are determined by the noise in the enlarged ball, including a fixed margin. For a path crossing specified parallel lines in order we may cut at first hits. A cut through a link costs at most a fixed constant extra if we replace the link by ordinary travel. Thus the original cost is at least the sum of the free costs of the successive pieces minus~$C$ per cut. In the scalar model one may take this subtraction to be zero. All comparisons use arbitrarily close approximations to the infimum.
+
+For scalar densities the measurability conventions are those of~\cite{AB}. In particular one may use completed local sigma fields. Infima on closed tubes can be formed with paths parametrized at bounded speed, using that length may be bounded in advance whenever a straight competitor is available. The integrals are Borel on the corresponding space of Lipschitz paths, using limits of difference quotients for the speed. Strict sublevel events are projections of Borel sets and hence universally measurable. The same observations apply to the prescribed excursions used below. Free costs and line costs are Lipschitz in the prescribed points, so suprema over compact endpoint sets use countable dense subsets. In the link model one can use the finite lists, testing also the condition that each ordinary segment and drawn link belongs to a prescribed convex tube.
+
+Use~$\ps{X}=\inf\{a>0:\E\exp(|X|/a)\le2\}$. In both models~$\ps{T_s-s}=o(s)$. For clarity, divide the noise into independent unit squares. Replacing the noise of one square can increase the cost by at most a constant if a chosen near-minimizer visits a fixed enlargement of that square, and by at most its approximation error otherwise. For the first assertion bypass the affected region between the first and last visits by ordinary travel or a straight segment. Include whole links touching the region in this bypass. A curve of length~$O(s)$ visits only~$O(s+1)$ enlarged squares, by covering it by balls along arclength. For a fixed environment take approximations with errors tending to zero and pass to a subsequence with a common visited set among the finitely many possible squares. The sum of squared positive cost increases over all replacements is bounded by~$C(s+1)$, regardless of measurability of this choice. Efron--Stein and exchangeability give~$\Var T_s\le C(s+1)$. Now~$T_s/s\to1$ in probability, and the deterministic bound gives the assertion about~$\ps{\cdot}$ by bounded convergence at each fixed multiple of~$s$.
+
+\paragraph{First large length.}
+If~\eqref{target} fails, take~$A\to\infty$ and a first~$N\ge1$ with
+\begin{equation}\label{first}
+ Q_s=A s^{1/3}\,,\qquad W_s=\sqrt{sQ_s}\,,\qquad
+ \ps{T_s-s}\le Q_s\quad(1\le s\le N)\,,\qquad
+ \ps{T_N-N}=Q_N\,.
+\end{equation}
+The first equality of the norm and~$Q_s$ exists by continuity in~$s$. Necessarily~$N\to\infty$ and~$Q_N/N\to0$. Work on this sequence, writing~$s\asymp N$ when~$s/N$ is bounded above and below by fixed positive numbers. Constants may depend on fixed ratio bounds. We indicate separately the estimates uniform as the ratio tends to zero.
+
+
+\begin{lemma}\label{cells}
+For~$s\asymp N$ let~$I,J$ be intervals of length at most~$W_s$ in the two lines at longitudinal coordinates~$0,s$, and suppose their centers differ transversely by at most~$R s$, for fixed~$R$. Write
+\begin{equation*}
+ Z(I,J)=\sup_{v\in I,\,w\in J}\big|T(v,w)-|v-w|\big|\,.
+\end{equation*}
+For each fixed~$k>0$,
+\begin{equation}\label{strong}
+ \E\exp\big(k Z(I,J)/Q_s\big)\le C_{R,k}\,.
+\end{equation}
+For~$s\le c_R N$ and~$s\asymp N$, the weaker bound~$\ps{Z(I,J)}\le C_R Q_s$ holds with constant independent of the lower ratio bound. The threshold on~$N$ may depend on that bound.
+\end{lemma}
+
+\begin{proof}
+\emph{Short connections.}
+Let~$B$ be an arbitrary rectangle centered at~$te$ for a unit vector~$e$, of diameter at most~$t/8$ and within transverse distance~$D W_t$ of~$\R e$. For~$16\le t\le N$,
+\begin{equation}\label{chain}
+ \ps{\sup_{z\in B}\big(T(0,z)-e\cdot z\big)_+}\le C_D Q_t\,.
+\end{equation}
+Divide both sides of the rectangle dyadically, allowing degenerate sides. For a subrectangle of generation~$j$ move its center back by~$2^{-j}te$. The initial point is zero. Each step to a moved child center is~$2^{-j-1}$ times a vertex of the original rectangle. Its length is between~$2^{-j}t/3$ and~$2^{-j}t$ and its excess over its projection is at most~$C_D 2^{-j}Q_t$. Stop just before~$2^{-j}t<4$, paying a bounded cost to complete the path. By~\eqref{first}, the positive random errors above length have maximum at level~$j$ with norm at most~$C(1+j)2^{-j/3}Q_t$. Here and below a maximum over~$m'$ variables with norms at most~$a$ has norm at most~$C\log(2m')a$, by summing exponential tails. The triangle inequality and summation give~\eqref{chain}.
+
+Let~$r$ be the distance between the centers of~$I,J$, and use their chord direction~$e$. For a lower bound extend the chord at both ends by~$s/16$, and subtract the two connecting costs to~$v,w$. For an upper bound shorten it by~$s/16$ at each end and add the two connections. Each connection is bounded above by its projection along the corresponding direction plus an error of norm~$C Q_s$, uniformly by~\eqref{chain}, since~$W_s/s\to0$. The projection sums give~$e\cdot(w-v)$, within~$C Q_s$ of~$|w-v|$. The two central lengths are~$r\pm s/8$. Thus~\eqref{first} gives the weaker bound for~$c_R$ small. The same argument for rectangles of diameter at most~$s/128$ and transverse radius at most~$D W_s$ about the chord gives the same weaker bound with constant depending also on~$D$.
+
+\emph{Amplifying the tails at a point.}
+For a length~$l\asymp N$, split the longitudinal distance into~$n$ steps of size~$a=l/n$, with~$n$ a sufficiently large fixed integer. Partition the faces into cells of width~$W_a$ with centers at~$jW_a$, $j\in\Z$. For each step~$i$ and indices~$j,k$ put~$d=k-j$, and let~$Y_i(j,k)$ be the infimum of the free cost between the corresponding cells. Fix~$R$ large compared with~$1/m$. For~$|d|W_a\le R a$ we have
+\begin{equation}\label{slow}
+ Y_i(j,k)\ge a+ c Q_a d^2-C Q_a-Z_i(j,k)\,,\qquad \ps{Z_i(j,k)}\le C Q_a\,,
+\end{equation}
+using the weaker estimate at~$a$ and the Euclidean chord. For~$|d|W_a>R a$, use instead the deterministic lower bound~$a+c |d|W_a$, valid by~\eqref{metric} for large~$N$. Denote the cost~$Y_i$ in the first case and this deterministic bound in the second by~$\widetilde Y_i$.
+
+For any fixed sequence of cells, the variables~$\widetilde Y_i$ are independent within each residue class modulo a fixed integer~$b_0$. Indeed the first case uses only noise within longitudinal distance~$C_R a$ of its initial face, and the other case is deterministic. Increase~$b_0$ to include the point costs along the straight row as well. Hölder's inequality across classes gives
+\begin{equation}\label{colors}
+ \E\exp\left(\theta\sum_{i=1}^n(a-\widetilde Y_i)/Q_a\right)
+ \le\prod_{i=1}^n\left(\E\exp\big(b_0\theta(a-\widetilde Y_i)/Q_a\big)\right)^{1/b_0}\,.
+\end{equation}
+For a small fixed~$\theta>0$ each factor is at most~$C\exp(-c|d|)$ by~\eqref{slow} and~$W_a/Q_a\to\infty$. The constants are independent of fixed~$n$, for sufficiently large~$N$.
+
+Cut a near-optimal path at its first hits of the successive interior faces. Its cost is at least the sum of the corresponding~$\widetilde Y_i$ minus~$Cn$. Sum~\eqref{colors} over sequences from initial cell zero, allowing all final cells. This gives
+\begin{equation}\label{point}
+ \E\exp\big(\theta |T_l-l|/Q_a\big)\le C^n\,.
+\end{equation}
+For the upper tail here, simply take the straight sequence of fixed endpoints and apply the same Hölder bound to their point costs using~\eqref{first}. Since~$Q_a=n^{-1/3}Q_l$, we have proved the point estimate at any fixed exponential parameter. The identical argument gives the lower tail bound for any fixed endpoint pair by rotating the whole construction.
+
+\emph{Amplifying the tails on cells.}
+Repeat the extension and shortening argument, using length~$\tau s$ at each end, for a small fixed~$\tau>0$. In~\eqref{chain} the deterministic projection error is at most~$C_D Q_{\tau s}$, and only this deterministic term depends on~$D$. The random error has norm at most~$C Q_{\tau s}$ independent of~$D$, as the proof shows. Here~$D$ may be a fixed multiple of~$\tau^{-2/3}$. Taking~$\tau$ sufficiently small in terms of~$k$ gives the desired exponential parameter for all connectors. Apply~\eqref{point} to the two central lengths, then Hölder's inequality, to prove~\eqref{strong}. The argument with~$s/16$ also proves the weaker bound for the rectangles above at all comparable lengths, with constants allowed to depend on the upper length ratio.
+\end{proof}
+
+
+\section{From a line to a point}\label{geometry}
+
+\begin{lemma}\label{tube}
+For~$s\asymp N$ let~$Q=Q_s$ and~$W=W_s$. For starts~$(0,x)$ with~$|x|\le W$, consider paths within one of optimal to the target line or to~$(s,0)$. Outside an event of probability at most~$C e^{-cH^2}$, all these paths stay in~$|z_2|\le H W$, for~$H\ge C$. Also
+\begin{equation}\label{flatbound}
+ \ps{\sup_{|x|\le W}|F_s(x)-s|}\le C Q\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A path to the line may use an endpoint~$(s,y)$ with~$|y|\le C_0 s$ by the length bound. Cover that interval by cells of width~$W$ indexed by~$j$. Uniformly for the starts, a cost to cell~$j$ is bounded below by
+\begin{equation*}
+ s+c j^2 Q-C Q-Z_j\,,\qquad \ps{Z_j}\le C Q\,,
+\end{equation*}
+by Lemma~\ref{cells}. The upper competitor to~$(s,0)$ and summation of the tails give~\eqref{flatbound}. They also give~$|y|\le hW$ for all relevant endpoints except with probability~$C e^{-c h^2}$, for~$h\ge2$.
+
+To handle the interior, fix~$a=(-D s,0)$ and~$b=((1+D)s,0)$, with~$D$ so large that all paths lie in~$[-Ds/2,(1+D/2)s]\times[-Ds,Ds]$. For endpoints with~$|y|\le hW$, the path extended at both ends has cost bounded above by
+\begin{equation*}
+ |b-a|+C_1 h^2 Q
+\end{equation*}
+outside a further event of probability~$C e^{-c h^2}$. Indeed the first and last connections have Euclidean excess at most~$C h^2 Q$, and their errors use at most~$C(1+h)$ cells in Lemma~\ref{cells}. The middle cost is bounded by the competitor to~$(s,0)$ plus one.
+
+Cover the containing rectangle by boxes of longitudinal size at most~$s/500$ and transverse size~$W$, with transverse centers~$j W$. For the chords from~$a$ and~$b$ to a box center the projection of the box onto the direction normal to the chord can be larger than~$W$ when~$|j|$ is large. To retain constants independent of~$j$, divide the longitudinal side further into~$\lceil 1+|j|\rceil$ equal pieces. The transverse radius about either new chord is now at most~$C W$, since its slope is at most~$C(1+|j|)W/s$. The rectangle estimate in Lemma~\ref{cells} gives for every point~$z$ of each such box
+\begin{equation*}
+ T(a,z)+T(z,b)\ge |b-a|+c j^2 Q-C Q-Z\,,\qquad \ps{Z}\le C Q\,,
+\end{equation*}
+using the Euclidean excess at~$z$. A cut at a point of the path costs at most a constant extra. Thus visiting a box with~$|j|>C_2 h$ requires~$Z\ge c' j^2 Q$ for~$C_2$ large. Summing over~$O(1+|j|)$ boxes per transverse index gives the result, after rescaling~$h$.
+\end{proof}
+
+We will need a uniform modulus in the starting coordinate. We record also how to reroute the last part of a path. All limits below are on the sequence~\eqref{first}.
+
+\begin{lemma}\label{mod}
+For~$s\asymp N$, $W=W_s$, $Q=Q_s$, and any~$\eps>0$,
+\begin{equation}\label{modflat}
+ \lim_{h\downarrow0}\limsup_{N\to\infty}
+ \PP\left(\sup_{\substack{|x|,|x'|\le W\\ |x-x'|\le hW}}
+       |F_s(x)-F_s(x')|>\eps Q\right)=0\,.
+\end{equation}
+If for every~$h>0$ the probability of a path within one of optimal from zero to the line with terminal coordinate~$|y|>hW$ tends to zero, then~$(T_s-F_s(0))/Q\to0$ in probability.
+\end{lemma}
+
+\begin{proof}
+Fix~$H$ large and work on the event of Lemma~\ref{tube}. For~$0<\tau<1/8$ fixed, cut the paths within one of optimal at the first hit of the face at~$\tau s$. A change of start from~$x$ to~$x'$ keeps the tail available. The cost difference is bounded above by the difference of the two free prefix costs plus a constant. This follows by cutting the original path, keeping its actual tail and bounding the cost of the old prefix below by its free cost. The connection to the cut face has transverse displacement at most~$(H+1)W$, so changing the start by at most~$hW$ changes its Euclidean length by at most~$C_H hQ/\tau$. The free cost errors of all connections needed are bounded by a variable~$Z_\tau$ with
+\begin{equation*}
+ \ps{Z_\tau}\le C_H \tau^{1/3}\log(2/\tau)Q\,.
+\end{equation*}
+Indeed one needs only polynomially many pairs of cells in~$1/\tau$ and~$H$, at length~$\tau s$. The slopes tend to zero at fixed~$H,\tau$. Use the weaker bound of Lemma~\ref{cells} with constant independent of small~$\tau$. Compare in both directions. Choosing first~$H$ large, then~$\tau$ small and finally~$h$ small proves~\eqref{modflat}. Cutting at~$(1-\tau)s$ and keeping the prefix gives the same cost bound for moving an endpoint~$|y|\le hW$ to zero. This proves the last assertion since~$T_s\ge F_s(0)$.
+\end{proof}
+
+\begin{prop}\label{small}
+Assuming~\eqref{increments}, for~$s\asymp N$ and~$b_s=\E F_s(0)$,
+\begin{equation}\label{smallfluc}
+ \frac{1}{Q_s}\sup_{|x|\le W_s}|F_s(x)-b_s|\longrightarrow0\,,\qquad
+ \frac{T_s-b_s}{Q_s}\longrightarrow0
+ \quad\text{in probability}\,.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+For large fixed~$H$, compare the line costs from~$x=0$ and~$x=4H W$, with~$W=W_s$, $Q=Q_s$. Restricted to tubes of half-width~$HW$ around the respective axes, they are independent, since the determining noise regions are disjoint for large~$N$. On the events in Lemma~\ref{tube} the restricted costs equal the free ones. To compare covariances, truncate the two normalized errors~$(F_s(x)-s)/Q$ and their restricted analogues to~$[-H,H]$. Truncation of the free variables costs~$o_H(1)$ in~$L^2$ by~\eqref{flatbound}, and the truncated differences have~$L^2$ norms at most~$CH e^{-cH^2}$. Here~$o_H(1)$ tends to zero as~$H\to\infty$, uniformly for sufficiently large~$N$. Thus the normalized covariance is~$o_H(1)$. By~\eqref{increments},
+\begin{equation*}
+ \frac{2\Var F_s(0)}{Q^2}\le \frac{C(1+4H W)}{Q^2}+o_H(1)\,.
+\end{equation*}
+Since~$W/Q^2=A^{-3/2}$, the variance divided by~$Q^2$ tends to zero. Apply this at a fixed finite mesh of starting points by stationarity, then use~\eqref{modflat} to get the first assertion.
+
+\paragraph{Tilting the line.}
+Fix~$h>0$ and use the two lines at distance~$s$ with unit normals
+\begin{equation*}
+ e^\pm=(\cos\theta,\pm\sin\theta)\,,\qquad \theta=hW/s\,.
+\end{equation*}
+Their costs from zero each have the law of~$F_s(0)$. If a near-optimal path to the original line ends at~$(s,y)$ with~$|y|\ge hW$, the projection of this endpoint onto one of the normals is at least
+\begin{equation*}
+ s\cos\theta+hW\sin\theta\ge s+h^2 Q/3
+\end{equation*}
+for large~$N$. Cut at the first hit of that tilted line. By~\eqref{metric} the remaining cost is at least~$m h^2 Q/3$ up to the bounded cut error. Thus one of the two tilted costs is at most~$F_s(0)-m h^2 Q/3+C$. This event has probability tending to zero, since all three costs are~$b_s+o_{\PP}(Q)$. Lemma~\ref{mod} proves the assertion for~$T_s$.
+\end{proof}
+
+
+\section{The time constant}\label{bias}
+
+\begin{proof}[Proof of Theorem~\ref{crit}]
+Take~$s=N$ and~$Q=Q_s$, $W=W_s$. By~\eqref{point}, \eqref{flatbound} and~\eqref{smallfluc} we have~$\E T_s=b_s+o(Q)$, so~$b_s\ge s-o(Q)$. We show that~$b_s\le s+o(Q)$ by following paths over arbitrarily many steps of this fixed length. The cost of the favorable cells on such a path must be controlled even though their indices depend on the environment.
+
+Suppose along a subsequence that~$b_s\ge s+4\eps Q$ for a fixed~$\eps>0$. Use the cells of width~$W$ and the costs~$Y_i(j,k),\widetilde Y_i(j,k)$ from Lemma~\ref{cells} at step length~$s$. Retain the same cutoff~$R$ and modulus~$b_0$. For fixed~$d=k-j$, by stationarity and the first assertion of~\eqref{smallfluc},
+\begin{equation*}
+ \PP\big(\widetilde Y_i(j,k)<s+3\eps Q\big)\longrightarrow0\,,
+\end{equation*}
+since the free cost between the cells dominates the infimum of the line costs over the initial cell. This statement is uniform in~$i,j$.
+
+For fixed~$\lambda>0$ define
+\begin{equation*}
+ B_d(\lambda)=
+ \left(\E\exp\left(b_0\lambda\frac{s+2\eps Q-\widetilde Y_i(j,k)}{Q}\right)\right)^{1/b_0}\,.
+\end{equation*}
+By~\eqref{strong} the exponential inside the expectation is uniformly integrable for each fixed~$d,\lambda$. Thus~$\limsup_N B_d(\lambda)\le e^{-\lambda\eps}$. We need the sum over~$d$ to be less than one for a single~$\lambda$. At~$\lambda=1$ the chord bound~\eqref{slow} with~\eqref{strong}, and the deterministic bound for large slopes, give
+\begin{equation*}
+ B_d(1)\le C_\eps e^{-c|d|}\,.
+\end{equation*}
+For each fixed~$\lambda>1$ and~$d$, the contribution from~$\widetilde Y_i(j,k)<s+3\eps Q$ tends to zero by uniform integrability. On its complement the integrand at~$\lambda$ is at most~$e^{-b_0(\lambda-1)\eps}$ times the integrand at one. Thus
+\begin{equation*}
+ \limsup_N B_d(\lambda)\le e^{-(\lambda-1)\eps}\limsup_N B_d(1)\,.
+\end{equation*}
+For each fixed~$\lambda$ we also have~$B_d(\lambda)\le C_{\eps,\lambda} e^{-c_\lambda|d|}$, again by~\eqref{strong} and the deterministic large-slope bound. Summing the upper limits gives~$\limsup_N\sum_d B_d(\lambda)<1$ for sufficiently large fixed~$\lambda$. Fix one sufficiently large~$s$ with this sum less than one. Using~\eqref{colors} for an arbitrary number~$n$ of steps and summing over the cell sequences gives
+\begin{equation*}
+ \E\exp\left(\lambda\frac{n(s+2\eps Q-C)-T_{ns}}{Q}\right)
+ \le \left(\sum_d B_d(\lambda)\right)^n\le1\,.
+\end{equation*}
+The fixed~$C$ accounts for cuts. Jensen's inequality implies~$\E T_{ns}/n\ge s+\eps Q$ for all~$n$ and this choice of~$s$, contrary to the definition of the time constant. We conclude that~$b_s=s+o(Q)$.
+
+Finally~$(T_N-N)/Q_N\to0$ in probability by~\eqref{smallfluc}. The exponential of its absolute value is uniformly integrable by~\eqref{point}. Its expectation tends to one, contradicting~\eqref{first}, where the expectation equals two by boundedness and continuity in the denominator.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}, also \href{https://arxiv.org/abs/2610.42124}{arXiv:2610.42124}.
+\bibitem{RSZZ} F.~Rassoul-Agha, X.~Shen, R.~Zhang and G.~Zheng, \emph{Coalescence and fluctuations of O'Connell--Yor polymers via the free-energy correlation profile}, \href{https://arxiv.org/abs/2609.02064}{arXiv:2609.02064}.
+\end{thebibliography}
+\end{document}

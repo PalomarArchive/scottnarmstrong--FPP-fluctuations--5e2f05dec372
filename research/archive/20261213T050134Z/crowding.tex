@@ -1,0 +1,450 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false,colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Disjoint paths, midpoints and coalescence}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Disjoint paths, midpoints and coalescence}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+
+
+\newcommand{\one}{\mathbf 1}
+\title{Disjoint paths, midpoints and coalescence\\in planar first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent We use the proposed passage-time estimates in the companion papers to study several paths at once. If many vertex-disjoint paths start in a window of the natural transverse width, the probability of a small total cost decays exponentially in the square of their number. The key is to count their ordered heights at successive cuts. We then cover all cheap paths by nonnegative vertex weights of small total mass, using a flow argument. Two such covers control the collection of central segments of geodesics. We obtain a midpoint upper bound at the reciprocal transverse scale and two-sided estimates for coalescence in strips. The argument allows atoms in the weight law with a specified choice of paths.
+
+\section{Setting and results}
+
+On the unoriented edges of the square lattice take independent nonnegative weights of common law~$\nu$ with~$\tau_*=\inf\operatorname{supp}\nu$. Assume
+\begin{equation}\label{U}\tag{U}
+ \E e^{b\tau_e}<\infty\ \text{for some }b>0,\qquad
+ \begin{cases}
+  \nu(\{0\})<p_c &\text{if }\tau_*=0,\\
+  \nu(\{\tau_*\})<\vec p_c &\text{if }\tau_*>0.
+ \end{cases}
+\end{equation}
+The thresholds are for ordinary and oriented bond percolation. Write~$T$ for unrestricted passage time and~$\mu$ for the time constant. Set~$g(t)=\mu(1,t)$, fix~$|t|\le1$, and use
+\[
+ p=g'(t),\qquad \ell(z)=z_1 g(t)+p(z_2-tz_1),\qquad P(z)=z_2-tz_1 .
+\]
+For a path~$\pi$ from~$x$ to~$y$ define its reduced cost by
+\[
+ A(\pi)=\sum_{e\in\pi}\tau_e-\ell(y-x)
+\]
+with multiplicities in the sum. This cost is additive under concatenation. For~$s\ge1$ put
+\begin{equation}\label{scales}
+ d_t(u)=\tfrac12(g(t+u)+g(t-u)-2g(t)),\qquad
+ s d_t(Q_s^2/s)=Q_s>0,\qquad W_s=Q_s^2.
+\end{equation}
+The companion estimates identify~$Q_s$ as the scale of standard deviation and~$W_s$ as the transverse scale. Section~\ref{inputs} lists the inputs. All statements using these estimates are subject to checking the proofs of those papers.
+
+A strip of length~$s$ is the part of the lattice between two columns at integer distance~$s$, with the vertical edges on its faces omitted. We write~$d_s(i,j)$ for the strip distance between the sites at heights~$i,j$ on its initial and terminal faces. We take~$s\ge2$ when using these distances. A crossing goes from the initial face to the terminal face. The paths in this paper may backtrack in the longitudinal coordinate. Constants are uniform in~$t$ and can depend on the law. Brackets~$[\,\cdot\,]$ mean nearest integer rounding with a fixed rule for ties.
+
+\subsection{The cost of disjoint crossings}
+
+\begin{thm}\label{crowd}
+Under~\eqref{U} there are~$c,\epsilon>0$ and an integer~$k_0$ such that the following holds for integers~$k_0\le k\le\epsilon s$. Let~$I$ be an arbitrary specified interval of heights of length~$W_s$. Then
+\begin{equation}\label{crowdest}
+ \PP\left(
+ \begin{array}{c}
+ \text{there exist~$k$ vertex-disjoint strip crossings~$\pi_i$ from~$I$}\\
+ \text{with }\sum_{i=1}^k A(\pi_i)\le c k^2 Q_{s/k}
+ \end{array}\right)\le e^{-c k^2}.
+\end{equation}
+There is no restriction on the terminal heights.
+\end{thm}
+
+For instance, on a ray with~$Q_s\asymp s^{1/3}$ for all large~$s$, the threshold for total excess is of order~$k^{5/3}s^{1/3}$. Compare the scale in the work of Basu, Ganguly, Hammond and Hegde~\cite{BGHH} on disjoint upright paths in last-passage percolation. Our proof uses a positive expected cost for a small interval of possible starts, disjoint occurrence, and the number of ordered lists with prescribed total size.
+
+\subsection{Midpoints in the full plane}
+
+When choosing geodesics, use an independent family of secondary edge weights, uniform on~$[1,2]$, and minimize the pair of total costs in lexicographic order, giving priority to the original cost. Use the same secondary weights in all choices. Thus a pair of vertices has a unique selected simple geodesic almost surely, simultaneously for all pairs. Indeed the primary minimum exists, there are finitely many candidate simple paths of cost below any fixed bound from a fixed vertex almost surely by the usual length estimate, and distinct simple paths with a common starting point have distinct edge sets. Secondary costs of cycles are strictly positive. Every subpath is selected between its endpoints. This convention is used also in strips and for tilted costs, with the tilt applied to the primary cost only. Only Theorem~\ref{crowd} and the covering argument below concern arbitrary crossing paths.
+
+Let~$\pi_{n,t}$ be the selected full-plane geodesic from zero to~$(n,[nt])$.
+\begin{thm}\label{bks}
+Assume~\eqref{U}. For each~$0<\alpha<1/2$ there exist~$c_\alpha,C_\alpha>0$ such that, uniformly for large~$n$ and integers~$\alpha n\le i\le(1-\alpha)n$,
+\begin{equation}\label{mid}
+ \frac{c_\alpha}{W_n}\le
+ \sup_{j\in\Z}\PP\big((i,j)\in\pi_{n,t}\big)
+       \le\frac{C_\alpha}{W_n}.
+\end{equation}
+The same inequalities hold for the event that the first hit of column~$i$ is at height~$j$.
+\end{thm}
+
+In particular the upper bound applies at a specified midpoint, with the lower bound here for the most probable height. The upper bound for visits counts even those after backtracking. We will average over both longitudinal and transverse translations. The coalescence and midpoint questions in first-passage percolation have been studied by Alexander~\cite{Ale} and Dembin, Elboim and Peled~\cite{DEP}, among others.
+
+
+\subsection{Coalescence in strips}
+
+For the strip~$[0,N]\times\R$, choose for each~$i$ the path minimizing
+\begin{equation}\label{tilt}
+ F_{N,p}(i)=\min_{y\in\Z}\{d_N(i,y)-p(y-i)\}.
+\end{equation}
+The strict gap between~$|p|$ and~$\mu(0,1)$ ensures existence and finiteness of candidate endpoints by the ordinary passage-time estimates. Let~$Y_s(i)$ be the height of its first visit to column~$s$. If two of the paths meet, they have the same continuation, by the choice rule. Thus~$Y_s(i)=Y_s(j)$ means they have joined by their first visits to that column.
+
+For a second choice of boundary conditions let~$\gamma_i$ be the selected strip geodesic from~$(0,i)$ to~$(N,i+[Nt])$. Fix~$0<\alpha<1/2$. Let~$L_i$ denote the ordered list, in path order, of all vertices on this path with first coordinate in~$[\alpha N,(1-\alpha)N]$.
+
+\begin{thm}\label{coal}
+Assume~\eqref{U}. Uniformly for~$i\in\Z$, $r\ge1$ integral and~$1\le s\le N$,
+\begin{equation}\label{coalfree}
+ \PP(Y_s(i)\ne Y_s(i+r))\asymp \min(1,r/W_s).
+\end{equation}
+For~$N$ sufficiently large depending on~$\alpha$,
+\begin{equation}\label{coalpin}
+ \PP(L_i\ne L_{i+r})\asymp_\alpha\min(1,r/W_N).
+\end{equation}
+The estimate~\eqref{coalfree} also holds in any subsequential local limit of the tilted families as~$N\to\infty$ at fixed~$t$. These limits give families of coalescing geodesic rays in the half-plane with the vertical boundary edges omitted.
+\end{thm}
+
+For a direction with~$d_t(u)\asymp u^2$ near zero one obtains~$W_s\asymp s^{2/3}$ by~\eqref{scales}. In particular the exponents in~\eqref{mid} and~\eqref{coalfree} at bounded initial separation are then~$-2/3$. The proposed result in~\cite{dir} gives compact sets of positive Hausdorff dimension in every open sector with this comparison. We keep the intrinsic scale throughout the proofs.
+
+\section{Passage-time estimates used below}\label{inputs}
+
+We use the proposed theorems of~\cite{int,reg,prof} and the extension of qualitative shape results in~\cite{use}. In particular the use here of Theorem~A of~\cite{reg} assumes strict convexity, provided under~\eqref{U} by~\cite{use}. No Brownian approximation as in Theorem~B of~\cite{prof} is used.
+
+\paragraph{Scales and point estimates.}
+By~\cite[Theorems~A and~B]{int} and~\cite[Section~2]{reg} we have for~$s\ge u\ge1$,
+\begin{equation}\label{growth}
+ c_1 s^{1/4}\le Q_s\le C s^{1/2-\xi},\qquad
+ 1\le Q_s/Q_u\le (s/u)^{1/2}
+\end{equation}
+for some~$\xi>0$. Also, for some fixed~$D<\infty$ and all~$H\ge1$ with~$H W_s/s$ sufficiently small,
+\begin{equation}\label{kin}
+ s d_t(H W_s/s)\le C H^D Q_s .
+\end{equation}
+We use ordinary concentration about the norm on long displacements as in~\cite[Section~2]{reg}. In particular deviations by~$\epsilon n$ for any fixed~$\epsilon>0$ for any pair in a specified box of side~$C_0 n$ have probability at most~$C_\epsilon e^{-c_\epsilon n}$ after a union bound. There are also the exponential length bound for self-avoiding paths from a fixed vertex with small average cost and the exponential upper bound for weights along prescribed simple paths. For a chord of length~$s$ in the first coordinate and slope of absolute value at most two,
+\begin{equation}\label{repair}
+ 0\le d_s-T\le C s^{1/64}
+\end{equation}
+except with probability at most~$C e^{-c_1 s^\omega}$ by~\cite[Section~2]{prof}. Exponents denoted~$\omega$ in the proofs can decrease to other positive constants depending on the law.
+
+We record two uniform versions of point estimates. Use longitudinal and transverse units~$n,W_n$ respectively, with transverse coordinate~$P$ relative to a fixed line of slope~$t$. For any fixed bounded window in these coordinates and fixed~$\rho>0$, all pairs of sites within it separated by a forward longitudinal displacement between~$\rho n$ and~$n/\rho$ have
+\begin{equation}\label{allupper}
+ T(x,y)-\ell(y-x)\le C_\rho v^2 Q_n\qquad(v\ge1)
+\end{equation}
+outside probability~$C_\rho e^{-v}$. Here constants can depend on the window. Indeed cover it by a bounded number of small scaled squares. Use short connections inside the time interval from each square to a later anchor and from an earlier anchor to the final square, then the free time between the two anchors. This is the connection estimate of~\cite[Lemma~2.1]{int}, with fixed connection durations below~$\rho/4$. The anchor cost uses the point estimate in that section and~\eqref{kin}. Changing the central secant used there to the tangent costs only~$O(Q_n)$ on the window, since their slopes differ by at most~$Q_n/W_n$.
+
+For a single strip of length~$s$ with starts and ends within~$H W_s$ of a fixed line of slope~$t$, $H\ge1$, $H W_s/s\le c_2$ with~$c_2$ sufficiently small, we use
+\begin{equation}\label{pairstrip}
+ d_s(i,j)-\ell(s,j-i)\le C(H^D+v^2\sqrt H)Q_s
+\end{equation}
+simultaneously outside probability~$C H^2(e^{-v}+e^{-c_1 s^\omega})$, for~$s$ sufficiently large and~$v\ge1$. This follows from~\cite[Lemma~2.1]{prof}, using~\eqref{kin} and increasing~$D$ if needed.
+
+\paragraph{Tilted crossings.}
+By~\cite[Proposition~3.1]{prof}, for~$s\le N/2$ or~$s=N$ and~$H\ge1$,
+\begin{equation}\label{root}
+ \PP(|Y_s(i)-i-st|>H W_s)\le C e^{-c_1 H^\omega}.
+\end{equation}
+For the lower bound on costs, by~\cite[Proposition~3.1]{reg}, with probability at least~$1-C e^{-c_1 v}$, $v\ge1$, all paths~$\pi$ in the full plane with displacement~$z$ from an initial height in one prescribed interval of length~$W_s$ on a column to any point of the column~$s$ units to the right satisfy
+\begin{equation}\label{alllower}
+ A(\pi)\ge a_0 |P(z)|/Q_s-C v Q_s,\qquad a_0>0.
+\end{equation}
+The reverse version fixes an interval on the terminal column and allows any start.
+
+
+\subsection{A positive cost for a small interval of starts}
+
+\begin{lemma}\label{positive}
+There are positive constants~$\delta,\lambda,\eta,b_0$ such that, for all sufficiently large integers~$s$, for any specified interval of initial heights of length at most~$\delta W_s$ containing at least one lattice height, one has
+\begin{equation}\label{pos}
+ \E\exp\left(-\lambda\inf_\pi
+     \left\{\frac{A(\pi)}{Q_s}-\eta\frac{|P(z)|}{W_s}\right\}\right)
+      \le e^{-b_0}.
+\end{equation}
+The infimum is over paths in the full plane with the start constraint just given and arbitrary terminal height~$s$ columns to the right, with~$z$ the path displacement.
+\end{lemma}
+
+\begin{proof}
+First restrict the paths to the strip and put~$\eta=0$. Lemma~4.2 of~\cite{reg} gives an~$M>0$ such that the infimum of
+\[
+  \frac{A(\pi)}{Q_s}+ M\frac{|x|}{W_s}
+\]
+over strip crossings, with~$x$ the signed distance in height from the center of the initial interval and with both heights unrestricted, has mean at least~$c_1>0$. Thus the mean of the restricted infimum without the penalty is at least~$c_1-M\delta$ when the starting site is required to be in the given interval. Fix~$\delta$ small enough to leave at least~$c_1/2$.
+
+Let~$Z$ be the free infimum of~$A(\pi)/Q_s$ over the specified starts. Its negative part has bounded exponential moments of some fixed positive order by~\eqref{alllower}. The positive part of either minimum has bounded second moment by testing a single starting point and the rounded central terminal, using~\cite[Theorem~A]{int}, \eqref{repair} and prescribed path moments. By~\eqref{alllower} and this upper test, the minimizing displacement satisfies~$|P(z)|\le H W_s$ with probability tending to one uniformly as~$H\to\infty$ for large~$s$. Indeed~\eqref{alllower} gives linear growth in~$|P(z)|/W_s$ after division by~$Q_s$. It also ensures existence by taking a sufficiently large random~$v$. At fixed~$H$ all relevant chords have slopes in~$[-2,2]$ for large~$s$, and~\eqref{repair} holds simultaneously with probability tending to one by a polynomial union bound. Hence the restricted and free infima differ by~$o(1)$ in probability. Their difference in mean tends to zero by the second moments. In particular~$\E Z\ge c_1/3$ for all large~$s$.
+
+For~$0\le\eta\le a_0/2$ the perturbed infimum~$Z_\eta$ in~\eqref{pos} has the same bounds on both tails, uniformly, by~\eqref{alllower} and the same upper test. Also a minimizing displacement~$z_\eta$ satisfies
+\[
+ |P(z_\eta)|/W_s\le C((Z_\eta)_++V)
+\]
+where~$V$ has a uniform exponential tail by~\eqref{alllower}. Thus~$\E Z_\eta\ge\E Z-C\eta$. Choose~$\eta>0$ small and fixed. By the Taylor bound
+\[
+ e^{-\lambda u}\le1-\lambda u+\tfrac12\lambda^2 u^2 e^{\lambda(-u)_+}
+\]
+and the moment estimates, a sufficiently small fixed~$\lambda>0$ gives~\eqref{pos}. The constants can be kept fixed if~$\delta$ is decreased.
+\end{proof}
+
+\section{Ordered heights and disjoint occurrence}\label{order}
+
+\begin{proof}[Proof of Theorem~\ref{crowd}]
+Use~$m=\lfloor\gamma k\rfloor$ time intervals, with~$\gamma>0$ small and fixed at the end. Take~$k_0$ large enough that~$m\ge\gamma k/2$. Let~$l=\lfloor s/m\rfloor$ and take~$m$ successive lengths~$l_j$ in~$\{l,l+1\}$ with sum~$s$. Write~$s_0=0$ and~$s_j=l_1+\cdots+l_j$. We require~$l$ larger than a fixed threshold, which holds after choosing~$\epsilon$ in the theorem small enough. If the event in~\eqref{crowdest} occurs, erase loops first. This only decreases total cost. List the~$k$ crossings in increasing order of their starting heights.
+
+At each cut~$s_j$ take the first visit by each crossing. The heights there are strictly ordered. Indeed the portions up to that first visit lie between columns zero and~$s_j$. Two disjoint paths joining the two sides in reversed order would cross by planarity. The initial face has no vertical edges and each starting vertex has degree one. The same argument applies to the terminal face. Between two successive first visits paths can backtrack. This is the reason for using full-plane costs in Lemma~\ref{positive}.
+
+Use~$Q_l$ as the common cost unit and~$W_l$ as the common transverse unit. By~\eqref{growth}, $1\le Q_{l_j}/Q_l\le\sqrt2$. We may take the constants in Lemma~\ref{positive} so that~\eqref{pos} holds for either length with these common units and a starting interval of length~$\delta W_l$. Indeed the proof applies with the same positive lower mean and uniformly bounded moments after this bounded change of units, reducing~$\eta$ and~$\lambda$ if necessary.
+
+Take the center~$y_0$ of~$I$. For the crossing with index~$i$, denote the height at cut~$s_j$ by~$y_{ij}$. Record the integer
+\[
+ h_{ij}=\left\lfloor
+       \frac{y_{ij}-y_0-ts_j}{\delta W_l}\right\rfloor
+          \quad(1\le i\le k,\ 0\le j\le m).
+\]
+The records are nondecreasing in~$i$ for every~$j$. Their initial absolute values are at most~$C_\delta m$ by~\eqref{growth}. Set
+\[
+ V(h)=\sum_{j=1}^m\sum_{i=1}^k|h_{ij}-h_{i,j-1}|.
+\]
+For a deterministic array~$h$ the possible start cells for all the pieces are fixed. If a cell contains no site the array can be discarded. For a piece~$\rho$ of displacement~$z$ write
+\[
+ f(\rho)=\exp\left(-\lambda\left(\frac{A(\rho)}{Q_l}
+                     -\eta\frac{|P(z)|}{W_l}\right)\right).
+\]
+The product over the~$km$ actual pieces is at least
+\begin{equation}\label{price}
+ \exp\left(-\lambda\frac{\sum_i A(\pi_i)}{Q_l}
+                 +\lambda\eta\delta(V(h)-km)\right)
+\end{equation}
+because~$|P(z)|/W_l\ge\delta(|h_{ij}-h_{i,j-1}|-1)$ for that piece.
+
+
+For the fixed array consider all families of edge-disjoint pieces with the specified initial cells and prescribed column increments, allowing arbitrary terminal heights and full-plane paths. The expectation of the supremum of their products of~$f$ is at most~$e^{-b_0 km}$. To check this, write a product of positive numbers as the integral over~$(0,\infty)^{km}$ of the indicator that all numbers exceed their respective integration variables. Moving the supremum inside bounds the result from above. Each exceedance for a piece is certified by its path edges and is decreasing in the weights. The van den Berg--Kesten inequality~\cite{BK,cor} for disjoint occurrence bounds the joint probability by the product of the single-piece probabilities. One may first work with bounded paths in finite boxes, using strict inequalities and quantization from above, and then exhaust the plane. Tonelli's theorem and~\eqref{pos} give the asserted bound. This argument allows the pieces to use overlapping regions, since their witnesses use disjoint edge sets.
+
+Choose~$\delta$ small enough that~$\lambda\eta\delta<b_0/4$. For total cost at most~$b_0 km Q_l/(4\lambda)$, \eqref{price} and Markov's inequality bound the probability for this array by
+\begin{equation}\label{arrayprob}
+ \exp(-b_0 km/2-\rho V(h)),\qquad \rho=\lambda\eta\delta>0.
+\end{equation}
+We sum over two classes of arrays.
+
+When~$V(h)>Bkm$, forget the ordering. The initial entries have at most~$(C_\delta m)^k$ choices. Summing over all increments gives the bound
+\[
+ e^{-b_0 km/2}(C_\delta m)^k
+ \exp(-\rho Bkm/2)
+ \left(\sum_{q\in\Z}e^{-\rho|q|/2}\right)^{km}.
+\]
+Take~$B$ sufficiently large. This is at most~$e^{-b_0 km/2}$ uniformly.
+
+When~$V(h)\le Bkm$, every one of the~$m+1$ ordered lists has sum of absolute values at most~$(C_\delta+B)km$. The number of ordered lists of~$k$ integers with sum of absolute values at most~$H\ge1$ is at most~$\exp(C\sqrt H)$. In fact the positive and the negative parts separately give partitions, with the number of zeros fixed by the total number of entries. With~$a=H^{-1/2}$ an upper bound is
+\[
+ e^{aH}\prod_{i\ge1}(1-e^{-ai})^{-2}.
+\]
+Its logarithm is at most~$aH+2\sum_{j\ge1}1/(a j^2)$ by expanding the logarithm and summing the geometric series. Consequently the number of arrays in this class is at most
+\[
+ \exp\big(C_{B,\delta}(m+1)\sqrt{km}\big).
+\]
+Choose~$\gamma$ so small that this exponent is at most~$b_0 km/4$. The sum of~\eqref{arrayprob} over this class is then at most~$e^{-b_0 km/4}$.
+
+The two bounds give the desired probability, since~$m\asymp k$ and~$l\ge s/k$ for~$\gamma$ small and~$s\ge k$. In particular~$k m Q_l$ is at least a constant times~$k^2 Q_{s/k}$. Decrease~$c$ and increase~$k_0$ if necessary.
+\end{proof}
+
+\section{Covering all cheap paths}\label{cover}
+
+We now pass from a bound on disjoint paths to a bound valid for the whole family of paths under consideration. A vertex cover with fractional weights for a family of simple paths in a finite graph means nonnegative numbers~$a(x)$ at the vertices with
+\[
+ \sum_{x\in\pi}a(x)\ge1
+\]
+for every path in the family. Its mass is~$\sum_x a(x)$.
+
+\begin{lemma}\label{dual}
+In any finite subgraph of a strip consider simple crossings from a specified subset of the initial face and with arbitrary terminal point on the other face. Suppose no~$k$ vertex-disjoint such crossings have total reduced cost at most~$k H$. Then the family of such crossings of reduced cost at most~$H$ admits a fractional vertex cover of mass below~$k$.
+\end{lemma}
+
+\begin{proof}
+By finite linear programming duality the least cover mass equals the greatest total weight of a fractional packing of the cheap paths, meaning nonnegative coefficients with sum at most one over paths using any given vertex. If this weight is at least~$k$, reduce the coefficients proportionally to obtain weight~$k$. This defines a flow of value~$k$, with unit capacities on vertices, of cost at most~$kH$. Use a source joined to the allowed starts and a sink receiving from all permitted ends. The directed arc from~$x$ to~$y$ along edge~$e$ has cost~$\tau_e-\ell(y-x)$. Both orientations are available, and every directed cycle has nonnegative cost.
+
+Split each vertex into an entrance and an exit joined by an arc of capacity one and cost zero. Give all other arcs capacity~$k$. The flow can be replaced by an integral flow with no greater cost. Indeed, as long as there are nonintegral arcs, these arcs contain an undirected cycle, allowing a pair of parallel edges as a cycle. Every vertex incident to a nonintegral arc must be incident to at least two by integer divergence. Send a perturbation around this cycle, using either sign according to arc orientation. Choose the overall sign with nonpositive cost change and continue until the first arc reaches an integer in the chosen direction. This keeps all capacities and strictly decreases the number of nonintegral arcs. Finally remove cycles and decompose the integral flow into~$k$ paths. These are vertex-disjoint by the unit capacities and have total cost at most~$kH$, a contradiction.
+\end{proof}
+
+The use of total cost in Theorem~\ref{crowd} is important. An integral flow of small total cost need not consist of paths which are all cheap separately.
+
+
+\begin{lemma}\label{mass}
+Consider any finite subgraph of a strip of length~$s$. Fix a deterministic interval of initial heights of length~$H W_s$, $H\ge1$. For crossings starting there, of reduced cost at most~$H Q_s$, the minimum fractional cover mass~$M$ satisfies
+\[
+  \E M^d\le C_d(1+H)^{C_d}\qquad(1\le d<\infty).
+\]
+The bound holds uniformly in the finite subgraph. One may also take the supremum over finite subgraphs of the strip.
+\end{lemma}
+
+\begin{proof}
+First restrict the starts to one interval of length~$W_s$. By~\eqref{growth},
+\[
+ k Q_{s/k}\ge\sqrt k\, Q_s .
+\]
+Thus for~$k\ge C(1+H)^2$, if~$k\le\epsilon s$ then existence of a finite subgraph needing mass at least~$k$ implies the event in~\eqref{crowdest}, by Lemma~\ref{dual}. The mass is always at most~$W_s+1$ by covering the initial vertices. This is less than~$\epsilon s$ for large~$s$ by~\eqref{growth}. Bounded lengths can be included by increasing~$C$. Consequently the moments are bounded by~$C_d(1+H)^{2d}$ for this initial interval. Cover the full allowed interval by at most~$2+H$ such intervals and add their covers. This proves the assertion. The supremum over subgraphs is measurable since the strip is countable.
+\end{proof}
+
+\subsection{Two covers and a shared segment}
+
+Suppose we have a family of selected paths in a common graph. On each path take two disjoint pieces, the first preceding the second. Suppose they have fractional covers~$a$ and~$b$, respectively. For each path take the set of ordered pairs~$(x,y)$ with~$x$ on its first piece and~$y$ on its second. This set has mass at least one for the measure~$a\otimes b$. If the sets of two paths intersect, the two paths contain an identical selected subpath from~$x$ to~$y$ for a common pair~$(x,y)$. In particular, if all visits of each path to a fixed middle region occur between the pieces, the ordered lists of its visits there agree with those of the other path. It follows that
+\begin{equation}\label{product}
+ \#\{\text{distinct ordered lists of visits to the middle region}\}
+       \le\left(\sum_x a(x)\right)\left(\sum_y b(y)\right).
+\end{equation}
+One takes one representative per list. The corresponding sets of pairs are disjoint. The argument works in the full plane and does not assume ordering of the original endpoints.
+
+\section{Control of the middle of a family of geodesics}\label{family}
+
+Fix~$0<\alpha<1/2$. Consider either of the following families with parameter~$n$. The central region is the whole slab
+\[
+ \mathcal M=\{x:\alpha n\le x_1\le(1-\alpha)n\}.
+\]
+\begin{enumerate}
+\item In the full plane take all selected geodesics from a point~$a$ with
+\[
+ |a_1|\le\alpha n/8,\quad |P(a)|\le 2W_n
+\]
+to a point~$z$ with
+\[
+ |z_1-n|\le\alpha n/8,\quad |P(z)|\le 2W_n.
+\]
+\item In the length~$n$ strip take all selected geodesics with starts satisfying~$|a_2|\le 2W_n$ and ends satisfying~$|z_2-nt|\le2W_n$ on the respective faces.
+\end{enumerate}
+Denote the number of distinct ordered lists of visits to~$\mathcal M$ by~$D_n$.
+
+\begin{prop}\label{middlelists}
+For both families, uniformly for large~$n$,
+\begin{equation}\label{moments}
+ \E D_n^d\le C_{\alpha,d}\qquad (1\le d<\infty).
+\end{equation}
+Moreover, in both families, the expected number of vertices of~$\mathcal M$ on at least one selected path is at most~$C_\alpha n$.
+\end{prop}
+
+\begin{proof}
+We detail how to use the covers simultaneously for these variable endpoints. Take two fixed strips, an early one between the columns nearest to~$\alpha n/3$ and~$2\alpha n/3$, and a late one between the columns nearest to~$n-2\alpha n/3$ and~$n-\alpha n/3$. They have lengths~$s\asymp_\alpha n$. In the early strip take the piece from the last visit to its left column before the first visit to its right column, up to that first visit. In the late strip take the piece from the last visit to its left column to the first subsequent visit to its right column. Both pieces are crossings in the strips with their vertical face edges omitted. In particular every visit to~$\mathcal M$ is after the first piece and before the second.
+
+
+There is a random~$H\ge1$ with
+\begin{equation}\label{Htail}
+ \PP(H>v)\le C_\alpha e^{-c_\alpha v^\omega}\qquad(v\ge1)
+\end{equation}
+such that the two pieces of every path in the family start within~$H W_s$ of the reference line of slope~$t$ through zero and have reduced cost at most~$H Q_s$. We verify this assertion.
+
+The total reduced costs are at most~$H_1 Q_n$ with~$H_1$ satisfying~\eqref{Htail}. In the full plane use~\eqref{allupper}. In the strip use the free bound followed by~\eqref{repair} on all pairs, with a negligible polynomial factor in its failure probability. For the latter case the resulting stretched exponential tail at thresholds up to~$C n$ in the scaled units follows by reducing~$\omega$. At still higher thresholds use prescribed paths of length~$O(n)$ and the exponential moment.
+
+For any fixed column in~$[\alpha n/4,(1-\alpha/4)n]$, for every point~$x$ on that column and every allowed start~$a$, the free reduced cost from~$a$ to~$x$ is at least
+\begin{equation}\label{lowerfamily}
+ c_\alpha |P(x)|/Q_n-H_2 Q_n
+\end{equation}
+with~$H_2$ satisfying~\eqref{Htail}. To see this, cover the allowed starting window by a bounded number of small scaled squares. Use the short connections in~\cite[Lemma~2.1]{int} from an earlier anchor to every start in each square, of reduced cost at most~$C_\alpha v^2 Q_n$ outside probability~$C_\alpha e^{-v}$. These anchors have transverse displacement~$O(W_n)$ and distance to the test column comparable to~$n$. A path from a start to~$x$ can be prepended with the corresponding connection. Apply~\eqref{alllower} from each anchor, using~\eqref{growth} to compare the cost and transverse units. This gives~\eqref{lowerfamily}. Reversing the construction gives the same bound for the free reduced cost from any~$x$ there to any allowed terminal. The test is for one column at a time with uniform constants.
+
+Apply these two lower bounds at the four faces of the chosen strips. Splitting at any visit shows~$|P(x)|\le H_3 W_n$ there. Subtracting the prefix and suffix lower bounds from the total upper bound leaves at most~$H_3 Q_n$ as the cost of each indicated piece. Here~$H_3$ still satisfies~\eqref{Htail}. The scales at~$s$ are comparable to those at~$n$ by~\eqref{growth}, proving the asserted existence of~$H$. The same argument also gives, for later use, for each fixed column in the stated middle range,
+\begin{equation}\label{column}
+ \PP\big(\text{some path in the family visits this column at }
+            |P(x)|>v W_n\big)
+       \le C_\alpha e^{-c_\alpha v^\omega} .
+\end{equation}
+
+On~$H\le H_0$ all the pieces lie in some finite subgraphs of the two strips. Use Lemma~\ref{mass} for the deterministic parameter~$H_0$ and the supremum there, with the initial intervals enlarged to length~$2H_0 W_s$. Then~\eqref{product} bounds~$D_n$ by the product of those two random masses. The argument does not require the subgraphs to be selected independently. For a dyadic~$H_0\ge2$ the contribution to~$\E D_n^d$ on~$H_0/2<H\le H_0$ is bounded, by H\"older's inequality, by
+\[
+  C_{\alpha,d} (1+H_0)^{C_d}\PP(H>H_0/2)^{1/2}.
+\]
+The case~$H=1$ is bounded directly by the same moment estimates. Summing proves~\eqref{moments}.
+
+Finally the maximum number of vertices of any one of these paths has second moment at most~$C_\alpha n^2$. Use prescribed competitors and the exponential length bound from each possible starting point, with only polynomially many endpoints. Thus the union in~$\mathcal M$ has expected size at most~$C_\alpha n$ by Cauchy--Schwarz and~\eqref{moments}. This proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{bks}]
+The lower bound for first hits follows from~\eqref{column} with a fixed sufficiently large~$v$. At least half the probability lies in~$O_\alpha(W_n)$ heights. It implies the lower bound for visits.
+
+Fix a vertex~$z=(i,j)$ as in the theorem. Let~$y=(n,[nt])$. Translate the endpoints and~$z$ by the same lattice vector~$b$, ranging over
+\[
+ |b_1|\le\alpha n/32,\qquad |P(b)|\le W_n.
+\]
+There are at least~$c_\alpha n W_n$ such translations. Each translated pair~$b,y+b$ is in the first family of Proposition~\ref{middlelists} with parameter~$\alpha/2$. Every translated vertex~$z+b$ lies in its middle region. By translation invariance of the weights and the selection rule,
+\[
+ c_\alpha n W_n\,\PP(z\in\pi_{n,t})
+ \le \E\sum_b\one_{\{z+b\text{ lies on the selected path from }b\text{ to }y+b\}}
+ \le C_\alpha n .
+\]
+The last step uses distinctness of the translated vertices and the expected union bound of the proposition. This gives the upper bound also for first hits.
+\end{proof}
+
+
+\section{Joining paths from nearby starts}\label{join}
+
+\subsection{The tilted terminal}
+
+For the family selected in~\eqref{tilt} the map~$i\mapsto Y_s(i)$ is nondecreasing. In fact distinct hits imply disjoint prefixes by the common continuation property. Their order follows from planarity up to the first hit. If a vertex is common to the two prefixes up to their respective first hits, their shared suffix from this vertex forces equality of the hits. This suffices even if a path later returns to an earlier column.
+
+Suppose first~$s\le N/2$ or~$s=N$. On an initial interval of length~$W_s$ the expected number of distinct hits is bounded by an absolute law-dependent constant. Indeed test~\eqref{root} at the two extreme starts of the interval. Up to integer rounding all the first hits then lie within~$(H+2)W_s$ of the projected central height, except with probability~$C e^{-c_1 H^\omega}$. Each prefix is minimizing in the shorter strip to its endpoint. This follows by testing any improvement followed by the same continuation, since the prefix is a valid strip crossing with the face edges omitted. It follows that all their reduced costs are at most~$Z Q_s$ for a variable~$Z\ge1$ with a uniform stretched exponential tail. For details, for~$1\le H\le s^\xi$ and large~$s$, use~\eqref{pairstrip} with parameter~$H+2$ and~$v=H$ on the tested interval. Then~$Z$ can be bounded by~$C(1+H)^{D+3}$ with exceptions of the stated form. For larger~$H$, retain~\eqref{root} and use prescribed paths of length at most~$C(s+H W_s)$ for all the possible endpoint pairs. Their number is polynomial in~$H$ since~$s\le H^{1/\xi}$, and the bound on the reduced costs is again polynomial in~$H$ outside probability~$C e^{-c_2 H}$. This proves the tail statement, increasing the exponent of the polynomial if necessary.
+
+Represent each distinct first hit by a path. Their prefixes are vertex-disjoint. With deterministic~$Z_0\ge1$, on~$Z\le Z_0$ their number is at most the cover mass in Lemma~\ref{mass} for~$Z_0$, enlarging the initial interval if necessary. Sum by dyadic ranges of~$Z$ as in Proposition~\ref{middlelists}. This gives a bounded mean, in fact bounded moments of every fixed order. Bounded~$s$ are included by the deterministic count of possible starting heights.
+
+By monotonicity the number of changes on this interval of consecutive integer starts is one less than the number of different heights. The indicators of change have identical expectations by vertical stationarity. Therefore
+\[
+  \PP(Y_s(0)\ne Y_s(1))\le C/W_s.
+\]
+Use the union bound for shifts by~$r$. If~$N/2<s<N$, equality at~$\lfloor N/2\rfloor$ implies equality at~$s$, and the scales are comparable by~\eqref{growth}. This proves the upper bound in~\eqref{coalfree}.
+
+For the lower bound first take~$s\le N/2$ or~$s=N$. By~\eqref{root}, for any~$r\ge C_1 W_s$ the probability of distinct hits is at least~$1/2$, for large fixed~$C_1$. For smaller~$r$ use the union bound for failures of equality along~$\lceil C_1 W_s/r\rceil$ successive shifts by~$r$. More precisely, for~$k=\lceil C_1 W_s/r\rceil$,
+\[
+  1/2\le\PP(Y_s(0)\ne Y_s(kr))
+          \le k\,\PP(Y_s(0)\ne Y_s(r)).
+\]
+For~$N/2<s<N$ distinct final endpoints imply distinct first hits, and~$W_N\asymp W_s$. This proves~\eqref{coalfree}.
+
+\subsection{Both endpoints shifted}
+
+We use a deterministic fact about the strip. Take two selected geodesics with starts in nondecreasing order on the initial face and ends in nondecreasing order on the other. If both go through~$v$, then every selected geodesic between intermediate starts and intermediate ends goes through~$v$.
+
+To prove this fact, first observe that exchanging their portions after~$v$ gives the selected paths for the crossed assignment. The paths in the crossed assignment must meet by planarity when both orders are strict, so the sum of their cost pairs is no smaller in lexicographic order than that of the original assignment. Exchange at~$v$ gives the converse, and each individual minimum is attained by the exchanged paths. Equal starts or ends give the assertion directly by uniqueness of the common part.
+
+For a fixed end the starts whose paths to it pass through~$v$ form an interval among the integer sites of the initial face. Indeed two such paths join at or before~$v$ and form a simple arc between their starts up to their first common point. An intermediate path must meet this arc, since the end is on the other face. If the joining point is the end the claim is immediate. Otherwise the arc and the initial face segment between its endpoints bound a region which a path from an intermediate start must leave. There are no other visits to either face by the interiors of the paths, by the omitted face edges. The selected path continues from its hit along the corresponding tree path, through~$v$. The same statement holds for fixed start by reversal. Apply these interval properties first with each extreme end and then with each intermediate start, using the crossed assignment already proved. This establishes the deterministic fact.
+
+Use now the second family of Proposition~\ref{middlelists} and the early and late strips in its proof. We may exclude an event of probability~$C e^{-c_1 N^\omega}$ on which there could be a return to the early strip after a visit to~$\mathcal M$, or to~$\mathcal M$ after a visit to the late strip, for some selected path in this family. To verify this, impose length at most~$C N$ for all paths and total reduced cost at most~$\epsilon N$ for small fixed~$\epsilon$. Use the ordinary tests and~\eqref{repair} on the original endpoints, whose slopes differ from~$t$ by~$o(1)$. Also impose a free lower bound of the norm minus~$\epsilon N$ for every pair in the resulting box. A return would give a backward displacement with first coordinate at most~$-\alpha N/4$. Its norm minus~$\ell$ is at least~$c_\alpha N$ uniformly by strict convexity and compactness. Split the whole path into the return and the two remaining portions, each bounded below after linear subtraction by~$-\epsilon N$. Taking~$\epsilon$ sufficiently small excludes this possibility with the indicated failure probability.
+
+
+Take the shifted pairs defining~$\gamma_i$ for~$0\le i\le\lfloor W_N\rfloor$. On the good event just obtained, take a representative path for each successive constant run of lists~$L_i$. Take the sets of ordered pairs in the proof of~\eqref{product}, formed from the two crossing pieces. These sets for different runs are disjoint. Indeed, if two representatives share a pair~$(x,y)$, every intermediate path goes through both~$x$ and~$y$ by the deterministic fact. By the no-return condition these vertices enclose all its visits to~$\mathcal M$ in that order. Uniqueness between~$x$ and~$y$ gives the same list for the entire interval, contradicting distinctness of the runs.
+
+Thus the product of the cover masses bounds the number of constant runs, even if a list occurs more than once. Its expectation on the good event is bounded exactly as in the proof of~\eqref{moments}. The discarded event contributes at most~$C(1+W_N)e^{-c_1 N^\omega}$. By translation invariance the expected number of changes is~$\lfloor W_N\rfloor\PP(L_0\ne L_1)$, giving the upper bound for~$r=1$ and hence all~$r$. For~$r\ge C_\alpha W_N$, test the first hit of the middle column for~$\gamma_0,\gamma_r$ by~\eqref{column} and translation. Their heights differ with probability at least~$1/2$ for a large enough constant. This implies different lists. For smaller~$r$ use the same subdivision into shifts by~$r$ as for~\eqref{coalfree}. This proves~\eqref{coalpin}.
+
+\subsection{Passage to a half-plane}
+
+View the family of paths from the integer starting heights as a countable array of nearest-neighbor steps, extending any finite path by a stop symbol. Equip the array with the product topology and include all primary and secondary weights on the half-plane, extending those outside each strip by independent samples. The laws are tight since the array space is compact and the weight marginal is fixed. Any subsequential limit has infinite simple paths, since each initial path has at least~$N$ steps and has no repeated vertex. Every finite subpath is primary minimizing in the half-plane with the boundary vertical edges omitted. Indeed any fixed alternative finite path lies within the finite strips for all sufficiently large~$N$, apart from the omitted boundary, and violation by a strict primary inequality is an open event on the specified finite path cylinder. Use the countably many comparisons. Continuations from a shared vertex coincide, since any violation is witnessed at finite indices.
+
+For clarity, these paths have direction~$(1,t)$ almost surely. By the coarse direction estimate in~\cite[Section~2]{prof}, for each fixed~$\delta>0$ the probability that any displacement of length at least~$l$ from a prescribed start to a vertex of its path makes angle greater than~$\delta$ with~$(1,t)$ is at most~$C_\delta e^{-c_\delta l^\omega}$, uniformly in~$N$. The event is open in the step array, so the same bound holds in the limit. Use a countable sequence~$\delta\downarrow0$ and the fact that a simple infinite path eventually leaves every finite box. In particular every column is reached in finite time. For fixed~$i,j,s$ the event of different first-hit heights is then a continuity event in the limit, because both hits have occurred after finitely many steps. Thus~\eqref{coalfree} passes to the limit. Since~$W_s\to\infty$, every fixed pair joins almost surely, and there are only countably many pairs. We make no uniqueness assertion for the law of the subsequential limit. This finishes Theorem~\ref{coal}.
+
+\begin{cor}\label{intensity}
+In the family~\eqref{tilt} and in any of the half-plane limits, the probability a prescribed height is a first hit at column~$s$ from at least one of the starting heights is comparable to~$W_s^{-1}$.
+\end{cor}
+
+\begin{proof}
+For fixed~$s$, the nondecreasing image map~$Y_s$ tends to~$\pm\infty$ at the corresponding ends of~$\Z$. Indeed~$Y_s(i)-i$ has a common proper distribution by stationarity, giving convergence of the heights in probability to the respective infinities, and monotonicity upgrades it to almost sure convergence. Send one unit from~$i$ to~$Y_s(i)$ if~$Y_s(i-1)\ne Y_s(i)$. Precisely the attained heights receive one unit. By stationarity and summing the nonnegative probabilities over displacements, expected mass received at zero equals expected mass sent there. Apply~\eqref{coalfree} at~$r=1$.
+\end{proof}
+
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Ale} K.~S.~Alexander, \emph{Geodesics, bigeodesics, and coalescence in first passage percolation in general dimension}, \href{https://arxiv.org/abs/2001.08736}{arXiv:2001.08736}.
+\bibitem{BGHH} R.~Basu, S.~Ganguly, A.~Hammond and M.~Hegde, \emph{Interlacing and scaling exponents for the geodesic watermelon in last passage percolation}, \href{https://arxiv.org/abs/2006.11448}{arXiv:2006.11448}.
+\bibitem{BK} J.~van den Berg and H.~Kesten, \emph{Inequalities with applications to percolation and reliability}, J. Appl. Probab. \textbf{22} (1985), 556--569.
+\bibitem{DEP} B.~Dembin, D.~Elboim and R.~Peled, \emph{Coalescence of geodesics and the BKS midpoint problem in planar first-passage percolation}, \href{https://arxiv.org/abs/2204.02332}{arXiv:2204.02332}.
+\bibitem{cor} \emph{Contacts without curvature in planar lattice first-passage percolation}, companion research draft.
+\bibitem{int} \emph{The fluctuation scale from a single second difference in planar first-passage percolation}, companion research draft.
+\bibitem{reg} \emph{Curvature and conditional crossings in planar first-passage percolation}, companion research draft.
+\bibitem{use} \emph{Shape regularity for useful laws in planar first-passage percolation}, companion research draft.
+\bibitem{prof} \emph{Tilted profiles and curvature in planar first-passage percolation}, companion research draft.
+\bibitem{dir} \emph{Directions with one-third fluctuations in planar first-passage percolation}, companion research draft.
+\end{thebibliography}
+\end{document}

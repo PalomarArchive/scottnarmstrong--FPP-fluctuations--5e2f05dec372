@@ -1,0 +1,244 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Euclidean passage times with linear growth}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Euclidean passage times with linear growth}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\osc}{\operatorname{osc}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\numberwithin{equation}{section}
+\title{The exponent one third for Euclidean FPP\\with an asymptotically linear edge cost}
+\author{\normalsize Research note \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This note treats the complete graph on planar Poisson points with a distance-dependent edge cost~$\phi$. The cost may be a power greater than one at short distances. We assume a bounded difference from a linear function at long distances. The bound on this difference controls the price of removing a vertex, which is the reason no maximum over empty balls is needed.
+
+\section{Statement}
+
+Let~$\mathcal P$ be a Poisson process of intensity one in the plane. Let~$\phi:[0,\infty)\to[0,\infty)$ be nondecreasing and~$\Lambda$-Lipschitz, with~$\phi(0)=0$ and~$\phi(r)>0$ for~$r>0$. Assume there are constants~$a>0$, $B<\infty$ such that
+\begin{equation}\label{linear}
+ |\phi(r)-ar|\le B\qquad (r\ge0)\,.
+\end{equation}
+For instance, take any~$\alpha>1$ and~$R>0$ and use
+\begin{equation}\label{example}
+ \phi(r)=
+ \begin{cases}
+ r^\alpha & r\le R\,,\\
+ R^\alpha+\alpha R^{\alpha-1}(r-R)&r>R\,.
+ \end{cases}
+\end{equation}
+Write~$D(u,v)$ for the minimum of the sum of~$\phi$ of the edge lengths between~$u$ and~$v$, allowing arbitrary intermediate points of~$\mathcal P$. The direct edge is allowed. Write~$\pi(u)$ for a closest Poisson point with a fixed measurable tie rule, and~$X(u,v)=D(\pi(u),\pi(v))$ for the usual projected cost. Let~$F_s(x)=\inf_y D((0,x),(s,y))$.
+
+\begin{thm}\label{main}
+There are~$\mu>0$ and~$C<\infty$ such that for~$s\ge1$ and~$T=D$ or~$X$,
+\begin{equation}\label{tail}
+ \E\exp\left[\left(\frac{|T(0,se_1)-\mu s|}{C s^{1/3}}\right)^{3/2}\right]\le2\,.
+\end{equation}
+For every~$s>0$ and~$x,y,\lambda\in\R$,
+\begin{equation}\label{increment}
+ \E e^{\lambda(F_s(x)-F_s(y))}\le \exp\big(6B\Lambda\lambda^2|x-y|\big)\,.
+\end{equation}
+\end{thm}
+
+For~\eqref{example} the constant in~\eqref{tail} can depend on~$R$. The power cost without truncation is treated in~\cite{power} with a logarithmic loss. Here we give the adjustments needed to the proof of the flat increment criterion in~\cite{flat}. That proof uses the scale induction of~\cite{AB}. We include the stronger tail estimate, which also applies to the two conclusions of the criterion in~\cite{flat}.
+
+\section{Metric estimates}
+
+Inserting a prescribed point on an edge, or deleting any one vertex from a list by direct connection, increases cost by at most~$3B$ by~\eqref{linear}. Consequently
+\begin{equation}\label{triangle}
+ D(u,w)\le D(u,v)+D(v,w)+3B
+\end{equation}
+even when~$v$ is a prescribed point outside~$\mathcal P$. A cut at a point of the drawn path has the reverse inequality with the same allowance, using the cost of the specified path on the left. Movement of either endpoint costs at most~$\Lambda$ times the displacement by using the old list of intermediate points. We can restrict the minimization to simple lists since repeated visits can be deleted.
+
+\begin{lemma}\label{long}
+For some~$c,C>0$, the probability that a simple list from~$u$ with any final endpoint has Euclidean length at least~$l$ and cost at most~$t$ is at most~$C\exp(Ct-cl)$. This holds also uniformly over starts in a fixed unit square and in a finite cylinder with periodic transverse coordinate.
+\end{lemma}
+
+\begin{proof}
+Choose~$b>0$ large enough that~$\int_{\R^2} e^{|z|-b\phi(|z|)}\,\diff z\le1/2$. This is possible by~\eqref{linear}, strict positivity off zero and dominated convergence. For a list of~$k$ distinct Poisson points, sum the product of these kernels on the successive displacements from the start up to that list. Its expectation is at most~$2^{-k}$ by the Poisson factorial moment formula and successive integration. On the cylinder each displacement integral is over a subset of the plane. The last edge to the prescribed or free endpoint has length at most~$(t+B)/a$. Sum over~$k\ge0$ and use Markov's inequality. For an entire unit square use one reference start, changing the first edge by a bounded amount in cost and length.
+\end{proof}
+
+The lemma gives existence of minimizers by local finiteness. It gives also~$\E D(0,se_1)\ge c s$ for large~$s$. By~\eqref{triangle} the expected cost plus~$3B$ is subadditive, so~$\E D(0,se_1)/s\to\mu\in(0,\infty)$. In particular~$\E D(0,se_1)\ge\mu s-3B$. The same time constant holds for~$X$ by the endpoint Lipschitz bound and Gaussian tails of the Poisson distances.
+
+We also have~$\Var D(0,se_1)\le C(1+s)$. First restrict to a large box and resample the unit squares of the Poisson process. If the chosen optimizer uses any points in the replaced square, bypass them from the predecessor of the first to the successor of the last. By~\eqref{linear} and the triangle inequality for Euclidean distance this costs at most~$3B+a\sqrt{2}$ extra, irrespective of how many times the path returns. Otherwise no increase is possible. The number of visited squares is at most~$C$ times one plus the Euclidean length, of expectation~$O(1+s)$ by Lemma~\ref{long} and the direct competitor. Use Efron--Stein for positive increases and take the box limit by bounded convergence. Thus
+\begin{equation}\label{sublinear}
+ \ps{D(0,se_1)-\mu s}=o(s)
+\end{equation}
+by the deterministic bound~$0\le D(0,se_1)\le\Lambda s$.
+
+\section{First common vertex}
+
+We prove~\eqref{increment}. Work on the cylinder~$[-L,L]\times\R/(2L\Z)$ with~$L>s$ large, using shortest Euclidean displacements modulo its period. Conditional on the count, assign uniform labels to the Poisson points. For one point let~$v$ be its transverse position. Add a toll~$u\in[0,3B]$ for using this point. Let~$F^u,G^u$ be the two free-end costs with starts~$x,y$ and abbreviate~$F=F^0$, $G=G^0$. The costs are Lipschitz minima over finitely many simple lists with final edge perpendicular to the target line. The point is redundant at~$u=3B$. With all other coordinates fixed, the identity of~\cite[Section~2]{flat} gives
+\begin{equation*}
+ -\int_{-L}^L \partial_v e^{\lambda F}\,e^{-\lambda G}\,\diff v
+ =-\lambda^2 \int_{-L}^L\int_0^{3B} e^{\lambda(F^u-G^u)}
+ \big(F^u_vG^u_u-F^u_uG^u_v\big)\,\diff u\,\diff v\,.
+\end{equation*}
+This follows by integrating the determinant of the derivatives of the exponentials on the rectangle. The vertical edges cancel by periodicity and the top derivative is zero. One may mollify after periodic extension in~$v$ and constant extension at the toll boundaries, using uniform convergence on the boundary and weak convergence of tangential derivatives.
+
+At a nonzero determinant both optimizers must use the point, and the toll derivatives equal one. This statement holds almost everywhere by differentiating each candidate and the minimum. At positive toll every zero-toll optimizer must then use the point and remains optimal. Thus~$F^u-G^u=F-G$ there. Choose the zero-toll lists with a common tail from their first common point. Positive costs give the same order of the common vertices, and optimality permits exchanging tails. At any later common vertex the incoming and outgoing edges agree, so the determinant is zero. At the first one, the outgoing derivative cancels and the difference of the incoming derivatives is bounded in absolute value by~$2\Lambda$.
+
+The absolute toll integrals sum to at most~$6B\Lambda\lambda^2 e^{\lambda(F-G)}$. The common translation derivative in all transverse coordinates is the negative starting derivative, by transverse translation of the cylinder. As the coordinates are uniform and independent given the count, averaging gives~$|\partial_x\log \E e^{\lambda(F-G)}|\le6B\Lambda\lambda^2$ almost everywhere. Integrate from~$y$ to~$x$. Letting~$L\to\infty$ gives~\eqref{increment}, by Lemma~\ref{long} and boundedness for fixed~$s$, using identical Poisson points on the defining square. When~$B=0$ the costs are deterministic.
+
+
+\section{Disjoint witnesses for lower deviations}\label{witness}
+
+The positive deterministic lower bound on cost per unit length used in~\cite{flat} can fail here. In particular we need to allow very long transverse displacements in a single step of an arbitrarily long path. The following form of the van den Berg--Kesten inequality takes care of this point. It also avoids any need to localize the individual costs in the lower deviation estimate.
+
+\begin{lemma}\label{BK}
+Let~$(I_i,J_i)_{i=1}^n$ be deterministic pairs of compact segments or points. Put
+\begin{equation*}
+ Y_i=\inf_{v\in I_i,w\in J_i}D(v,w)\,.
+\end{equation*}
+Let~$S$ be the infimum of the sum of the costs of~$n$ paths joining these pairs with pairwise disjoint sets of intermediate vertices. For~$\rho>0$,
+\begin{equation}\label{disjoint}
+ \E e^{-\rho S}\le \prod_{i=1}^n\E e^{-\rho Y_i}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First work with finitely many fixed sites activated by independent Bernoulli variables of parameters at most~$1/2$. For two increasing events~$A,B$, write~$A\square B$ for the event that there are disjoint subsets of the active sites that already imply~$A,B$ respectively. Denote sections when the last variable is~$0,1$ by corresponding subscripts and its parameter by~$p$. Then
+\begin{align*}
+ (A\square B)_0&=A_0\square B_0\,,\\
+ (A\square B)_1&\subset (A_1\square B_0)\cup (A_0\square B_1)\,.
+\end{align*}
+The intersection on the right contains~$A_0\square B_0$. With~$a_j=\PP(A_j)$ and~$b_j=\PP(B_j)$, induction from zero variables and~$1-2p\ge0$ give
+\begin{equation*}
+ \PP(A\square B)\le(1-2p)a_0 b_0+p a_1 b_0+p a_0 b_1
+ \le\PP(A)\PP(B)\,.
+\end{equation*}
+The difference in the last inequality is~$p^2(a_1-a_0)(b_1-b_0)$. Iterate, using the union of the first witnesses, to bound the probability of simultaneous disjoint witnesses by the product of the probabilities.
+
+For~$t_i>0$ apply this to~$\{Y_i<t_i\}$, increasing events in the active set. Integrate with density~$\prod_i \rho e^{-\rho t_i}$ on the positive orthant. The integral of the indicator of simultaneous disjoint witnesses dominates~$e^{-\rho S}$, by taking the upper orthant based at the costs of any one admissible family. The integral on the product side gives the right-hand side of~\eqref{disjoint}.
+
+Finally restrict the Poisson process to a box and move all points of each cell of a fine partition to the cell center, keeping one site per occupied cell. These are independent Bernoulli sites with parameters at most~$1/2$ for a fine enough partition. Almost surely the finitely many points eventually have distinct cells. Continuity of the costs of finite lists, uniformly in the compact endpoint sets, gives convergence of both minima. Use bounded convergence, and then expand the box to the plane. Every finite family is eventually available, giving convergence of the infima.
+\end{proof}
+
+\section{Transfer to point costs}\label{transfer}
+
+Normalize all costs by~$\mu$, including~$\phi$, and put~$D_s=D(0,se_1)$. We use Sections~3--5 of~\cite{flat}, giving the changes here. Suppose that~$\ps{D_s-s}/s^{1/3}$ is unbounded on~$s\ge1$. For~$A\to\infty$ use the first equality at~$N$ in
+\begin{equation}\label{trial}
+ Q_s=A s^{1/3}\,,\quad W_s=\sqrt{sQ_s}\,,\quad
+ \ps{D_s-s}\le Q_s\quad(1\le s\le N)\,,\qquad \ps{D_N-N}=Q_N\,.
+\end{equation}
+By continuity and~\eqref{sublinear}, $N\to\infty$ and~$Q_N/N\to0$. All constants below are uniform for sufficiently large~$N$. Write~$s\asymp N$ when~$s/N$ is bounded above and below by fixed positive numbers.
+
+\paragraph{Cells.}
+For two cells of width~$W_s$ on faces at longitudinal separation~$s\asymp N$ and with transverse centers separated by at most~$Rs$ let~$Z$ be the supremum of~$|D(v,w)-|v-w||$ between the cells. For~$s\le c_R N$ we have
+\begin{equation}\label{weak}
+ \ps{Z}\le C_R Q_s\,.
+\end{equation}
+The constant is independent of the lower ratio bound in~$s\asymp N$. Indeed the dyadic connections in~\cite[Lemma~3.1]{flat} use only the estimates in~\eqref{trial}, a bounded cost on bounded sets, and concatenation. To recall the argument, center a rectangle of diameter at most~$t/8$ at~$te$ for a unit vector~$e$, within transverse distance~$D_0 W_t$ of its axis. Join the centers of its nested dyadic rectangles moved back by~$2^{-j}te$ at level~$j$, starting from zero. The maximum random cost error above Euclidean length over the steps at level~$j$ has norm~$O((1+j)2^{-j/3}Q_t)$ and the Euclidean excess over projection is~$O(D_0^2 2^{-j}Q_t)$. Stop at bounded scale. By~\eqref{triangle} the extra deterministic price is~$O(\log(2+t))$, absorbed by~$Q_t$. Extend or shorten the center chord by~$s/16$ at each end and use these connections to estimate both signs of the cost error, applying~\eqref{trial} to the two central lengths. The same proof allows rectangles of diameter at most~$s/128$ and transverse radius at most~$D_0 W_s$ about the line of centers with a constant depending also on~$D_0$.
+
+\paragraph{Sums of crossing costs.}
+Partition faces at spacing~$s$ into cells with centers indexed by~$j\in\Z$ at heights~$jW_s$. Write~$Y(j,k)$ for the free minimum between cells on consecutive faces and put~$d=k-j$. With~$R$ sufficiently large and fixed, for~$|d|W_s\le R s$ we have
+\begin{equation}\label{slope}
+ Y(j,k)\ge s+c Q_s d^2-C Q_s-Z
+\end{equation}
+by the Euclidean chord. For~$|d|W_s>R s$, a union bound over the unit squares covering the initial cell in Lemma~\ref{long} gives
+\begin{equation*}
+ \PP\big(Y(j,k)\le s+c|d|W_s\big)\le C e^{-c' |d|W_s}
+\end{equation*}
+with~$c$ sufficiently small. In particular for every fixed~$\lambda>0$ in this latter range
+\begin{equation}\label{large}
+ \E\exp\big(\lambda(s-Y(j,k))/Q_s\big)
+ \le e^{-c\lambda |d|W_s/Q_s}+C e^{\lambda s/Q_s-c'|d|W_s}
+ \le C_\lambda e^{-c_\lambda |d|}\,.
+\end{equation}
+Consequently for a small fixed~$\theta>0$ and~$s\le c_R N$,
+\begin{equation}\label{sum}
+ \sum_{d\in\Z}\E\exp\big(\theta(s-Y(0,d))/Q_s\big)\le C\,.
+\end{equation}
+
+Take~$n$ steps. Almost surely no Poisson point lies on any face. Cutting a simple minimizing list at successive first hits of interior faces produces paths with disjoint intermediate vertices, even if several cuts are on the same edge. Inserting the cuts adds at most~$C n$ to the cost, by~\eqref{linear}. For a fixed sequence of cells starting at~$j_0=0$ the sum of the costs of these pieces is at least the~$S$ in Lemma~\ref{BK}. Use~\eqref{disjoint} and sum over sequences, allowing every final cell. By~\eqref{sum},
+\begin{equation}\label{amp}
+ \E\exp\big(\theta(ns-D_{ns})/Q_s\big)\le C^n\,.
+\end{equation}
+For the opposite sign, take the point costs along the straight row restricted to vertices in balls of radius~$C_0 s$ about their starts. These dominate the free costs and are at most~$\Lambda s$. For~$C_0$ sufficiently large, by Lemma~\ref{long} they agree with the free costs except with probability~$C e^{-c s}$ each. Hence each centered restricted cost has norm at most~$C Q_s$. They are independent in each residue class modulo~$\lceil 2C_0\rceil+1$. Hölder's inequality across classes and~\eqref{triangle} give~\eqref{amp} for the opposite sign with~$\theta$ decreased. The constants are independent of~$n$.
+
+
+Given~$l\asymp N$ take~$s=l/n$ for a sufficiently large fixed~$n$. The factor~$Q_l/Q_s=n^{1/3}$ gives~$\E e^{k|D_l-l|/Q_l}\le C_k$ for every fixed~$k$. As at the end of~\cite[Lemma~3.1]{flat}, this gives
+\begin{equation}\label{strong}
+ \E e^{k Z/Q_s}\le C_{R,k}
+\end{equation}
+for every fixed~$k$ and~$s\asymp N$. Indeed take connecting distances~$\tau s$ in place of~$s/16$, with fixed~$\tau$ small enough in terms of~$k$. The deterministic projection error may depend on~$\tau$ in units of~$Q_s$. The random error has norm~$C\tau^{1/3}Q_s$ with~$C$ independent of~$\tau$, and the central lengths have the improved point estimate. This proves~\eqref{strong} by Hölder's inequality. We obtain also the rectangle version of~\eqref{weak} for arbitrary fixed comparable lengths.
+
+\paragraph{From a line to a point.}
+Set~$s=N$, $Q=Q_s$, $W=W_s$ and~$b_s=\E F_s(0)$, using normalized costs. We claim
+\begin{equation}\label{small}
+ Q^{-1}\sup_{|x|\le W}|F_s(x)-b_s|\longrightarrow0\,,\qquad
+ Q^{-1}(D_s-b_s)\longrightarrow0\quad\text{in probability}\,.
+\end{equation}
+Here are the changes to Section~4 of~\cite{flat}. By Lemma~\ref{long}, except with probability~$C e^{-c s}$ all minimizing paths to the line from~$|x|\le W$ have length at most~$C_0 s$, using the direct competitor and a union bound over the unit squares along the initial interval. Also~$|F_s(x)-s|\le C s$ deterministically. On this length event the tube argument there uses only the cell and rectangle estimates and a fixed number of cuts and concatenations. Both operations now have bounded cost errors. Specifically, summing~\eqref{slope} over endpoint cells, with~$R>C_0+2$, bounds~$\ps{\sup_{|x|\le W}|F_s(x)-s|}$ by~$C Q$ and confines all endpoints to~$|y|\le H W$ off probability~$C e^{-cH^2}+C e^{-c s}$. Extend the chord to~$(-Ds,0)$ and~$((1+D)s,0)$ with~$D>4C_0+4$. The extensions and original path together cost at most the extended chord length plus~$C H^2 Q$, with the same type of error probability. For transverse coordinate near~$jW$ use rectangles of width~$W$ and longitudinal length at most~$s/(500(1+|j|))$. The two connections to a visited rectangle have summed Euclidean length at least the extended chord length plus~$c j^2 Q-C Q$. Their cost errors have norm~$C Q$ by the rectangle estimate, since their transverse radii relative to these new chords are~$O(W)$. Summing over the~$O(1+|j|)$ rectangles per~$j$ with~$|j|\ge C_1H$ gives confinement to a tube of half-width~$C_2 H W$ with failure probability~$C e^{-cH^2}+C e^{-c s}$ for fixed large~$H$.
+
+Line costs restricted to disjoint tubes use independent Poisson points. Thus comparing starts at~$0$ and~$4 C_2 H W$, truncating the normalized errors at~$\pm H$ as in~\cite[Proposition~4.3]{flat}, gives
+\begin{equation*}
+ \limsup_N 2\Var F_s(0)/Q^2\le
+ \limsup_N C H W/Q^2+o_H(1)=o_H(1)
+\end{equation*}
+by~\eqref{increment}. The estimate of the modulus of continuity in~\cite[Lemma~4.2]{flat} applies with an additional~$O(1)$ cost for cutting and concatenating at the face~$\tau s$. For displacement~$hW$ the deterministic chord change on confinement is~$O_H(h Q/\tau)$, and the maximum random error has norm~$O_H(\tau^{1/3}\log(2/\tau) Q)$ by~\eqref{weak} over polynomially many pairs of cells in~$1/\tau$. Choosing~$H$ large, then~$\tau$ small, then~$h$ small, gives the first convergence in~\eqref{small} by a finite mesh.
+
+For the two tilted lines whose normals make angles~$\pm hW/s$ with the axis, the same concentration at one start holds by isotropy. A minimizing path from zero to the original line ending at~$|y|\ge hW$ projects at least~$h^2 Q/3$ beyond one of them for large~$N$. On the length event its first hit of that line lies in~$B(0,C_0 s)$. Lemma~\ref{long} applied to all unit squares in this ball shows that except with probability~$C s^2 e^{-c h^2 Q}$ every remaining piece of length at least~$h^2 Q/3$ costs at least~$c h^2 Q$, with~$c>0$ small. The split costs at most a constant extra. Thus a tilted line would be cheaper by~$c h^2 Q-O(1)$, with probability tending to zero. Rerouting the final part at~$(1-\tau)s$ uses the same modulus estimate as above. This proves the second convergence.
+
+\paragraph{Nonrandom error.}
+By~\eqref{small}, the improved point estimate, and~$\E D_s\ge s-O(1)$, we have~$b_s\ge s-o(Q)$. If along a subsequence~$b_s\ge s+4\eps Q$ for some~$\eps>0$, set
+\begin{equation*}
+ B_d(\lambda)=\E \exp\big(\lambda(s+2\eps Q-Y(0,d))/Q\big)\,.
+\end{equation*}
+For fixed~$d$, the probability of~$Y(0,d)<s+3\eps Q$ tends to zero by the first part of~\eqref{small}, since~$Y(0,d)$ dominates the minimum line cost on the starting cell. By~\eqref{strong}, \eqref{slope} and~\eqref{large}, the integrands are uniformly integrable for fixed~$d\in\Z$ and~$\lambda>0$ and~$B_d(\lambda)\le C_\lambda e^{-c_\lambda|d|}$, with constants allowed to depend on~$\eps$. For~$\lambda>1$, on~$Y(0,d)\ge s+3\eps Q$ the integrand is at most~$e^{-(\lambda-1)\eps}$ times its value at one. Thus
+\begin{equation*}
+ \limsup_N \sum_d B_d(\lambda)
+ \le e^{-(\lambda-1)\eps}\sum_d\limsup_N B_d(1)<1
+\end{equation*}
+for~$\lambda$ sufficiently large. Fix such a~$\lambda$ and then a sufficiently large~$s$ with sum less than one. The argument for~\eqref{amp} with Lemma~\ref{BK} now gives
+\begin{equation*}
+ \E\exp\big(\lambda(n(s+2\eps Q-C)-D_{ns})/Q\big)\le1
+\end{equation*}
+for all~$n$, with a fixed cut cost~$C$. Jensen's inequality contradicts~$\E D_{ns}/(ns)\to1$. Therefore~$b_s=s+o(Q)$. The second convergence in~\eqref{small} and uniform integrability at exponential parameter one contradict equality in~\eqref{trial}, where the exponential has expectation two. This proves~$\ps{D_s-s}\le C s^{1/3}$ for all~$s\ge1$.
+
+\section{Improving the tail}
+
+We finish the proof of Theorem~\ref{main}. Use the proved bound with a single fixed~$A$, now at every length. Estimate~\eqref{weak} holds at every~$s\ge s_0$ with fixed~$s_0$ sufficiently large. There is no upper restriction on the lengths of the central chords. Consequently, with~$Q_s=A s^{1/3}$, \eqref{amp} and its upper counterpart hold simultaneously for every~$s\ge s_0$ and~$n\ge1$. Thus
+\begin{equation*}
+ \PP\big(|D_{ns}-ns|\ge C_1 n s^{1/3}\big)\le 2 e^{-n}
+\end{equation*}
+for a large fixed~$C_1$. For~$l\ge1$ and~$u$ sufficiently large consider the threshold~$u l^{1/3}$. We can assume~$u\le C_2 l^{2/3}$ by the deterministic cost bound. Choose~$n=\lfloor\delta u^{3/2}\rfloor$, $s=l/n$, with~$\delta$ small enough that~$s\ge s_0$ and~$C_1 n^{2/3}\le u$. We obtain
+\begin{equation*}
+ \PP\big(|D_l-l|\ge u l^{1/3}\big)\le C e^{-c u^{3/2}}\,.
+\end{equation*}
+By the endpoint Lipschitz bound and Gaussian tails of Poisson distances, the same holds for~$X$. Integrate the tails and restore~$\mu$ to get~\eqref{tail}.
+
+This last argument also applies to the two models of~\cite{flat} under the increment criterion there. Indeed the estimate corresponding to~\eqref{amp} follows for all~$n$ by the residue class argument in~\cite[Lemma~3.1]{flat} once the scale bound holds everywhere. Both models have deterministic linear upper bounds.
+
+\begin{thebibliography}{9}
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}, also \href{https://arxiv.org/abs/2610.42124}{arXiv:2610.42124}.
+\bibitem{flat} \emph{Flat passage times and the exponent one third in planar first-passage percolation}, companion research note.
+\bibitem{power} \emph{A fluctuation bound for planar Euclidean first-passage percolation}, companion research note.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,606 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Power decay of collisions in planar isotropic FPP}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Power decay of collisions in planar isotropic FPP}\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\op}{\mathcal O_1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\Ang}{\operatorname{ang}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lat}{\textup{[L]}}
+\newcommand{\iso}{\textup{[I]}}
+\newtheorem{prop}{Proposition}
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{thm}[prop]{Theorem}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\AB}{\textup{[AB]}}
+\numberwithin{equation}{section}
+\title{Power decay of collisions after resampling the future\\in planar isotropic first-passage percolation}
+\author{\normalsize Proposed proof for discussion \quad\textbullet\quad Not independently verified}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This note addresses the collision probability of Section~7 of~\cite{first}. We propose a compactness argument for a power bound with an unspecified positive exponent. We also strengthen the variance bound by averaging over dyadic ancestors of a random step. The only FPP estimates used are those preceding the variance step of Armstrong and Bou-Rabee~\cite{AB}. The quantitative estimate~$K^{-1/3+o(1)}$ remains open.
+
+\section{Statement}
+
+Work under Assumption~A of~\cite{AB} in~$\R^2$, normalizing the time constant to one. Fix~$1/3\le\chi\le1/2$, and write
+\begin{equation*}
+ Q_s=A s^\chi,\qquad W_s=\sqrt{sQ_s},\qquad \xi=(1+\chi)/2\,.
+\end{equation*}
+Let~$A\ge1$, $N\ge2$ and~$L=Kn\in[N/8,N]$ satisfy the assumptions
+\begin{equation}\label{assumptions}
+ \ps{T_s-s}\le Q_s\quad(1\le s\le N/2),\qquad
+ Q_N\le C_0\sqrt{N\log(2+N)},\qquad \Var T_L\ge c_0 Q_L^2
+\end{equation}
+for fixed~$C_0<\infty$ and~$c_0>0$. Here~$\ps{X}=\inf\{b>0:\E e^{|X|/b}\le2\}$. In the minimum~\cite[(1.4)]{AB} over~$K$ independent slabs choose a measurable minimizing chain from~$0$ to~$Le_1$ with the same rule in both copies. Keep the environment through slab~$i$, and resample all later slabs independently. Write~$P_i$ for the probability that the two transverse positions on face~$i-1$ lie in the same interval~$[jW_n,(j+1)W_n)$ for some integer~$j$. Define~$P_i'$ using face~$i$.
+
+\begin{thm}\label{main}
+There are constants~$\gamma>0$, $C<\infty$ depending only on the fixed law and~$C_0,c_0$ such that, for every integer~$K\ge2$ and all~$N$ sufficiently large depending also on~$K$, under~\eqref{assumptions},
+\begin{equation*}
+ \frac1K\sum_{i=1}^K (P_i+P_i')\le C K^{-\gamma}\,.
+\end{equation*}
+\end{thm}
+
+Write~$X_t$ for the geodesic position in a limiting metric. Consider the chance that two copies with independent environments after~$t$ are within distance~$r$ at~$t$, averaged in~$t$. If this probability barely changes across a large range of resolutions, most of its squared conditional mass in a coarse cell must sit in one much smaller cell. We show that this concentration persists a little way into the future. The key is to bound atypical movements under the squared weights. We test a large deviation at its largest offending scale using a fresh time interval and bound its cost by a coarser collision probability.
+
+Starting from a concentrated cell, the initial geodesic would then be approximately predictable from the environment up to each observation time. Independent time intervals and the curvature of the deterministic cost would force its positional variance to vanish. We select a positive proportion of logarithmic scales where this is impossible. A uniform decrease on these scales yields the power bound. The proof does not identify the size of the decrease.
+
+\section{The limiting metric}\label{limit}
+
+First fix~$K$ and pass to a limit along any sequence satisfying~\eqref{assumptions} with~$N\to\infty$. Allow~$\chi$ to converge in~$[1/3,1/2]$, denoting its limit also by~$\chi$ in the limiting estimates. All estimates of~\cite[Sections 4--5]{AB} apply for each fixed positive ratio of lengths. Their proofs apply with the exponent in~\eqref{assumptions}. Replace~$2/5$ by~$1/3$ in the dyadic sum of Lemma~4.1, the choice of subdivision in Lemma~4.4 and the bound in Lemma~5.2. The normalized cube bounds and tube tails have constants independent of the fixed ratio and~$K$, though the threshold on~$N$ need not.
+
+For~$0\le a<b\le1$ let
+\begin{equation*}
+ D^L_{a,b}(x,y)=
+ \frac{T((aL,xW_L),(bL,yW_L))-(b-a)L}{Q_L}\,.
+\end{equation*}
+Replacing~$T$ by the single restricted slab time between these two planes incurs~$o(1)$ in every fixed moment locally uniformly in~$x,y$, by~\cite[(2.2)]{AB}. We use this replacement for independence and planar ordering. Here and below a sequence of the two times is allowed to converge to distinct fixed times.
+
+\begin{lemma}\label{metric}
+Along a subsequence the fields on any finite collection of time intervals converge jointly in law, locally uniformly in the transverse variables, to continuous functions~$D_{a,b}(x,y)$ with these properties.
+\begin{enumerate}
+\item They are stationary in time within the available interval, and jointly stationary under a common spatial translation. The fields belonging to disjoint time interiors are independent. Increments compose by
+\begin{equation}\label{composition}
+ D_{a,c}(x,y)=\min_z\big(D_{a,b}(x,z)+D_{b,c}(z,y)\big)\,.
+\end{equation}
+For~$x\le x'$ and~$y\le y'$,
+\begin{equation}\label{monge}
+ D_{a,b}(x,y)+D_{a,b}(x',y')\le D_{a,b}(x,y')+D_{a,b}(x',y)\,.
+\end{equation}
+\item Write~$s=b-a$. With either endpoint fixed, the function of the other endpoint
+\begin{equation}\label{stationary}
+ D_{a,b}(x,y)-\frac{(y-x)^2}{2s}
+\end{equation}
+is stationary in law. The joint field is invariant in law under reversing time and negating space, with the endpoints exchanged.
+\item On any pair of intervals of transverse length at most~$s^\xi$, the supremum of the absolute value of~\eqref{stationary} has~$\psi_1$ norm at most~$C s^\chi$. Moreover~$\Var D_{0,1}(0,0)\ge c_0$.
+\end{enumerate}
+All assertions involving given times hold simultaneously for countably many choices of those times. The random fields depend continuously in probability on their time parameters away from zero duration.
+\end{lemma}
+
+\begin{proof}
+The cube estimate~\cite[Proposition 4.2]{AB} gives the moment bound after expanding the Euclidean chord. The remainder vanishes locally uniformly since~$Q_L/L\to0$. Lemma~5.2 there gives tightness on compact transverse sets, by covering them by finitely many overlapping cubes at the given scale. The moment bound implies uniform integrability of squares. The slab replacements give independence, and crossing curves in a planar slab intersect, so interchanging their tails proves~\eqref{monge}. Use near-minimizers and let their tolerance decrease to zero. Time reversal with spatial negation is a rotation by~$\pi$ followed by translation.
+
+We give details about convergence at moving times. Fix a chord of positive limiting duration with bounded rescaled endpoints. An endpoint change by~$o(L)$ longitudinally and~$o(W_L)$ transversely changes the passage time, after subtracting its Euclidean length, by~$o_{\PP}(Q_L)$. To prove this at the right endpoint, reroute the two near-minimizers at a common plane at distance~$\lambda L$ before the original endpoint, for fixed small~$\lambda>0$. With probability at least~$1-Ce^{-c/\lambda^2}$ their crossings are within~$C\lambda^{-1}W_L$ of the original chord, by the tube proof of~\cite[Lemma 5.1]{AB}. The proof there applies to free near-minimizers as well. Its upper bound only needs a cost at most the slab time plus one, and its lower bound uses free times. The length bound confines the paths to the same enlarged box. On the two last pieces the uniform error in approximating the costs by Euclidean lengths is~$O_{\PP}(Q_L\lambda^\chi\log(2/\lambda))$ by the cube bound on polynomially many pairs in~$1/\lambda$. For fixed~$\lambda$ the differences of the two Euclidean lengths, after subtracting the change of longitudinal coordinate, are~$o(Q_L)$ uniformly at those crossings, by the chord expansion. Compare in both directions and then send~$\lambda$ to zero. The same proof works at the start. Together with tightness in the transverse variables this gives the assertion on compact sets in probability.
+
+First extract the joint limit at rational times. For arbitrary time parameters the preceding estimate, also applied by contradiction to two sequences whose time differences tend to zero, gives a modulus in probability on compact sets away from zero duration. Thus the rational limit extends by convergence in probability. Approximation by rational times gives joint convergence for every fixed finite collection and for moving times as asserted. One can choose jointly measurable versions by piecewise constant time approximation with summable error probabilities on each compact parameter set. For~\eqref{composition}, the triangle inequality gives one direction. For the other, the crossing of a free near-minimizer at the intermediate plane is tight in rescaled units by the same tube argument. Restrict the infimum to a large compact set and pass to the limit there, then enlarge the set. The cube estimates summed over integer boxes show that the sum of costs tends to infinity at infinity locally uniformly in the two outer endpoints. Thus the minimum is attained and is continuous in those endpoints. A countable dense set suffices.
+
+To obtain~\eqref{stationary} as a process statement, rotate about the fixed endpoint by angle~$uW_L/(sL)$ to translate the opposite transverse coordinate by a fixed~$u$ in rescaled units. The resulting points differ from the requested translated points by~$O(Q_L)$ longitudinally and~$o(W_L)$ transversely on compact sets. Rotations preserve the joint law of the free times and the Euclidean lengths. Apply the preceding endpoint comparison to the centered times. This proves stationarity of every finite collection of values on the profile. No reflection symmetry of the density is needed.
+\end{proof}
+
+Define~$\cF_t$ as the completed sigma field of all limiting intervals contained in~$[0,t]$, and similarly~$\cG_{u,v}$ for~$[u,v]$. Each is countably generated up to completion by continuity in probability. Algebras on disjoint interiors are independent by subdividing finite families at their common time endpoints and using~\eqref{composition}. The full algebra is generated by the past and the remaining intervals by composition. Consequently conditional copies through any fixed time can be made by keeping the past field and using independent copies of the subsequent field.
+
+\paragraph{Positions at a cut.}
+For a path from~$(a,x)$ to~$(b,y)$ and a time~$a<u<b$, let~$Y_u$ be its minimizing position in~\eqref{composition}. Subtracting the linear interpolation from this position leaves the minimizer of a stationary continuous random function plus~$c z^2$, with~$c=(b-a)/(2(u-a)(b-u))$. This follows from~\eqref{stationary} and independence of the two intervals. The minimizer is a.s. unique for deterministic endpoints. Indeed for each sample the infimum with an additional linear term~$\lambda z$ is concave in~$\lambda$ and differentiable almost everywhere. At differentiability points all minimizing positions agree. By stationarity and completing the square the probability of nonuniqueness is constant in~$\lambda$, hence zero. The same completion of the square shows that the centered position law is independent of~$x,y$. The position has all finite moments by the cube bound. For zero endpoints its mean need not be assumed zero.
+
+By~\eqref{monge}, positions are nondecreasing in either endpoint whenever minima are unique. More generally, if one endpoint is held fixed and the other ordered, any intermediate minimizing position is between the unique positions for strictly bracketing endpoints. This follows by applying~\eqref{monge} to the two competing positions and using uniqueness for the bracket. Positions at finitely many times are consistent by~\eqref{composition} and uniqueness. In particular the portion after an intermediate cut optimizes between its own endpoints. We only need positions at specified times, and do not require uniqueness simultaneously for all random endpoints.
+
+Write~$X_t$ for the position from~$(0,0)$ to~$(1,0)$. It is continuous in probability in~$t\in(0,1)$, by the continuity of the fields in probability, tightness of the minimizing positions locally in~$t$, and uniqueness. The same reasoning gives jointly measurable versions using compact minimization.
+
+\paragraph{Collision probabilities.}
+For each~$t$ use two copies sharing~$\cF_t$ with independent future fields and set
+\begin{equation}\label{prob}
+ p(r)=\int_0^1\PP(|X_t-X'_t|\le r)\,\diff t\,.
+\end{equation}
+All these integrals are measurable by using the common past profile and two independent future profiles in the minimization. Conditional laws given the past can be chosen by integrating out the independent future. The same applies below with additional cuts, by composition. For any grid of width~$r$, the integral of the expected sum of squares of the conditional bin masses is at most~$p(r)$. Conversely, Cauchy--Schwarz on pairs of bins at most~$\lceil R/r\rceil+1$ apart gives
+\begin{equation}\label{doubling}
+ p(R)\le C(1+R/r)p(r)\qquad(0<r\le R)\,.
+\end{equation}
+We will derive a uniform power bound on~$p$ and return to the original chains in Section~\ref{transfer}.
+
+\section{Choosing smaller scales with nonvanishing cost}\label{scales}
+
+Let~$q(s)=\ps{D_{0,s}(0,0)}$. The bound~$q(s)\le C s^\chi$ need not be sharp. We need scales where the size of the cost controls both shorter and longer intervals. The following observation gives the corresponding bound for whole profiles.
+
+\begin{lemma}\label{cube}
+Suppose~$0<s\le1/4$, $B>0$, $0<\lambda<1$ and
+\begin{equation*}
+ q(r)\le B(r/s)^\lambda\qquad (0<r\le 2s)\,.
+\end{equation*}
+On any two intervals of transverse length~$W=\sqrt{sB}$ the supremum of the absolute excess~\eqref{stationary} for duration~$s$ has~$\psi_1$ norm at most~$C_\lambda B$.
+\end{lemma}
+
+\begin{proof}
+Place the time interval in the interior with room~$s/16$ on each side, by stationarity. Let~$v$ be the slope between the centers. Subtract the additive linear cost~$v(y-x)-v^2r/2$ on chords of duration~$r$. The deterministic cost is now~$(y-x-vr)^2/(2r)$, and the remaining random excess at any given pair of points has norm~$q(r)$.
+
+For an upper bound join the two center-line points at times~$s/16$ inside the two ends, with short connections to the variable endpoints. For a lower bound use the center-line points at times~$s/16$ outside, and subtract upper bounds for the short connections. The two fixed long costs are controlled by the hypothesis. The full deterministic cost after subtraction is between zero and~$B/2$.
+
+For clarity, consider a connection ending at a variable point. At remaining time~$r_k=2^{-k}s/16$ use the center-line point shifted by the center of the level~$k$ dyadic subinterval containing the desired endpoint, starting with~$k=0$. The deterministic cost of each step is at most~$C 2^{-k}B$. Among all~$2^{k+1}$ choices the maximum absolute random excess has norm at most~$C(k+1)2^{-k\lambda}B$, by the exponential tail. At level~$k$ join directly to the endpoint. Eventually~$2^{-k}W\le r_k^\xi$, and the original cube bound in Lemma~\ref{metric} makes the norm of the last random error at most~$C(k+1)r_k^\chi\to0$. The last deterministic error also tends to zero. This argument works with the variable point at either end by reversing the construction. Summing the norms proves the lemma.
+\end{proof}
+
+Fix henceforth~$\lambda=1/4$, $\beta=3/4$, and put
+\begin{equation*}
+ g(r)=\max(r^\lambda,r^\beta),\qquad
+ f(r)=\sqrt{r g(r)},\qquad \nu=(1+\beta)/2<1\,.
+\end{equation*}
+
+
+Set
+\begin{equation}\label{envelope}
+ B(h)=\sup_{0<r\le1}\frac{q(r)}{g(r/h)}\qquad (0<h\le1)\,.
+\end{equation}
+Since~$g$ is submultiplicative,~$B(r)\le B(h)g(r/h)$. Also~$B(h)\le C h^\chi$ by Lemma~\ref{metric}. Call a scale~$h$ regular if~$q(h)\ge B(h)/2$. Nondegeneracy at time one ensures~$B(h)>0$ everywhere.
+
+\begin{lemma}\label{vscale}
+For~$0<h\le1/8$ and~$h\le S\le1$,
+\begin{equation}\label{smallvar}
+ \Var D_{0,S}(0,0)\le C (S/h) B(h)^2\,.
+\end{equation}
+In particular~$B(h)\ge c\sqrt h$.
+\end{lemma}
+
+\begin{proof}
+Subdivide the interval into~$m=\lceil S/h\rceil$ equal parts of duration~$s=S/m\in[h/2,h]$. Let~$B=C'B(h)$ with~$C'$ large. For each part let~$U_i(j,k)$ be the absolute excess supremum on cells~$j,k$ of width~$\sqrt{sB}$, divided by~$B$. These independent arrays have uniformly bounded exponential moments at a fixed positive parameter by Lemma~\ref{cube} and~\eqref{envelope}. Let~$k_i$ be the cells of the minimizing positions and~$P=\sum_i|k_i-k_{i-1}|^2$. The kinetic cost on a pair of cells is at least~$B(c|k_i-k_{i-1}|^2-C)$. Consequently
+\begin{equation*}
+ c P\le D_{0,S}(0,0)/B+Cm+\sum_i U_i(k_{i-1},k_i)\,.
+\end{equation*}
+The expectation of the first term is at most~$Cm$ by the straight competitor. For the last term use
+\begin{equation}\label{array}
+ \E\sup_{k_1,\ldots,k_m}\Big(\sum_i U_i(k_{i-1},k_i)-a P\Big)\le C_a m,\qquad a>0,\quad k_0=0\,.
+\end{equation}
+Indeed, exponentiate at a sufficiently small fixed~$\theta>0$ and sum over sequences. Independence bounds the result by~$(C\sum_{k\in\Z}e^{-a\theta k^2})^m$. This proves~$\E P\le Cm$ on taking~$a=c/2$.
+
+Let~$U'_i$ use independent replacements. In the one-sided Efron--Stein bound for~$D_{0,S}(0,0)$ test the new cost on the old minimizing sequence. Its positive increase is bounded by~$B(U_i+U'_i)(k_{i-1},k_i)$. Now~\cite[Lemma 2.4]{AB} applied to a sufficiently small fixed multiple of~$(U_i+U'_i)^2$ gives
+\begin{equation*}
+ \Var D_{0,S}(0,0)
+ \le B^2\E\sum_i(U_i+U'_i)^2(k_{i-1},k_i)
+ \le C B^2(m+\E P)\,.
+\end{equation*}
+This proves~\eqref{smallvar}. Use~$S=1$ for the last assertion.
+\end{proof}
+\section{Estimates at the selected scales}\label{estimates}
+
+At a regular scale~$h$ put~$b=q(h)$, $w=\sqrt{hb}$. We have
+\begin{equation}\label{regular}
+ c\sqrt h\le b\le C h^\chi,\qquad q(r)\le 2 b g(r/h)\quad(0<r\le1)\,.
+\end{equation} Use units~$h,w,b$ for time, space and cost. Thus
+\begin{equation*}
+ D^h_{u,v}(x,y)=b^{-1} D_{hu,hv}(wx,wy),\qquad 0\le u<v\le h^{-1}\,.
+\end{equation*}
+The kinetic term retains exactly the same form. In these units, at duration~$r$, for any two cells of width~$f(r)$,
+\begin{equation}\label{zoomcube}
+ \ps{\sup_{x,y\text{ in the cells}}\left|D^h_{u,u+r}(x,y)-\frac{(y-x)^2}{2r}\right|}\le C g(r)\,.
+\end{equation}
+For~$hr\le1/4$ this follows from Lemma~\ref{cube} with~$B=C b g(r)$, since~$g(z)\le C z^\lambda$ for~$z\le2$. For~$hr>1/4$, $b g(r)$ is bounded below for small~$h$ by~\eqref{regular}. Cover the original cells of width~$\sqrt{hr\, b g(r)}$ by at most~$C(1+\sqrt{b g(r)})$ cells of width~$(hr)^\xi$ each. The logarithm from the maximum is absorbed by~$C b g(r)$.
+
+\begin{lemma}\label{zoom}
+The following estimates are uniform as~$h\downarrow0$ along~\eqref{regular}.
+\begin{enumerate}
+\item In the new units let~$Y_r$ be the minimizing position at elapsed time~$r$ in a chord of duration~$S$ with deterministic endpoints. Let~$\ell$ denote the affine interpolation. For~$0<r\le S/2$ and~$M\ge1$,
+\begin{equation}\label{tail}
+ \PP\big(|Y_r-\ell(r)|>M f(r)\big)\le C e^{-c M^2}\,.
+\end{equation}
+The same estimate holds from the other end.
+\item The laws of the fields~$D^h$ at each fixed positive duration are tight for locally uniform convergence in the two spatial variables.
+\item Every weak limit~$V$ of~$D^h_{0,1}(0,0)$ satisfies~$\E e^{|V|}=2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~$S/4\le r\le S/2$ take zero endpoints, since the centered position has the same law for all endpoints. Compare the minimum with the cost at the straight position. In the cell~$[k f(S),(k+1)f(S)]$ the deterministic cost is at least~$(c k^2-C)g(S)$. The two errors on this cell and the straight errors have norms bounded by~$C g(S)$ by~\eqref{zoomcube}, using a bounded number of cells. Summing exponential tails proves~\eqref{tail} for these times.
+
+For a smaller~$r$ put~$r_i=2^i r$ up to the first~$r_m\in[S/4,S/2]$. Starting with~$L_m=M f(r_m)$ define deterministic bounds
+\begin{equation*}
+ L_i=L_{i+1}/2+(M+i)f(r_i),\qquad i=m-1,\ldots,0\,.
+\end{equation*}
+When the position at~$r_{i+1}$ is within~$L_{i+1}$ of its interpolation, bound the earlier position by the two midpoints with deterministic terminal points at the ends of that interval. This uses ordering and consistency, with no conditioning in the midpoint tail bound. Outside events of total probability~$C\sum_{i\ge0}e^{-c(M+i)^2}$ this gives~$|Y_r-\ell(r)|\le L_0$. Since~$f(2^i r)\le2^{i\nu}f(r)$, we have~$L_0\le CM f(r)$. Reversal handles the other end.
+
+For spatial tightness fix the duration~$S$ and a bounded set of endpoints. Move the initial position~$x$ by~$\delta$ in absolute value, small enough that~$r=\delta^{2/(1+\lambda)}<\min(1,S/2)$. Keep the old minimizing position at elapsed time~$r$ and change the first chord only. The change of kinetic cost has~$L^p$ norm at most
+\begin{equation*}
+ C_p\big(\delta+(\delta f(r)+\delta^2)/r\big)\le C_p r^\lambda\,.
+\end{equation*}
+Both excess terms have~$L^p$ norm at most~$C_p r^\lambda$, even when evaluated at that random position. Indeed, cover possible positions by cells of width~$f(r)$ about the interpolation and apply Cauchy--Schwarz to the~$2p$ moments in~\eqref{zoomcube} and the probabilities in~\eqref{tail}. Interchange the old and new endpoints for the reverse bound. Doing this also at the terminal end gives an~$L^p$ modulus bounded by~$C_p\delta^{2\lambda/(1+\lambda)}$ for either change, with constants allowed to depend on~$S$ and the compact set. The assertion follows by the Kolmogorov criterion with large~$p$.
+
+Finally divide a chord of duration one into a fixed large number~$m$ of equal parts. Write~$B=m^{-\lambda}$ in the new units. The same cell calculation as for~\eqref{array}, with widths~$\sqrt{B/m}$, gives
+\begin{equation*}
+ \E\exp\big(-\theta D^h_{0,1}(0,0)/B\big)\le C^m
+\end{equation*}
+for fixed small~$\theta>0$ independent of~$m,h$. For the positive sign use the straight competitor and independence. Choose~$m$ with~$\theta/B>2$. This gives uniform integrability of~$\exp(|D^h_{0,1}(0,0)|)$. Its expectation is exactly two by the definition of~$q(h)$, since the exponential moment is finite in a neighborhood of the defining parameter. This proves the last assertion.
+\end{proof}
+
+\paragraph{Independence at large transverse separation.}
+A spatially constant random error cannot be excluded from a limit of independent time increments by just considering the transverse profiles. We use locality of the original metric here.
+
+\begin{lemma}\label{mix}
+For~$V_h(x)=D^h_{0,1}(x,x)$ and continuous functions~$F,G$ bounded in absolute value by one,
+\begin{equation}\label{mixing}
+ \sup_{h\text{ regular}}\ \sup_{|z|>5R}
+ \left|\operatorname{Cov}\big(F(V_h(0)),G(V_h(z))\big)\right|
+ \ \longrightarrow\ 0\quad\text{as }R\to\infty
+\end{equation}
+where the supremum is restricted to sufficiently small regular scales.
+\end{lemma}
+
+\begin{proof}
+First the supremum of the absolute positions on all dyadic cuts of the unit chord from zero to zero in the new units is bounded by~$R$ with probability at least~$1-\eta(R)$, where~$\eta(R)\to0$ uniformly in~$h$. To see this, for every dyadic time interval of length~$s=2^{-k}$ use a deterministic endpoint grid of spacing~$f(s)$ covering~$[-R,R]$, including an extra point at each end. Simultaneously for all pairs of grid points the deviations of the minimizing midpoints from their interpolations are bounded by
+\begin{equation*}
+ C f(s)\sqrt{k+\log(2+R)}
+\end{equation*}
+except on events with probabilities summable in~$k$ and of sum tending to zero. This follows by~\eqref{tail} and a union bound over~$2^k C(1+R/f(s))^2$ choices. Order gives the same estimate, with an additional~$f(s)$, for the actual midpoint if its two parents lie in~$[-R,R]$. The sum of the deviation bounds over levels is~$O(\sqrt{\log(2+R)})<R$ for large~$R$, proving the claim by induction.
+
+We explain why these bounds on cuts suffice for confinement of the original free paths. Fix~$h$ first. Return to the sequence of FPP metrics tending to~$D$ in Lemma~\ref{metric}, with a chord of length~$hL$ and zero transverse endpoints. At any fixed finite dyadic mesh the transverse positions of first crossings of any free path of cost at most~$T+1$, in units~$w W_L$, approach the limiting minimizing positions in law. More precisely, the probability of any such crossing outside~$[-3R/2,3R/2]$ has limsup at most~$\eta(R)$. Indeed the tube bound gives tightness for all crossings and the costs at a crossing sum to within one of the minimum. On compact sets the existence of an approximate minimizer outside the open interval passes to the closed-set bound for a true minimizer by uniform convergence and uniqueness. Use the actual starting and terminal points at the two ends of the mesh.
+
+Take~$M=2^k$ equal pieces. Between consecutive crossings every subarc is itself a free near-minimizer. On the preceding event of confinement at the cuts, cover the range of possible endpoints by cells of width~$(h/M)^\xi W_L$. For fixed~$h,R$ there are only polynomially many pairs in~$M$, including the choice of subinterval. By the free version of~\cite[Lemma 5.1]{AB} explained above, all these subarcs are within
+\begin{equation*}
+ C_{h,R}(h/M)^\xi W_L\sqrt{\log(2M)}
+\end{equation*}
+of their chords except with probability at most~$1/M$ for sufficiently large~$L$ at fixed~$M$. This covers possible backtracking too. Let~$L\to\infty$ and then~$M\to\infty$. The limsup probability of a free near-minimizer leaving the strip of transverse half-width~$2R w W_L$ is at most~$\eta(R)$. Only this final bound needs to be uniform in~$h$.
+
+The same applies after transverse translation by~$zwW_L$. Restrict the two free costs to paths staying in the respective strips, using the original density there. Their defining noise sets, the strips enlarged by one, are disjoint for all large~$L$ when~$|z|>5R$. The restricted costs thus are independent. Each agrees with the original on the confinement event, by taking arbitrarily good near-minimizers. Consequently the covariance of the two bounded test functions is at most~$C\eta(R)$ in the limit. The bound is the same for every fixed~$h,z$, proving~\eqref{mixing}.
+\end{proof}
+
+
+\begin{lemma}\label{density}
+There is a constant~$c>0$ uniform over the limiting metrics such that for every large~$T$ there are at least~$cT$ regular scales~$h$ with~$0\le-\log h\le T$ whose logarithms are pairwise at least one apart.
+\end{lemma}
+
+\begin{proof}
+At every sufficiently small regular scale,
+\begin{equation}\label{lowerreg}
+ \Var D_{0,h}(0,0)\ge c B(h)^2\,.
+\end{equation}
+Otherwise take a sequence of metrics and regular scales tending to zero where the ratio tends to zero. By Lemma~\ref{zoom} pass to a limit of the rescaled fields on all integer intervals. The unit cost at zero is a deterministic constant~$a$, and~$\exp(|a|)=2$. By stationarity and continuity every unit cost equals its kinetic term plus~$a$ almost surely. For any fixed integer~$m$ the cost at duration~$m$ between zero endpoints then converges in law to~$ma$. Indeed the optimizing positions at integer cuts are tight by~\eqref{tail}, so one can pass to the minimum on compact sets and then enlarge them. By~\eqref{regular} this implies~$m|a|\le C m^\beta$ for every~$m$, a contradiction.
+
+Put~$l(t)=-\log B(e^{-t})$ for~$t\ge0$. Every secant slope lies between~$\lambda$ and~$\beta$ by submultiplicativity. We claim~$l'(t)=\lambda$ almost everywhere outside a fixed neighborhood of the regular logarithmic scales and of zero. To see this, take a term~$q(r)/g(r/h)\ge B(h)/2$ in~\eqref{envelope}, with~$h=e^{-t}$. Then~$r$ is regular since~$B(r)\le B(h)g(r/h)$. If~$r\ge h$ is sufficiently small, combining~\eqref{lowerreg} at~$r$ with~\eqref{smallvar} gives
+\begin{equation*}
+ (r/h)^\beta B(h)/2\le q(r)\le B(r)\le C(r/h)^{1/2}B(h)\,.
+\end{equation*}
+Thus~$r/h$ is bounded. For larger~$r$ this conclusion follows from~$B(h)\ge c\sqrt h$ and bounded~$q(r)$ when~$r$ is bounded below. Hence away from those neighborhoods all terms approaching the supremum have~$r<h$ separated from~$h$ by a fixed factor. For sufficiently small~$a>0$ the same terms in~$B(e^{-t-a})$ acquire the factor~$e^{-\lambda a}$. The secant bounds give equality, proving the claim.
+
+Finally~$l(T)-l(0)\ge T/3-C$ while~$\lambda<1/3$. Integrating the derivative shows that the indicated neighborhoods have total length at least~$cT$ in~$[0,T]$. A maximal one-separated subset of regular logarithmic scales in that interval covers the neighborhoods up to a fixed enlargement and bounded end errors. This proves the lemma.
+\end{proof}
+
+\section{Concentration in one cell would imply predictability}\label{prediction}
+
+We prove the following uniform decrease. For some fixed~$R>1$, $\eta>0$ and all sufficiently small regular scales~$h$,
+\begin{equation}\label{gain}
+ p(w)\ge h^{1/4}\quad\Longrightarrow\quad
+ p(Rw)\ge(1+\eta)p(w/R)\,.
+\end{equation}
+Assume this fails. Along a sequence of possibly different limiting metrics and regular scales~$h\downarrow0$, put~$p_*=p(w)\ge h^{1/4}$. Then for some~$R_h\to\infty$,
+\begin{equation}\label{flat}
+ p(R_h w)-p(w/R_h)=o(p_*)\,.
+\end{equation}
+All subsequent limits through Section~\ref{collapse-sec} refer to this sequence. We work with cut times~$t\in J_h=[0,1-\sqrt h]$, losing at most~$\sqrt h=o(p_*)$ in any of the collision integrals.
+
+\paragraph{One selected fine cell per coarse cell.}
+Use nested grids of coarse width~$D_h w$ and fine width~$\delta_h w$, where~$D_h\to\infty$, $\delta_h\downarrow0$, $D_h\le R_h$, $\delta_h R_h\to\infty$ and~$D_h/\delta_h$ is an integer. In each coarse cell~$I_j$, omitting boundary fine cells as specified below, select a remaining fine cell~$A_j$ of largest conditional mass given~$\cF_t$, with a fixed tie rule. Write~$x_j$ for its center and~$a_j=\PP(X_t\in A_j\mid\cF_t)$. We may set~$a_j=0$ and~$A_j=\varnothing$ for discarded cells, retaining the center. All choices depend on~$t$ and its past. Write~$\langle Z\rangle=\int_{J_h}\E\sum_j Z_j\,\diff t$ for arrays. The grids and discards can be chosen so that
+\begin{equation}\label{mass}
+ \langle a^2\rangle=(1+o(1))p_*,\qquad
+ \dist(x_j,\partial I_j)\ge \sqrt{D_h}\,w\quad\text{if }a_j>0\,.
+\end{equation}
+Indeed, shift the nested grids together uniformly over one coarse width. A pair within~$w/R_h$ lies in one fine cell with probability at least~$1-1/(\delta_h R_h)$, and outside the margins of width~$2\sqrt{D_h}\,w$ except with probability~$O(D_h^{-1/2})$. Thus one can fix a shift retaining an integrated sum of squared fine masses at least~$(1-o(1))p_*$ after excluding the boundary fine cells. Select the largest among the retained fine cells in each coarse cell. The sum of squares discarded by this selection is bounded by the sum of cross terms between distinct fine cells in each coarse cell, since the largest mass dominates every discarded one. Integrated, those cross terms are at most~$p(D_h w)-(1-o(1))p_*=o(p_*)$.
+
+\begin{lemma}\label{weighted}
+For each fixed~$v\ge1$ and~$M\ge1$,
+\begin{equation}\label{massmove}
+ \limsup_{h\downarrow0}\frac1{p_*}\int_{J_h}\E\sum_j a_j
+ \one_{\{X_t\in A_j,\ |X_{t+vh}-x_j|>M f(v) w\}}\,\diff t
+ \le C e^{-cM^2}\,.
+\end{equation}
+For~$0<v<1$ the same holds with constants depending on~$v$.
+\end{lemma}
+
+\begin{proof}
+Put~$s_k=2^k v$ and~$L_k=M(k+k_0) f(s_k)$, up to the first~$m$ with~$s_m h\ge(1-t)/4$. Fix~$k_0$ so large that~$2^{\nu-1}(1+1/k_0)<1$. We have~$s_m h\le(1-t)/2$ for small~$h$. First use thresholds~$C_* L_k w$ for a fixed sufficiently large~$C_*$. If the threshold at level zero fails, take the largest level~$k$ at which it fails. Here failure means~$|X_{t+s_k h}-x_j|> C_* L_k w$. At the top level, on~$\{X_t\in A_j\}$ failure implies a large deviation of~$X_t$ or~$X_{t+s_m h}$ from the terminal point zero. By~\eqref{tail} from the terminal end (or the nearer end) and comparability of~$f((1-t)/h)$ and~$f(s_m)$, this costs at most~$Ce^{-c M^2(m+1)^2}$ without weights. There is only one possible occupied cell and~$m\ge c\log(1/h)$ for small~$h$ at fixed~$v$. This contribution is~$o(p_*)$.
+
+If~$k<m$, the position at~$t+2s_k h$ is in
+\begin{equation*}
+ B_j=[x_j-C_* L_{k+1}w,x_j+C_* L_{k+1}w]\,.
+\end{equation*}
+Use as initial brackets~$x_j\pm\delta_h w$ and as terminal brackets the two ends of~$B_j$. By ordering, failure at~$k$ requires a midpoint deviation from interpolation for one of these two chords of at least
+\begin{equation*}
+ w(C_* L_k-C_* L_{k+1}/2-\delta_h/2)\,.
+\end{equation*}
+The last display is at least~$c L_k w$ by the choice of~$k_0$ for all sufficiently small~$h$. The event~$E_j$ that such a bracket deviation occurs is measurable through~$t+2s_k h$ and has conditional probability given~$\cF_t$ at most~$Ce^{-c M^2(k+k_0)^2}$ by~\eqref{tail} and independence.
+
+Set~$b_j=\PP(X_{t+2s_k h}\in B_j\mid\cF_{t+2s_k h})$. Integrals in the next calculation are restricted to times with~$k<m$. The contribution at this level is bounded by
+\begin{equation}\label{cs}
+ \langle a\one_E b\rangle
+ \le \langle a^2\one_E\rangle^{1/2}\langle b^2\rangle^{1/2}
+ \le C\sqrt{p_*}\,e^{-c M^2(k+k_0)^2}\langle b^2\rangle^{1/2}.
+\end{equation}
+The centers have at most one point per coarse cell, so each point is in at most~$C(1+L_{k+1})$ intervals~$B_j$. Two points in such an interval are within~$2 C_* L_{k+1}w$. Conditionally independent copies sharing through~$t+2s_k h$, time translation of the integration variable, and~\eqref{doubling} therefore give
+\begin{equation*}
+ \langle b^2\rangle\le C(1+L_{k+1})p(2 C_* L_{k+1} w)
+ \le C(1+L_{k+1})^2 p_*\,.
+\end{equation*}
+For fixed~$v$ this is enough to sum~\eqref{cs}. To make the constants independent of~$v\ge1$, use~$p(f(v)w)=(1+o(1))p_*$ at fixed~$v$ in~\eqref{doubling}, and use~$D_h\ge f(v)$ in counting the overlaps. Then both factors~$1+L_{k+1}$ can be replaced by~$1+L_{k+1}/f(v)\le 1+C M(k+1+k_0)2^{(k+1)\nu}$. The sum of~\eqref{cs} is at most~$C p_*e^{-c M^2}$. Absorb the fixed factor~$C_* k_0$ at level zero by adjusting the constants, using~$\langle a^2\rangle\le C p_*$ for bounded thresholds.
+\end{proof}
+
+\begin{lemma}\label{share}
+For the minimizing positions~$Y_r$ from~$(0,0)$ to~$(1,0)$ in the limiting metric, put~$Z_v^h=Y_{vh}/w$. Under~\eqref{flat}, for every fixed positive rational~$v$,
+\begin{equation}\label{predict}
+ \norm{Z_v^h-\E[Z_v^h\mid\cF_{vh}]}_{L^2}\longrightarrow0\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For fixed~$v>0$ define
+\begin{align*}
+ b_j^v&=\PP(X_{t+vh}\in I_j\mid\cF_{t+vh}),\\
+ q_j^v&=\PP(X_t\in A_j,\ X_{t+vh}\in I_j\mid\cF_{t+vh})\,.
+\end{align*}
+Then~$\langle(b^v)^2\rangle\le p(D_h w)\le (1+o(1))p_*$ by changing the integration variable. Lemma~\ref{weighted} and the margins in~\eqref{mass} give~$\langle a q^v\rangle=\langle a^2\rangle-o(p_*)$. Since~$q^v\le b^v$, expanding the squares yields
+\begin{equation}\label{L2mass}
+ \langle(q^v-a)^2\rangle+\langle(b^v-a)^2\rangle=o(p_*)\,.
+\end{equation}
+
+Let~$m_j$ be a median of the conditional position at~$t+vh$ within~$I_j$ given~$\cF_{t+vh}$, choosing an arbitrary center for zero mass. For every fixed~$\epsilon>0$,
+\begin{equation}\label{median}
+ \int_{J_h}\E\sum_j a_j\one_{\{X_t\in A_j,\ |X_{t+vh}-m_j|>\epsilon w\}}\,\diff t=o(p_*)\,.
+\end{equation}
+Indeed, by Lemma~\ref{weighted} discard exits from~$I_j$ at this cost. For the remaining event first replace~$a_j$ by~$b_j^v$, at cost~$o(p_*)$ by~\eqref{L2mass} and Cauchy--Schwarz since its conditional probability is at most~$b_j^v$. A point farther than~$\epsilon w$ from the median is separated by more than~$\epsilon w$ from at least half the conditional mass in the cell. The integral with weight~$b_j^v$ is thus at most~$2(p(D_h w)-p(\epsilon w))=o(p_*)$ by~\eqref{flat}.
+
+Fix~$H>\max(2v,1)$. Let~$Y^{j,H}$ be the minimizing position at~$t+vh$ on the chord from~$(t,x_j)$ to~$(t+Hh,x_j)$. We claim that
+\begin{equation}\label{shortpred}
+ \lim_{H\to\infty}\limsup_{h\downarrow0}
+ \frac1{p_*}\left\langle a^2\one_{\{|Y^{j,H}-m_j|>2\epsilon w\}}\right\rangle=0\,.
+\end{equation}
+At fixed~$H$ replace~$a_j^2$ by~$a_j q_j^H$ at cost~$o(p_*)$ by~\eqref{L2mass}. The test event is measurable at~$t+Hh$. Thus the resulting integral is bounded by the integral of the test with weight~$a_j\one_{\{X_t\in A_j\}}$. By~\eqref{median} it suffices to compare~$Y^{j,H}$ to~$X_{t+vh}$. On this weighted event the terminal position at~$t+Hh$ lies within~$M f(H)w$ of~$x_j$ outside an error of limsup at most~$C e^{-cM^2}$ after division by~$p_*$, by Lemma~\ref{weighted}.
+
+For the comparison use the two bounding chords from~$x_j\pm\delta_h w$ to~$x_j\pm M f(H)w$. Both mid-interval positions of interest lie between the corresponding positions of these chords on the event just specified, by ordering. Given~$\cF_t$, the expected width of the ordered pair at~$t+vh$ is
+\begin{equation*}
+ 2w\big((1-v/H)\delta_h+M f(H)v/H\big)
+\end{equation*}
+by invariance of the centered position law. The event that the width exceeds~$\epsilon w$ is measurable at~$t+Hh$. In estimating its contribution with the additional restriction~$X_{t+Hh}\in I_j$ retained from~$q_j^H$, replace~$a_j q_j^H$ back by~$a_j^2$, at cost~$o(p_*)$. Markov's inequality and~\eqref{mass} give a normalized limsup at most~$2 M v H^{\nu-1}/\epsilon$. Send~$H\to\infty$ at fixed~$M$, then~$M\to\infty$. This proves~\eqref{shortpred}.
+
+Now take copies sharing through~$t+vh$ with independent continuations. They have the same~$m_j$. Use the triangle inequality in~\eqref{shortpred}. Given~$\cF_t$, the pair of positions~$Y^{j,H}-x_j$ in these copies has the law for a chord from zero to zero of duration~$Hh$ in fields sharing the initial~$vh$, independently of the past. Thus the weights~$a_j^2$ factor out, and their integrated sum is asymptotic to~$p_*$. We obtain convergence to zero in probability of the difference divided by~$w$ for this deterministic short chord, in the double limit of~\eqref{shortpred}.
+
+Finally in each copy compare the short chord from zero to zero with the unit chord. By~\eqref{tail}, at time~$Hh$ the unit chord's position is bracketed by~$\pm M w f(H)$ except with probability~$C e^{-cM^2}$ for sufficiently small~$h$. The expected bracket width at~$vh$ is~$2 M w v H^{\nu-1}$. The same order of limits therefore gives~$Z_v^h-(Z_v^h)'\to0$ in probability for the two unit chords sharing through~$vh$. Fourth moments are uniformly bounded by~\eqref{tail}, giving convergence in~$L^2$. The mean squared difference equals twice the expected conditional variance, proving~\eqref{predict}.
+\end{proof}
+\section{Vanishing positional variance and the contradiction}\label{collapse-sec}
+
+\begin{lemma}\label{collapse}
+Under the conclusion of Lemma~\ref{share}, for every positive rational~$v$ we have~$\Var Z_v^h\to0$.
+\end{lemma}
+
+\begin{proof}
+Set~$Z_0^h=0$. Fix rational~$0\le u<v$ with~$v-u\le1$. Replace the position at~$uh$ by
+\begin{equation*}
+ \widehat Y_{uh}=w\E[Z_u^h\mid\cF_{uh}]
+\end{equation*}
+and minimize anew from there to the terminal point, using the same subsequent environment. Denote the new position at~$vh$ by~$\widetilde Y_{vh}$. We claim
+\begin{equation}\label{replace}
+ \norm{(Y_{vh}-\widetilde Y_{vh})/w}_{L^2}\longrightarrow0\,.
+\end{equation}
+For fixed~$\delta>0$, the old position at~$uh$ is within~$\delta w$ of the predicted one with probability tending to one by~\eqref{predict}. On this event bracket the two continuations by those starting at~$\widehat Y_{uh}\pm\delta w$. Given~$\cF_{uh}$, these two starts are fixed and the later environment has its original law. The expected bracket width at~$vh$ is therefore~$2\delta w(1-vh)/(1-uh)$. This gives convergence in probability after~$\delta\downarrow0$. Fourth moments of the normalized, centered old and new positions are bounded by~\eqref{tail} and conditional Jensen, yielding~\eqref{replace}.
+
+In fact the new position satisfies
+\begin{equation*}
+ \frac{\widetilde Y_{vh}}w
+ =\frac{1-vh}{1-uh}\E[Z_u^h\mid\cF_{uh}]+U_{u,v}^h
+\end{equation*}
+where the error from the new chord's own interpolation,~$U_{u,v}^h$, is independent of~$\cF_{uh}$. Its conditional law is the same for every starting position. By~\eqref{tail}, $\E|U_{u,v}^h|^2\le C(v-u)^{1+\lambda}$. Taking variances in this identity and using~\eqref{replace} gives
+\begin{equation*}
+ \Var Z_v^h\le\Var Z_u^h+C(v-u)^{1+\lambda}+o(1)\,.
+\end{equation*}
+Sum along a fixed equal rational partition of~$[0,v]$ into~$m$ parts, then pass to the limsup in~$h$. The upper bound~$C v^{1+\lambda} m^{-\lambda}$ tends to zero as~$m\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of the uniform decrease~\eqref{gain}]
+Suppose~\eqref{flat} holds. Use Lemmas~\ref{share} and~\ref{collapse}. Along a further subsequence extract joint limits~$D^*_{i,j}$ of the fields on all integer intervals~$0\le i<j$, and deterministic limits~$a_i$ of the positions~$Y_{ih}/w$, with~$a_0=0$. This is possible by Lemma~\ref{zoom} and the vanishing variances. The stationarities and independence of disjoint time interiors pass to this limit. For each fixed integer~$m$,
+\begin{equation}\label{expect}
+ \E|D^*_{0,m}(0,0)|\le C m^\beta
+\end{equation}
+by~\eqref{regular}. For each integer~$i$ and duration~$m$, the limiting cost between~$a_i$ and~$a_{i+m}$ equals the sum of the unit costs along the intervening~$a_k$ and is no larger than the cost through any other specified intermediate points. Indeed these assertions hold before passage to the limit by consistency of the original path. Use locally uniform convergence in law, convergence of the positions to constants, and a countable dense set of competitors.
+
+In particular, at every successive triple of integer times the middle point minimizes the sum of two unit costs. Taking expectations gives~$a_{i+1}=(a_i+a_{i+2})/2$, because the mean excess is constant by~\eqref{stationary}. Hence~$a_i=i a_1$. With~$\mu_*=\E D^*_{0,1}(0,0)$, additivity along this line gives
+\begin{equation*}
+ \E D^*_{0,m}(0,0)=m\mu_*\,.
+\end{equation*}
+As~$\beta<1$, \eqref{expect} forces~$\mu_*=0$.
+
+It remains to show that the cost has no random part. Define~$A(z),B(z)$ to be the excesses of~$D^*_{0,1}(0,z)$ and~$D^*_{1,2}(z,2a_1)$, respectively. They are independent stationary processes. Optimality at~$a_1$ gives for~$S=A+B$
+\begin{equation*}
+ S(a_1+d)-S(a_1)\ge-d^2\qquad (d\in\R)\,.
+\end{equation*}
+By stationarity the same bound holds about each rational center for every rational displacement, simultaneously almost surely. Interchanging the points gives the upper bound~$d^2$. Subdivide any rational interval into arbitrarily many equal pieces to see that~$S$ is constant, using continuity. Independence now makes each increment of~$A$ deterministic, since the variances of the two increments sum to zero. The increments have mean zero. Thus~$A$ is itself constant in space almost surely. Spatial translation gives constancy of the excess in the terminal variable at every rational start. The corresponding statement for the initial variable follows from~$B$ and stationarity in time and space. By continuity there is a single random variable~$V$ such that
+\begin{equation*}
+ D^*_{0,1}(u,v)=V+(v-u)^2/2\qquad(u,v\in\R)\,.
+\end{equation*}
+Applying Lemma~\ref{mix} to the same bounded continuous function of both costs at fixed separation~$z=6R$, passing to the limit along the subsequence and then letting~$R\to\infty$, shows that every such function of~$V$ has zero variance. Hence~$V=\mu_*=0$ almost surely. This contradicts~$\E e^{|V|}=2$ in Lemma~\ref{zoom}. Thus~\eqref{gain} holds uniformly.
+\end{proof}
+
+
+
+\section{From uniform decrease to the original chains}\label{transfer}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First there is~$\theta>0$ such that for every limiting metric as above,
+\begin{equation}\label{powerp}
+ p(r)\le C r^\theta\qquad (0<r<1)\,.
+\end{equation}
+Set~$T=\log(1/r)$. By Lemma~\ref{density} choose at least~$c T$ regular scales in~$aT\le-\log h\le T$ with pairwise logarithmic spacing one, taking~$a>0$ sufficiently small and~$T$ large. Increase the spacing to a large constant depending on~$R$ in~\eqref{gain}, retaining at least~$c_R T$ scales. Indeed~$w$ is within a factor~$\sqrt2$ of~$\sqrt{h B(h)}$, and the secant bounds on~$l$ show that the intervals~$[w/R,Rw]$ for the retained scales can be made disjoint. They lie above~$r$ since~$w\ge c h^{3/4}$. If~$p(w)<h^{1/4}$ for any retained scale then~$p(r)\le r^{a/4}$. Otherwise multiply the decreases~\eqref{gain} along these disjoint intervals, giving~$p(r)\le(1+\eta)^{-c_R T}$. This proves~\eqref{powerp}.
+
+Next consider the limiting positions at the grid cuts~$u=i/K$, $1\le i<K$, in two copies sharing through~$u$. Write~$s=u$ or~$s=(i-1)/K$, and set~$X_0=X_1=0$. We claim that for~$t\in[u,u+1/K]$,
+\begin{equation}\label{movecut}
+ \PP\big(|X_t-X_s|>C K^{-\xi}\sqrt{\log(2K)}\big)\le C K^{-3}\,.
+\end{equation}
+For~$s<t$ enlarge~$[s,t]$ deterministically by repeated doubling inside~$[0,1]$, keeping either its left or right end fixed, until its length is at least~$1/3$. A doubling is possible below~$1/3$ since one complementary interval has at least the current length. For a parent of length~$d$ in this list, the positions at its ends and midpoint lie in
+\begin{equation*}
+ [-C_1\sqrt{\log(2K/d)},C_1\sqrt{\log(2K/d)}]
+\end{equation*}
+except with probability~$O((d/K)^4)$, by the proof of~\eqref{tail} in original units with~$g(r)=r^\chi$. On the parent and its halves the absolute excess, uniformly over positions in this window, is at most~$C_2 d^\chi\log(2K/d)$ except with the same probability. Indeed there are at most~$C\log(2K/d)d^{-2\xi}$ cube pairs, and Lemma~\ref{metric} gives exponential tails. Sum the exceptions over the doubled lengths and include the same position bound at the largest interval.
+
+By composition and the kinetic identity, the deviation at each midpoint from interpolation is at most~$C d^\xi\sqrt{\log(2K/d)}$. The absolute endpoint displacement divided by duration to the power~$\xi$ thus contracts by~$2^{\xi-1}$ from parent to child up to an additive~$C\sqrt{\log(2K/d)}$. At the largest interval the normalized displacement is at most~$C\sqrt{\log(2K)}$. The geometric sum bounds the original displacement by~$C(t-s)^\xi\sqrt{\log(2K/(t-s))}$, proving~\eqref{movecut} since~$t-s\le2/K$.
+
+In the coupling sharing through~$u$, the probability that~$|X_s-X'_s|\le K^{-\xi}$ is at most three times the expected sum of squared conditional bin masses for~$X_s$ at bin width~$2K^{-\xi}$, by adjacent bins and Cauchy--Schwarz. This sum can only increase if we share through~$t$ instead, by conditional Jensen. In this latter coupling, being in the same bin at~$s$ implies distance at most~$C K^{-\xi}\sqrt{\log(2K)}$ at~$t$ outside the exception in~\eqref{movecut} for either path. Integrating over~$t\in[u,u+1/K]$ and summing over~$i$ bounds the mean grid collision by
+\begin{equation}\label{bridge}
+ C p\big(C K^{-\xi}\sqrt{\log(2K)}\big)+C/K\,,
+\end{equation}
+allowing the last step trivially.
+
+Finally, fix~$K$ and return to the sequence of original metrics in Section~\ref{limit}. The rescaled positions of both selected chains on all grid faces converge jointly in law to the positions just used, for the corresponding shared slabs. To see this, the independent single-slab fields converge jointly locally uniformly in space by Lemma~\ref{metric}. The whole vector of selected positions is tight by~\cite[(4.6)]{AB} at fixed~$K$. Every bounded rescaled competitor is admissible eventually, since~$W_L/n\to0$. Passage to the limit in the finite sum gives a minimizing sequence of positions, first testing a countable dense set of competitors. This sequence is unique by composition and uniqueness at every grid cut in each marginal. The coupling is the required one since each side of the shared cut is composed of independent intervals with exactly the joint law of the limiting metric there. The cell width in rescaled units tends to~$K^{-\xi}$. The closed-set bound for convergence in law proves the limsup bound~\eqref{bridge} for either original collision average.
+
+All constants are uniform over these limits. Thus~\eqref{powerp} and~\eqref{bridge} give Theorem~\ref{main} with~any fixed~$\gamma<\min(1,2\theta/3)$ and an enlarged constant, by subsequence contradiction at fixed~$K$.
+\end{proof}
+
+\section{A variance bound in terms of the collision probability}\label{averaged}
+
+One can avoid any explicit logarithm of~$K$ in the variance reduction. The point is to estimate displacements and resampling costs at a uniformly sampled step of the optimizer. At every dyadic scale the average energy of the sampled chord is bounded. An exponential moment for its deviation from its parent's interpolation then propagates to the individual steps.
+
+\begin{prop}\label{logloss}
+Assume the first two bounds of~\eqref{assumptions} and let~$K$ be a power of two. For sufficiently large~$N$ depending on~$K$, with~$p=K^{-1}\sum_{i=1}^K P_i$,
+\begin{equation}\label{logcrit}
+ \Var F\le C K Q_n^2\,p\log^3(e/p)\,.
+\end{equation}
+The same bound holds using~$P_i'$ in place of~$P_i$. The constant is independent of~$K,N,A$. In particular, with the variance lower bound in~\eqref{assumptions}, $\Var F/(K Q_n^2)\to0$ in the order of limits of Theorem~\ref{main}.
+\end{prop}
+
+\begin{proof}
+Write~$x_i=(in,\zeta_i)$ for the chosen chain. Let~$E=(F-T_L)/Q_n\ge0$. By~\cite[(2.3)]{AB} we have~$\ps{E}\le C$ for large~$N$ after~$K$. Dyadically group the slabs into intervals~$I$ of length~$s=2^k n$, with~$m=L/s$ intervals at this level. Use transverse cells~$[j W_s,(j+1)W_s)$ at each end. For each such interval write~$T_I$ for its single restricted slab cost and let
+\begin{equation*}
+ U_I(j,l)=Q_s^{-1}\sup_{u,v}|T_I(u,v)-|v-u||\,,
+\end{equation*}
+with the endpoints in cells~$j,l$. Use zero for~$|j-l|W_s>s/2$. This never affects the selected cells for large~$N$, since all chain slopes are at most~$1/4$. At each level these arrays are independent with uniformly bounded~$\psi_1$ norms entrywise by~\cite[Proposition 4.2]{AB}. Write~$U_I^*$ for the entry at the selected endpoints, and~$P$ for the sum of squared cell-index increments at this level.
+
+Concatenation of small slabs costs at least the sum of the broad slab costs. The Euclidean length penalty, using bounded slopes, therefore gives
+\begin{equation*}
+ c P\le (F-L)/Q_s+Cm+\sum_I U_I^*\,.
+\end{equation*}
+The expectation of the first term is at most~$C(1+m^\chi)$ by the bound on~$E$ and~\cite[Proposition 4.2]{AB} at scale~$L$. Use~\eqref{array} with~$a=c/2$ to conclude~$\E P\le C m$. In particular, for any nonnegative arrays~$B_I$ independent within this level and with uniformly bounded eighth moments entrywise,~\cite[Lemma 2.4]{AB} gives
+\begin{equation}\label{sample}
+ m^{-1}\E\sum_I B_I^*\le C
+\end{equation}
+with a constant depending on the moment bound. This applies to~$B_I=\exp(c' U_I)$ for small enough~$c'>0$.
+
+For a parent~$I$ and its children~$I_1,I_2$, denote the signed transverse displacement on~$I$ divided by~$W_s$ by~$d_I$. Let~$e_I$ denote the transverse deviation of its middle point from linear interpolation divided by~$W_s$. We have
+\begin{equation}\label{energy}
+ |e_I|^2\le C\big(E+U_I^*+U_{I_1}^*+U_{I_2}^*\big),\qquad
+ |d_{I_l}|\le 2^{\xi-1}|d_I|+2^\xi|e_I|\,.
+\end{equation}
+Indeed, writing~$u,z,v$ for the selected endpoints and midpoint, the original segment cost is at least~$T_{I_1}(u,z)+T_{I_2}(z,v)$ and at most~$T_I(u,v)+F-T_L$ by the free competitor replacing that segment. The difference of the two-piece Euclidean length and the direct length is at least~$c Q_s |e_I|^2$ by convexity at slopes at most~$1/4$. This proves the first inequality and the second is geometric.
+
+Choose~$\iota$ uniformly among the~$K$ steps independently of the noise. At each level its ancestor~$I$ is uniform there. Thus~\eqref{sample} and~\eqref{energy} give~$\ps{|e_I|^2}\le C$, since the two children of a uniform parent together count all intervals at the next level. Iterating from~$d_{[0,L]}=0$ and using~$2^{\xi-1}<1$ now gives
+\begin{equation}\label{averagestep}
+ \ps{|d_\iota|^2}\le C\,.
+\end{equation}
+Here~$d_\iota=(\zeta_\iota-\zeta_{\iota-1})/W_n$. For example, square the geometric sum with weighted Cauchy--Schwarz and use the triangle inequality for~$\psi_1$.
+
+Partition the noise in slab~$i$ into blocks indexed by~$z\in\Z$, the transverse cells of width~$W_n$ extending across the slab. Use independent fresh copies for each replacement, writing~$F^{i,z}$ for the new minimum. For an admissible cell pair~$j,l$, let~$R_i(j,l)$ be one plus the largest distance of any slab near-minimizer between the cells from the segment joining their centers, divided by~$W_n$. Also set
+\begin{equation*}
+ H_i(j,l)=\sup_{z\in\Z}
+ \big(U_i^{\,z}(j,l)-C_1\log(2+|z-j|)\big)_+\,,
+\end{equation*}
+where~$U_i^{\,z}$ is the single-step error array after replacing block~$z$. Set both arrays to zero on discarded pairs. The entries of~$R_i^2$ and~$H_i$ have bounded~$\psi_1$ norms by~\cite[Lemma 5.1]{AB} and the union bound using the exponential tail of~$U_i^{\,z}$, taking~$C_1$ large. They are independent across~$i$. Consequently by~\eqref{sample} applied to their small exponentials and by~\eqref{averagestep}, the variables
+\begin{equation*}
+ L_i=1+|d_i|^2+(R_i^*)^2+U_i^*+H_i^*
+ \quad\text{satisfy}\quad K^{-1}\sum_i\E e^{c L_i}\le C\,.
+\end{equation*}
+Let~$J$ be the selected entrance index for this step. Locality and the tube bound give the deterministic estimate
+\begin{equation}\label{block}
+ (F^{i,z}-F)_+\le C Q_n L_i\one_{\{|z-J|\le C\sqrt{L_i}\}}\,.
+\end{equation}
+Indeed a positive increase requires a block within distance one of an original near-minimizer in the step, by evaluating the new minimum at the old chain and taking arbitrarily good paths. The index is thus within~$C(1+|d_i|+R_i^*)$ of~$J$. Its new passage time error is at most~$Q_n(H_i^*+C_1\log(2+|z-J|))$, and the original error is bounded by~$Q_n U_i^*$. This also works for an exit index by enlarging~$C$.
+
+Let~$\mathcal H_i$ be the original noise through step~$i$, and~$\omega'_{i,z}$ the fresh block. The variance decomposition by successive slabs and the conditional Efron--Stein inequality give
+\begin{equation*}
+ \Var F\le\sum_{i,z}\E\left[\left(\E[(F^{i,z}-F)_+\mid\mathcal H_i,\omega'_{i,z}]\right)^2\right].
+\end{equation*}
+Indeed apply one-sided Efron--Stein within the current slab to the function that integrates out future slabs, then use convexity of the positive part. Countably many blocks are handled by finite-coordinate conditional expectations and~$L^2$ convergence.
+
+For~$L_i>M\ge1$ use conditional Jensen and sum the squares of~\eqref{block}, which costs at most
+\begin{equation*}
+ C Q_n^2\sum_i \E[L_i^{5/2}\one_{\{L_i>M\}}]\le C K Q_n^2 e^{-c'M}\,.
+\end{equation*}
+For~$L_i\le M$, the inner expectation is bounded by
+\begin{equation*}
+ C Q_n M\sum_{|j-z|\le C\sqrt M}\PP(J=j\mid\mathcal H_i)\,,
+\end{equation*}
+because the fresh noise is independent of the original chain. Squaring, summing over~$z$ and taking expectations costs at most~$C Q_n^2 M^3 P_i$ by Cauchy--Schwarz. This proves~\eqref{logcrit} on taking~$M=C'\log(e/p)$ with~$C'$ large. The exit version is identical.
+\end{proof}
+
+
+
+\section{A necessary condition on every limiting metric}
+
+The power upper bound has a partial converse. This reduces the problem of an upper fluctuation exponent arbitrarily close to~$1/3$ to a question along a possibly different sequence of radii for each limiting metric.
+
+\begin{prop}\label{dimension}
+For any limit in Lemma~\ref{metric}, let~$\kappa=(1-2\chi)/\xi$. With~$p(r)$ given by~\eqref{prob}, for all sufficiently small~$r>0$ we have
+\begin{equation}\label{both}
+ c\, r^\kappa\big(\log(2/r)\big)^{-3-\kappa/2}\le p(r)\le C r^\theta
+\end{equation}
+for some~$\theta>0$ depending only on the fixed law and~$c_0,C_0$. Consequently
+\begin{equation}\label{dimensions}
+ 0<\theta\le \liminf_{r\downarrow0}\frac{\log p(r)}{\log r}
+ \le\limsup_{r\downarrow0}\frac{\log p(r)}{\log r}
+ \le\frac{2(1-2\chi)}{1+\chi}\,.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Use~\eqref{powerp} for the upper bound. Along the sequence giving this particular limit, subdivide~$L$ afresh into any fixed dyadic number~$m$ of slabs. The single-slab convergence and the argument for~\eqref{bridge} hold for each such subdivision on this same sequence. In particular, if~$p_m$ is the entrance collision average in the original metric with this subdivision,
+\begin{equation}\label{upperm}
+ \limsup_{N\to\infty}p_m\le C p\big(C m^{-\xi}\sqrt{\log(2m)}\big)+C/m\,.
+\end{equation}
+On the other hand~\cite[(2.3)]{AB} gives~$\norm{F-T_L}_{L^2}=o(Q_L)$ at fixed~$m$. By~\eqref{assumptions} and Proposition~\ref{logloss},
+\begin{equation*}
+ \liminf_{N\to\infty} p_m\log^3(e/p_m)\ge c m^{2\chi-1}\,.
+\end{equation*}
+This implies~$\liminf p_m\ge c' m^{2\chi-1}/\log^3(2m)$, by testing this last lower bound in the increasing range of~$x\log^3(e/x)$ with~$c'$ sufficiently small. Since~$1-2\chi\le1/3$, the~$C/m$ in~\eqref{upperm} is negligible. Thus the lower bound in~\eqref{both} holds at~$r_m=C m^{-\xi}\sqrt{\log(2m)}$, using~$\log(2/r_m)\asymp\log(2m)$. Consecutive dyadic radii are comparable. Monotonicity extends the bound to all small radii. Divide logarithms by~$\log r<0$ to obtain~\eqref{dimensions}.
+\end{proof}
+
+\paragraph{Consequences for the induction.}
+The strict positivity of~$\theta$ excludes nondegenerate limits for~$\chi$ sufficiently near~$1/2$. This gives another route to a power improvement over diffusive fluctuations. Indeed, failure of the induction step at arbitrarily large~$N$ forces a sequence satisfying~\eqref{assumptions}, with fixed~$c_0,C_0$. For the second bound use~\cite[(2.1)]{AB}. For the third, if all variances on~$[N/8,N]$ are below~$c_0 Q_s^2$, the proof of~\cite[Lemma 7.1]{AB} gives the required small mean error at~$N/4$, and subadditivity gives it at~$N$. The centered exponential interpolation in the proof of~\cite[Proposition 3.1]{AB} then closes the induction. These choices are uniform in~$\chi$ by the cube and continuity estimates of Section~\ref{limit} and~$Q_s\ge s^{1/3}$. Thus one can fix~$c_0,C_0$ before choosing~$\chi$. The repository already gives a power improvement by another argument. The present proof does not give a numerical comparison with its exponent.
+
+\paragraph{What would reach the conjectured upper exponent.}
+For each limit with~$\chi>1/3$ it would suffice to prove
+\begin{equation}\label{target}
+ \limsup_{r\downarrow0}\frac{\log p(r)}{\log r}\ge\frac12\,.
+\end{equation}
+Indeed~$\kappa<1/2$ for these~$\chi$, contradicting~\eqref{dimensions}. The sequence realizing the limsup could depend on the limit, without any rate of convergence to it. This would give~$\ps{T(0,x)-|x|}\le C_\epsilon |x|^{1/3+\epsilon}$ for every~$\epsilon>0$ and~$|x|\ge1$. The decrease proved in Section~\ref{prediction} gives only a positive lower bound in~\eqref{dimensions}. The separate note~\cite{second} explains how the square-root collision probability arises for the directed landscape. We have no proof of~\eqref{target} in FPP. Even the proposed implication would leave a loss at the endpoint and the question of lower fluctuations.
+
+\begin{thebibliography}{9}
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}.
+\bibitem{first} \emph{Angular errors and the fluctuation exponent in first-passage percolation}, accompanying research note, Section~7.
+\bibitem{second} \emph{Collision estimates at a transverse cut}, accompanying research note on the directed landscape and a reduction for FPP.
+\end{thebibliography}
+\end{document}

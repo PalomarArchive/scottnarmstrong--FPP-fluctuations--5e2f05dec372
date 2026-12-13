@@ -1,0 +1,911 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Shears and the fluctuation exponent in planar first-passage percolation}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Shears and fluctuations in the plane}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\dd}{\mathsf d}
+\newcommand{\bfz}{\mathbf{0}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\law}{\overset{\rm law}=}
+\newcommand{\sep}{\mathbin{\square}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+\title{Shears and the fluctuation exponent\\in planar first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This draft concerns the isotropic scalar model of Armstrong and Bou-Rabee~\cite{AB}. We propose to exclude every fluctuation exponent strictly larger than~$1/3$. The main step is an estimate on how much the difference of two minima can vary when a short part of the metric is changed. The estimate uses the first time two minimizing paths meet. Our argument leaves a power loss, however small, in the bound on the fluctuations.
+
+\section{Statement and strategy}
+
+Let~$\omega$ be Gaussian white noise or a homogeneous Poisson process on~$\R^2$. Suppose the scalar density~$\varrho(\omega,z)$ is jointly Borel, bounded between strictly positive finite constants, determined at~$z$ by the noise in the closed unit ball about~$z$, and equivariant under translations and rotations. Put
+\begin{equation*}
+ T(v,w)=\inf_{\pi:v\to w}\int_\pi\varrho(\omega,z)\,|{\rm d}z|\,,\qquad
+ T_s=T(0,se_1)\,,\qquad
+ \mu=\lim_{s\to\infty}s^{-1}\E T_s\,.
+\end{equation*}
+The infimum is over rectifiable curves. These are precisely the hypotheses of~\cite[Assumption~A]{AB} in the plane.
+
+\begin{thm}\label{main}
+For every~$\chi>1/3$ there exists~$C<\infty$ such that
+\begin{equation}\label{goal}
+ \E\exp\left(\frac{|T_s-\mu s|}{Cs^\chi}\right)\le 2\qquad(s\ge1)\,.
+\end{equation}
+\end{thm}
+
+We give the argument for~$1/3<\chi<1/2$. Suppose~\eqref{goal} fails. At a first large length~$L$ for a trial bound~$A s^\chi$, rescale longitudinal distance by~$L$, cost above the linear rate by~$Q=A L^\chi$, and transverse space by~$W=\sqrt{LQ}$. A subsequence gives a continuous directed metric~$D$, with independent increments on disjoint time interiors. Here and below time denotes the longitudinal coordinate. The mean is included in this rescaling. A test using the time constant ensures that a limiting cost of nonzero size really fluctuates. We give details of the passage to the limit because both spatial independence and disjoint occurrence will matter.
+
+Write~$K_s(x,y)=(y-x)^2/(2s)$ for the kinetic cost. Rotation invariance yields an exact symmetry of~$D$. On translating each path by a continuous piecewise linear function of time, one can adjust its cost by the change of kinetic cost and recover the same law. In particular we may differentiate the cost of a path under this change even though the metric itself has very little regularity.
+
+Consider two minima~$F,G$ to a common free terminal line, with translates of the same strictly convex starting cost. To estimate the derivative of their covariance with respect to the translation, we write the constant function of time as a sum of triangular functions of width~$2h$. Each derivative for such a function has conditional mean zero given the exterior time intervals. In a layer of width~$2h$ a further cancellation holds when the minimizations take place far apart in space. It uses two restricted choices of the entrance position. We obtain a bound in terms of the variation of the difference of the starting profiles near the actual entrances.
+
+We then use a somewhat larger time interval of length comparable to~$s$, where~$h\ll s\le h^{1-\eta}$. On one of many possible scales the previous environment has controlled costs. Within a spatial interval we replace the metric by a fresh copy. A very low crossing in a subinterval forces the new minimizers to meet. The disjoint occurrence inequality of van den Berg, Kesten and Reimer is used here. By varying a shear parameter we move the new difference across the whole range to be estimated. A nonzero derivative requires the paths to be distinct at entrance. Thus the variation is paid for by a meeting in the prescribed time interval. Under the original law, two such paths stay together once they meet. This bounds the sum over times.
+
+Ignoring small losses, the cost of a shear derivative is of order~$h^{(\chi-1)/2}$ and the sum of profile variations is at most of order~$h^\chi$. The product tends to zero precisely when~$3\chi>1$. We conclude that every such covariance is constant, hence zero by spatial independence. This will contradict the size of the point cost. The idea of using an antisymmetric derivative of two minima is related to the correlation calculation of~\cite{RSZZ}.
+
+\paragraph{Notation.}
+Use~$\ps X=\inf\{a>0:\E\exp(|X|/a)\le2\}$. A maximum of~$m$ random variables with norms at most~$a$ has absolute maximum of norm at most~$Ca\log(2m)$, by the union bound. Constants~$c,C>0$ may change from line to line. Dependence on fixed exponents and the original law will be implicit. We use completed sigma fields and versions on standard Borel spaces. For the original metric, strict sublevel events for costs constrained to closed tubes are universally measurable. Indeed for costs in a bounded range one can use Lipschitz curves of bounded speed, the integrals are Borel by difference quotients for the speed, and projection gives the assertion. The same applies to path excursion events. Unrestricted point costs are Lipschitz in the endpoints.
+
+\section{From the original metric to directed costs}\label{limit}
+
+Divide~$\varrho$ by~$\mu$, keeping the same notation. For constants~$m,M>0$ we have
+\begin{equation}\label{ell}
+ m |z-z'|\le T(z,z')\le M |z-z'|\,,\qquad \E T_s\ge s\,.
+\end{equation}
+Here existence of the linear rate and the mean inequality follow from subadditivity. Near-minimizers within one of optimal have length at most~$C(s+1)$ for endpoints at distance~$s$. Thus their costs only need noise in an enlarged ball of this radius.
+
+We recall briefly why~$\ps{T_s-s}=o(s)$. Divide the noise into independent unit squares. A change of one square increases the cost by at most a constant, by bypassing a fixed enlargement between the first and last visits. For a curve within~$\delta$ of optimal the increase is at most~$\delta$ if that curve avoids the enlargement. A curve of length~$C(s+1)$ visits at most~$C'(s+1)$ enlarged squares by covering the curve along arclength. Letting~$\delta\to0$ and passing to a subsequence with a fixed set among the finitely many relevant squares bounds the sum of squared positive increases by~$C(s+1)$. The Efron--Stein inequality gives~$\Var T_s\le C(s+1)$. Now use convergence in probability of~$T_s/s$ to one and bounded convergence at every fixed exponential parameter.
+
+Under the negation of~\eqref{goal}, take~$A\to\infty$ and a first~$L\ge1$ with
+\begin{equation}\label{first}
+ Q_s=A s^\chi,\qquad W_s=\sqrt{sQ_s},\qquad
+ \ps{T_s-s}\le Q_s\quad(1\le s\le L),\qquad
+ \ps{T_L-L}=Q_L\,.
+\end{equation}
+Continuity in~$s$ gives existence. We have~$L\to\infty$ and~$Q_L/L\to0$. Put~$\xi=(1+\chi)/2$. The estimates below follow the argument of~\cite[Sections~3--5]{AB}. We include the details needed for our limiting statements.
+
+\subsection{Uniform bounds on short connections and on cells}
+
+Write~$s\asymp L$ when the ratio is between fixed positive bounds. The threshold on~$L$ in a statement for~$s\asymp L$ may depend on both bounds.
+\begin{lemma}\label{cells}
+For~$s\asymp L$ take intervals~$I,J$ of length at most~$W_s$ on two vertical lines a distance~$s$ apart. Suppose their centers differ vertically by at most~$B s$, for fixed~$B<\infty$. Put~$Z(I,J)=\sup_{v\in I,w\in J}|T(v,w)-|v-w||$. For every fixed~$\lambda>0$,
+\begin{equation}\label{allmom}
+ \E e^{\lambda Z(I,J)/Q_s}\le C_{B,\lambda}\,.
+\end{equation}
+The constant can be taken uniform over fixed ratios~$s/L\le1$. The same uniform bound at some~$\lambda>0$ holds for endpoints in two rectangles of diameter at most~$s/128$ centered at the same two centers, each within distance~$C_0 W_s$ of their common chord, with constants also depending on~$C_0$.
+\end{lemma}
+
+\begin{proof}
+For a unit vector~$e$ and a rectangle centered at~$te$ of diameter at most~$t/8$ and within transverse distance~$D W_t$ of the axis, one has
+\begin{equation}\label{connect}
+ \sup_z(T(0,z)-e\cdot z)\le C D^2 Q_t+U,\qquad \ps{U}\le C Q_t
+ \quad(16\le t\le L)\,.
+\end{equation}
+Indeed, divide both sides of the rectangle dyadically, moving each center of generation~$j$ back by~$2^{-j}te$. The first point is zero. A step from parent to child is~$2^{-j-1}$ times a vertex of the original rectangle. Its length lies between~$2^{-j}t/3$ and~$2^{-j}t$, and its excess over its projection is at most~$C D^2 2^{-j} Q_t$. Stop just before~$2^{-j}t<4$, using~\eqref{ell} for a last bounded connection. At level~$j$ the maximum cost error above Euclidean length has norm at most~$C(j+1)2^{-j\chi}Q_t$ by~\eqref{first}. Summing proves~\eqref{connect}.
+
+For two cells or rectangles, extend the center chord at both ends by~$s/16$ and subtract the two upper bounds for the connecting costs from the cost of the extended chord. For the reverse inequality shorten by~$s/16$ at each end and add the two connections. Projections telescope, with total projection within~$C Q_s$ of the length between the actual endpoints. For~$s\le c_B L$ the two fixed long costs are covered by~\eqref{first}. Thus~$\ps{Z}\le C Q_s$ at these lengths.
+
+To improve the exponential parameter at a fixed pair of points at distance~$l\asymp L$, divide the longitudinal length along their chord into~$n$ parts of length~$a=l/n$, with~$n$ large and fixed. Put cells of width~$W_a$ centered at~$jW_a$, $j\in\Z$, on each successive cut. For a step from cell~$j$ to cell~$k$ write~$d=k-j$. Fix~$B_0$ large depending on~$m$ in~\eqref{ell}. For~$|d|W_a\le B_0 a$ let~$Y_i(j,k)$ be the infimum of the free costs for this pair of cells on step~$i$. Then
+\begin{equation}\label{slow}
+ Y_i(j,k)\ge a+c Q_a d^2-C Q_a-Z_i(j,k),\qquad\ps{Z_i(j,k)}\le C Q_a\,,
+\end{equation}
+by the preceding bound for~$a\le c_{B_0} L$. For~$|d|W_a>B_0 a$ take~$Y_i(j,k)=a+c |d|W_a$, a deterministic lower bound by~\eqref{ell}. For any prescribed cell sequence the variables are independent within each residue class modulo a fixed integer~$b$, since the nondeterministic ones depend only on noise within longitudinal distance~$C_{B_0} a$ of their initial cut. By H\"older's inequality, for small fixed~$\theta>0$,
+\begin{equation}\label{holder}
+ \E\exp\left(\theta\sum_i(a-Y_i)/Q_a\right)
+ \le\prod_i\left(\E e^{b\theta(a-Y_i)/Q_a}\right)^{1/b}
+ \le\prod_i C e^{-c|d_i|}\,.
+\end{equation}
+Cut a near-optimal curve at successive first hits of the cuts. Sum the last bound over sequences starting from cell zero. For the upper tail use the fixed row of point costs on the axis and the same residue classes. This gives
+\begin{equation}\label{amp}
+ \E\exp(\theta |T_l-l|/Q_a)\le C^n\,.
+\end{equation}
+Since~$Q_a=n^{-\chi}Q_l$, this proves the point bound for every fixed parameter. All choices of~$n$ here are uniform when the upper length ratio is bounded.
+
+For cells repeat the extension and shortening with length~$\tau s$ at each end, for a small fixed~$\tau>0$. Use~\eqref{connect} with~$D$ depending on~$\tau$, and choose~$\tau$ sufficiently small that the random errors of norm~$C\tau^\chi Q_s$ admit the desired parameter even after H\"older's inequality. The long costs use~\eqref{amp}. For rectangles use the original connections of length~$s/16$ and~\eqref{amp}. If the upper length ratio is large, the connections in the rectangle argument can instead be divided into a fixed number of smaller steps, using~\eqref{amp} for the first finitely many generations of~\eqref{connect}. This proves the assertions.
+\end{proof}
+
+
+Here is a version of confinement that will be useful even for pairs of cells whose separation in rescaled units is large.
+
+\begin{lemma}\label{tube}
+For the cells of Lemma~\ref{cells} with~$B=1$, outside an event of probability~$C e^{-cH^2}$ every path within one of optimal for any such endpoint pair lies within distance~$H W_s$ of the \emph{line} of the center chord. The constants are uniform for fixed ratios~$s/L\le1$. In particular such paths lie within longitudinal distance~$C s$ of their first face and within vertical distance
+\begin{equation}\label{tube2}
+ C\big(|y_1-y_0|+H W_s\big)
+\end{equation}
+of its center, with~$y_0,y_1$ the vertical coordinates of the centers.
+\end{lemma}
+
+\begin{proof}
+Use coordinates along the center chord. All relevant curves lie in a fixed ball of radius~$C s$ by~\eqref{ell}. Choose two points~$v,w$ on the axis so far to either side of this ball that all its points project between them at distance comparable to~$s$ from either end. Connecting to the endpoints and using Lemma~\ref{cells}, the cost of each extended path is at most~$|w-v|+C Q_s+U$ with~$\ps U\le C Q_s$. Indeed the additional Euclidean excess at the two joins is bounded by~$C W_s^2/s$ by projection. Constants for the extended chords are uniform since their upper length ratios are bounded.
+
+Cover the containing ball by rows of rectangles of transverse width~$W_s$, centered at height~$jW_s$. Take their longitudinal sizes at most~$c s/(1+|j|)$. There are at most~$C(1+|j|)$ rectangles per row and each is within transverse distance~$C W_s$ of either chord from its center to~$v,w$. The rectangle estimate after rotation gives throughout each rectangle
+\begin{equation*}
+ T(v,z)+T(z,w)\ge |w-v|+c j^2 Q_s-C Q_s-U_j,\qquad \ps{U_j}\le C Q_s\,,
+\end{equation*}
+using the Euclidean excess at~$z$ and allowing a different variable per rectangle. Cutting the extended curve at~$z$ and summing the exponential tails proves the result.
+\end{proof}
+
+\subsection{The limit and the time constant}
+
+Put~$Q=Q_L$, $W=W_L$ and
+\begin{equation}\label{DL}
+ D^L_{a,b}(x,y)=Q^{-1}\big(T((aL,xW),(bL,yW))-(b-a)L\big)\qquad(a<b)\,.
+\end{equation}
+For a limiting field~$D$ use the notation
+\begin{equation}\label{S}
+ S_{a,b}(x,y)=D_{a,b}(x,y)-K_{b-a}(x,y)\,.
+\end{equation}
+
+\begin{prop}\label{directed}
+Along a subsequence the fields~\eqref{DL} at any finite list of time pairs converge jointly in law, locally uniformly in~$x,y$, to a field~$D$ with a continuous version on~$\{a<b\}\times\R^2$. The limit has the following properties.
+\begin{enumerate}
+\item It is stationary in time. For every affine~$u$ the field~$S_{a,b}(x+u(a),y+u(b))$ has the law of~$S$. Fields on time intervals with disjoint interiors are independent.
+\item Almost surely simultaneously for all arguments,
+\begin{equation}\label{comp}
+ D_{a,c}(x,y)=\min_z\big(D_{a,b}(x,z)+D_{b,c}(z,y)\big)\qquad(a<b<c)\,.
+\end{equation}
+\item On any pair of cells of length~$s^\xi$, for~$s=b-a\le1$, we have~$\ps{\sup |S_{a,b}|}\le C s^\chi$. Moreover
+\begin{equation}\label{unit}
+ \E D_{0,s}(0,0)\ge0\quad(s>0),\qquad \E e^{|D_{0,1}(0,0)|}=2\,.
+\end{equation}
+\item There is a fixed integer~$b_0$ such that for every~$s,h,\lambda>0$, with~$I_j=h[j-1/2,j+1/2]$ and~$Y_j=\min_{x\in I_0,y\in I_j}D_{0,s}(x,y)$,
+\begin{equation}\label{pressure}
+ \sum_{j\in\Z}\left(\E e^{-\lambda Y_j}\right)^{1/b_0}\ge1\,.
+\end{equation}
+\end{enumerate}
+\end{prop}
+
+\begin{proof}
+We first extract at dyadic times. On compact sets the Euclidean length minus its longitudinal projection, divided by~$Q$, converges uniformly to~$K_{b-a}$. The error bounds of Lemma~\ref{cells} give tightness at single points and uniform integrability at every fixed exponential parameter. They imply the cell bound and~\eqref{unit} in the limit by~\eqref{first} and~\eqref{ell}.
+
+We detail the modulus used in extracting the limit. Keep the time pair in a compact set of positive durations and the spatial endpoints in a fixed compact set. With probability arbitrarily close to one all relevant crossings of near-minimizers are in~$[-H W,H W]$ transversely for~$H$ large, by Lemma~\ref{tube} on finitely many cells. This applies also at finitely many moving time pairs. For a change of the final endpoint, cut both curves at a common plane a distance~$\tau L$ before the first final plane, for a small fixed~$\tau$. Compare the two last pieces at the crossing for the first curve and then at the crossing for the other. The old piece costs at least its free cost and the new connection can use a free path. If the time change tends to zero, the cost errors above Euclidean length in these comparisons, divided by~$Q$, are bounded in norm by~$C_H\tau^\chi\log(2/\tau)$, by the cell estimate for the polynomially many pairs needed at this scale. For a transverse change~$\delta W$ the difference of the two Euclidean costs after removing the longitudinal change, in the same units, is at most~$C_H |\delta|/\tau+o(1)$ as~$L\to\infty$ at fixed~$\tau$. The same argument applies at the other end. This gives tightness on compact spatial sets and convergence to zero in probability of the differences for any two deterministic endpoint sequences with the same limit. In particular it applies if the sequences differ by~$O(Q)$ longitudinally in the original coordinates.
+
+Extract jointly at dyadic times. The inequality~$\le$ in~\eqref{comp} is the triangle inequality. Cutting a free near-minimizer at the intermediate plane gives the other inequality in the limit, first restricting to a compact interval for the crossing by Lemma~\ref{tube}, then exhausting the line. In fact the corresponding prelimit infimum over the whole line is exact. The cell bound summed over integer boxes gives coercivity of the limiting minimization locally uniformly in the outer endpoints. By continuity this proves composition simultaneously in the spatial arguments at dyadic times.
+
+For clarity we give below, in Lemma~\ref{window}, a deterministic interpolation argument with random bounds. Applied on each dyadic unit interval with the cell bound just obtained, and across unit boundaries by splitting, it gives a continuous version and~\eqref{comp} at every time. The preceding endpoint comparison then gives convergence at fixed arbitrary times, including sequences approaching them. Indeed one can approximate each time by dyadic times, with the errors tending to zero in probability in the iterated limit by the same comparison. This also transfers the cell estimate and moments to all fixed times.
+
+Time and space stationarity pass directly to the limit. Rotate by angle~$vW/L$ about the origin. On compact sets the resulting coordinates in the units of~\eqref{DL} differ from~$(t,x+vt)$ by~$O(Q/L)$ in time and~$o(1)$ in space. Rotation preserves the Euclidean lengths as well as the joint law of the costs. Applying the endpoint comparison to the errors above Euclidean length proves the affine invariance. To see independence, first take intervals with a positive time gap. Subdivide into sufficiently short steps. For bounded spatial arguments, each finite set of step costs in the prelimit only needs noise within longitudinal distance~$C$ times its step length of its initial face, by~\eqref{ell}, for large~$L$. Choose the steps much shorter than the gap. Independence passes to the step fields and hence by composition to the full fields. Intervals touching at an endpoint follow by continuity.
+
+Finally fix~$s,h,\lambda$ in~\eqref{pressure}. For original steps of length~$sL$ use cells of width~$hW$. Use their free infima for center differences at most~$B_0 sL$ and the deterministic lower bound from~\eqref{slow} and the sentence following it otherwise. Denote these bounds after subtraction of~$sL$ and division by~$Q$ by~$Y_j^L$ for initial cell zero. The same modulus~$b_0$ of residue classes works for every fixed~$s,h$ and large enough~$L$. Apply the first inequality of~\eqref{holder} with parameter~$\lambda/b_0$ in the new units and sum over sequences of~$n$ steps starting at zero. This yields
+\begin{equation*}
+ \E\exp\left(\frac{\lambda}{b_0 Q}(nsL-T_{nsL})\right)
+ \le\left(\sum_j(\E e^{-\lambda Y_j^L})^{1/b_0}\right)^n .
+\end{equation*}
+Taking~$n$th roots and letting~$n\to\infty$ for fixed~$L$, Jensen's inequality and the time constant give a lower bound of one on the sum. For each fixed~$j$, convergence follows by Lemma~\ref{cells}. The summands are bounded by~$C e^{-c|j|}$ uniformly for large~$L$, by the Euclidean chord penalty and Lemma~\ref{cells} on finitely many pairs per step for the given~$s,h$, or by the deterministic large-slope bound. This proves~\eqref{pressure}.
+\end{proof}
+
+
+\subsection{Interpolation in time and actions of paths}\label{actions}
+
+We record uniform versions of the elementary regularity arguments. In all bounds a polynomial in positive variables means an upper bound~$C(1+\sum u_i)^C$ with fixed constants. We allow its value to increase at subsequent occurrences.
+
+\begin{lemma}\label{window}
+Suppose on a unit time interval we have continuous spatial costs at dyadic times satisfying~\eqref{comp} and a cell bound for consecutive times of every dyadic mesh. Namely the supremum of~$|S|$ on any pair of cells of width~$r^p$, $r$ the mesh size, has norm at most~$C r^\alpha$, where~$0<\alpha<1$ and~$0<p\le1$. Then there is a random~$Z\ge1$ with~$\ps Z\le C'$ such that, with~$P(Z)$ a polynomial,
+\begin{equation}\label{local}
+ |S_{a,b}(x,y)|\le P(Z) r^\alpha\left(1+|\log r|+\log(2+|x|+|y|)\right),\qquad r=b-a\,.
+\end{equation}
+The field has a unique continuous extension for positive durations, with composition and this estimate. On~$|x|,|y|\le B$, $b-a\ge d>0$, the extended field~$S$ has a H\"older modulus of exponent~$\alpha/6$ with constant polynomial in~$Z,B,1/d$. The statements also hold over a fixed finite number of adjacent units, with constants allowed to depend on this number.
+\end{lemma}
+
+\begin{proof}
+A union bound over meshes and pairs of integral cell labels gives~\eqref{local} on the specified steps with~$C Z$ in place of~$P(Z)$, since the logarithms of the labels are bounded by a constant times the parenthesis. Cover a dyadic-endpoint interval by maximal dyadic steps. There are at most two of each length. For the upper bound use the straight interpolation, for which the kinetic costs add exactly. For a lower bound take the minimizing positions and let~$E$ be the sum of kinetic costs minus~$K_r(x,y)$. It is half the integral of the squared difference of the polygonal velocity from the chord velocity. Every position differs from straight interpolation by at most~$\sqrt{2r E}$. Thus the total absolute error is at most
+\begin{equation*}
+ C Z r^\alpha\big(1+|\log r|+\log(2+|x|+|y|)+\log(2+E)\big)\,.
+\end{equation*}
+Absorb the last term into~$E/2+C Z^2 r^{2\alpha}+C Z r^\alpha$. This proves~\eqref{local}. For adjacent units use the same cover, with bounded multiplicity at the largest step.
+
+For the modulus, take two arguments at distance at most~$\delta$ and first vary one end. For~$\delta$ small compared with~$d^3$, cut at a common dyadic time at distances between~$\delta^{1/3}$ and~$3\delta^{1/3}$ from that end. In either minimization the intermediate position has a polynomial bound in~$Z,B,1/d$, by~\eqref{local} and the kinetic excess of a broken line. Compare the last pieces, in both directions. The difference of their kinetic costs is bounded by the same type of polynomial times~$\delta^{1/3}$, by differentiating~$K$. Their errors cost at most a polynomial times~$\delta^{\alpha/3}(1+|\log\delta|)$. The change of the whole kinetic cost is also bounded by a polynomial times~$\delta$. This proves the claimed modulus, enlarging the polynomial for larger~$\delta$. It gives the extension, and coercivity from~\eqref{local} passes composition to every split.
+\end{proof}
+
+For a continuous spatial path~$X$ on~$[a,b]$ write
+\begin{equation}\label{action}
+ \cL(X;[a,b])=\sup_{a=t_0<\cdots<t_k=b}
+ \sum_{i=1}^k D_{t_{i-1},t_i}(X_{t_{i-1}},X_{t_i})\,.
+\end{equation}
+This action may be infinite. It is additive under cutting since refinement increases the sum. A nested sequence of meshes tending to zero suffices by continuity. It is lower semicontinuous in uniform convergence, also when the interval varies with positive limiting length, using affine reparametrization. Along a finite-action path it is continuous in the two cut times. Indeed small intervals have cost bounded below by~$-o(1)$ by~\eqref{local}, and lower semicontinuity on the complementary intervals gives upper semicontinuity, including the value zero for a shrinking interval.
+
+For bounded endpoints the sublevels of~$\cL$ on a fixed time interval are compact. Cutting at any one time, the kinetic penalty dominates the logarithmic errors of~\eqref{local}, giving a uniform position bound. Cutting at two times then bounds the kinetic cost between them by a constant and gives a common square-root modulus. The same bounds hold at the chosen nodes of any finite list with bounded sum and bounded endpoints. Consequently~$D_{a,b}(x,y)$ is achieved by a path. Take minimizing lists on nested meshes, interpolate linearly, pass to a uniform limit and use~\eqref{action} on the earlier meshes. Every subpath of a minimizing path minimizes. In particular crossing paths can exchange tails, giving
+\begin{equation}\label{monge}
+ D_{a,b}(x,y)+D_{a,b}(x',y')\le D_{a,b}(x,y')+D_{a,b}(x',y)
+ \quad\text{for }x\le x',\ y\le y'\,.
+\end{equation}
+
+A continuous piecewise affine~$u$ on a fixed time interval acts on paths by~$X\mapsto X+u$. Write~$D^u$ for the field obtained by giving these paths the new actions
+\begin{equation}\label{shear}
+ \cL^u(X+u;[a,b])=
+ \cL(X;[a,b])+\sum_j v_j(X_{t_{j+1}}-X_{t_j})+
+ \tfrac12\sum_j v_j^2(t_{j+1}-t_j)\,,
+\end{equation}
+where the cuts include all changes of slope and~$v_j$ is the slope on piece~$j$. More precisely, define the fields first on the affine pieces by translating~$S$ and retaining~$K$ in the new coordinates, and compose across cuts. By Proposition~\ref{directed} the resulting field has the original law, and refinement including the cuts gives~\eqref{shear}. This proof uses independence of the whole fields on the interiors. In particular the change on just one interval with zero boundary values preserves the conditional law given the time exterior.
+
+
+\section{Spatial locality and disjoint occurrence}\label{space}
+
+We specify two consequences of the underlying independent noise. We will apply them also after deterministic translations and changes of units for time, space and cost that preserve~$K$.
+
+\begin{lemma}\label{spatial}
+On a fixed bounded time interval, the actions of paths confined to two closed spatial sets at strictly positive distance are independent. This holds jointly for the actions on all subintervals. Each collection of confined actions can be recorded by a random element of a standard Borel space. Equality of the records gives equality of the actions for every confined path, simultaneously.
+\end{lemma}
+
+\begin{proof}
+We first describe the record. Use all subintervals with endpoints on the dyadic meshes of the specified interval. On each, use the compact spaces of confined paths bounded by~$n$ and with square-root modulus at most~$n$, for all positive integers~$n$. Record the closed sublevel sets of the action on each such space at all rational levels, including the empty set as a possibility. They are measurable random compact sets. Indeed the action is an increasing limit of continuous functions of the path given by the dyadic sums. The sublevels are decreasing intersections of compact sets, and a hit on any compact set can be tested by minimization at each finite stage. Every finite-action path belongs to one of the compact spaces by the bounds after~\eqref{action}. On arbitrary subintervals use increasing dyadic-endpoint subintervals exhausting the interior. For a finite-action path the costs converge as above. Conversely if these costs stay bounded, every partition sum on the full interval is bounded by the same upper limit by moving its two ends inwards. Thus the record suffices, including for infinite values.
+
+Let the separation be~$\delta>0$. For any fixed~$\delta_0>0$ the record is measurable from the collection of step fields on meshes of levels~$j\ge J$, with both endpoints in the spatial set and transverse step at most~$\delta_0$, for every~$J$. This follows by using sufficiently fine meshes on each compact path space. Restrict first to spatial positions in~$[-B,B]$ and paths in this box. The two collections at levels~$j\ge J$ are asymptotically independent as~$J\to\infty$ in the following strong sense. The distance in total variation of their joint law from the product of their laws tends to zero.
+
+To prove this take~$\delta_0$ sufficiently small compared with~$\delta$. For any finite upper mesh level, approximate the two collections by the original fields~\eqref{DL}. In each use costs restricted transversely to the~$\delta/4$ neighborhood of the respective set in rescaled units. These two collections are independent for large~$L$. On each mesh step of duration~$r$, for all relevant endpoints the restrictions leave the costs unchanged except with probability at most
+\begin{equation}\label{inderr}
+ C_B r^{-C}\exp(-c\delta^2/r^{2\xi})\,,
+\end{equation}
+for sufficiently small~$r$ and then sufficiently large~$L$. Cover by cell pairs of width~$r^\xi$ in rescaled units, and apply~\eqref{tube2} with~$H=c'\delta/r^\xi$ and~$\delta_0$ small enough. Sum over the polynomially many pairs. The time interval and any fixed change of units may affect the constants. The total error summed over steps and levels at least~$J$ tends to zero uniformly in the finite upper level.
+
+For any finite list of spatial evaluations the resulting total variation bound, with at most a factor three from replacing the marginals, passes to the weak limit by testing against bounded continuous functions. Use countable dense evaluations on the compact endpoint sets and then monotone classes to obtain the same bound on the full collections. The record is measurable for every~$J$, so the records are independent. Exhausting the spatial boxes proves the lemma.
+\end{proof}
+
+All constrained minimizations below can be made from these records. For example, a minimum of the action plus a continuous function of finitely many positions on a compact path space is determined by the recorded sublevels. For a prescribed intermediate time use evaluation of the path there. Statements imposing a strict upper bound on the action of some subpath, with a continuous correction at its ends, reduce to dyadic-endpoint subintervals by continuity on finite-action paths. Versions of these operations on spaces of random continuous fields can equivalently be obtained by Borel projection and completion. We use regular conditional distributions of the full fields given the records.
+
+\begin{lemma}\label{bkr}
+On a finite time interval~$J$, fix~$B>0$ and~$a>a'>0$. The probability that there exist two paths with disjoint space-time graphs, each on a positive-length subinterval~$[u,v]$ of~$J$, staying in~$[-B,B]$, each satisfying
+\begin{equation}\label{dislow}
+ \cL(X;[u,v])-K_{v-u}(X_u,X_v)\le-a\,,
+\end{equation}
+is at most
+\begin{equation}\label{square}
+ \PP\big(\exists\,u<v\text{ in }J,\ |x|,|y|\le B+1:
+                  S_{u,v}(x,y)\le-a'\big)^2 .
+\end{equation}
+The two paths may have different time domains.
+\end{lemma}
+
+\begin{proof}
+We use the following finite consequence of the disjoint occurrence inequality~\cite{BKR}. For a finite family of events~$E_i$ in a finite independent product, each determined by a specified set~$A_i$ of coordinates,
+\begin{equation}\label{finiteBK}
+ \PP\big(\exists\,i,j:\ E_i,E_j\ \text{occur and }A_i\cap A_j=\varnothing\big)
+ \le \PP\big(\textstyle\bigcup_i E_i\big)^2 .
+\end{equation}
+One can approximate the finitely many events in probability by events using finite partitions of their own coordinates, and then apply the finite-product inequality to the union. This also covers completed sigma fields.
+
+Fix~$\delta>0$ and require the two compact graphs to be at distance at least~$10\delta$. Use a fine dyadic time mesh of~$J$ with step~$r$. Test lists of consecutive mesh nodes with spatial positions on a finite grid in~$[-B-1,B+1]$, with steps at most~$c_0\delta$ for a small constant~$c_0$. Test that the sum of step costs minus the single endpoint kinetic cost is strictly less than~$-a''$, where~$a'<a''<a$. Require the two polygonal lists to be at distance at least~$6\delta$. Any two paths under consideration pass these strict cost tests for all sufficiently fine time meshes and then sufficiently fine spatial grids. Indeed restrict to mesh nodes inside each domain, use continuity of the action at the ends and the bound of each sum by the action, and approximate the finitely many positions. Spatial continuity allows the finite grids to exhaust a countable dense set.
+
+At fixed meshes the event of two successful lists is open in the step values. Its probability in the limit is bounded by the lower limit of the original probabilities. In the original model restrict each step of a list to a~$\delta$ neighborhood of its graph in rescaled space-time. The chance of changing any of the tested step costs is bounded by~\eqref{inderr} summed over steps, uniformly in the spatial grid. Here one uses the longitudinal bound~$C r$ of Lemma~\ref{tube} as well as~\eqref{tube2}, taking~$r$ small compared with~$\delta$ and covering by cells as before. Use as coordinates the noise in unit squares in original units. The restricted tests for separated lists have disjoint determining sets for sufficiently large~$L$, even after the locality enlargement. Thus~\eqref{finiteBK} bounds the probability by the square of the probability of one successful restricted list, up to the stated error.
+
+Such a list implies an unrestricted single chord satisfying the same strict test, by concatenation and the triangle inequality. The time endpoints range over a finite mesh. Taking the upper limit using closed inequalities and compact spatial endpoints bounds the last probability by the one in~\eqref{square}. Exhaust the spatial grids, let~$r\downarrow0$ using~\eqref{inderr}, and then let~$\delta\downarrow0$. This proves the assertion. Existence events can be read in the completion by projection in continuous path spaces.
+\end{proof}
+
+
+\section{Scales at which there are low crossings}\label{records}
+
+The upper bound~$s^\chi$ need not describe the actual size of the costs at short times. Put
+\begin{equation}\label{record}
+ q(s)=\ps{D_{0,s}(0,0)},\qquad R_\rho(t)=\max_{0<s\le t}(t/s)^\rho q(s),\qquad
+ w_\rho(t)=\sqrt{t R_\rho(t)}\qquad(0<t\le1)
+\end{equation}
+for~$0<\rho<\chi$. The norm~$q$ is continuous at positive times by continuity and the exponential moments at all fixed parameters, locally uniform by Lemma~\ref{cells} and convergence. The maximum exists since~$q(s)\le C s^\chi$, and is positive. Otherwise~$D=K$ almost surely at all sufficiently short times by affine invariance, hence at all times by composition, contrary to~\eqref{unit}. Call~$t$ a record for~$\rho$ if~$q(t)=R_\rho(t)$. A maximizing~$s$ in~\eqref{record} is such a record.
+
+In this section use~$R(t),w(t)$ for a fixed choice of~$\rho$. In units~$t,w(t),R(t)$ for time, space and cost write
+\begin{equation*}
+ D^{[t]}_{a,b}(x,y)=R(t)^{-1} D_{ta,tb}(w(t)x,w(t)y)\,,\qquad
+ S^{[t]}=D^{[t]}-K\,.
+\end{equation*}
+
+\begin{lemma}\label{intrinsic}
+Uniformly in~$t$, the following bounds hold.
+\begin{enumerate}
+\item For~$0<r\le1$ and any two cells of width~$r^{(1+\rho)/2}$,
+\begin{equation}\label{intexp}
+ \E\exp\left(\lambda r^{-\rho}\sup|S^{[t]}_{a,a+r}|\right)\le C_\lambda
+ \qquad(\lambda>0)\,.
+\end{equation}
+The same holds for any fixed upper bound on~$r$, allowing dependence on that bound.
+\item In these units Lemma~\ref{window} holds uniformly with~$\alpha=\rho$, including its bounds on the modulus.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~$r\le1$, the corrected cost at every fixed pair has norm at most~$r^\rho$, by affine invariance and~\eqref{record}. First take~$r\le1/2$ and use a shear to align the centers at zero. Shorten and extend the central time interval at each end by~$r/16$, and use the fixed costs of these two chords and upper bounds on the four connectors by composition. A connector of duration~$r/16$ to a variable position in a cell of width~$r^{(1+\rho)/2}$ is estimated by dyadic subdivision. At remaining time~$2^{-j}r/16$ use the center of the level~$j$ interval containing the endpoint. The sum of kinetic costs is at most~$C r^\rho$, and the maximum error per generation has norm at most~$C(j+1)2^{-j\rho}r^\rho$. The last direct step to the endpoint tends to zero uniformly by~\eqref{local} in the original units for each fixed~$t,r$, since its displacement is~$O(2^{-j})$. Thus the cell norm is bounded by~$C r^\rho$.
+
+For an arbitrary fixed upper duration bound, split a step of length~$r$ into~$n$ parts of length~$l=r/n\le1/2$. In the frame of the center chord use cells of width~$l^{(1+\rho)/2}$. The lower bound on each step from label~$i$ to~$j$ is
+\begin{equation}\label{energy}
+ l^\rho\big(c|j-i|^2-C-U(i,j)\big),\qquad \ps{U(i,j)}\le C\,.
+\end{equation}
+As in~\eqref{holder}, exponentiate the negative sum at a small fixed parameter divided by~$l^\rho$ and sum over sequences, now with full independence of steps. There are polynomially many initial labels in~$n$ and the endpoint kinetic cost to be subtracted is bounded by~$C r^\rho$. For an upper bound simply go through zero at all intermediate cuts. The first and last kinetic costs are at most~$C n r^\rho$ and the first and last cells in the original problem are covered by polynomially many small cells. For the upper tail use independence and bound the exponential of each maximum by a sum. Thus the exponential moment at this parameter is bounded by a constant depending on~$n$. Taking~$n$ sufficiently large proves~\eqref{intexp}. Apply Lemma~\ref{window}.
+\end{proof}
+
+\begin{lemma}\label{negative}
+At every record~$t$ we have~$\sd D_{0,t}(0,0)\ge c R(t)$. Also~$\Var D_{0,1}(0,0)>0$. There exist~$p_*,c_*>0$ such that at all sufficiently small records~$t$,
+\begin{equation}\label{neg}
+ \PP\big(D_{0,t}(0,0)\le-c_*R(t)\big)\ge p_*\,,
+\end{equation}
+where the constants are chosen depending only on the field and~$\rho$.
+\end{lemma}
+
+\begin{proof}
+Here is why control of the mean is important. If the normalized standard deviations tend to zero on a sequence of records, then the normalized costs, whose norms equal one, converge along a subsequence to a positive constant by~\eqref{unit} and~\eqref{intexp}. The same reasoning applies to a deterministic unit cost, using~\eqref{unit} directly. More generally we will exclude a subsequential limit of the normalized one-step cost supported on~$[0,\infty)$. This proves both conclusions, since failure of~\eqref{neg} for every pair of constants produces such a sequence.
+
+In the normalized units the one-step corrected fields are tight on compact spatial sets by Lemma~\ref{intrinsic}. Extract a limit~$S^*$. At every fixed pair its marginal law is the same nonnegative law by affine invariance, and positive with positive probability since the exponential of the absolute value has expectation two in the limit. Thus almost surely~$S^*\ge0$ everywhere, and for some~$d,p>0$ the field is strictly positive on~$[-2d,2d]^2$ with probability at least~$p$.
+
+Take a fixed integer~$k$. Compose~$k$ independent copies of~$K_1+S^*$, and let~$Y_j^*$ be the minimum from cell zero to cell~$j$ of width~$d$ in these units. The test~\eqref{pressure} holds with these variables. Indeed apply it at length~$kt$, with cell width~$d w(t)$ and parameter~$\lambda/R(t)$. For the single unit case use the corresponding fixed units. To pass to the limit at fixed~$\lambda$, for each step between cell labels~$i,j$ retain the kinetic lower bound~$c d^2(j-i)^2-C d^2$ and use~\eqref{intexp} for the errors. Independence and summation over intermediate labels give
+\begin{equation*}
+ \E e^{-\lambda Y_j}\le C_{k,d,\lambda} e^{-c\lambda d^2 j^2/k}
+\end{equation*}
+in normalized units, and the part of this sum over lists leaving a large compact set vanishes uniformly for fixed~$j$. This follows also by keeping half the quadratic penalty in the summation. Compact minima converge in law, and the same bounds at twice the parameter give uniform integrability. This proves the asserted transfer.
+
+But~$Y_j^*\ge d^2(|j|-1)_+^2/(2k)$. To have~$Y_j^*=0$ every step must have zero displacement and zero corrected cost. This is impossible if any copy is positive on the specified square. Therefore by letting~$\lambda\to\infty$ in the test we get
+\begin{equation*}
+ 1\le 3(1-p)^{k/b_0}\,.
+\end{equation*}
+Choosing~$k$ large is a contradiction.
+\end{proof}
+
+\begin{lemma}\label{ratio}
+With~$\beta=11/20$, for~$0<s\le t\le1$ we have
+\begin{equation}\label{growth}
+ (t/s)^\rho\le R(t)/R(s)\le C(t/s)^\beta,\qquad
+ c t^\beta\le R(t)\le C t^\chi\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first bound the variance at time~$t$ in units of~$R(s)^2$. Divide into~$n=\lceil t/s\rceil$ equal steps, between~$1/2$ and one in the~$s$ units. Use unit spatial cells in these units and let~$U_i(j,k)$ be the supremum of the absolute step correction on a pair of cells. Their norms are uniformly bounded. For a minimizing list with labels~$j_0,\ldots,j_n$ and zero endpoints put~$P=\sum_i(j_i-j_{i-1})^2$. The kinetic lower bound gives
+\begin{equation*}
+ c P\le C n+D^{[s]}_{0,t/s}(0,0)+\sum_i U_i(j_{i-1},j_i)\,.
+\end{equation*}
+The fixed row through zero bounds the middle term in expectation by~$C n$. The supremum over all lists starting from zero of the sum of the~$U_i$ minus~$cP/2$ has expectation at most~$C n$ by exponentiating at a small parameter and summing as for~\eqref{energy}. Hence~$\E P\le C n$.
+
+In Efron--Stein resample one step, denoting the independent copies by~$U'_i$. The positive increase is at most~$(U_i+U'_i)(j_{i-1},j_i)$ by testing the old positions. The supremum over~$i,j,k$ of
+\begin{equation*}
+ \frac{(U_i+U'_i)(j,k)}{\log(2+n+|j|+|k|)}
+\end{equation*}
+has uniformly bounded fourth moment by the union bound. All chosen labels have size at most~$\sqrt{nP}$. By~$\E P\le C n$ and Markov's inequality,~$\log(2+n+P)$ has fourth moment at most~$C\log^4(2+n)$. Cauchy--Schwarz in the sum of expected squares now gives
+\begin{equation*}
+ \Var D_{0,t}(0,0)\le C n\log^2(2+n) R(s)^2\,.
+\end{equation*}
+At a record~$t$, Lemma~\ref{negative} gives the upper ratio in~\eqref{growth}. In general apply the bound at a maximizing record~$u\le t$ in~\eqref{record} if~$u\ge s$, and otherwise use~$R(t)=(t/s)^\rho R(s)$. The lower ratio follows directly. Taking~$t=1$ gives the lower absolute bound, and the upper one follows from~$q(t)\le C t^\chi$.
+\end{proof}
+
+
+Fix from now on~$1/3<\rho<\chi$, and use~$R,w$ for this exponent. Only in the next proof will we also use~$R_{\rho'}$ for a smaller exponent.
+
+\begin{lemma}\label{p}
+At sufficiently small records~$s$ define
+\begin{equation*}
+ p_s(H)=\PP\big(D^{[s]}_{0,1}(0,0)\le-H\big),\qquad I_s(H)=-\log p_s(H)\,.
+\end{equation*}
+There are constants~$d_0,C,c>0$ such that uniformly for all large~$H$,
+\begin{equation}\label{polyrate}
+ cH\le I_s(H)\le C H^{d_0}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The lower bound follows from the norm at a record. For the other fix~$0<\rho'<\rho$. A record~$s$ for~$\rho$ is also a record for~$\rho'$. For small~$v\in(0,1)$ take a maximizing record~$u\le vs$ for~$R_{\rho'}(vs)$. By~\eqref{growth} at both exponents,
+\begin{equation*}
+ c v^\beta R(s)\le (vs/u)^{\rho'} q(u)
+ \le v^{\rho'}(u/s)^{\rho-\rho'}R(s)\,,\qquad
+ q(u)\ge c (u/s)^\beta R(s)\,.
+\end{equation*}
+Thus~$s/u\le C v^{-(\beta-\rho')/(\rho-\rho')}$. Concatenate~$\lfloor s/u\rfloor$ independent negative trials from~\eqref{neg} for~$\rho'$ at~$u$, with an additional zero-to-zero trial costing at most~$C R(s)$ on the remaining time, of probability at least~$1/2$. In units of~$R(s)$ the gain is at least~$c v^{\beta-1}-C$. Taking~$v$ a sufficiently small constant times~$H^{-1/(1-\beta)}$ gives the result.
+\end{proof}
+
+\begin{lemma}\label{many}
+For any~$0<\eta<1/10$ there are arbitrarily small dyadic~$h=2^{-n}$ for which the range
+\begin{equation}\label{range}
+ h^{1-\eta/2}\le s\le h^{1-\eta}
+\end{equation}
+contains records in at least~$c_\eta n$ different dyadic intervals~$(2^{-k-1},2^{-k}]$.
+\end{lemma}
+
+\begin{proof}
+The sequence~$a_k=-\log_2(R(2^{-k})2^{k\rho})$ is nondecreasing. By~\eqref{growth} its increments are uniformly bounded, and~$a_k\ge (\chi-\rho)k-C$. Every strictly positive increment requires a record in the corresponding interval. Such indices therefore have positive lower density. To see the asserted window property, write~$a=1-\eta$, $b=1-\eta/2$. If for all sufficiently large~$n$ the intervals of indices inside~$[an,bn]$ contained fewer than~$\delta n$ of these indices, partition a long initial segment backwards using successive right endpoints~$\lfloor bn\rfloor$ and next right endpoint~$\lfloor an\rfloor$. The accumulated endpoint losses are~$O(\log n)$ and the total count is at most~$C_\eta\delta n+O(\log n)$ plus a fixed initial part. For small~$\delta$ this contradicts the lower density.
+\end{proof}
+
+\section{A short interval that forces intersection}\label{gate}
+
+We describe a rare event in an independently sampled metric. Fix a sufficiently small record~$s$ and work throughout in its units, dropping the superscript~$[s]$. In a unit time interval we will have a crossing from zero to zero with cost at most~$-H$. Every two sufficiently low crossings, even on subintervals, will intersect. We also need a lower bound with a smaller margin than the one in this intersection statement, valid when an intermediate point is specified.
+
+\begin{lemma}\label{levels}
+Choose~$\eps>0$ sufficiently small depending on~\eqref{polyrate}. For each sufficiently small~$\zeta>0$ and every large~$H_0$ there is a finite~$H_1$, independent of the record, such that one can choose~$H=H(s)\in[H_0,H_1]$ satisfying
+\begin{equation}\label{separation}
+ I_s((1-2\eps)H)\ge\tfrac34 I_s(H),\qquad
+ I_s((1+\zeta/2)H)\ge(1+c_\zeta) I_s(H)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set~$b=1+\zeta/2$, $m=\lceil-\log(1-2\eps)/\log b\rceil$ and~$A_j=\log I_s(b^j)$. The sequence is nondecreasing and lies between~$j\log b-C$ and~$d_0 j\log b+C$. Put~$a=\log(4/3)$ and take~$\eps$, then~$\zeta$, so small that~$m d_0\log b<a/4$. There is an index~$j$ with~$b^j\ge H_0$ and~$A_j-A_{j-m}\le a/2$, with a uniform finite upper bound on~$j$. Otherwise summing over disjoint blocks of length~$m$ violates the upper bound. Starting there, find the first index~$l\ge j$ with~$A_{l+1}-A_l\ge\min(a/(3m),\log b/2)$. The lower bound forces such an index within a uniformly bounded range. The last~$m$ increments up to~$l$ sum to at most~$a/2+a/3$. Thus~$H=b^l$ works.
+\end{proof}
+
+For the next statement write~$\Delta(X;[u,v])=\cL(X;[u,v])-K_{v-u}(X_u,X_v)$.
+\begin{lemma}\label{low}
+Choose~$\eps,\zeta,H$ as in Lemma~\ref{levels} and write~$p=p_s(H)$. Except on an event of probability~$o(p)$ as~$H_0\to\infty$, the following properties hold on~$[10,11]$.
+\begin{enumerate}
+\item Every chord with endpoints in~$[-3H,3H]$ has~$S\ge-(1+\zeta)H$. The same lower bound holds for the sum of the two corrections of any two consecutive chords in the interval with all three positions in this box.
+\item There do not exist two paths with disjoint graphs in this box, each on a subinterval, with~$\Delta\le-(1-\eps)H$.
+\end{enumerate}
+With probability at least~$p-o(p)$ there is also a path from~$(10,0)$ to~$(11,0)$ of cost at most~$-H$ confined to~$[-H/8,H/8]$. The errors are uniform in the records.
+\end{lemma}
+
+\begin{proof}
+Here is a common bound for a single corrected chord and two consecutive corrected chords with total duration at most one. For each fixed choice of their parameters the sum of corrections has the law of a sum of independent zero-to-zero costs at the corresponding durations, by affine invariance and independence. Extend by an independent zero-to-zero trial for the remaining time. It costs at most a fixed constant~$C_0$ with probability at least~$1/2$, uniformly, by Lemma~\ref{intrinsic}. Composition shows that a lower tail at~$-a$ for the sum has probability at most~$2p_s(a-C_0)$.
+
+To take the union over all parameters in a box of size~$4H$, discard the event~$Z>H^{d_0+2}$ in Lemma~\ref{window}. Its probability is~$o(p^2)$. On the remaining event, by~\eqref{local}, a duration shorter than~$H^{-B}$ has absolute correction at most one for a sufficiently large fixed~$B$. In a pair one can drop such a term. On the other durations the modulus of Lemma~\ref{window} allows a deterministic net of polynomial size in~$H$ with error at most one. Use net points in the allowed parameter sets. Consequently the failure probability in the first assertion is bounded by
+\begin{equation*}
+ o(p^2)+C H^C p_s((1+\zeta/2)H)=o(p)
+\end{equation*}
+by~\eqref{separation}. Apply Lemma~\ref{bkr} with~$a=(1-\eps)H$, $a'=(1-3\eps/2)H$. The probability in~\eqref{square} before squaring is at most~$o(p^2)+C H^C p_s((1-2\eps)H)$ by the same net. Its square is~$o(p)$.
+
+For the last assertion one must prevent escape even on the rare event of a low cost. Repeat the two-chord lower test for endpoints zero and intermediate positions exactly~$\pm H/8$ (already included in the box). An exit of a path costing at most~$-H$ requires kinetic cost at least~$cH^2$ at the corresponding split, impossible on the first event for large~$H$. In fact any such path satisfies
+\begin{equation}\label{refbound}
+ \max_{10\le u\le11}|X_u|\le \sqrt{\zeta H}
+\end{equation}
+by the same test at every intermediate time. This proves the claims.
+\end{proof}
+
+
+\section{Flat costs and differentiation}\label{flat}
+
+Return to the original units of~$D$. Fix~$l>0,r>0$ and use the penalties
+\begin{equation*}
+ a(x)=l(\sqrt{1+x^2}-1),\qquad b(x)=a(x-r)\,.
+\end{equation*}
+For the time interval~$[0,1]$ put
+\begin{equation}\label{flatvals}
+ F=\min_X\big(a(X_0)+\cL(X)\big),\qquad
+ G=\min_X\big(b(X_0)+\cL(X)\big),\qquad W_*=F-G\,.
+\end{equation}
+The terminal position is free. We use~$P,Q$ below for the minimizing paths of~$F,G$ respectively. The original scaling sequence is no longer needed. At time~$t$ define the profiles
+\begin{align}
+ A_t(x)&=\min_z\big(a(z)+D_{0,t}(z,x)\big),&
+ B_t(x)&=\min_z\big(b(z)+D_{0,t}(z,x)\big),\notag\\
+ C_t(x)&=\min_z D_{t,1}(x,z),&
+ H_t(x)&=A_t(x)-B_t(x)\,.\label{profiles}
+\end{align}
+Use~$A_0=a,B_0=b,C_1=0$. The profiles are continuous by coercivity and~\eqref{local}, including at the boundary times by using the constant-position competitor and the kinetic lower bound. We have~$|H_t|,|W_*|\le l r$. Moreover~$H_t$ is nondecreasing. Indeed for~$x<y$ use the minimizers for~$A_t(y)$ and~$B_t(x)$. If their starting points are in decreasing order, switch the penalties using monotonicity of~$a-b$. If in increasing order switch the endpoints by~\eqref{monge}. This gives~$A_t(x)+B_t(y)\le A_t(y)+B_t(x)$.
+
+\subsection{Path bounds}
+
+Here and below~$L_h=1+\log(1/h)$ for~$0<h<1$. We spell out estimates that permit high probability cutoffs in the covariance calculation. Constants may depend on~$l,r$.
+
+\begin{lemma}\label{speed}
+There is a random~$U\ge1$ with~$\PP(U>u)\le C e^{-c u^c}$ satisfying the following bounds.
+\begin{enumerate}
+\item All minimizers in~\eqref{flatvals} have absolute costs and maximum absolute positions bounded by~$U$.
+\item On a time interval in~$[0,1]$, take a minimizing path with one endpoint prescribed at~$x$ and the other free or with a penalty of Lipschitz constant~$l$. For a subinterval~$[v,v+h]$ of this path,
+\begin{equation}\label{speedb}
+ |X_{v+h}-X_v|\le U w(h)\big(L_h+\log(2+|x|)\big)^C\,.
+\end{equation}
+This holds simultaneously in the data. In particular it holds for the full minimizers with the logarithm in~$x$ absorbed by increasing~$U$.
+\item If an interval of length~$h$ is independently replaced, and~$\widetilde F$ is the resulting minimum, then for every fixed~$p<\infty$,
+\begin{equation}\label{resamp}
+ \norm{\widetilde F-F}_{L^p}\le C_p R(h)L_h^C\,.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First, uniformly in~$0\le u<v\le1$, $d=v-u$,
+\begin{equation}\label{global}
+ |S_{u,v}(x,y)|\le U R(d)\big(1+\log(1/d)+\log(2+|x|+|y|)\big)^C .
+\end{equation}
+Indeed use Lemmas~\ref{intrinsic} and~\ref{window} in units of each dyadic length~$s\le1$ on overlapping double intervals starting at multiples of~$s$. A union bound permits each~$Z$ to be bounded by a common exponential-tail variable times~$1+\log(1/s)$. Apply at~$d\in(s/2,s]$, using~\eqref{growth} also to bound~$|\log w(s)|$. We allow powers of~$U$ and constants to be absorbed into a new variable with the stated type of tail.
+
+The linear growth of the penalties and the quadratic bound for travel with~\eqref{global} give compactness and the first assertion by comparison with the path cost between fixed zero endpoints. For an interval of length~$d$ and prescribed~$x$, comparison with terminal position~$x$ shows that its displacement~$D_*$ satisfies
+\begin{equation*}
+ D_*^2/(2d)\le l D_*+U R(d)\big(1+\log(1/d)+\log(2+|x|+D_*)\big)^C .
+\end{equation*}
+Since~$d\le C R(d)$, absorbing the linear term and the logarithm of~$1+D_*/w(d)$ gives~\eqref{speedb} for the whole interval. Cutting the optimizer at any one time and using the kinetic excess gives the same order of bound for the distance from its chord. In detail the errors at shorter durations~$d'\le d$ use
+\begin{equation*}
+ R(d')(1+\log(1/d')+B)^C\le C' R(d)(1+\log(1/d)+B)^C,\qquad B\ge0\,,
+\end{equation*}
+by~\eqref{growth}, and the logarithm of the distance from the chord is again absorbed by its squared penalty divided by~$2d$. Thus all positions have logarithms bounded by a polynomial in~$U,1+\log(1/d),\log(2+|x|)$. For any subinterval of length~$a\ge h$ the deviation from its own chord is at most~$U w(a)(L_h+\log(2+|x|))^C$ by the same excess inequality. Enlarge the desired subinterval by successive doublings inside the given interval, up to the whole, with the last factor at most two. The change of average slope at each enlargement to length~$a$ is at most~$C U(w(a)/a)(L_h+\log(2+|x|))^C$. These bounds sum geometrically by~\eqref{growth}, since~$w(a)/w(h)\le C(a/h)^{(1+\beta)/2}$ and~$\beta<1$. This proves~\eqref{speedb}.
+
+For~\eqref{resamp}, keep the two positions at the ends of the replaced interval. Its kinetic cost is unchanged. Apply~\eqref{global} to both fields at these endpoints, which are bounded by the first assertion, and reverse the roles to estimate the other sign.
+\end{proof}
+
+\subsection{Uniqueness and triangular changes of coordinates}
+
+Almost surely each of the two minima in~\eqref{flatvals} has a unique path. First vary the center of the initial penalty. The minimum is Lipschitz in the center. At differentiability points all minimizing initial positions agree, by strict increase of~$a'$. Spatial stationarity and Fubini give this at each deterministic center. To obtain the other positions, apply~\eqref{shear} with~$\theta u$ for piecewise affine~$u$ vanishing at zero. The minimum is locally Lipschitz in~$\theta$, by compactness of the minimizing positions on a fixed finite set of cuts for bounded~$\theta$. This follows also directly by completing squares in the kinetic terms and using~\eqref{global}. At differentiability points all minimizers have the same~$\sum v_j(X_{t_{j+1}}-X_{t_j})$. Since adding~$\theta u$ changes this expression by a deterministic constant, invariance and Fubini again give the assertion at~$\theta=0$. Take~$u$ with slope one up to a rational time and zero thereafter. Continuity proves uniqueness. This reasoning requires only the given deterministic penalties.
+
+The initial positions satisfy~$P_0\le Q_0$ by strict monotonicity of~$a-b$. Once two minimizing paths meet, they coincide thereafter, by exchanging their tails and using uniqueness. Consequently~$P_t\le Q_t$ for all~$t$. Put
+\begin{equation}\label{meet}
+ \tau=\inf\{t:P_t=Q_t\}\,,\qquad \inf\varnothing=+\infty\,.
+\end{equation}
+
+Take~$h=2^{-n}$, $N=h^{-1}$. On the uniform mesh of~$[0,1]$ let~$u_i$ be the continuous piecewise linear function with value one at~$ih$ and zero at all other nodes, $0\le i\le N$. Denote by~$\dot G_i$ the derivative at zero of~$G$ in the metric~$D^{\theta u_i}$. It exists almost surely by uniqueness and compactness. In original path coordinates the objective is the original action plus the two extra terms of~\eqref{shear} and the penalty~$b(X_0+\theta u_i(0))$. In particular
+\begin{equation}\label{hats}
+ \dot G_i=\frac{2Q_{ih}-Q_{(i-1)h}-Q_{(i+1)h}}h\quad(0<i<N),\qquad
+ \sum_{i=0}^N \dot G_i=b'(Q_0)\,.
+\end{equation}
+The sum uses~$\sum_i u_i=1$. The derivative for a boundary function has one increment divided by~$h$ and possibly the bounded penalty derivative. Thus for every finite~$p$,
+\begin{equation}\label{hatbounds}
+ \norm{\dot G_i}_{L^p}\le C_p (w(h)/h)L_h^C,\qquad
+ |\E F\dot G_i|\le C (w(h)/h) R(h)L_h^C\,.
+\end{equation}
+Indeed the first estimate follows from Lemma~\ref{speed}. Given the time exterior of the support of~$u_i$, the derivative has mean zero by invariance. Subtract an independent replacement of~$F$ in this interval and apply~\eqref{resamp}, using~\eqref{growth} for the length~$2h$.
+
+We give a useful precise form of this conditional cancellation. For an interior hat, the same statement applies to any minimum~$V$ with given continuous entrance and exit costs, entrance restricted to a compact set if desired, whenever the translated problem has compact minimizing positions locally uniformly in the parameter and integrable derivatives. In the applications below the exit cost is~$C_{(i+1)h}$ and coercivity follows from~\eqref{global}. Then
+\begin{equation}\label{zero}
+ \E[\dot V\mid V,\ \text{time exterior}]=0 .
+\end{equation}
+In fact the process of values as a function of~$\theta$ is conditionally stationary by the shear group law and is locally Lipschitz. Differentiability at zero almost surely follows by stationarity from differentiability almost everywhere. At differentiability all minimizers have the same derivative, by testing each fixed list in the difference quotients. Integrate the derivative of a smooth bounded function of the value over a bounded parameter interval, then use stationarity and Fubini. This gives~\eqref{zero} by testing with functions whose derivatives are arbitrary continuous compactly supported functions. The same proof gives the mean-zero assertion at a boundary using the free endpoint or the translated penalty in original path coordinates. Integrability at fixed~$h$ here and for the compact entrance restrictions below follows from Lemma~\ref{speed}, since every continuation from its chosen entrance minimizes to a free endpoint.
+
+
+\subsection{Localizing the covariance derivative}\label{flux}
+
+\begin{prop}\label{localize}
+For~$0<i<N$ put~$t=(i-1)h$. There is a fixed~$B$ such that with~$d_h=w(h)L_h^B$ and
+\begin{equation}\label{variation}
+ V_t=(H_t(P_t+d_h)-W_*)_+ + (W_*-H_t(Q_t-d_h))_+\,,
+\end{equation}
+one has, uniformly for small~$h$,
+\begin{equation}\label{fluxineq}
+ |\E F\dot G_i|\le C(w(h)/h)L_h^B\,\E V_t+O(h^4)\,.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+By~\eqref{zero},~$\E F\dot G_i=\E W_*\dot G_i$. Write this last expression as
+\begin{equation}\label{layer}
+ \int_{-lr}^{lr}\E\big[\dot G_i\,\one_{\{W_*>c\}}\big]\,\diff c .
+\end{equation}
+At almost every fixed~$c$ the event of equality has probability zero. The minimum~$\min(F,G+c)$ uses entrance cost~$\min(A_t,B_t+c)$, a function of the time exterior. With~$H=H_t$, one has
+\begin{equation}\label{HW}
+ H(P_t)\le W_*\le H(Q_t)
+\end{equation}
+by testing each path with the other penalty. When~$W_*<c$ the winning entrance is~$P_t$ in~$\{H<c\}$, and when~$W_*>c$ it is~$Q_t$ in~$\{H>c\}$.
+
+Let~$z=\inf\{x:H(x)\ge c\}$ in the extended real line and put~$D_0=h^{-1}$. In~$[-D_0,D_0]$ restrict the first problem to entrances~$x\le z-d_h/2$, the second to~$x\ge z+d_h/2$. Denote the two restricted values by~$V_L,V_R$ including the addition of~$c$ in the second. Use~$+\infty$ and derivative zero for an empty set. When~$z$ is infinite keep only the appropriate full side. On these sets the specified entrance costs agree with the minimum entrance cost. The restrictions are unchanged by the hat shear, so that~\eqref{zero} applies conditionally on the time exterior. We claim that
+\begin{equation}\label{LR}
+ \big|\E[\dot V_R\one_{\{V_R<V_L\}}]\big|=O(h^5)
+\end{equation}
+uniformly in~$c$.
+
+To prove this claim, use Lemma~\ref{speed} for all continuations from~$|x|\le D_0$ to the free line, throughout their first~$2h$ units of time. Their displacement from the entrance is at most~$d_h/8$, except on an event of probability smaller than any fixed power of~$h$ for~$B$ sufficiently large. Here the bound for all shorter times follows from~\eqref{growth}, and powers of~$L_h$ absorb a cutoff on~$U$. For the left problem confine its paths in~$[t,t+2h]$ to~$x\le z-d_h/4$, and for the right to~$x\ge z+d_h/4$. The constrained values and the slope expressions~\eqref{hats} at their chosen minimizers are conditionally independent given the time exterior by Lemma~\ref{spatial}, applied at the fixed conditional cut. These variables equal the unrestricted-in-space values and derivatives of the two entrance-restricted problems except on the just estimated event. The equality for derivatives uses the common derivative of all minimizing lists. No invariance under shears is required of the spatially confined problems.
+
+More explicitly, after conditioning, the total variation error in replacing the joint law of the two value-derivative pairs by the product of their marginal laws is at most three times the conditional error probability, by the coupling with the confined pairs. Its average is smaller than any fixed power of~$h$. This argument uses only compact minimizations and evaluation of the expressions at selected lists, so it applies to the random cut by conditioning. In the product law the mean in~\eqref{LR} is zero by~\eqref{zero}, including with the strict tie convention. Truncate derivatives at~$h^{-2}$ to use total variation, then remove the truncation by the moments in Lemma~\ref{speed} for the compact entrance range. This proves~\eqref{LR}.
+
+Outside an event of probability smaller than any fixed power of~$h$, both original entrances lie in the compact range, and all relevant derivatives have magnitude at most~$C(w(h)/h)L_h^B$. If the winning entrance is outside the deleted buffer, the integrand variable in~\eqref{layer} equals~$\dot V_R\one_{\{V_R<V_L\}}$. Indeed the unique winning path is still available and the other original objective is strictly larger. If a winning left entrance~$P_t$ lies in the buffer, then~$W_*<c\le H(P_t+d_h)$. For a winning right entrance~$Q_t$ in the buffer we have~$H(Q_t-d_h)\le c<W_*$. The total length of these possible levels is bounded by~\eqref{variation}. Integrating with the derivative cutoff and using moment bounds to dispose of the exceptional events proves~\eqref{fluxineq}.
+\end{proof}
+
+
+\section{Choosing a larger interval near a given entrance}\label{shells}
+
+We give details of the choice of~$s$ in~\eqref{range}. The purpose is to allow constants in estimates on the old metric that are independent of~$h$. This is important because the probability of the low event can be very small as a function of those constants.
+
+Fix~$\eta>0$ as in Lemma~\ref{many}, and use the sequence of~$h$ there. Select one deterministic record~$s=s_k$ from each of the indicated dyadic intervals in~\eqref{range}, indexed by~$k\in\cI_h$, so~$|\cI_h|\ge c_\eta n$. For~$t$ on the~$h$ mesh with~$t+121 h^{1-\eta}\le1$ and~$z\in w(h)\Z$, use local coordinates
+\begin{equation}\label{coord}
+ (u,x)\longmapsto (t+su,z+w(s)x),\qquad \text{cost unit } R(s)\,.
+\end{equation}
+Set~$T_*=121$. In this section profiles in these coordinates are written
+\begin{equation*}
+ (A,B,C)(u,x)=R(s)^{-1}(A_{t+su},B_{t+su},C_{t+su})(z+w(s)x)\,.
+ C(u,x)=C_{t+su}(z+w(s)x)/R(s)\,.
+\end{equation*}
+
+For each~$k$ take an arbitrary deterministic~$H=H(s_k)$ in~$[H_0,H_1]$. Define the exterior data~$\cE$ of the time block~$[0,T_*]$ to be the actions confined to~$|x|\ge2H$, recorded separately on the portions of the block belonging in original time to
+\begin{equation}\label{annuli}
+ J_j^+=[t+2^{-j-1},t+2^{-j}],\qquad
+ J_j^-=[t-2^{-j},t-2^{-j-1}]\qquad(j\ge0)\,.
+\end{equation}
+Only the plus intervals with positive length in the block contribute to~$\cE$. The records suffice to identify all confined actions, by additivity and the exhaustion argument of Lemma~\ref{spatial} at~$t$.
+
+Define~$\cS$ as the event that every subpath on any subinterval~$[a,b]$ of~$[0,T_*]$ confined to~$H/2\le |x|\le3H$ satisfies
+\begin{equation}\label{seam}
+ \cL(X;[a,b])\ge K_{b-a}(X_a,X_b)-H^{9/10}\,.
+\end{equation}
+
+\begin{prop}\label{old}
+For~$H_0$ sufficiently large and any fixed~$H_1\ge H_0$, the following holds for all sufficiently small~$h$ in the selected sequence, uniformly in the choices of~$H(s_k)$. Except on an event of probability~$O(h^{10})$, for \emph{every} such~$t,z$ with~$|z|\le2h^{-1}$ there is a~$k\in\cI_h$ for which
+\begin{align}
+ &\osc A+\osc B+\osc C\le H^{9/10}
+ \quad\text{on }[0,T_*]\times[-3H,3H]\,,\label{oldosc}\\
+ &\PP(\cS^c\mid\cE)\le1/8\,.\label{oldcond}
+\end{align}
+In~\eqref{oldcond} the conditional probability is for a metric of the original law with the indicated exterior records. The test is evaluated at the records of the old metric.
+\end{prop}
+
+\begin{proof}
+Fix~$t,z$ and in each annulus~\eqref{annuli} use its length~$l_j=2^{-j-1}$ as time unit, the associated spatial and cost units and spatial origin~$z$. By Lemmas~\ref{window} and~\ref{intrinsic} there is an annulus variable~$Z_j\ge1$, combining both signs, with~$\PP(Z_j>v)\le C e^{-c v^c}$, such that in these units all corrections on all subintervals satisfy
+\begin{equation}\label{anncost}
+ |S_{a,b}(x,y)|\le Z_j(1+|x|+|y|)^{1/100}.
+\end{equation}
+The~$Z_j$ are independent over~$j$. We can use the whole time field extending beyond~$[0,1]$. Fix a large constant~$D_0$. Our first tests on~$k$ are
+\begin{equation}\label{oldcosttest}
+ Z_j\le D_0 2^{|j-k|/100}\qquad(j\ge0)\,.
+\end{equation}
+
+\paragraph{Consequences for chords.}
+In the coordinates~\eqref{coord}, the bound~\eqref{anncost} under~\eqref{oldcosttest} becomes
+\begin{equation}\label{conv}
+ C D_0\max\big((l_j/s)^{3/10},(l_j/s)^{57/100}\big)
+ (1+|x|+|y|)^{1/100}
+\end{equation}
+by~\eqref{growth}. In particular for all chords in the original time horizon whose normalized time coordinates lie in~$[-D,D]$, $D\ge1$, we have
+\begin{equation}\label{blockchord}
+ |S_{a,b}(x,y)|\le C_{D_0} D^{3/5}(1+|x|+|y|)^{1/50}\,.
+\end{equation}
+Indeed split at the annuli. For the upper bound sum~\eqref{conv} along the straight chord. If infinitely many cuts accumulate, the single remaining short straight chord has vanishing cost by continuity estimates. For the lower bound use a minimizing path. The sum of the kinetic costs on the pieces exceeds the full kinetic cost by~$E\ge0$, and the deviation at each cut is at most~$\sqrt{4DE}$. These assertions hold also for infinitely many cuts by finite approximation. The sum of the errors is finite since the path is bounded, so the kinetic sum is finite by additivity and continuity of the action. Summing~\eqref{conv} gives at most
+\begin{equation*}
+ C_{D_0}D^{57/100}(1+|x|+|y|+\sqrt{4DE})^{1/100}.
+\end{equation*}
+Absorb the dependence on~$E$ into~$E/2$ and the bound in~\eqref{blockchord}, using~$(0.57+0.005)/(1-0.005)<0.6$.
+
+\paragraph{Consequences for the old profiles.}
+Consider an optimizer from one of the specified points~$(u,x)$, $|x|\le3H$, back to the initial penalty or forward to the free line. In either direction the boundary cost has Lipschitz constant bounded by
+\begin{equation*}
+ l\sqrt{s/R(s)}\le C s^{(1-\beta)/2}=C s^{0.225}
+\end{equation*}
+in local units. We claim its position at distance~$d$ in time has absolute value at most
+\begin{equation}\label{profilepos}
+ C_{D_0}(H+\max(1,d)^{0.83})\,.
+\end{equation}
+At full duration~$d$ compare with the endpoint~$x$, writing~$y$ for the minimizing boundary position. With~$D=\max(1,d)$ and constants also allowing~$T_*$, this gives
+\begin{equation*}
+ |y-x|^2/(2d)\le C s^{0.225}|y-x|+
+ C_{D_0}D^{0.6}(1+H+|y|)^{0.02}.
+\end{equation*}
+Since~$d\le1/s$, taking square roots and absorbing the small power gives~\eqref{profilepos}. For smaller times use successive halvings of the duration from~$(u,x)$. At the midpoint~$y'$ of an interval of length~$d$ to a point~$y$, the kinetic excess and~\eqref{blockchord} give
+\begin{equation*}
+ |y'-(x+y)/2|\le C_{D_0} D^{0.8}(1+H+|y|+|y'|)^{0.01}.
+\end{equation*}
+The right side after absorbing the dependence on the deviation is at most~$C_{D_0}D^{0.8/0.99}(1+H+|y|)^{0.01}$. This proves the induction with a sufficiently large constant in~\eqref{profilepos}, since~$1/2<2^{-0.83}$ and~$0.8/0.99+0.0083<0.83$. For a point between successive halves use the same deviation bound from linear interpolation with a larger constant, once. This proves~\eqref{profilepos}.
+
+Use a common cut in the direction of the boundary, at normalized time~$-H^{1.2}$ for the initial profiles and~$T_*+H^{1.2}$ for the terminal profile. If available, the minimizing positions there are within~$C_{D_0}H$ of zero by~\eqref{profilepos}. Keep the rest of the optimizer and compare the two connections to any two specified points. Their kinetic costs are~$O_{D_0}(H^{0.8})$, and their errors are~$O_{D_0}(H^{0.74})$ by~\eqref{blockchord}. If the cut is beyond the boundary, compare with the boundary cost at position zero, using~\eqref{profilepos} for a lower bound and position~$x$ on the boundary for an upper bound. The Lipschitz error is~$O_{D_0}(s^{0.225}H)$, which is~$O_{D_0}(H^{0.8})$ for small enough~$h$ at fixed~$H_1$. This gives~\eqref{oldosc} for~$H_0$ sufficiently large depending on~$D_0$.
+
+\paragraph{Conditional estimates on the intervening region.}
+For each~$j,k$ whose positive annulus meets the block in positive length, let~$E_{jk}$ denote the failure of the lower action bound obtained from~\eqref{anncost} with~$Z_j$ replaced by~$D_0 2^{|j-k|/100}$, for any subpath in that part of the block confined to the region of~\eqref{seam}. Here the bound is imposed in the annulus units. A failure implies failure of~\eqref{oldcosttest} at~$j$ because the free chord is a lower bound for an action. Write~$\cE_{jk}$ for the exterior record of this annulus portion. As additional tests on~$k$ impose
+\begin{equation}\label{ctest}
+ \PP(E_{jk}\mid\cE_{jk})\le 2^{-|j-k|}/32
+\end{equation}
+for every such~$j$. Conditioning on~$\cE$ gives the same probabilities by independence over~$j$. If there are no failures~$E_{jk}$, split a path of~\eqref{seam} at the annuli and use~\eqref{conv} for the lower bound. Its positions have absolute value at most~$3H$, so the total error is at most~$C_{D_0}H^{0.01}$ by the geometric sum with~$l_j/s\le T_*$. The kinetic costs bound the single chord from below. Continuity of finite actions handles the accumulation at zero. Thus~\eqref{ctest} implies~\eqref{oldcond} for large~$H_0$.
+
+\paragraph{Counting failed tests.}
+For a pair~$j,k$ the probability of failure of either test is at most
+\begin{equation*}
+ C 2^{|j-k|}\exp\left(-c (D_0 2^{|j-k|/100})^c\right)
+\end{equation*}
+by Markov's inequality for the conditional probability and the tail of~$Z_j$. All these failures taken together at a fixed~$j$ depend only on the two annuli there. Let~$N_j$ be the number of failed indices~$k\in\cI_h$ at~$j$. For any fixed~$\lambda>0$,
+\begin{equation*}
+ e^{\lambda N_j}-1\le
+ \sum_{k\text{ failing at }j} e^{\lambda(2|j-k|+1)}
+\end{equation*}
+by taking the most distant failed index. Thus~$\sum_j\E(e^{\lambda N_j}-1)\le o_{D_0}(1)|\cI_h|$. Independence over~$j$ bounds the probability that all indices fail at least once by~$\exp((-\lambda+o_{D_0}(1))|\cI_h|)$. Choose~$\lambda$ and then~$D_0$ large enough to sum this over the polynomially many~$t,z$ in the assertion, using~\eqref{growth}. Choose~$H_0$ afterwards. This proves Proposition~\ref{old}.
+\end{proof}
+
+
+\section{Replacing part of a time interval}\label{replace}
+
+We prove the estimate that accounts for first meetings. The order of constants will be as follows. Fix~$\eps$ as in Lemma~\ref{levels}. Choose~$\delta>0$ with~$20\delta^2<\eps$, and then~$\zeta>0$ sufficiently small for Lemma~\ref{levels} and~$\zeta\le10^{-4}\delta^2$. Take~$H_0$ sufficiently large in all the preceding estimates, including Proposition~\ref{old}, and also for the deterministic comparisons below. Fix~$H_1$ and the levels~$H=H(s)$ by Lemma~\ref{levels}. All constants in the final summations may depend on these choices.
+
+For one fixed~$t,z,s=s_k$ as above say the old field is good if~\eqref{oldosc} and~\eqref{oldcond} hold. Continue in the coordinates~\eqref{coord}. Write
+\begin{equation*}
+ f=F/R(s),\, g=G/R(s),\, H^\circ(x)=A(0,x)-B(0,x),\,
+ x_P=(P_t-z)/w(s),\quad x_Q=(Q_t-z)/w(s)\,.
+\end{equation*}
+Define~$V_t^P,V_t^Q$ to be the first and second terms of~\eqref{variation}. For~$D\in\{P,Q\}$ let~$\cB_D$ denote the old event
+\begin{equation}\label{active}
+ \{\text{good},\ |D_t-z|\le w(h),\ V_t^D>0\}.
+\end{equation}
+The ratios~$d_h/w(s)$ and~$w(h)/w(s)$ tend uniformly to zero by~\eqref{range} and~\eqref{growth}. On either event we have
+\begin{equation}\label{valueold}
+ 0\le A(0,0)+C(0,0)-f\le 4H^{9/10},\qquad
+ 0\le B(0,0)+C(0,0)-g\le 4H^{9/10}\,.
+\end{equation}
+For instance, on~$\cB_P$ use the minimizing entrance~$x_P$ for the first bound. At~$x=x_P+d_h/w(s)$ we have~$H^\circ(x)>f-g$, hence
+\begin{equation*}
+ B(0,x)+C(0,x)-g<A(0,x)+C(0,x)-f\,.
+\end{equation*}
+Now use~\eqref{oldosc}. The other case uses the opposite inequality at~$x_Q-d_h/w(s)$.
+
+\begin{prop}\label{charge}
+For each of these choices and~$D=P,Q$,
+\begin{align}
+ \E[V_t^D\one_{\cB_D}]
+ \ \le\ C R(s)\,\PP\big(&t<\tau\le t+11s,\notag\\
+ &|P_t-z|,|Q_t-z|\le H w(s)\big)\,.\label{claim}
+\end{align}
+The probability on the right is for the original law, and~$C$ is independent of~$h,t,z,k$.
+\end{prop}
+
+The proof occupies the rest of the section. We distinguish three metrics. The \emph{old} metric defines~\eqref{active}. In the \emph{fresh} metric, sampled independently on~$[0,T_*]$, we will vary a parameter continuously. For each fixed parameter a \emph{new} metric will have the original law and agree with the shifted fresh metric in the middle and with the old one far away. This last coupling need only be made separately for each parameter.
+
+\subsection{The fresh crossing and an auxiliary pair of minima}
+
+Let~$\cG$ be the event in the fresh field that both assertions of Lemma~\ref{low} hold and there exists the low crossing from zero to zero confined to~$[-H/8,H/8]$. Require also on~$[0,10]$ and~$[11,T_*]$ that
+\begin{equation}\label{ord}
+ |S_{a,b}(x,y)|\le H^{9/10}\quad\text{for all subintervals and }|x|,|y|\le3H\,.
+\end{equation}
+The latter conditions have probability tending to one uniformly by Lemmas~\ref{intrinsic} and~\ref{window}, and are independent of the unit interval. Hence~$\PP(\cG)\ge p-o(p)$ with~$p=p_s(H)$. Denote by~$\cZ$ the record of fresh actions confined to~$|x|\le H/4$. The existence of the stated low crossing is measurable from~$\cZ$ and has probability at most~$p$. Therefore
+\begin{equation}\label{core}
+ \cU=\{\PP(\cG\mid\cZ)\ge1/2\}\quad\text{satisfies}\quad
+ \PP(\cU)\ge p/2
+\end{equation}
+for large~$H_0$. Indeed on the event of the low crossing the integral of the conditional failure probability is~$o(p)$.
+
+For~$|\lambda|\le\delta\sqrt H$ set~$u_\lambda(0)=0$ and use slopes~$\lambda$ on~$[0,11]$ and~$-\lambda/10$ on~$[11,T_*]$, so that~$u_\lambda(T_*)=0$. Define
+\begin{equation}\label{inner}
+ f_\lambda=\min_{\substack{|X|\le H/4\\ X_{T_*}=0}}
+ \Big(A(0,X_0)+\cL_{\rm fresh}(X)
+ +\lambda(1.1 X_{11}-X_0)+6.05\lambda^2\Big)
+\end{equation}
+and~$g_\lambda$ by changing~$A$ to~$B$. By~\eqref{shear} these are costs for paths~$Y=X+u_\lambda$ in the shifted fresh metric, with the indicated restriction in the original fresh coordinates. The coefficients use~$11+110/100=12.1$. These functions use only the old profiles and~$\cZ$. On~$\cG$ the minima are finite and attained by compactness, as the following competitors show. Finiteness for both problems then also holds almost surely on~$\cU$. Both functions are Lipschitz on the parameter interval with constant~$C H$ when finite. Write~$W(\lambda)=f_\lambda-g_\lambda$.
+
+We record the comparison on~$\cG$ for any old field in~\eqref{active}. Use the low crossing, called the reference path, and on the two ordinary intervals join zero to zero by minimizing paths. By~\eqref{ord} the ordinary paths stay within~$H/8$ since a split upon exiting would cost at least~$c H^2-2H^{9/10}$. The same confinement holds for a first connection from~$10\lambda$ to zero. The first competitor gives
+\begin{equation}\label{fupper}
+ f_\lambda\le A(0,0)-H+6.05\lambda^2+2H^{9/10}
+\end{equation}
+and likewise for~$g_\lambda$. For any minimizing path in~\eqref{inner}, the translated path~$Y$ lies in~$|Y|<H/2$ for large~$H$. On each of the three affine pieces~$[0,10]$, $[10,11]$, $[11,T_*]$ its action minus its kinetic cost equals the fresh correction~$\Delta(X)$ on that piece, by~\eqref{shear}. Thus~\eqref{ord},~\eqref{oldosc} and~\eqref{fupper} imply
+\begin{equation}\label{through}
+ \Delta(X;[10,11])\le -(1-\eps)H\,.
+\end{equation}
+This holds also for the other minimum. Lemma~\ref{low} implies that each such path intersects the reference path in~$[10,11]$ and that any two of them intersect one another there.
+
+\begin{lemma}\label{swing}
+On~$\cG$ and either old event~\eqref{active},
+\begin{equation}\label{bracket}
+ W(\delta\sqrt H)\ge H^\circ(2),\qquad W(-\delta\sqrt H)\le H^\circ(-2)\,.
+\end{equation}
+Consequently on~$\cU$ and~$\cB_D$, almost surely,
+\begin{equation}\label{cover}
+ V_t^D/R(s)\le \int_{-\delta\sqrt H}^{\delta\sqrt H}|W'(\lambda)|\,\diff\lambda\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take~$\lambda=\delta\sqrt H$. In~\eqref{inner} subtract~$A(0,0)+6.05\lambda^2$. The competitor with entrance~$10\lambda$, moving to zero by time~$10$, then using the reference and the ordinary final connection, has remaining cost at most
+\begin{equation}\label{gain}
+ -H-5\lambda^2+3H^{9/10}\,,
+\end{equation}
+since the first kinetic cost is~$5\lambda^2$ and the linear term is~$-10\lambda^2$. If an optimizer has entrance~$X_0\le2$, take an intersection~$(v,z_*)$ with the reference. By~\eqref{refbound}, $|z_*|\le\sqrt{\zeta H}$. Use the two-chord lower bound in Lemma~\ref{low} split at~$v$, retaining the last kinetic cost. If~$v$ is an endpoint, use the single-chord bound and omit a zero-length term. The remaining cost is at least
+\begin{align*}
+ &-(1+\zeta)H-3H^{9/10}-2\lambda
+     +K_{11-v}(z_*,X_{11})+1.1\lambda X_{11}\\
+ &\hspace{8mm}\ge -(1+\zeta)H-3H^{9/10}-2\lambda
+     -1.1\lambda\sqrt{\zeta H}-(1.1\lambda)^2/2\,.
+\end{align*}
+This is strictly larger than~\eqref{gain} by our choices. Thus every first entrance is~$>2$. With negative parameter, the same computation using the second penalty excludes every second entrance~$\ge-2$. Testing the other minimum at these optimizers gives~\eqref{bracket} by monotonicity of~$H^\circ$.
+
+On~$\cB_P$ we have~$H^\circ(-2)\le H^\circ(x_P)\le f-g$ and~$x_P+d_h/w(s)\le2$. Thus the difference in~\eqref{bracket} covers the first variation in~\eqref{variation} divided by~$R(s)$. On~$\cB_Q$ use~$H^\circ(2)\ge H^\circ(x_Q)\ge f-g$ and~$x_Q-d_h/w(s)\ge-2$. Absolute continuity proves~\eqref{cover} on~$\cG$. This conclusion is measurable given the old field and~$\cZ$, and the conditional probability of~$\cG$ is positive on~$\cU$. Hence it holds there almost surely as claimed.
+\end{proof}
+
+
+\subsection{The coupling and the two genuine minimizers}
+
+Fix~$\lambda$. Keep the old fields outside the time block. Use two records inside the block.
+\begin{enumerate}
+\item the exterior data~$\cE$ from the old field,
+\item all actions confined to~$|y|\le H$ in the shifted fresh field, denoted by~$\cI$.
+\end{enumerate}
+Sample the new field in the block by the conditional distribution of a field of the original law given these two records. In a field of that law the records are independent by Lemma~\ref{spatial}. In our construction they are independent with the correct marginals by~\eqref{shear}. They are also independent of the old time exterior. Thus the new field, including the exterior time intervals and composed across the time cuts, has exactly the original law. Equality of records gives simultaneous agreement of confined path actions. In particular every path of~\eqref{inner} after adding~$u_\lambda$ has the stated action in the new field, since~$\max |u_\lambda|\le11\delta\sqrt H$.
+
+We justify the conditional bound
+\begin{equation}\label{glue}
+ \PP(\cG\text{ in the fresh field},\ \cS\text{ in the new field}
+               \mid\text{old field},\cZ)\ge 3/8
+ \quad\text{on }\cU\cap\cB_D .
+\end{equation}
+The inner record~$\cZ$ is a function of~$\cI$ by undoing~\eqref{shear} on paths in its defining region. This uses only actions of paths in~$|y|\le H/4+11\delta\sqrt H<H/2$ with a strictly positive margin. The assertion about records follows from~\eqref{action} and compact sublevels, or by applying the continuous translation of paths on each compact path space and adding the endpoint terms of~\eqref{shear}. In a field of the original law, this function of~$\cI$ is independent of the joint data~$(\cE,\one_{\cS})$ by Lemma~\ref{spatial}. Given the old field, the construction samples an independent~$\cI$ and then the field conditioned on~$\cI,\cE$. Thus after also conditioning on~$\cZ$, the failure probability of the new~$\cS$ is exactly~$\PP(\cS^c\mid\cE)$, bounded by~$1/8$ on the tested old event. The conditional success probability of the fresh~$\cG$ is at least~$1/2$ by~\eqref{core}. The union bound proves~\eqref{glue}. In particular we need no lower bound for the success probability given \emph{all} the inner data~$\cI$.
+
+We next show deterministically, on these two successes and the old event, that both new full minimizing paths stay in the middle of the block. First consider the minimum with penalty~$a$. Use the competitor of~\eqref{fupper}, joined to the old optimal prefix to position zero at time zero in local coordinates and the old free continuation from zero at~$T_*$. Since the time exterior is unchanged,~\eqref{valueold} and~\eqref{oldosc} give a full cost in normalized units at most
+\begin{equation}\label{save}
+ f-H+6.05\lambda^2+C H^{9/10}\,.
+\end{equation}
+Any path avoiding~$|y|\le2H$ throughout this block has unchanged cost, so a new optimizer visits that region. Let~$a_*,b_*$ be its first and last visit times in the block. Its prefix through~$a_*$ and suffix from~$b_*$ have the old actions. This follows by the exterior records, including the endpoints by continuity. Their combined cost, with the initial penalty, is at least~$f-2H^{9/10}$ by~\eqref{oldosc}, comparing with~$A(0,0)+C(0,0)$. Thus the action between the two visits is at most
+\begin{equation}\label{saving}
+ -H+6.05\lambda^2+C H^{9/10}\,.
+\end{equation}
+
+We check also excursions beyond the spatial region controlled by~\eqref{seam}. Starting at~$a_*$, cut the portion up to~$b_*$ at successive displacements of size~$H/40$, with a last possibly shorter piece. Use the following modification whenever a cut is at~$|y|\ge5H/2$. Wait until the first return to~$|y|=9H/4$ before restarting. This return exists since~$|Y_{b_*}|\le2H$. The waiting portion has unchanged action and costs at least~$-H^{9/10}$, by comparing the old initial profile at its two ends using~\eqref{oldosc}. Each wait follows a full displacement. The construction is finite by uniform continuity of the path.
+
+Every ordinary piece lies in~$|y|\le3H$, and is confined either to~$|y|\le H$ or to~$H/2\le |y|\le3H$. In the first case undo the shear and use~\eqref{ord} and Lemma~\ref{low}, splitting at~$10,11$. The kinetic costs in physical coordinates sum to at least the kinetic cost of the piece, and all fresh coordinates lie in~$[-3H,3H]$. In the second case use~\eqref{seam}. Each full displacement therefore costs at least
+\begin{equation*}
+ (H/40)^2/(2T_*)-2H\,,
+\end{equation*}
+while the last short piece costs at least~$-2H$. Even one full displacement is incompatible with~\eqref{saving} for sufficiently large~$H_0$. An entire portion in~$H/2\le |y|\le3H$ is also impossible by~\eqref{seam}. It follows that the whole portion is inside~$|y|\le H/2+H/20$, and so~$a_*=0,b_*=T_*$ by the first and last visit definitions.
+
+In particular the entire block path is in the domain of~$\cI$. Undo the shear. The bound~\eqref{saving} and the two ordinary lower bounds show that its fresh path satisfies~\eqref{through}. It must meet the reference in the unit interval. The bound on total oscillation~$H/20$ in physical coordinates and~\eqref{refbound} now imply that the entire fresh path is in~$|x|\le H/4$. The identical proof applies to the second optimizer, with~$g,B$ in place of~$f,A$. Lemma~\ref{low} gives an intersection of the two new paths no later than local time~$11$.
+
+\subsection{Differentiation and first meeting}
+
+Still on the successes of~\eqref{glue}, take \emph{any} optimizer of~\eqref{inner}. By~\eqref{through} it intersects the new full optimizer for the same penalty, in the common fresh coordinates, at some time in~$[10,11]$. Their prefixes up to this point are interchangeable. Indeed the full prefix is confined after entrance to the allowed fresh domain, and the auxiliary prefix is available for the full optimization in the new metric. Their action contributions agree by the record equality. The costs up to the intersection including the respective optimal pasts must therefore be equal. Almost sure uniqueness in the new field gives equality of their entrance positions. This holds for each penalty. Also the two auxiliary optimizers intersect each other by Lemma~\ref{low}. They can use the same suffix from such an intersection, since both have the same terminal constraint and the same action after entrance.
+
+At a parameter where both minima in~\eqref{inner} are differentiable, use two auxiliary paths with that common suffix. The terms involving~$X_{11}$ and the quadratic terms cancel in the derivative of their difference. We obtain
+\begin{equation}\label{der}
+ W'(\lambda)=\frac{Q^{\rm new}_t-P^{\rm new}_t}{w(s)}\,,
+\end{equation}
+where the right side is expressed using positions in the original coordinates. In particular a nonzero derivative requires the new paths to be distinct at entrance, while they meet no later than~$t+11s$. Since the new law has unique minimizing paths that stay together after a meeting, its first meeting lies in~$(t,t+11s]$ in this case.
+
+Define the derivative to be zero at exceptional parameters. It is measurable by difference quotients and bounded by~$C H$ on~$\cU$. For each fixed parameter, the event~$\cU\cap\cB_D$ and the derivative there are determined given the old field and~$\cZ$. Combining~\eqref{glue} and~\eqref{der}, and using the marginal law of the new field, gives
+\begin{align*}
+ \E\big[\one_{\cU\cap\cB_D}|W'(\lambda)|\big]
+ \le C H\,\PP\big(t<\tau\le t+11s,\ |P_t-z|,|Q_t-z|\le H w(s)\big).
+\end{align*}
+This is an inequality between marginal expectations, so integrating it does not require simultaneous couplings of the new fields. Use~\eqref{cover} and independence of~$\cU$ from the old field. Since~$\PP(\cU)\ge p_s(H)/2$ is bounded below by a strictly positive constant by~\eqref{polyrate} and~$H\le H_1$, integration proves Proposition~\ref{charge}.
+
+
+\section{Summing the derivatives}\label{end}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose~$\eta>0$ so small that
+\begin{equation}\label{choice}
+ \frac{3\chi-1}{2}>\eta\big(1+\beta+(1+\beta)/2\big),\qquad \eta<1/10\,.
+\end{equation}
+Use the meshes of Lemma~\ref{many}. Sum over interior hats with entrance~$t=(i-1)h$ satisfying~$t+121 h^{1-\eta}\le1$. Outside the exceptional event of Proposition~\ref{old} and the event that the maximum absolute path positions exceed~$h^{-1}$, every nonzero~$V_t^D$ is covered by~\eqref{active} for some label~$z$ and some~$k$. Indeed take the nearest label to the relevant entrance and apply the proposition. The omitted events cost~$O(h^9)$ in the sum of expected variations, by Lemma~\ref{speed} and boundedness of~$H_t,W_*$. For each~$k$, sum the right side of~\eqref{claim} over times and labels. For a fixed realization the number of possible times is at most~$1+11s/h$, by the single first meeting, and the number of labels at each such time is at most~$1+2H w(s)/w(h)$. Thus, with~$\gamma=1+\beta+(1+\beta)/2$,
+\begin{equation*}
+ \sum_t\E V_t
+ \le C\sum_{k\in\cI_h} R(s_k)\frac{s_k}{h}\frac{w(s_k)}{w(h)}+O(h^9)
+ \le C L_h R(h) h^{-\eta\gamma}+O(h^9)
+\end{equation*}
+by~\eqref{growth} and~\eqref{range}.
+
+Apply Proposition~\ref{localize}. For the remaining~$O(h^{-\eta})$ hats, including both boundaries, use~\eqref{hatbounds}. By~\eqref{hats},
+\begin{equation*}
+ |\E F b'(Q_0)|
+ \le C L_h^C \frac{w(h)}h R(h) h^{-\eta\gamma}+o(1)
+ \le C L_h^C h^{(3\chi-1)/2-\eta\gamma}+o(1)\,.
+\end{equation*}
+This tends to zero by~\eqref{choice}. On the other hand~$-\E F b'(Q_0)$ is the derivative with respect to~$r$ of~$\E F G$, by uniqueness, the bounded slope of the penalty and dominated convergence. Thus for each~$l>0$ the covariance is constant for~$r>0$, and also at zero by continuity.
+
+This covariance tends to zero as~$r\to\infty$. To see this, restrict each whole path to a fixed radius about the center of its penalty. Truncate the two minimum values to a bounded range, allowing an infinite restricted value to take the upper truncation. For disjoint intervals with positive gap these variables are independent by Lemma~\ref{spatial}. The restricted and unrestricted minima agree when the original optimizer stays in the indicated radius, an event of probability tending to one uniformly in the center by stationarity. Now exhaust the radii and remove the truncations using Lemma~\ref{speed}. We have proved~$\Var F=0$ for every~$l>0$.
+
+Let~$l$ increase through the positive integers. The minima increase to~$\min_y D_{0,1}(0,y)$. Indeed the first penalty bounds all minimizing positions in a compact set by~\eqref{global} and comparison with zero endpoints, and the increasing penalties force the initial position to zero. Hence the flat cost is deterministic, say~$c_*$. Applying~\eqref{shear} with~$u(t)=vt$ for every rational~$v$ gives simultaneously almost surely
+\begin{equation*}
+ \min_y\left(D_{0,1}(0,y)+vy+v^2/2\right)=c_*\,.
+\end{equation*}
+Any minimizing~$y$ at~$v=0$ satisfies~$vy+v^2/2\ge0$ for all such~$v$, so~$y=0$. Consequently~$D_{0,1}(0,0)=c_*$ almost surely. This contradicts Lemma~\ref{negative} and rules out the sequence~\eqref{first}.
+\end{proof}
+
+\paragraph{Scope.}
+The strict inequality in~\eqref{choice} leaves open a bound with~$\chi=1/3$. The spatial dimension in the limit is one, both in the ordering argument and in the use of intersections. The affine symmetry used here comes from rotation invariance in the original metric. For a lattice model, replacing the deterministic chord by a local quadratic expansion of the shape does not by itself give invariance of the joint corrected fields under a shear.
+
+\begin{thebibliography}{9}
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}, also \href{https://arxiv.org/abs/2610.42124}{arXiv:2610.42124}.
+\bibitem{BKR} R.~Arratia, S.~Garibaldi and A.~W.~Hales, \emph{The van den Berg--Kesten--Reimer operator and inequality for infinite spaces}, \href{https://doi.org/10.3150/16-BEJ883}{Bernoulli \textbf{24} (2018)}, \href{https://arxiv.org/abs/1508.05337}{arXiv:1508.05337}.
+\bibitem{RSZZ} F.~Rassoul-Agha, X.~Shen, R.~Zhang and G.~Zheng, \emph{Coalescence and fluctuations of O'Connell--Yor polymers via the free-energy correlation profile}, \href{https://arxiv.org/abs/2609.02064}{arXiv:2609.02064}.
+\end{thebibliography}
+\end{document}

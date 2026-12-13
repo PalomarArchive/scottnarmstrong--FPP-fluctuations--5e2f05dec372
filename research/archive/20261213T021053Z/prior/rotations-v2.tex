@@ -1,0 +1,411 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Rotations and the first common vertex}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Rotations and the first common vertex}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\osc}{\operatorname{osc}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Rho}{\mathcal R}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\PPi}{\mathcal P}
+\title{Rotations and the first common vertex\\in planar first-passage percolation}
+\author{\normalsize Research note \quad\textbullet\quad Proposed arguments for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent Two successive rotations about endpoints can translate a segment by a prescribed transverse distance without changing its length. This gives another route from spatial estimates to fluctuations on the scale~$s^{1/3}$. Its advantage for Euclidean first-passage percolation is that all three endpoints in the problem of two paths coalescing are fixed.
+
+\section{An increment criterion}
+
+Write~$e(t)=(\cos t,\sin t)$ and~$e_1=e(0)$. We consider the following two models, using the notation of the accompanying notes~\cite{flat,power}.
+\begin{itemize}
+\item In the planar model of~\cite[Assumption~A]{AB}, let~$T$ be the length metric for the bounded positive, local and rigid-motion-equivariant scalar density.
+\item In planar Euclidean FPP on the Poisson process of intensity one, with edge costs equal to length to the power~$\alpha>1$, let~$T=D$ be the cost between the prescribed endpoints with all intermediate points in the process. Write~$X$ for the cost between their closest Poisson points.
+\end{itemize}
+Write~$\mu$ for the corresponding time constant. Set
+\begin{equation*}
+ \Rho_s(t)=T(0,s e(t/s))\,,\qquad
+ I_s(r)=\frac{1}{r}\int_r^{2r}\E\big(\Rho_s(t)-\Rho_s(0)\big)^2\,\diff t\,.
+\end{equation*}
+Thus~$t$ is arclength on the circle.
+
+\begin{thm}\label{crit}
+Suppose for all sufficiently large~$s$ that
+\begin{equation}\label{inc}
+ I_s(r)\le C r\qquad\big(s^{2/3}\le r\le s/8\big)\,.
+\end{equation}
+Then for~$s\ge1$,
+\begin{equation}\label{goal}
+ \E\exp\left[\left(\frac{|T(0,se_1)-\mu s|}{C' s^{1/3}}\right)^\theta\right]\le2\,.
+\end{equation}
+One can take~$\theta=3/2$ in the scalar model. In Euclidean FPP the conclusion holds for some~$\theta>0$ depending on~$\alpha$ and applies also to~$X$.
+\end{thm}
+
+We prove~\eqref{inc} in one of the Poisson models. Its validity for the scalar length metric remains open.
+
+\begin{thm}\label{square}
+For planar Poisson Euclidean FPP with edge costs equal to squared length and all~$s\ge1$,
+\begin{equation}\label{sq}
+ \E\exp\left[\left(\frac{|X(0,se_1)-\mu s|}{C s^{1/3}}\right)^\theta\right]\le2
+\end{equation}
+for some~$\theta>0$. This also holds with~$D$ in place of~$X$, and both variances are at most~$C' s^{2/3}$.
+\end{thm}
+
+In~\eqref{sq}, $X$ uses a vertex nearest each endpoint in the unit intensity Poisson process~$\PPi$, with the same tie rule everywhere. All intermediate vertices lie in~$\PPi$ for either convention, and the graph is complete. In the rest of the paper a virtual endpoint means a prescribed point used in the definition of~$D$. It is available on its own route as an endpoint only. 
+
+The main step is a bound on a deletion cost at the first common vertex of two optimizing lists. A bound by the largest empty disk in the entire observation region would introduce a logarithm. We instead insert points in an empty disk near this vertex. On an incoming edge the insertion can move the first common vertex very far. To count the possible original configurations, we compare the costs of the routes recovered by different deletions from the same configuration. Their cost increases must pay successively for the deletion margins.
+
+\begin{proof}
+Normalize costs by~$\mu$. We detail how to use the scale arguments of~\cite{flat,power}. In the scalar case first seek~\eqref{goal} with~$\theta=1$. In the graph case use the small~$\theta$ in Section~3 of~\cite{power} and seek the estimate for~$X$. On failure take the first equality in the trial estimate with
+\begin{equation*}
+ Q_s=A s^{1/3}\,,\quad W_s=\sqrt{sQ_s}\,,\quad A\to\infty\,,\quad
+ \E\exp\left[\left(\frac{|T_*(0,se_1)-s|}{Q_s}\right)^\theta\right]
+ \le2\quad(1\le s\le N)\,,
+\end{equation*}
+where~$T_*=T$ in the scalar case and~$T_*=X$ in the graph case. Thus equality holds at~$N$, $N\to\infty$, $Q_N/N\to0$. Use the estimates in~\cite[Sections~3--4]{flat} up to the use of the increment assumption there, or~\cite[Section~3]{power} and the confinement argument of~\cite[Section~4]{power}. In the latter proof set the logarithmic exponent~$\beta$ to zero throughout the trial estimates. The chaining uses only~$Q_{s/2^j}/Q_s\le 2^{-j/3}$, the amplification uses~$Q_{s/n}/Q_s\le n^{-1/3}$, and the estimates of negligible endpoint and cut costs use~$Q_N\ge N^{1/3}$. The preliminary bound on~$Q_N$ from~\cite{HN} is unchanged. For~$s\asymp N$ (fixed upper and lower bounds on the ratio), these estimates give the following.
+\begin{enumerate}
+\item The fourth moments of~$(T(0,se_1)-s)/Q_s$ are bounded. The probability of a minimizing or arbitrarily near-minimizing path leaving a tube of half-width~$H W_s$ tends to zero as~$H\to\infty$, uniformly in the limit superior along the sequence. For~$D$, use its optimal lists, the endpoint estimate and the box extension argument of~\cite{power}, fixing both endpoints. The estimates apply at every comparable~$s$ by the cell bounds there.
+\item The costs from zero to the line at distance~$s$ have minimizing endpoints within transverse distance~$H W_s$ of the perpendicular point with the same type of probability, allowing near-minimizers for the scalar metric. Their errors from~$s$ have fourth moments at most~$C Q_s^4$.
+\item Over a fixed transverse window~$[-H W_s,H W_s]$ on that line the point costs from zero have the following modulus. For every fixed~$\eps>0$, the probability of a change larger than~$\eps Q_s$ under an endpoint displacement of at most~$h W_s$ tends to zero as~$h\downarrow0$, after the limit superior in~$N$. Indeed use confinement for these endpoints, then change the last part from a cut at~$(1-\tau)s$. Confinement follows by the same extension of the two ends of the chord as in~\cite{flat,power}, with constants depending on~$H$. On confinement in a fixed larger window the deterministic chord change is~$O(h Q_s/\tau)$, and the maximum of the random errors in units of~$Q_s$ has~$\psi_\theta$ quantity~$O(\tau^{1/3}\log(2/\tau)^{1/\theta})$ over polynomially many pairs of cells in~$1/\tau$. The cut errors are~$o(Q_s)$ with probability tending to one. Choose~$\tau$ first, then~$h$.
+\end{enumerate}
+
+For~$s\asymp N$ fix~$H$ large and put~$r=5H W_s$. For large~$N$ the range in~\eqref{inc} contains~$r$. For~$t\in[r,2r]$ let~$b=se_1$ and~$v=s e(t/s)-b$. The sequence of pairs
+\begin{equation*}
+ (0,b)\,,\qquad (0,b+v)\,,\qquad (v,b+v)
+\end{equation*}
+has common length~$s$, and each change fixes one endpoint and turns the segment by angle~$t/s$ up to sign. Rotation invariance and stationarity imply
+\begin{equation}\label{pivot}
+ \frac1r\int_r^{2r} \E\big(T(0,b)-T(v,b+v)\big)^2\,\diff t\le 4 I_s(r)\,.
+\end{equation}
+The negative sign of the second angle is immaterial by rotating and interchanging the two members of a pair of costs. The two parallel segments have transverse separation at least~$4H W_s$. As in~\cite[Proposition~4.3]{flat}, restricting to disjoint tubes and truncating the normalized errors gives covariance~$o_H(1)$ in units of~$Q_s^2$, uniformly in~$t$ in the limit superior. Here one may truncate first to an arbitrary fixed interval and then let it expand after~$H\to\infty$, using the fourth moments. Consequently
+\begin{equation*}
+ \frac{2\Var T(0,b)}{Q_s^2}\le C H A^{-3/2}+o_H(1)\,.
+\end{equation*}
+The left side tends to zero by first taking the limit superior in~$N$ and then sending~$H$ to infinity. This argument works along every sequence with~$s\asymp N$.
+
+In particular for~$s=N$ the line cost is concentrated about its own expectation on scale~$o(Q_N)$ in~$L^2$. To see this, take the infimum over a finite mesh of spacing at most~$h W_N$ on the window above. Each mesh cost has variance~$o(Q_N^2)$ by the preceding argument at its chord length. For fixed mesh size in units of~$W_N$ the minimum therefore differs from the minimum of the expectations by~$o(Q_N)$ in~$L^2$. By confinement and the modulus, choose~$H$ large and then~$h$ small to approximate the free infimum in probability on scale~$Q_N$. The mesh can contain the perpendicular point, so the fourth moment bounds give the same approximation in~$L^2$.
+
+Now use the tilted lines argument of~\cite{flat,power} to deduce that the line cost and the perpendicular point cost differ by~$o(Q_N)$ in probability. The starting point modulus for the line cost and the passage to the time constant there apply unchanged. Specifically, the line mean is at least~$N-o(Q_N)$ by comparison with the point mean, and a bias exceeding~$4\eps Q_N$ would give, by the counting argument over many steps, a contradiction to the time constant. Thus~$(T_*(0,Ne_1)-N)/Q_N$ tends to zero in probability, contradicting first equality by the amplified moment estimates. The transfer from~$X$ to~$D$ is as in~\cite{power}. In the scalar case the tail improvement in Section~6 of~\cite{linear} gives~$\theta=3/2$.
+\end{proof}
+
+
+\section{A formula in the Poisson graph}
+
+We use~$D$ without normalization in this and the next section. Fix~$s\ge1$ and put the target at zero. Write~$a=s e(t/s)$, $b=s e_1$, $F=D(a,0)$ and~$G=D(b,0)$. For~$0<t<s$ choose the two minimizing lists, and if they share an intermediate vertex let~$q$ denote the first one. Give the vertex~$q$ a toll and write
+\begin{equation*}
+ \tau=\min\{D^{\setminus q}(a,0)-F,\,D^{\setminus q}(b,0)-G\}\,,
+\end{equation*}
+where the superscript deletes~$q$ from the process. Write~$p,d$ for the respective predecessors of~$q$, allowing the prescribed starts, and~$c$ for its common successor, possibly the target. Set~$J(x,y)=(-y,x)$ and
+\begin{equation*}
+ Z_t=\frac{\tau}{s}\left|Jq\cdot
+ \big(\nabla\phi(q-p)-\nabla\phi(q-d)\big)\right|\,,
+ \qquad \phi(z)=|z|^\alpha\,.
+\end{equation*}
+All contributions involving~$q$ are taken to be zero if there is no shared intermediate vertex.
+
+\begin{prop}\label{formula}
+For~$0\le t\le s$,
+\begin{equation}\label{flux}
+ \E(\Rho_s(t)-\Rho_s(0))^2\le 2\int_0^t \E Z_u\,\diff u\,.
+\end{equation}
+In particular a uniform bound on~$\E Z_t$ suffices for~\eqref{goal}.
+\end{prop}
+
+\begin{proof}
+First work in a disk of radius~$L>2s$ about zero. The relevant lists are simple and the minima are Lipschitz in the positions for each fixed count. Almost surely there are no ties for a fixed pair of endpoints. For completeness, the cost difference of distinct simple lists is analytic away from coincidences and is not identically zero. If a point occurs in only one list, send it to infinity keeping all others fixed. If the two lists use the same set but different edges, the mixed derivatives in two variable points joined in just one list do not vanish identically, since the Hessian of~$\phi$ off zero is positive definite. If only the incidences at the two fixed endpoints differ, varying the adjacent variable gives a difference of powers of distances to distinct fixed points. The space of distinct labelled points in the plane avoiding finitely many fixed points is connected. These observations and the nullity of the zero set of a nonzero analytic function give the assertion. It passes to the plane by exhaustion. The two tails therefore agree after the first common vertex, by optimality and the possibility of exchanging tails.
+
+Conditional on the count, the labelled points are independent uniform on the disk. Use their angular coordinates at fixed radii divided into arclength units by taking~$v=s\arg z$ for point~$z$. A simultaneous shift of all~$v$ gives the opposite change of~$t$ for~$F$, since the target is the center of rotation. For a toll~$u$ at one labelled vertex write~$F^u,G^u$ for the new costs. By periodicity in~$v$,
+\begin{equation*}
+ -\int (\partial_v F)G\,\diff v
+ =\int\int_0^{s^\alpha}
+    \big(F^u_vG^u_u-F^u_uG^u_v\big)\,\diff u\,\diff v\,.
+\end{equation*}
+The integrals in~$v$ are over a period. This is the rectangle identity in~\cite[Section~2]{power}. At a nonzero determinant both optimizers must use the point. They are the original lists with the toll added, since a positive toll can only remove a list using the vertex from consideration. At a shared vertex after~$q$ both derivatives are identical. At~$q$ the toll derivatives are one up to~$\tau$, and the outgoing derivatives cancel. The position derivative is~$Jq/s$, so summing the absolute toll integrals gives precisely~$Z_t$ for the disk. This computation uses differentiation almost everywhere of the finite minima as in~\cite{power}.
+
+Sum over labels and average. We have~$|\partial_t\E[FG]|\le\E Z_t$ almost everywhere, since a start derivative is bounded by a constant depending only on~$s$ by changing the first edge, of length at most~$s$. Both second moments are equal and independent of~$t$, so integration gives~\eqref{flux} in the disk.
+
+For the limit use the simple path estimate from~\cite[Section~2]{power}. With probability at least~$1-C\exp(C s^\alpha-c l)$ every simple path from either start of cost at most~$s^\alpha$ stays in its ball of radius~$l$, for~$l\ge 2s$. The same event controls deletion costs since the direct edge is always an option. On it, all quantities agree in every containing disk and on the plane. Also~$\tau\le s^\alpha$, the edge lengths are at most~$s$, and~$|q|$ has bounded moments of each fixed order uniformly in~$L,t$ for fixed~$s$. This justifies passage to the limit under the integral.
+\end{proof}
+
+\section{Inserting vertices after the first common one}\label{insert}
+
+We now take~$\alpha=2$. Let
+\begin{equation*}
+ l=|c-q|\,,\qquad R=\max\{l,|p-q|,|d-q|\}\,,\qquad
+ h=\max_{w\in\{p,d\}\cap\PPi}\dist(w,q+\R(c-q))\,,
+\end{equation*}
+where~$\PPi$ denotes the process and an empty maximum is zero. In particular~$h$ only uses predecessors which are actual Poisson vertices. The following estimate has no dependence on the distance or the number of possible merger sites.
+
+\begin{prop}\label{gain}
+For every integer~$k\ge1$ and dyadic~$L\ge1$,
+\begin{equation}\label{insertgain}
+ \E\left[\one_{\{L\le l<2L\}}\,
+ \frac{l h\tau}{R^2}\left(\frac{l^3 h}{R^2}\right)^{k-1}\right]\le C_k\,.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Use coordinates with origin~$q$, horizontal unit vector toward~$c$, so~$c=(l,0)$. We may take~$h>0$ and choose the sign of the other coordinate so that an intermediate predecessor~$p_*=(u,h)$ attains~$h$. This change of coordinates is just for the geometric calculation. For either start let~$A(w)$ be the old cost to~$w$ and let~$A^-(w)$ be the cost without visiting~$q$ for~$w\ne q$. The following comparisons use~$w$ equal to an old intermediate vertex other than~$q$ or the corresponding start. Write~$w=(w_1,w_2)$ and set
+\begin{equation*}
+ g(w)=A^-(w)+|w|^2-A(q)\,.
+\end{equation*}
+By connecting to~$q$, by skipping~$q$ and connecting to~$c$, and by using~$p_*$ and then~$q$, respectively, we have
+\begin{equation}\label{constraints}
+ g(w)\ge 0\,,\qquad g(w)-2l w_1\ge\tau\,,\qquad
+ g(w)-2w\cdot p_*\ge-2|p_*|^2\,.
+\end{equation}
+For the second comparison append the original tail from~$c$. The comparisons allow removing repeated visits. Applying the same bypass at the predecessor gives~$\tau\le2lR$.
+
+A new point~$z=(t' l,y)$, with~$0.32<t'<0.68$ and~$y\ge0$, can be reached through~$q$ at cost~$A(q)+|z|^2$. The excess over this of an old arrival through~$w$ avoiding~$q$ is~$g(w)-2w\cdot z$. Write~$\lambda=y/h$ and~$\sigma=t'-\lambda u/l$. If~$\lambda\le l/(50R)$ we have~$\sigma\ge1/4$ and~$\lambda+\sigma\le1$. Taking a convex combination of~\eqref{constraints} gives
+\begin{equation}\label{arrival}
+ g(w)-2w\cdot z\ge \tau/4-2\lambda R^2\,.
+\end{equation}
+
+Add a point~$z_1$ with~$0.34<t'<0.36$ and~$0<y<h\tau/(1000R^2)$. Also add~$k-1$ points in~$0.60<t'<0.65$, $0<y<h l^2/(1000R^2)$. These ranges satisfy the constraints on~$\lambda$. Any arrival at~$z_1$ as first new point while avoiding~$q$ is strictly more expensive than the arrival through~$q$. For any other new point~$z$, an arrival through~$q$ and~$z_1$ saves
+\begin{equation*}
+ |z|^2-|z_1|^2-|z-z_1|^2=2z_1\cdot(z-z_1)\ge l^2/10
+\end{equation*}
+over the direct connection from~$q$ to~$z$. This exceeds the possible advantage of an arrival avoiding~$q$ in~\eqref{arrival}. Both costs improve by inserting~$z_1$ into the edge from~$q$ to~$c$. Thus each new optimizer uses a new point and visits~$q$ before the first such point. Its prefix through~$q$ has to be the original one. This proves that the first common vertex is still~$q$.
+
+All added points lie in the ball of radius~$0.18l$ about~$(c+q)/2$ in the original coordinates. The open ball of radius~$l/2$ with that center contains no old Poisson point, since splitting the edge at such a point strictly lowers its cost. For fixed~$q,L$ one of a bounded number of deterministic balls translated by~$q$ contains all the added points and no old ones. For instance use centers on a mesh of width~$L/100$ in~$B(q,2L)$ and radius~$0.40 L$, choosing the closest mesh center to the midpoint.
+
+Integrate the indicator of the original event over the ordered new points in the prescribed regions and take expectation. Their product volume is a fixed positive multiple, depending on~$k$, of the integrand in~\eqref{insertgain}. By the Poisson factorial moment identity with insertion, the same integral counts in expectation ordered~$k$-tuples whose deletion produces an eligible original configuration with those points in its prescribed regions. In a resulting configuration the first common vertex locates~$q$, and each candidate ball containing exactly~$k$ points gives at most~$k!$ possibilities. This bounds the count by a constant depending only on~$k$ and proves~\eqref{insertgain}.
+\end{proof}
+
+
+\begin{prop}\label{part}
+For each~$\delta>0$ the contribution to~$\E Z_t$ from
+\begin{equation}\label{handled}
+ R\le 2\qquad\text{or}\qquad
+ l\ge1\ \ \text{and}\ \ B:=l^3 h/R^2\ge R^\delta
+\end{equation}
+is bounded uniformly in~$s\ge1$ and~$0<t<s$. In particular this covers, up to bounded lengths, three incident edges of comparable lengths with one Poisson incoming edge making an angle bounded away from~$0,\pi$ with the outgoing edge.
+\end{prop}
+
+\begin{proof}
+We first bound the part of~$\E[\tau|p-d|]$. The bounded lengths are immediate. In the second range, on~$L\le l<2L$,
+\begin{equation*}
+ \tau |p-d|\le \frac{l h\tau}{R^2}B^{k-1}\frac{2R l^2}{B^k}
+ \le 2 L^{-1}\frac{l h\tau}{R^2}B^{k-1}
+\end{equation*}
+if~$k\delta\ge4$. Apply Proposition~\ref{gain} and sum over dyadic~$L$.
+
+The rotation factor~$|q|/s$ is harmless. By~\cite[Lemma~3.1]{power} applied at trial length~$s$ to the prescribed endpoints, the optimal lists stay within~$C s$ of zero off an event with probability at most~$C\exp(-c s^\zeta)$ for some~$\zeta>0$. That lemma only uses preliminary estimates. The simple path bound in Proposition~\ref{formula} gives a polynomial bound in~$s$ on the second moment of~$|q|$, and~$\tau |p-d|\le 2s^3$. Cauchy--Schwarz gives a bounded contribution from the exceptional event.
+\end{proof}
+
+\section{Counting earlier mergers}\label{counting}
+
+We give a deterministic observation. Use the same two starts and target, but for the moment work in any positive edge cost graph. We assume all the optimal lists used below exist and are unique. As in the Poisson graph, the parts of an optimal list before and after an intermediate vertex are optimal between their own endpoints. A configuration will mean one choice of available intermediate vertices. The configuration obtained after inserting points will be called the full configuration. Its two costs are~$F_*,G_*$ and its lists are~$P_*,Q_*$. They agree from their first common intermediate vertex~$m$ on. Write~$U_*(w)$ for the cost from~$w$ to the target in this configuration.
+
+A candidate indexed by~$i$ consists of a block~$S_i$ of~$k\ge2$ consecutive vertices of~$P_*$ in their order, its first member~$z_i$ and a vertex~$q_i$ later on~$P_*$. After deletion of~$S_i$, the new lists~$P_i,Q_i$ have first common intermediate vertex~$q_i$. Require also that~$q_i$ belongs to~$Q_*$. Index each possible block at most once. Define
+\begin{gather*}
+ F_i=F_*+\Delta_i^a\,,\qquad G_i=G_*+\Delta_i^b\,,\\
+ \tau_i=\min\{F_i^{\setminus q_i}-F_i, G_i^{\setminus q_i}-G_i\}\,,
+\end{gather*}
+where the additional deletion is in the configuration already missing~$S_i$. Suppose that for parameters~$H>0$, $c_0>0$ the cost of the first edge within~$S_i$ is at least~$c_0 H$, and
+\begin{equation}\label{range}
+ 0\le \Delta_i^a,\Delta_i^b,\tau_i\le H\,,\qquad
+ 0<U_*(z_i)-U_*(q_i)\le H\,.
+\end{equation}
+
+\begin{lemma}\label{count}
+Under these assumptions,
+\begin{equation}\label{countclaim}
+ \sum_i\tau_i\le C(c_0)H\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The numbers~$U_*(z_i)$ are separated by at least~$c_0 H$. Indeed each~$z_i$ is a different vertex of the optimal list~$P_*$ and the next edge has at least this cost. For~$z_i$ before~$m$ these numbers are in~$[U_*(m),U_*(m)+H]$ by~\eqref{range} and common membership of~$q_i$. The sum over such candidates is therefore at most~$C H$.
+
+For all remaining candidates every vertex of~$S_i$, as well as~$q_i$, lies on the shared part of~$P_*,Q_*$. Split first by the smaller of~$\Delta_i^a,\Delta_i^b$, breaking ties in a fixed way. Within either class take a bounded number of subsequences in decreasing order of~$U_*(z_i)$ and with successive gaps exceeding~$2H$. This is possible by the separation just proved.
+
+Suppose~$i$ precedes~$j$ in a subsequence with~$\Delta_j^b\le\Delta_j^a$. Take any~$w\in S_i\cup\{q_i\}$. In the full graph the two optimal prefixes to~$w$ avoid~$S_j$, and their costs differ by~$F_*-G_*$. Thus their costs and their difference are unchanged on deleting~$S_j$. Also the remaining cost from~$q_j$ in the graph missing~$S_j$ equals~$U_*(q_j)$, since the full suffix from there avoids~$S_j$. It is strictly less than~$U_*(w)$ by~\eqref{range} and the gap in the subsequence. Hence any visit of~$Q_j$ to~$w$ must come strictly before~$q_j$.
+
+Such a visit is impossible. Otherwise follow the prefix of~$P_*$ to~$w$, then~$Q_j$ from~$w$ on. This gives
+\begin{equation*}
+ F_j\le G_j+F_*-G_*\,.
+\end{equation*}
+Equality would make this route optimal. It could have no positive-cost loop and would give a common vertex of~$P_j,Q_j$ before~$q_j$, by uniqueness. The inequality must therefore be strict, contradicting~$\Delta_j^b\le\Delta_j^a$. We conclude that~$Q_j$ avoids all of~$S_i\cup\{q_i\}$. It is a competitor after both deletions in the definition of~$\tau_i$, so
+\begin{equation}\label{rising}
+ \Delta_j^b\ge\Delta_i^b+\tau_i\,.
+\end{equation}
+This bounds the sum of~$\tau_i$ on the subsequence by~$2H$, including its last member. On a subsequence with~$\Delta_j^a\le\Delta_j^b$ use~$P_j$ instead. This proves~\eqref{countclaim}.
+\end{proof}
+
+
+\section{Inserting vertices on an incoming route}\label{incoming}
+
+Return to squared length and the notation of Section~2. Work in the original configuration before insertion, with common vertex~$q$ and margin~$\tau$. Choose an edge~$u\to v$ of the first list, ending at~$q$ or before~$q$. Both~$u$ and~$v$ must be Poisson vertices. Put~$a_0=|v-u|$ and let~$U$ denote the original cost to the target, so
+\begin{equation*}
+ U(u)=U(v)+a_0^2\,.
+\end{equation*}
+Fix~$C_0\ge 4$. Require
+\begin{equation}\label{localrange}
+ U(v)-U(q)\le C_0 a_0^2\,,\qquad \tau\le C_0 a_0^2\,.
+\end{equation}
+Suppose there is a Poisson vertex~$w$ with~$|w-u|\le C_0 a_0$ and positive distance~$h$ from the line of the edge. For a fixed rule selecting the edge and the vertex whenever specified, let~$E_L$ be the event of such a selection with~$L\le a_0<2L$. We only need a bounded number of rules, including those with the two starts exchanged.
+
+\begin{prop}\label{inbound}
+For any fixed integer~$k\ge2$,
+\begin{equation}\label{inestimate}
+ \E\left[\one_{E_L}\tau^2(a_0 h)^k\right]\le C_{k,C_0} L^4\,.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Use coordinates in which~$u=(0,0)$, $v=(a_0,0)$ and~$w=(w_1,h)$. We will insert~$k$ points
+\begin{equation*}
+ z_j=(t_j a_0,\lambda_j h)\,,\qquad 1\le j\le k\,.
+\end{equation*}
+Choose fixed small disjoint intervals for~$t_j$, in increasing order inside~$(0.40,0.60)$, with successive gaps at least~$b_k>0$. Take
+\begin{equation}\label{width}
+ 0<\lambda_j<\eta\quad(j<k)\,,\qquad
+ 0<\lambda_k<\eta\,\tau/(C_0 a_0^2)\,,
+\end{equation}
+where~$\eta>0$ depending only on~$k,C_0$ will be small. The volume available for the ordered points is at least
+\begin{equation}\label{ivol}
+ c_{k,C_0}(a_0 h)^k\,\tau/a_0^2\,.
+\end{equation}
+
+\paragraph{First arrivals and last departures.}
+For either original start write~$F_0$ for its original cost and~$A(y)$ for its cost to an old vertex~$y$, allowing the start itself with zero cost. If~$y$ is the last old point before the first inserted point~$z=(t a_0,\lambda h)$ on a route, the cost of reaching~$z$ is at least
+\begin{equation}\label{oldarrival}
+ A(y)+|y-z|^2
+ \ge F_0-U(u)+|z|^2-C\lambda a_0^2\,.
+\end{equation}
+Indeed, the function
+\begin{equation*}
+ A(y)+|y-z|^2-F_0+U(u)-|z|^2
+\end{equation*}
+is affine in~$z$. At~$u,v$ it is nonnegative by following the old route from there, and at~$w$ it is at least~$-2|w-u|^2$ by going from~$w$ to~$u$ first. The representation
+\begin{equation*}
+ z=(1-\sigma-\lambda)u+\sigma v+\lambda w\,,\qquad
+ \sigma=t-\lambda w_1/a_0
+\end{equation*}
+has coefficients of~$u,v$ at least~$1/4$ if~$\eta$ is small enough. This proves~\eqref{oldarrival}.
+
+There is a corresponding lower bound on the cost after the last inserted point~$z$,
+\begin{equation}\label{oldexit}
+ \operatorname{cost}(z\text{ to target})
+ \ge U(v)+|z-v|^2-C\lambda a_0^2\,.
+\end{equation}
+If this final portion avoids~$q$, we can add~$\tau/4$ to the right side. To see this, fix the portion after the first old vertex, which can be the target itself. Subtract~$U(v)+|z-v|^2$ from the whole cost of this departure, making the result affine in~$z$. At~$u,v$ the result is nonnegative by optimality. At~$u$ it is at least~$\tau$ in the avoidance case, by prepending the old first route through~$u$, strictly before~$q$. At~$w$ the result is at least~$-2|w-v|^2$, by reaching~$w$ from~$v$. Use the same convex combination. Concatenations here may have loops, which can be deleted at no increase in cost.
+
+\paragraph{The inserted block.}
+The original first route is improved strictly by inserting a point in the middle of~$u\to v$. Thus its new optimum visits an inserted point. Its first such point has to be~$z_1$. Otherwise in~\eqref{oldarrival} use~$F_0=F$ and compare with arrival using the original prefix to~$u$ and then~$z_1,z_j$. The saving before the error term is
+\begin{equation*}
+ |z_j|^2-|z_1|^2-|z_j-z_1|^2
+ =2z_1\cdot(z_j-z_1)\ge c_k a_0^2
+\end{equation*}
+for~$j>1$. Choose~$\eta$ small enough to absorb the error. For either start, any optimizer using inserted points must finish its visits to them at~$z_k$. Otherwise departure from~$z_j$, $j<k$, through~$z_k,v$ improves~\eqref{oldexit}, by the same calculation with~$v$ as origin. From~$z_k$, taking the old suffix via~$v$ and~$q$ beats every departure avoiding~$q$, by~\eqref{oldexit} with its extra~$\tau/4$ and the last bound of~\eqref{width}. Thus both new optimizers pass through~$q$. If the second one uses no inserted point, it is the original second list.
+
+On the first route all inserted points occur consecutively in the indicated order. In fact they are within distance~$0.11a_0$ of the midpoint of~$u,v$. Every old Poisson point is outside the open disk of radius~$a_0/2$ about this midpoint by optimality of the old edge. Between~$z_1$ and~$z_k$ a visit to an old vertex would already cost at least~$(0.39 a_0)^2$, greater than the direct squared distance. At zero transverse offsets the unique optimal list from~$z_1$ to~$z_k$ in this finite set takes every point in order. A forward jump over a point is improved by splitting it and a reversal is improved by deleting the turn. This property is uniform by the separated compact ranges of the~$t_j$ and finiteness of the possible lists. It persists for small~$\eta$.
+
+\paragraph{Counting.}
+The cost decrease at either start is at most~$C a_0^2$, by adding~\eqref{oldarrival} and~\eqref{oldexit} and dropping the nonnegative intervening costs. The new remaining cost from~$z_1$ is at most~$U(v)+C a_0^2$, and the new cost from~$q$ equals~$U(q)$ since the new first route has used all inserted points by then. Thus~\eqref{localrange} gives~\eqref{range} with~$H=C' L^2$. The edge from~$z_1$ to~$z_2$ costs at least~$b_k^2 L^2$. 
+
+Integrate~$\tau$ over the choices~\eqref{width} with the indicated longitudinal coordinates and take expectation on~$E_L$. The Poisson factorial moment identity expresses the result as the expected sum over ordered tuples in the full process whose deletion gives such an original configuration. In that sum all the tuples are consecutive blocks of the full first route, each ordered as on the route and counted at most once. Each deletion determines~$q_i$ and its margin in Lemma~\ref{count}. The preceding checks give all the assumptions there, so the sum is at most~$C L^2$. The negligible sets of ties cause no issue by the same Poisson identity. Using~\eqref{ivol} gives~\eqref{inestimate}.
+\end{proof}
+
+\section{Nearly collinear edges}\label{finish}
+
+We prove the bound
+\begin{equation}\label{uniform}
+ \E[\tau |p-d|]\le C
+\end{equation}
+uniformly in~$s\ge1$ and~$0<t<s$. All events considered below require a common intermediate vertex. We recall two elementary facts. First,
+\begin{equation}\label{dots}
+ \tau\le-2p\cdot c\,,\qquad \tau\le-2d\cdot c\,,\qquad
+ p\cdot d\le\min\{|p|^2,|d|^2\}\,,
+\end{equation}
+where we use coordinates with origin~$q$ and the last bound requires~$p,d$ to be Poisson points. The first two inequalities follow by bypassing~$q$, and the third by trying the other predecessor on the edge into~$q$. In particular, with~$e=|p-d|$,
+\begin{equation}\label{near}
+ |d\cdot(p-d)|\le e^2\,,\qquad
+ \big||p|^2-|d|^2\big|\le e^2\,.
+\end{equation}
+Here~$e>0$ since~$q$ is the first common vertex.
+
+Second, an optimal edge of length between~$L$ and~$2L$ with one endpoint within~$C_0 L$ of a fixed point requires an empty disk of radius at least~$L/2$ within distance~$(C_0+2)L$ of that point. A net of fixed size depending on~$C_0$ and the Poisson void probability give a bound~$C\exp(-c L^2)$ for this event. Since~$\tau e\le 4R^3$, we may omit all cases with a virtual~$p,d$ or~$c$ from the proof of~\eqref{uniform} at bounded total cost, using the longest edge and summing over dyadic~$L$.
+
+\paragraph{Choice of edge.}
+Set~$\delta=1/10$ and~$H_R=R^{-1+\delta}$. We can assume~$R$ is larger than a fixed constant. Take the line of a longest incident edge. If one of the other two vertices has distance at least~$H_R$ from it, Proposition~\ref{part} handles a longest outgoing edge, and Proposition~\ref{inbound} handles a longest incoming edge. Indeed, whenever we apply the latter proposition with~$a_0\ge R$, $a_0 h\ge a_0^\delta$, we obtain
+\begin{equation}\label{suminc}
+ \E[\one_{E_L}\tau e]\le C L^{3-k\delta/2}\,,
+\end{equation}
+restricting the selection to these events. This follows by Cauchy--Schwarz and~$e\le 2R$. Take~$k>8/\delta$ for summation over dyadic~$L$. Conditions~\eqref{localrange} for an incoming edge ending at~$q$ follow from~$\tau\le2R^2$.
+
+Now all three vertices are within~$H_R$ of that line. Choose its positive direction toward the predecessor if a longest edge is incoming, and away from~$c$ otherwise. Write the longitudinal coordinates of the two predecessors as~$x\ge y$ and that of~$c$ as~$-l_1$. Then~$0<l_1\le R$ by~\eqref{dots}. If~$x-y>H_R$, the last inequality in~\eqref{dots} gives~$y(x-y)\le 2H_R^2$. The bypass at the predecessor with coordinate~$y$ gives~$\tau\le2l_1 y+2H_R^2$. Since~$e\le3(x-y)$, this implies~$\tau e\le C R H_R^2\le C$.
+
+It remains to consider
+\begin{equation}\label{small}
+ e\le 3H_R\,,\qquad \tau e>1\,.
+\end{equation}
+Let~$r$ be the predecessor of~$d$ on the second route and let~$D_0=|r-d|$.
+
+\paragraph{A long preceding edge.}
+If~$D_0 e>\tau/100$, we have~$D_0>1/(100 e^2)$ and thus~$D_0\ge R$ for large~$R$. When~$r$ is virtual the empty-disk bound at the second start suffices, using~$\tau e\le4D_0^3$. Otherwise take the edge~$r\to d$ in Proposition~\ref{inbound}, exchanging the two routes. Condition~\eqref{localrange} holds because~$U(d)-U(q)=|d|^2$.
+
+At least one of~$p,q$ is at distance~$c e$ or more from the line of this edge. Indeed the vectors~$p-d$ and~$q-d$ have lengths~$e$ and~$|d|$, with absolute inner product at most~$e^2$ by~\eqref{near}. Also~$|d|>1/(2Re)$ by~\eqref{small} and~\eqref{dots}, so~$|d|/e\to\infty$ uniformly. Their unit directions have absolute inner product at most~$1/4$ for large~$R$. They cannot both have transverse components of absolute value less than~$1/4$ in coordinates along the edge. Both points are within distance~$3D_0$ of~$r$. Thus we can choose~$w$ with~$D_0 h\ge cD_0 e\ge c'\sqrt{D_0}$, and use~\eqref{suminc} once more.
+
+\paragraph{Deleting the close predecessor.}
+It remains to prove~\eqref{uniform} in~\eqref{small} when~$D_0 e\le\tau/100$. Delete~$d$ alone. The first route is unchanged. The second can replace~$r,d,q$ by~$r,p,q$ at an increase of at most
+\begin{equation}\label{smallchange}
+ 2D_0 e+2e^2\le\tau/10
+\end{equation}
+by~\eqref{near} and~\eqref{small} for large~$R$. Thus in the reduced configuration both optimal routes still use~$q$. Their costs of avoiding~$q$ exceed their respective minima by at least~$9\tau/10$, since deleting~$d$ cannot make an avoiding route cheaper.
+
+Fix a dyadic range~$L\le R<2L$ and a reduced configuration. Consider points that can be added as~$d$ to produce an original configuration of this type. In the reduced graph let~$\widehat P,\widehat Q$ be the two optimal lists. Each possible~$q$ is on both, with~$p$ immediately preceding it on~$\widehat P$. We claim that for any dyadic range of~$\tau$ there are at most two such positions of~$q$.
+
+In fact suppose~$q_i$ precedes~$q_j$ on~$\widehat P$ with at least one intervening vertex, and take any admissible additions~$d_i,d_j$ witnessing these positions, with margins~$\tau_i,\tau_j$. In the graph augmented by~$d_j$, the second optimal list avoids~$q_i$ because the first list is~$\widehat P$ and their first common vertex is~$q_j$. Replace the portion through~$d_j$ by the bypass in~\eqref{smallchange}. It still avoids~$q_i$, since~$p_j$ is not~$q_i$. We have produced a route in the reduced graph avoiding~$q_i$, costing at most the reduced second optimum plus~$\tau_j/10$. The lower bound from addition~$i$ implies~$9\tau_i\le\tau_j$. This proves the claim.
+
+The possible~$d$ for each such position lie in a disk of radius~$3L^{-1+\delta}$ about~$p$. Apply the Poisson insertion identity in the reverse direction, expressing the expectation of the contribution from this range of~$R$ as the integral over the possible additions to a fresh Poisson process. For each dyadic~$\tau$ in~$[T,2T)$ the integral is bounded by
+\begin{equation*}
+ C T L^{-1+\delta} L^{-2+2\delta}
+\end{equation*}
+by the position count, the bound on~$e$ and the area of the disk. Since~$\tau\le 8 L^2$, summing over~$T$ gives~$C L^{-1+3\delta}$, summable over dyadic~$L$. This proves~\eqref{uniform}.
+
+\begin{proof}[Proof of Theorem~\ref{square}]
+For squared costs~$Z_t\le 2(|q|/s)\tau|p-d|$. The factor~$|q|/s$ is handled as in Proposition~\ref{part}. Hence~\eqref{uniform} and Proposition~\ref{formula} give
+\begin{equation*}
+ \E(\Rho_s(t)-\Rho_s(0))^2\le C t\qquad(0\le t\le s)\,.
+\end{equation*}
+Apply Theorem~\ref{crit} and integrate the resulting tails to bound the variances.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}, also \href{https://arxiv.org/abs/2610.42124}{arXiv:2610.42124}.
+\bibitem{HN} C.~D. Howard and C.~M. Newman, \emph{Geodesics and spanning trees for Euclidean first-passage percolation}, \href{https://arxiv.org/abs/math/0010205}{arXiv:math/0010205}.
+\bibitem{flat} \emph{Flat passage times and the exponent one third in planar first-passage percolation}, companion research note.
+\bibitem{power} \emph{A fluctuation bound for planar Euclidean first-passage percolation}, companion research note.
+\bibitem{linear} \emph{The exponent one third for Euclidean FPP with an asymptotically linear edge cost}, companion research note.
+\end{thebibliography}
+\end{document}

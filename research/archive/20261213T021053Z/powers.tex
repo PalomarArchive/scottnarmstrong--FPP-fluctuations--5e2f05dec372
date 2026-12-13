@@ -1,0 +1,321 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Short steps near a common vertex}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Short steps near a common vertex}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\osc}{\operatorname{osc}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Rho}{\mathcal R}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\PPi}{\mathcal P}
+\newcommand{\va}{\varphi}
+\newcommand{\al}{\alpha}
+\newcommand{\gam}{\gamma}
+\newcommand{\be}{\beta}
+\newcommand{\mf}{\mathfrak m}
+\newcommand{\dir}{\mathbf e}
+\title{Short steps near a common vertex in\\planar Euclidean first-passage percolation}
+\author{\normalsize Research note \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent Consider the complete graph on the Poisson point process~$\PPi$ of intensity one in the plane, with edge costs~$\va(v-w)=|v-w|^\al$. As in~\cite{power,rot}, $X(v,w)$ uses the nearest Poisson points at both ends, while~$D(v,w)$ uses the specified points themselves and requires all intermediate vertices to be Poisson points. Let~$\mu$ be the time constant for~$X$. We give an extension of the squared-cost argument in~\cite{rot}.
+
+\begin{thm}\label{main}
+Suppose~$3/2<\al<2$. For some~$\theta>0$ and~$C<\infty$ depending on~$\al$, for~$s\ge1$ and~$T=X$ or~$D$,
+\begin{equation}\label{goal}
+ \E\exp\left[\left(\frac{|T(0,se_1)-\mu s|}{C s^{1/3}}\right)^\theta\right]\le2\,.
+\end{equation}
+In particular the variance is at most~$C' s^{2/3}$.
+\end{thm}
+
+For a squared cost one can split an edge in the middle and retain both neighboring vertices on an optimal route. For powers below two, the first vertex reached on the other side of a new point may change, even for an insertion precisely on the edge. Our proof uses a sequence of steps that become shorter near the end. We start with the geometry responsible for the number of steps.
+
+\section{Splitting an edge of unit length}
+
+Write~$\dir=(1,0)$ and~$\lambda=2-2/\al$. For~$0\le\gam\le1$ let
+\begin{equation*}
+ \mf_\gam(t)=\inf_{y\in\R^2}\left[
+ |y-t\dir|^\al-\min\{|y|^\al,\,|y-\dir|^\al-1-\gam\}\right]\,.
+\end{equation*}
+The two terms in the minimum correspond to using one end of the edge or the other. The positive~$\gam$ will come from a cost increase when a vertex is avoided.
+
+\begin{lemma}\label{geometry}
+For~$1<\al<2$ and~$0<t\le1$ one has
+\begin{align}
+ \mf_0(1-t)&\ge 1-(1+\al/2)t\,,\label{far}\\
+ \mf_\gam(t)&\ge c_\al t(t+\gam)^\lambda\,.\label{near}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Put~$r=|y|$, $R=|y-\dir|$ and~$g=R^\al-r^\al-1$. The expression at~$1-t$ is at least
+\begin{equation*}
+ 1+g_+ - t\,\al(1-y_1)R^{\al-2}
+\end{equation*}
+by convexity, using zero for the derivative at~$R=0$. If~$R\le1$ the derivative factor is at most~$\al$. Otherwise write~$2(1-y_1)=1+R^2-r^2$. The positive part of~$R^2-r^2$ is at most~$(2/\al)R^{2-\al}(1+g_+)$ by the mean value theorem for the power~$2/\al$. This bounds the factor by~$1+\al/2+g_+$ and proves~\eqref{far}.
+
+For~\eqref{near}, if~$y_1\ge0$, the function~$u\mapsto |y-u\dir|^\al-u^\al$ is nonincreasing for~$u\ge0$. This follows by differentiation, using~$(u-y_1)|y-u\dir|^{\al-2}\le u^{\al-1}$ when~$u>y_1$. Thus the second choice in the maximum after subtracting the minimum is at least~$t^\al+\gam$, sufficient since~$\al\le1+\lambda$.
+
+Now take~$y_1=-a<0$. The two choices are bounded below by
+\begin{equation}\label{choices}
+ c\,t(t+a)(t+r)^{\al-2}\,,\qquad
+ 1+r^\al-(1+r^2+2a)^{\al/2}+\gam\,.
+\end{equation}
+The first bound uses~$|y-t\dir|^2=r^2+2at+t^2$ and the derivative of the concave power~$\al/2$ at the larger argument. If~$r\ge1$ the second is at least~$1-\al/2-\al a r^{\al-2}+\gam$. Either this gives a fixed positive lower bound or the first expression is at least~$c t$.
+
+For~$r\le1$ the second expression in~\eqref{choices} is at least~$(1-\al/2)r^\al+\gam-\al a$. If~$a\le c_1(r^\al+\gam)$ for small enough~$c_1$, this bounds the maximum below by~$c(r^\al+\gam)$. When~$r<t$ the first bound supplies~$c t^\al$ as well. If instead~$a\ge c_1(r^\al+\gam)$, put~$v=t+r^\al+\gam$. We have~$t+r\le 2v^{1/\al}$ and the first expression is at least
+\begin{equation*}
+ c\, t v^{1+(\al-2)/\al}\ge c\,t(t+\gam)^\lambda\,.
+\end{equation*}
+This finishes the proof.
+\end{proof}
+
+
+\section{An edge near the first common vertex}\label{edge}
+
+Take the two starts~$a,b$ and target zero of~\cite[Section~2]{rot}. In this section we only use that they are fixed distinct points. Assume the two optimal lists for~$D$ have a common intermediate vertex. Use the notation~$q$ for the first such vertex and~$\tau$ for the smaller of the two cost increases on deleting~$q$. The optimal lists are unique almost surely, as in~\cite{rot}. We will consider either of these choices of an edge~$u\to v$ with both endpoints in~$\PPi$.
+\begin{enumerate}
+\item On one of the two routes the edge is on the part up to~$q$, with~$v=q$ allowed. Call that route the first one.
+\item The edge is the reversal of the first edge out of~$q$ on the common suffix. In this case read both routes backwards, so they have a common start and~$v=q$.
+\end{enumerate}
+Write~$l=|u-v|$ and take~$L\le l<2L$. In case 1 we require the cost on the route from~$v$ through~$q$ to be at most~$C_0 l^\al$ up to and including arrival at~$q$. This includes the value zero for~$v=q$. Fix an old Poisson point~$w$ at distance at most~$C_0 l$ from~$u$ and at positive distance~$h$ from the line of the edge.
+
+For the next statement write
+\begin{equation*}
+ \kappa=(2-\al)/\al\,.
+\end{equation*}
+Thus~$1+\kappa=2/\al$ and~$(1+\kappa)(\al-1)=\lambda$. Fix exponents and constants with
+\begin{equation}\label{choicespar}
+ \sigma>0\,,\qquad 0<A<1\,,\qquad
+ \sigma\kappa<B<1-A\,,\qquad c_0>0\,,\quad C_0\ge4\,.
+\end{equation}
+Use any specified measurable rule selecting the edge and~$w$ on an event~$E_L$ with the preceding properties and
+\begin{equation}\label{rate}
+ h\ge c_0 L^{-A}\,,\qquad
+ \gam:=c_0 L^{-\sigma}\le\min(1,\tau/l^\al)\,.
+\end{equation}
+
+\begin{prop}\label{rare}
+For~$1<\al<2$ and the parameters~\eqref{choicespar}, for all sufficiently large~$L$,
+\begin{equation}\label{rareclaim}
+ \PP(E_L)\le \exp(-c L^B\log L)\,.
+\end{equation}
+\end{prop}
+
+We first establish the comparison inequalities used in the insertion. Rescale lengths by~$l$ and costs by~$l^\al$ for this construction, taking~$u=0$, $v=\dir$ and~$w=(w_1,h/l)$ in the rescaled coordinates. The area available for an insertion will always be measured in the original coordinates.
+
+In the chosen orientation, let~$U$ denote the original cost to the end of the first route. Thus~$U(u)=U(v)+1$. For the reverse orientation this definition is used separately for each of the two ends. For an original starting point~$s_0$ let~$F_0$ be its original cost to the relevant end. Consider a path using inserted points and write its first such point as~$z=(1-t)\dir+\theta(0,h/l)$ with~$0<t<1$. A lower bound on the cost through arrival at~$z$ is
+\begin{equation}\label{arr}
+ F_0-U(u)+\mf_0(1-t)-C\theta\,,
+ \qquad 0\le\theta\le c\min(t,1-t)\,.
+\end{equation}
+Suppose instead~$z$ is the last inserted point on the path. Then a lower bound for the cost from~$z$ on is
+\begin{equation}\label{dep}
+ U(v)+\mf_0(t)-C\theta\,.
+\end{equation}
+If this final portion avoids~$q$, and the original route from the chosen start uses~$u\to v$ on its way to~$q$, replace~$\mf_0(t)$ by~$\mf_\gam(t)$.
+
+To prove these inequalities first take~$\theta=0$. Given a last old point~$y$ before~$z$, possibly the start, one may continue from~$y$ by joining either~$u$ or~$v$ and using its original tail. Subtracting these two upper bounds on~$F_0$ proves~\eqref{arr}. For departure fix the portion from the first old point~$y$ after~$z$, possibly the end itself. Prepend the edge to~$y$ first from~$v$, then separately from~$u$, and compare with~$U(v),U(u)$ respectively. In the avoidance case the cost of the route from~$u$ exceeds~$U(u)$ by at least~$\gam$, since the original prefix to~$u$ precedes~$q$. This gives~\eqref{dep} with the indicated change.
+
+For nonzero~$\theta$ write~$z=(1-\theta)z'+\theta w$ for~$z'$ on the segment. We have~$|z'- (1-t)\dir|\le C\theta$. The gradient of~$\va$ is uniformly Hölder continuous with exponent~$\al-1$. Indeed, if the displacement is at least half the distance to zero at either point this follows from~$|\nabla\va(x)|=\al|x|^{\al-1}$, and otherwise by bounding the Hessian along the segment. Thus uniformly in~$y$,
+\begin{equation*}
+ \va(y-z)\ge (1-\theta)\va(y-z')+\theta\va(y-w)-C\theta\,.
+\end{equation*}
+The cost of arrival via~$y$ at~$w$ is bounded below by~$F_0-U(u)-C$, by going next to~$u$. The cost of departure from~$w$ via~$y$ is bounded below by~$U(v)-C$, by first coming from~$v$. Apply this interpolation with Lemma~\ref{geometry}. In~\eqref{arr} and~\eqref{dep} for~$\theta>0$ we use the explicit right sides of~\eqref{far} and~\eqref{near} in place of~$\mf$. Both right sides change by at most~$C\theta$ from the change in the longitudinal argument. This is the only version of the estimates for~$\theta>0$ we need.
+
+
+\section{The choice of inserted points}\label{mesh}
+
+\begin{proof}[Proof of Proposition~\ref{rare}]
+All costs and coordinates except the insertion volumes are still rescaled. Fix~$\delta>0$ small, followed by small~$\eta>0$. Constants may depend on the exponents and the fixed constants in~\eqref{choicespar}. Insert points
+\begin{equation*}
+ z_j=(1-t_j)\dir+\theta_j(0,h/l)\qquad(1\le j\le n)
+\end{equation*}
+in order of decreasing~$t_j$. We will give each point a range with positive area. The two requirements are that motion along the points is inexpensive, and that there are many choices of the points in a fixed central interval.
+
+\paragraph{Longitudinal spacing.}
+Use the dyadic intervals~$[d,2d]$ from~$d=\delta$ down to~$d=d_*$, choosing the last scale so that
+\begin{equation*}
+ \tfrac12\eta\,\gam^{2/\al}< d_*\le\eta\,\gam^{2/\al}\,.
+\end{equation*}
+Subdivide each interval into
+\begin{equation*}
+ n_d=\left\lceil \eta^{-1}\max(d,\gam)^{-\kappa}\right\rceil
+\end{equation*}
+equal steps, except at~$d=\delta/4$ where we take~$\lceil L^B\rceil$ steps. Use all resulting mesh points, including the two ends of the full mesh and counting common boundaries once. Give each~$t_j$ an interval centered at its mesh point with radius one hundredth of the shorter adjoining step, using the single step at the ends. For sufficiently large~$L$ the spacings after perturbation are at most
+\begin{equation}\label{spacing}
+ t_j-t_{j+1}\le C\eta\,t_j(t_j+\gam)^\kappa\,.
+\end{equation}
+All spacings and all~$t_j$ are at least~$L^{-P_0}$ for some fixed~$P_0$. The number of points outside the interiors of the steps' central dyadic interval~$[\delta/4,\delta/2]$, counting its endpoints as outside, is at most~$C L^{\sigma\kappa}\log L$.
+
+\paragraph{Transverse spacing and area.}
+At the interior mesh points of~$[\delta/4,\delta/2]$ take
+\begin{equation}\label{trans}
+ 0<\theta_j< c_1 L^{-1-A}l/h\,.
+\end{equation}
+At all other points take~$0<\theta_j<L^{-P}$, with~$P$ a fixed sufficiently large number. The constant~$c_1>0$ can be taken as small as needed, since~$h/l\ge(c_0/2)L^{-1-A}$. Thus the errors~$C\theta_j$ in~\eqref{arr} and~\eqref{dep} are arbitrarily small at the central points, whose~$t_j$ are bounded away from zero. At other points they can be taken~$o(t_j^{1+\lambda})$ uniformly by the polynomial lower bound on~$t_j$. Also the ratio of each transverse change to the longitudinal step tends uniformly to zero. At steps adjoining the central interior this uses~$L^{-1-A}=o(L^{-B})$, and elsewhere it follows by taking~$P>P_0+1$.
+
+Each central interior point has available area at least~$c L^{1-A-B}$ in original coordinates. Each other point has area at least~$L^{-C}$ since the two side lengths there have polynomial lower bounds. The product of areas, even restricted to the central interior points and any subset of the others, is therefore at least
+\begin{equation}\label{largevolume}
+ \exp(c L^B\log L)
+\end{equation}
+for large~$L$, by the strict inequalities in~\eqref{choicespar}.
+
+\paragraph{A cheap continuation.}
+From any~$z_j$, follow the sequence through~$z_n$, and join~$v$. Its cost before arrival at~$v$ is at most
+\begin{equation}\label{cheap}
+ C\eta^{\al-1} t_j(t_j+\gam)^\lambda\,.
+\end{equation}
+Indeed, by~\eqref{spacing} and the transverse bound, raising the maximum remaining step to the power~$\al-1$ and multiplying by~$2 t_j$ gives this result for the steps up to~$z_n$, since~$t_j^{\al-1}(t_j+\gam)^{\kappa(\al-1)}\le (t_j+\gam)^\lambda$. The last step has cost at most~$C t_n^\al\le C\eta^{\al-1}t_n\gam^\lambda$. Here and below a candidate using any repeated vertices is allowed for comparison, since loops can be removed.
+
+On the first route an optimal list in the augmented process must visit an inserted point with~$t_j>\delta$. Indeed, trying the insertion of~$z_1$ alone improves the original optimum, and costs at most
+\begin{equation*}
+ F_0-1 + (1-t_1)^\al+t_1^\al+o(1)
+ \le F_0-1+1-(1+\al/2)\delta-c\delta
+\end{equation*}
+for~$\delta$ small and then~$L$ large. This uses~$t_1$ within one percent of~$2\delta$ and~$1.98\al>1+\al/2$. If the first point had~$t_j\le\delta$,~\eqref{arr} and~\eqref{far} for arrival and~\eqref{dep} and~\eqref{near} for departure would give a cost at least~$F_0-1+1-(1+\al/2)\delta-C\max_j\theta_j$. Choose~$c_1$ small to get a contradiction. This argument also applies to the second route in the reversed orientation.
+
+By~\eqref{dep},~\eqref{near} and~\eqref{cheap}, after the last inserted point on the first route there has to be a visit to~$q$. Otherwise, taking the continuation just constructed and the original suffix from~$v$ beats that departure. Choose~$\eta$ small in terms of~\eqref{near}, followed by~$c_1$ small and~$L$ large. The proof holds also for the second route in the reversed orientation.
+
+
+\paragraph{Which inserted points are used?}
+Every original Poisson vertex is at distance at least~$t_j/2$ from~$z_j$. In fact a closer vertex~$y$ would satisfy~$|y-u|\le1-0.4t_j$ and~$|y-v|\le2t_j$ by making the transverse offsets sufficiently small compared with~$t_j$. For small~$\delta$ we would have~$|y-u|^\al+|y-v|^\al<1$, contrary to optimality of the old edge. On the other hand, between any two inserted points the ordered sequence of intervening steps costs at most
+\begin{equation}\label{follow}
+ C\eta^{\al-1}\max(t_i,t_j)^\al
+\end{equation}
+whether read forward or backward. This follows from~\eqref{spacing} using~$t_i+\gam,t_j+\gam\le2$. Thus there can be no old vertices between two successive visits to inserted points, by starting the comparison at the end of the gap with larger~$t$.
+
+Among the inserted points themselves, optimal lists are in index order in either direction and skip no intervening point. To see the strict comparison, the vectors of all forward chords have arbitrarily small slope in absolute value. For two successive forward displacements of lengths~$x,y>0$ with sufficiently small angle between them, the power of the length of their sum is strictly larger than~$x^\al+y^\al$. Indeed the required lower bound on the cosine is
+\begin{equation*}
+ \frac{(x^\al+y^\al)^{2/\al}-x^2-y^2}{2xy}\,.
+\end{equation*}
+It is strictly below one and tends to zero as~$x/y$ tends to zero or infinity. A reversal of order is improved by deleting the turn, since for two nearly parallel displacements the difference has length at most the longer length. These comparisons prove the assertion.
+
+If~$j<n$ and~$t_j\ge\gam$, then~$z_j$ cannot be the last inserted point visited on the first route, even for departures through~$q$. This follows from~\eqref{dep} with~$\mf_0$, the bound~$c t_j^{1+\lambda}$ in~\eqref{near} and~\eqref{cheap}. The same holds for the second route in the reversed orientation. Since~$t_j>\delta$ at the first visit and~$t_n<\gam$, the indices used form a consecutive block containing all the central interior points. In the reversed orientation the two routes have the same starting point and both reach~$q$ after the inserted points. Their optimal prefixes to~$q$ agree, so the two blocks are identical.
+
+\paragraph{Discarding unused points.}
+Take independent uniforms in all the specified rectangles. For each original configuration in~$E_L$, with probability at least~$1/n^2$ one particular pair of indices gives the endpoints of the block used by the first route. Keep just the inserted points in that block. The first route is unchanged. For case 1, any second route using a retained point has to follow the same optimal suffix from there, including~$q$. If it uses none, it is the original second route and also visits~$q$. For case 2 both reversed routes are unchanged, and from~$q$ to their respective ends they use their original suffixes, since no inserted point is visited after~$q$. Consequently in the original orientation their first common vertex is still~$q$.
+
+All these assertions are up to null sets. One may impose uniqueness for each subset of the finitely many inserted points by the Poisson factorial moment identity. The selection of block endpoints can be made by computing the finitely many probabilities and breaking ties by index. The test on the retained points alone just stated holds for a set of uniform probability at least~$1/n^2$ in their own rectangles, by integration over the discarded points. We have therefore produced a set of ordered insertions of volume at least~$\exp(c' L^B\log L)$ by~\eqref{largevolume}, since~$n$ is polynomial in~$L$.
+
+\paragraph{Bounding the multiplicity.}
+The cost decrease at either start is at most~$C$ in the rescaled units, by applying~\eqref{arr} and~\eqref{dep} to its first and last inserted points when there is a visit. For case 1, in the configuration with just the retained points added, the remaining cost from the first inserted point on the first route is at most~$U(v)+C$ by joining~$v$. The remaining cost from~$q$ is unchanged because all retained points occur before~$q$. Thus the remaining cost difference between those two points is at most~$C+C_0$.
+
+For a fixed pair of block endpoints in case 1 apply~\cite[Lemma~4.1]{rot} to all candidate deletions of this block size on the first route in a full configuration. In that lemma we can replace each margin~$\tau_i$ by~$\gam$ in the present rescaled units, as its only use is a lower bound for the cost of avoidance. More explicitly take original units with common lower margin~$L^\al\gam$, $H=C' L^\al$, and the first edge cost in a block at least~$L^{-P_1}H$ for a fixed~$P_1$ by the polynomial spacing. The number of deletions is at most polynomial in~$L$ and~$\gam^{-1}$ by that lemma. Its proof uses at most~$C/c_0$ subsequences for edge cost fraction~$c_0$. Here the ordering of each tuple is specified by the route, and the block contains at least two points.
+
+For case 2, the location of~$q$ is determined as the first common vertex in the original orientation of the full routes. In the reversed orientation the cost along the first route from the first inserted point to~$q$ is at most~$C L^\al$ in original units. Indeed the remaining cost from the first point is at most the old cost from~$q$ plus~$C L^\al$, by joining~$q$ directly, and the remaining cost from~$q$ is unchanged. The polynomial lower bound on the first edge of the block again gives only polynomially many positions for that block.
+
+Finally integrate over the retained insertions and then over the original configuration. By the Poisson factorial moment identity this integral is the expected count of ordered tuples of distinct points of the full process whose deletion is an admissible inverse to the insertion. Sum separately for the at most~$n^2$ choices of block endpoints. The count is bounded by a fixed polynomial in~$L$, whereas the integral is at least~$\PP(E_L)\exp(c' L^B\log L)$. This proves~\eqref{rareclaim}.
+\end{proof}
+
+
+\section{Application to the first common vertex}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let~$p,d$ be the two predecessors of~$q$ and~$c$ its common successor. Use coordinates with origin at~$q$ in the geometric comparisons. Write
+\begin{equation*}
+ \nu=\al-1\,,\qquad R=\max\{|p|,|d|,|c|\}\,,\qquad
+ e=|p-d|\,,\qquad G=|\nabla\va(p)-\nabla\va(d)|\,.
+\end{equation*}
+As in~\cite[Section~2]{rot}, any contribution without a shared intermediate vertex is zero. We prove~$\E[\tau G]\le C$ uniformly. We have
+\begin{equation}\label{simple}
+ \tau\le \min_{w=p,d}\big(|w-c|^\al-|w|^\al-|c|^\al\big)
+ \le C R^\nu\min(|p|,|d|)\,,\qquad
+ G\le C e^\nu\le C'R^\nu\,.
+\end{equation}
+It therefore suffices to treat large~$R$ and~$\tau G>1$. We can also omit cases where one of~$p,d,c$ is virtual. Indeed, the middle of any optimal edge of length~$R$ has a disk of radius~$c_\al R$ free of Poisson points, since splitting the edge at such a point would lower its cost. When a specified endpoint is within~$R$ of~$q$, the possible disk centers in a dyadic range of~$R$ admit a net of bounded size at a sufficiently small fixed multiple of~$R$. The void probability and polynomial bound~\eqref{simple} give a summable estimate.
+
+\paragraph{Choice of exponents.}
+For~$3/2<\al<2$ take
+\begin{equation}\label{select}
+ \sigma=2\al-1\,,\qquad
+ \frac{2\nu}{3}<A<\frac{2\nu^2}{\al}=1-\sigma\kappa\,.
+\end{equation}
+The interval is nonempty exactly when~$\al>3/2$ in the range considered, and~$A>\nu/\al$. Choose~$B$ as in~\eqref{choicespar}. If a longest incident edge has another incident vertex at distance at least~$H_R=R^{-A}$ from its line, apply Proposition~\ref{rare} to this edge. Indeed~$\tau\ge c R^{-\nu}$ by~\eqref{simple}, giving~\eqref{rate} with~$c_0$ small. The probability in~\eqref{rareclaim} absorbs the polynomial upper bound for~$\tau G$ on summing over dyadic lengths. For an incoming edge use case 1 with~$v=q$, and for an outgoing edge case 2.
+
+\paragraph{When the heights are small.}
+All the incident vertices now have transverse coordinates at most~$H_R$ in absolute value. Choose the positive longitudinal direction toward the predecessor for a longest incoming edge and away from~$c$ for a longest outgoing edge. The two predecessors have longitudinal coordinates~$x\ge y$ with~$x>0$, and the successor has coordinate~$-l_1<0$. These signs follow from~\eqref{simple}, since the inner product of~$c$ with either predecessor is negative for~$\al\le2$. The possibility of inserting one predecessor on the other's incoming edge gives
+\begin{equation}\label{gab}
+ \big||p|^\al-|d|^\al\big|\le e^\al\,.
+\end{equation}
+If~$y>0$, using~$(v^2+u^2)^{\al/2}\le |v|^\al+|u|^\al$ yields
+\begin{equation*}
+ x^\al-y^\al-(x-y)^\al\le C H_R^\al\,.
+\end{equation*}
+The left side is at least~$c\min(y,x-y)\max(y,x-y)^\nu$, by homogeneity and the mean value theorem. Thus if~$x-y>C_1H_R$ with~$C_1$ sufficiently large, $y_+\le C H_R^\al/(x-y)^\nu$, also when~$y\le0$. Bypassing~$q$ at that predecessor gives
+\begin{equation*}
+ \tau\le |l_1+y|^\al-l_1^\al-|y|^\al+C H_R^\al
+ \le C R^\nu y_+ + C H_R^\al\,.
+\end{equation*}
+Since~$G\le C(x-y)^\nu$ in this case, $\tau G\le C R^\nu H_R^\al\le C$.
+
+We may therefore suppose~$e\le C H_R$. Let~$r$ be the predecessor of~$d$ and~$D_0=|r-d|$. Fix a small constant~$\epsilon>0$. If
+\begin{equation*}
+ D_0^\nu e>\epsilon\tau\,,
+\end{equation*}
+then~$D_0^\nu e^\al\ge c$ since~$\tau G>1$. In particular~$D_0\ge R$ for sufficiently large~$R$, because~$A>\nu/\al$. A virtual~$r$ is handled by the void estimate at that start, on dyadic scales of~$D_0$. Otherwise use the earlier edge~$r\to d$. The cost from~$d$ to~$q$ is at most~$D_0^\al$ and~$\tau\ge c D_0^{-\nu}$. By~\eqref{simple} and~$\tau G>1$,
+\begin{equation*}
+ \frac{|d|}{e}\ge \frac{c}{R^\nu e^\al}\longrightarrow\infty
+\end{equation*}
+uniformly as~$R\to\infty$. Inequality~\eqref{gab} now implies
+\begin{equation*}
+ \frac{|d\cdot(p-d)|}{|d| e}
+ \le C\big((e/|d|)^\nu+e/|d|\big)\longrightarrow0
+\end{equation*}
+by applying the mean value theorem to the power~$2/\al$ and expanding~$|p|^2$. Thus one of~$p,q$ is at distance at least~$c e\ge c' D_0^{-\nu/\al}$ from the line of~$r\to d$. Both are within~$3D_0$ of~$r$, and Proposition~\ref{rare} applies again with the same exponents.
+
+\paragraph{Deletion.}
+Suppose finally~$D_0^\nu e\le\epsilon\tau$. Deleting~$d$ leaves the first route unchanged. The second can replace~$r,d,q$ by~$r,p,q$ at an increase of at most
+\begin{equation*}
+ C(D_0^\nu e+e^\al)\le \tau/10
+\end{equation*}
+by~\eqref{gab}, taking~$\epsilon$ small, then~$R$ large and using~$\tau\ge c e^{-\nu}$. Thus the margin to avoid~$q$ is still at least~$9\tau/10$ for both routes. The two-position argument of~\cite[Section~6]{rot} applies verbatim. Indeed, in a fixed reduced configuration, if two possible~$q$'s on its first route are nonconsecutive, the later augmented second route avoids the earlier~$q$ even after the indicated bypass. Consequently the later margin is at least nine times the earlier one. At any dyadic margin there are at most two possible~$q$'s.
+
+For~$L\le R<2L$ the area of possible additions~$d$ per such position is at most~$C L^{-2A}$. The integrand has the sharper bound
+\begin{equation*}
+ \tau G\le C R^\nu m\,e\,m^{\al-2}
+ \le C R^{2\nu} e\,,\qquad m=\max(|p|,|d|)\,.
+\end{equation*}
+Indeed~$G\le C e\,m^{\al-2}$ by the Hessian bound for~$e<m/2$ and the pointwise gradient bound otherwise. There are~$O(\log L)$ possible dyadic margins by~\eqref{simple} and~$\tau G>1$. The Poisson insertion identity therefore bounds this part of~$\E[\tau G]$ by
+\begin{equation*}
+ C L^{2\nu-3A}\log L
+\end{equation*}
+per dyadic length, summable by~\eqref{select}.
+
+This proves~$\E[\tau G]\le C$. Returning to coordinates centered at the target, the additional factor~$|q|/s$ in the rotation identity is handled by the confinement and exceptional probability estimates in~\cite[Proposition~3.2]{rot}. They apply unchanged since~$\tau G\le C s^{2\al-1}$ by the direct competitor and~\eqref{simple}. Now~\cite[Proposition~2.1 and Theorem~A]{rot} give~\eqref{goal}.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{power} \emph{A fluctuation bound for planar Euclidean first-passage percolation}, companion research note.
+\bibitem{rot} \emph{Rotations and the first common vertex in planar first-passage percolation}, companion research note.
+\end{thebibliography}
+\end{document}

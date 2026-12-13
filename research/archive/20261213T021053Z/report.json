@@ -1,0 +1,476 @@
+{
+  "checked_at_utc": "2026-12-13T02:54:03+00:00",
+  "manifest_sha256": "a978e943c3edc713b28570140be8c22b77ae2cdbbcfd0f330600c6d4f9da9a5e",
+  "file_count": 49,
+  "bitcoin_proof_count": 49,
+  "pending_attestations": {
+    "https://btc.calendar.catallaxy.com": 49,
+    "https://bob.btc.calendar.opentimestamps.org": 49,
+    "https://finney.calendar.eternitywall.com": 49,
+    "https://alice.btc.calendar.opentimestamps.org": 49
+  },
+  "headers": [
+    {
+      "height": 979907,
+      "block_hash": "000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f",
+      "block_time_utc": "2026-12-13T02:28:59+00:00",
+      "merkle_root": "577f5940b67bb7db95967383ee3f5c8af8020381a487bd20f06325f26a1a6312",
+      "header_hex": "00e05823b2a83e5bc0844aec2ea741acf5d71c466e5e75b24d390000000000000000000012631a6af22563f020bd87a4810302f88a5c3fee83739695dbb77bb640597f57eb021e6b091702177ed1f97e"
+    },
+    {
+      "height": 979904,
+      "block_hash": "000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092",
+      "block_time_utc": "2026-12-13T02:19:23+00:00",
+      "merkle_root": "9ad7da01f7de3c4c897fba8542b4a2cdf652376443d62e367c1b3b1bee60850f",
+      "header_hex": "00e0ff3f3a2749516b58548f7684f7ffb858c3476ef08da76868000000000000000000000f8560ee1b3b1b7c362ed643643752f6cda2b44285ba7f894c3cdef701dad79aab001e6b09170217d90293a8"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "SHA256SUMS",
+      "sha256": "a978e943c3edc713b28570140be8c22b77ae2cdbbcfd0f330600c6d4f9da9a5e",
+      "proof_sha256": "d4e79bc29fa35bddc6103bb85e3deb09418787930bb67cf0f9168e6d76feae37",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "aperture.pdf",
+      "sha256": "cc8101507032873ee118c23028e86325e478a3caf4b5950e030c978d5a86095d",
+      "proof_sha256": "d9e16661995a66c02cde7d7845181915b800551d5aec65a805ab26ec1465281a",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "collision.pdf",
+      "sha256": "91bdd194a65f990989fa56cec5bc7d0fac1c460f00c58110879bda41c73f6ed6",
+      "proof_sha256": "91e5eb60fd9b227b6a543c908bd4a0a67ba6aeb04d675b41501a5877c833b356",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "contact.pdf",
+      "sha256": "faa9e4b0aeb3887e7d977dc6dde4679780f9b296954f6f784de1e3bcd14f76a7",
+      "proof_sha256": "8ca0d44b60815588bf8b8ef338e0bb10f6021984d316f099d028b3cf720783e3",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "corridors.pdf",
+      "sha256": "99c148aad649ee2993d181f5a1b80f2932998cab9144711b5837599260008a64",
+      "proof_sha256": "699ee0754ba3c600586ff89113d11ed4caa537d28838b9a20af727a5a5d69fe5",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "euclidean.pdf",
+      "sha256": "092ebaf264fbba280dde5a9b9d59d3df677b531f9b9ffedafe48b2d92254603b",
+      "proof_sha256": "478740a0a08810ed421f4c24324d45474ddf8a1f4a171f9b6c244b80d032ca9c",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "fluctuations.pdf",
+      "sha256": "2e6e6ca4d847ec802ff8277e801fc54380930d580bcb39536500aeb6520bf3b6",
+      "proof_sha256": "c8042dfe42075e4db1ee96ee689c9f41edaa97d696f32e8ad697ef28b6faa471",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "growth.pdf",
+      "sha256": "b96e56fa481194883635d6ccfb312cf36720edfe58764af897d345d5f09c9131",
+      "proof_sha256": "bcc3e86b273d13a1dd41360ad442703627593ae28a1103d2704da2922260c375",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "kicks.pdf",
+      "sha256": "75919fa19dace54522f0df9bf5b3b041dbedb0f8c31186384b7683de399f5bb5",
+      "proof_sha256": "0721db255d8d9fd42e587cfede71035bf20644f48de78c48c39ee00ecbd679f5",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "lattice.pdf",
+      "sha256": "42cebf8f7f6de4f1284a4bcda4e2a6926eeee693ea059e6494da529ae9627b9e",
+      "proof_sha256": "f8f392144aa45024b482d5610cb26f2ebf3c0a03f2e2087a1d1c84672ce51276",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "linear.pdf",
+      "sha256": "94bebe64052475511c36e80669b45e0c7a257c8653d2937c7ac3880519964008",
+      "proof_sha256": "dcaf451ddef3d86c36544a7070993a9bf9a91d73c49e9c448146b5ad83b0f28c",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "links.pdf",
+      "sha256": "e451590ae2929d42c33fc4f253a1911de35feebb8853755456a53007f9f5f981",
+      "proof_sha256": "4b595b6fdf823678b59e5fea5727cc4632ed5c2775ccd257e2132c4fdcb60bf6",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "lower.pdf",
+      "sha256": "644cb1efe0ee99dc67506237c397323e800dcd5e6857a188c09dcda377d81c75",
+      "proof_sha256": "071eee4aa00b29f8c937682343e5795906da6530352bcaed35a7cac11dcf4693",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "outward.pdf",
+      "sha256": "9392fe46ba295347df64c07f01b292d28446f6765099a3f447fdd1a4be576a69",
+      "proof_sha256": "c6e0fa7c2105eec4cb3558d7916ac0c0bbd470f95a6a7f56bab69b2ecd4ea42b",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "overlap.pdf",
+      "sha256": "0fa7d088f2de5f12a842a7c05649e4ff6eff148fac22b8fac046f846f757950e",
+      "proof_sha256": "da507143411dfe399dc886896f7cefa208aa1d897a70ef50abd5b02ebc21faac",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "peano.pdf",
+      "sha256": "081064efe473b7acd7857daf47eb2ee9cb923fd0e5baebeb9e160f0b48ea555b",
+      "proof_sha256": "8cc232f89e0c767a2b401608d84f4a15f5f710910087c1240d8e2ffe300a3eb7",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "powers.pdf",
+      "sha256": "ec804a6b7b89511e1cfbc9701f47db4bad9a587e4d8460f02d5db0c831a7eb85",
+      "proof_sha256": "62453d11f9993c334c5b3d984b17a3ea31c82a025388d135087714f620dd5d28",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "predictions.pdf",
+      "sha256": "758e46cb5cb41d9dcf490e0b11e7c96e9c05c24ae70ada505be616603e18264b",
+      "proof_sha256": "36df6ae92547cc676414a6161907c75438fb7327c586186eb76228542eecc0f7",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "rotations.pdf",
+      "sha256": "f930bc9ce6eb984483b7d141d0af25e715f745d82d995a92126be6529429de85",
+      "proof_sha256": "29c5412cb45270a3974a0e6b522f800eb875cc6b0e38ca32fe2a78ae023b1d9f",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "scales.pdf",
+      "sha256": "9e84be2967f6b045894f350db2ac3ff20fe7124b905569a3a5252231f67d940b",
+      "proof_sha256": "6c3c2d7e8fec34ae723787f7c94be45b5e065d999dd71e128de1ad32251a7560",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "separating.pdf",
+      "sha256": "904538b5a0294b9bec22960141c2112aedc51615defc1fd3655e11c99be8491e",
+      "proof_sha256": "73aaf8e7f027e2c00432855f7849b71252a424affe6ac5147448b53fbdabacb3",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "separation.pdf",
+      "sha256": "02687f6dbe7d2696118e73336a5bcc7a5dc0597029953377181978de36a4239c",
+      "proof_sha256": "8ecca8b7a385c417dd8a394a25374100b04557346994ee81f57a4edddd6d74da",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "shears.pdf",
+      "sha256": "ec05bcb33974896b2ab334380cf08dd9ed5d9e9918e8a1c7349d3e7d805ef466",
+      "proof_sha256": "f21fdf02050c2f031ee761a4411be41b4d1c37b93640cd17f9a14ed35cbd2f92",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "support.pdf",
+      "sha256": "c805b2d2e81dead613e8d9c3a7d36f1d6e3efb14b638279824bf081ca476525a",
+      "proof_sha256": "e804614c643e261a4dc3b05d6ee3f1fc4bb2749e8248f3865d8ebeac59756951",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "variation.pdf",
+      "sha256": "7d6452b74d2a30cff8c58e35560ed1054b395bb9cc9f40f1d860a55734e24a57",
+      "proof_sha256": "d4064910f4b37457c548d61678cd3adc1845f880e1f61067fdd060bd8e2d327a",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "aperture.tex",
+      "sha256": "fbb41bf6815ba247f1155ef8d8d7e6032d5b4967918577d3e897c60f70779a3d",
+      "proof_sha256": "26d8e33c2b1693feac98ecabfbfaae41658bc9df776f9ab80d708d2af00a8f18",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "collision.tex",
+      "sha256": "db59149630910593f791fe105adf887f9adabcd89dd48a0a79682b504846385f",
+      "proof_sha256": "72b15ef58acaea6c0c5ce9894f8f5b7ec2419d30aea08c3c714c3dcc99d92d71",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "contact.tex",
+      "sha256": "53532ca2601dadcb681e4694ab3d3ba880c08a28a4b69c947ea9556bede01a7b",
+      "proof_sha256": "7b6f747832a0f93a863f4c2638dc038a2e54507ff0d01ea265eb5fe009a5e2b4",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "corridors.tex",
+      "sha256": "b0de40bc7cb2474c488d145f85dd5ba3901310df62df84b8ec7b38e8e138f89b",
+      "proof_sha256": "5e4fa9e77e6895f1d7dee3318bd86e8abbd9ef5fdfe6f5c4dd2c5bee647f18b7",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "euclidean.tex",
+      "sha256": "98229787287b971cdc6f9de434e800a85d4841ec8d66faad88a2a92cf3311791",
+      "proof_sha256": "4a48eabea8f47e02fed7a4c4db81852c00ada6c3c58015d045d099c0fbe50bcf",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "fluctuations.tex",
+      "sha256": "6669c465b4abdde9351f0894cf82b166136b789abcaa4b73aeafb6f8e73c8f4c",
+      "proof_sha256": "1267d71748121f0f32be5f91b97eea99c00e49623d38bed63a4a1126de71e8e2",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "growth.tex",
+      "sha256": "2b8d81a4c56c36b61d931f4c1be9f2c800199c5ed0b1d85dd019cba59f1046ce",
+      "proof_sha256": "46e2f0b57101975f56000f000b2ebffaa61e65bc70376a5f1a3028972d9b4e49",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "kicks.tex",
+      "sha256": "0caa0e795e59654edbafc77e3684d97a7fe6de4835b772afe2f9e73c2b4dc9b5",
+      "proof_sha256": "22b57b2a1ed764a955b449fb4db32f645318612bd47d347809ee7eaab7700e69",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "lattice.tex",
+      "sha256": "fb267a37a68820b9f90c4a39e9427f15189ccf97d9fe0914ecc997d8a778cfb5",
+      "proof_sha256": "f3403caa64aec0053ee94b271d7eeacb4d6420b684316faa68ad9adb10d1adcc",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "linear.tex",
+      "sha256": "2dca3685254fa3c464a80379e7a487acb4f396300dbdb4e62fae2cd2315f6bd0",
+      "proof_sha256": "130485309fa68c8450780c5f03274ae9e288a197e98131ee080dec8858137311",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "links.tex",
+      "sha256": "bb75d935f66540792a1c2999a6746362f3ec5112737075f6b9fb172cdad03a5b",
+      "proof_sha256": "66b4ff5201d4b8626c4a9a681e1a44026e1be02018244a4433cdf3570e91feb5",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "lower.tex",
+      "sha256": "3635bc79d58e0087280420faa6efdf0eea63c30fdd2e88b603226ab3b5b9cd3d",
+      "proof_sha256": "536a7151bfe259f14b3aec913a8a2fe82da571270fbf615eb0001d1f8418a63d",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "outward.tex",
+      "sha256": "28521881326fbd8ac7fba3fc2a920bd67a484dc24d3cf1a3b53111dc0141949f",
+      "proof_sha256": "68cf39d0951d4ed9f22aeae2b2ff48155f49c608355e7fab37d6b28218a3299f",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "overlap.tex",
+      "sha256": "8735c06e3fe5f9a328c8672918db655398fd9c7cd01f3f35c9e0e6c900377c53",
+      "proof_sha256": "ef4ee98b249e1b421da6cdcb899c40f9947218ae8134c8f1f4836a02e3c376a9",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "peano.tex",
+      "sha256": "ecd2a6fbe9705870bd732231fc749f1fd9cd88f6b7c03f38f3a18a16fd9616c3",
+      "proof_sha256": "2aea2a9eab943ea5bd992d48b5fb296a9646cce99f214ee0730005ee7b3c43f5",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "powers.tex",
+      "sha256": "f6879bfd5b650a2488e71396e85186c1101f11b7a4585da0db39c19e51e4d384",
+      "proof_sha256": "1e42f7e2c539698b0647bc47ea357b4e5f8d1f865b5deeac9ae1901c0978cd2c",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "predictions.tex",
+      "sha256": "e2a8ab6a60224c03ee820acdc40f866f98b548551ec6407b7d9a96dd2b58b771",
+      "proof_sha256": "107828d4a7e041a4db2d79a0cfbd7284aa21659f1d92a634735bcdd9ec92a418",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "rotations.tex",
+      "sha256": "e0fa549de9bd7ea37e610509a82e1df9e13f02cd4fb8dbb68624e9001be37e44",
+      "proof_sha256": "efcc46669c321c8cde5cbe173b42237dc36e4f92252bfa6f4cf6ccbd9d5cc711",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "scales.tex",
+      "sha256": "4aeaedfef0701b2e6cb54973d3b620043e5ed397cfc672c48e0f0c01b2afb55c",
+      "proof_sha256": "fc8ceef686eeff0a3054f4d77bc9854f906cddf588c6effa5a0be1b7708a7c71",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "separating.tex",
+      "sha256": "26244dd35be05507c59236cc2f8c5f6fca8f7fe385b26396180246f06c205fd6",
+      "proof_sha256": "864e12967a6bf55dceca71c2fb8d2b340badba7ca256b01255353e9eb533837c",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "separation.tex",
+      "sha256": "2cd859d0c4746f346ad823f5584f432ffff91862f3be6aad52a5b8742277a32c",
+      "proof_sha256": "1fca076702298d55da60fa4c8e67c8d6a0ffa32d2cdf910b81876d842a02ad1a",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "shears.tex",
+      "sha256": "5421dfd3a279ad2707a26f408e9d23b5205ebdde6391256d47782a60d563323d",
+      "proof_sha256": "a25c44b3fd38be25356d10de6d444133f325a74483960c2b5965feb051c7c9cb",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "support.tex",
+      "sha256": "8b29c24696e09f427839e4e2cacf5f11f50774d15eea43975b619f821105e6ba",
+      "proof_sha256": "6114913121a51ba87df9f4f6ad1e8acadafdd5be032b38814086708368351b16",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    },
+    {
+      "file": "variation.tex",
+      "sha256": "a48f20a0a2371ef68e94f67d0c5d31b62fba8023c358486448687267290acb02",
+      "proof_sha256": "aa9a0316d1a18dbb7fb5e27aebd7b723df0f5099b3155f384f783768381784be",
+      "block_heights": [
+        979904,
+        979907
+      ]
+    }
+  ],
+  "verification": "Local SHA-256, OTS tree replay, header Merkle root and proof of work. Header and height checked via Blockstream and mempool.space, without local full-node chain validation.",
+  "tips": {
+    "https://blockstream.info/api": 979912,
+    "https://mempool.space/api": 979912
+  }
+}

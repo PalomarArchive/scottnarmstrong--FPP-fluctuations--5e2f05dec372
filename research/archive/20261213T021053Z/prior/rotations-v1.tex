@@ -1,0 +1,222 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Rotations and the first common vertex}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Rotations and the first common vertex}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\ps}[1]{\norm{#1}_{\psi_1}}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\osc}{\operatorname{osc}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\numberwithin{equation}{section}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Rho}{\mathcal R}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\PPi}{\mathcal P}
+\title{Rotations and the first common vertex\\in planar first-passage percolation}
+\author{\normalsize Research note \quad\textbullet\quad Proposed arguments for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent Two successive rotations about endpoints can translate a segment by a prescribed transverse distance without changing its length. This gives another route from spatial estimates to fluctuations on the scale~$s^{1/3}$. Its advantage for Euclidean first-passage percolation is that all three endpoints in the problem of two paths coalescing are fixed.
+
+\section{An increment criterion}
+
+Write~$e(t)=(\cos t,\sin t)$ and~$e_1=e(0)$. We consider the following two models, using the notation of the accompanying notes~\cite{flat,power}.
+\begin{itemize}
+\item In the planar model of~\cite[Assumption~A]{AB}, let~$T$ be the length metric for the bounded positive, local and rigid-motion-equivariant scalar density.
+\item In planar Euclidean FPP on the Poisson process of intensity one, with edge costs equal to length to the power~$\alpha>1$, let~$T=D$ be the cost between the prescribed endpoints with all intermediate points in the process. Write~$X$ for the cost between their closest Poisson points.
+\end{itemize}
+Write~$\mu$ for the corresponding time constant. Set
+\begin{equation*}
+ \Rho_s(t)=T(0,s e(t/s))\,,\qquad
+ I_s(r)=\frac{1}{r}\int_r^{2r}\E\big(\Rho_s(t)-\Rho_s(0)\big)^2\,\diff t\,.
+\end{equation*}
+Thus~$t$ is arclength on the circle.
+
+\begin{thm}\label{crit}
+Suppose for all sufficiently large~$s$ that
+\begin{equation}\label{inc}
+ I_s(r)\le C r\qquad\big(s^{2/3}\le r\le s/8\big)\,.
+\end{equation}
+Then for~$s\ge1$,
+\begin{equation}\label{goal}
+ \E\exp\left[\left(\frac{|T(0,se_1)-\mu s|}{C' s^{1/3}}\right)^\theta\right]\le2\,.
+\end{equation}
+One can take~$\theta=3/2$ in the scalar model. In Euclidean FPP the conclusion holds for some~$\theta>0$ depending on~$\alpha$ and applies also to~$X$.
+\end{thm}
+
+The assumption~\eqref{inc} is open in this note. We prove a partial estimate for the squared Euclidean cost below.
+
+\begin{proof}
+Normalize costs by~$\mu$. We detail how to use the scale arguments of~\cite{flat,power}. In the scalar case first seek~\eqref{goal} with~$\theta=1$. In the graph case use the small~$\theta$ in Section~3 of~\cite{power} and seek the estimate for~$X$. On failure take the first equality in the trial estimate with
+\begin{equation*}
+ Q_s=A s^{1/3}\,,\quad W_s=\sqrt{sQ_s}\,,\quad A\to\infty\,,\quad
+ \E\exp\left[\left(\frac{|T_*(0,se_1)-s|}{Q_s}\right)^\theta\right]
+ \le2\quad(1\le s\le N)\,,
+\end{equation*}
+where~$T_*=T$ in the scalar case and~$T_*=X$ in the graph case. Thus equality holds at~$N$, $N\to\infty$, $Q_N/N\to0$. Use the estimates in~\cite[Sections~3--4]{flat} up to the use of the increment assumption there, or~\cite[Section~3]{power} and the confinement argument of~\cite[Section~4]{power}. In the latter proof set the logarithmic exponent~$\beta$ to zero throughout the trial estimates. The chaining uses only~$Q_{s/2^j}/Q_s\le 2^{-j/3}$, the amplification uses~$Q_{s/n}/Q_s\le n^{-1/3}$, and the estimates of negligible endpoint and cut costs use~$Q_N\ge N^{1/3}$. The preliminary bound on~$Q_N$ from~\cite{HN} is unchanged. For~$s\asymp N$ (fixed upper and lower bounds on the ratio), these estimates give the following.
+\begin{enumerate}
+\item The fourth moments of~$(T(0,se_1)-s)/Q_s$ are bounded. The probability of a minimizing or arbitrarily near-minimizing path leaving a tube of half-width~$H W_s$ tends to zero as~$H\to\infty$, uniformly in the limit superior along the sequence. For~$D$, use its optimal lists, the endpoint estimate and the box extension argument of~\cite{power}, fixing both endpoints. The estimates apply at every comparable~$s$ by the cell bounds there.
+\item The costs from zero to the line at distance~$s$ have minimizing endpoints within transverse distance~$H W_s$ of the perpendicular point with the same type of probability, allowing near-minimizers for the scalar metric. Their errors from~$s$ have fourth moments at most~$C Q_s^4$.
+\item Over a fixed transverse window~$[-H W_s,H W_s]$ on that line the point costs from zero have the following modulus. For every fixed~$\eps>0$, the probability of a change larger than~$\eps Q_s$ under an endpoint displacement of at most~$h W_s$ tends to zero as~$h\downarrow0$, after the limit superior in~$N$. Indeed use confinement for these endpoints, then change the last part from a cut at~$(1-\tau)s$. Confinement follows by the same extension of the two ends of the chord as in~\cite{flat,power}, with constants depending on~$H$. On confinement in a fixed larger window the deterministic chord change is~$O(h Q_s/\tau)$, and the maximum of the random errors in units of~$Q_s$ has~$\psi_\theta$ quantity~$O(\tau^{1/3}\log(2/\tau)^{1/\theta})$ over polynomially many pairs of cells in~$1/\tau$. The cut errors are~$o(Q_s)$ with probability tending to one. Choose~$\tau$ first, then~$h$.
+\end{enumerate}
+
+For~$s\asymp N$ fix~$H$ large and put~$r=5H W_s$. For large~$N$ the range in~\eqref{inc} contains~$r$. For~$t\in[r,2r]$ let~$b=se_1$ and~$v=s e(t/s)-b$. The sequence of pairs
+\begin{equation*}
+ (0,b)\,,\qquad (0,b+v)\,,\qquad (v,b+v)
+\end{equation*}
+has common length~$s$, and each change fixes one endpoint and turns the segment by angle~$t/s$ up to sign. Rotation invariance and stationarity imply
+\begin{equation}\label{pivot}
+ \frac1r\int_r^{2r} \E\big(T(0,b)-T(v,b+v)\big)^2\,\diff t\le 4 I_s(r)\,.
+\end{equation}
+The negative sign of the second angle is immaterial by rotating and interchanging the two members of a pair of costs. The two parallel segments have transverse separation at least~$4H W_s$. As in~\cite[Proposition~4.3]{flat}, restricting to disjoint tubes and truncating the normalized errors gives covariance~$o_H(1)$ in units of~$Q_s^2$, uniformly in~$t$ in the limit superior. Here one may truncate first to an arbitrary fixed interval and then let it expand after~$H\to\infty$, using the fourth moments. Consequently
+\begin{equation*}
+ \frac{2\Var T(0,b)}{Q_s^2}\le C H A^{-3/2}+o_H(1)\,.
+\end{equation*}
+The left side tends to zero by first taking the limit superior in~$N$ and then sending~$H$ to infinity. This argument works along every sequence with~$s\asymp N$.
+
+In particular for~$s=N$ the line cost is concentrated about its own expectation on scale~$o(Q_N)$ in~$L^2$. To see this, take the infimum over a finite mesh of spacing at most~$h W_N$ on the window above. Each mesh cost has variance~$o(Q_N^2)$ by the preceding argument at its chord length. For fixed mesh size in units of~$W_N$ the minimum therefore differs from the minimum of the expectations by~$o(Q_N)$ in~$L^2$. By confinement and the modulus, choose~$H$ large and then~$h$ small to approximate the free infimum in probability on scale~$Q_N$. The mesh can contain the perpendicular point, so the fourth moment bounds give the same approximation in~$L^2$.
+
+Now use the tilted lines argument of~\cite{flat,power} to deduce that the line cost and the perpendicular point cost differ by~$o(Q_N)$ in probability. The starting point modulus for the line cost and the passage to the time constant there apply unchanged. Specifically, the line mean is at least~$N-o(Q_N)$ by comparison with the point mean, and a bias exceeding~$4\eps Q_N$ would give, by the counting argument over many steps, a contradiction to the time constant. Thus~$(T_*(0,Ne_1)-N)/Q_N$ tends to zero in probability, contradicting first equality by the amplified moment estimates. The transfer from~$X$ to~$D$ is as in~\cite{power}. In the scalar case the tail improvement in Section~6 of~\cite{linear} gives~$\theta=3/2$.
+\end{proof}
+
+
+\section{A formula in the Poisson graph}
+
+We use~$D$ without normalization in this and the next section. Fix~$s\ge1$ and put the target at zero. Write~$a=s e(t/s)$, $b=s e_1$, $F=D(a,0)$ and~$G=D(b,0)$. For~$0<t<s$ choose the two minimizing lists, and if they share an intermediate vertex let~$q$ denote the first one. Give the vertex~$q$ a toll and write
+\begin{equation*}
+ \tau=\min\{D^{\setminus q}(a,0)-F,\,D^{\setminus q}(b,0)-G\}\,,
+\end{equation*}
+where the superscript deletes~$q$ from the process. Write~$p,d$ for the respective predecessors of~$q$, allowing the prescribed starts, and~$c$ for its common successor, possibly the target. Set~$J(x,y)=(-y,x)$ and
+\begin{equation*}
+ Z_t=\frac{\tau}{s}\left|Jq\cdot
+ \big(\nabla\phi(q-p)-\nabla\phi(q-d)\big)\right|\,,
+ \qquad \phi(z)=|z|^\alpha\,.
+\end{equation*}
+All contributions involving~$q$ are taken to be zero if there is no shared intermediate vertex.
+
+\begin{prop}\label{formula}
+For~$0\le t\le s$,
+\begin{equation}\label{flux}
+ \E(\Rho_s(t)-\Rho_s(0))^2\le 2\int_0^t \E Z_u\,\diff u\,.
+\end{equation}
+In particular a uniform bound on~$\E Z_t$ suffices for~\eqref{goal}.
+\end{prop}
+
+\begin{proof}
+First work in a disk of radius~$L>2s$ about zero. The relevant lists are simple and the minima are Lipschitz in the positions for each fixed count. Almost surely there are no ties for a fixed pair of endpoints. For completeness, the cost difference of distinct simple lists is analytic away from coincidences and is not identically zero. If a point occurs in only one list, send it to infinity keeping all others fixed. If the two lists use the same set but different edges, the mixed derivatives in two variable points joined in just one list do not vanish identically, since the Hessian of~$\phi$ off zero is positive definite. If only the incidences at the two fixed endpoints differ, varying the adjacent variable gives a difference of powers of distances to distinct fixed points. The space of distinct labelled points in the plane avoiding finitely many fixed points is connected. These observations and the nullity of the zero set of a nonzero analytic function give the assertion. It passes to the plane by exhaustion. The two tails therefore agree after the first common vertex, by optimality and the possibility of exchanging tails.
+
+Conditional on the count, the labelled points are independent uniform on the disk. Use their angular coordinates at fixed radii divided into arclength units by taking~$v=s\arg z$ for point~$z$. A simultaneous shift of all~$v$ gives the opposite change of~$t$ for~$F$, since the target is the center of rotation. For a toll~$u$ at one labelled vertex write~$F^u,G^u$ for the new costs. By periodicity in~$v$,
+\begin{equation*}
+ -\int (\partial_v F)G\,\diff v
+ =\int\int_0^{s^\alpha}
+    \big(F^u_vG^u_u-F^u_uG^u_v\big)\,\diff u\,\diff v\,.
+\end{equation*}
+The integrals in~$v$ are over a period. This is the rectangle identity in~\cite[Section~2]{power}. At a nonzero determinant both optimizers must use the point. They are the original lists with the toll added, since a positive toll can only remove a list using the vertex from consideration. At a shared vertex after~$q$ both derivatives are identical. At~$q$ the toll derivatives are one up to~$\tau$, and the outgoing derivatives cancel. The position derivative is~$Jq/s$, so summing the absolute toll integrals gives precisely~$Z_t$ for the disk. This computation uses differentiation almost everywhere of the finite minima as in~\cite{power}.
+
+Sum over labels and average. We have~$|\partial_t\E[FG]|\le\E Z_t$ almost everywhere, since a start derivative is bounded by a constant depending only on~$s$ by changing the first edge, of length at most~$s$. Both second moments are equal and independent of~$t$, so integration gives~\eqref{flux} in the disk.
+
+For the limit use the simple path estimate from~\cite[Section~2]{power}. With probability at least~$1-C\exp(C s^\alpha-c l)$ every simple path from either start of cost at most~$s^\alpha$ stays in its ball of radius~$l$, for~$l\ge 2s$. The same event controls deletion costs since the direct edge is always an option. On it, all quantities agree in every containing disk and on the plane. Also~$\tau\le s^\alpha$, the edge lengths are at most~$s$, and~$|q|$ has bounded moments of each fixed order uniformly in~$L,t$ for fixed~$s$. This justifies passage to the limit under the integral.
+\end{proof}
+
+\section{Inserting vertices after the first common one}\label{insert}
+
+We now take~$\alpha=2$. Let
+\begin{equation*}
+ l=|c-q|\,,\qquad R=\max\{l,|p-q|,|d-q|\}\,,\qquad
+ h=\max_{w\in\{p,d\}\cap\PPi}\dist(w,q+\R(c-q))\,,
+\end{equation*}
+where~$\PPi$ denotes the process and an empty maximum is zero. In particular~$h$ only uses predecessors which are actual Poisson vertices. The following estimate has no dependence on the distance or the number of possible merger sites.
+
+\begin{prop}\label{gain}
+For every integer~$k\ge1$ and dyadic~$L\ge1$,
+\begin{equation}\label{insertgain}
+ \E\left[\one_{\{L\le l<2L\}}\,
+ \frac{l h\tau}{R^2}\left(\frac{l^3 h}{R^2}\right)^{k-1}\right]\le C_k\,.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Use coordinates with origin~$q$, horizontal unit vector toward~$c$, so~$c=(l,0)$. We may take~$h>0$ and choose the sign of the other coordinate so that an intermediate predecessor~$p_*=(u,h)$ attains~$h$. This change of coordinates is just for the geometric calculation. For either start let~$A(w)$ be the old cost to~$w$ and let~$A^-(w)$ be the cost without visiting~$q$ for~$w\ne q$. The following comparisons use~$w$ equal to an old intermediate vertex other than~$q$ or the corresponding start. Write~$w=(w_1,w_2)$ and set
+\begin{equation*}
+ g(w)=A^-(w)+|w|^2-A(q)\,.
+\end{equation*}
+By connecting to~$q$, by skipping~$q$ and connecting to~$c$, and by using~$p_*$ and then~$q$, respectively, we have
+\begin{equation}\label{constraints}
+ g(w)\ge 0\,,\qquad g(w)-2l w_1\ge\tau\,,\qquad
+ g(w)-2w\cdot p_*\ge-2|p_*|^2\,.
+\end{equation}
+For the second comparison append the original tail from~$c$. The comparisons allow removing repeated visits. Applying the same bypass at the predecessor gives~$\tau\le2lR$.
+
+A new point~$z=(t' l,y)$, with~$0.32<t'<0.68$ and~$y\ge0$, can be reached through~$q$ at cost~$A(q)+|z|^2$. The excess over this of an old arrival through~$w$ avoiding~$q$ is~$g(w)-2w\cdot z$. Write~$\lambda=y/h$ and~$\sigma=t'-\lambda u/l$. If~$\lambda\le l/(50R)$ we have~$\sigma\ge1/4$ and~$\lambda+\sigma\le1$. Taking a convex combination of~\eqref{constraints} gives
+\begin{equation}\label{arrival}
+ g(w)-2w\cdot z\ge \tau/4-2\lambda R^2\,.
+\end{equation}
+
+Add a point~$z_1$ with~$0.34<t'<0.36$ and~$0<y<h\tau/(1000R^2)$. Also add~$k-1$ points in~$0.60<t'<0.65$, $0<y<h l^2/(1000R^2)$. These ranges satisfy the constraints on~$\lambda$. Any arrival at~$z_1$ as first new point while avoiding~$q$ is strictly more expensive than the arrival through~$q$. For any other new point~$z$, an arrival through~$q$ and~$z_1$ saves
+\begin{equation*}
+ |z|^2-|z_1|^2-|z-z_1|^2=2z_1\cdot(z-z_1)\ge l^2/10
+\end{equation*}
+over the direct connection from~$q$ to~$z$. This exceeds the possible advantage of an arrival avoiding~$q$ in~\eqref{arrival}. Both costs improve by inserting~$z_1$ into the edge from~$q$ to~$c$. Thus each new optimizer uses a new point and visits~$q$ before the first such point. Its prefix through~$q$ has to be the original one. This proves that the first common vertex is still~$q$.
+
+All added points lie in the ball of radius~$0.18l$ about~$(c+q)/2$ in the original coordinates. The open ball of radius~$l/2$ with that center contains no old Poisson point, since splitting the edge at such a point strictly lowers its cost. For fixed~$q,L$ one of a bounded number of deterministic balls translated by~$q$ contains all the added points and no old ones. For instance use centers on a mesh of width~$L/100$ in~$B(q,2L)$ and radius~$0.40 L$, choosing the closest mesh center to the midpoint.
+
+Integrate the indicator of the original event over the ordered new points in the prescribed regions and take expectation. Their product volume is a fixed positive multiple, depending on~$k$, of the integrand in~\eqref{insertgain}. By the Poisson factorial moment identity with insertion, the same integral counts in expectation ordered~$k$-tuples whose deletion produces an eligible original configuration with those points in its prescribed regions. In a resulting configuration the first common vertex locates~$q$, and each candidate ball containing exactly~$k$ points gives at most~$k!$ possibilities. This bounds the count by a constant depending only on~$k$ and proves~\eqref{insertgain}.
+\end{proof}
+
+
+\begin{prop}\label{part}
+For each~$\delta>0$ the contribution to~$\E Z_t$ from
+\begin{equation}\label{handled}
+ R\le 2\qquad\text{or}\qquad
+ l\ge1\ \ \text{and}\ \ B:=l^3 h/R^2\ge R^\delta
+\end{equation}
+is bounded uniformly in~$s\ge1$ and~$0<t<s$. In particular this covers, up to bounded lengths, three incident edges of comparable lengths with one Poisson incoming edge making an angle bounded away from~$0,\pi$ with the outgoing edge.
+\end{prop}
+
+\begin{proof}
+We first bound the part of~$\E[\tau|p-d|]$. The bounded lengths are immediate. In the second range, on~$L\le l<2L$,
+\begin{equation*}
+ \tau |p-d|\le \frac{l h\tau}{R^2}B^{k-1}\frac{2R l^2}{B^k}
+ \le 2 L^{-1}\frac{l h\tau}{R^2}B^{k-1}
+\end{equation*}
+if~$k\delta\ge4$. Apply Proposition~\ref{gain} and sum over dyadic~$L$.
+
+The rotation factor~$|q|/s$ is harmless. By~\cite[Lemma~3.1]{power} applied at trial length~$s$ to the prescribed endpoints, the optimal lists stay within~$C s$ of zero off an event with probability at most~$C\exp(-c s^\zeta)$ for some~$\zeta>0$. That lemma only uses preliminary estimates. The simple path bound in Proposition~\ref{formula} gives a polynomial bound in~$s$ on the second moment of~$|q|$, and~$\tau |p-d|\le 2s^3$. Cauchy--Schwarz gives a bounded contribution from the exceptional event.
+\end{proof}
+
+\paragraph{Uncontrolled terms.}
+For a proof by~\eqref{flux} in the squared model one still needs to control the average of~$Z_t$ when a long incoming edge meets a much shorter outgoing edge or when the insertion region in Proposition~\ref{gain} is too narrow. The power saving in~\eqref{insertgain} concerns the size of that region and need not be a power saving in the largest incident length. In particular these results do not remove the logarithm in~\cite{power}.
+
+\begin{thebibliography}{9}
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Fluctuation bounds for rotationally invariant first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf}{version at \texttt{95ee324}}, also \href{https://arxiv.org/abs/2610.42124}{arXiv:2610.42124}.
+\bibitem{HN} C.~D. Howard and C.~M. Newman, \emph{Geodesics and spanning trees for Euclidean first-passage percolation}, \href{https://arxiv.org/abs/math/0010205}{arXiv:math/0010205}.
+\bibitem{flat} \emph{Flat passage times and the exponent one third in planar first-passage percolation}, companion research note.
+\bibitem{power} \emph{A fluctuation bound for planar Euclidean first-passage percolation}, companion research note.
+\bibitem{linear} \emph{The exponent one third for Euclidean FPP with an asymptotically linear edge cost}, companion research note.
+\end{thebibliography}
+\end{document}

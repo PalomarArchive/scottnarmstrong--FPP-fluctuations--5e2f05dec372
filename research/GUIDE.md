@@ -1,0 +1,53 @@
+# Reading guide for the planar FPP drafts
+
+The [catalogue](README.md) links to the full papers and source files. These are working manuscripts with proposed proofs. This guide distinguishes the models and the most important dependencies for proof checking. No assertion here certifies an independent review or a completed Lean proof.
+
+## Planar isotropic scalar metric
+
+The starting point is [Armstrong and Bou-Rabee, Assumption A](https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf) in dimension two. The density is bounded above and bounded away from zero. It is local in Gaussian white noise or Poisson noise and equivariant under translations and rotations.
+
+1. [Growth v2](archive/20261213T021053Z/growth.tex) contains the proposed upper bound. The cost is centered at the time constant times length. The claim includes a stretched exponential of order $3/2$ at scale $s^{1/3}$.
+2. [Separating v2](archive/20261213T021053Z/separating.tex) uses the estimates in Growth and additionally assumes a favorable fixed crossing, denoted by (S). It proposes the matching lower variance bound. The upper bound allows a constant density.
+3. [Overlap v1](archive/20261213T021053Z/overlap.tex) uses the two preceding papers. It treats two copies with the first $i$ slabs shared and subsequent slabs independent. The claim concerns a **mean over slab indices**, at each fixed $K$ and then sufficiently large slab length depending on $K$. It applies to both entrances and exits at the specified cell scale.
+
+### Reading Growth v2 for formalization
+
+The [pinned source](../paper/growth.tex) and [input map](../docs/INPUT-MAP.md) are separate from this research collection. The following order separates lemmas using a hypothetical sequence of bad scales from unconditional statements.
+
+| Sections | Role | Point to check |
+|---|---|---|
+| 1–2 | Define contacts and move one source | The square label must be determined before reading its noise. For white noise the restrictions are distributions. The cost of a path is distinct from the integral along a selected distance geodesic. |
+| 3 | Introduce record lengths and finite arrays | Use independence for disjoint determining regions first, then pass to adjacent intervals by approximation. Check the order of the finite-array and time-constant limits. |
+| 4 | Recover finite-length estimates | A favorable event in a fixed region is used for a covariance bound. Check when the assumed bad scales supply it. |
+| 5–6 | Change the environment near a contact | The choice of side precedes the redraw. The tests at different radii have explicit regions of dependence. |
+| 7 | Count contacts | The estimate is integrated over the source lag. Check the order of the supremum, the finite-length remainder and the bootstrap. |
+| 8–9 | Close the upper bound and deduce consequences | Apply the finite-scale estimates again after the contradiction. The conclusion of the main theorem contains no record-scale hypothesis. |
+
+## Square lattice
+
+Write $m$ for the infimum of the support of the edge law. The quantitative papers assume independent, identically distributed nonnegative weights on the unoriented edges of the square lattice, with a finite exponential moment. The useful-law condition asks for mass at zero strictly below the ordinary bond threshold when $m=0$, and mass at $m$ strictly below the oriented bond threshold when $m>0$.
+
+Several drafts also list strict convexity as (S). This symbol has a **different meaning** from (S) in the scalar model. The proposed extension in [Useful](archive/20261213T034728Z/useful.tex) supplies strict convexity and differentiability for useful laws under the weaker first-moment condition on the minimum of four independent weights. Check that extension against [Armstrong and Bou-Rabee on geodesics and the limit shape](https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf) and [Jacquet on patterns along geodesics](https://arxiv.org/abs/2310.04091). The quantitative estimates still use exponential moments.
+
+The principal line of argument runs through [Corridors](archive/20261213T021053Z/corridors.tex), [Scales](archive/20261213T021053Z/scales.tex), [Power](archive/20261213T023235Z/power.tex), [Intrinsic](archive/20261213T030608Z/intrinsic.tex) and [Regularity](archive/20261213T032255Z/regularity.tex). In this order one obtains the proposed contact estimates, a shape-dependent upper bound, a power estimate for flatness, the two-sided intrinsic scale, and a doubling estimate for the curvature measure. Earlier lattice papers develop the underlying couplings and arguments with stronger curvature assumptions.
+
+Let $g(t)=\mu(1,t)$ and let $d_t(u)$ be half the central second difference $g(t+u)+g(t-u)-2g(t)$. The positive solution $Q=R(n,t)$ is specified by
+
+$$n d_t(Q^2/n)=Q.$$
+
+Intrinsic proposes standard deviation comparable to $Q$ uniformly on the slope chart. If $d_t(u)$ is comparable to $u^a$ for small $u$ then $Q$ is comparable to $n^{(a-1)/(2a-1)}$. In particular the exponent $1/3$ corresponds to $a=2$. A lower quadratic bound controls fluctuations from above. A two-sided quadratic bound controls them in both directions. The proposed doubling property alone does not determine $a$.
+
+Two later drafts describe separate ways to continue.
+
+- [Microscopic](archive/20261213T040629Z/microscopic.tex) uses first hits and conditions on the entire edge past through the column. For a fixed bulk fraction of the columns, the sum of the probabilities of an exact height match is proposed to be comparable to $Q^2$. A mean collision bound of order $1/Q$ would give the desired upper bound.
+- [Profiles](archive/20261213T042020Z/profiles.tex) gives a proposed square-root increment estimate for tilted strips and a sufficient Brownian approximation criterion. A common diffusion parameter on the local tilt window is essential in that argument. The approximation is an open step.
+
+Other files concern Poisson point models and a directed Gaussian action. Their assumptions on motion, independence or rotation differ from those of the square lattice. Check the model before transferring any theorem.
+
+## Directions with the one-third scale
+
+[Directions v1](archive/20261213T044444Z/directions.tex) is a deterministic application of the intrinsic scale estimates and adjacent mass comparability. Its set of rays inside each arc is fixed before the choice of length. The pointwise conclusion is a two-sided estimate on that set. The averaged conclusion uses curvature measure for the third moment and ordinary slope measure for the reciprocal third moment. The example at the end is a deterministic norm and makes no assertion about whether an edge law realizes it.
+
+## Disjoint crossings, midpoints and coalescence
+
+[Crowding v1](archive/20261213T050134Z/crowding.tex) uses the intrinsic estimates, the positive mean for a tilted crossing from a small interval, and location estimates from Profiles. Theorem A bounds the probability of many disjoint paths of small total cost. Theorem B treats selected full-plane geodesics. Its lower bound is for the most probable height. Theorem C treats coalescence in strips and includes a conclusion about limits in the half-plane. The selection rule uses common independent continuous secondary edge weights. The Brownian comparison is not used.

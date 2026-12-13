@@ -1,0 +1,333 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false,colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Directions with one-third fluctuations}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Directions with one-third fluctuations}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\sd}{\operatorname{sd}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+
+\newcommand{\Hd}{\dim_{\mathrm H}}
+\title{Directions with one-third fluctuations\\in planar first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This note gives two consequences of the proposed intrinsic fluctuation estimates. First, every open arc contains a compact set of directions of positive Hausdorff dimension on which the fluctuations have the one-third scale, uniformly at all sufficiently large lengths. The directions are fixed independently of length. This requires no curvature hypothesis at a prescribed direction. Second, the cubic mean of the standard deviation over supporting normals has the one-third scale. We give local versions of both results. The arguments here are deterministic once the estimates in the companion papers are granted. A uniform one-third bound in all directions remains open.
+
+\section{Statements}
+
+On the unoriented edges of the square lattice take independent nonnegative weights of common law~$\nu$ and let~$m=\inf\operatorname{supp}\nu$. Assume
+\begin{equation}\tag{U}\label{U}
+ \E e^{b\tau_e}<\infty\ \text{for some }b>0,\qquad
+ \begin{cases}
+  \nu(\{0\})<p_c &\text{if }m=0,\\
+  \nu(\{m\})<\vec p_c &\text{if }m>0.
+ \end{cases}
+\end{equation}
+The thresholds are for ordinary and oriented bond percolation. Write~$T$ for the point-to-point cost, $\mu$ for the time constant, and
+\[
+  T_{n,t}=T(0,(n,[nt])),\qquad S_n(t)=\sd T_{n,t},\qquad
+  g(t)=\mu(1,t).
+\]
+Here~$n$ is a positive integer and~$[\,\cdot\,]$ denotes nearest integer rounding with a fixed rule for ties. For the shape write
+\[
+ p(t)=g'(t),\qquad \sigma=\diff p,\qquad
+ d_t(u)=\tfrac12(g(t+u)+g(t-u)-2g(t)).
+\]
+Under the results of~\cite{use,reg}, $p$ is continuous and strictly increasing, and~$\sigma$ has comparable masses on adjacent equal intervals in~$[-3/2,3/2]$. In particular the measure has no atoms and charges every nonempty open subinterval. Section~\ref{inputs} lists the precise inputs to the following arguments.
+
+For each nondegenerate closed interval~$I\subset[-1,1]$ set
+\begin{equation}\label{notation}
+ l=|I|,\quad m_I=\sigma(I),\quad
+ \theta_I=m_I/l,\qquad N_I=C_0\left(1+\frac{1}{l m_I^2}\right).
+\end{equation}
+Here~$C_0$ is a sufficiently large constant depending only on the edge law. Other constants below also depend only on the law unless specified. The symbol~$\asymp$ denotes comparison by positive constants uniform in the indicated parameters.
+
+\begin{thm}\label{dense}
+Assume~\eqref{U}. There is~$\alpha>0$ such that in every such~$I$ there exists a compact set~$E\subset I$ and a probability measure~$\lambda$ on~$E$ satisfying
+\begin{equation}\label{Frostman}
+ \lambda(J)\le C\big(|J|/l\big)^\alpha
+ \quad\text{for every interval }J .
+\end{equation}
+Uniformly over~$t\in E$ and~$n\ge N_I$,
+\begin{equation}\label{exact}
+ S_n(t)\asymp(n/\theta_I)^{1/3},\qquad
+ \PP\big(|T_{n,t}-ng(t)|>C v^2(n/\theta_I)^{1/3}\big)
+       \le e^{-v}\quad(v\ge1).
+\end{equation}
+Moreover
+\begin{equation}\label{bi}
+ c\,\theta_I|s-t|\le |p(s)-p(t)|\le C\,\theta_I|s-t|
+      \qquad(s,t\in E).
+\end{equation}
+In particular both~$E$ and~$p(E)$ have Hausdorff dimension at least~$\alpha$.
+\end{thm}
+
+The theorem chooses directions as a function of the law. It does not specify whether a given axis or diagonal lies in the set. Even a doubling measure with full support can be singular. The construction avoids assuming that the absolutely continuous part of~$\sigma$ is nonzero.
+
+\begin{thm}\label{cubic}
+Under~\eqref{U}, uniformly in~$I$ and~$n\ge N_I$,
+\begin{align}
+ \frac1{m_I}\int_I S_n(t)^3\diff\sigma(t)
+    &\asymp n/\theta_I ,\label{upperavg}\\
+ \frac1l\int_I S_n(t)^{-3}\diff t
+    &\asymp\theta_I/n .\label{loweravg}
+\end{align}
+In~\eqref{upperavg} one can replace~$S_n(t)^3$ by~$\E|T_{n,t}-ng(t)|^3$. For~$L\ge1$ one has the simultaneous bounds
+\begin{align}
+ \sigma\big\{t\in I:\sup_{n\ge N_I}
+      S_n(t)/(n/\theta_I)^{1/3}>L\big\}
+    &\le C L^{-3}m_I,\label{weak1}\\
+ \big|\big\{t\in I:\sup_{n\ge N_I}
+     (n/\theta_I)^{1/3}/S_n(t)>L\big\}\big|
+    &\le C L^{-3}l .\label{weak2}
+\end{align}
+\end{thm}
+
+Thus for almost every supporting normal the upper bound holds at every sufficiently large length, with a direction-dependent constant. For almost every ray the analogous conclusion holds for the lower bound. The two measures in these statements need not be identified. Theorem~\ref{dense} gives a single set of positive dimension where both bounds hold.
+
+For stronger power deviations we obtain dimension bounds in the respective coordinates. Define
+\[
+ \chi^+(t)=\limsup_{n\to\infty}\frac{\log S_n(t)}{\log n},\qquad
+ \chi^-(t)=\liminf_{n\to\infty}\frac{\log S_n(t)}{\log n}.
+\]
+\begin{thm}\label{exception}
+Assume~\eqref{U}. For~$1/3<a<1/2$ and~$0<b<1/3$,
+\begin{align}
+ \Hd\{p(t): |t|\le1,\ \chi^+(t)\ge a\}
+       &\le (1-2a)/a,\label{dimupper}\\
+ \Hd\{t: |t|\le1,\ \chi^-(t)\le b\}
+       &\le b/(1-2b).\label{dimlower}
+\end{align}
+\end{thm}
+
+
+\paragraph{Angles.}
+The physical ray has angle~$\arctan t$ on this chart. The outer normal of the unit ball at~$(1,t)/g(t)$ points in the direction
+\[
+  (h(p),p),\qquad h(p)=g(t)-pt,\quad p=p(t).
+\]
+In fact this vector is~$\nabla\mu(1,t)$ by homogeneity. We have~$h>0$ on this chart by strict convexity and reflection in the vertical axis. Differentiating the minimum~$h(p)=\min_s(g(s)-ps)$ gives~$h'(p)=-t$ by continuity of the unique minimizer. The angle of the normal therefore has derivative~$g(t)/(h(p)^2+p^2)$ with respect to~$p$. This derivative is bounded above and bounded away from zero. Thus both changes to angles are bi-Lipschitz in the corresponding variables. The pushforward of~$\sigma$ under~$p$ is length measure on the image interval. By the lattice symmetries these interpretations cover the entire circle, taking a smaller closed subarc of any given open arc when applying Theorem~\ref{dense}.
+
+\section{Inputs and the local density of curvature}\label{inputs}
+
+Our setting is that of~\cite{AB}. We use the proposed two-sided estimate in~\cite[Theorems~A and~B]{int}, the adjacent-interval estimate in~\cite[Theorem~A]{reg}, and the proposed extension in~\cite{use} of the strict convexity and differentiability results in~\cite{ABG}. Strict convexity can instead be assumed explicitly where needed. These are substantial inputs. We use no independence properties beyond those involved in these results.
+
+More precisely, under~\eqref{U} the inputs are the shape properties stated above and, with~$Q=R(n,t)$ the unique positive solution of
+\begin{equation}\label{scale}
+ n d_t(Q^2/n)=Q,
+\end{equation}
+the estimates
+\begin{align}
+ c_1 Q\le S_n(t)&\le C Q,\label{sd}\\
+ \PP\big(|T_{n,t}-ng(t)|>C v^2 Q\big)&\le e^{-v}\quad(v\ge1)
+ \label{tail}
+\end{align}
+for~$|t|\le1$ and all sufficiently large~$n$. The quantity~$w=Q^2/n$ tends uniformly to zero. This last assertion also follows directly by writing~$n=w/d_t(w)^2$ and using strict convexity on a compact set.
+
+Write~$B(t,r)=[t-r,t+r]$. Adjacent-interval comparability implies that masses at a fixed dilation are comparable when all intervals stay in the larger chart. For example, doubling a centered interval adds two intervals whose masses are at most a constant times those of the corresponding inner halves. Also each of the two outer intervals has mass at least a constant times the mass of its adjacent inner half. The same comparisons apply to intervals of comparable length at a bounded multiple of that length apart, with constants depending on those multiples. We will use the identity
+\begin{equation}\label{triangle}
+ d_t(r)=\tfrac12\int_{B(t,r)}(r-|x-t|)\diff\sigma(x)
+       \asymp r\,\sigma(B(t,r)).
+\end{equation}
+The lower bound follows by restricting to~$B(t,r/2)$. Consequently, for~$t\in[-1,1]$ and large~$n$,
+\begin{equation}\label{param}
+ \sigma(B(t,w))\asymp Q^{-1},\qquad
+ w\,\sigma(B(t,w))^2\asymp n^{-1},\qquad
+ Q^3/n\asymp \frac{w}{\sigma(B(t,w))}.
+\end{equation}
+The last comparison uses~$w=Q^2/n$.
+
+\begin{lemma}\label{windows}
+With~$C_0$ in~\eqref{notation} sufficiently large, $w=w(n,t)\le l/100$ for~$n\ge N_I$ and~$t\in I$. For~$s\in I$ with~$|s-t|\le5w$,
+\[
+ w(n,s)\asymp w(n,t),\qquad R(n,s)\asymp R(n,t).
+\]
+\end{lemma}
+
+\begin{proof}
+For~$r=l/100$, the interval~$B(t,r)$ contains a subinterval of~$I$ of length~$r$. By subdividing~$I$ and using adjacent comparability, $\sigma(B(t,r))\ge c_2 m_I$. Thus~$d_t(r)^2/r\ge c_3 l m_I^2$. The function~$d_t(r)^2/r$ increases strictly with~$r>0$ by convexity, since~$d_t(r)/r$ is positive and nondecreasing. At~$w$ it equals~$1/n$. This proves the first assertion.
+
+For the other comparison, $\sigma(B(s,w))\asymp\sigma(B(t,w))$ on the stated range. Hence~$d_s(w)^2/w\asymp1/n$ by~\eqref{triangle} and~\eqref{param}. Since~$d_s(r)^2/r$ increases at least linearly in the ratio of radii, its level~$1/n$ is attained at a radius comparable to~$w$. This also compares the~$R$ values.
+\end{proof}
+
+
+\section{Selecting directions at all scales}\label{tree}
+
+The following construction uses a balanced subdivision. Its purpose is to keep the logarithm of the density near its initial value through every generation. A path through the tree of intervals has two choices with opposite increments of exactly the same size.
+
+\begin{lemma}\label{treelemma}
+For each~$I$ there exist~$E,\lambda$ satisfying~\eqref{Frostman} and
+\begin{equation}\label{balance}
+ \sigma\big(B(t,r)\cap I\big)\asymp \theta_I r
+       \qquad(t\in E,\ 0<r\le l).
+\end{equation}
+All constants and~$\alpha>0$ depend only on the adjacent-interval comparison constant.
+\end{lemma}
+
+\begin{proof}
+Subdivide a closed interval~$D\subset I$ of positive length into two closed children with disjoint interiors. Choose the dividing point so that the left child~$D_0$ satisfies
+\[
+  \frac{|D_0|}{|D|}+\frac{\sigma(D_0)}{\sigma(D)}=1 .
+\]
+This choice exists and is unique by continuity and strict monotonicity. The right child~$D_1$ has the same sum. If~$a=|D_0|/|D|$, the proportions for length and mass respectively are~$(a,1-a)$ for~$D_0$ and~$(1-a,a)$ for~$D_1$. There is~$\eta\in(0,1/2)$ such that~$\eta\le a\le1-\eta$ at every step. Indeed if~$a\le1/2$, the mass proportion~$1-a$ is at most that of the left half, bounded away from one by comparison of the two halves. The right half gives the other bound.
+
+Start at~$I$ and continue recursively. On the tree write
+\[
+ S(D)=\log\frac{\sigma(D)}{\theta_I|D|},\qquad
+ b(D)=\log\frac{1-a}{a},\qquad M=\log\frac{1-\eta}{\eta}.
+\]
+Thus~$S(I)=0$, and the two increments of~$S$ at~$D$ are~$b(D)$ and~$-b(D)$ with~$|b(D)|\le M$. Keep only paths along which~$|S|<H$, for a fixed sufficiently large~$H$. To bound the number and distribution of the surviving paths, set
+\[
+ \varphi(s)=
+ \begin{cases}
+  \cos(\pi s/(2H))&(|s|<H),\\
+  0&(|s|\ge H).
+ \end{cases}
+\]
+Choose~$H>2M$ and put~$\kappa=\cos(\pi M/(2H))>1/2$. For a retained node with~$S(D)=s$,
+\begin{equation}\label{cos}
+ \varphi(s+b(D))+\varphi(s-b(D))\ge 2\kappa\,\varphi(s).
+\end{equation}
+Indeed continuing the cosine across the boundary only lowers the left side since~$|s\pm b(D)|<2H$. Apply the cosine addition formula to the continued function. In particular at least one child is retained.
+
+Give the root mass one in a probability distribution on infinite paths. From a retained node distribute its mass to the children in proportion to~$\varphi(S(D_i))$. The probabilities of cylinders, meaning paths through a specified node, are consistent and define a probability on infinite binary sequences. Iterating~\eqref{cos}, the cylinder of a node~$D$ at depth~$k$ has mass at most
+\begin{equation}\label{cyl}
+ (2\kappa)^{-k}\varphi(S(D))\le(2\kappa)^{-k}.
+\end{equation}
+Every surviving path defines a unique point, because the lengths decrease by a factor at most~$1-\eta$. Let~$E$ be the set of such points and let~$\lambda$ be the image of the path probability. The set of surviving sequences is closed since exclusion happens after a finite prefix. The map to the point is continuous, so~$E$ is compact.
+
+For clarity one can use the following exponent in~\eqref{Frostman}:
+\begin{equation}\label{alpha}
+ \alpha=\frac{\log(2\kappa)}{-\tfrac12\log(\eta(1-\eta))}>0 .
+\end{equation}
+At each division the product of length and mass is multiplied by~$a(1-a)\ge\eta(1-\eta)$ for either child. Hence on a retained cylinder
+\[
+ (|D|/l)^2 e^{S(D)}
+     =\frac{|D|\sigma(D)}{l m_I}\ge(\eta(1-\eta))^k .
+\]
+By~\eqref{cyl} the path mass of this cylinder is at most~$e^{\alpha H/2}(|D|/l)^\alpha$. For an interval~$J$ of length~$0<r<l$, stop each path at its first interval of length at most~$r$. All these intervals have lengths between~$\eta r$ and~$r$, and distinct stopped intervals have disjoint interiors. At most~$2+2/\eta$ of them meet~$J$, since those contained in~$J$ have total length at most~$r$ and the others meet a boundary point. This proves~\eqref{Frostman}, including singleton intervals by taking a limit.
+
+Fix~$t\in E$ and a path to it. Its stopped interval~$D$ at size~$r$ lies in~$B(t,r)\cap I$, has length at least~$\eta r$, and has mass between~$e^{-H}\theta_I |D|$ and~$e^H\theta_I |D|$. The mass of~$B(t,r)\cap I$ is at most a constant times~$\sigma(D)$ by adjacent comparability. One may subdivide the larger interval into a bounded number of equal pieces with at least one inside~$D$. This proves~\eqref{balance} also at~$r=l$ by taking~$D=I$.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{dense}]
+For~$t\in E$ and~$0<r\le l/100$ we have~$\sigma(B(t,r))\asymp\theta_I r$ by~\eqref{balance} and comparison with the portion in~$I$. Consequently
+\[
+  d_t(r)\asymp\theta_I r^2
+       \qquad(t\in E,\ 0<r\le l/100).
+\]
+For~$n\ge N_I$ we can use this estimate at~$r=w$ by Lemma~\ref{windows}. Substitution in~\eqref{scale} gives~$Q^3\asymp n/\theta_I$. Apply~\eqref{sd} and~\eqref{tail}.
+
+For~$s,t\in E$, $s<t$, take~$r=t-s$. The interval~$[s,t]$ lies in~$B(s,r)\cap I$ and has at least half its length. Its mass is therefore comparable to the mass of this latter interval. Use~\eqref{balance} to obtain~\eqref{bi}. For every countable cover of~$E$ by intervals~$J_i$, we have~$1\le C l^{-\alpha}\sum_i|J_i|^\alpha$ by~\eqref{Frostman}. Thus~$\Hd E\ge\alpha$ and the same follows for~$p(E)$ by~\eqref{bi}.
+\end{proof}
+
+\section{Integration and exceptional sets}
+
+\begin{proof}[Proof of Theorem~\ref{cubic}]
+Fix~$n\ge N_I$ and put~$w_t=w(n,t)$. We work first with~$Q_t=R(n,t)$. For~$D=B(t,w_t)$, $t\in I$, Lemma~\ref{windows} and~\eqref{param} give
+\begin{equation}\label{localav}
+ \int_{D\cap I} \frac{Q_s^3}{n}\diff\sigma(s)\asymp w_t,\qquad
+ \int_{D\cap I}\frac n{Q_s^3}\diff s\asymp\sigma(D).
+\end{equation}
+Indeed~$D\cap I$ has length at least~$w_t$ and mass comparable to~$\sigma(D)$. The same comparisons hold with~$5D$ in the domains of integration.
+
+Use a disjoint subfamily~$D_j$ of these intervals whose fivefold dilations cover~$I$, by the elementary interval covering lemma. The sum of their radii is comparable to~$l$, and~$\sum_j\sigma(D_j)\asymp m_I$, by the covering and adjacent comparability. Summing~\eqref{localav} on the disjoint intervals gives the lower bounds, while summing on the dilations gives the upper bounds. This proves~\eqref{upperavg}--\eqref{loweravg} by~\eqref{sd}. Also
+\[
+ S_n(t)^3\le \E|T_{n,t}-ng(t)|^3\le C Q_t^3
+\]
+by monotonicity of moment norms and~\eqref{tail}.
+
+For~\eqref{weak1}, for each~$t$ in the set on the left choose any witnessing~$n$. By~\eqref{sd} and~\eqref{param}, for~$D=B(t,w(n,t))$,
+\[
+ \sigma(D)\le C\theta_I L^{-3}|D|.
+\]
+Select disjoint~$D_j$ whose fivefold dilations cover the set. Since~$\sum_j|D_j|\le C l$, summing the bounds for~$\sigma(5D_j)$ proves~\eqref{weak1}. For~\eqref{weak2}, use instead
+\[
+ |D|\le C \theta_I^{-1} L^{-3}\sigma(D)
+\]
+and the fact that the disjoint intervals have total mass at most~$C m_I$. This proves both simultaneous estimates.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{exception}]
+For the first bound, fix~$a'\in(1/3,a)$. At every~$t$ with~$\chi^+(t)\ge a$, arbitrarily large integers~$n$ satisfy~$Q\ge n^{a'}$, by~\eqref{sd}. With~$w=Q^2/n$, we have
+\[
+ w\ge Q^{-(1-2a')/a'},\qquad
+ \sigma(B(t,w))\le C w^{a'/(1-2a')}.
+\]
+Cover the set of slopes using these intervals with radii less than an arbitrary~$\delta>0$. Take a disjoint subfamily~$D_j$ whose fivefold dilations still cover the set. The intervals~$p(5D_j)$ cover its image and their lengths are at most~$C|D_j|^{a'/(1-2a')}$ by adjacent comparability, for sufficiently small~$\delta$. Raising these lengths to~$(1-2a')/a'$ and summing gives a bounded total, since~$\sum_j |D_j|\le C$. Now send~$\delta$ to zero and~$a'$ up to~$a$.
+
+For the other bound take~$b'\in(b,1/3)$. Along some sequence for each indicated slope~$Q\le n^{b'}$. Hence~$w\le Q^{-(1-2b')/b'}$ and~$\sigma(B(t,w))\ge c_1 w^{b'/(1-2b')}$. Select intervals as before. Then
+\[
+ \sum_j|5D_j|^{b'/(1-2b')}
+       \le C\sum_j\sigma(D_j)\le C\,\sigma([-3/2,3/2]).
+\]
+Sending~$\delta$ to zero and~$b'$ down to~$b$ gives~\eqref{dimlower}.
+\end{proof}
+
+
+\section{What the directional estimates leave open}\label{end}
+
+There is an exact deterministic description at points where the slope or its inverse has a derivative. Write~$t(p)$ for the inverse of~$p(t)$. At a point where~$p'(t)$ exists and is finite,
+\[
+ \lim_{n\to\infty}\frac{R(n,t)^3}n=\frac2{p'(t)}
+\]
+with value~$+\infty$ when the derivative is zero. Indeed~$R^3/n=w^2/d_t(w)$ and~$d_t(w)=p'(t)w^2/2+o(w^2)$. At a point where the inverse derivative~$t'(p)$ exists and is finite the same limit at~$t=t(p)$ is~$2t'(p)$. For positive derivative this follows by inversion. If~$t'(p)=0$ then~$|p(t+u)-p(t)|/|u|\to\infty$ as~$u\to0$, giving~$d_t(w)/w^2\to\infty$ by integration. Each statement holds almost everywhere in its own coordinate by differentiation of monotone functions.
+
+\subsection{A deterministic example}
+
+The following example illustrates why the two almost-everywhere statements alone cannot yield exact scaling at almost every angle. It concerns a deterministic norm. We make no claim that the norm occurs as the time constant of an edge law.
+
+On~$[0,1]$ put a probability measure~$\sigma_0$ on ternary expansions with independent digits~$0,1,2$ having respective probabilities~$1/4,1/2,1/4$. Let
+\[
+  p_0(t)=\sigma_0([0,t]),\qquad
+  g_0(t)=\tfrac32+\int_0^t p_0(s)\diff s .
+\]
+Then~$p_0$ is continuous and strictly increasing. At every depth the masses of adjacent ternary intervals have ratio between~$1/2$ and~$2$, since carries exchange a string of twos with a string of zeros of the same weight. Thus arbitrary adjacent intervals of equal length have comparable masses, by choosing a ternary mesh between one ninth and one third of that length. The largest mass at depth~$k$ is~$2^{-k}$, giving H\"older continuity of exponent~$\log2/\log3>1/2$ for~$p_0$.
+
+By symmetry~$g_0(1)=2$, while~$p_0(0)=0$ and~$p_0(1)=1$. Set
+\[
+ \mu_0(x,y)=A\,g_0(B/A),\qquad A=\max(|x|,|y|),\quad B=\min(|x|,|y|)
+\]
+off the origin, and set~$\mu_0(0,0)=0$. This gives a norm with strictly convex unit ball and a continuously differentiable restriction to the circle. In each sector the expression is convex by the perspective formula for convex functions. The gradients match across the axes and diagonals by the three endpoint identities. Thus restrictions to lines missing the origin are convex, and strictly so by strict convexity of~$g_0$ inside each sector. On lines through zero convexity follows by symmetry and homogeneity. The derivative on the circle has the same H\"older exponent by the smooth changes of coordinates within the eight sectors and matching across their boundaries.
+
+For~$0<t<1$ consider the solution~$R_0(n,t)$ to~\eqref{scale} for this norm. If~$R_0(n,t)\asymp n^{1/3}$ for all sufficiently large~$n$ with constants allowed to depend on~$t$, the associated radii~$w_n$ are comparable to~$n^{-1/3}$. By~\eqref{param}, $\sigma_0(B(t,w_n))\asymp w_n$ at those radii. By taking~$n$ of order~$r^{-3}$ and comparing fixed dilations we obtain~$\sigma_0(B(t,r))\asymp r$ at all small radii. In particular the ternary interval of depth~$k$ containing~$t$ has mass comparable to~$3^{-k}$. Excluding the countable set of ternary endpoints, let~$j_k$ be the number of digits equal to one among the first~$k$ digits of~$t$. This mass is~$4^{-k}2^{j_k}$, so necessarily
+\[
+ j_k/k\longrightarrow z_*=\log(4/3)/\log2 .
+\]
+This differs from both~$1/3$ and~$1/2$, the typical frequencies for length and~$\sigma_0$, respectively. In fact the set of slopes with this limit has Hausdorff dimension strictly below one. For~$\delta>0$ small, the number of words at depth~$k$ with~$|j_k/k-z_*|<\delta$ is at most~$3^k e^{-c_\delta k}$ for all large~$k$, by the elementary exponential bound for the binomial distribution with parameter~$1/3$. Covering by those ternary intervals at arbitrarily large depths gives the assertion.
+
+Thus even strict convexity, a H\"older exponent above~$1/2$ for the derivative, and adjacent mass comparability leave room for an exceptional set of full length in the deterministic scale problem. A proof for every lattice direction will have to use further information on the time constant.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AB} S.~Armstrong and A.~Bou-Rabee, \emph{Curvature and variance in lattice first-passage percolation}, \href{https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/CurvatureVariance.pdf}{version at \texttt{95ee324}}.
+\bibitem{ABG} S.~Armstrong and A.~Bou-Rabee, \emph{Geodesics and the limit shape in planar first-passage percolation}, \href{https://github.com/nitromannitol/FPP-Geodesics/blob/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.pdf}{version at \texttt{9e730be}}.
+\bibitem{int} \emph{The fluctuation scale from a single second difference in planar first-passage percolation}, companion research draft.
+\bibitem{reg} \emph{Curvature and conditional crossings in planar first-passage percolation}, companion research draft.
+\bibitem{use} \emph{Shape regularity for useful laws in planar first-passage percolation}, companion research draft.
+\end{thebibliography}
+\end{document}
