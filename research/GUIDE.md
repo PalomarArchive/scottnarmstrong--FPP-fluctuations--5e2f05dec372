@@ -59,3 +59,7 @@ Other files concern Poisson point models and a directed Gaussian action. Their a
 ## Changing the gap
 
 [Response v1](archive/20261213T055914Z/response.tex) introduces condition (R) on the expected minimum over two groups of starts with arbitrary initial costs. Proposition 2.1 gives a sum over layers with an explicit terminal error. Assuming (R), Proposition 4.2 replaces individual gaps by independent Gaussian increments. This suffices for the variational formula of Profiles and leads to $C^{2,\gamma}$ shape regularity with positive curvature and two-sided $n^{1/3}$ bounds. Theorem A is conditional. This draft leaves (R) open.
+
+## Counting possible approaches
+
+[Portal v1](archive/20261213T062625Z/portal.tex) proposes a comparison at a fixed scale in a layered strip. Theorem A bounds moments of the number of boxes with the approach conditions **and** a local test $G_z$. The test has high probability for a given box in the product law. Its inclusion matters when considering many locations. The proof constructs a cheap segment that forces every competing pair to have a shared edge. It allows arbitrary separate prices at the two ends. Section 6 explains how to use the second moment for tests across nested scales.

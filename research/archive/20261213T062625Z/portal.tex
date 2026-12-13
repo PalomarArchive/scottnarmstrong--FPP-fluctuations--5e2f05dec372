@@ -1,0 +1,325 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false,colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Counting approaches of two paths}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Counting approaches of two paths}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+
+
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Qz}{\mathcal Q_z}
+\newcommand{\hatP}{\widehat P}
+\newcommand{\eps}{\varepsilon}
+\title{Counting approaches of two paths\\in planar first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent Two nearly optimal paths can approach each other while still having disjoint initial pieces. We count the possible locations of such an approach at a given scale in a layered strip. We require local bounds at the location and a further test of the weights there. This test has arbitrarily high probability in the product law. With the test we obtain bounds on every fixed moment of the count, uniform even conditionally on the weights away from the test boxes. The main construction lowers the weights in a small set so that every pair of nearly optimal paths must use a common edge there. The proof uses the estimates proposed in the preceding drafts. It does not use a quadratic curvature bound.
+
+\section{Setting and result}\label{intro}
+
+On the unoriented edges of the square lattice take independent nonnegative weights of common law~$\nu$ with~$\tau_*=\inf\operatorname{supp}\nu$. Assume
+\begin{equation}\label{U}\tag{U}
+ \E e^{b\tau_e}<\infty\ \text{for some }b>0,\qquad
+ \begin{cases}
+  \nu(\{0\})<p_c &\text{if }\tau_*=0,\\
+  \nu(\{\tau_*\})<\vec p_c &\text{if }\tau_*>0 .
+ \end{cases}
+\end{equation}
+The thresholds are for ordinary and oriented bond percolation. Write~$\mu$ for the time constant, set~$g(t)=\mu(1,t)$, fix~$|t|\le1$, and put
+\[
+ P(v)=v_2-tv_1,\qquad \ell(v)=g(t)v_1+g'(t)P(v).
+\]
+For a walk from~$x$ to~$y$ use the reduced cost
+\[
+ A(\pi)=\sum_{e\in\pi}\tau_e-\ell(y-x)
+\]
+with multiplicities in the sum. The estimates use the scales
+\begin{equation}\label{scales}
+ d_t(u)=\tfrac12(g(t+u)+g(t-u))-g(t),\qquad
+ s d_t(Q_s^2/s)=Q_s>0,\qquad W_s=Q_s^2 .
+\end{equation}
+We use the strict convexity and differentiability result of~\cite{use}. Constants here are uniform in the indicated slopes.
+
+\paragraph{Layers.}
+Time is the first coordinate. Divide a vertical strip of length~$N$ into layers of integer length~$L$ dividing~$N$, omitting the vertical edges on each of their faces. Walks cross the layers in order with arbitrary motion inside each one. More precisely, use separate copies of the layers, and a directed transition of cost zero from each exit site to the identical entrance site of the next layer. All ordinary edges can be traversed in either direction. A walk can visit a face in its own layer more than once. We count common edges only among ordinary edges. Subwalks can begin and end at arbitrary sites in the appropriate layer copies. The reduced cost uses the physical displacement. All transitions have zero displacement.
+
+Consider two problems~$J=1,2$ across the full strip, with values
+\begin{equation}\label{cost}
+ U_J=\inf_{\pi:a\to b}\{f_J(a)+A(\pi)+g_J(b)\},
+\end{equation}
+where~$a,b$ lie on the two outside faces. The initial and terminal functions~$f_J,g_J$ can be arbitrary real or~$+\infty$ prices. They are charged separately. We require the infima to be finite almost surely. We call a walk for problem~$J$ within~$v$ of its infimum a walk of slack~$v$. Cutting a walk at a layer boundary means cutting at its directed transition there. The two copies of a site at the cut have the same location and their connecting transition costs zero.
+
+\paragraph{Potential locations.}
+Take an integer~$r$ divisible by~$L$, with~$r$ sufficiently large and
+\begin{equation}\label{lengths}
+ r^{9/10}\le L\le r/C_* .
+\end{equation}
+The constant~$C_*$ can be taken sufficiently large depending on the fixed parameters of the result. Take a finite family~$\mathcal Z$ of lattice points~$z=(u,y)$ on joining columns, at least~$20r$ in time from either end. Require at most~$D_0$ points in any rectangle of lengths~$r,W_r$ in coordinates~$(v_1,P(v))$. Put
+\[
+ \Qz=\{v: u\le v_1\le u+r,\ |P(v-z)|\le 4W_r\},
+\]
+using just the layers in this time range. Boxes refer to the ordinary edges with both endpoints in the box. We can fix all weights outside the union of the boxes arbitrarily, and use any prices fixed given these outside data. All probability statements of Theorem~\ref{mom} are for independent weights of law~$\nu$ on the union of the boxes, with the other data fixed. The infima in~\eqref{cost} are assumed finite under this law.
+
+\paragraph{Approaches with local bounds.}
+Fix~$C_0\ge10$. Let~$E_z(C_0)$ require two walks, one for each problem, with all the following properties.
+\begin{enumerate}
+\item They have slack~$C_0 Q_r$. Their initial parts up to the cut at~$u-4r$ have no common ordinary edge.
+\item In the layers of the time interval~$[u-20r,u+20r]$ both walks lie in~$|P(v-z)|\le C_0 W_r$.
+\item On either walk write~$a_J,b_J$ for its sites at the cuts~$u-2r,u+2r$. The part between them has reduced cost at least~$-C_0 Q_r$. There are walks from~$a_J$ to every site~$v$ of~$\Qz$ and from~$v$ to~$b_J$, each of reduced cost at most~$C_0 Q_r$ and staying in~$|P(\cdot-z)|\le C_0 W_r$. The sites in the box include the layer copies used in its definition.
+\end{enumerate}
+
+\begin{thm}\label{mom}
+Assume~\eqref{U}. Given an integer~$j\ge1$ and~$\eps>0$, there are events~$G_z$, each using only the weights of~$\Qz$, such that
+\begin{equation}\label{moments}
+ \PP(G_z)\ge 1-\eps,\qquad
+ \E\left(\sum_{z\in\mathcal Z}\one_{E_z(C_0)\cap G_z}\right)^j\le C .
+\end{equation}
+The events can be chosen independently of the prices, the other boxes and the weights outside them. The bound, the length thresholds and~$C_*$ may depend on~$C_0,\nu,D_0,j,\eps$.
+\end{thm}
+
+In particular the bound is independent of the number of layers in the whole problem. We keep the test~$G_z$ in the statement. A union bound over the exceptional probabilities of these tests need not be useful. We give an application based on conditional expectation in Section~\ref{apply}.
+
+\paragraph{Idea of the proof.}
+A short part of~$\Qz$ can occasionally offer a saving much larger than~$Q_r$. At a suitable threshold the probability of two disjoint savings close to this threshold is very small compared with the probability of one. A monotone conditional change of weights can then make such a saving available. We arrange that it is required by every nearly optimal path, yet the two old initial pieces ending at~$u-4r$ can still be used. This distinguishes~$z$ among all locations, up to bounded multiplicity. For higher moments it matters that the witnesses at other boxes are preserved with a larger tolerance.
+
+
+\section{Savings in a short strip}\label{short}
+
+We use the following inputs. The estimates from~\cite{int,reg} give some~$\eta>0$ with
+\begin{equation}\label{rat}
+ c_1 s^{1/4}\le Q_s,\qquad
+ c_1(s/l)^{1/10}\le Q_s/Q_l\le
+ \min\big(\sqrt{s/l},C(s/l)^{(1-\eta)/2}\big)
+ \qquad(1\le l\le s).
+\end{equation}
+For an ordinary strip of length~$l$, with only the exterior face edges omitted, from a given initial site to the site nearest the central displacement~$(l,tl)$ the probability of reduced cost at most~$-c_2 Q_l$ is at least~$c_2>0$ for large~$l$. Rounding can be changed by one unit. This is~\cite[Theorem~A]{int} with the free-to-strip estimate of~\cite[Section~2]{prof} and the bounded displacement comparison there. We first record the version with layers.
+
+\begin{lemma}\label{trial}
+Let~$l$ be a multiple of~$L$ with~$l^{9/10}\le L\le l$. For large~$l$, between sites on the faces within one vertical unit of a line of slope~$t$, the probability of a layered crossing of reduced cost at most~$-c_3 Q_l$ staying within~$C W_l$ of that line vertically is at least~$c_3>0$.
+\end{lemma}
+
+\begin{proof}
+A bounded change of the final rounded height in the free plane has bounded cost in probability. We may thus start with a free path of reduced cost at most~$-2c_3 Q_l$ with probability at least~$3c_3$ for small fixed~$c_3$. The ordinary estimates of~\cite[Section~2]{prof} give a length bound~$C l$ for a simple minimizer and free distances at least the norm minus~$C l^{3/4}$ for every pair in the resulting ball, outside a probability tending to zero. Cut at first hits of the successive faces, using the true endpoint for the last cut. Every piece has reduced norm at most~$C' l^{3/4}=o(L)$, by the lower bounds for the piece and both complementary parts. All piece slopes are then bounded by two by the strict gap from support away from slope~$t$. For each piece we can use the minimum in its own layer. By the simultaneous free-to-strip comparison on the polynomially many pairs, the sum increases by at most
+\[
+ C(l/L)L^{1/64}=o(Q_l)
+\]
+except on an event of probability tending to zero. All bounds are uniform on the slope chart. By~\cite[Lemma~2.1]{ties} any resulting path at this cost with the indicated endpoints stays in the required region, outside probability smaller than~$c_3$ on taking~$C$ large. This last assertion also follows directly by splitting at a distant visit and applying the cell lower bounds of that lemma to the two parts.
+\end{proof}
+
+We will need exponentially small exceptions in a repetition count~$k$. A path in the next lemma is an ordinary lattice walk in any orientation. We measure its transverse span by the range of~$P$ on its vertices.
+
+\begin{lemma}\label{amp}
+There are~$c_4,C>0$ such that for integers~$k\ge1$ and sufficiently large~$s$, for any fixed region in~$(v_1,P(v))$ of side lengths~$ks,D k W_s$ with~$D\ge1$, the following holds for~$v\ge1$. Outside probability~$C(1+D)k^2 e^{-c_4 v k}$ every walk~$\pi$ in the region satisfies
+\begin{equation}\label{ampest}
+ A(\pi)\ge -C v k Q_s,\qquad
+ A(\pi)\ge c_4\,\frac{\operatorname{span}_P(\pi)}{Q_s}-C v k Q_s .
+\end{equation}
+The bound also holds with the span replaced by the absolute transverse displacement for all walks.
+\end{lemma}
+
+\begin{proof}
+We detail the argument for simple paths and the resulting extension below. Use time, transverse and cost units~$s,W_s,Q_s$. Fix a sufficiently large constant~$D_1$ and put~$a=D_1^{4/5}$. Start at the initial vertex and cut successively when the time displacement in absolute value reaches~$1$, the transverse displacement reaches or exceeds~$D_1$ in absolute value, the reduced cost since the previous cut reaches or goes below~$-a$, or the path ends. Every piece has reduced cost at least~$-2a$ in our units by nonnegativity and the bounded linear form on a single edge.
+
+A piece is bad if its reduced cost is at most~$-a$, or if it exits transversely or at time~$-1$ with reduced cost below~$10a$. From a given small cell there is probability at most~$C e^{-c D_1^{c'}}$ of a bad piece, using the decreasing upper-cost events in~\cite[Lemma~3.2 and the proof of Proposition~3.1]{reg}. In applying this bound use only the endpoint restrictions and the upper cost threshold for the corresponding alternative. These events admit the individual pieces as disjoint witnesses. Suppose there are~$j$ pieces, $b$ bad ones and~$g$ good transverse or backward exits. All remaining pieces except possibly the last advance by one unit of time. Then
+\[
+ j\le k+2g+2b+1,\qquad
+ A(\pi)/Q_s\ge 10ag-2a(j-g),\qquad
+ \operatorname{span}_P(\pi)\le j(D_1+1)W_s .
+\]
+If~$b\le(j+v k)/100$, the cost bound is at least~$c a j-C a v k$. Otherwise use the disjoint occurrence inequality~\cite{BK,cor}. There are~$C(1+D) k^2$ choices for the first cell, and at most~$C D_1$ choices per subsequent cell. Summing over bad indices and over~$j\ge1$ gives an exceptional probability at most
+\[
+ C(1+D)k^2\sum_{j\ge1}
+       (C D_1)^j\big(C e^{-c D_1^{c'}}\big)^{(j+v k)/100}
+ \le C'(1+D)k^2 e^{-c_4 v k}
+\]
+by fixing~$D_1$ large, then taking~$s$ large. This proves~\eqref{ampest} for simple paths. Erasure of loops gives the estimates using displacement for walks. Splitting a walk at two visits attaining the extremes of~$P$ in path order and using these estimates on the three pieces gives the span estimate as well, increasing~$C$. All the tests are for unrestricted paths in the plane, so the conclusions apply also to the projected layered walks.
+\end{proof}
+
+We use the disjoint occurrence inequality only for decreasing events in finite edge sets, with witnesses restricted to specified sets of path edges. As in~\cite[Section~2]{cor}, independent bits representing quantiles of the weights suffice. One may first approximate from below by finite dyadic quantiles and use non-strict upper cost thresholds, taking limits on finite families of simple paths. A strict upper bound is an increasing union of non-strict bounds.
+
+
+\section{A local change of weights}\label{local}
+
+Here we use~$Q=Q_r$, $W=W_r$. A legal segment in a band of whole layers is any walk between any two layer sites of the band, staying in the band and using the directed transitions in their required order. The segment may lie within one layer. Write its saving as~$-A(\pi)$.
+
+\begin{lemma}\label{make}
+For every~$M_0\ge1$ and~$\xi>0$, there are constants~$H_{\max}$ and~$C_*$ and the following construction at any~$z=(u,y)$ as above. For sufficiently large~$r$ satisfying~\eqref{lengths}, use a band of whole layers of time length at most~$r/2$ starting at~$u$. In it define
+\[
+ P_0=\{|P(v-z)|\le W\},\qquad P_1=\{|P(v-z)|\le 3W\}.
+\]
+There is a random change using only weights in~$P_0$ and extra randomness, decreasing weights weakly. Its output law from the product measure has density bounded by a constant relative to that measure, uniformly in the parameters~$r,L,t,z$. For input weights in a set~$G_z^*$ of probability at least~$1-\xi$, tested in~$P_1$, with conditional probability at least~$1/2$ the following properties hold in the new field for a deterministic~$h$ with~$2 M_0 Q\le h\le H_{\max} Q$.
+\begin{enumerate}
+\item Some legal segment in~$P_0$ has saving at least~$h$. Every segment in~$P_1$ has saving at most~$H_{\max} Q$.
+\item No two edge-disjoint legal segments staying in~$P_1$ have savings at least~$h-M_0 Q$ each.
+\item Any segment staying in~$P_1$ between~$P_0$ and a site with~$|P(v-z)|\ge 3W-2$, in either order, has reduced cost at least~$4H_{\max} Q$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We give the order of the choices. Take a large constant~$B$ and another constant~$D$ to be fixed below. Use an integer~$k$ large after these constants. Take a time~$s$, a multiple of~$J L$ for a fixed integer~$J$ specified shortly, satisfying
+\begin{equation}\label{pick}
+ D k W_s\le W\le 2D k W_s .
+\end{equation}
+This is possible with~$ks\le r/2$. In fact take the largest multiple for the first inequality. The scale bound~\eqref{rat} gives~$s\le r/(D k)$. By its lower ratio, a sufficiently small fixed multiple of~$r$ would satisfy the first inequality, so~$s$ can be taken much larger than~$J L$ upon taking~$C_*$ large. The ratio upper bound~$W_{s+JL}/W_s\le1+JL/s$ gives the other inequality in~\eqref{pick}. Our band has length~$ks$. In particular
+\begin{equation}\label{gain}
+ \sqrt{k/(2D)}\le k Q_s/Q\le\sqrt{k/D}.
+\end{equation}
+
+Write~$F(a)$ for the probability of a legal segment in~$P_0$ of saving at least~$a k Q_s$. For~$B\le a\le 2B$,
+\begin{equation}\label{F}
+ e^{-C_B k}\le F(a)\le e^{-c_5 k}
+\end{equation}
+when~$B$ is a sufficiently large absolute constant for the law, $D$ is fixed, $k$ is sufficiently large depending also on~$D$, and finally~$C_*,r$ are large. Indeed Lemma~\ref{amp} with~$v=1$ gives the upper bound. For the lower bound concatenate~$kJ$ trials of length~$s/J$ from Lemma~\ref{trial}, along the line through~$z$ with slope~$t$ and with the same rounding at adjacent endpoints. The total saving on success is at least~$c_3 k J Q_{s/J}\ge c_3 k\sqrt J\, Q_s$. Take~$J$ large enough depending on~$B$. By~\eqref{pick} the successful trials fit in~$P_0$ for large~$k$. They are independent on disjoint bands. This proves~\eqref{F}, with~$C_B$ independent of~$D$.
+
+Choose~$v_0$ in Lemma~\ref{amp} large enough that on the band~$P_1$, outside a probability at most~$e^{-3 C_B k}$,
+\begin{equation}\label{outside}
+ A(\pi)\ge -B_1 k Q_s
+\end{equation}
+for every legal segment, with~$B_1\ge 2B$ fixed depending only on the law and~$B$. Increase~$C_B$ first if necessary. We can choose~$D$ sufficiently large after~$B_1$ that on the same event every legal segment with span at least~$W/2$ has reduced cost at least~$8B_1 k Q_s$. This follows from the second bound of~\eqref{ampest} and~\eqref{pick}. The volume factor~$O(D k^2)$ in the exceptional probability is absorbed by taking~$k$ sufficiently large. It follows that
+\begin{equation}\label{wider}
+ \PP(\text{a segment in }P_1\text{ has saving at least }a k Q_s)
+        \le C F(a)+e^{-3 C_B k}\qquad (B\le a\le 2B).
+\end{equation}
+For a segment of span less than~$W/2$, its transverse range is contained in one of a bounded list of integer vertical translates of the range for~$P_0$, by spacing the centers by~$\lfloor W/2\rfloor$. Use translation invariance.
+
+There are~$\gamma>0$ depending only on~$B,C_B,c_5$ and some~$a\in[B+\gamma,2B]$ such that
+\begin{equation}\label{choose}
+ F(a-\gamma)^2\le e^{-c_5 k/2} F(a).
+\end{equation}
+In fact subdivide~$[B,2B]$ into sufficiently many equal intervals of length~$\gamma$. Some increase of~$-\log F$ between consecutive endpoints is at most~$c_5 k/2$ by~\eqref{F}. Take the right endpoint for~$a$ and use~$-\log F(a-\gamma)\ge c_5 k$.
+
+Set~$h=a k Q_s$ and~$H_{\max}=B_1\sqrt{k/D}$. Take~$k$ sufficiently large that~$\gamma k Q_s\ge M_0 Q$ and~$h\ge2 M_0 Q$. Condition on the event in~$P_0$ in the definition of~$F(a)$. The probability, under this conditioning, of any failure in~\eqref{outside} or its span conclusion is at most~$e^{-2 C_B k}$. The span conclusion implies item~3 since~$8B_1 k Q_s\ge 4H_{\max}Q$ by~\eqref{gain}. By disjoint occurrence,~\eqref{wider} and~\eqref{choose}, the conditional probability of two segments as in item~2 is at most
+\[
+ \frac{(C F(a-\gamma)+e^{-3 C_B k})^2}{F(a)}\le C'e^{-c_6 k}.
+\]
+The cost events are decreasing. Even if the segments have repeated vertices, one can erase loops for these upper-cost tests. Layer transitions use no random variables. Thus the local failure probability under conditioning is smaller than~$\xi/2$ for the final choice of~$k$.
+
+To realize the conditioning, expose the coordinates of~$P_0$ in a fixed order. At each step the conditional law of the next weight, given success and the earlier generated weights, is stochastically no larger than~$\nu$ since the likelihood of success is nonincreasing in this weight. Use the same uniform quantile as for the original weight. At atoms one recovers a uniform variable by an independent uniform choice within the quantile interval of the original weight. This gives a monotone change with the stated output law, leaving all other weights unchanged. Its density is bounded by~$1/F(a)\le e^{C_B k}$. Test the old weights of~$P_1$ for conditional success probability at least~$1/2$ under this procedure. The average failure bound gives~$\PP(G_z^*)\ge1-\xi$. This is an input test, so it remains valid on any further restriction of the old field to configurations that pass it.
+\end{proof}
+
+\section{Effect on the two problems}\label{effect}
+
+Fix a tolerance~$C_0$ in the definition of~$E_z$. Apply Lemma~\ref{make} with~$M_0=100 C_0$. Use a prime for the new environment. Define~$F_z(C_0)$ to mean that both of the following hold in a given environment.
+\begin{enumerate}
+\item There are two walks of slack~$8 C_0 Q$, one for each problem, edge-disjoint up to the cut at~$u-4r$. They satisfy the location bound of item~2 of~$E_z(C_0)$.
+\item Every pair of walks of slack~$8 C_0 Q$, one for each problem, has a common ordinary edge in~$\Qz$.
+\end{enumerate}
+In any configuration,
+\begin{equation}\label{mult}
+ \sum_{z\in\mathcal Z}\one_{F_z(C_0)}\le C(C_0,D_0).
+\end{equation}
+Indeed, if the event holds at two points with times~$u\le u'$, then~$u'-u\le5r$. Otherwise the disjoint pair for the later point would have to meet in the earlier box before the cut where disjointness is required. The pair for the earlier point must use an edge of the later box within its location bound. Thus the transverse coordinates of the points differ by at most~$(C_0+4)W$. Use the packing assumption.
+
+\begin{lemma}\label{effectlem}
+If~$E_z(C_0)$ holds before the change and items~1--3 of Lemma~\ref{make} hold after it, then~$F_z(C_0)$ holds after it and
+\begin{equation}\label{drop}
+ 0\le U_J-U'_J\le (H_{\max}+4C_0) Q\qquad (J=1,2).
+\end{equation}
+Moreover every old event~$E_w(C_0)$ implies the new event~$E_w(C'_0)$, where~$C'_0=H_{\max}+10 C_0$.
+\end{lemma}
+
+\begin{proof}
+Put~$B_0=C_0 Q$. For each of the two old witnesses let~$l_J$ be its initial cost through~$a_J$ including its initial price, and~$r_J$ its final cost from~$b_J$ including its terminal price. By the lower bound on the intervening cost,
+\begin{equation}\label{outsidecost}
+ l_J+r_J\le U_J+2 B_0.
+\end{equation}
+For an old prefix ending at any~$v$ of~$\Qz$, its cost including the initial price is bounded below by~$U_J-r_J-B_0$, by continuing from~$v$ to~$b_J$ along the given connection. Similarly any old suffix starting at any~$w$ of the box has cost including the terminal price at least~$U_J-l_J-B_0$. Adding gives a lower bound of~$U_J-4 B_0$ for the sum of any such prefix and suffix. This is where the separate prices are used. Also, every old legal segment between any two sites of~$\Qz$, even if it leaves the box, has reduced cost at least~$-4B_0$. In fact it can be used between the two connections from and to the witnesses, and we apply~\eqref{outsidecost}.
+
+Let~$H$ be the greatest saving after the change among legal segments from~$P_0$ to~$P_0$ in~$P_1$. This maximum exists by erasing loops. We have
+\begin{equation}\label{Hbound}
+ 200 B_0\le h\le H\le H_{\max} Q .
+\end{equation}
+In fact a legal segment between sites of~$P_0$ in the band that leaves~$P_1$ has nonnegative reduced cost after the change. To see this, list in order its visits to~$P_0$. Between successive visits, mark each part that leaves~$P_1$. On a marked part the initial piece to the first side visit and the final piece from the last side visit cost at least~$4H_{\max} Q$ each by Lemma~\ref{make}. Here we take the sites just before the first exit and just after the last reentry, which have~$|P(v-z)|\ge 3W-2$. The middle piece uses no changed edge and costs at least~$-4 B_0$ by the preceding old bound. For~$j\ge1$ marked parts the remaining portion consists of at most~$j+1$ segments confined to~$P_1$, each costing at least~$-H_{\max} Q$. Together these bounds prove the assertion. This argument allows the walk to leave and return arbitrarily many times.
+
+Now a new walk through~$P_0$ has unchanged prefix to its first visit and unchanged suffix from its last. The cost between them is at least~$-H$ by the preceding argument. Walks avoiding~$P_0$ are unchanged. Conversely we may use the two original witnesses up to~$a_J$ and after~$b_J$, connecting through a segment attaining the saving~$H$. The connections cost at most~$B_0$ each by monotonicity. By~\eqref{outsidecost} this gives
+\begin{equation}\label{sandwich}
+ U_J-4 B_0-H\le U'_J\le U_J+4 B_0-H ,
+\end{equation}
+and the right bound is witnessed by walks satisfying the disjointness and location conditions in~$F_z(C_0)$. These walks have slack at most~$8 B_0$.
+
+Every new walk of slack~$8 B_0$ must visit~$P_0$ by~\eqref{Hbound}--\eqref{sandwich}. Its segment from first to last visit has saving at least~$H-16 B_0\ge h-M_0 Q$. By the excursion argument it stays inside~$P_1$. Item~2 of Lemma~\ref{make} proves the required intersection. This gives~$F_z(C_0)$ and~\eqref{drop}.
+
+For~$E_w(C_0)$ keep its original witnesses. Their slack is now at most~$(H_{\max}+5 C_0) Q$ by monotonicity and~\eqref{drop}. Each full walk's cost has dropped by at most this same amount, since its old slack was at most~$B_0$ and its new cost is bounded below by the new infimum. The cost of any part has therefore dropped by at most that amount. This gives the lower bound on the indicated part at~$w$ with~$C'_0$. The old upper connections remain available, and no location or disjointness condition has changed.
+\end{proof}
+
+
+\section{Iterating the comparison}\label{induction}
+
+\begin{proof}[Proof of Theorem~\ref{mom}]
+We induct on the moment, counting the zeroth moment as one with no test. Fix~$C_0$ and use Lemma~\ref{make} with~$M_0=100 C_0$, $\xi=\eps/2$. Apply the induction hypothesis for moment~$j-1$ with~$C'_0$ of Lemma~\ref{effectlem} and exceptional probability~$\eps/2$. Denote its tests by~$G_z^-$. Take
+\[
+ G_z=G_z^*\cap G_z^-,\qquad
+ Z=\sum_z\one_{E_z(C_0)\cap G_z},\qquad
+ Z^-=\sum_z\one_{E_z(C'_0)\cap G_z^-}.
+\]
+All thresholds can be satisfied by increasing~$C_*$ and taking~$r$ sufficiently large. The probability of~$G_z$ has the asserted lower bound.
+
+For each~$z$ use its own change. On the old event~$E_z(C_0)\cap G_z$ the conclusions of Lemma~\ref{effectlem} hold with conditional probability at least~$1/2$. On this success the new value of~$Z^-$ is at least the old~$Z$ minus a constant~$C_6$ depending only on the packing. Indeed all the tests~$G_w^-$ in boxes disjoint from~$\Qz$ are unchanged and the approach conditions are preserved with the increased tolerance. The remaining boxes are bounded in number. Consequently
+\begin{align*}
+ \E Z^j
+ &=\sum_z\E\big[\one_{E_z(C_0)\cap G_z} Z^{j-1}\big]\\
+ &\le C \sum_z \E\big[\one_{F_z(C_0)}(C_6+Z^-)^{j-1}\big]\\
+ &\le C'\E(C_6+Z^-)^{j-1}\le C'' .
+\end{align*}
+For the second line use the conditional probability of success and the bounded density of the output law for each~$z$, dropping the old event. The third line uses~\eqref{mult} and induction. In particular we need no invariance of the old test under changes in its own box. All comparisons take place inside the specified independent edge set, proving also the conditional assertion.
+\end{proof}
+
+\section{Counting nested exceptional events}\label{apply}
+
+Here is a use of the conditional second moment in which the number of smaller boxes is irrelevant. Suppose~$\mathcal H$ represents fixed exterior data as in Theorem~\ref{mom}. Let~$\mathcal H_z$ contain~$\mathcal H$ and be the information outside a specified hole containing~$\Qz$. In particular the holes can overlap. Use~$j=2$ in~\eqref{moments}. For an event~$B$ and a fixed~$\alpha>0$ put
+\[
+ D_z=\{\PP(E_z(C_0)\cap G_z\cap B\mid\mathcal H_z)\ge\alpha\}.
+\]
+Then
+\begin{equation}\label{project}
+ \sum_z\PP(D_z\mid\mathcal H)
+ \le C\alpha^{-1} \PP(B\mid\mathcal H)^{1/2}.
+\end{equation}
+Indeed, by the tower property the left side is at most~$\alpha^{-1}\E[Z\one_B\mid\mathcal H]$. Use Cauchy--Schwarz and~\eqref{moments}. One may also take~$B$ to be the sure event and use just the first moment.
+
+For clarity, let a finite tree consist of nested holes in an independent field. At any parent node~$v$ condition on the exterior~$\mathcal H_v$ of its hole. Assume that the children's test boxes at their common smaller scale lie in this hole and satisfy the hypotheses with uniform parameters. Let~$B_v$ be a single event with
+\[
+ \PP(B_v\mid\mathcal H_v)\le\delta .
+\]
+For each child use the test~$D_z$ relative to this parent with~$B=B_v$. The probability that there is a descending sequence from the root with~$m$ successive successful tests~$D_z$ is at most
+\[
+ (C\alpha^{-1}\sqrt{\delta})^m .
+\]
+In fact the test for an edge is measurable in the exterior of the child. Thus~\eqref{project} can be iterated by conditioning at the final parent and summing over choices, then repeating at its parent. There is no independence assumption on the tests for different children. The same argument applies when a prescribed list of scales skips some levels. Multiple roots can be included if the sum of the probabilities of their exterior tests is bounded, with that bound as a prefactor.
+
+To use this estimate for a geometric failure at an observed location one must justify the lower bound~$\alpha$ after refreshing a smaller hole. The test in~\eqref{project} explicitly includes this condition. The result is useful when the cost tolerance in the parent problem is large compared with the fluctuation scale of the child and the refreshed region only needs to preserve an approximate approach there.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BK} J.~van den Berg and H.~Kesten, \emph{Inequalities with applications to percolation and reliability}, J. Appl. Probab. \textbf{22} (1985), 556--569.
+\bibitem{cor} \emph{Contacts without curvature in planar lattice first-passage percolation}, companion research draft.
+\bibitem{int} \emph{The fluctuation scale from a single second difference in planar first-passage percolation}, companion research draft.
+\bibitem{reg} \emph{Curvature and conditional crossings in planar first-passage percolation}, companion research draft.
+\bibitem{use} \emph{Shape regularity for useful laws in planar first-passage percolation}, companion research draft.
+\bibitem{prof} \emph{Tilted profiles and curvature in planar first-passage percolation}, companion research draft.
+\bibitem{ties} \emph{Near ties and disjoint crossings in planar first-passage percolation}, companion research draft.
+\end{thebibliography}
+\end{document}
