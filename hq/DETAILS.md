@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 08:03 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 08:05 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@
 | L-COR-9 | Cor move, Cor oblique (the vertical-shift comparisons used by sc/pow/int) | corridors.tex 522–570 | 1,250 | COR-CHARGE (planned), COR-CHART (landed), COR-INCREMENT (planned), COR-MOVE (planned) | ⏳ in progress |
 | L-SC-2 | Lemma scalelem, Lemma swap (deterministic scale comparisons, `B`, shift `B(s,t&#x27;) ≤ C(B + √(s | scales.tex 132–176 | 1,250 | SC-SCALE (landed), SC-SWAP (landed) | 🟦 landed, audit pending |
 | L-SC-3 | records for a contradiction; symmetric transverse width | scales.tex 177–260 | 1,750 | SC-TAIL (landed), SC-WIDTH (landed) | 🟦 landed, audit pending |
-| L-SC-4 | uniform estimates on small cells; Lemma connect | scales.tex 261–303 | 1,750 | SC-PAIR (landed), SC-CONNECT (landed), SC-EXTEND (running) | ⏳ in progress |
+| L-SC-4 | uniform estimates on small cells; Lemma connect | scales.tex 261–303 | 1,750 | SC-PAIR (landed), SC-CONNECT (landed), SC-EXTEND (planned) | ⏳ in progress |
 | L-SC-5 | large values of the tail parameter (stopping construction with BK) | scales.tex 304–360 | 2,500 | SC-SUMTAIL (landed), SC-LARGE-CUT (landed), SC-LARGE-UP (running), SC-LARGE-LOW (planned), SC-LARGE (planned) | ⏳ in progress |
 | L-SC-6 | choosing the penalties; trimming excursions | scales.tex 361–425 | 1,750 | SC-PEN (running), SC-TRIM (planned) | ⏳ in progress |
 | L-SC-7 | Lemma tight (localization) | scales.tex 426–460 | 1,250 | SC-TIGHT-GLOBAL (planned), SC-TIGHT-LOC (planned), SC-TIGHT (planned), SC-LIM (landed) | ⏳ in progress |
@@ -100,7 +100,7 @@
 | L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (running), INT-MOMENTS (landed), INT-RECORD (landed) | ⏳ in progress |
 | L-INT-7 | Thm main (A), Thm regular (B), Cor power (= A-L3, A-L4a/b) | intrinsic.tex 618–640 | 1,250 | INT-MOMENTS (landed), INT-POWERSCALE (landed), INT-REGULAR (planned) | ⏳ in progress |
 | L-REG-1 | inputs; extension to ` | regularity.tex 149–174 | 1,000 | REG-INPUTS (planned) | · not started |
-| L-REG-2 | the flat minimum `X_n`: existence, `0 ≤ EX_n`, `E(X_n)_+ ≤ CQ_n` (LLN/Borel–Cantelli) | regularity.tex 176–192 | 1,250 | REG-FLAT (running), REG-FLATMEAN (planned), REG-GREEDY (planned) | ⏳ in progress |
+| L-REG-2 | the flat minimum `X_n`: existence, `0 ≤ EX_n`, `E(X_n)_+ ≤ CQ_n` (LLN/Borel–Cantelli) | regularity.tex 176–192 | 1,250 | REG-FLAT (planned), REG-FLATMEAN (planned), REG-GREEDY (planned) | · not started |
 | L-REG-3 | Lemma short; doubling of `σ = dg&#x27;`; Cor scales (exponents `p₀, P₀, β₀, β₁`) | regularity.tex 194–243 | 2,000 | REG-DOUBLE (planned), REG-POWERS (planned) | · not started |
 | L-REG-4 | Prop low (exponential lower tail across a strip), Lemma local | regularity.tex 246–318 | 3,500 | REG-CONNECTION (planned), REG-LOCAL (planned), REG-LOW (planned), REG-STOP (planned) | · not started |
 | L-REG-LT | optional: 3/2 *lower* tail wherever `d_t ≥ cu²` | regularity.tex | 200 | — | · not started |
@@ -108,7 +108,7 @@
 | L-REG-6 | the history inequality; mgf bound | regularity.tex 374–406 | 1,250 | REG-HISTORY (planned) | · not started |
 | L-REG-7 | cancellation on a geodesic; the direction fact (l.428); smallhistory | regularity.tex 409–446 | 2,500 | REG-CANCEL (planned), REG-DIRECTION (planned), REG-PATHS (landed) | ⏳ in progress |
 | L-REG-8 | Thm collision (entropy/Jensen) | regularity.tex 448–467 | 1,250 | REG-COLLISION (planned), REG-PATHS (landed) | ⏳ in progress |
-| L-REG-9 | variance test with a predictable multiplier ⇒ Thm main (= A-L1, A-L2) | regularity.tex 470–532 | 2,500 | REG-GAIN (planned), REG-PREDICTABLE (planned) | · not started |
+| L-REG-9 | variance test with a predictable multiplier ⇒ Thm main (= A-L1, A-L2) | regularity.tex 470–532 | 2,500 | REG-GAIN (planned), REG-PREDICTABLE (landed) | ⏳ in progress |
 | L-APE-2 | comparison for two families (Prop move), local directions (Lemma dirs), contacts for ordered families (modifies lat §§3–6) | aperture.tex 119–295 | 6,000 | P-MOVE (planned), P-DIRS (planned) | · not started |
 | L-APE-3 | scales for a contradiction; Lemma sizes; the symmetric width under (G) | aperture.tex 296–392 | 1,750 | P-GEOM (landed), P-RECORD (landed), P-CELLS-SIZE (landed) | 🟦 landed, audit pending |
 | L-APE-4 | cells; Lemma connect | aperture.tex 393–426 | 1,250 | P-CELLS (landed) | 🟦 landed, audit pending |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 08:04 | `46e0c260c` | REG-PREDICTABLE |
 | 2026-12-13 08:02 | `93525a425` | SC-LARGE-CUT |
 | 2026-12-13 08:02 | `a7dac6b34` | INT-COORD-b |
 | 2026-12-13 08:00 | `a8e55745d` | P-CELLS |
@@ -263,6 +264,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 08:04 | 82,616 | 566 |
+| 2026-12-13 08:04 | 82,616 | 566 |
+| 2026-12-13 08:03 | 81,546 | 558 |
 | 2026-12-13 08:02 | 81,546 | 558 |
 | 2026-12-13 08:02 | 81,546 | 558 |
 | 2026-12-13 08:02 | 81,395 | 557 |
@@ -290,6 +294,3 @@
 | 2026-12-13 07:48 | 74,050 | 512 |
 | 2026-12-13 07:48 | 73,356 | 509 |
 | 2026-12-13 07:48 | 73,605 | 510 |
-| 2026-12-13 07:48 | 73,879 | 511 |
-| 2026-12-13 07:48 | 74,050 | 512 |
-| 2026-12-13 07:48 | 72,898 | 508 |

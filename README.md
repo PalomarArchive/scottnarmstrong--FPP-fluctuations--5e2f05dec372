@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 08:03 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 08:05 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 12 of 72 nodes proved · 11 landed, audit pending · 29 in progress · 20 not started · 36,887 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 12 of 72 nodes proved · 11 landed, audit pending · 29 in progress · 20 not started · 37,957 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -70,27 +70,26 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (12)
+### Workers now (10)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| COR-FILL | Sol medium | codex-2 | 9 min |
-| COR-SAVINGS | Sol medium | codex-2 | 4 min |
-| COR-TUBE | Sol medium | codex-2 | 7 min |
-| INT-EPI | Sol medium | codex-2 | 1 min |
-| INT-LOCAL-EVENT | Sol medium | codex-2 | 1 min |
-| INT-SOFT | Sol medium | codex-2 | 0 min |
-| P-LARGE-UPPER | Sol medium | codex-2 | 3 min |
-| POW-PATCH | Sol medium | codex-2 | 28 min |
-| REG-FLAT | Sol medium | codex-2 | 20 min |
-| SC-EXTEND | Sol medium | codex-2 | 6 min |
-| SC-LARGE-UP | Sol medium | codex-2 | 5 min |
-| SC-PEN | Sol medium | codex-2 | 5 min |
+| COR-FILL | Sol medium | codex-2 | 11 min |
+| COR-SAVINGS | Sol medium | codex-2 | 6 min |
+| COR-TUBE | Sol medium | codex-2 | 9 min |
+| INT-EPI | Sol medium | codex-2 | 3 min |
+| INT-LOCAL-EVENT | Sol medium | codex-2 | 3 min |
+| INT-SOFT | Sol medium | codex-2 | 2 min |
+| P-LARGE-UPPER | Sol medium | codex-2 | 5 min |
+| POW-PATCH | Sol medium | codex-2 | 30 min |
+| SC-LARGE-UP | Sol medium | codex-2 | 7 min |
+| SC-PEN | Sol medium | codex-2 | 7 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 08:04 | REG-PREDICTABLE | Packet REG-PREDICTABLE (REG-9 predictable multiplier) (2 theorems) |
 | 08:02 | SC-LARGE-CUT | Packet SC-LARGE-CUT (capped displacement cuts and strict path witnesses) (2 theorems) |
 | 08:02 | INT-COORD-b | the declarations that need SC-CONNECT) (3 theorems) |
 | 08:00 | P-CELLS | Packet P-CELLS (pair errors, dyadic connectors and cell extension) (3 theorems) |
@@ -101,10 +100,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 07:54 | INT-PIN-LOGIC | Packet INT-PIN-LOGIC (pin bound from clipped transfer) **CONDITIONAL.** (1 theorems) |
 | 07:50 | INT-SPARSE | Packet INT-SPARSE (Independent layers) (1 theorems) |
 | 07:50 | SC-CLOSE | Packet SC-CLOSE (close the bounded-tail contradiction from the positive part) (1 theorems) |
-| 07:48 | P-DROP-READER | Packet P-DROP-READER (nonempty finite predictable reader) (1 theorems) |
-| 07:48 | P-MOVE-COPY | Packet P-MOVE-COPY (shift coupling with the actual donor) (1 theorems) |
-| 07:48 | SC-FORCE-COV | Packet SC-FORCE-COV (single-coordinate covariance of passage time) (1 theorems) |
-| 07:48 | SC-LIM | Packet SC-LIM (compact-open adapter for the landed law toolkit) (4 theorems) |
 
 ### Audits
 
