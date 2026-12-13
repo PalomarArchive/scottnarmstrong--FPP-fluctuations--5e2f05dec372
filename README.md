@@ -96,7 +96,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-13 21:06 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 21:08 UTC (refreshed every few minutes).*
 
 Four campaigns are planned in this repository: the root theorems of the continuum and lattice campaigns are proved, the planar campaign runs on its own branch, and the KPZ scaling limit has not yet started.
 
@@ -109,9 +109,9 @@ Four campaigns are planned in this repository: the root theorems of the continuu
 
 ![lattice progress](hq/progress-lattice.svg)
 
-## Planar campaign (branch `planar`, started 2026-12-13 14:00 UTC) — active
+## Planar campaign (started 2026-12-13 14:00 UTC) — active (branch `planar`)
 
-Third formalization in this repository, on its own branch `planar`, merged into `main` only when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
+Third formalization in this repository, developed on the branch `planar` and merged into `main` when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
 
 **Progress: 201 of 202 packets proved (landed and audited) · 0 landed, audit pending · 0 conditional (finishing packet pending) · 0 in progress · 1 not started · 221,001 Lean lines on `planar` (tip `928df3f`) · block architects: 30 of 14 done.**
 
@@ -183,12 +183,11 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT3 e66f76c, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 
-### Workers now (2)
+### Workers now (1)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| audit-AUD-K1 | Opus | claude-13 | 9 min |
-| audit-AUD-PS3 | Opus | claude-5 | 3 min |
+| audit-AUD-K1 | Opus | claude-13 | 11 min |
 
 ### Recent landings
 
@@ -207,6 +206,7 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-PS3 | PASS | 21:07 |
 | audit-AUD-PS2 | PASS | 21:03 |
 | audit-AUD-PL41 | PASS | 21:01 |
 | audit-AUD-PS1 | FAIL | 20:59 |
@@ -214,7 +214,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-PL39 | PASS | 20:23 |
 | audit-AUD-PL38 | PASS | 19:28 |
 | audit-AUD-PL37 | PASS | 19:26 |
-| audit-AUD-PL36 | PASS | 19:00 |
 
 ![Lean lines](hq/lines.svg)
 
