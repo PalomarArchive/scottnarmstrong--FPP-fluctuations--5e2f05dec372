@@ -119,9 +119,14 @@ def RowsPrescribed (μ : PtNorm 1) (t r : ℝ) (L d : ℕ) (o : Site) (S : Fin 4
 /-- **The deterministic frame of y:sec at the assignment `(e, f)`** (pl:4763–4778, "Assume for now
 that (a)–(b) of that proposition hold"): the input `z` satisfies `MatchInput` with approaching
 witnesses `πw g` in each sample `g`; the changed pair `z'` agrees with `z` off the change region and
-is below it; `ζ` gives an admissible completion; and in the assignment `(e, f)` of the changed and
+is below it; `ζ` gives an admissible completion; in the assignment `(e, f)` of the changed and
 completed pair the four rows are prescribed with the data of Figure fig:four (rows 1 and 4 from the
-witnesses of sample `e`, rows 2 and 3 from those of sample `f`). -/
+witnesses of sample `e`, rows 2 and 3 from those of sample `f`); and the change is confined to the
+selected boxes (pl:4433 "a change of weights, confined to a specified union of boxes", pl:4463
+"Change only edges with both endpoints there in those layers", pl:4815; AUD-P4c P3): the changeable
+edges of the box of row `i` lie in the layers of row `i` and in `|y| < D − 1` about the site of
+sample `e`, and the primary field of the assignment of the changed pair agrees with that of the
+unchanged pair (same completion) at every edge outside the boxes' changeable edges. -/
 def MatchFrame (μ : PtNorm 1) (t : ℝ) (k : ℕ) (h₀ : ℝ) (pr : LayerProblem)
     (c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ D ξ ξ' b h : ℝ) (S : Fin 4 → ℝ) (Hs εv : ℝ)
     (box : Fin 4 → Set (Vertex 1)) (r : ℕ) (o ō : Site)
@@ -158,7 +163,21 @@ def MatchFrame (μ : PtNorm 1) (t : ℝ) (k : ℕ) (h₀ : ℝ) (pr : LayerProbl
     (primaryField (assignment (scaledBox t r (scaleW μ r t) 1 D
       (siteVertex (k ^ 19) (respShift μ k t) o)) (siteShift (k ^ 19) (respShift μ k t) o ō) e f
       (completion (scaledBox t r (scaleW μ r t) h D (siteVertex (k ^ 19) (respShift μ k t) o))
-        (siteShift (k ^ 19) (respShift μ k t) o ō) z' ζ)))
+        (siteShift (k ^ 19) (respShift μ k t) o ō) z' ζ))) ∧
+  (∀ i : Fin 4, ∀ x ∈ edgesWithin (k ^ 19) (box i),
+    x ∈ layerBand (k ^ 19) (rowCut (k ^ 19) r (pairSite o ō e) i)
+        (rowCut (k ^ 19) r (pairSite o ō e) i + rowLayers (k ^ 19) r i) ∧
+      |relHeight t (siteVertex (k ^ 19) (respShift μ k t) (pairSite o ō e)) (edgeMidpoint x)| <
+        (D - 1) * scaleW μ r t) ∧
+  (∀ x : Edge 1, (∀ i : Fin 4, x ∉ edgesWithin (k ^ 19) (box i)) →
+    primaryField (assignment (scaledBox t r (scaleW μ r t) 1 D
+        (siteVertex (k ^ 19) (respShift μ k t) o)) (siteShift (k ^ 19) (respShift μ k t) o ō) e f
+        (completion (scaledBox t r (scaleW μ r t) h D (siteVertex (k ^ 19) (respShift μ k t) o))
+          (siteShift (k ^ 19) (respShift μ k t) o ō) z' ζ)) x =
+      primaryField (assignment (scaledBox t r (scaleW μ r t) 1 D
+        (siteVertex (k ^ 19) (respShift μ k t) o)) (siteShift (k ^ 19) (respShift μ k t) o ō) e f
+        (completion (scaledBox t r (scaleW μ r t) h D (siteVertex (k ^ 19) (respShift μ k t) o))
+          (siteShift (k ^ 19) (respShift μ k t) o ō) z ζ)) x)
 
 /-- The priced prefix of an option walk up to vertex `i` of its ordinary prefix. -/
 noncomputable def optPrefix (μ : PtNorm 1) (t : ℝ) (L d : ℕ) (pr : LayerProblem) (J : Cls)
@@ -171,18 +190,23 @@ noncomputable def optSuffix (μ : PtNorm 1) (t : ℝ) (L d : ℕ) (pr : LayerPro
   kernelCost μ t ω (W.post.drop j) - (pr.q - deriv (slopeCost μ) t) * W.y₃
 
 /-- Row `i` of an assignment is crossed by the walk piece `p` between its first and its last box
-visit (vertex indices `a ≤ b`), with visits in the sense of G2a's `VisitsBox` (layer-copy incidence,
-pl:4441; AUD-P3 P15): the segment `p[a, b]` visits the box, no visit lies before `a` or after `b`, and the
-segment is a layered walk of the row's interval of layers `i₀ ≤ ι < i₀ + ℓ`. Its reduced cost is at most
-`(−S_i + H_*) Q_r` (y:comp), and it follows the curve `fc` with offset `bc` as in v:force
-(`ChannelPrescribes` (b), strengthened by P15): it starts by scaled time `εv`, ends after `α − εv`,
-stays within `εv` of the curve at EVERY vertex, and costs at least `(−S_i + bc − εv) Q_r`. -/
+visit, with visits in the sense of G2a's `VisitsBox` (layer-copy incidence, pl:4441; AUD-P3 P15).
+Visits are recorded by DARTS (AUD-P4c P4): `VisitsBox` of a walk holds iff one of its darts visits, so
+the segment `p[a, b]` (vertex indices `a < b`) runs from the tail of the first visiting dart (index
+`a`) to the head of the last visiting dart (index `b − 1`): its first and its last dart visit the box,
+no dart before `a` and none from `b` on visits it (so the first box vertex may be `p.getVert (a + 1)`;
+the extra end steps are part of the segment). The segment is a layered walk of the row's interval of
+layers `i₀ ≤ ι < i₀ + ℓ`. Its reduced cost is at most `(−S_i + H_*) Q_r` (y:comp), and it follows the
+curve `fc` with offset `bc` as in v:force (`ChannelPrescribes` (b), strengthened by P15): it starts by
+scaled time `εv`, ends after `α − εv`, stays within `εv` of the curve at EVERY vertex, and costs at
+least `(−S_i + bc − εv) Q_r`. -/
 def RowSegment (μ : PtNorm 1) (t r α : ℝ) (L : ℕ) (i₀ : ℤ) (ℓ : ℕ) (y₀ : ℤ) (Si Hs εv : ℝ)
     (fc : ℝ → ℝ) (bc : ℝ) (box : Set (Vertex 1)) (ω : Config 1) {u v : Vertex 1}
     (p : (latticeGraph 1).Walk u v) (a b : ℕ) : Prop :=
-  a ≤ b ∧ b ≤ p.length ∧
+  a < b ∧ b ≤ p.length ∧
   IsLayeredWalk L i₀ (i₀ + ℓ) ((p.drop a).take (b - a)) ∧
   VisitsBox L box ((p.drop a).take (b - a)) ∧
+  VisitsBox L box ((p.drop a).take 1) ∧ VisitsBox L box ((p.drop (b - 1)).take 1) ∧
   ¬ VisitsBox L box (p.take a) ∧ ¬ VisitsBox L box (p.drop b) ∧
   segmentReduced μ t ω p a b ≤ (-Si + Hs) * scaleR μ r t ∧
   channelTime L r i₀ (p.getVert a) ≤ εv ∧ α - εv ≤ channelTime L r i₀ (p.getVert b) ∧
