@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:36 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:38 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,9 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 17:38 | `7db87b03d` | CE-CROWD |
+| 2026-12-13 17:37 | `5f3e95ad0` | CK-RENEW |
+| 2026-12-13 17:37 | `d64c45cb3` | CK-LBOX |
 | 2026-12-13 17:35 | `6524b6105` | CK-TOTAL |
 | 2026-12-13 17:34 | `db906e272` | CG-CENTERU |
 | 2026-12-13 17:33 | `f330ebaec` | CF-SEPARATE |
@@ -506,6 +509,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:36 | 204,810 | 1276 |
 | 2026-12-13 17:34 | 204,810 | 1276 |
 | 2026-12-13 17:33 | 204,810 | 1276 |
 | 2026-12-13 17:32 | 204,810 | 1276 |
@@ -535,7 +539,6 @@
 | 2026-12-13 16:50 | 204,810 | 1276 |
 | 2026-12-13 16:49 | 204,810 | 1276 |
 | 2026-12-13 16:47 | 204,810 | 1276 |
-| 2026-12-13 16:45 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -602,7 +605,7 @@
 | CE-ALLWALK | E | ◐ conditional (finishing packet pending) |
 | CE-COMPACT | E | ◐ conditional (finishing packet pending) |
 | CE-COST | E | ◐ conditional (finishing packet pending) |
-| CE-CROWD | E | ⏳ in progress |
+| CE-CROWD | E | ◐ conditional (finishing packet pending) |
 | CE-DEFS | E | ✅ proved |
 | CE-DOUBLE | E | ◐ conditional (finishing packet pending) |
 | CE-FLOW | E | ✅ proved |
@@ -666,14 +669,14 @@
 | CK-CYL | G1b | · not started |
 | CK-DEFS | G1b | ✅ proved |
 | CK-EFFECT | G1b | ✅ proved |
-| CK-LBOX | G1b | · not started |
+| CK-LBOX | G1b | ◐ conditional (finishing packet pending) |
 | CK-MAKE | G1b | ◐ conditional (finishing packet pending) |
 | CK-MANY | G1b | ⏳ in progress |
 | CK-MOMENT | G1b | ◐ conditional (finishing packet pending) |
 | CK-ODEFS | G1b | ✅ proved |
 | CK-PROJECT | G1b | · not started |
 | CK-RATE | G1b | · not started |
-| CK-RENEW | G1b | · not started |
+| CK-RENEW | G1b | ◐ conditional (finishing packet pending) |
 | CK-RESAMPLE | G1b | ⏳ in progress |
 | CK-TOTAL | G1b | ◐ conditional (finishing packet pending) |
 | CK-TRIAL | G1b | ◐ conditional (finishing packet pending) |
@@ -709,7 +712,7 @@
 | CV-RENORM | U2 | ✅ proved |
 | CV-STRICT | U2 | ✅ proved |
 | CX-ATTAIN | G2b | · not started |
-| CX-CANCEL | G2b | · not started |
+| CX-CANCEL | G2b | ⏳ in progress |
 | CX-COUNT | G2b | ✅ proved |
 | CX-DECIDE | G2b | ✅ proved |
 | CX-EXP | G2b | · not started |
