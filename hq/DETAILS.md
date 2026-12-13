@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 14:32 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 14:34 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -384,6 +384,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 14:32 | 204,810 | 1276 |
 | 2026-12-13 14:30 | 204,810 | 1276 |
 | 2026-12-13 14:27 | 204,810 | 1276 |
 | 2026-12-13 14:25 | 204,810 | 1276 |
@@ -413,7 +414,6 @@
 | 2026-12-13 13:37 | 204,810 | 1276 |
 | 2026-12-13 13:36 | 204,810 | 1276 |
 | 2026-12-13 13:36 | 204,810 | 1276 |
-| 2026-12-13 13:34 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -428,6 +428,25 @@
 | CA-MONGE | A | · not started |
 | CA-RATE | A | · not started |
 | CA-TILT | A | · not started |
+| CB-CELL | B | · not started |
+| CB-CENTRAL | B | · not started |
+| CB-DET | B | · not started |
+| CB-FORCE | B | · not started |
+| CB-FRAME | B | · not started |
+| CB-LARGE | B | · not started |
+| CB-LOCAL | B | · not started |
+| CB-LOWER | B | · not started |
+| CB-PAIR | B | · not started |
+| CB-POSVANISH | B | · not started |
+| CB-RECORD | B | · not started |
+| CB-SCALES | B | ⏳ in progress |
+| CB-SHAPE | B | ⏳ in progress |
+| CB-SMOOTH | B | · not started |
+| CB-TIGHT | B | · not started |
+| CB-TRIM | B | · not started |
+| CB-TUBE | B | · not started |
+| CB-UPPER | B | · not started |
+| CB-ZERO | B | · not started |
 | CD-ADM | D | · not started |
 | CD-COUPLE | D | · not started |
 | CD-INPUTS | D | · not started |
@@ -482,7 +501,7 @@
 | CV-STRICT | U2 | · not started |
 | CZ-CHANGE | FOUND | · not started |
 | CZ-COND | FOUND | · not started |
-| CZ-DEFS | FOUND | ⏳ in progress |
+| CZ-DEFS | FOUND | · not started |
 | CZ-LAYER | FOUND | · not started |
 | CZ-PRED | FOUND | · not started |
 | CZ-SAMPLE | FOUND | · not started |
