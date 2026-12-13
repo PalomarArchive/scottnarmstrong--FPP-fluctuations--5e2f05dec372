@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 04:04 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 04:06 UTC (refreshed every few minutes).*
 
 **Progress: 34 of 40 graph nodes proved (85%) · 1 landed and awaiting audit · 4 in progress · 1 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -34,38 +34,34 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (13)
+### Workers now (8)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| BOUNDJ-B | Sol medium | codex-2 | 3 min |
-| BOUNDJ-E | Sol medium | codex-2 | 3 min |
-| BOUNDJ-G | Sol medium | codex-2 | 2 min |
-| BOUNDJ-K | Sol medium | codex-2 | 3 min |
-| BOUNDJ-M | Sol medium | codex-2 | 3 min |
-| BOUNDJ-R | Sol medium | codex-2 | 2 min |
-| FRESH-a | Sol medium | codex-2 | 3 min |
-| FRESH-b | Sol medium | codex-2 | 3 min |
-| FRESH-c | Sol medium | codex-2 | 3 min |
-| USABLE-a | Sol medium | codex-2 | 3 min |
-| USABLE-b | Sol medium | codex-2 | 3 min |
-| USABLE-d | Sol medium | codex-2 | 3 min |
-| audit-AUD-24 | Opus | claude-3 | 2 min |
+| BOUNDJ-B | Sol medium | codex-2 | 5 min |
+| BOUNDJ-G | Sol medium | codex-2 | 5 min |
+| BOUNDJ-K | Sol medium | codex-2 | 5 min |
+| BOUNDJ-R | Sol medium | codex-2 | 4 min |
+| FRESH-c | Sol medium | codex-2 | 5 min |
+| USABLE-b | Sol medium | codex-2 | 5 min |
+| USABLE-d | Sol medium | codex-2 | 5 min |
+| audit-AUD-24 | Opus | claude-3 | 4 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 04:06 | BOUNDJ-E | deterministic erase (contacts survive changes off a ball; R3 reconstruction) |
+| 04:06 | FRESH-a | goodlow event (chained independent slab events), conditional on (neg) |
+| 04:06 | BOUNDJ-C | closing the J recursion (le_rpow_of_rec) |
+| 04:06 | USABLE-c | residue-class Chernoff bound for independent counts |
+| 04:06 | USABLE-s | selected records (one parity class of dyadic indices) and their smallness under (S) |
+| 04:05 | BOUNDJ-W | end-window contact count and band-mass summation (Proposition boundJ) |
 | 04:01 | BOUNDJ-0 | §6–7 definitions (units, annuli, interior labels, selected records, fresh test, end window) and the proved D5 lemmas (simultaneous agreement off the gate box under the conditional kernel) |
 | 03:33 | ASM-1 | unconditional Lemma negative, Prop ratio, Corollary slab, failure of (S), Lemma exp (tail), Corollary many, and (little)/contradiction conditional only on (flatinc) — assemblies of the landed twins |
 | 03:30 | ARR-L | Lemma arr limit-field interface (existence of limits, stationarity, composability, independence, marginals, moments, unity, pressure), unconditional |
 | 03:26 | RATIO-1c | Proposition ratio assembly ((fixed), envelope growth), conditional on the arr limit interface and Lemma negative |
 | 03:26 | RATIO-1a | Proposition ratio cell bounds for limit fields at reference s (CELL-3 transfer, weak-limit Fatou), unconditional |
-| 03:25 | NEG-1b | Lemma negative (neg_of_record, variance lower bound, contradiction), conditional on the Lemma arr limit interface (_of_arr) |
-| 03:23 | SLAB-1b | failure of (S) (SFAIL): condS at large records and R(t) ≤ C t^ρ when (S) fails, conditional on (neg) |
-| 03:23 | FINAL-4 | dichotomy and main theorem, conditional (case split on (S), normalized bound, time-constant rescaling; rescale keeps toNoiseModel by rfl) |
-| 03:20 | ARR-4 | pressure of the prelimit fields (slab cutting, domination, mean limit) and the chain lemma |
-| 03:20 | ARR-LA | abstract limit assemblies (time shift, convergence in measure, composability with R1-04 coercivity, independence, pressure) |
 
 ### Audits
 
