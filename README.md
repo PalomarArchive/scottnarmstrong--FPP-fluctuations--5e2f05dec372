@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 11:11 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 11:12 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -70,20 +70,18 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (10)
+### Workers now (8)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| FINW-02 | Sol medium | codex-2 | 8 min |
+| FINW-02 | Sol medium | codex-2 | 9 min |
 | P-CENTRAL | Sol medium | codex-2 | 8 min |
 | REG-CANCEL | Sol medium | codex-2 | 21 min |
-| audit-AUD-61 | Opus | claude-2 | 4 min |
-| audit-AUD-62 | Opus | claude-3 | 4 min |
-| audit-AUD-63 | Opus | claude-13 | 4 min |
-| audit-AUD-64 | Opus | claude-14 | 4 min |
-| audit-AUD-65 | Opus | claude-5 | 4 min |
+| audit-AUD-61 | Opus | claude-2 | 5 min |
+| audit-AUD-62 | Opus | claude-3 | 5 min |
+| audit-AUD-63 | Opus | claude-13 | 5 min |
+| audit-AUD-64 | Opus | claude-14 | 5 min |
 | audit-AUD-66 | Opus | claude-2 | 4 min |
-| audit-AUD-69 | Opus | claude-14 | 3 min |
 
 ### Recent landings
 
@@ -102,14 +100,14 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-65 | PASS | 11:12 |
+| audit-AUD-69 | PASS | 11:11 |
 | audit-AUD-68 | PASS | 11:11 |
 | audit-AUD-67 | PASS | 11:10 |
 | audit-AUD-59 | PASS | 10:04 |
 | audit-AUD-60 | PASS | 10:02 |
 | audit-AUD-58 | PASS | 09:51 |
 | audit-AUD-53 | PASS | 09:50 |
-| audit-AUD-48 | PASS | 09:50 |
-| audit-AUD-54 | PASS | 09:50 |
 
 ![Lean lines](hq/lines.svg)
 
