@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 19:16 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 19:18 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 19:17 | `105b3622e` | CX-SPLICE |
 | 2026-12-13 19:14 | `fd91650da` | CK-CYL |
 | 2026-12-13 19:14 | `8f8b573a9` | CX-TYPA |
 | 2026-12-13 19:13 | `d4809457f` | CK-PROJECT |
@@ -551,6 +552,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 19:16 | 204,810 | 1276 |
 | 2026-12-13 19:14 | 204,810 | 1276 |
 | 2026-12-13 19:12 | 204,810 | 1276 |
 | 2026-12-13 19:10 | 204,810 | 1276 |
@@ -577,7 +579,6 @@
 | 2026-12-13 18:50 | 204,810 | 1276 |
 | 2026-12-13 18:48 | 204,810 | 1276 |
 | 2026-12-13 18:48 | 204,810 | 1276 |
-| 2026-12-13 18:46 | 204,810 | 1276 |
 | 2026-12-13 18:46 | 204,810 | 1276 |
 | 2026-12-13 18:46 | 204,810 | 1276 |
 | 2026-12-13 18:46 | 204,810 | 1276 |
@@ -770,7 +771,7 @@
 | CX-RESP | G2b | ◐ conditional (finishing packet pending) |
 | CX-RESTORE | G2b | ⏳ in progress |
 | CX-SEP | G2b | ✅ proved |
-| CX-SPLICE | G2b | · not started |
+| CX-SPLICE | G2b | ◐ conditional (finishing packet pending) |
 | CX-SWAP | G2b | ✅ proved |
 | CX-TYPA | G2b | ◐ conditional (finishing packet pending) |
 | CX-TYPB | G2b | ✅ proved |
