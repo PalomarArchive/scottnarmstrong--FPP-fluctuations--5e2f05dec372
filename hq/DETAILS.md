@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 06:03 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 06:05 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -51,13 +51,13 @@
 |---|---|---|---|---|---|
 | L-F-DEF | §(d) definitions; `LatticeSetting` | foundations | 300 | LAT-DEFS (landed) | ✅ proved |
 | L-D-R | `scaleR_spec`, `scaleR_unique`; `R` nondecreasing in `s`; `R(s,t)/R(r,t) ≤ (s/r)^{1/2}`; `R(s,t) ≤ C√s` | foundations intr l.101–106, 165; sc l.85–89 | 650 | LD-R (landed) | ✅ proved |
-| L-D-CVX | convex analysis in the slope chart: `g` convex, Lipschitz, reflection `g(t) = | foundations reg l.178–182, 524–531; intr l.199–218; sc l.141–176 | 2,000 | D-CVX (planned) | · not started |
+| L-D-CVX | convex analysis in the slope chart: `g` convex, Lipschitz, reflection `g(t) = | foundations reg l.178–182, 524–531; intr l.199–218; sc l.141–176 | 2,000 | D-CVX (landed) | 🟦 landed, audit pending |
 | L-D-C1 | `g&#x27;` α-Hölder on `[−1,1]` (both charts) ⇒ `IsC1HolderOnCircle μ α` | foundations reg l.531 | 800 | LD-C1 (landed), LD-SYM (landed) | ✅ proved |
 | L-D-UC | neighbourhood two-sided `d_t` bounds ⇒ (G) with δ=1 at interior points; (G) δ=1 ⇒ `d_{t₀} ≍ u²`; homogeneity `μ(n,y) = n g(y/n)` (done) | foundations | 300 | LD-UC (landed) | ✅ proved |
-| L-X-CLASS | E2 in the drafts&#x27; form (both ranges), E3, E4, E6, uniform in direction; the same for `T⁺` | infrastructure reg l.169–174; intr l.180–185; cor l.137–153 | 1,500 | X-CLASS (planned) | · not started |
+| L-X-CLASS | E2 in the drafts&#x27; form (both ranges), E3, E4, E6, uniform in direction; the same for `T⁺` | infrastructure reg l.169–174; intr l.180–185; cor l.137–153 | 1,500 | X-CLASS (landed) | 🟦 landed, audit pending |
 | L-X-THMD | `hexp ∧ hatom ⇒ (S)` for the CV time constant, through FPP-Geodesics; `hatom ⇒ (W)` (E7) | infrastructure reg l.105 | 900 | X-THMD (planned) | · not started |
 | L-X-SC | strict-comparison package in the D regime: `v_*`, `μ⁺ − μ ≥ c | infrastructure cor l.145–153; lat l.133–141 | 1,150 | X-SC (planned) | · not started |
-| L-X-STRIP | strip graph, strip distance, independence of disjoint strips, translation invariance, strip vs free `0 ≤ d − T ≤ C(log s)^C` (pow §3) | infrastructure lat l.103–107; intr l.176–220 | 2,500 | X-STRIP-a (planned), X-STRIP-b (planned), X-STRIP-c (planned) | · not started |
+| L-X-STRIP | strip graph, strip distance, independence of disjoint strips, translation invariance, strip vs free `0 ≤ d − T ≤ C(log s)^C` (pow §3) | infrastructure lat l.103–107; intr l.176–220 | 2,500 | X-STRIP-a (landed), X-STRIP-b (landed), X-STRIP-c (running) | ⏳ in progress |
 | L-X-FKG | Harris–FKG for monotone events of product laws on `ℝ≥0^E` (finite, then limit) | infrastructure intr l.403–406 | 400 | X-BKFKG (planned) | · not started |
 | L-X-BK | BK for decreasing cheap-path events, with atoms (uniform coordinates) | infrastructure reg l.307; cor l.155; lat §7 | 600 | X-BKFKG (planned) | · not started |
 | L-X-PLANAR | planar ordering of routes, `K_{3,3}` obstruction, crossing/Monge interchange | infrastructure lat l.252–264; ape l.237; pow §4 | 3,000 | — | · not started |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 06:04 | `fc6ffac31` | X-STRIP-b, X-CLASS, X-STRIP-a, D-CVX |
 | 2026-12-13 05:41 | `314c4ca7e` | MANIFEST-LAT |
 | 2026-12-13 05:39 | `14d3bb8b6` | DEP-FPPG |
 | 2026-12-13 05:28 | `6b9e2274c` | FREEZE-LAT |
@@ -223,6 +224,12 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 06:04 | 48,550 | 330 |
+| 2026-12-13 06:04 | 46,641 | 311 |
+| 2026-12-13 06:04 | 47,203 | 317 |
+| 2026-12-13 06:04 | 47,779 | 323 |
+| 2026-12-13 06:04 | 48,550 | 330 |
+| 2026-12-13 06:03 | 46,218 | 309 |
 | 2026-12-13 06:02 | 46,218 | 309 |
 | 2026-12-13 06:01 | 46,218 | 309 |
 | 2026-12-13 05:59 | 46,218 | 309 |
@@ -247,9 +254,3 @@
 | 2026-12-13 05:34 | 46,218 | 309 |
 | 2026-12-13 05:32 | 46,218 | 309 |
 | 2026-12-13 05:30 | 46,218 | 309 |
-| 2026-12-13 05:29 | 46,218 | 309 |
-| 2026-12-13 05:28 | 46,218 | 309 |
-| 2026-12-13 05:28 | 46,218 | 309 |
-| 2026-12-13 05:28 | 46,218 | 309 |
-| 2026-12-13 05:28 | 45,643 | 286 |
-| 2026-12-13 05:26 | 45,643 | 286 |

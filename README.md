@@ -24,14 +24,14 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 06:03 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 06:05 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 39 of 40 nodes proved |
-| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 4 of 72 nodes proved · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 4 of 72 nodes proved · 2 landed, audit pending · 1 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 4 of 72 nodes proved · 0 landed, audit pending · 0 in progress · 68 not started · 1,559 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 4 of 72 nodes proved · 2 landed, audit pending · 1 in progress · 65 not started · 3,891 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -70,14 +70,20 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (0)
+### Workers now (1)
 
-None running.
+| Job | Engine | Account | Running for |
+|---|---|---|---|
+| X-STRIP-c | Sol medium | codex-3 | 0 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 06:04 | X-STRIP-b | direction control from the C^{1,α} norm (power.tex l.250–262): dual gradient bounds and the inverse estimate |
+| 06:04 | X-CLASS | classical lattice estimates in the drafts&#x27; form, uniform in direction (concentration both ranges, ET − μ, Kesten, prescribed paths) and the bumped weights T⁺ |
+| 06:04 | X-STRIP-a | strip graph [a,b]×ℤ (face vertical edges omitted), strip passage time, prescribed paths, translation/reflection in law, independence of disjoint strips, strip geodesics; stripTime_eq_top_of_not_inStrip with u ≠ v (architect statement false without it) |
+| 06:04 | D-CVX | convex analysis in the slope chart (g convex, Lipschitz, reflection g(t)=|t|g(1/t), secants, strict subgradient gap) |
 | 05:41 | MANIFEST-LAT | lattice manifest provenance (AUD-33 defects 1–3): IsC1HolderOnCircle cites regularity.tex:112 (+ intrinsic.tex:124) with both hashes; A-L6D records the intrinsic and aperture hashes; exact ranges for slopeCost, vtx, pt2. No frozen file changes. |
 | 05:39 | DEP-FPPG | FPP-Geodesics @9e730be as pinned lake dependency AhlbergHoffman for the lattice campaign (D-18); narrow AhlbergHoffman.* imports admitted, umbrella/Tools/Audit refused (guard, unit test, mutations); AGENTS.md updated |
 | 05:28 | FREEZE-LAT | Scott approved the seven lattice roots (D-17: &quot;approve all seven&quot;): A-L1D..A-L6D frozen DRAFT_SORRY; the seven definitions frozen SEALED; scaleR_spec, scaleR_unique frozen and SEALED from LD-R (AUD-31 PASS) |
@@ -86,7 +92,6 @@ None running.
 | 05:13 | LD-SYM | the lattice time constant is invariant under the coordinate swap and reflection |
 | 05:12 | LAT-DEFS3 | scaleR docstring — uniqueness holds for every norm (AUD-29 source note 1) |
 | 05:09 | LEDGER-D16 | decisions D-13 (arr limit route), D-14 (§6–7 architecture), D-15 (lattice campaign opened, targets), D-16 (Scott&#x27;s lattice rulings: D regime, A-L6D, no peano, gradient C^{1,α}, A-L5D pilot) |
-| 05:08 | LD-UC | lattice slope-chart homogeneity μ(n,y)=n g(y/n); (G) δ=1 ⇔ two-sided quadratic d_t bounds (node D-UC) |
 
 ### Audits
 
