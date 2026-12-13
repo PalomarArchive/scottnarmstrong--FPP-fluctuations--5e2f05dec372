@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 09:04 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 09:05 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -66,7 +66,7 @@
 | L-X-LIM | random closed sets in the compactification: convergence in law, Skorokhod, positive association in the limit | infrastructure intr l.389–417 | 4,500 | P-LIM (landed), INT-HYPER (landed) | ✅ proved |
 | L-LAT-2 | standard estimates, strict comparison (via X-SC), curvature consequences (only for aperture), local tests, Lemma directions, Cor freeapprox | lattice.tex 120–222 | 2,500 | P-LOC (landed), P-CRUDE (landed) | 🟦 landed, audit pending |
 | L-LAT-3 | competition of two sources; Lemma planar (3.1); Prop shift (3.2) | lattice.tex 223–287 | 2,500 | P-CONTACT (landed), P-CONTACT-b (landed), P-EXPL (landed), P-MOVE-TRACE (landed), P-MOVE-COPY (landed) | ✅ proved |
-| L-LAT-4 | Lemma erase | lattice.tex 288–320 | 1,500 | P-ERASE (planned) | · not started |
+| L-LAT-4 | Lemma erase | lattice.tex 288–320 | 1,500 | P-ERASE (landed) | 🟦 landed, audit pending |
 | L-LAT-5 | Lemmas likelihood, nouse, drop; Prop last | lattice.tex 321–427 | 3,500 | P-LIK (landed), P-DROP-READER (landed), P-DROP-a (planned), P-DROP-b (planned) | ⏳ in progress |
 | L-LAT-6 | Prop poly ⇒ Thm increments (spatial second moments) | lattice.tex 428–481 | 1,750 | P-JPOLY (planned) | · not started |
 | L-LAT-7 | exponential estimate by disjoint paths | lattice.tex 482–503 | 1,000 | X-BKFKG (landed) | ✅ proved |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 09:05 | `486e5cb05` | P-ERASE |
 | 2026-12-13 09:04 | `2541fa535` | COR-ERASE |
 | 2026-12-13 09:02 | `50fbb0314` | INT-MAIN-ASSEMBLY |
 | 2026-12-13 09:01 | `fae0cf20f` | SC-BAL |
@@ -303,6 +304,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 09:05 | 128,545 | 837 |
+| 2026-12-13 09:04 | 128,545 | 837 |
+| 2026-12-13 09:04 | 126,465 | 824 |
 | 2026-12-13 09:04 | 126,465 | 824 |
 | 2026-12-13 09:03 | 126,465 | 824 |
 | 2026-12-13 09:03 | 124,817 | 813 |
@@ -330,6 +334,3 @@
 | 2026-12-13 08:51 | 117,040 | 768 |
 | 2026-12-13 08:50 | 115,903 | 760 |
 | 2026-12-13 08:49 | 115,903 | 760 |
-| 2026-12-13 08:49 | 115,208 | 755 |
-| 2026-12-13 08:49 | 115,903 | 760 |
-| 2026-12-13 08:49 | 113,347 | 746 |
