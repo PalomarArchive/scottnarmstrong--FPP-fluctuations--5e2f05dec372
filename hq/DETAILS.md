@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:12 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:14 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 17:13 | `6d6036897` | CK-MAKE, CM-REPAIR, CX-YDEFS2 |
+| 2026-12-13 17:13 | `7d391647d` | CC-SHRINK, CE-POSLEM |
 | 2026-12-13 17:11 | `d138c8730` | CC-LOSS |
 | 2026-12-13 17:10 | `400c9fc2a` | CM-LONG |
 | 2026-12-13 17:08 | `555fd1229` | CB-TUBE, CC-DETOUR |
@@ -488,6 +490,8 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:13 | 204,810 | 1276 |
+| 2026-12-13 17:12 | 204,810 | 1276 |
 | 2026-12-13 17:10 | 204,810 | 1276 |
 | 2026-12-13 17:08 | 204,810 | 1276 |
 | 2026-12-13 17:06 | 204,810 | 1276 |
@@ -516,8 +520,6 @@
 | 2026-12-13 16:27 | 204,810 | 1276 |
 | 2026-12-13 16:24 | 204,810 | 1276 |
 | 2026-12-13 16:22 | 204,810 | 1276 |
-| 2026-12-13 16:20 | 204,810 | 1276 |
-| 2026-12-13 16:18 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -562,13 +564,13 @@
 | CC-FINAL | C | ◐ conditional (finishing packet pending) |
 | CC-ITER | C | ◐ conditional (finishing packet pending) |
 | CC-LOSS | C | ◐ conditional (finishing packet pending) |
-| CC-OBST | C | · not started |
+| CC-OBST | C | ⏳ in progress |
 | CC-ORIENT | C | ◐ conditional (finishing packet pending) |
 | CC-PIN | C | ◐ conditional (finishing packet pending) |
 | CC-SAME | C | ◐ conditional (finishing packet pending) |
 | CC-SAVE | C | ◐ conditional (finishing packet pending) |
 | CC-SHAPE | C | ◐ conditional (finishing packet pending) |
-| CC-SHRINK | C | · not started |
+| CC-SHRINK | C | ◐ conditional (finishing packet pending) |
 | CC-SIDE | C | ✅ proved |
 | CC-STRIP | C | ◐ conditional (finishing packet pending) |
 | CC-TWO | C | · not started |
@@ -577,7 +579,7 @@
 | CD-COUPLE | D | ✅ proved |
 | CD-INPUTS | D | ◐ conditional (finishing packet pending) |
 | CD-NATFIN | D | ◐ conditional (finishing packet pending) |
-| CD-NEGFIN | D | ⏳ in progress |
+| CD-NEGFIN | D | · not started |
 | CD-SMALLN | D | ✅ proved |
 | CD-SWAP | D | ◐ conditional (finishing packet pending) |
 | CD-WINFIN | D | ◐ conditional (finishing packet pending) |
@@ -593,7 +595,7 @@
 | CE-MASS | E | · not started |
 | CE-MEANEXCESS | E | · not started |
 | CE-POSITIVE | E | ◐ conditional (finishing packet pending) |
-| CE-POSLEM | E | · not started |
+| CE-POSLEM | E | ◐ conditional (finishing packet pending) |
 | CE-ROOT | E | ◐ conditional (finishing packet pending) |
 | CE-ROUGH | E | ◐ conditional (finishing packet pending) |
 | CE-SCALE | E | ◐ conditional (finishing packet pending) |
@@ -648,12 +650,12 @@
 | CK-DEFS | G1b | ✅ proved |
 | CK-EFFECT | G1b | ✅ proved |
 | CK-LBOX | G1b | · not started |
-| CK-MAKE | G1b | · not started |
+| CK-MAKE | G1b | ◐ conditional (finishing packet pending) |
 | CK-MANY | G1b | · not started |
 | CK-MOMENT | G1b | ◐ conditional (finishing packet pending) |
 | CK-ODEFS | G1b | ✅ proved |
 | CK-PROJECT | G1b | · not started |
-| CK-RATE | G1b | · not started |
+| CK-RATE | G1b | ⏳ in progress |
 | CK-RENEW | G1b | ⏳ in progress |
 | CK-RESAMPLE | G1b | · not started |
 | CK-TOTAL | G1b | ⏳ in progress |
@@ -668,7 +670,7 @@
 | CM-OLD | G2a | · not started |
 | CM-PRESC | G2a | ✅ proved |
 | CM-PRICE | G2a | · not started |
-| CM-REPAIR | G2a | ⏳ in progress |
+| CM-REPAIR | G2a | ◐ conditional (finishing packet pending) |
 | CM-RUNS | G2a | · not started |
 | CM-STRICT | G2a | · not started |
 | CM-TUBES | G2a | ⏳ in progress |
@@ -689,7 +691,7 @@
 | CV-MODU | U2 | ✅ proved |
 | CV-RENORM | U2 | ✅ proved |
 | CV-STRICT | U2 | ✅ proved |
-| CX-CANCEL | G2b | ⏳ in progress |
+| CX-CANCEL | G2b | · not started |
 | CX-COUNT | G2b | ✅ proved |
 | CX-DECIDE | G2b | ✅ proved |
 | CX-EXP | G2b | · not started |
@@ -709,11 +711,11 @@
 | CX-SWAP | G2b | ✅ proved |
 | CX-TYPA | G2b | · not started |
 | CX-TYPB | G2b | · not started |
-| CX-UPPER | G2b | · not started |
+| CX-UPPER | G2b | ⏳ in progress |
 | CX-VECTOR | G2b | · not started |
 | CX-XDEFS | G2b | ◐ conditional (finishing packet pending) |
 | CX-YDEFS | G2b | ◐ conditional (finishing packet pending) |
-| CX-YDEFS2 | G2b | ⏳ in progress |
+| CX-YDEFS2 | G2b | 🟦 landed, audit pending |
 | CX-YMAIN | G2b | · not started |
 | CZ-CHANGE | FOUND | ✅ proved |
 | CZ-COND | FOUND | ✅ proved |
