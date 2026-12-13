@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:59 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:01 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -482,6 +482,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:59 | 204,810 | 1276 |
 | 2026-12-13 16:57 | 204,810 | 1276 |
 | 2026-12-13 16:55 | 204,810 | 1276 |
 | 2026-12-13 16:53 | 204,810 | 1276 |
@@ -511,7 +512,6 @@
 | 2026-12-13 16:14 | 204,810 | 1276 |
 | 2026-12-13 16:12 | 204,810 | 1276 |
 | 2026-12-13 16:10 | 204,810 | 1276 |
-| 2026-12-13 16:08 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -543,7 +543,7 @@
 | CB-SMOOTH | B | ◐ conditional (finishing packet pending) |
 | CB-TIGHT | B | ✅ proved |
 | CB-TRIM | B | ✅ proved |
-| CB-TUBE | B | · not started |
+| CB-TUBE | B | ⏳ in progress |
 | CB-UPPER | B | ◐ conditional (finishing packet pending) |
 | CB-ZERO | B | ✅ proved |
 | CC-ALLC | C | ◐ conditional (finishing packet pending) |
@@ -644,7 +644,7 @@
 | CK-LBOX | G1b | · not started |
 | CK-MAKE | G1b | · not started |
 | CK-MANY | G1b | · not started |
-| CK-MOMENT | G1b | ⏳ in progress |
+| CK-MOMENT | G1b | · not started |
 | CK-ODEFS | G1b | ✅ proved |
 | CK-PROJECT | G1b | · not started |
 | CK-RATE | G1b | · not started |
