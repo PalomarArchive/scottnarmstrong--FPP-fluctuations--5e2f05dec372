@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 14:48 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 14:50 UTC (refreshed every few minutes).*
 
 Three campaigns run in this repository; the planar campaign works on its own branch.
 
@@ -32,7 +32,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
 | **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 71 of 72 nodes proved · 0 conditional · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
-| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 0 of 164 packets proved (landed and audited) · 13 landed, audit pending · 0 conditional (finishing packet pending) · 10 in progress · 141 not started |
+| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 0 of 164 packets proved (landed and audited) · 15 landed, audit pending · 0 conditional (finishing packet pending) · 10 in progress · 139 not started |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -40,7 +40,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 
 Third formalization in this repository, on its own branch `planar`, merged into `main` only when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
 
-**Progress: 0 of 164 packets proved (landed and audited) · 13 landed, audit pending · 0 conditional (finishing packet pending) · 10 in progress · 141 not started · 4,682 Lean lines on `planar` (tip `66ef840`) · block architects: 12 of 14 done, running: G1a, G1b, G2aM, G2bX, U2R.**
+**Progress: 0 of 164 packets proved (landed and audited) · 15 landed, audit pending · 0 conditional (finishing packet pending) · 10 in progress · 139 not started · 5,751 Lean lines on `planar` (tip `40035e8`) · block architects: 12 of 14 done, running: G1a, G1b, G2aM, G2bX, U2R.**
 
 ![planar progress](hq/progress-planar.svg)
 
@@ -59,14 +59,14 @@ Frozen files in `lean/FPPFluctuations/Frozen/Curvature/` on `planar`; exact Lean
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 14:50 | CF-GWALK | Packet CF-GWALK (Gaussian grid walks, sub-sampling, scaling, sub-Gaussian maxima) (9 theorems) |
+| 14:50 | CC-DEFS | Packet CC-DEFS (s:firstm, s:m, p:pin, p:clipgain (K), f:West, s:band, s:switch (defs)) (4 theorems) |
 | 14:46 | CV-HIGHWAY | the oriented highway) (1 theorems) |
 | 14:46 | CE-LPDUAL | Packet CE-LPDUAL (k:dual, LP duality) (1 theorems) |
 | 14:46 | CC-DUAL | Packet CC-DUAL (s:dual, s:forward, s:angle) (3 theorems) |
 | 14:44 | CZ-USEFUL-fin | prove the deferred deliverables of CZ-USEFUL) (8 theorems) |
 | 14:42 | CV-HALF | Packet CV-HALF (N2, pl:282, pl:286 (second inequality), interim producer) (8 theorems) |
 | 14:41 | CZ-COND | Packet CZ-COND (found-condOutside-api, found-split) (20 theorems) |
-| 14:41 | CU-DEF | oriented percolation API) (19 theorems) |
-| 14:41 | CB-SCALES | Packet CB-SCALES (u:dd, u:R, u:RA, u:grow (u:rough, u:timeR, u:timeB, u:ampl), u:Rbound, u:shift (u:change, u:changed, reciprocal), u:wactual) (4 theorems) |
 
 ```text
 DRAFT_ANCHORS (planar): 4 (evariance_and_mean_passageTime_oneThird_of_useful, measure_abs_passageTime_sub_gt_le_of_useful, contDiff_two_slopeCost_of_useful, curvature_limitShape_pos_holder_of_useful)
@@ -114,23 +114,25 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CA-HATOM | Sol medium | codex-2 | 12 min |
-| CC-DEFS | Sol medium | codex-2 | 5 min |
-| CD-COUPLE | Sol medium | codex-2 | 1 min |
-| CF-GDENS | Sol medium | codex-2 | 0 min |
-| CM-DEFS | Sol medium | codex-2 | 5 min |
-| CU-RUNS | Sol medium | codex-2 | 4 min |
-| CV-BOX | Sol medium | codex-2 | 9 min |
-| CV-RENORM | Sol medium | codex-2 | 8 min |
-| CZ-CHANGE | Sol medium | codex-2 | 2 min |
-| CZ-LAYER | Sol medium | codex-2 | 2 min |
-| audit-AUD-P3-opus | Opus | claude-13 | 6 min |
-| audit-AUD-P3-sol | Opus | codex-3 | 6 min |
+| CA-HATOM | Sol medium | codex-2 | 14 min |
+| CB-RECORD | Sol medium | codex-2 | 1 min |
+| CC-CONE | Sol medium | codex-2 | 0 min |
+| CD-COUPLE | Sol medium | codex-2 | 3 min |
+| CF-GDENS | Sol medium | codex-2 | 2 min |
+| CF-GSHIFT | Sol medium | codex-2 | 0 min |
+| CM-DEFS | Sol medium | codex-2 | 7 min |
+| CU-RUNS | Sol medium | codex-2 | 6 min |
+| CZ-CHANGE | Sol medium | codex-2 | 5 min |
+| CZ-SAMPLE | Sol medium | codex-2 | 1 min |
+| audit-AUD-P3-opus | Opus | claude-13 | 8 min |
+| audit-AUD-P3-sol | Opus | codex-3 | 8 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 14:50 | CC-DEFS | Packet CC-DEFS (s:firstm, s:m, p:pin, p:clipgain (K), f:West, s:band, s:switch (defs)) (4 theorems) |
+| 14:50 | CF-GWALK | Packet CF-GWALK (Gaussian grid walks, sub-sampling, scaling, sub-Gaussian maxima) (9 theorems) |
 | 14:46 | CE-LPDUAL | Packet CE-LPDUAL (k:dual, LP duality) (1 theorems) |
 | 14:46 | CV-HIGHWAY | the oriented highway) (1 theorems) |
 | 14:46 | CC-DUAL | Packet CC-DUAL (s:dual, s:forward, s:angle) (3 theorems) |
@@ -140,7 +142,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 14:41 | CB-SCALES | Packet CB-SCALES (u:dd, u:R, u:RA, u:grow (u:rough, u:timeR, u:timeB, u:ampl), u:Rbound, u:shift (u:change, u:changed, reciprocal), u:wactual) (4 theorems) |
 | 14:41 | CU-DEF | oriented percolation API) (19 theorems) |
 | 14:41 | CA-DEFS | Packet DEFS (b:D, c:bound, r:flat) (5 theorems) |
-| 14:39 | CB-SHAPE | Packet CB-SHAPE (u:coord, u:linear, u:coerc (support form), u:support, u:wbd (deterministic last clause), u:orient, u:adapted, u:strict (deterministic core)) (4 theorems) |
 
 ### Audits
 
