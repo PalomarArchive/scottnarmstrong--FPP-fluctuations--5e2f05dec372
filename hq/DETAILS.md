@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:39 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:41 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -470,6 +470,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:39 | 204,810 | 1276 |
 | 2026-12-13 16:37 | 204,810 | 1276 |
 | 2026-12-13 16:35 | 204,810 | 1276 |
 | 2026-12-13 16:33 | 204,810 | 1276 |
@@ -499,7 +500,6 @@
 | 2026-12-13 15:45 | 204,810 | 1276 |
 | 2026-12-13 15:43 | 204,810 | 1276 |
 | 2026-12-13 15:41 | 204,810 | 1276 |
-| 2026-12-13 15:39 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -515,7 +515,7 @@
 | CA-RATE | A | ✅ proved |
 | CA-TILT | A | ✅ proved |
 | CB-CELL | B | ✅ proved |
-| CB-CENTRAL | B | · not started |
+| CB-CENTRAL | B | ⏳ in progress |
 | CB-DET | B | 🟦 landed, audit pending |
 | CB-FORCE | B | ◐ conditional (finishing packet pending) |
 | CB-FRAME | B | ✅ proved |
@@ -542,11 +542,11 @@
 | CC-DETOUR | C | · not started |
 | CC-DUAL | C | ✅ proved |
 | CC-FINAL | C | ◐ conditional (finishing packet pending) |
-| CC-ITER | C | ⏳ in progress |
+| CC-ITER | C | · not started |
 | CC-LOSS | C | · not started |
 | CC-OBST | C | · not started |
 | CC-ORIENT | C | ⏳ in progress |
-| CC-PIN | C | · not started |
+| CC-PIN | C | ⏳ in progress |
 | CC-SAME | C | ◐ conditional (finishing packet pending) |
 | CC-SAVE | C | · not started |
 | CC-SHAPE | C | ◐ conditional (finishing packet pending) |
@@ -593,7 +593,7 @@
 | CF-SEPARATE | F1 | · not started |
 | CF-TWIN | F1 | · not started |
 | CG-ATTAIN | G1a | ◐ conditional (finishing packet pending) |
-| CG-CENTER | G1a | ⏳ in progress |
+| CG-CENTER | G1a | · not started |
 | CG-COMPACT | G1a | ◐ conditional (finishing packet pending) |
 | CG-CONTRACT | G1a | ◐ conditional (finishing packet pending) |
 | CG-DEFS | G1a | ◐ conditional (finishing packet pending) |
