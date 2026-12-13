@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 11:38 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 11:40 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -62,24 +62,27 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Root | Target | Source | State |
 |---|---|---|---|
-| A-L2D | 1. the shape is C^{1,1/2+ε}: μ restricted to the unit circle | regularity.tex Thm main (1.4) | frozen, proof pending (`by sorry`) |
-| A-L1D | 2–3. c\|z\|^{1/4+ε} ≤ sd T(0,z) ≤ C\|z\|^{1/2−ε} | regularity.tex Thm main (1.3) | frozen, proof pending (`by sorry`) |
+| A-L2D | 1. the shape is C^{1,1/2+ε}: μ restricted to the unit circle | regularity.tex Thm main (1.4) | **sealed**; seal audit and nightly kernel replay pending (not yet proved) |
+| A-L1D | 2–3. c\|z\|^{1/4+ε} ≤ sd T(0,z) ≤ C\|z\|^{1/2−ε} | regularity.tex Thm main (1.3) | **sealed**; seal audit and nightly kernel replay pending (not yet proved) |
 | A-L3D | 4. sd T ≍ R(n,t) from the second differences, tail P(\|T−ng\| > Cx²R) ≤ e^{−x}, negative deviations | intrinsic.tex Thm main | **sealed**; seal audit and nightly kernel replay pending (not yet proved) |
 | A-L4aD | 4. d_t(u) ≍ u^p ⇒ sd T ≍ n^{(p−1)/(2p−1)} (p = 2: n^{1/3}) | intrinsic.tex Cor power | **sealed**; seal audit and nightly kernel replay pending (not yet proved) |
 | A-L4bD | 4. converse: sd T ≤ Cn^{1/3} ⇒ d_t(u) ≥ cu² | intrinsic.tex Cor power | **sealed**; seal audit and nightly kernel replay pending (not yet proved) |
-| A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
+| A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **sealed**; seal audit and nightly kernel replay pending (not yet proved) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (1)
+### Workers now (3)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| ASM-L6D | Sol medium | codex-2 | 8 min |
+| ASM-L6D | Sol medium | codex-2 | 10 min |
+| audit-AUD-74 | Opus | claude-14 | 1 min |
+| audit-AUD-75 | Opus | claude-5 | 1 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 11:39 | SEAL-LAT2 | bodies by exact FPPLattice.Provider.&lt;export&gt; binders (providers unconditional since FINW-05 5a97167 and FINW-04); manifest DRAFT_SORRY -&gt; SEALED |
 | 11:33 | FINW-05 | the deferred deliverables of 5 conditional packets, in order) (8 theorems) |
 | 11:30 | FINW-04 | the deferred deliverables of 2 conditional packets, in order) (5 theorems) |
 | 11:26 | REG-COLLISION | Packet REG-COLLISION (REG-8) (0 theorems) |
@@ -87,7 +90,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 11:19 | REG-CANCEL-fin | prove the deferred deliverables of REG-CANCEL) (3 theorems) |
 | 11:17 | SEAL-LAT1 | bodies by exact FPPLattice.Provider.&lt;export&gt; binders (providers unconditional since FINW-02, main b9d4671); manifest DRAFT_SORRY -&gt; SEALED |
 | 11:15 | REG-CANCEL | Packet REG-CANCEL (REG-7 localization and cancellation) (0 theorems) |
-| 11:14 | FINW-02 | the deferred deliverables of 25 conditional packets, in order) (34 theorems) |
 
 ### Audits
 
@@ -105,10 +107,10 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 ![Lean lines](hq/lines.svg)
 
 ```text
-DRAFT_ANCHORS: 4 (EvariancePassageTimeRpowBoundsOfAtomLtHalf, IsC1HolderOnCircleTimeConstantOfAtomLtHalf, MeasureAbsPassageTimeSubGtLeOfBoundsOfAtomLtHalf, PassageTimeOneThirdOfCurvatureBoundsOfAtomLtHalf)
+DRAFT_ANCHORS: 1 (PassageTimeOneThirdOfCurvatureBoundsOfAtomLtHalf)
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0 (enforced by the landing guard)
-SEALED: 16
+SEALED: 19
 ```
 
 Full node table: [hq/DETAILS.md](hq/DETAILS.md).
