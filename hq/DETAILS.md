@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 18:24 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 18:26 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -531,6 +531,8 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 18:24 | 204,810 | 1276 |
+| 2026-12-13 18:24 | 204,810 | 1276 |
 | 2026-12-13 18:22 | 204,810 | 1276 |
 | 2026-12-13 18:20 | 204,810 | 1276 |
 | 2026-12-13 18:17 | 204,810 | 1276 |
@@ -559,8 +561,6 @@
 | 2026-12-13 17:38 | 204,810 | 1276 |
 | 2026-12-13 17:36 | 204,810 | 1276 |
 | 2026-12-13 17:34 | 204,810 | 1276 |
-| 2026-12-13 17:33 | 204,810 | 1276 |
-| 2026-12-13 17:32 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -717,7 +717,7 @@
 | CM-STRICT | G2a | ✅ proved |
 | CM-TUBES | G2a | ✅ proved |
 | CM-UNITS | G2a | ✅ proved |
-| CM-VMAIN | G2a | 🟦 landed, audit pending |
+| CM-VMAIN | G2a | ✅ proved |
 | CU-DEF | U1 | ✅ proved |
 | CU-EXPLORE | U1 | ✅ proved |
 | CU-RUNS | U1 | ✅ proved |
@@ -745,7 +745,7 @@
 | CX-LOCAL | G2b | ✅ proved |
 | CX-NONE | G2b | ◐ conditional (finishing packet pending) |
 | CX-OUTSIDE | G2b | ◐ conditional (finishing packet pending) |
-| CX-PRESERVE | G2b | 🟦 landed, audit pending |
+| CX-PRESERVE | G2b | ✅ proved |
 | CX-PROTECT | G2b | ✅ proved |
 | CX-RESP | G2b | ◐ conditional (finishing packet pending) |
 | CX-RESTORE | G2b | ⏳ in progress |
