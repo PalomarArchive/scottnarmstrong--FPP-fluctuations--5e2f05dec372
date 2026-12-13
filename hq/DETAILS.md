@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 02:51 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 02:53 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -25,23 +25,23 @@
 | G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-0 (running), RATIO-EXT (running), ARR-A (planned), ARR-B (planned), ARR-C (planned), ARR-E (planned), ARR-H (planned), ARR-LA (planned), ARR-1 (planned), ARR-2 (planned), ARR-3 (planned), ARR-4 (planned), ARR-L (planned) | ⏳ in progress |
 | G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1a (planned), NEG-1b (planned) | · not started |
 | G-ratio | Prop ratio: (t/s)^ρ ≤ R(t)/R(s) ≤ C(t/s)^{7/10} | 316–354 | RATIO-1a (planned), RATIO-1b (planned), RATIO-2a (planned), RATIO-1c (planned) | · not started |
-| G-exp | Lemma exp: moment and tail at finite lengths | 360–379 | EXP-1 (landed) | 🟦 landed, audit pending |
+| G-exp | Lemma exp: moment and tail at finite lengths | 360–379 | EXP-1 (landed) | ✅ proved |
 | G-shape | Lemma shape | 385–391 | SHAPE-1 (landed) | 🟦 landed, audit pending |
 | G-direction | Lemma direction: cone condition | 393–409 | DIR-1 (landed), DIR-F (landed) | 🟦 landed, audit pending |
 | G-slab | Corollary slab | 411–421 | SLAB-1a2 (landed), SLAB-1b (planned) | ⏳ in progress |
 | G-flat | Lemma flat: E F(0) ≥ n, L⁴ bound, confinement | 423–437 | FLAT-0 (landed), FLAT-1 (running) | ⏳ in progress |
 | G-S | Dichotomy (S) | 441–445 | SLAB-1b (planned) | · not started |
-| G-fast | Lemma fast: fast balls | 447–459 | FAST-1 (planned) | · not started |
+| G-fast | Lemma fast: fast balls | 447–459 | FAST-1 (landed) | 🟦 landed, audit pending |
 | G-polylower | Prop polylower: q(n) ≥ c n^{1/20} under (S) | 461–487 | POLY-1 (running) | ⏳ in progress |
 | G-many | Corollary many: many record scales | 489–499 | MANY-1 (landed) | 🟦 landed, audit pending |
 | G-parity | Planar parity (side-crossing) lemma | 597–599 | GATE-a (landed) | ✅ proved |
-| G-gate | Prop gate: local change makes p a contact (aff, side, access, last) | 501–663 | GATE-0d (landed), GATE-0 (landed), GATE-b (running), GATE-c (running), GATE-d1 (running), GATE-d2 (running), GATE-e (running) | ⏳ in progress |
+| G-gate | Prop gate: local change makes p a contact (aff, side, access, last) | 501–663 | GATE-0d (landed), GATE-0 (landed), GATE-b (planned), GATE-c (running), GATE-d1 (running), GATE-d2 (running), GATE-e (running) | ⏳ in progress |
 | G-fresh | Lemma fresh | 670–687 | FRESH-1 (planned) | · not started |
 | G-usable | Lemma usable: P(𝒳_p) ≤ exp(−c(log h)²) | 689–728 | USABLE-1 (planned) | · not started |
 | G-boundJ | Prop boundJ: J(h) ≤ C h^C under (S) | 730–786 | BOUNDJ-1 (planned), BOUNDJ-2 (planned), BOUNDJ-3 (planned) | · not started |
 | G-flatinc | E(F(a)−F(b))² ≤ C(1+|a−b|); new maxima are records | 792–796 | FINAL-1a (landed), FINAL-1b (planned) | ⏳ in progress |
 | G-little | Var F(0) = o(Q²) along new maxima; contradiction | 797–806 | FINAL-2 (running) | ⏳ in progress |
-| G-tailup | Tail upgrade to (|T−μs|/(Cs^{1/3}))^{3/2} | 808–812 | FINAL-3 (landed) | 🟦 landed, audit pending |
+| G-tailup | Tail upgrade to (|T−μs|/(Cs^{1/3}))^{3/2} | 808–812 | FINAL-3 (landed) | ✅ proved |
 | G-final | Abstract main theorem; bridges to white noise and Poisson | 788–813 | FINAL-4a (landed), FINAL-4 (planned) | ⏳ in progress |
 | A-roots | Seal the four frozen roots A1–A4 | 53–71 | — | · not started |
 
@@ -49,6 +49,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 02:52 | `d52668e89` | FAST-1 |
 | 2026-12-13 02:50 | `9c91603dc` | SLAB-N |
 | 2026-12-13 02:50 | `daa453f35` | SLAB-1a2 |
 | 2026-12-13 02:49 | `e57c8148c` | GATE-0 |
@@ -94,6 +95,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 02:52 | 19,506 | 137 |
+| 2026-12-13 02:51 | 19,506 | 137 |
+| 2026-12-13 02:51 | 18,494 | 129 |
 | 2026-12-13 02:50 | 18,494 | 129 |
 | 2026-12-13 02:50 | 18,494 | 129 |
 | 2026-12-13 02:50 | 18,460 | 128 |
@@ -121,6 +125,3 @@
 | 2026-12-13 02:41 | 15,823 | 111 |
 | 2026-12-13 02:41 | 15,257 | 106 |
 | 2026-12-13 02:41 | 15,257 | 106 |
-| 2026-12-13 02:40 | 15,257 | 106 |
-| 2026-12-13 02:40 | 14,983 | 105 |
-| 2026-12-13 02:39 | 14,983 | 105 |

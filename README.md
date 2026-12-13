@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 02:51 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 02:53 UTC (refreshed every few minutes).*
 
-**Progress: 16 of 40 graph nodes proved (40%) · 8 landed and awaiting audit · 8 in progress · 8 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 18 of 40 graph nodes proved (45%) · 7 landed and awaiting audit · 8 in progress · 7 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -34,27 +34,27 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (12)
+### Workers now (11)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| ARR-0 | Sol medium | codex-2 | 0 min |
-| FINAL-2 | Sol medium | codex-2 | 10 min |
-| FLAT-1 | Sol medium | codex-2 | 11 min |
-| GATE-b | Sol medium | codex-2 | 8 min |
-| GATE-c | Sol medium | codex-2 | 4 min |
-| GATE-d1 | Sol medium | codex-2 | 8 min |
-| GATE-d2 | Sol medium | codex-2 | 8 min |
-| GATE-e | Sol medium | codex-2 | 2 min |
-| POLY-1 | Sol medium | codex-2 | 16 min |
-| RATIO-EXT | Sol medium | codex-2 | 0 min |
-| audit-AUD-12 | Opus | claude-14 | 4 min |
-| audit-AUD-13 | Opus | claude-13 | 4 min |
+| ARR-0 | Sol medium | codex-2 | 2 min |
+| FINAL-2 | Sol medium | codex-2 | 12 min |
+| FLAT-1 | Sol medium | codex-2 | 13 min |
+| GATE-c | Sol medium | codex-2 | 6 min |
+| GATE-d1 | Sol medium | codex-2 | 10 min |
+| GATE-d2 | Sol medium | codex-2 | 10 min |
+| GATE-e | Sol medium | codex-2 | 5 min |
+| POLY-1 | Sol medium | codex-2 | 18 min |
+| RATIO-EXT | Sol medium | codex-2 | 2 min |
+| audit-AUD-12 | Opus | claude-14 | 6 min |
+| audit-AUD-14 | Opus | claude-3 | 1 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 02:52 | FAST-1 | Lemma fast (fast-ball events from condition (S); translation) |
 | 02:50 | SLAB-N | slab_of_neg (assembly of slab_of_neg_of_dir with Lemma direction) |
 | 02:50 | SLAB-1a2 | Corollary slab conditional on negative and the free-route cone bound (slab_of_neg_of_dir) |
 | 02:49 | GATE-0 | shared curve API for Proposition gate (17 lemmas; public restatements of Strip helpers) |
@@ -63,12 +63,12 @@ Gaussian white noise or Poisson noise):
 | 02:47 | SHAPE-1 | Lemma shape (free and strip forms) |
 | 02:46 | EPS-POS | expose 0 &lt; ε₀ in the trial-scale exports of amp, cells, the Tube inputs and tube (repair of vacuous statements, D-11) |
 | 02:44 | LEDGER-2 | D-10..D-12, RV-3, RV-4 (R2-1 adopted) |
-| 02:43 | GATE-0d | definitions of §5 (net of directions, rotated coordinates, rectangle R, box B, z±, offset segments, Regular, tails, sources), text of notes/plan/GATE.md §3.1 |
 
 ### Audits
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-13 | PASS | 02:53 |
 | audit-AUD-10 | FAIL | 02:42 |
 | audit-AUD-11 | PASS | 02:42 |
 | audit-AUD-9 | PASS | 02:28 |
@@ -76,7 +76,6 @@ Gaussian white noise or Poisson noise):
 | audit-AUD-6 | PASS | 02:17 |
 | audit-AUD-7 | PASS | 02:16 |
 | audit-AUD-5 | PASS | 02:10 |
-| audit-AUD-4 | PASS | 02:06 |
 
 ![Lean lines](hq/lines.svg)
 
