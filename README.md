@@ -96,7 +96,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-13 20:52 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 20:54 UTC (refreshed every few minutes).*
 
 Four campaigns are planned in this repository: the root theorems of the continuum and lattice campaigns are proved, the planar campaign runs on its own branch, and the KPZ scaling limit has not yet started.
 
@@ -113,7 +113,7 @@ Four campaigns are planned in this repository: the root theorems of the continuu
 
 Third formalization in this repository, on its own branch `planar`, merged into `main` only when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
 
-**Progress: 200 of 202 packets proved (landed and audited) · 1 landed, audit pending · 0 conditional (finishing packet pending) · 0 in progress · 1 not started · 221,001 Lean lines on `planar` (tip `e97b4da`) · block architects: 30 of 14 done.**
+**Progress: 200 of 202 packets proved (landed and audited) · 1 landed, audit pending · 0 conditional (finishing packet pending) · 0 in progress · 1 not started · 221,001 Lean lines on `planar` (tip `889c670`) · block architects: 30 of 14 done.**
 
 ![planar progress](hq/progress-planar.svg)
 
@@ -125,8 +125,8 @@ Frozen files in `lean/FPPFluctuations/Frozen/Curvature/` on `planar`; exact Lean
 |---|---|---|---|
 | A-P1 | sd T(0,z) and E T(0,z) − μ(z) are both of order \|z\|^{1/3} (upper and lower bounds) | Thm 1.1 (main:size) | frozen, proof pending (`by sorry`) |
 | A-P2 | P(\|T(0,z) − μ(z)\| > C v² \|z\|^{1/3}) ≤ e^{−v} for v ≥ 1 | Thm 1.1 (main:tail) | frozen, proof pending (`by sorry`) |
-| A-P3 | the slope cost is C² with second derivative between two positive constants and Hölder on [−1,1] | Thm 1.1 (main:shape), §23 | frozen, proof pending (`by sorry`) |
-| A-P4 | the limit-shape boundary is C² with positive, Hölder curvature (chart \|t\| ≤ 1; the rest by symmetry) | Thm 1.1, §23 | frozen, proof pending (`by sorry`) |
+| A-P3 | the slope cost is C² with second derivative between two positive constants and Hölder on [−1,1] | Thm 1.1 (main:shape), §23 | **sealed**; seal audit and nightly kernel replay pending (not yet proved) |
+| A-P4 | the limit-shape boundary is C² with positive, Hölder curvature (chart \|t\| ≤ 1; the rest by symmetry) | Thm 1.1, §23 | **sealed**; seal audit and nightly kernel replay pending (not yet proved) |
 
 ### Recent planar landings
 
@@ -142,10 +142,10 @@ Frozen files in `lean/FPPFluctuations/Frozen/Curvature/` on `planar`; exact Lean
 | 18:56 | CK-RESAMPLE-fin | prove the deferred deliverables of CK-RESAMPLE) (1 theorems) |
 
 ```text
-DRAFT_ANCHORS (planar): 4 (evariance_and_mean_passageTime_oneThird_of_useful, measure_abs_passageTime_sub_gt_le_of_useful, contDiff_two_slopeCost_of_useful, curvature_limitShape_pos_holder_of_useful)
+DRAFT_ANCHORS (planar): 2 (evariance_and_mean_passageTime_oneThird_of_useful, measure_abs_passageTime_sub_gt_le_of_useful)
 UNREGISTERED_SORRIES (planar): 0 (enforced by the landing guard)
 DRAFT_IMPORT_VIOLATIONS (planar): 0 (enforced by the landing guard)
-SEALED (planar roots): 0
+SEALED (planar roots): 2
 ```
 
 ## Continuum campaign
@@ -183,14 +183,17 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT3 e66f76c, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 
-### Workers now (0)
+### Workers now (1)
 
-None running.
+| Job | Engine | Account | Running for |
+|---|---|---|---|
+| audit-AUD-PS1 | Opus | claude-5 | 0 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 20:53 | SEAL-PL1 | bodies by exact FPPCurvature.Provider.&lt;export&gt; binders (providers unconditional on planar); manifest DRAFT_SORRY -&gt; SEALED |
 | 20:52 | FINW-12 | the deferred deliverables of 12 conditional packets, in order) (18 theorems) |
 | 20:43 | CX-RESTORE | Packet CX-RESTORE (y:bands, y:restore, y:slack, y:key; pl:4842–4863) (1 theorems) |
 | 19:37 | CX-OUTSIDE-fin | prove the deferred deliverables of CX-OUTSIDE) (1 theorems) |
@@ -198,7 +201,6 @@ None running.
 | 19:23 | FINW-11 | the deferred deliverables of 9 conditional packets, in order) (15 theorems) |
 | 19:17 | CX-SPLICE | Packet CX-SPLICE (y:drop, (i), prescribed sites, y:lex, (ii), fig:splice; pl:4865–4916) (0 theorems) |
 | 19:14 | CK-CYL | Packet CK-CYL (o:cylinder) (0 theorems) |
-| 19:14 | CX-TYPA | Packet CX-TYPA (x:typical (the mass of 𝒰ᶜ); pl:5000–5004, 5036–5047) (0 theorems) |
 
 ### Audits
 
