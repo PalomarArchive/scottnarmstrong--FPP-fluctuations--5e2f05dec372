@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 14:58 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 15:00 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,9 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 15:00 | `b4eaf636e` | CA-MONGE |
+| 2026-12-13 14:59 | `602bb029e` | CZ-CHANGE, CZ-SAMPLE |
+| 2026-12-13 14:59 | `bd28d33af` | CF-GSHIFT, CU-EXPLORE |
 | 2026-12-13 14:56 | `3d60695db` | CB-RECORD |
 | 2026-12-13 14:52 | `62b320a1d` | CU-RUNS |
 | 2026-12-13 14:51 | `89a214738` | CM-DEFS |
@@ -401,6 +404,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 14:58 | 204,810 | 1276 |
 | 2026-12-13 14:56 | 204,810 | 1276 |
 | 2026-12-13 14:54 | 204,810 | 1276 |
 | 2026-12-13 14:53 | 204,810 | 1276 |
@@ -430,7 +434,6 @@
 | 2026-12-13 14:07 | 204,810 | 1276 |
 | 2026-12-13 14:05 | 204,810 | 1276 |
 | 2026-12-13 14:03 | 204,810 | 1276 |
-| 2026-12-13 14:01 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -442,7 +445,7 @@
 | CA-INIT | A | · not started |
 | CA-ITER | A | · not started |
 | CA-MAIN | A | · not started |
-| CA-MONGE | A | · not started |
+| CA-MONGE | A | 🟦 landed, audit pending |
 | CA-RATE | A | · not started |
 | CA-TILT | A | · not started |
 | CB-CELL | B | · not started |
@@ -486,11 +489,11 @@
 | CC-TWO | C | · not started |
 | CC-WIDTH | C | · not started |
 | CD-ADM | D | · not started |
-| CD-COUPLE | D | ⏳ in progress |
+| CD-COUPLE | D | · not started |
 | CD-INPUTS | D | · not started |
 | CD-NATFIN | D | · not started |
 | CD-NEGFIN | D | · not started |
-| CD-SMALLN | D | ⏳ in progress |
+| CD-SMALLN | D | · not started |
 | CD-SWAP | D | · not started |
 | CD-WINFIN | D | · not started |
 | CE-ALLWALK | E | · not started |
@@ -514,10 +517,10 @@
 | CF-BOX | F1 | · not started |
 | CF-COMPARE | F1 | · not started |
 | CF-CONTROL | F1 | · not started |
-| CF-DECOUPLE | F1 | ⏳ in progress |
-| CF-GCOV | F1 | · not started |
-| CF-GDENS | F1 | ⏳ in progress |
-| CF-GSHIFT | F1 | · not started |
+| CF-DECOUPLE | F1 | · not started |
+| CF-GCOV | F1 | ⏳ in progress |
+| CF-GDENS | F1 | · not started |
+| CF-GSHIFT | F1 | 🟦 landed, audit pending |
 | CF-GWALK | F1 | 🟦 landed, audit pending |
 | CF-NET | F1 | · not started |
 | CF-SEPARATE | F1 | · not started |
@@ -556,6 +559,19 @@
 | CJ-SHAPE | F2 | · not started |
 | CJ-SMOOTH | F2 | · not started |
 | CJ-TILTS | F2 | · not started |
+| CK-CYL | G1b | · not started |
+| CK-DEFS | G1b | · not started |
+| CK-EFFECT | G1b | · not started |
+| CK-MAKE | G1b | · not started |
+| CK-MANY | G1b | · not started |
+| CK-MOMENT | G1b | · not started |
+| CK-ODEFS | G1b | · not started |
+| CK-PROJECT | G1b | · not started |
+| CK-RATE | G1b | · not started |
+| CK-RENEW | G1b | · not started |
+| CK-RESAMPLE | G1b | · not started |
+| CK-TOTAL | G1b | · not started |
+| CK-TRIAL | G1b | · not started |
 | CM-DEFS | G2a | 🟦 landed, audit pending |
 | CM-ENDS | G2a | · not started |
 | CM-GLUE | G2a | · not started |
@@ -572,9 +588,9 @@
 | CM-UNITS | G2a | · not started |
 | CM-VMAIN | G2a | · not started |
 | CU-DEF | U1 | 🟦 landed, audit pending |
-| CU-EXPLORE | U1 | · not started |
+| CU-EXPLORE | U1 | 🟦 landed, audit pending |
 | CU-RUNS | U1 | 🟦 landed, audit pending |
-| CU-SHARP | U1 | · not started |
+| CU-SHARP | U1 | ⏳ in progress |
 | CU-SUPER | U1 | · not started |
 | CU-VDBK | U1 | · not started |
 | CV-BASE | U2 | 🟦 landed, audit pending |
@@ -610,10 +626,10 @@
 | CX-XDEFS | G2b | · not started |
 | CX-YDEFS | G2b | · not started |
 | CX-YMAIN | G2b | · not started |
-| CZ-CHANGE | FOUND | · not started |
+| CZ-CHANGE | FOUND | 🟦 landed, audit pending |
 | CZ-COND | FOUND | 🟦 landed, audit pending |
 | CZ-DEFS | FOUND | 🟦 landed, audit pending |
 | CZ-LAYER | FOUND | ⏳ in progress |
 | CZ-PRED | FOUND | · not started |
-| CZ-SAMPLE | FOUND | · not started |
+| CZ-SAMPLE | FOUND | 🟦 landed, audit pending |
 | CZ-USEFUL | FOUND | 🟦 landed, audit pending |
