@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 05:14 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 05:16 UTC (refreshed every few minutes).*
 
 **Progress: 39 of 40 graph nodes proved (98%) · 0 landed and awaiting audit · 1 in progress · 0 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -58,7 +58,7 @@ Exact Lean text of every proposed root and definition, with plain readings: [hq/
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| LD-C1 | Sol medium | codex-2 | 10 min |
+| LD-C1 | Sol medium | codex-2 | 12 min |
 
 ### Recent landings
 
