@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 02:20 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 02:22 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -13,12 +13,12 @@
 | G-array-W | White-noise square array (constructed) | 136–138 | ARR-W (landed) | ✅ proved |
 | G-shift-transport | Shift: deterministic copy transport, U′ ≤ U + C·#contacts | 139–143 | SHIFT-b (landed) | ✅ proved |
 | G-shift-explore | Shift: exploration, labels, ties, coupling | 132–138 | SHIFT-a (landed) | 🟦 landed, audit pending |
-| G-shift | Prop shift: ½E[(F(a)−F(b))² − (F(a+1)−F(b))²] ≤ C J(h₀) | 122–150 | SHIFT-c1 (landed), SHIFT-c (planned) | ⏳ in progress |
+| G-shift | Prop shift: ½E[(F(a)−F(b))² − (F(a+1)−F(b))²] ≤ C J(h₀) | 122–150 | SHIFT-c1 (landed), SHIFT-c (landed) | 🟦 landed, audit pending |
 | G-top | Lemma top: |p−q| ≤ C(h+|D(p)−D(q)|), window count | 152–174 | TOPL (landed) | ✅ proved |
 | G-env | ψ₁ scale q, envelope R, records, trial scales | 176–192 | REC-1 (landed) | ✅ proved |
 | G-rot | Rotation invariance of passage-time laws | §§3–5 | CELL-ROT (landed) | ✅ proved |
 | G-connect | Dyadic connection at a trial scale | 201–210 | CELL-1 (landed) | ✅ proved |
-| G-cellpair | Two cells at ψ₁ level | 211 | CELL-2a (landed) | 🟦 landed, audit pending |
+| G-cellpair | Two cells at ψ₁ level | 211 | CELL-2a (landed) | ✅ proved |
 | G-amp | slow / holder / amp at points; k-step moment | 213–227 | CELL-2b (running) | ⏳ in progress |
 | G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (planned), CELL-4 (running) | ⏳ in progress |
 | G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (running) | ⏳ in progress |
@@ -49,6 +49,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 02:22 | `41a2044f3` | SHIFT-c |
 | 2026-12-13 02:18 | `31396e4c0` | SHIFT-a |
 | 2026-12-13 02:15 | `83b948f88` | LEDGER-1 |
 | 2026-12-13 02:14 | `46dbb0a6d` | CELL-2a, FINAL-4a |
@@ -75,6 +76,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 02:22 | 11,055 | 76 |
+| 2026-12-13 02:21 | 11,055 | 76 |
+| 2026-12-13 02:20 | 10,585 | 75 |
 | 2026-12-13 02:18 | 10,585 | 75 |
 | 2026-12-13 02:18 | 10,585 | 75 |
 | 2026-12-13 02:18 | 10,585 | 75 |
@@ -102,6 +106,3 @@
 | 2026-12-13 02:05 | 5,896 | 46 |
 | 2026-12-13 02:05 | 5,511 | 45 |
 | 2026-12-13 02:04 | 5,511 | 45 |
-| 2026-12-13 02:04 | 5,198 | 44 |
-| 2026-12-13 02:03 | 5,198 | 44 |
-| 2026-12-13 02:03 | 4,250 | 37 |
