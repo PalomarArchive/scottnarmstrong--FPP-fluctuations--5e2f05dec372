@@ -7,8 +7,7 @@ public import FPPFluctuations.Lattice.CorChart.Defs
 public import CurvatureVariance.Statements.TimeConstant.IsTimeConstant
 public import CurvatureVariance.Statements.Weights.IsIIDWeights
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
-import FPPFluctuations.Curvature.Upper.Local.Moments
-import FPPFluctuations.Curvature.Upper.Cell.Extend
+import FPPFluctuations.Curvature.Upper.Local.ShortfallMoments
 
 /-! Uniform moments of the global shortfall in tilted coordinates (pl:1010–1050). -/
 
@@ -38,7 +37,7 @@ theorem upper_local_moments
       ∀ o : Vertex 1,
         ∫⁻ ω, upperLocalShortfall μ σ n t (envelopeB μ ρ Z n t) (upperWidth μ ρ Z n t)
             (upperSecant μ ρ Z n t) c ε H o ω ^ k ∂P ≤ ENNReal.ofReal C :=
-  upper_local_moments_of_inputs measure_exists_upperExtend_lt_le F hF P hP μ hμ ρ hρ hρ'
-    D X₀ Cw cq κ₀ hD hX₀ hCw hcq hκ₀ H ε hH hε
+  (upper_local_moments_uniform F hF P hP μ hμ ρ hρ hρ' D X₀ Cw cq κ₀ hD hX₀ hCw hcq hκ₀).imp
+    fun _ h => ⟨h.1, h.2 H ε hH hε⟩
 
 end FPPCurvature
