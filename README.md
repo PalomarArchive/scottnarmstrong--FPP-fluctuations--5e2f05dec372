@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 02:31 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 02:33 UTC (refreshed every few minutes).*
 
 **Progress: 14 of 40 graph nodes proved (35%) · 5 landed and awaiting audit · 1 in progress · 20 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -42,6 +42,8 @@ None running.
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 02:31 | CELL-3b | Lemma cells for cells, unconditional (assembly of CELL-3 with the CELL-2b chain moment) |
+| 02:31 | TUBE-F | Lemma tube and corollary tube2, unconditional (assembly) |
 | 02:28 | CELL-4 | rectangle estimate at every fixed length ratio (R2-1), conditional + assembled with CELL-2b chain |
 | 02:28 | TUBE-1 | Lemma tube and corollary tube2, conditional on the cell and rectangle estimates (*_of_cells); inputs Tube/Inputs |
 | 02:28 | CELL-3 | Lemma cells for cells at every lambda (conditional *_of_chain + orchestrator assembly with CELL-2b chain) |
@@ -50,8 +52,6 @@ None running.
 | 02:22 | SHIFT-c | Proposition shift (eq. increment): assembly |
 | 02:18 | SHIFT-a | first-arrival exploration, labels, ties (Fubini), copy coupling for Proposition shift |
 | 02:15 | LEDGER-1 | decisions D-4..D-9, deviations DV-1/2 RV-1/2, audit source notes |
-| 02:14 | CELL-2a | two cells at psi1 level at a trial scale (Lemma cells, l.211) |
-| 02:14 | FINAL-4a | bridges from the abstract main theorem to the four frozen roots (conditional, distinct names) |
 
 ### Audits
 
