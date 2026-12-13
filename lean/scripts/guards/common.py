@@ -38,6 +38,19 @@ def old_text(root: Path, commit: str, path: Path) -> str:
 COMPARATOR_CHALLENGES: tuple[str, ...] = (
     "Comparator/Poisson/Challenge.lean",
     "Comparator/WhiteNoise/Challenge.lean",
+    "Comparator/WhiteNoiseVariance/Challenge.lean",
+    "Comparator/PoissonVariance/Challenge.lean",
+    "Comparator/LatticeL1/Challenge.lean",
+    "Comparator/LatticeL2/Challenge.lean",
+    "Comparator/LatticeL3/Challenge.lean",
+    "Comparator/LatticeL4a/Challenge.lean",
+    "Comparator/LatticeL4b/Challenge.lean",
+    "Comparator/LatticeL5/Challenge.lean",
+    "Comparator/LatticeL6/Challenge.lean",
+    "Comparator/PlanarP1/Challenge.lean",
+    "Comparator/PlanarP2/Challenge.lean",
+    "Comparator/PlanarP3/Challenge.lean",
+    "Comparator/PlanarP4/Challenge.lean",
 )
 # Everything below is derived from the tuple above (never from the tree).
 COMPARATOR_KEYS: tuple[str, ...] = tuple(p.split("/")[1] for p in COMPARATOR_CHALLENGES)
@@ -51,6 +64,19 @@ COMPARATOR_MODULE_SPECS: frozenset[str] = frozenset(p[: -len(".lean")] for p in 
 COMPARATOR_THEOREMS: dict[str, tuple[str, ...]] = {
     "Poisson": ("FPPFluctuationsChallenge.lintegral_exp_rpow_passageTime_le_of_isPoissonProcess",),
     "WhiteNoise": ("FPPFluctuationsChallenge.lintegral_exp_rpow_passageTime_le_of_isWhiteNoise",),
+    "WhiteNoiseVariance": ("FPPFluctuationsChallenge.variance_passageTime_le_rpow_of_isWhiteNoise",),
+    "PoissonVariance": ("FPPFluctuationsChallenge.variance_passageTime_le_rpow_of_isPoissonProcess",),
+    "LatticeL1": ("FPPFluctuationsChallenge.evariance_passageTime_rpow_bounds_of_atom_lt_half",),
+    "LatticeL2": ("FPPFluctuationsChallenge.isC1HolderOnCircle_timeConstant_of_atom_lt_half",),
+    "LatticeL3": ("FPPFluctuationsChallenge.passageTime_scaleR_bounds_of_atom_lt_half",),
+    "LatticeL4a": ("FPPFluctuationsChallenge.evariance_passageTime_asymp_of_secondDiff_of_atom_lt_half",),
+    "LatticeL4b": ("FPPFluctuationsChallenge.secondDiff_ge_of_evariance_le_of_atom_lt_half",),
+    "LatticeL5": ("FPPFluctuationsChallenge.measure_abs_passageTime_sub_gt_le_of_bounds_of_atom_lt_half",),
+    "LatticeL6": ("FPPFluctuationsChallenge.passageTime_oneThird_of_curvatureBounds_of_atom_lt_half",),
+    "PlanarP1": ("FPPFluctuationsChallenge.evariance_and_mean_passageTime_oneThird_of_useful",),
+    "PlanarP2": ("FPPFluctuationsChallenge.measure_abs_passageTime_sub_gt_le_of_useful",),
+    "PlanarP3": ("FPPFluctuationsChallenge.contDiff_two_slopeCost_of_useful",),
+    "PlanarP4": ("FPPFluctuationsChallenge.curvature_limitShape_pos_holder_of_useful",),
 }
 COMPARATOR_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 COMPARATOR_LIB_LINES = ("lean_lib «Comparator» where", "  globs := #[.submodules `Comparator]")
