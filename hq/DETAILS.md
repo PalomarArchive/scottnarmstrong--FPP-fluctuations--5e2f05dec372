@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 20:42 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 20:44 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 20:43 | `55eba2989` | CX-RESTORE |
 | 2026-12-13 19:37 | `290b74dbb` | CX-OUTSIDE-fin |
 | 2026-12-13 19:33 | `196e8c6e2` | CX-HIT |
 | 2026-12-13 19:23 | `329cfa365` | FINW-11 |
@@ -555,6 +556,8 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 20:43 | 204,810 | 1276 |
+| 2026-12-13 20:42 | 204,810 | 1276 |
 | 2026-12-13 20:40 | 204,810 | 1276 |
 | 2026-12-13 20:38 | 204,810 | 1276 |
 | 2026-12-13 20:36 | 204,810 | 1276 |
@@ -583,8 +586,6 @@
 | 2026-12-13 19:53 | 204,810 | 1276 |
 | 2026-12-13 19:51 | 204,810 | 1276 |
 | 2026-12-13 19:48 | 204,810 | 1276 |
-| 2026-12-13 19:46 | 204,810 | 1276 |
-| 2026-12-13 19:44 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -772,7 +773,7 @@
 | CX-PRESERVE | G2b | ✅ proved |
 | CX-PROTECT | G2b | ✅ proved |
 | CX-RESP | G2b | ◐ conditional (finishing packet pending) |
-| CX-RESTORE | G2b | ⏳ in progress |
+| CX-RESTORE | G2b | 🟦 landed, audit pending |
 | CX-SEP | G2b | ✅ proved |
 | CX-SPLICE | G2b | ◐ conditional (finishing packet pending) |
 | CX-SWAP | G2b | ✅ proved |
