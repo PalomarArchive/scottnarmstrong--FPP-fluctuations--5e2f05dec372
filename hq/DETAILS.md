@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:51 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:53 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 16:51 | `910e4e524` | CJ-JOIN |
 | 2026-12-13 16:50 | `919482988` | CE-ROOT, CG-JOINED |
 | 2026-12-13 16:50 | `fef77eadc` | CB-CENTRAL |
 | 2026-12-13 16:49 | `cb12b6d23` | CD-INPUTS |
@@ -478,6 +479,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:53 | 204,810 | 1276 |
+| 2026-12-13 16:51 | 204,810 | 1276 |
+| 2026-12-13 16:51 | 204,810 | 1276 |
 | 2026-12-13 16:50 | 204,810 | 1276 |
 | 2026-12-13 16:49 | 204,810 | 1276 |
 | 2026-12-13 16:47 | 204,810 | 1276 |
@@ -505,9 +509,6 @@
 | 2026-12-13 16:06 | 204,810 | 1276 |
 | 2026-12-13 16:04 | 204,810 | 1276 |
 | 2026-12-13 16:02 | 204,810 | 1276 |
-| 2026-12-13 16:00 | 204,810 | 1276 |
-| 2026-12-13 15:58 | 204,810 | 1276 |
-| 2026-12-13 15:56 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -524,7 +525,7 @@
 | CA-TILT | A | ✅ proved |
 | CB-CELL | B | ✅ proved |
 | CB-CENTRAL | B | 🟦 landed, audit pending |
-| CB-DET | B | 🟦 landed, audit pending |
+| CB-DET | B | ✅ proved |
 | CB-FORCE | B | ◐ conditional (finishing packet pending) |
 | CB-FRAME | B | ✅ proved |
 | CB-LARGE | B | ✅ proved |
@@ -624,7 +625,7 @@
 | CJ-DEFS | F2 | ✅ proved |
 | CJ-GAUSS | F2 | · not started |
 | CJ-ITER | F2 | · not started |
-| CJ-JOIN | F2 | · not started |
+| CJ-JOIN | F2 | ◐ conditional (finishing packet pending) |
 | CJ-KAPPA | F2 | · not started |
 | CJ-LAYER | F2 | ◐ conditional (finishing packet pending) |
 | CJ-LOC | F2 | ◐ conditional (finishing packet pending) |
