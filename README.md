@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 05:06 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 05:08 UTC (refreshed every few minutes).*
 
 **Progress: 39 of 40 graph nodes proved (98%) · 0 landed and awaiting audit · 1 in progress · 0 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -56,12 +56,13 @@ Second formalization in this repository: the FPP agent's planar **lattice** draf
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| LD-C1 | Sol medium | codex-2 | 2 min |
+| LD-C1 | Sol medium | codex-2 | 4 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 05:06 | LAT-DEFS2 | minWeight takes [IsProbabilityMeasure F], definitionally FPP-Geodesics weightEssInf (AUD-30 note 4) |
 | 05:04 | PAPER-LAT | pinned lattice drafts of the FPP agent (13 tex+pdf, SHA256SUMS, PIN.md) for the lattice campaign |
 | 04:58 | LAT-DEFS | lattice definitions (slope chart g, d_t, R(s,t), minimum weight, C^{1,α} on the circle); admit CurvatureVariance.* imports (narrow modules; umbrella refused) for the lattice campaign — guard, unit test, mutation, AGENTS.md |
 | 04:30 | SEAL | providers apply the white-noise/Poisson bridges to Final.growthOfSquareArray; anchor bodies by exact Provider.x binders (seal.py); frozen guard OK, axioms clean, full kernel replay GUARD_OK (277 modules) |
@@ -69,7 +70,6 @@ Second formalization in this repository: the FPP agent's planar **lattice** draf
 | 04:19 | USABLE-b | regularity from the annular tests (regular_of_annTests_of_growth), conditional on (growth) |
 | 04:15 | USABLE-d | Lemma usable and its glue from Lemma fresh, conditional on the regularity theorem (USABLE-b) |
 | 04:12 | BOUNDJ-R | the contact-mass recursion and Proposition boundJ / FINAL-1b, conditional on Lemma usable (_of_usable_of_neg_of_growth) |
-| 04:11 | FRESH-c | Lemma fresh, conditional on (neg) and (growth) |
 
 ### Audits
 
