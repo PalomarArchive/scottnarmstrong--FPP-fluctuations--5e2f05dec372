@@ -1,24 +1,24 @@
 # HQ details
 
-*Updated 2026-12-13 02:12 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 02:14 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
 | I-K33 | Planar obstruction: no three disjoint arms (K₃,₃), bounded and unbounded forms | Lemma top, 151–174 | TOP-a (landed), TOP-b (landed), TOP-c (landed), TOP-d (landed) | ✅ proved |
 | I-VAR | Tail bound ⇒ variance bound (root deduction) | main theorem, 70 | VAR (landed) | ✅ proved |
 | G-strip | Strip metric d, V, F, two sources, types, contacts, band, crude count | 86–120 | STRIP-0 (landed), STRIP-1 (landed) | ✅ proved |
-| I-EXPLORE | Predictable reading of an i.i.d. array; copy coupling | shift proof, 132–136 | EXPLORE-1b (landed) | 🟦 landed, audit pending |
+| I-EXPLORE | Predictable reading of an i.i.d. array; copy coupling | shift proof, 132–136 | EXPLORE-1b (landed) | ✅ proved |
 | G-array | Square-array presentation: locality and covariance | 136–138 | ARR-DEF (landed) | 🟦 landed, audit pending |
 | G-array-P | Poisson square array (constructed) | 136–138 | ARR-P (landed) | 🟦 landed, audit pending |
 | G-array-W | White-noise square array (constructed) | 136–138 | ARR-W (landed) | 🟦 landed, audit pending |
 | G-shift-transport | Shift: deterministic copy transport, U′ ≤ U + C·#contacts | 139–143 | SHIFT-b (landed) | 🟦 landed, audit pending |
 | G-shift-explore | Shift: exploration, labels, ties, coupling | 132–138 | SHIFT-a (running) | ⏳ in progress |
-| G-shift | Prop shift: ½E[(F(a)−F(b))² − (F(a+1)−F(b))²] ≤ C J(h₀) | 122–150 | SHIFT-c1 (planned), SHIFT-c (running) | ⏳ in progress |
+| G-shift | Prop shift: ½E[(F(a)−F(b))² − (F(a+1)−F(b))²] ≤ C J(h₀) | 122–150 | SHIFT-c1 (landed), SHIFT-c (running) | ⏳ in progress |
 | G-top | Lemma top: |p−q| ≤ C(h+|D(p)−D(q)|), window count | 152–174 | TOPL (landed) | 🟦 landed, audit pending |
 | G-env | ψ₁ scale q, envelope R, records, trial scales | 176–192 | REC-1 (landed) | 🟦 landed, audit pending |
 | G-rot | Rotation invariance of passage-time laws | §§3–5 | CELL-ROT (landed) | 🟦 landed, audit pending |
 | G-connect | Dyadic connection at a trial scale | 201–210 | CELL-1 (landed) | 🟦 landed, audit pending |
-| G-cellpair | Two cells at ψ₁ level | 211 | CELL-2a (planned) | · not started |
+| G-cellpair | Two cells at ψ₁ level | 211 | CELL-2a (landed) | 🟦 landed, audit pending |
 | G-amp | slow / holder / amp at points; k-step moment | 213–227 | CELL-2b (running) | ⏳ in progress |
 | G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (running) | ⏳ in progress |
 | G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (running) | ⏳ in progress |
@@ -42,13 +42,15 @@
 | G-flatinc | E(F(a)−F(b))² ≤ C(1+|a−b|); new maxima are records | 792–796 | FINAL-1 (planned) | · not started |
 | G-little | Var F(0) = o(Q²) along new maxima; contradiction | 797–806 | FINAL-2 (planned) | · not started |
 | G-tailup | Tail upgrade to (|T−μs|/(Cs^{1/3}))^{3/2} | 808–812 | FINAL-3 (planned) | · not started |
-| G-final | Abstract main theorem; bridges to white noise and Poisson | 788–813 | FINAL-4a (planned), FINAL-4 (planned) | · not started |
+| G-final | Abstract main theorem; bridges to white noise and Poisson | 788–813 | FINAL-4a (landed), FINAL-4 (planned) | ⏳ in progress |
 | A-roots | Seal the four frozen roots A1–A4 | 53–71 | — | · not started |
 
 ## All landings
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 02:14 | `46dbb0a6d` | CELL-2a, FINAL-4a |
+| 2026-12-13 02:13 | `afeea0c97` | SHIFT-c1 |
 | 2026-12-13 02:10 | `c07ff02b7` | CELL-1 |
 | 2026-12-13 02:09 | `83322b28f` | ARR-W, SHIFT-b |
 | 2026-12-13 02:07 | `24dc95694` | GATE-a |
@@ -71,6 +73,12 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 02:14 | 9,248 | 65 |
+| 2026-12-13 02:13 | 9,046 | 62 |
+| 2026-12-13 02:13 | 9,248 | 65 |
+| 2026-12-13 02:13 | 8,639 | 61 |
+| 2026-12-13 02:13 | 8,639 | 61 |
+| 2026-12-13 02:12 | 8,393 | 60 |
 | 2026-12-13 02:10 | 8,393 | 60 |
 | 2026-12-13 02:10 | 8,393 | 60 |
 | 2026-12-13 02:09 | 8,393 | 60 |
@@ -95,9 +103,3 @@
 | 2026-12-13 02:00 | 4,123 | 35 |
 | 2026-12-13 01:58 | 4,123 | 35 |
 | 2026-12-13 01:58 | 4,123 | 35 |
-| 2026-12-13 01:58 | 3,420 | 31 |
-| 2026-12-13 01:56 | 3,420 | 31 |
-| 2026-12-13 01:56 | 3,420 | 31 |
-| 2026-12-13 01:56 | 3,212 | 27 |
-| 2026-12-13 01:54 | 3,212 | 27 |
-| 2026-12-13 01:52 | 3,212 | 27 |

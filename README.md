@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 02:12 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 02:14 UTC (refreshed every few minutes).*
 
-**Progress: 3 of 40 graph nodes proved (8%) · 10 landed and awaiting audit · 5 in progress · 22 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 4 of 40 graph nodes proved (10%) · 10 landed and awaiting audit · 6 in progress · 20 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -38,18 +38,21 @@ Gaussian white noise or Poisson noise):
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CELL-2b | Sol medium | codex-2 | 7 min |
-| CELL-3 | Sol medium | codex-2 | 6 min |
-| SHIFT-a | Sol medium | codex-2 | 13 min |
-| SHIFT-c | Sol medium | codex-2 | 1 min |
-| TUBE-1 | Sol medium | codex-2 | 9 min |
-| audit-AUD-6 | Opus | claude-3 | 1 min |
-| audit-AUD-7 | Opus | claude-3 | 1 min |
+| CELL-2b | Sol medium | codex-2 | 9 min |
+| CELL-3 | Sol medium | codex-2 | 8 min |
+| SHIFT-a | Sol medium | codex-2 | 15 min |
+| SHIFT-c | Sol medium | codex-2 | 3 min |
+| TUBE-1 | Sol medium | codex-2 | 11 min |
+| audit-AUD-6 | Opus | claude-3 | 3 min |
+| audit-AUD-7 | Opus | claude-3 | 3 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 02:14 | CELL-2a | two cells at psi1 level at a trial scale (Lemma cells, l.211) |
+| 02:14 | FINAL-4a | bridges from the abstract main theorem to the four frozen roots (conditional, distinct names) |
+| 02:13 | SHIFT-c1 | shift without the coupling: measurability of F, integrated crude bound, integrated minimum, stationarity |
 | 02:10 | CELL-1 | dyadic connection estimate at a trial scale (Lemma cells, connect) |
 | 02:09 | ARR-W | the white-noise square array (product law, locality, lattice covariance) |
 | 02:09 | SHIFT-b | deterministic copy transport U&#x27; &lt;= U + C #contacts (Proposition shift) |
@@ -58,8 +61,6 @@ Gaussian white noise or Poisson noise):
 | 02:05 | REC-1 | psi1 scale bounds, envelope o(t), records, trial scale of the envelope |
 | 02:03 | CELL-ROT | joint laws of passage times are invariant under proper rigid motions |
 | 02:03 | TOPL | Lemma top (contacts at comparable arrival times are close; window count) |
-| 02:01 | ARR-DEF | square arrays: full-measure good cells, measure-preserving glue and shifts, locality and covariance of the density |
-| 01:58 | EXPLORE-1b | predictable reading of an i.i.d. array is i.i.d.; copy coupling of the shift exploration (StandardBorel cells, D-4) |
 
 ### Audits
 
