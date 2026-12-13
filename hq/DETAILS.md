@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 07:44 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 07:45 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -87,7 +87,7 @@
 | L-SC-9 | identifying the central cost ⇒ Thm main (A) | scales.tex 543–590 | 1,750 | SC-CENTRAL (planned), SC-UPPER (planned), SC-CLOSE (running), SC-CORE (planned), SC-ASM-A (planned), SC-COR (planned) | ⏳ in progress |
 | L-SC-10 | Thm regular (B): `d_t(u) ≤ C_ε u^{3/2−ε}`, `R B³ ≥ c n` | scales.tex 595–652 | 1,750 | SC-REGDET (landed), SC-TUBE (planned), SC-FORCE-COV (running), SC-FORCE (planned), SC-ASM-B (planned) | ⏳ in progress |
 | L-POW-2 | the upper bound in second differences; contact estimate; Lemma firstC | power.tex 120–219 | 2,500 | POW-CONTACT (planned), POW-MAJORANT (landed), POW-PINCORE (landed) | ⏳ in progress |
-| L-POW-3 | direction control at a contact; Lemma orient | power.tex 220–329 | 3,500 | POW-DIRECT (running), POW-PINCORE (landed), POW-RARE (planned), POW-TEST (landed) | ⏳ in progress |
+| L-POW-3 | direction control at a contact; Lemma orient | power.tex 220–329 | 3,500 | POW-DIRECT (planned), POW-PINCORE (landed), POW-RARE (planned), POW-TEST (landed) | ⏳ in progress |
 | L-POW-4 | gain on separating pinned routes; Prop gain, Lemmas loss, patch | power.tex 330–483 | 5,000 | POW-COPY (landed), POW-ENDPOINT (planned), POW-GAIN (planned), POW-MONGE (landed), POW-MOVE (planned), POW-PATCH (running), POW-PINCORE (landed), POW-RAY (landed), POW-SAVE (planned), POW-TRANSFER (planned) | ⏳ in progress |
 | L-POW-5 | lower bound for errors on an interval of slopes; Prop obstruction, Lemma binary | power.tex 484–571 | 2,500 | POW-MONGE (landed), POW-OBSTRUCT (planned), POW-TREE (planned) | ⏳ in progress |
 | L-POW-6 | shrinking intervals; Lemma iteration, Cor firstwidth | power.tex 572–668 | 2,500 | POW-SHRINK (planned), POW-WIDTH (landed) | ⏳ in progress |
@@ -253,6 +253,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 07:44 | 71,810 | 497 |
 | 2026-12-13 07:43 | 71,810 | 497 |
 | 2026-12-13 07:43 | 71,810 | 497 |
 | 2026-12-13 07:43 | 71,464 | 494 |
@@ -282,4 +283,3 @@
 | 2026-12-13 07:35 | 66,271 | 458 |
 | 2026-12-13 07:34 | 66,271 | 458 |
 | 2026-12-13 07:33 | 66,271 | 458 |
-| 2026-12-13 07:33 | 65,922 | 455 |
