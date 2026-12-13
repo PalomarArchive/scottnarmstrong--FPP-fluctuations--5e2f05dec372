@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 18:48 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 18:50 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 18:49 | `9836db18a` | CJ-ASM-SIZE-r |
 | 2026-12-13 18:48 | `7b3dbe881` | CJ-SHAPE |
 | 2026-12-13 18:48 | `4ac026ed6` | CF-TWIN-fin |
 | 2026-12-13 18:44 | `6fc07d16c` | CF-TWIN |
@@ -541,6 +542,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 18:48 | 204,810 | 1276 |
 | 2026-12-13 18:46 | 204,810 | 1276 |
 | 2026-12-13 18:46 | 204,810 | 1276 |
 | 2026-12-13 18:44 | 204,810 | 1276 |
@@ -570,7 +572,6 @@
 | 2026-12-13 18:03 | 204,810 | 1276 |
 | 2026-12-13 18:01 | 204,810 | 1276 |
 | 2026-12-13 17:59 | 204,810 | 1276 |
-| 2026-12-13 17:57 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -681,12 +682,12 @@
 | CG-TEL | G1a | ✅ proved |
 | CG-TRANSFER | G1a | ✅ proved |
 | CG-WHOLE | G1a | ✅ proved |
-| CJ-ASM-SHAPE | F2 | · not started |
+| CJ-ASM-SHAPE | F2 | ⏳ in progress |
 | CJ-ASM-SIZE | F2 | ◐ conditional (finishing packet pending) |
 | CJ-BM | F2 | ◐ conditional (finishing packet pending) |
 | CJ-CRUDE | F2 | ✅ proved |
 | CJ-DEFS | F2 | ✅ proved |
-| CJ-GAUSS | F2 | ⏳ in progress |
+| CJ-GAUSS | F2 | · not started |
 | CJ-ITER | F2 | ◐ conditional (finishing packet pending) |
 | CJ-JOIN | F2 | ✅ proved |
 | CJ-KAPPA | F2 | ◐ conditional (finishing packet pending) |
@@ -762,7 +763,7 @@
 | CX-SEP | G2b | ✅ proved |
 | CX-SPLICE | G2b | ⏳ in progress |
 | CX-SWAP | G2b | ✅ proved |
-| CX-TYPA | G2b | ⏳ in progress |
+| CX-TYPA | G2b | · not started |
 | CX-TYPB | G2b | ✅ proved |
 | CX-UPPER | G2b | ◐ conditional (finishing packet pending) |
 | CX-VECTOR | G2b | ✅ proved |
