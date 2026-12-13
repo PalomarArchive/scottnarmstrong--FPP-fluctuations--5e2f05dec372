@@ -15,6 +15,7 @@ from test_lint_forbidden import EMPTY_MANIFEST, LAKEFILE, Tree  # noqa: E402
 PKGS = {
     "mathlib": ("lakefile.lean", "lean_lib «Mathlib» where\n  globs := #[.andSubmodules `Mathlib]\n"),
     "FPPVariance": ("lakefile.lean", "lean_lib CurvatureVariance where\n  globs := #[.andSubmodules `CurvatureVariance]\n\nlean_lib IsotropicVariance where\n  globs := #[.andSubmodules `IsotropicVariance]\n\nlean_lib Audit where\n  globs := #[.submodules `Audit]\n"),
+    "AhlbergHoffman": ("lakefile.lean", "lean_lib AhlbergHoffman where\n  globs := #[.andSubmodules `AhlbergHoffman]\n\nlean_lib AhlbergHoffmanTools where\n  globs := #[.submodules `AhlbergHoffmanTools]\n\nlean_lib AhlbergHoffmanAudit where\n  globs := #[.submodules `AhlbergHoffmanAudit]\n"),
     "batteries": ("lakefile.toml", 'name = "batteries"\n\n[[lean_lib]]\nname = "Batteries"\n'),
     "aesop": ("lakefile.toml", 'name = "aesop"\n\n[[lean_lib]]\nname = "Aesop"\n'),
 }
@@ -116,6 +117,14 @@ class Imports(unittest.TestCase):
         self.assertEqual(self.errs(root), [])
         root = self.make({"Proj/A.lean": "module\nimport CurvatureVariance\n"})
         self.assertEqual(self.errs(root), ["Proj/A.lean:2:disallowed-import:CurvatureVariance"])
+
+    def test_ahlberghoffman_modules_allowed_umbrella_and_tools_refused(self):
+        # lattice campaign (D-18): narrow FPP-Geodesics modules are admitted; the umbrella, the tools and the audit library are not
+        root = self.make({"Proj/A.lean": "module\nimport AhlbergHoffman.Strict.Foo\n"})
+        self.assertEqual(self.errs(root), [])
+        for bad in ("AhlbergHoffman", "AhlbergHoffmanTools.X", "AhlbergHoffmanAudit.X"):
+            root = self.make({"Proj/A.lean": f"module\nimport {bad}\n"})
+            self.assertEqual(self.errs(root), [f"Proj/A.lean:2:disallowed-import:{bad}"], bad)
 
     def test_unknown_root_forbidden_all_forms(self):
         for form in ("import Rogue.X", "public import Rogue.X", "meta import Rogue.X", "import all Rogue.X"):

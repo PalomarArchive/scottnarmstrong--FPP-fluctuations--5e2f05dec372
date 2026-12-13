@@ -39,10 +39,12 @@ META_ROOTS = {"Lean", "Qq", "Lake"}
 # its root from this set by a reviewed --policy change.
 # Lattice campaign (2026-12-13, Scott: formalize the lattice drafts on top of AB's lattice library): `CurvatureVariance.*` modules of the
 # same pinned FPPVariance are admitted (narrow modules only; the umbrella stays refused).
-FORBIDDEN_ROOTS = {"Audit", "docs",
+# FPP-Geodesics (lake package AhlbergHoffman, D-18): `AhlbergHoffman.*` modules are admitted (narrow modules; the umbrella is refused);
+# its tool and comparator libraries are not.
+FORBIDDEN_ROOTS = {"Audit", "docs", "AhlbergHoffmanTools", "AhlbergHoffmanAudit",
                    "Batteries", "Aesop", "Plausible", "LeanSearchClient", "ImportGraph", "ProofWidgets", "Cli"}
 # Whole-library umbrellas (import the narrowest module instead).
-FORBIDDEN_UMBRELLAS = {"Mathlib", "IsotropicVariance", "CurvatureVariance"}
+FORBIDDEN_UMBRELLAS = {"Mathlib", "IsotropicVariance", "CurvatureVariance", "AhlbergHoffman"}
 _TOKEN = re.compile(rf"({_IDENT}(?:\.{_IDENT})*)|(\S)")
 Module = tuple[str, ...]
 

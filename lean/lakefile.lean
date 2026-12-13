@@ -24,6 +24,11 @@ require mathlib from git
 require FPPVariance from git
   "https://github.com/nitromannitol/FPP-variance.git" @ "95ee324efc21343ba0149ef092418dffaf728ace"
 
+-- Lattice campaign (D-18): Ahlberg–Bou-Rabee–Hoffman's FPP-Geodesics, for ABG Theorem D (strict convexity of the
+-- shape), long paths with many high edges, Harris and BK.  It resolves against the FPPVariance pin above.
+require AhlbergHoffman from git
+  "https://github.com/nitromannitol/FPP-Geodesics.git" @ "9e730be7ed4d18f8fbc5b5d78447c65f77e258cd"
+
 @[default_target]
 lean_lib «FPPFluctuations» where
   globs := #[.andSubmodules `FPPFluctuations]
