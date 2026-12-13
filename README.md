@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 09:38 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 09:40 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 25 of 72 nodes proved · 23 landed, audit pending · 20 in progress · 4 not started · 113,632 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 25 of 72 nodes proved · 23 landed, audit pending · 20 in progress · 4 not started · 116,176 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -70,21 +70,34 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (6)
+### Workers now (16)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| COR-MAIN | Sol medium | codex-2 | 0 min |
-| INT-LOCAL-CAPS | Sol medium | codex-2 | 2 min |
-| POW-ALLC | Sol medium | codex-2 | 1 min |
-| POW-ENDPOINT | Sol medium | codex-2 | 22 min |
-| POW-OBSTRUCT | Sol medium | codex-2 | 1 min |
-| POW-SAVE | Sol medium | codex-2 | 0 min |
+| COR-MAIN | Sol medium | codex-2 | 2 min |
+| INT-LOCAL-CAPS | Sol medium | codex-2 | 4 min |
+| P-DROP-a-fin | Sol medium | codex-2 | 0 min |
+| P-DROP-b | Sol medium | codex-2 | 0 min |
+| POW-ALLC | Sol medium | codex-2 | 3 min |
+| POW-CONTACT | Sol medium | codex-2 | 1 min |
+| POW-ENDPOINT | Sol medium | codex-2 | 25 min |
+| POW-OBSTRUCT | Sol medium | codex-2 | 3 min |
+| POW-SAVE | Sol medium | codex-2 | 2 min |
+| REG-FLATMEAN | Sol medium | codex-2 | 1 min |
+| audit-AUD-46 | Opus | claude-2 | 0 min |
+| audit-AUD-47 | Opus | claude-3 | 0 min |
+| audit-AUD-49 | Opus | claude-13 | 0 min |
+| audit-AUD-50 | Opus | claude-14 | 0 min |
+| audit-AUD-51 | Opus | claude-5 | 0 min |
+| audit-AUD-52 | Opus | claude-2 | 0 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 09:39 | INT-CUTS | Packet INT-CUTS (Many bounded, eligible pieces of a free geodesic) (0 theorems) |
+| 09:38 | COR-COUNT-fin | prove the deferred deliverables of COR-COUNT) (2 theorems) |
+| 09:38 | P-DROP-a | Packet P-DROP-a (thin-tube lowering and preserved prefixes) (2 theorems) |
 | 09:37 | POW-SHRINK | Packet POW-SHRINK (POW-6) (1 theorems) |
 | 09:36 | INT-NOMEET-DOMAIN | Packet INT-NOMEET-DOMAIN (Domain comparison for physical minima) (1 theorems) |
 | 09:35 | POW-TREE | Packet POW-TREE (POW-5) (0 theorems) |
@@ -96,13 +109,12 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 09:28 | POW-TRANSFER-b | Packet POW-TRANSFER-b (continuation of POW-TRANSFER) (0 theorems) |
 | 09:28 | ASM-L2D | Packet ASM-L2D (Improved Hölder exponent for the shape) (0 theorems) |
 | 09:28 | ASM-L4bD | Packet ASM-L4bD (Converse intrinsic quadratic lower bound) (0 theorems) |
-| 09:27 | ASM-L3D | Packet ASM-L3D (Intrinsic fluctuation bounds) (0 theorems) |
-| 09:25 | REG-LOW | Packet REG-LOW (REG-4 Proposition low) (0 theorems) |
 
 ### Audits
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-48 | no verdict | 09:39 |
 | audit-AUD-45 | PASS | 08:46 |
 | audit-AUD-43 | FAIL | 08:46 |
 | audit-AUD-42 | FAIL | 08:44 |
@@ -110,7 +122,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-44 | FAIL | 08:36 |
 | audit-AUD-41 | PASS | 08:35 |
 | audit-AUD-40 | PASS | 08:34 |
-| audit-AUD-37 | PASS | 07:23 |
 
 ![Lean lines](hq/lines.svg)
 
