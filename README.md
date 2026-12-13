@@ -24,14 +24,14 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 11:50 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 11:51 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
-| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 68 of 72 nodes proved · 0 conditional · 3 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 69 of 72 nodes proved · 0 conditional · 2 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 68 of 72 nodes proved · 3 landed, audit pending · 0 conditional (finishing packet pending) · 0 in progress · 1 not started · 159,256 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 69 of 72 nodes proved · 2 landed, audit pending · 0 conditional (finishing packet pending) · 0 in progress · 1 not started · 159,256 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -70,12 +70,11 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **sealed**; seal audit and nightly kernel replay pending (not yet proved) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **sealed**; seal audit and nightly kernel replay pending (not yet proved) |
 
-### Workers now (2)
+### Workers now (1)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| audit-AUD-76 | Opus | claude-13 | 6 min |
-| audit-AUD-77 | Opus | claude-14 | 1 min |
+| audit-AUD-77 | Opus | claude-14 | 2 min |
 
 ### Recent landings
 
@@ -94,6 +93,7 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-76 | FAIL | 11:51 |
 | audit-AUD-75 | PASS | 11:44 |
 | audit-AUD-74 | PASS | 11:42 |
 | audit-AUD-73 | PASS | 11:33 |
@@ -101,7 +101,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-70 | PASS | 11:23 |
 | audit-AUD-71 | PASS | 11:23 |
 | audit-AUD-62 | FAIL | 11:15 |
-| audit-AUD-66 | PASS | 11:13 |
 
 ![Lean lines](hq/lines.svg)
 
