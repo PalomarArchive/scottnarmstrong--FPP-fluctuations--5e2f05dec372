@@ -76,21 +76,21 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 |---|---|---|---|
 | INT-CHAIN-DISCRETE | Sol medium | codex-2 | 3 min |
 | INT-LIMIT-POINT | Sol medium | codex-2 | 4 min |
-| INT-NEAR-DIAG | Sol medium | codex-2 | 5 min |
-| INT-NEGATIVE | Sol medium | codex-2 | 2 min |
+| INT-NEAR-DIAG | Sol medium | codex-2 | 6 min |
+| INT-NEGATIVE | Sol medium | codex-2 | 3 min |
 | INT-PIN | Sol medium | codex-2 | 2 min |
-| INT-RETURN-LOWER | Sol medium | codex-2 | 1 min |
+| INT-RETURN-LOWER | Sol medium | codex-2 | 2 min |
 | INT-RETURN-PIN | Sol medium | codex-2 | 1 min |
 | INT-STRIP-WINDOW | Sol medium | codex-2 | 5 min |
 | INT-SUPPORT-JOIN | Sol medium | codex-2 | 0 min |
-| INT-SUPPORT | Sol medium | codex-2 | 0 min |
+| INT-SUPPORT | Sol medium | codex-2 | 1 min |
 | INT-ZERO-LOCAL | Sol medium | codex-2 | 5 min |
-| INT-ZERO-SOFT | Sol medium | codex-2 | 3 min |
+| INT-ZERO-SOFT | Sol medium | codex-2 | 4 min |
 | P-DROP-b | Sol medium | codex-2 | 22 min |
 | POW-SAVE | Sol medium | codex-2 | 24 min |
-| REG-MEAN | Sol medium | codex-2 | 11 min |
+| REG-MEAN | Sol medium | codex-2 | 12 min |
 | SC-BAL-SHIFT | Sol medium | codex-2 | 14 min |
-| audit-AUD-59 | Opus | claude-14 | 5 min |
+| audit-AUD-59 | Opus | claude-14 | 6 min |
 
 ### Recent landings
 
