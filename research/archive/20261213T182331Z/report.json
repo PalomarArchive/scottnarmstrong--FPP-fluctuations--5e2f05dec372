@@ -1,0 +1,34 @@
+{
+  "checked_at_utc": "2026-12-13T18:23:32+00:00",
+  "manifest_sha256": "855abb20bfaa55192bc231ffae7ea55477a3796b6fb2b8fdcac1bee69c170bd3",
+  "file_count": 3,
+  "bitcoin_proof_count": 0,
+  "pending_attestations": {
+    "https://finney.calendar.eternitywall.com": 3,
+    "https://bob.btc.calendar.opentimestamps.org": 3,
+    "https://btc.calendar.catallaxy.com": 3,
+    "https://alice.btc.calendar.opentimestamps.org": 3
+  },
+  "headers": [],
+  "proofs": [
+    {
+      "file": "SHA256SUMS",
+      "sha256": "855abb20bfaa55192bc231ffae7ea55477a3796b6fb2b8fdcac1bee69c170bd3",
+      "proof_sha256": "f5deee2f1d01d1c7bf735aa1501aa76541a0309f18095d42212474a4e5d9b624",
+      "block_heights": []
+    },
+    {
+      "file": "boundary.pdf",
+      "sha256": "0b2ec5b70d759f3c0852a91183dd76d145c2ea7187c43bc20bc3e1deae703931",
+      "proof_sha256": "763cab187cff162634a8de30e59b182b6b67c91fda9d54f47a3cdad9ccb3324f",
+      "block_heights": []
+    },
+    {
+      "file": "boundary.tex",
+      "sha256": "60e2c4f1db83ce2aaf7c58b4e3b2987dc3f8cce20fddc0857c538097442044fb",
+      "proof_sha256": "c97f2eb95d0e9ec3050250878f3f27548483191f9214fec767d2a0f2548f7e8e",
+      "block_heights": []
+    }
+  ],
+  "verification": "Local SHA-256 and OTS receipt checks. No confirmed Bitcoin attestation yet."
+}

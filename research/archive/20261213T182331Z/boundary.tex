@@ -1,0 +1,591 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools,bm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,array,enumitem}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,patterns}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr,needspace}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{lowerline}{RGB}{23,73,125}
+\definecolor{upperline}{RGB}{169,68,31}
+\definecolor{guide}{RGB}{100,106,115}
+\definecolor{saving}{RGB}{0,104,89}
+\definecolor{window}{RGB}{214,231,236}
+\tikzset{flow/.style={-{Stealth[length=2.1mm]},line width=.73pt},
+ pathA/.style={draw=lowerline,line width=1.25pt,line join=round},
+ pathB/.style={draw=upperline,line width=1.25pt,line join=round,dash pattern=on 5pt off 1.8pt},
+ trace/.style={draw=guide,densely dashed},markpoint/.style={fill=black,circle,inner sep=1.25pt}}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,bookmarksopen=true,bookmarksopenlevel=0,
+ pdftitle={One boundary profile determines the directed landscape},
+ pdfsubject={A Brownian criterion in one direction for planar first-passage percolation.}}
+\usepackage{bookmark}
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=.25em,topsep=.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\renewcommand{\headrulewidth}{.35pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\interfootnotelinepenalty=10000
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=4000
+\brokenpenalty=10000
+\raggedbottom
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diff}{\mathop{}\!\mathrm d}
+\newcommand{\K}{\mathcal K}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ie}{\mathrm i}
+\newcommand{\nearest}[1]{\lfloor #1\rceil}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\step}[1]{\smallskip\noindent\emph{#1.}\enspace}
+\newcommand{\Or}{\mathcal O}
+\newcommand{\law}{\overset{\rm law}{=}}
+\newcommand{\dd}{\mathfrak d}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\clip}{clip}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{2.25em}}
+\makeatother
+\newcommand{\mg}{\mathfrak g}
+\newcommand{\TV}{\operatorname{TV}}
+\date{}
+\begin{document}
+\markboth{One boundary profile determines the directed landscape}{}
+\thispagestyle{plain}
+\begin{center}
+  {\Large One boundary profile determines the directed landscape\par}
+\end{center}
+\begin{abstract}
+In planar first-passage percolation, fix a distant destination and vary the start along a transverse line. A Brownian limit for this profile is equivalent to convergence of the entire passage field to the directed landscape. We assume a pointwise tail bound on the one-third scale and two quadratic bounds on the shape at one tangent. We also show that the current identity in the continuum criterion of~\cite{L} follows, up to a change of time, from invariance at zero slope.
+\end{abstract}
+
+\section{A test with one destination}\label{sec:one}
+
+Let~$T$ be first-passage time on the unoriented edges of~$\Z^2$ with independent, identically distributed nonnegative weights of finite exponential moment. Assume the time constant~$\mg$ is a norm and, for some~$c,C,\omega>0$,
+\begin{equation}\label{eq:tail}
+ \PP\big(|T(0,z)-\mg(z)|>v|z|^{1/3}\big)
+       \le C\exp(-c v^\omega)\qquad(z\ne0,\ v\ge1)\,.
+\end{equation}
+Fix a slope~$\theta$. Put~$g(t)=\mg(1,t)$ and assume that for some~$p$ and~$\eta>0$,
+\begin{equation}\label{eq:curv}
+ c u^2\le H(u):=g(\theta+u)-g(\theta)-pu\le C u^2
+               \qquad(|u|\le\eta)\,.
+\end{equation}
+In particular~$p=g'(\theta)$. Take integers~$M=M_n$ with~$M/n\to\infty$ and a destination~$v_M=(M,\nearest{M\theta})$. Here~$\nearest{\cdot}$ denotes nearest integer. At~$x=i/n^{2/3}$, $i\in\Z$, set
+\begin{equation}\label{eq:pin}
+ V_n(x)=\frac{T((0,i),v_M)-T(0,v_M)+pi}{n^{1/3}}\,.
+\end{equation}
+Interpolate linearly. Let~$W$ be standard two-sided Brownian motion. For~$\sigma>0$ set
+\begin{equation}\label{eq:units}
+ r_n=n^{2/3}H(n^{-1/3})\,,\qquad
+ a_n=\left(\frac{\sigma^2}{2r_n^2}\right)^{1/3}\,,\qquad b_n=r_n a_n^2\,.
+\end{equation}
+Put~$P(z)=z_2-\theta z_1$ and~$\ell(z)=z_1g(\theta)+pP(z)$. Send~$u$ to~$(x,s)=(P(u)/(a_n n^{2/3}),u_1/n)$ and~$v$ to~$(y,t)$ by the same rule. Define
+\begin{equation}\label{eq:kernel}
+ K^{(n)}(x,s;y,t)=\frac{\ell(v-u)-T(u,v)}{b_n n^{1/3}}\,.
+\end{equation}
+Interpolate first in the two spatial variables, then in the two times at fixed spatial coordinates.
+
+\begin{maintheorem}\label{th:main}
+Assume~\eqref{eq:tail}--\eqref{eq:curv}. The following are equivalent, with convergence in law for the local uniform topology.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item $V_n\Rightarrow\sigma W$ for one choice of~$M_n/n\to\infty$.
+ \item $K^{(n)}\Rightarrow\LL$, the directed landscape of~\cite{DOV}, on~$\{s<t\}$.
+\end{enumerate}
+If either holds then~\textup{(i)} holds for every such choice, and
+\begin{equation}\label{eq:tangent}
+ \frac{H(hu)}{H(h)}\longrightarrow u^2
+       \qquad\text{locally uniformly in }u\in\R\quad(h\downarrow0)\,.
+\end{equation}
+\end{maintheorem}
+
+The ratio in~\eqref{eq:tangent} allows a slowly varying factor. When~$g''(\theta)$ exists, $r_n\to g''(\theta)/2$ and we recover the fixed units of~\cite{L}. The proof also applies along any subsequence, with~\eqref{eq:tangent} then asserted at~$h=n^{-1/3}$ along that subsequence. One may vary~$\theta$ in a bounded interval if~\eqref{eq:curv} holds uniformly, and~$\sigma$ in a compact subset of~$(0,\infty)$ if one writes~$V_n/\sigma\Rightarrow W$.
+
+The pointwise bound~\eqref{eq:tail} leaves open the joint law of the increments in~\eqref{eq:pin}. Section~\ref{sec:prices} explains how a special case of~\cite[(22.15)]{P} supplies this law. For the equivalence itself we use two ideas. An order argument compares all distant horizons with one finite strip. In the continuum a small-time calculation determines the mean height change from invariance of the increments alone.
+\section{The current is determined by the increments}\label{sec:current}
+
+Let~$K_{s,t}(x,y)$ satisfy the assumptions of~\cite[Section~2]{L} through~(2.7). These are continuity on~$\{s<t\}$, space and time stationarity, independence on disjoint time intervals, composition by maximization, the geometric estimates and approximation by local increasing functions of independent variables. Write
+\begin{equation*}
+ K_t=K_{0,t}\,,\qquad \K_t^* f(x)=\inf_y\{f(y)-K_t(x,y)\}\,,\qquad f^\circ=f-f(0)\,.
+\end{equation*}
+Let~$B=\sqrt2 W$ be independent of~$K$ and put~$B_d(y)=B(y)+dy$.
+
+\begin{maintheorem}\label{th:rigid}
+Assume~$(\K_t^* B)^\circ\law B$ for every~$t>0$. There is a constant~$\tau>0$ such that
+\begin{equation}\label{eq:current}
+ (\K_t^* B_d)^\circ\law B_d\,,\qquad
+ -\E[\K_t^* B_d(0)]=\tau t d^2/4\qquad(t>0,\ d\in\R)\,.
+\end{equation}
+Consequently~$K_{s,t}(x,y)\law\LL(x,\tau s;y,\tau t)$ jointly in all arguments.
+\end{maintheorem}
+
+\begin{proof}
+\step{Tilting the two ends}
+Fix~$t>0$, set~$X=B$, $Y=\K_t^*X$, $D=X-Y$ and write~$m(t,d)=-\E[\K_t^*B_d(0)]$. For a finite set~$J$ and a bounded Lipschitz function~$\phi$ on~$\R^J$, let~$U=\phi(Y^\circ|_J)$. Use the endpoint weight
+\begin{equation*}
+ L_R(d,X)=\exp\left(\tfrac d2(X(R)-X(-R))-\tfrac12 R d^2\right)\,.
+\end{equation*}
+We claim that for real~$d$ close to zero, as the integer~$R$ tends to infinity,
+\begin{equation}\label{eq:opp}
+ \E[L_R(d,X)U]-\E[L_R(d,Y^\circ)U]\longrightarrow0\,.
+\end{equation}
+
+Apply~\cite[Lemmas~3.2 and~3.3]{L}, which use no current identity. With~$U$ in place of the maximum, the expectation in~\cite[(3.6)]{L} becomes
+\begin{equation*}
+ \E\left[\exp\big(\lambda X(-R)+\mu X(R)-R(\lambda^2+\mu^2)+(\lambda+\mu)D(0)+uU\big)\right]\,.
+\end{equation*}
+Subtract from its logarithm the logarithm with~$Y$ at the two ends. The difference converges analytically near zero to a sum of a function of~$\lambda$ and a function of~$\mu$. Indeed, the convergence argument there restricts the maxima defining~$D(x)$ for~$x\in J\cup\{0\}$ to~$[-R,R]$ and clips them at~$\pm R^2$. The new central test stays bounded. In the cumulant argument each term involving an end change~$D(\pm R)$ and the central test has an unused interval of length comparable to~$R$ separating two nonempty groups. The approximation of the central test in every fixed~$L^q$ follows by Lipschitz continuity from~$Y^\circ(x)=X(x)-D(x)+D(0)$. These are the only properties of the test used there. Set~$(\lambda,\mu)=(-d/2,d/2)$. At~$u=0$ both expectations are one. Differentiating the difference of logarithms in~$u$ at zero proves~\eqref{eq:opp}.
+
+\step{Analyticity in the drift}
+The second expectation in~\eqref{eq:opp} equals~$\E[\phi(B_d|_J)]$ for real~$d$ and large~$R$, since~$Y^\circ$ is Brownian. It extends to an entire function of~$d$ by taking a fixed such~$R$. The first expectation converges locally uniformly in complex~$d$. The same holds with~$D(0)$ in place of~$U$. To see this, compare radii~$R,R+1$ using the same restriction to~$[-R,R]$ at both radii, now without clipping. With the restriction the expectations coincide by independence of the outer Brownian increments. The replacements fail with probability at most~$C\exp(-cR^2)$ by~\cite[Lemma~3.2]{L} and its proof. The restricted~$D(0)$ lies between~$K_t(0,0)$ and~$D(0)$, so has bounded fourth moment. On compact sets in~$d$ the endpoint weights have~$L^4$ norm at most~$C\exp(CR)$. H\"older's inequality gives the summable bound~$C\exp(CR-cR^2)$ for successive differences.
+
+For real~$d$, weighting~$X$ adds the drift~$d\clip(y,-R,R)$. The parabolic upper bound~\cite[(2.3)]{L} and the competitor~$y=0$ permit passage to the limit, also in mean for the height. Indeed the added drift is bounded by~$|d||y|$, so the optimizing locations stay in a common random compact interval at each fixed start. Thus the two entire limits in~\eqref{eq:opp} agree for small real~$d$ and hence everywhere. As~$J,\phi$ are arbitrary, this proves the first identity in~\eqref{eq:current}. With the test~$D(0)$ the first limit is the entire extension of~$m(t,\cdot)$.
+
+\step{The third derivative}
+Composition, the first identity and independence give
+\begin{equation}\label{eq:add}
+ m(s+t,d)=m(s,d)+m(t,d)\,.
+\end{equation}
+The common height of the continuation passes through the infimum as an additive constant. It need not be independent of its increments. By the geometric bounds and Brownian scaling,
+\begin{equation}\label{eq:growth}
+ -C t^{1/3}\le m(t,d)\le C t^{1/3}+Ctd^2\,.
+\end{equation}
+For the upper bound absorb~$|dy|$ into half the quadratic loss and take the supremum of Brownian motion minus the remaining parabola. The lower bound tests zero. Local boundedness in~\eqref{eq:add} gives~$m(t,d)=t m(1,d)$. Divide~\eqref{eq:growth} by~$t$ and send~$t\to\infty$ to get~$0\le m(1,d)\le Cd^2$.
+
+For the kernel~$\widetilde K(x,y)=t^{-1/3}K_t(t^{2/3}x,t^{2/3}y)$ at unit duration, write~$\widetilde m(d)=-\E[\widetilde{\K}^* B_d(0)]$. Its analytic bound on each complex disc is uniform in~$t$. Indeed the estimates~\cite[(2.3), (2.4), (2.6), (2.7)]{L} at this scale hold with unchanged constants. Rescale the locations and take the original approximation tolerance at most~$\min(1,t^{1/3})$ times the desired one. The centered Brownian identity is preserved. The lower tail argument for~$D(0)$ in~\cite[Lemma~3.2]{L} therefore uses one fixed separation and one fixed positive success probability. Thus the fourth moments, summable errors and radius-one bound above are uniform.
+
+Brownian scaling gives~$m(t,d)=t^{1/3}\widetilde m(t^{1/3}d)$. Cauchy's estimate and~\eqref{eq:add} now give, at each fixed real~$d$,
+\begin{equation*}
+ |\partial_d^3 m(1,d)|
+   = n|\partial_d^3 m(1/n,d)|\le C_d n(1/n)^{4/3}\longrightarrow0\,.
+\end{equation*}
+Thus~$m(1,d)=\tau d^2/4$. The coefficient is positive. Test~$y=-1$ on a positive probability event where~$K_1(0,-1)-B(-1)$ is bounded below, and test zero elsewhere. The resulting lower bound diverges as~$d\to+\infty$.
+
+Finally apply~\cite[Theorem~B]{L} to~$K_{s/\tau,t/\tau}$. Its current is exactly~$td^2/4$. The geometric and locality estimates persist. Cover each interval by boundedly many rescaled intervals and enlarge the radius parameter by a fixed factor if needed.
+\end{proof}
+\Needspace{11\baselineskip}
+\section{Geometry from one tangent}\label{sec:geometry}
+
+We derive the geometric estimates from~\eqref{eq:tail}--\eqref{eq:curv}, adapting arguments of~\cite[Sections~18--19]{P}. Two nearby directions may now have the same support. To separate them we use a large fixed ratio of lengths.
+
+Write~$D(u,v)$ for passage time in the strip between the two columns, omitting vertical edges on its faces, and~$D_N(i,j)=D((0,i),(N,j))$. Use widths at least two. Set
+\begin{equation}\label{eq:F}
+ F_{N,q}(i)=\min_j\{D_N(i,j)-q(j-i)\}\,,\qquad \psi=g(\theta)-p\theta\,.
+\end{equation}
+We use~$q$ in a small fixed neighborhood of~$p$. Indeed~$|p|<\mg(0,1)$, since otherwise the tangent is exact on one of the vertical rays and hence on the intervening cone, contrary to~\eqref{eq:curv}. All minima are attained. By~\eqref{eq:tail} and summation, free costs to sites escaping to infinity grow at least linearly, almost surely, and costs on a fixed terminal line still grow linearly after subtracting the tilt. Loop erasure and restriction to a finite ball now give attainment. The same bounds and prescribed coordinate paths give finite moments of all orders at each fixed width.
+
+Below~$Z$ denotes a positive random variable with~$\PP(Z>v)\le C\exp(-c v^\omega)$ for~$v\ge1$. Here~$Z$ and the constants may change at each use, uniformly in the parameters under consideration. Write~$u(z)=P(z)/z_1$ for~$z_1>0$. Let~$\ell_h$ be any support at slope~$\theta+h$. For small~$|h|,|u(z)|$, convexity and~\eqref{eq:curv} give
+\begin{equation}\label{eq:subgradient}
+ |(\ell_h-\ell)(0,1)|\le C|h|\,,\qquad
+ \ell_h(1,\theta)\le\ell(1,\theta)\,,\qquad
+ \mg(z)-\ell_h(z)\ge z_1\big(c u(z)^2-C|h|\,|u(z)|\big)\,.
+\end{equation}
+Indeed use secants to~$0$ and~$2h$ in~$H$. Away from any cone about~$(1,\theta)$ the gap~$\mg-\ell$ is bounded below by a positive multiple of length. A second ray of equality would contradict~\eqref{eq:curv}. This gap and the vertical gap are uniform by compactness, since~\eqref{eq:curv} persists at limiting slopes and tilts.
+
+\subsection{Comparison with a strip}\label{sec:cone}
+
+\begin{lemma}\label{lem:strip}
+For~$z_1=l\ge2$ and~$|u(z)|$ sufficiently small,
+\begin{equation}\label{eq:strip}
+ 0\le D(0,z)-T(0,z)\le C l |u(z)|^{12}+Z\,.
+\end{equation}
+For a minimizing path from zero to~$z$, free or in the strip, every visit~$w$ lies in a prescribed small forward cone about~$(1,\theta)$ whenever
+\begin{equation}\label{eq:cone}
+ |w|\ge C l |u(z)|^{12}+Z\,.
+\end{equation}
+The constants and allowable terminal angle may depend on the cone.
+\end{lemma}
+
+\begin{proof}
+First work with free paths. Fix a large integer~$D_0$ to be chosen. Except with probability~$C\exp(-c v^\omega)$ we have simultaneously for all dyadic~$r\ge v$ and all pairs in the ball of radius~$4D_0 r$ about zero a free cost error from the norm at most~$C_{D_0}\sqrt r$. This follows by~\eqref{eq:tail} and a polynomial count.
+
+Take two visits~$w,z'$ in path order, with~$r\le |w|<2r$, $|z'|\le 2D_0|w|$, $z'_1>0$ and~$h=u(z')$ small. The subpath property and subtraction of~$\ell_h$ imply
+\begin{equation}\label{eq:angle}
+ \mg(w)-\ell_h(w)
+ \le\mg(w)+\mg(z'-w)-\mg(z')\le C_{D_0}\sqrt r\,.
+\end{equation}
+For small~$|h|$ and large~$r$ this first puts~$w$ in a fixed forward cone, by the gap off that cone. Then~\eqref{eq:subgradient} gives
+\begin{equation}\label{eq:recursive}
+ |u(w)|\le A |h|+C_{D_0} |w|^{-1/4}\,.
+\end{equation}
+Here~$A$ is independent of~$D_0$. Choose~$D_0$ so large that~$A<D_0^{1/12}$.
+
+From a visit~$w$ take the next visit to radius at least~$D_0|w|$ if~$|z|\ge D_0|w|$, and otherwise take~$z$ itself. Repeat until the terminal point. All intermediate radii increase by factors at least~$D_0$ and overshoots are at most one. Reading~\eqref{eq:recursive} backwards bounds the slope error at~$w$ by
+\begin{equation*}
+ C |u(z)|\big(1+(l/|w|)^{1/12}\big)+C_{D_0}|w|^{-1/4}\,.
+\end{equation*}
+Indeed the geometric sum has ratio~$A D_0^{-1/4}<1$. This bound is valid by backwards induction once~$|u(z)|$ is small and~$|w|\ge C_1(v+l|u(z)|^{12})$. With~$C_1$ large the displayed bound is within the required tolerance at every intermediate radius. This proves~\eqref{eq:cone} for free paths.
+
+Apply the free assertion also from the other end by central reflection. All visits to or beyond either face then lie within radius~$R=C_1(v+l|u(z)|^{12})$ of its endpoint. Take the last visit to the initial face and the first visit to the terminal face \emph{after} it. Retain the intervening path on interior columns and reconnect to the prescribed endpoints through the first and last interior columns. These connections cost at most~$C R$ outside probability~$C\exp(-cR)$, by the exponential moment and a union bound over the possible face heights. This proves~\eqref{eq:strip}.
+
+For a strip path the prefix to~$z'$ costs at most~$D(0,z')$ by substitution. For the points~$z'$ of small slope in the ball above with~$z'_1\ge2$,~\eqref{eq:strip} with allowance~$\sqrt r$ holds simultaneously, again by a polynomial count. Thus~\eqref{eq:angle} acquires at most~$C D_0 r |h|^{12}+C\sqrt r$. By reducing the allowed~$|h|$ the first term is at most~$r h^2$. We can choose~$A$ at the outset to cover this extra term. The same induction proves~\eqref{eq:cone}. The resulting cone estimate from zero holds simultaneously for all terminal points in the allowed sector, since all the comparisons were imposed on entire balls.
+\end{proof}
+\subsection{Uniform costs}
+
+For a reference line of slope~$\theta$ let~$Y(x)$ be the vertical offset of~$x$ from that line. Write~$A(\pi)=T(\pi)-\ell(z)$ for the reduced cost of a walk of displacement~$z$. A walk pays for every traversal of an edge.
+
+\begin{lemma}\label{lem:window}
+Given~$\epsilon>0$, there is~$\eta_\epsilon>0$ such that in any time interval of length~$8s$, $s\ge2$, all pairs~$x,y$ with~$l=y_1-x_1\in[s,4s]$, $w=P(y-x)$ and~$|w|\le\eta_\epsilon l$ satisfy
+\begin{multline}\label{eq:window}
+ |T(x,y)-\mg(y-x)|+|D(x,y)-\mg(y-x)|\\
+ \le \epsilon w^2/s + C_\epsilon s^{1/3}
+   \big(Z+\log(2+(|Y(x)|+|Y(y)|)/s^{2/3})\big)^{C_\epsilon}\,.
+\end{multline}
+Also, outside probability~$C\exp(-c v)$, $v\ge1$, every walk starting in a given rectangle of dimensions~$s,s^{2/3}$ in coordinates~$(x_1,P(x))$ satisfies
+\begin{equation}\label{eq:walk}
+ A(\pi)\ge c |P(z)|/s^{1/3}-C\big(v+(z_1)_+/s\big)s^{1/3}\,.
+\end{equation}
+One may specify the final rectangle instead.
+\end{lemma}
+
+\begin{proof}
+\step{Connections to a rectangle}
+From zero to all sites with~$s\le x_1\le 4s$ and~$|P(x)|\le 4s^{2/3}$ the free reduced costs are at most~$Zs^{1/3}$. To see this, at levels~$j\ge0$ with~$r_j=2^{-j}s\ge 16$, round each site to a grid of spacings~$r_j/16,r_j^{2/3}/16$ in the two coordinates after shifting back by~$r_j/2$ in the first. Round the resulting grid points to lattice sites, first in time then in height at fixed transverse coordinate. Consecutive representatives have time separation comparable to~$r_j$ and transverse separation~$O(r_j^{2/3})$. The initial link has the same bounds at scale~$s$. A final link has bounded length. By~\eqref{eq:curv} and the norm bound, the deterministic reduced cost of each link is at most~$C r_j^{1/3}$, adjusting constants at bounded scales. There are at most~$C\exp(Cj)$ links at level~$j$, including the last connections. Apply~\eqref{eq:tail} with parameter~$(v+j+1)^{C_0}$ for large~$C_0$ and sum the convergent series of link costs. Bounded~$s$ is immediate. Reflection and reversal give connections at the other end.
+
+\step{Two rectangles}
+Work in units~$s,s^{2/3}$. Tile the time interval times each unit transverse band by squares of side~$\delta/10$ with~$\delta$ small and fixed. For each pair of squares take anchors a distance~$\delta$ in time outside their centers at the same transverse coordinates. Use the preceding connections at scale~$\delta s$ to extend any crossing at both ends. Subtracting these connection costs from the cost between anchors bounds the crossing from below. For an upper bound join through the two inside anchors. In both cases use~\eqref{eq:tail} between anchors.
+
+For large~$s$ the changes in~$l,w$ are~$O(\delta s),O(\delta s^{2/3})$. Since each subgradient of~$H$ at~$u$ has size at most~$C|u|$ near zero, the change in~$lH(w/l)$ is bounded by~$C\delta(w^2/s+s^{1/3})$. The random error per pair of squares is at most~$C_\delta Zs^{1/3}$. Sum over pairs of transverse bands~$i,j\in\Z$ with the tail parameter a large power of~$v+\log(2+|i|+|j|)$. For~$D-T$ use~\eqref{eq:strip} with the same allowance multiplied by~$s^{1/3}$, which absorbs the polynomial count of sites per band. Choose~$\delta$ and~$\eta_\epsilon$ small to absorb the two deterministic errors. This proves~\eqref{eq:window}, using prescribed paths at bounded scales.
+
+\step{From stretched exponential to exponential}
+We include the stopping argument of~\cite[Proposition~18.4]{P} to account for the exponent in~\eqref{eq:walk}. Take integral~$s$, use the same spatial units and divide costs by~$s^{1/3}$. Fix a large~$D_1$ and set~$a=D_1$. Write~$(r,b)$ for a scaled displacement. For every start in a fixed unit square and every displacement with~$|r|\le1$, $|b|\le D_1+1$, the reduced free cost is at least~$-a/2$, and at least~$20a$ if~$|b|\ge D_1$ or~$r=-1$. The exception probability is at most~$C\exp(-c D_1^\omega)$ for~$s$ sufficiently large depending on~$D_1$.
+
+Indeed, subdivide into squares of side~$1/10$ and extend by two time units at both ends as above. There are~$O(D_1)$ pairs, with anchor times separated by between two and six units. The anchor norm after tangent subtraction is nonnegative, and at least~$c D_1^2$ for the large transverse exits by~\eqref{eq:curv}. The two connections and anchor error together cost at most~$a/2$ except with the stated probability, by the connection estimate and~\eqref{eq:tail}. For~$r=-1$ use nonnegativity and~$-\ell(z)\ge s g(\theta)-C(D_1+1)s^{2/3}$.
+
+Erase loops. Starting anew after each stop, cut when~$|r|=1$ or~$|b|\ge D_1$, when the scaled reduced cost falls to~$-a$ or below, or at the end, whichever comes first. Every piece costs at least~$-2a$ since a single decrease is bounded by~$C s^{-1/3}$. Call a piece bad if it costs at most~$-a$, or exits transversely or backwards at cost below~$10a$. If there are~$j$ pieces, $k$ bad pieces and~$l$ good transverse or backward exits, then
+\begin{equation*}
+ j\le z_1/s+2l+2k+2\,,\quad
+ A(\pi)/s^{1/3}\ge 10a l-2a(j-l)\,,\quad |P(z)|\le j(D_1+1)s^{2/3}\,.
+\end{equation*}
+For~$k\le(j+v)/100$ substitution gives~$A(\pi)/s^{1/3}\ge 3aj-6az_1/s-Cav$, which yields~\eqref{eq:walk}.
+
+For each bad piece ask only for a walk from its starting square satisfying the displacement and upper cost bounds, dropping the first-stop requirement. These decreasing events have edge-disjoint witnesses. Their joint occurrence with such witnesses has probability bounded by the product by the van den Berg--Kesten inequality~\cite{BK}. For general weights, first use finite lists of walks and weak inequalities with dyadic approximations of the quantiles from below. Apply the binary inequality to independent uniform bits in reverse order. Then take limits, approximate strict bounds from within and exhaust the walks. Each next square has at most~$C D_1$ choices. Summing over the bad indices and squares costs at most
+\begin{equation*}
+ C\sum_{j\ge1}(C D_1)^j\big(C\exp(-c D_1^\omega)\big)^{(j+v)/100}
+ \le C'\exp(-c' v)\,.
+\end{equation*}
+Here~$D_1$ is fixed large. Rounding~$s$ up and using the first admissible scale at smaller lengths changes only constants. Reflection and reversal give the terminal version.
+\end{proof}
+\Needspace{16\baselineskip}
+\subsection{The beginning of a long path}
+
+\begin{lemma}\label{lem:hit}
+Consider a free geodesic from zero to~$z$ with~$z_1=N$ and~$|P(z)|\le B N^{2/3}$, $B\ge1$, or a minimizer for~$F_{N,p}(0)$, in which case take~$B=1$. At each fixed column~$1\le s\le N$, all visits~$w$ satisfy
+\begin{equation}\label{eq:hit}
+ |P(w)|\le C(1+B)^C Z s^{2/3}\,.
+\end{equation}
+Moreover, uniformly over integer starts~$i,j$,
+\begin{equation}\label{eq:profile}
+ |F_{N,p}(0)-N\psi|\le Z N^{1/3}\,,\qquad
+ |F_{N,p}(i)-F_{N,p}(j)|\le Z\sqrt{|i-j|}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A central strip competitor,~\eqref{eq:tail} and~\eqref{eq:strip} give the first upper bound of~\eqref{eq:profile}. Apply~\eqref{eq:walk} at length~$N$ from zero to get the lower bound and to localize all optimal tilted endpoints within~$Z N^{2/3}$ of the reference line. In either problem the total reduced cost is at most~$C(1+B)^C Z N^{1/3}$, by~\eqref{eq:curv} and~\eqref{eq:tail} in the free case. Here~$H(u)\le C u^2$ globally by the norm bound. Cut at any visit between the faces. Apply~\eqref{eq:walk} from zero and from each cell containing the cut, using~$v+C\log(2+|i|)$ for transverse cell~$i$ in the second test. Absorb the logarithm into half the linear penalty on the first piece. This proves~\eqref{eq:hit} for~$s\ge N/D_2$, for any fixed~$D_2$.
+
+We may also impose that every visit of Euclidean length larger than~$C(1+B)^C Z$ is in an arbitrarily small fixed forward cone. For free paths apply Lemma~\ref{lem:strip}, since~$N|u(z)|^{12}\le B^{12}$ when the slope is admissible. For tilted paths the proof of that lemma uses only the prefix comparison and a bound on the terminal slope. Its strip tests are simultaneous from zero, so we may use the endpoint bound just proved, replacing~$B$ by a variable with stretched exponential tail. If the terminal slope is outside the allowed interval, then~$N\le C(1+B)^C Z$. In this case the raw cost is polynomially bounded in~$1+B$ times such a~$Z$. The same follows for all radii visited by summing~\eqref{eq:tail} from zero and using the norm lower bound.
+
+\step{Widely separated columns}
+Choose a large integer~$D_2$ and take~$s<N/D_2$. From a visit at~$s$ use successive first hits after that visit, ending with the actual endpoint. Choose their columns~$s=l_0<\cdots<l_k=N$ with ratios in~$[D_2,D_2^2]$, by multiplying by~$D_2$ until the last step. Write~$z_j$ for the sites. For~$b\ge C_0(1+B)^{C_0}$ suppose~$|P(z_0)|>b s^{2/3}$ and take the last~$j$ with
+\begin{equation*}
+ |P(z_j)|>b\,2^j l_j^{2/3}\,.
+\end{equation*}
+The terminal case costs probability at most~$C\exp(-c b^\omega)$ by the endpoint bounds. A violation gives~$|z_j|\ge c b$, so except with the same type of probability~$z_j$ is in the small cone. For~$j<k$ put~$w=P(z_j)$, $h=u(z_{j+1})$. Then
+\begin{equation*}
+ |h|\le 2D_2^{-1/3}|u(z_j)|\,,\qquad
+ \mg(z_j)+\mg(z_{j+1}-z_j)-\mg(z_{j+1})\ge c w^2/l_j\,.
+\end{equation*}
+For the second inequality subtract~$\ell_h$ and use~\eqref{eq:subgradient}, taking~$D_2$ sufficiently large. The large ratio ensures that~$C|h|\le c|u(z_j)|/2$ in~\eqref{eq:subgradient}.
+
+The prefix to~$z_{j+1}$ costs at least the sum of the two free costs through~$z_j$, and at most~$D(0,z_{j+1})$ by substitution. Apply~\eqref{eq:window} at the three deterministic lengths with reference line through zero. The offsets are at most~$C_{D_2}|w|$ and all slopes are in range by choosing the cone sufficiently small. Take~$\epsilon$ small depending on~$D_2$ and~$c$. The three relative errors then cost at most~$c w^2/(3l_j)$. The logarithmic errors together cost less than the same amount if the three~$Z$'s are below~$(b\,2^j)^\delta$ for a small fixed~$\delta>0$. Indeed~$|w|/l_j^{2/3}>b\,2^j$ and its square dominates any fixed power of its logarithm. This contradicts the preceding gap. Summing the exceptions in~$j$ proves~\eqref{eq:hit}.
+
+Finally take~$w=|i-j|\ge1$. For~$w\ge N^{2/3}$ use the first bound of~\eqref{eq:profile}. Otherwise take~$s=\max(2,\lceil w^{3/2}\rceil)$ and cut the two tilted paths at their first visits to column~$s$. Either start can go to either visit by a strip crossing and use the original suffix. All four connecting displacements have transverse size at most~$C Zs^{2/3}$ by~\eqref{eq:hit}. By~\eqref{eq:window} their costs after tangent subtraction are bounded in absolute value by~$Z' s^{1/3}$. If the slope restriction there fails,~$s\le C Z^3$. For that case a prescribed connection between starts via the first interior column costs at most~$Cw+Z''$ including the tilt, by the exponential moment. These comparisons prove the second bound of~\eqref{eq:profile}.
+\end{proof}
+
+\begin{corollary}\label{cor:compact}
+The fields~\eqref{eq:kernel} are tight. Every subsequential limit satisfies the hypotheses through~\textup{(2.7)} in~\cite[Section~2]{L}.
+\end{corollary}
+
+\begin{proof}
+We detail how to use~\cite[Section~8]{L} with only the present tangent. On bounded sets of scaled coordinates away from equal times, all physical slopes are within~$C n^{-1/3}$ of~$\theta$. The strip replacement costs~$o(1)$ uniformly in probability by~\eqref{eq:strip} and a polynomial count. In the proof of~\cite[Lemma~8.1]{L}, for a box of transverse radius~$R$ use~\eqref{eq:hit} directly with~$B=C(1+R)$ for the two cuts at distance comparable to the maximum of the time displacement and the transverse displacement to the power~$3/2$ in lattice units. This gives the bound there with~$C(1+R)^C Z$ in place of~$C(R+Z)$. Estimate~\eqref{eq:window} gives the required bound on the four costs. The polynomial dependence on~$R$ is all the proof uses. Thus the same moment estimate and Kolmogorov argument give tightness and~\cite[(2.5)]{L}.
+
+Stationarity and independence on disjoint time intervals now follow by lattice translation and strip replacement. In~\cite[Lemmas~8.2 and~8.3]{L},~\eqref{eq:walk} is exactly the walk bound used to obtain the parabolic upper tail and restrict to tubes. Estimate~\eqref{eq:window} supplies the diagonal bound and the competitor in each tube. For composition, the intermediate location is tight by~\eqref{eq:hit}. None of these steps uses a limit for~$r_n$, since~$a_n,b_n$ and their reciprocals are bounded.
+\end{proof}
+\section{How far away is the destination?}\label{sec:horizon}
+
+Couple all strips in the same lattice. At the exact tilt~$p$ define
+\begin{equation*}
+ U_N(i)=F_{N,p}(i)-F_{N,p}(0)\,,\qquad
+ J_N(i)=D_N(i,\nearest{N\theta})-D_N(0,\nearest{N\theta})+pi\,.
+\end{equation*}
+Write~$\TV_I$ for the sum of absolute nearest-neighbor differences on an integer interval~$I$. We use the ordering of two tilts as in the subsection on comparing tilts in~\cite{E}.
+
+\begin{proposition}\label{prop:order}
+Let~$M\ge N$, $I=[-w,w]\cap\Z$, $1\le w\le N^{2/3}$ and~$1\le A\le c_0 N^{1/3}$. There is a nonnegative~$L$ with~$\E[L]\le C A w N^{-1/3}$ such that, outside probability~$C\exp(-c A^\omega)$,
+\begin{equation}\label{eq:tv}
+ \TV_I(U_M-U_N)+\TV_I(J_N-U_N)\le L\,.
+\end{equation}
+In particular
+\begin{equation}\label{eq:L1}
+ \E\left[\max_{i\in I}|U_M(i)-U_N(i)|\right]
+ \le C A w N^{-1/3}+C\sqrt w\exp(-c A^\omega)\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\step{The order}
+Set~$G_{N,q}(i)=F_{N,q}(i)-qi$. The three profiles in~\eqref{eq:tv}, after removing~$pi$ and ignoring additive constants, are of the form
+\begin{equation}\label{eq:monge}
+ G(i)=\min_y\{D_N(i,y)+f(y)\}\,.
+\end{equation}
+For~$G_{M,p}$ with~$M>N$, take~$f(y)$ to be the cost of the optimal continuation from~$(N,y)$ to the final face with terminal price~$-p z$ at height~$z$. The continuation can use the whole strip of width~$M$, including columns to the left of~$N$. Indeed the first visit to column~$N$ gives an admissible prefix. Conversely any concatenation is a walk in the longer strip. This proves~\eqref{eq:monge}, and the first visit of an optimizer gives a minimizing~$y$. A fixed terminal height is imposed by price~$+\infty$ elsewhere.
+
+For~$i<j$ the difference~$d(y)=D_N(j,y)-D_N(i,y)$ is nonincreasing by planarity. Paths with reversed endpoints meet and may exchange tails. For optimal heights~$y_i,y_j$ in~\eqref{eq:monge},
+\begin{equation}\label{eq:sandwich}
+ d(y_j)\le G(j)-G(i)\le d(y_i)\,.
+\end{equation}
+If~$y_i>y_j$, the two heights can be exchanged and both remain optimal, by the same ordering and equality of the total minimum. Thus if the two extreme starts of~$I$ admit optimal heights in an interval, every intermediate start admits one there too. An optimizer below the interval can be exchanged with the left extreme, and one above it with the right extreme.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.07cm,y=.9cm,font=\small]
+ \fill[window!70] (0,-.52) rectangle (6.6,.52);
+ \draw[thin,guide] (0,-1.55)--(0,1.55) (6.6,-1.55)--(6.6,1.55) (10,-1.55)--(10,1.55);
+ \draw[trace] (0,0)--(10,0);
+ \draw[pathA] (0,-.34)--(.72,-.3)--(1.05,-.48)--(1.82,.33)--(2.62,.08)--(3.21,.41)--(4.52,.62)--(4.9,.45)--(5.75,1.2)--(6.6,1.36);
+ \draw[pathB] (0,.34)--(.8,.19)--(1.11,.38)--(2.17,-.28)--(2.92,-.13)--(3.45,-.58)--(4.22,-.48)--(4.79,-.76)--(5.64,-1.26)--(6.6,-1.36);
+ \draw[black,thick] (0,.08)--(.47,.2)--(.97,-.11)--(1.38,.19)--(2.5,-.05)--(2.88,-.28)--(3.77,-.15)--(4.34,.3)--(5,-.08)--(5.49,.12)--(6.6,.3);
+ \draw[saving,line width=1.15pt] (6.6,.3)--(7.11,.56)--(6.12,.77)--(6.98,1.12)--(7.5,.75)--(7.73,.26)--(8.27,.45)--(8.6,.01)--(9.43,-.14)--(10,.14);
+ \foreach \y in {-.34,.34,.08}{\node[markpoint] at (0,\y){};}
+ \node[markpoint] at (6.6,.3){};
+ \node[markpoint] at (10,.14){};
+ \node[lowerline,right] at (6.65,1.42){$q_+$};
+ \node[upperline,right] at (6.65,-1.37){$q_-$};
+ \node[above,saving] at (8.58,1.18){continuation};
+ \draw[flow,saving] (8.3,1.18)--(7.53,.81);
+ \node[left] at (-.08,-.34){$-w$};
+ \node[left] at (-.08,.34){$w$};
+ \node[below] at (0,-1.55){$0$};
+ \node[below] at (6.6,-1.55){$N$};
+ \node[below] at (10,-1.55){$M$};
+ \node[right] at (7.55,-.84){first visit};
+ \draw[flow] (7.58,-.79)--(6.7,.21);
+\end{tikzpicture}
+\caption{Relative to the central direction, the two tilted exits bracket the first visits to column~$N$. Only the black prefix is restricted to the shorter strip. The green continuation can return to the left of the cut.}\label{fig:order}
+\end{figure}
+
+\step{Two outer prices}
+Take~$q_\pm=p\pm C_0 A N^{-1/3}$, $G_\pm=G_{N,q_\pm}$. With~$C_0$ large and then~$c_0$ small, the heights for~$G_{M,p},G_{N,p}$ at the two extreme starts and the pinned height lie within~$3 A N^{2/3}$ of~$N\theta$, outside probability~$C\exp(-c A^\omega)$ by~\eqref{eq:hit}. On the same type of event~$G_+$ at~$-w$ has all optimal exits above this band and~$G_-$ at~$w$ has them below.
+
+For the last assertion consider the plus sign. All exits at or below the upper edge have~$P(z)\le4 A N^{2/3}$ for displacement~$z$ from~$-w$. Their cost after subtracting~$\ell(z)+(q_+-p)P(z)$ is at least~$-(C+4C_0) A^2 N^{1/3}$ by~\eqref{eq:walk}. Testing~$P(z)$ nearest to~$8 A N^{2/3}$ gives at most~$(C'-7C_0) A^2 N^{1/3}$ by~\eqref{eq:tail},~\eqref{eq:curv} and~\eqref{eq:strip}. In the last bound~$N|u(z)|^{12}\le C A^2 N^{1/3}$. The exceptions have the stated tails. At fixed start the subtractions differ from the terminal credit only by a constant. Choose~$C_0$ to separate the two bounds. The minus case uses the opposite displacement.
+
+\step{Summing the differences}
+For every~$i<j$ in~$I$ write~$\Delta G=G(j)-G(i)$. On the good event the extreme heights for~$G_+$ and~$G_-$ can be used to keep the corresponding optimizers above and below the band at every intermediate start. Thus~\eqref{eq:sandwich} gives for all three problems
+\begin{equation*}
+ \Delta G_+\le \Delta G\le\Delta G_-\,.
+\end{equation*}
+The outer differences are ordered even on the exceptional event. Indeed take optimal heights~$y_+$ for~$G_+(i)$ and~$y_-$ for~$G_-(j)$. If~$y_+\ge y_-$ use~\eqref{eq:sandwich}. Otherwise, with~$\delta=q_+-q_-$,
+\begin{equation*}
+ (G_+-G_-)(j)\le-\delta y_-\le-\delta y_+\le(G_+-G_-)(i)\,.
+\end{equation*}
+Thus~\eqref{eq:tv} holds with~$L=2((G_--G_+)(w)-(G_--G_+)(-w))$. Stationarity of~$F_{N,q}$ gives~$\E[L]=4w\delta$. Since~$U_M,U_N$ vanish at zero, this proves~\eqref{eq:L1} on the good event. On the complement use Cauchy--Schwarz and~\eqref{eq:profile}. Indeed linear interpolation and Kolmogorov's criterion give~$\|\max_I |U_N|\|_{L^q}\le C_q\sqrt w$ for every finite~$q\ge1$, uniformly in the length.
+\end{proof}
+
+\begin{corollary}\label{cor:infinite}
+For fixed~$\theta$ the limits~$U_\infty(i)=\lim_{N\to\infty} U_N(i)$ exist in every finite~$L^q$ in the given environment. The centered pinned costs~$J_N(i)$ have the same limits.
+\end{corollary}
+
+\begin{proof}
+For fixed~$w$ take~$A=N^{1/6}$ in~\eqref{eq:L1}. This gives the Cauchy property in~$L^1$, hence in every finite~$L^q$ by~\eqref{eq:profile}. By~\eqref{eq:tv},~$J_N(i)-U_N(i)\to0$ in probability. Its moments at fixed~$i$ are uniformly bounded in~$N$, since the starts can be joined through the first interior column.
+\end{proof}
+\Needspace{12\baselineskip}
+\section{From one profile to the whole field}\label{sec:transfer}
+
+Linearly interpolate the centered costs~$U_N$ and set
+\begin{equation*}
+ X_{n,N}(x)=\frac{U_N(a_n n^{2/3}x)}{b_n n^{1/3}}\,,\qquad
+ \widetilde V_n(x)=b_n^{-1}V_n(a_n x)\,.
+\end{equation*}
+Since~$\sigma^2 a_n/b_n^2=2$, assertion~\textup{(i)} of Theorem~\ref{th:main} is equivalent to~$\widetilde V_n\Rightarrow B$. This follows by Brownian scaling along subsequences with convergent units, in both directions.
+
+\begin{lemma}\label{lem:pass}
+Take any subsequence on which~$K^{(n)}\Rightarrow K$. Set~$Q_R=(\K_R^*0)^\circ$. For every~$M_n/n\to\infty$ the following three assertions are equivalent along this subsequence,
+\begin{equation}\label{eq:three}
+ \widetilde V_n\Rightarrow B\,,\qquad
+ X_{n,M_n}\Rightarrow B\,,\qquad
+ Q_R\Rightarrow B\quad(R\to\infty)\,.
+\end{equation}
+In the third assertion the limit in~$R$ is taken in the continuum. One may also replace~$M_n$ in the second assertion by infinity, using Corollary~\ref{cor:infinite}.
+\end{lemma}
+
+\begin{proof}
+Fix a compact interval and take~$w=\lceil C_1 n^{2/3}\rceil$ to cover it in lattice units. First apply~\eqref{eq:tv} at width~$M_n$ with~$A=(M_n/n)^{1/6}$. The normalized bound has expectation~$O((n/M_n)^{1/6})$ and the exceptional probability tends to zero. At each of the~$2w+1$ starts the strip comparison~\eqref{eq:strip} has bounded deterministic error since~$|P(z)|\le w+1$. The maximum error divided by~$n^{1/3}$ tends to zero in probability by the uniform tail. This proves~$\widetilde V_n-X_{n,M_n}\to0$ locally uniformly in probability.
+
+For~$N=\lfloor nR\rfloor$ with~$R$ fixed,
+\begin{equation}\label{eq:fixed}
+ X_{n,N}\Rightarrow Q_R\,.
+\end{equation}
+Indeed, write~$\widehat K^{(n)}$ for~\eqref{eq:kernel} with strip costs. At~$x_i=i/(a_n n^{2/3})$,
+\begin{equation*}
+ \frac{F_{N,p}(i)-N\psi}{b_n n^{1/3}}
+ =-\sup_j\widehat K^{(n)}\left(x_i,0; \frac{j-\theta N}{a_n n^{2/3}},\frac Nn\right)\,.
+\end{equation*}
+The maximizing locations are tight at each of finitely many starts by~\eqref{eq:hit}. On compacts, strip replacement and convergence of the fields give the assertion after centering. Estimate~\eqref{eq:profile} gives tightness of the profiles. In particular for every~$q\ge1$ we have
+\begin{equation}\label{eq:Holder}
+ \|Q_R(x)-Q_R(y)\|_{L^q}\le C_q\sqrt{|x-y|}\qquad(R>0)\,.
+\end{equation}
+
+Take~$R$ large and use~\eqref{eq:L1} at the two widths~$N,M_n$, with~$A=R^{1/6}$. On our compact interval,
+\begin{equation}\label{eq:comp}
+ \limsup_n \E\left[\|X_{n,M_n}-X_{n,N}\|_\infty\right]
+    \le C_{1}'\big(R^{-1/6}+\exp(-c R^{\omega/6})\big)\,.
+\end{equation}
+Apply bounded Lipschitz tests in~\eqref{eq:fixed} and~\eqref{eq:comp} and then send~$R\to\infty$. This proves both implications between the last two assertions. The same proof applies to the infinite profile by passing to the limit at fixed~$n,N$ in~\eqref{eq:L1}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+\step{Sufficiency}
+Assume~\textup{(i)}. Take any subsequential limit~$K$ using Corollary~\ref{cor:compact}. By Lemma~\ref{lem:pass} we have~$Q_R\Rightarrow B$. For fixed~$t>0$, composition gives
+\begin{equation}\label{eq:invar}
+ Q_{t+R}\law(\K_t^*\widehat Q_R)^\circ\,,
+\end{equation}
+where~$\widehat Q_R$ is an independent copy. The minima on the right localize uniformly in~$R$ at any fixed finite list of starts. Indeed~\eqref{eq:Holder} and Kolmogorov's criterion give~$\|\sup_{|y|\le l}|Q_R(y)|\|_{L^q}\le C_q\sqrt l$. Sum over dyadic~$l\ge1$ to bound~$|\widehat Q_R(y)|\le Z_R(1+|y|)^{3/4}$ with~$Z_R$ tight. Use the parabolic upper bound on~$K_t$ and test zero. Passing to the limit in~\eqref{eq:invar} proves~$(\K_t^*B)^\circ\law B$. Theorem~\ref{th:rigid} identifies~$K$ up to a change of time.
+
+\step{The time unit}
+Pass to a further subsequence with~$a_n\to a$, $b_n\to b$, $r_n\to r$ and a locally uniform limit
+\begin{equation*}
+ F(v)=\lim_n\frac{n^{2/3}}{b_n}H(a_n n^{-1/3} v)\,.
+\end{equation*}
+This is possible by convexity and~\eqref{eq:curv}. At each fixed~$T>0$, $v\in\R$ the point estimate and the limit shape correction give
+\begin{equation}\label{eq:pinshape}
+ \left|\E[K_T(0,Tv)]+T F(v)\right|\le C T^{1/3}\,.
+\end{equation}
+The constant is uniform since the difference between the physical slope and~$\theta$ tends to zero. Rounding costs~$o(1)$ in the deterministic correction, and~\eqref{eq:tail} gives uniform integrability at the rounded sites. By the one-point law and symmetries of the landscape~\cite{DOV}, the expectation is~$-T v^2/\tau+O((\tau T)^{1/3})$. Divide by~$T$ and let~$T\to\infty$. Thus~$F(v)=v^2/\tau$. But~$F(1/a)=r/b=1/a^2$, proving~$\tau=1$.
+
+Every limit has now been identified. Also~$H(n^{-1/3}u)/H(n^{-1/3})\to u^2$ locally uniformly by the same subsequence argument. For the full sequence choose~$n$ with~$h n^{1/3}\to1$ and apply this convergence to both numerator and denominator to get~\eqref{eq:tangent}.
+
+\step{Necessity}
+For~$K=\LL$, time reversal with spatial reflection and scaling~\cite[Lemma~10.2]{DOV} give the following equality in law of processes,
+\begin{equation*}
+ Q_R(x)\law -R^{1/3}\big(\mathfrak h_1(-R^{-2/3}x)-\mathfrak h_1(0)\big)\,,
+\end{equation*}
+where~$\mathfrak h_1$ is the time-one KPZ fixed point from height zero, in the normalization of~\cite[Theorem~1.19]{DV}. The local Brownian theorem~\cite[Theorem~4.14]{MQR} gives convergence in finite-dimensional distributions to~$B$. Tightness follows from~\eqref{eq:Holder}. Lemma~\ref{lem:pass} gives~\textup{(i)} for every admissible horizon.
+\end{proof}
+\section{How much of the Gaussian comparison is needed?}\label{sec:prices}
+
+Here is one route from the inputs in~\cite{P} to the single profile in Theorem~\ref{th:main}. Suppose~\eqref{eq:tail}--\eqref{eq:curv} hold, and assume
+\begin{equation}\label{eq:nd}
+ \liminf_n n^{-2/3}\Var[T(0,(n,\nearest{n\theta}))]>0\,.
+\end{equation}
+For~$n=k^{20}$ choose just one integer~$M_n$ with~$M_n/n\to\infty$ and one number~$\sigma_n\in[0,C]$. For every fixed finite list of distinct~$x_i\in\R$ and prices~$u_i\in\R$, suppose
+\begin{equation}\label{eq:prices}
+ \E\left[\min_i\left\{u_i+\frac{U_{M_n}(\nearest{n^{2/3}x_i})}{n^{1/3}}\right\}\right]
+ -\E\left[\min_i\{u_i+\sigma_n W(x_i)\}\right]\longrightarrow0\,.
+\end{equation}
+Only the tilt~$p$ is used. In particular the ordinary strip assertion of~\cite[(22.15)]{P} gives~\eqref{eq:prices}, by Brownian scaling and rounding. Its scales satisfy~$Q_n\asymp n^{1/3}$ and~$W_n\asymp n^{2/3}$ under~\eqref{eq:curv}, so the spacing condition holds for every fixed list of distinct sites.
+
+\begin{corollary}\label{cor:units}
+Under these assumptions~$\liminf\sigma_n>0$. For every integer~$n$ use the coefficient at the nearest twentieth power in~\eqref{eq:units}. Then~$K^{(n)}\Rightarrow\LL$. Suppose also~$M_n\ge n^{1+\zeta}$ and the error in~\eqref{eq:prices} is~$O(n^{-\beta})$ for two zero prices at~$0,w/n^{2/3}$, uniformly in integers~$n^{2/3}/3\le w\le 2n^{2/3}$, for some~$\zeta,\beta>0$. Then~$\sigma_n$ has a positive limit.
+\end{corollary}
+
+\begin{proof}
+Along a subsequence with~$\sigma_n\to\sigma$,~\eqref{eq:profile} gives tightness of the rescaled profiles in~\eqref{eq:prices} and uniform integrability at fixed points. In every subsequential limit~$V$, include the origin at price~$u$ and differentiate the limiting identity from the right at~$u=0$. This recovers~$\PP(V(x_i)>-u_i\text{ for all }i)$ for arbitrary nonzero sites. Thus~$V\law\sigma W$.
+
+\step{Excluding zero}
+Suppose~$\sigma=0$. Use transverse unit one and height unit~$r_n$, which corresponds to using~$\sqrt2 r_n$ in place of~$\sigma$ in~\eqref{eq:units}. Take a subsequential limit~$K$. By~\eqref{eq:fixed}--\eqref{eq:comp} now~$Q_R\Rightarrow0$. Passing to the limit in~\eqref{eq:invar} shows that~$S_t=\sup_y K_t(x,y)$ is constant in~$x$ almost surely for each~$t$. Its mean and variance are additive in~$t$ by composition and independence. Since~$\|S_t\|_{L^2}\le C t^{1/3}$ by the geometry, applying additivity to~$nt$ as~$n\to\infty$ gives~$S_t=0$ almost surely.
+
+Choose the leftmost maximizing endpoint from zero and call its displacement~$Z_t$. It exists by the upper parabola and continuity, and is measurable by testing maxima on compact intervals. Every maximizing displacement is bounded in absolute value by a common random variable of~$L^2$ norm at most~$C t^{2/3}$, since its reward is zero. Join~$n$ successive such choices on independent slabs of length~$t$, starting each at the preceding endpoint. Their displacements are independent copies by spatial stationarity. The sum is maximizing, so~$n|\E[Z_t]|\le C(nt)^{2/3}$ and hence~$\E[Z_t]=0$. Join instead~$n$ slabs of duration~$t/n$. The resulting displacement has second moment at most~$C n(t/n)^{4/3}\to0$. Its reward over time~$t$ is zero, so~$K_t(0,0)=0$ almost surely by continuity. At~$t=1$ this contradicts~\eqref{eq:nd} by~\eqref{eq:tail} and convergence of second moments.
+
+Thus~$\sigma$ is positive on every convergent subsequence of coefficients. The same profile limit holds on passing from a twentieth power to integers having it as their nearest twentieth power, keeping the horizon fixed. Indeed the scale ratios tend to one. Theorem~\ref{th:main} and Lemma~\ref{lem:pass} prove convergence in the stated units.
+
+\step{Fixing the coefficient}
+For the two-site test take the Brownian comparison at the actual lattice positions, so the Brownian increment in unscaled units has variance~$\sigma_n^2 w$. Since~$U_{M_n}(w)$ is centered, the rate gives
+\begin{equation*}
+ \sqrt{\frac{\pi}{2w}}\,\E[|U_{M_n}(w)|]=\sigma_n+O(n^{-\beta})\,.
+\end{equation*}
+Compare two twentieth powers~$n\le n'\le 2n$ with the same~$w=\nearest{n^{2/3}}$. Apply~\eqref{eq:L1} at the two horizons with~$A=n^{\zeta/6}$. After division by~$\sqrt w$ the error is~$O(n^{-\zeta/6})$, irrespective of which horizon is longer. Thus~$|\sigma_n-\sigma_{n'}|\le C n^{-\min(\beta,\zeta/6)}$. Chaining with ratios in~$[3/2,2]$ up to the last step proves convergence.
+\end{proof}
+
+Under uniform hypotheses the rate of convergence in this last step is uniform. When the horizons are independent of direction, the limiting coefficient is continuous on any interval of such directions. Indeed~$p$ is continuous there by convexity and differentiability. For fixed~$N,i$,~$F_{N,p}(i)$ is finite and concave on an open interval about these tilts, almost surely, by the terminal cost bound at enclosing tilts. Thus the two-site expectations are continuous by~\eqref{eq:profile}. They converge uniformly after normalization.
+\Needspace{21\baselineskip}
+\begin{thebibliography}{MQR}
+\small\raggedright
+\bibitem[BK]{BK} J.~van den Berg and H.~Kesten,
+\emph{Inequalities with applications to percolation and reliability},
+J.\ Appl.\ Probab.\ \textbf{22} (1985), 556--569.
+\href{https://doi.org/10.2307/3213860}{doi:10.2307/3213860}.
+
+\bibitem[DOV]{DOV} D.~Dauvergne, J.~Ortmann and B.~Vir\'ag,
+\emph{The directed landscape}, Acta Math. \textbf{229} (2022), 201--285.
+\href{https://arxiv.org/abs/1812.00309v7}{arXiv:1812.00309v7}.
+
+\bibitem[DV]{DV} D.~Dauvergne and B.~Vir\'ag,
+\emph{The scaling limit of the longest increasing subsequence}.
+\href{https://arxiv.org/abs/2104.08210v4}{arXiv:2104.08210v4}.
+
+\bibitem[E]{E} \emph{Fluctuations and curvature in planar first-passage percolation}.
+Extended version, 201 pp. Section on infinite paths in a fixed direction.
+PDF SHA-256 digest\par
+{\ttfamily\footnotesize 97cbd3b4f4b44bf4b07e9b7ab157aedc95a6cc711e359d7138be6b7ef19654c5}
+
+\bibitem[L]{L} \emph{From planar first-passage percolation to the directed landscape}.
+Companion manuscript, version of 13 December 2026, 28 pp.
+PDF SHA-256 digest\par
+{\ttfamily\footnotesize fa9eeb49ff2c9f8474657f5115cb0d294459c130bd689f3d9f2952956855961c}
+
+\bibitem[MQR]{MQR} K.~Matetski, J.~Quastel and D.~Remenik,
+\emph{The KPZ fixed point}, Acta Math. \textbf{227} (2021), 115--203.
+\href{https://arxiv.org/abs/1701.00018v3}{arXiv:1701.00018v3}.
+
+\bibitem[P]{P} \emph{Fluctuations and curvature in planar first-passage percolation}.
+Companion manuscript, version of 13 December 2026, 129 pp.
+PDF SHA-256 digest\par
+{\ttfamily\footnotesize 6d5fd0f120996524cd9002a6b80b86eb32b7694d6264949584b9e3b9dc49da5d}
+\end{thebibliography}
+\end{document}
