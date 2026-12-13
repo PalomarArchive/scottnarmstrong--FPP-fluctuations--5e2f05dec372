@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 10:31 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 10:33 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -83,7 +83,7 @@
 | L-SC-5 | large values of the tail parameter (stopping construction with BK) | scales.tex 304–360 | 2,500 | SC-SUMTAIL (landed), SC-LARGE-CUT (landed), SC-LARGE-UP (landed), SC-LARGE-LOW (landed), SC-LARGE (landed) | ✅ proved |
 | L-SC-6 | choosing the penalties; trimming excursions | scales.tex 361–425 | 1,750 | SC-PEN (landed), SC-TRIM (landed) | ✅ proved |
 | L-SC-7 | Lemma tight (localization) | scales.tex 426–460 | 1,250 | SC-TIGHT-GLOBAL (landed), SC-TIGHT-LOC (landed), SC-TIGHT (landed), SC-LIM (landed) | ✅ proved |
-| L-SC-8 | Prop balance (penalty derivatives in the limit; Monge ⇒ convex) | scales.tex 461–542 | 3,500 | SC-BAL-SHIFT (landed), SC-BAL-LIMIT (planned), SC-BAL (landed), SC-BAL-SHIFT-b (running) | ⏳ in progress |
+| L-SC-8 | Prop balance (penalty derivatives in the limit; Monge ⇒ convex) | scales.tex 461–542 | 3,500 | SC-BAL-SHIFT (landed), SC-BAL-LIMIT (running), SC-BAL (landed), SC-BAL-SHIFT-b (landed) | ⏳ in progress |
 | L-SC-9 | identifying the central cost ⇒ Thm main (A) | scales.tex 543–590 | 1,750 | SC-CENTRAL (landed), SC-UPPER (landed), SC-CLOSE (landed), SC-CORE (landed), SC-ASM-A (landed), SC-COR (landed) | ◐ conditional (finishing packet pending) |
 | L-SC-10 | Thm regular (B): `d_t(u) ≤ C_ε u^{3/2−ε}`, `R B³ ≥ c n` | scales.tex 595–652 | 1,750 | SC-REGDET (landed), SC-TUBE (landed), SC-FORCE-COV (landed), SC-FORCE (landed), SC-ASM-B (landed) | ◐ conditional (finishing packet pending) |
 | L-POW-2 | the upper bound in second differences; contact estimate; Lemma firstC | power.tex 120–219 | 2,500 | POW-CONTACT (landed), POW-MAJORANT (landed), POW-PINCORE (landed), POW-MAJORANT-b (landed) | 🟦 landed, audit pending |
@@ -96,7 +96,7 @@
 | L-INT-2 | coordinates; Lemma cell (connections, cell lower bounds with stretched-exponential `Z_i`, localization) | intrinsic.tex 156–262 | 3,500 | INT-CAPS (landed), INT-CELL (landed), INT-COORD (landed), INT-PAIR (landed), INT-COORD-b (landed) | ◐ conditional (finishing packet pending) |
 | L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), POW-ENDPOINT (landed), POW-MOVE (landed), POW-SAVE (landed), INT-SOFT (landed), INT-NOMEET-FRAME (landed), INT-NOMEET-SCALE (landed), INT-NOMEET-DOMAIN (landed), INT-NOMEET-SEPARATION (landed), INT-NOMEET-LOSS (landed), INT-NOMEET-SAVE (landed), INT-NOMEET-FINAL (landed), INT-PIN (landed), INT-STRIP-WINDOW (landed), INT-PIN-SWITCH (planned), INT-PIN-GAIN (planned) | ⏳ in progress |
 | L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | INT-EPI (landed), INT-EPIPROPS (landed), INT-LAWS (landed), INT-LIMIT-LOGIC (landed), INT-SUPPORT (landed), INT-ZERO-IND (landed), INT-LIMIT-GEOM (planned), INT-LIMIT-ASSOC (landed), INT-LIMIT-POINT (landed), INT-LIMIT-MONGE (landed), INT-SUPPORT-JOIN (landed), INT-ZERO-SOFT (landed), INT-ZERO-OPT (landed) | ⏳ in progress |
-| L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed), INT-CHAIN (landed), INT-FIXED-ZERO (running), INT-NEAR-DIAG (landed), INT-RETURN (landed), INT-CHAIN-DISCRETE (landed), INT-ZERO-LOCAL (landed), INT-RETURN-LOWER (landed), INT-RETURN-PIN (landed) | ⏳ in progress |
+| L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed), INT-CHAIN (landed), INT-FIXED-ZERO (landed), INT-NEAR-DIAG (landed), INT-RETURN (landed), INT-CHAIN-DISCRETE (landed), INT-ZERO-LOCAL (landed), INT-RETURN-LOWER (landed), INT-RETURN-PIN (landed) | ◐ conditional (finishing packet pending) |
 | L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (landed), INT-MOMENTS (landed), INT-RECORD (landed), INT-WINDOW (landed), INT-LOCAL-CAPS (landed), INT-CUTS (landed), INT-LOCAL-TESTS (landed), INT-VARIANCE (landed), INT-COMPARE (landed), INT-MOMENTS-b (landed) | ◐ conditional (finishing packet pending) |
 | L-INT-7 | Thm main (A), Thm regular (B), Cor power (= A-L3, A-L4a/b) | intrinsic.tex 618–640 | 1,250 | INT-MOMENTS (landed), INT-POWERSCALE (landed), INT-REGULAR (landed), INT-GROWTH (landed), INT-NEGATIVE (landed), INT-MAIN (landed), INT-MAIN-ASSEMBLY (landed), INT-POWER-ASSEMBLY (landed) | ◐ conditional (finishing packet pending) |
 | L-REG-1 | inputs; extension to ` | regularity.tex 149–174 | 1,000 | REG-INPUTS (landed) | ◐ conditional (finishing packet pending) |
@@ -109,12 +109,12 @@
 | L-REG-7 | cancellation on a geodesic; the direction fact (l.428); smallhistory | regularity.tex 409–446 | 2,500 | REG-CANCEL (planned), REG-DIRECTION (landed), REG-PATHS (landed) | ⏳ in progress |
 | L-REG-8 | Thm collision (entropy/Jensen) | regularity.tex 448–467 | 1,250 | REG-COLLISION (planned), REG-PATHS (landed) | ⏳ in progress |
 | L-REG-9 | variance test with a predictable multiplier ⇒ Thm main (= A-L1, A-L2) | regularity.tex 470–532 | 2,500 | REG-GAIN (landed), REG-PREDICTABLE (landed) | ◐ conditional (finishing packet pending) |
-| L-APE-2 | comparison for two families (Prop move), local directions (Lemma dirs), contacts for ordered families (modifies lat §§3–6) | aperture.tex 119–295 | 6,000 | P-MOVE (planned), P-DIRS (landed) | ⏳ in progress |
+| L-APE-2 | comparison for two families (Prop move), local directions (Lemma dirs), contacts for ordered families (modifies lat §§3–6) | aperture.tex 119–295 | 6,000 | P-MOVE (landed), P-DIRS (landed) | ◐ conditional (finishing packet pending) |
 | L-APE-3 | scales for a contradiction; Lemma sizes; the symmetric width under (G) | aperture.tex 296–392 | 1,750 | P-GEOM (landed), P-RECORD (landed), P-CELLS-SIZE (landed) | ✅ proved |
 | L-APE-4 | cells; Lemma connect | aperture.tex 393–426 | 1,250 | P-CELLS (landed) | ✅ proved |
 | L-APE-5 | large values of the tail parameter | aperture.tex 427–479 | 1,750 | P-SUMTAIL (landed), P-LARGE-UPPER (landed), P-LARGE (landed) | ✅ proved |
 | L-APE-6 | penalties; Lemma tight | aperture.tex 480–531 | 1,750 | P-TIGHT-LOC (landed), P-TIGHT (landed) | ✅ proved |
-| L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | P-LIM (landed), P-BAL-a (planned), P-BAL-b (planned) | ⏳ in progress |
+| L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | P-LIM (landed), P-BAL-a (running), P-BAL-b (planned) | ⏳ in progress |
 | L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | P-CENTRAL (planned), P-TAILS-BLOCK (landed) | ⏳ in progress |
 | L-APE-9 | Thm tails (= A-L5) | aperture.tex 653–695 | 1,250 | P-TAILS (landed) | ◐ conditional (finishing packet pending) |
 | L-ASM-1 | A-L1, A-L2 from REG-9 (plus small `z` by positivity of the variance, l.524) | assembly | 750 | ASM-L1D (landed), ASM-L2D (landed) | ◐ conditional (finishing packet pending) |
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 10:32 | `10b7241a3` | INT-FIXED-ZERO, SC-BAL-SHIFT-b |
+| 2026-12-13 10:31 | `61bcff83a` | P-MOVE |
 | 2026-12-13 10:30 | `174436049` | REG-SOFT |
 | 2026-12-13 10:27 | `74d35ad88` | INT-RETURN, POW-SHAPE |
 | 2026-12-13 10:26 | `3733e5023` | INT-ZERO-IND, INT-ZERO-OPT |
@@ -359,6 +361,12 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 10:32 | 190,874 | 1152 |
+| 2026-12-13 10:32 | 190,732 | 1151 |
+| 2026-12-13 10:32 | 190,874 | 1152 |
+| 2026-12-13 10:31 | 189,973 | 1147 |
+| 2026-12-13 10:31 | 189,973 | 1147 |
+| 2026-12-13 10:31 | 188,977 | 1144 |
 | 2026-12-13 10:30 | 188,977 | 1144 |
 | 2026-12-13 10:29 | 188,977 | 1144 |
 | 2026-12-13 10:29 | 187,483 | 1136 |
@@ -383,9 +391,3 @@
 | 2026-12-13 10:16 | 185,114 | 1128 |
 | 2026-12-13 10:15 | 185,114 | 1128 |
 | 2026-12-13 10:15 | 182,873 | 1116 |
-| 2026-12-13 10:15 | 185,070 | 1128 |
-| 2026-12-13 10:15 | 185,114 | 1128 |
-| 2026-12-13 10:15 | 182,401 | 1114 |
-| 2026-12-13 10:15 | 182,401 | 1114 |
-| 2026-12-13 10:14 | 181,347 | 1108 |
-| 2026-12-13 10:14 | 181,347 | 1108 |
