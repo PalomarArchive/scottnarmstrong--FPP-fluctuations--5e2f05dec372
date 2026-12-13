@@ -95,16 +95,16 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-13 22:16 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 22:18 UTC (refreshed every few minutes).*
 
-Four campaigns in this repository. Continuum: complete, all root theorems proved. Lattice: complete, all root theorems proved. Planar: complete, all four root theorems proved, merged into `main`. KPZ scaling limit: start-up phase: root statements being revised after their first audits; prerequisite libraries being planned (TASEP formulas, Fredholm determinants, Airy/Tracy–Widom; 3 more blocks queued); nothing frozen yet.
+Four campaigns in this repository. Continuum: complete, all root theorems proved. Lattice: complete, all root theorems proved. Planar: complete, all four root theorems proved, merged into `main`. KPZ scaling limit: start-up phase: root statements being revised after their first audits (fixing 10 defects; drafting the restated Theorem A next to the original); prerequisite library plans: 3 of 6 done (TASEP formulas 89–156k Lean lines, Airy/Tracy–Widom 11–18k, Fredholm determinants 2–5k), 3 in progress (field-space probability, Brownian motion, TASEP→KPZ limit); nothing frozen yet.
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
 | **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), all proved: [exact Lean](hq/LATTICE-ROOTS.md) | 71 of 71 nodes proved · 0 conditional · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 | **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, merged into `main` | `paper/planar/planar.tex` | 4 frozen (approved, D-24), all proved | 201 of 201 packets proved (landed and audited) · 0 landed, audit pending · 0 conditional (finishing packet pending) · 0 in progress · 0 not started · 1 optional packet not needed by any root (CU-SUPER), on hold |
-| **KPZ scaling limit** (convergence of lattice FPP to the directed landscape, reflected GUE Tracy–Widom one-point law; to be formalized unconditionally, D-K1) | [`landscape.tex`](research/archive/20261213T175129Z/landscape.tex) ([PDF](research/archive/20261213T175129Z/landscape.pdf)) | not yet frozen | start-up phase: root statements being revised after their first audits; prerequisite libraries being planned (TASEP formulas, Fredholm determinants, Airy/Tracy–Widom; 3 more blocks queued); nothing frozen yet |
+| **KPZ scaling limit** (convergence of lattice FPP to the directed landscape, reflected GUE Tracy–Widom one-point law; to be formalized unconditionally, D-K1) | [`landscape.tex`](research/archive/20261213T175129Z/landscape.tex) ([PDF](research/archive/20261213T175129Z/landscape.pdf)) | not yet frozen | start-up phase: root statements being revised after their first audits (fixing 10 defects; drafting the restated Theorem A next to the original); prerequisite library plans: 3 of 6 done (TASEP formulas 89–156k Lean lines, Airy/Tracy–Widom 11–18k, Fredholm determinants 2–5k), 3 in progress (field-space probability, Brownian motion, TASEP→KPZ limit); nothing frozen yet |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -193,10 +193,10 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| ARCH-KP1 | Sol high | codex-3 | 4 min |
-| ARCH-KP2 | Sol high | codex-3 | 3 min |
-| ARCH-KP6 | Sol high | codex-3 | 4 min |
-| ROOTS-K2 | Sol high | codex-2 | 5 min |
+| ARCH-KP1 | Sol high | codex-3 | 6 min |
+| ARCH-KP2 | Sol high | codex-3 | 5 min |
+| ARCH-KP6 | Sol high | codex-3 | 6 min |
+| ROOTS-K2 | Sol high | codex-2 | 7 min |
 
 ### Recent landings
 
