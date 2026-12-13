@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 18:44 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 18:46 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 18:44 | `6fc07d16c` | CF-TWIN |
 | 2026-12-13 18:43 | `4056a1bec` | CJ-SMOOTH |
 | 2026-12-13 18:42 | `e576e2521` | CJ-BM |
 | 2026-12-13 18:39 | `85e6db0ac` | CJ-MATCH |
@@ -538,6 +539,8 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 18:46 | 204,810 | 1276 |
+| 2026-12-13 18:44 | 204,810 | 1276 |
 | 2026-12-13 18:42 | 204,810 | 1276 |
 | 2026-12-13 18:40 | 204,810 | 1276 |
 | 2026-12-13 18:38 | 204,810 | 1276 |
@@ -566,8 +569,6 @@
 | 2026-12-13 17:59 | 204,810 | 1276 |
 | 2026-12-13 17:57 | 204,810 | 1276 |
 | 2026-12-13 17:55 | 204,810 | 1276 |
-| 2026-12-13 17:53 | 204,810 | 1276 |
-| 2026-12-13 17:53 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -659,7 +660,7 @@
 | CF-GWALK | F1 | ✅ proved |
 | CF-NET | F1 | ✅ proved |
 | CF-SEPARATE | F1 | ✅ proved |
-| CF-TWIN | F1 | · not started |
+| CF-TWIN | F1 | ◐ conditional (finishing packet pending) |
 | CG-ATTAIN | G1a | ✅ proved |
 | CG-CENTER | G1a | ✅ proved |
 | CG-CENTERU | G2b | ✅ proved |
@@ -695,7 +696,7 @@
 | CJ-SHAPE | F2 | · not started |
 | CJ-SMOOTH | F2 | 🟦 landed, audit pending |
 | CJ-TILTS | F2 | ✅ proved |
-| CK-CYL | G1b | · not started |
+| CK-CYL | G1b | ⏳ in progress |
 | CK-DEFS | G1b | ✅ proved |
 | CK-EFFECT | G1b | ✅ proved |
 | CK-LBOX | G1b | ✅ proved |
