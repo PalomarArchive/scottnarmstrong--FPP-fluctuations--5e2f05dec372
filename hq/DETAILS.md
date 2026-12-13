@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 03:22 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 03:24 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -23,16 +23,16 @@
 | G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (landed), CELL-3b (landed), CELL-4 (landed), EPS-POS (landed) | ✅ proved |
 | G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (landed), TUBE-F (landed), EPS-POS (landed) | ✅ proved |
 | G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-0 (landed), RATIO-EXT (landed), ARR-A (landed), ARR-B (landed), ARR-C (landed), ARR-E (landed), ARR-LA (landed), ARR-1 (landed), ARR-2 (landed), ARR-3 (landed), ARR-4 (landed), ARR-L (running) | ⏳ in progress |
-| G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1a (landed), NEG-1b (running) | ⏳ in progress |
+| G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1a (landed), NEG-1b (planned) | ⏳ in progress |
 | G-ratio | Prop ratio: (t/s)^ρ ≤ R(t)/R(s) ≤ C(t/s)^{7/10} | 316–354 | RATIO-1a (running), RATIO-1b (landed), RATIO-2a (landed), RATIO-1c (running) | ⏳ in progress |
 | G-exp | Lemma exp: moment and tail at finite lengths | 360–379 | EXP-1 (landed), EXP-2 (planned) | ⏳ in progress |
 | G-shape | Lemma shape | 385–391 | SHAPE-1 (landed) | ✅ proved |
 | G-direction | Lemma direction: cone condition | 393–409 | DIR-1 (landed), DIR-F (landed) | ✅ proved |
-| G-slab | Corollary slab | 411–421 | SLAB-1a2 (landed), SLAB-1b (planned) | ⏳ in progress |
-| G-flat | Lemma flat: E F(0) ≥ n, L⁴ bound, confinement | 423–437 | FLAT-0 (landed), FLAT-1 (landed) | 🟦 landed, audit pending |
-| G-S | Dichotomy (S) | 441–445 | SLAB-1b (planned) | · not started |
+| G-slab | Corollary slab | 411–421 | SLAB-1a2 (landed), SLAB-1b (landed) | 🟦 landed, audit pending |
+| G-flat | Lemma flat: E F(0) ≥ n, L⁴ bound, confinement | 423–437 | FLAT-0 (landed), FLAT-1 (landed) | ✅ proved |
+| G-S | Dichotomy (S) | 441–445 | SLAB-1b (landed) | 🟦 landed, audit pending |
 | G-fast | Lemma fast: fast balls | 447–459 | FAST-1 (landed) | ✅ proved |
-| G-polylower | Prop polylower: q(n) ≥ c n^{1/20} under (S) | 461–487 | POLY-1 (landed) | 🟦 landed, audit pending |
+| G-polylower | Prop polylower: q(n) ≥ c n^{1/20} under (S) | 461–487 | POLY-1 (landed) | ✅ proved |
 | G-many | Corollary many: many record scales | 489–499 | MANY-1 (landed), MANY-2 (planned), MANY-2a (landed) | ⏳ in progress |
 | G-parity | Planar parity (side-crossing) lemma | 597–599 | GATE-a (landed) | ✅ proved |
 | G-gate | Prop gate: local change makes p a contact (aff, side, access, last) | 501–663 | GATE-0d (landed), GATE-0 (landed), GATE-b (landed), GATE-c (landed), GATE-d1 (landed), GATE-d2 (landed), GATE-d2F (landed), GATE-e (landed), GATE-F (landed) | ✅ proved |
@@ -40,15 +40,16 @@
 | G-usable | Lemma usable: P(𝒳_p) ≤ exp(−c(log h)²) | 689–728 | USABLE-1 (planned) | · not started |
 | G-boundJ | Prop boundJ: J(h) ≤ C h^C under (S) | 730–786 | BOUNDJ-1 (planned), BOUNDJ-2 (planned), BOUNDJ-3 (planned) | · not started |
 | G-flatinc | E(F(a)−F(b))² ≤ C(1+|a−b|); new maxima are records | 792–796 | FINAL-1a (landed), FINAL-1b (planned) | ⏳ in progress |
-| G-little | Var F(0) = o(Q²) along new maxima; contradiction | 797–806 | FINAL-2 (landed) | 🟦 landed, audit pending |
+| G-little | Var F(0) = o(Q²) along new maxima; contradiction | 797–806 | FINAL-2 (landed) | ✅ proved |
 | G-tailup | Tail upgrade to (|T−μs|/(Cs^{1/3}))^{3/2} | 808–812 | FINAL-3 (landed) | ✅ proved |
-| G-final | Abstract main theorem; bridges to white noise and Poisson | 788–813 | FINAL-4a (landed), FINAL-4 (planned) | ⏳ in progress |
+| G-final | Abstract main theorem; bridges to white noise and Poisson | 788–813 | FINAL-4a (landed), FINAL-4 (landed) | 🟦 landed, audit pending |
 | A-roots | Seal the four frozen roots A1–A4 | 53–71 | — | · not started |
 
 ## All landings
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 03:23 | `3d7c24bfe` | SLAB-1b, FINAL-4 |
 | 2026-12-13 03:20 | `2140e7764` | ARR-4, ARR-LA |
 | 2026-12-13 03:17 | `f2b4ff29b` | MANY-2a |
 | 2026-12-13 03:15 | `2348aa9ca` | FLAT-1, POLY-1, ARR-2, RATIO-1b, NEG-1a |
@@ -115,6 +116,10 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 03:23 | 35,570 | 229 |
+| 2026-12-13 03:23 | 35,457 | 228 |
+| 2026-12-13 03:23 | 35,570 | 229 |
+| 2026-12-13 03:22 | 35,374 | 227 |
 | 2026-12-13 03:20 | 35,374 | 227 |
 | 2026-12-13 03:20 | 34,600 | 224 |
 | 2026-12-13 03:20 | 35,374 | 227 |
@@ -141,7 +146,3 @@
 | 2026-12-13 03:09 | 25,462 | 174 |
 | 2026-12-13 03:08 | 25,462 | 174 |
 | 2026-12-13 03:08 | 25,163 | 173 |
-| 2026-12-13 03:08 | 25,163 | 173 |
-| 2026-12-13 03:07 | 24,884 | 171 |
-| 2026-12-13 03:05 | 24,884 | 171 |
-| 2026-12-13 03:05 | 24,884 | 171 |
