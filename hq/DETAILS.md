@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 15:23 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 15:25 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 15:25 | `d6ee56dda` | CB-FORCE |
+| 2026-12-13 15:24 | `fb1d93cad` | CD-NATFIN |
 | 2026-12-13 15:22 | `a5ee7c984` | CF-CONTROL |
 | 2026-12-13 15:21 | `837203ea6` | CU-VDBK |
 | 2026-12-13 15:21 | `d32c24284` | CA-MAIN |
@@ -423,6 +425,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 15:23 | 204,810 | 1276 |
 | 2026-12-13 15:21 | 204,810 | 1276 |
 | 2026-12-13 15:19 | 204,810 | 1276 |
 | 2026-12-13 15:17 | 204,810 | 1276 |
@@ -452,7 +455,6 @@
 | 2026-12-13 14:36 | 204,810 | 1276 |
 | 2026-12-13 14:34 | 204,810 | 1276 |
 | 2026-12-13 14:32 | 204,810 | 1276 |
-| 2026-12-13 14:30 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -470,7 +472,7 @@
 | CB-CELL | B | 🟦 landed, audit pending |
 | CB-CENTRAL | B | · not started |
 | CB-DET | B | · not started |
-| CB-FORCE | B | ⏳ in progress |
+| CB-FORCE | B | ◐ conditional (finishing packet pending) |
 | CB-FRAME | B | 🟦 landed, audit pending |
 | CB-LARGE | B | 🟦 landed, audit pending |
 | CB-LOCAL | B | ⏳ in progress |
@@ -487,7 +489,7 @@
 | CB-UPPER | B | ◐ conditional (finishing packet pending) |
 | CB-ZERO | B | · not started |
 | CC-ALLC | C | · not started |
-| CC-ANGLE | C | · not started |
+| CC-ANGLE | C | ⏳ in progress |
 | CC-CLIP | C | · not started |
 | CC-CONE | C | 🟦 landed, audit pending |
 | CC-DEFS | C | ✅ proved |
@@ -510,7 +512,7 @@
 | CD-ADM | D | ⏳ in progress |
 | CD-COUPLE | D | 🟦 landed, audit pending |
 | CD-INPUTS | D | · not started |
-| CD-NATFIN | D | · not started |
+| CD-NATFIN | D | ◐ conditional (finishing packet pending) |
 | CD-NEGFIN | D | · not started |
 | CD-SMALLN | D | 🟦 landed, audit pending |
 | CD-SWAP | D | ◐ conditional (finishing packet pending) |
@@ -621,7 +623,7 @@
 | CV-MODB | U2 | 🟦 landed, audit pending |
 | CV-MODU | U2 | 🟦 landed, audit pending |
 | CV-RENORM | U2 | ✅ proved |
-| CV-STRICT | U2 | · not started |
+| CV-STRICT | U2 | ⏳ in progress |
 | CX-CANCEL | G2b | · not started |
 | CX-COUNT | G2b | · not started |
 | CX-DECIDE | G2b | · not started |
