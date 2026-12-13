@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 18:19 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 18:22 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -530,6 +530,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 18:20 | 204,810 | 1276 |
 | 2026-12-13 18:17 | 204,810 | 1276 |
 | 2026-12-13 18:15 | 204,810 | 1276 |
 | 2026-12-13 18:13 | 204,810 | 1276 |
@@ -559,7 +560,6 @@
 | 2026-12-13 17:33 | 204,810 | 1276 |
 | 2026-12-13 17:32 | 204,810 | 1276 |
 | 2026-12-13 17:30 | 204,810 | 1276 |
-| 2026-12-13 17:28 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -712,7 +712,7 @@
 | CM-PRESC | G2a | ✅ proved |
 | CM-PRICE | G2a | ✅ proved |
 | CM-REPAIR | G2a | ✅ proved |
-| CM-RUNS | G2a | 🟦 landed, audit pending |
+| CM-RUNS | G2a | ✅ proved |
 | CM-STRICT | G2a | ✅ proved |
 | CM-TUBES | G2a | ✅ proved |
 | CM-UNITS | G2a | ✅ proved |
@@ -752,7 +752,7 @@
 | CX-SPLICE | G2b | ⏳ in progress |
 | CX-SWAP | G2b | ✅ proved |
 | CX-TYPA | G2b | ⏳ in progress |
-| CX-TYPB | G2b | 🟦 landed, audit pending |
+| CX-TYPB | G2b | ✅ proved |
 | CX-UPPER | G2b | ◐ conditional (finishing packet pending) |
 | CX-VECTOR | G2b | ✅ proved |
 | CX-XDEFS | G2b | ✅ proved |
