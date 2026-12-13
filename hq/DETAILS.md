@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 18:40 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 18:42 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -536,6 +536,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 18:40 | 204,810 | 1276 |
 | 2026-12-13 18:38 | 204,810 | 1276 |
 | 2026-12-13 18:36 | 204,810 | 1276 |
 | 2026-12-13 18:34 | 204,810 | 1276 |
@@ -565,7 +566,6 @@
 | 2026-12-13 17:53 | 204,810 | 1276 |
 | 2026-12-13 17:53 | 204,810 | 1276 |
 | 2026-12-13 17:53 | 204,810 | 1276 |
-| 2026-12-13 17:51 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -657,7 +657,7 @@
 | CF-GWALK | F1 | ✅ proved |
 | CF-NET | F1 | ✅ proved |
 | CF-SEPARATE | F1 | ✅ proved |
-| CF-TWIN | F1 | · not started |
+| CF-TWIN | F1 | ⏳ in progress |
 | CG-ATTAIN | G1a | ✅ proved |
 | CG-CENTER | G1a | ✅ proved |
 | CG-CENTERU | G2b | ✅ proved |
@@ -678,7 +678,7 @@
 | CG-WHOLE | G1a | ✅ proved |
 | CJ-ASM-SHAPE | F2 | · not started |
 | CJ-ASM-SIZE | F2 | ◐ conditional (finishing packet pending) |
-| CJ-BM | F2 | ⏳ in progress |
+| CJ-BM | F2 | · not started |
 | CJ-CRUDE | F2 | ✅ proved |
 | CJ-DEFS | F2 | ✅ proved |
 | CJ-GAUSS | F2 | ⏳ in progress |
@@ -690,8 +690,8 @@
 | CJ-MATCH | F2 | 🟦 landed, audit pending |
 | CJ-MOVE | F2 | ◐ conditional (finishing packet pending) |
 | CJ-REPAIR | F2 | ✅ proved |
-| CJ-SHAPE | F2 | ⏳ in progress |
-| CJ-SMOOTH | F2 | ⏳ in progress |
+| CJ-SHAPE | F2 | · not started |
+| CJ-SMOOTH | F2 | · not started |
 | CJ-TILTS | F2 | ✅ proved |
 | CK-CYL | G1b | · not started |
 | CK-DEFS | G1b | ✅ proved |
@@ -701,7 +701,7 @@
 | CK-MANY | G1b | ◐ conditional (finishing packet pending) |
 | CK-MOMENT | G1b | ✅ proved |
 | CK-ODEFS | G1b | ✅ proved |
-| CK-PROJECT | G1b | · not started |
+| CK-PROJECT | G1b | ⏳ in progress |
 | CK-RATE | G1b | ✅ proved |
 | CK-RENEW | G1b | ✅ proved |
 | CK-RESAMPLE | G1b | ⏳ in progress |
