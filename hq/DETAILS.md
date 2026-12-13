@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:38 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:40 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 17:39 | `499f04ae7` | CK-RATE, CX-YDEFS3 |
 | 2026-12-13 17:38 | `7db87b03d` | CE-CROWD |
 | 2026-12-13 17:37 | `5f3e95ad0` | CK-RENEW |
 | 2026-12-13 17:37 | `d64c45cb3` | CK-LBOX |
@@ -509,6 +510,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:38 | 204,810 | 1276 |
 | 2026-12-13 17:36 | 204,810 | 1276 |
 | 2026-12-13 17:34 | 204,810 | 1276 |
 | 2026-12-13 17:33 | 204,810 | 1276 |
@@ -538,7 +540,6 @@
 | 2026-12-13 16:51 | 204,810 | 1276 |
 | 2026-12-13 16:50 | 204,810 | 1276 |
 | 2026-12-13 16:49 | 204,810 | 1276 |
-| 2026-12-13 16:47 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -675,7 +676,7 @@
 | CK-MOMENT | G1b | ◐ conditional (finishing packet pending) |
 | CK-ODEFS | G1b | ✅ proved |
 | CK-PROJECT | G1b | · not started |
-| CK-RATE | G1b | · not started |
+| CK-RATE | G1b | ◐ conditional (finishing packet pending) |
 | CK-RENEW | G1b | ◐ conditional (finishing packet pending) |
 | CK-RESAMPLE | G1b | ⏳ in progress |
 | CK-TOTAL | G1b | ◐ conditional (finishing packet pending) |
@@ -695,7 +696,7 @@
 | CM-STRICT | G2a | ◐ conditional (finishing packet pending) |
 | CM-TUBES | G2a | ◐ conditional (finishing packet pending) |
 | CM-UNITS | G2a | ◐ conditional (finishing packet pending) |
-| CM-VMAIN | G2a | · not started |
+| CM-VMAIN | G2a | ⏳ in progress |
 | CU-DEF | U1 | ✅ proved |
 | CU-EXPLORE | U1 | ✅ proved |
 | CU-RUNS | U1 | ✅ proved |
@@ -711,7 +712,7 @@
 | CV-MODU | U2 | ✅ proved |
 | CV-RENORM | U2 | ✅ proved |
 | CV-STRICT | U2 | ✅ proved |
-| CX-ATTAIN | G2b | · not started |
+| CX-ATTAIN | G2b | ⏳ in progress |
 | CX-CANCEL | G2b | ⏳ in progress |
 | CX-COUNT | G2b | ✅ proved |
 | CX-DECIDE | G2b | ✅ proved |
@@ -737,7 +738,7 @@
 | CX-XDEFS | G2b | ◐ conditional (finishing packet pending) |
 | CX-YDEFS | G2b | ✅ proved |
 | CX-YDEFS2 | G2b | ✅ proved |
-| CX-YDEFS3 | G2b | · not started |
+| CX-YDEFS3 | G2b | 🟦 landed, audit pending |
 | CX-YMAIN | G2b | · not started |
 | CZ-CHANGE | FOUND | ✅ proved |
 | CZ-COND | FOUND | ✅ proved |
