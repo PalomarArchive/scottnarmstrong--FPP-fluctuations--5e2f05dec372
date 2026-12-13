@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:18 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:20 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 17:20 | `6da432fa0` | CG-EQUAL |
 | 2026-12-13 17:16 | `fb8cf3573` | FINW-06 |
 | 2026-12-13 17:16 | `621612b7f` | CF-COMPARE |
 | 2026-12-13 17:15 | `0b298ca39` | CM-STRICT |
@@ -494,6 +495,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:18 | 204,810 | 1276 |
 | 2026-12-13 17:16 | 204,810 | 1276 |
 | 2026-12-13 17:14 | 204,810 | 1276 |
 | 2026-12-13 17:13 | 204,810 | 1276 |
@@ -523,7 +525,6 @@
 | 2026-12-13 16:33 | 204,810 | 1276 |
 | 2026-12-13 16:31 | 204,810 | 1276 |
 | 2026-12-13 16:29 | 204,810 | 1276 |
-| 2026-12-13 16:27 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -590,13 +591,13 @@
 | CE-ALLWALK | E | ◐ conditional (finishing packet pending) |
 | CE-COMPACT | E | ◐ conditional (finishing packet pending) |
 | CE-COST | E | ◐ conditional (finishing packet pending) |
-| CE-CROWD | E | · not started |
+| CE-CROWD | E | ⏳ in progress |
 | CE-DEFS | E | ✅ proved |
 | CE-DOUBLE | E | ◐ conditional (finishing packet pending) |
 | CE-FLOW | E | ✅ proved |
 | CE-LPDUAL | E | ✅ proved |
 | CE-MANY | E | ◐ conditional (finishing packet pending) |
-| CE-MASS | E | · not started |
+| CE-MASS | E | ⏳ in progress |
 | CE-MEANEXCESS | E | · not started |
 | CE-POSITIVE | E | ◐ conditional (finishing packet pending) |
 | CE-POSLEM | E | ◐ conditional (finishing packet pending) |
@@ -622,7 +623,7 @@
 | CG-CONTRACT | G1a | ◐ conditional (finishing packet pending) |
 | CG-DEFS | G1a | ✅ proved |
 | CG-ENDS | G1a | ◐ conditional (finishing packet pending) |
-| CG-EQUAL | G1a | ⏳ in progress |
+| CG-EQUAL | G1a | ◐ conditional (finishing packet pending) |
 | CG-FREQ | G1a | ◐ conditional (finishing packet pending) |
 | CG-GOAL | G1a | · not started |
 | CG-JOINED | G1a | ◐ conditional (finishing packet pending) |
@@ -653,7 +654,7 @@
 | CK-CYL | G1b | · not started |
 | CK-DEFS | G1b | ✅ proved |
 | CK-EFFECT | G1b | ✅ proved |
-| CK-LBOX | G1b | · not started |
+| CK-LBOX | G1b | ⏳ in progress |
 | CK-MAKE | G1b | ◐ conditional (finishing packet pending) |
 | CK-MANY | G1b | · not started |
 | CK-MOMENT | G1b | ◐ conditional (finishing packet pending) |
@@ -703,7 +704,7 @@
 | CX-HIT | G2b | · not started |
 | CX-INVOL | G2b | ✅ proved |
 | CX-LIST | G2b | ✅ proved |
-| CX-LOCAL | G2b | ⏳ in progress |
+| CX-LOCAL | G2b | · not started |
 | CX-NONE | G2b | · not started |
 | CX-OUTSIDE | G2b | ⏳ in progress |
 | CX-PRESERVE | G2b | · not started |
