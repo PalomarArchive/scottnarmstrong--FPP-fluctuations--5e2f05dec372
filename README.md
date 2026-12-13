@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 14:21 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 14:25 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -78,6 +78,7 @@ None running.
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 14:25 | FREEZE-PL | Freeze the planar roots A-P1..A-P4 (DRAFT_SORRY) and the oriented-percolation definitions (SEALED), D-24 |
 | 14:13 | CZ-PIN | Pin planar.tex v1 (paper/planar), open the planar ledgers, record D-22/D-23 |
 | 11:44 | SEAL-LAT3 | body by exact FPPLattice.Provider.passageTime_oneThird_of_curvatureBounds_of_atom_lt_half binders (provider ASM-L6D landed 7cd97b1, unconditional); manifest DRAFT_SORRY -&gt; SEALED |
 | 11:42 | ASM-L6D | Packet ASM-L6D (Quadratic direction variance and stretched-exponential tail) (1 theorems) |
@@ -85,7 +86,6 @@ None running.
 | 11:33 | FINW-05 | the deferred deliverables of 5 conditional packets, in order) (8 theorems) |
 | 11:30 | FINW-04 | the deferred deliverables of 2 conditional packets, in order) (5 theorems) |
 | 11:26 | REG-COLLISION | Packet REG-COLLISION (REG-8) (0 theorems) |
-| 11:25 | P-CENTRAL | Packet P-CENTRAL (central cost and contradiction of the records) (3 theorems) |
 
 ### Audits
 
