@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 14:36 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 14:38 UTC (refreshed every few minutes).*
 
 Three campaigns run in this repository; the planar campaign works on its own branch.
 
@@ -32,7 +32,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
 | **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 71 of 72 nodes proved · 0 conditional · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
-| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 0 of 87 packets proved (landed and audited) · 2 landed, audit pending · 0 conditional (finishing packet pending) · 8 in progress · 77 not started |
+| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 0 of 108 packets proved (landed and audited) · 3 landed, audit pending · 1 conditional (finishing packet pending) · 8 in progress · 96 not started |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -40,7 +40,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 
 Third formalization in this repository, on its own branch `planar`, merged into `main` only when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
 
-**Progress: 0 of 87 packets proved (landed and audited) · 2 landed, audit pending · 0 conditional (finishing packet pending) · 8 in progress · 77 not started · 840 Lean lines on `planar` (tip `d88a782`) · block architects: 7 of 14 done, running: A, C, F2, G1a, G1b, G2a, G2b, U2R.**
+**Progress: 0 of 108 packets proved (landed and audited) · 3 landed, audit pending · 1 conditional (finishing packet pending) · 8 in progress · 96 not started · 1,491 Lean lines on `planar` (tip `0c178e6`) · block architects: 8 of 14 done, running: A, F2, G1a, G1b, G2a, G2b, U2R.**
 
 ![planar progress](hq/progress-planar.svg)
 
@@ -59,6 +59,8 @@ Frozen files in `lean/FPPFluctuations/Frozen/Curvature/` on `planar`; exact Lean
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 14:38 | CV-BASE | boxes, typical boxes, resampling) (8 theorems) |
+| 14:37 | CE-DEFS | Packet CE-DEFS (d:units, g:shape, g:H, g:dual def, interpolation, d:span def, k:cover) (18 theorems) |
 | 14:34 | CZ-USEFUL | Packet CZ-USEFUL (U, found-symmetries) (7 theorems) |
 | 14:34 | CZ-DEFS | Packet CZ-DEFS (found-predicates, d:red, found-condOutside, found-localChange, found-sample, h:layer-carrier, found-modLayer) (8 theorems) |
 | 14:25 | FREEZE-PL | Freeze the planar roots A-P1..A-P4 (DRAFT_SORRY) and the oriented-percolation definitions (SEALED), D-24 |
@@ -110,27 +112,28 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CA-HATOM | Sol medium | codex-2 | 0 min |
-| CB-SCALES | Sol medium | codex-2 | 2 min |
-| CB-SHAPE | Sol medium | codex-2 | 3 min |
-| CE-DEFS | Sol medium | codex-2 | 4 min |
-| CU-DEF | Sol medium | codex-2 | 6 min |
-| CV-BASE | Sol medium | codex-2 | 4 min |
-| CV-HALF | Sol medium | codex-2 | 1 min |
-| CZ-COND | Sol medium | codex-2 | 1 min |
+| CA-DEFS | Sol medium | codex-2 | 0 min |
+| CA-HATOM | Sol medium | codex-2 | 2 min |
+| CB-SCALES | Sol medium | codex-2 | 4 min |
+| CB-SHAPE | Sol medium | codex-2 | 5 min |
+| CC-DUAL | Sol medium | codex-2 | 0 min |
+| CF-GWALK | Sol medium | codex-2 | 1 min |
+| CV-HALF | Sol medium | codex-2 | 3 min |
+| CZ-COND | Sol medium | codex-2 | 3 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 14:38 | CV-BASE | boxes, typical boxes, resampling) (8 theorems) |
+| 14:38 | LEDGER-PL1 | findings PF-3..PF-5, deviation PD-4, root audits D-25, manifest source.range line numbers |
+| 14:37 | CE-DEFS | Packet CE-DEFS (d:units, g:shape, g:H, g:dual def, interpolation, d:span def, k:cover) (18 theorems) |
 | 14:34 | CZ-USEFUL | Packet CZ-USEFUL (U, found-symmetries) (7 theorems) |
 | 14:34 | CZ-DEFS | Packet CZ-DEFS (found-predicates, d:red, found-condOutside, found-localChange, found-sample, h:layer-carrier, found-modLayer) (8 theorems) |
 | 14:25 | FREEZE-PL | Freeze the planar roots A-P1..A-P4 (DRAFT_SORRY) and the oriented-percolation definitions (SEALED), D-24 |
 | 14:13 | CZ-PIN | Pin planar.tex v1 (paper/planar), open the planar ledgers, record D-22/D-23 |
 | 11:44 | SEAL-LAT3 | body by exact FPPLattice.Provider.passageTime_oneThird_of_curvatureBounds_of_atom_lt_half binders (provider ASM-L6D landed 7cd97b1, unconditional); manifest DRAFT_SORRY -&gt; SEALED |
 | 11:42 | ASM-L6D | Packet ASM-L6D (Quadratic direction variance and stretched-exponential tail) (1 theorems) |
-| 11:39 | SEAL-LAT2 | bodies by exact FPPLattice.Provider.&lt;export&gt; binders (providers unconditional since FINW-05 5a97167 and FINW-04); manifest DRAFT_SORRY -&gt; SEALED |
-| 11:33 | FINW-05 | the deferred deliverables of 5 conditional packets, in order) (8 theorems) |
 
 ### Audits
 

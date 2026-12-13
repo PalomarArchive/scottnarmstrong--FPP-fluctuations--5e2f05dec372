@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 14:36 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 14:38 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 14:38 | `44f0922d6` | CV-BASE, LEDGER-PL1 |
+| 2026-12-13 14:37 | `66e0ea476` | CE-DEFS |
 | 2026-12-13 14:34 | `e8d0a6fe5` | CZ-USEFUL |
 | 2026-12-13 14:34 | `a46e5f318` | CZ-DEFS |
 | 2026-12-13 14:25 | `196d26956` | FREEZE-PL |
@@ -386,6 +388,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 14:36 | 204,810 | 1276 |
 | 2026-12-13 14:34 | 204,810 | 1276 |
 | 2026-12-13 14:32 | 204,810 | 1276 |
 | 2026-12-13 14:30 | 204,810 | 1276 |
@@ -415,14 +418,13 @@
 | 2026-12-13 13:41 | 204,810 | 1276 |
 | 2026-12-13 13:39 | 204,810 | 1276 |
 | 2026-12-13 13:37 | 204,810 | 1276 |
-| 2026-12-13 13:36 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
 | Packet | Block | Status |
 |---|---|---|
 | CA-BASIC | A | · not started |
-| CA-DEFS | A | · not started |
+| CA-DEFS | A | ⏳ in progress |
 | CA-HATOM | A | ⏳ in progress |
 | CA-INIT | A | · not started |
 | CA-ITER | A | · not started |
@@ -449,6 +451,27 @@
 | CB-TUBE | B | · not started |
 | CB-UPPER | B | · not started |
 | CB-ZERO | B | · not started |
+| CC-ALLC | C | · not started |
+| CC-ANGLE | C | · not started |
+| CC-CLIP | C | · not started |
+| CC-CONE | C | · not started |
+| CC-DEFS | C | · not started |
+| CC-DETOUR | C | · not started |
+| CC-DUAL | C | ⏳ in progress |
+| CC-FINAL | C | · not started |
+| CC-ITER | C | · not started |
+| CC-LOSS | C | · not started |
+| CC-OBST | C | · not started |
+| CC-ORIENT | C | · not started |
+| CC-PIN | C | · not started |
+| CC-SAME | C | · not started |
+| CC-SAVE | C | · not started |
+| CC-SHAPE | C | · not started |
+| CC-SHRINK | C | · not started |
+| CC-SIDE | C | · not started |
+| CC-STRIP | C | · not started |
+| CC-TWO | C | · not started |
+| CC-WIDTH | C | · not started |
 | CD-ADM | D | · not started |
 | CD-COUPLE | D | · not started |
 | CD-INPUTS | D | · not started |
@@ -461,7 +484,7 @@
 | CE-COMPACT | E | · not started |
 | CE-COST | E | · not started |
 | CE-CROWD | E | · not started |
-| CE-DEFS | E | ⏳ in progress |
+| CE-DEFS | E | 🟦 landed, audit pending |
 | CE-DOUBLE | E | · not started |
 | CE-FLOW | E | · not started |
 | CE-LPDUAL | E | · not started |
@@ -482,17 +505,17 @@
 | CF-GCOV | F1 | · not started |
 | CF-GDENS | F1 | · not started |
 | CF-GSHIFT | F1 | · not started |
-| CF-GWALK | F1 | · not started |
+| CF-GWALK | F1 | ⏳ in progress |
 | CF-NET | F1 | · not started |
 | CF-SEPARATE | F1 | · not started |
 | CF-TWIN | F1 | · not started |
-| CU-DEF | U1 | ⏳ in progress |
+| CU-DEF | U1 | · not started |
 | CU-EXPLORE | U1 | · not started |
 | CU-RUNS | U1 | · not started |
 | CU-SHARP | U1 | · not started |
 | CU-SUPER | U1 | · not started |
 | CU-VDBK | U1 | · not started |
-| CV-BASE | U2 | ⏳ in progress |
+| CV-BASE | U2 | 🟦 landed, audit pending |
 | CV-BOX | U2 | · not started |
 | CV-COUNT | U2 | · not started |
 | CV-HALF | U2 | ⏳ in progress |
@@ -507,4 +530,4 @@
 | CZ-LAYER | FOUND | · not started |
 | CZ-PRED | FOUND | · not started |
 | CZ-SAMPLE | FOUND | · not started |
-| CZ-USEFUL | FOUND | 🟦 landed, audit pending |
+| CZ-USEFUL | FOUND | ◐ conditional (finishing packet pending) |
