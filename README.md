@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 05:16 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 05:18 UTC (refreshed every few minutes).*
 
 **Progress: 39 of 40 graph nodes proved (98%) · 0 landed and awaiting audit · 1 in progress · 0 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -54,11 +54,9 @@ Exact Lean text of every proposed root and definition, with plain readings: [hq/
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | statement audit PASS (AUD-30); awaiting approval |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | statement audit PASS (AUD-30); awaiting approval |
 
-### Workers now (1)
+### Workers now (0)
 
-| Job | Engine | Account | Running for |
-|---|---|---|---|
-| LD-C1 | Sol medium | codex-2 | 12 min |
+None running.
 
 ### Recent landings
 
