@@ -61,6 +61,26 @@ OPENBLAS_NUM_THREADS=1 python3 checks/landscape_normalizations.py
 
 These finite examples check the Airy contour against the diagonal Airy kernel and three shifted wedges, the free-height integral for two barrier sites, the derivative determinant, a two-variable covariance cancellation, and the constants in the Brownian current. They are diagnostics. They do not prove the limiting estimates or validate the assumptions about the lattice.
 
+The [Fredholm checks](checks/landscape_duality.py) compare joint probabilities in five configurations ranging from one source and one destination to three sources and four destinations. Run `OPENBLAS_NUM_THREADS=1 python3 checks/landscape_duality.py` with the same dependencies. For initial heights $h_i$ at $x_i$ and thresholds $b_j$ at $y_j$ the event is
+
+$
+h_i+\mathcal L(x_i,0;y_j,t)\le b_j\quad\text{for all }i,j.
+$
+
+By [Dauvergne, Ortmann and Virág, Lemma 10.2](https://arxiv.org/abs/1812.00309v7), flipping exchanges the two lists and negates coordinates and heights. A shear of speed $c$ also preserves the probability when we replace $(x_i,h_i)$ by $(x_i,h_i-2cx_i)$ and $(y_j,b_j)$ by $(y_j+ct,b_j-2cy_j-c^2t)$.
+
+There is a direct check on the kernel of [Section 6](archive/20261213T175129Z/landscape.tex#L620-L743). Suppose the $x_i$ are strictly increasing. On the disjoint union of the half-lines $z\le h_i$, take
+
+$
+U_\lambda(i,z)=\exp(x_i\lambda^2+\lambda z),\qquad
+V_\mu(i,z)=\exp(-x_i\mu^2+\mu z),\qquad
+P(i,z;j,w)=\mathbf 1_{i<j}\,p_{x_j-x_i}(z,w),
+$
+
+where the last kernel is zero for $i\ge j$. Regard $U$ as a row and $V$ as a column. Then $Z_{\lambda,\mu}=U_\lambda(I+P)^{-1}V_\mu$. Indeed, expand the hit event in (4.2) by inclusion and exclusion. A term with $k$ specified hits integrates the two exterior Brownian segments into $U$ and $V$ and connects the hits by $k-1$ heat kernels. Its sign is $(-1)^{k-1}$. Since $P$ is strictly upper block triangular, the inverse is a finite sum. For one or two sources the script also uses a separate expression obtained by integrating the single Gaussian increment explicitly.
+
+The script compares the two evaluations, the flip and shear, and two quadrature resolutions. In the recorded run the largest discrepancy was $2.7\times 10^{-14}$. As a control, suppressing the subtracted heat kernel on the two-destination side of one flip increased the discrepancy to $0.093189$. These comparisons test signs, factors and indices in an integral formula. They supply no bound on a lattice approximation.
+
 The [ordering checks](checks/boundary_order.py) use only the Python standard library. Run `python3 checks/boundary_order.py` from this directory. They cover all 8,192 zero-one environments on a three-column crossing with three heights, including 5,888 environments with ties at a short-strip exit. A separate example shows why the continuation in (4.3) may need to return across the cut.
 
 Both PDFs were rebuilt in clean directories and matched their SHA-256 digests. The [archive verification instructions](README.md#verification) include the creation epoch and tool versions.

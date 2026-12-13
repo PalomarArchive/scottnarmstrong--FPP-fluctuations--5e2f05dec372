@@ -747,7 +747,10 @@
       "tex": "archive/20261213T175129Z/landscape.tex",
       "pdf_sha256": "fa9eeb49ff2c9f8474657f5115cb0d294459c130bd689f3d9f2952956855961c",
       "tex_sha256": "6fddd2efcf0a2d4c727938a1daa426357fb8b99ec6182eb9c5dface90cfb9e74",
-      "block_heights": [],
+      "block_heights": [
+        980006,
+        980007
+      ],
       "historical_digest": false
     },
     {
@@ -1032,16 +1035,19 @@
       "folder": "archive/20261213T175129Z",
       "submitted_utc": "2026-12-13 17:51:29",
       "manifest_sha256": "f49141c8b44f18f9e9b19f68bb0606612bd4305867a114a3d8038b1561de1ba1",
-      "last_check_utc": "2026-12-13T18:23:38+00:00",
+      "last_check_utc": "2026-12-13T18:46:03+00:00",
       "files": 3,
-      "confirmed": 0,
-      "heights": []
+      "confirmed": 3,
+      "heights": [
+        980006,
+        980007
+      ]
     },
     "B26": {
       "folder": "archive/20261213T182331Z",
       "submitted_utc": "2026-12-13 18:23:31",
       "manifest_sha256": "855abb20bfaa55192bc231ffae7ea55477a3796b6fb2b8fdcac1bee69c170bd3",
-      "last_check_utc": "2026-12-13T18:23:32+00:00",
+      "last_check_utc": "2026-12-13T18:46:02+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []
@@ -1152,6 +1158,20 @@
       "block_time_utc": "2026-12-13T15:09:07+00:00",
       "merkle_root": "8c9e96ffabfca94e0d5cfd897be5b444e0d26130e9229657b9920bb0d87a7d77",
       "header_hex": "00605928fdb6bb9974e6a1bf083ea2e951965628f983e657461600000000000000000000777d7ad8b00b92b9579622e93061d2e044b4e57b89fd5c0d4ea9fcabff969e8c13b51e6b091702175e5a26d9"
+    },
+    "980006": {
+      "height": 980006,
+      "block_hash": "00000000000000000000ce6b319a841b0c6c6708173f5115312f760eb935d737",
+      "block_time_utc": "2026-12-13T17:58:02+00:00",
+      "merkle_root": "20c24532b080d3350ee495a200b1ffeda25c4e53b6d5104da571d3e84fd828ca",
+      "header_hex": "00006022d644b2ba099b4cb71a1ec5dad77e7fb8c40c81872a5401000000000000000000ca28d84fe8d371a54d10d5b6534e5ca2edffb100a295e40e35d380b03245c220aadc1e6b091702170ec46d10"
+    },
+    "980007": {
+      "height": 980007,
+      "block_hash": "000000000000000000003f8306455c1754f089236ea1edf202e02a73475245fc",
+      "block_time_utc": "2026-12-13T18:02:57+00:00",
+      "merkle_root": "ed6222354bec07c3e748b76a036451f36221a36dab98bc5eb077de4eab4ed754",
+      "header_hex": "0080032037d735b90e762f3115513f1708676c0c1b849a316bce0000000000000000000054d74eab4ede77b05ebc98ab6da32162f35164036ab748e7c307ec4b352262edd1dd1e6b09170217bae5280c"
     }
   }
 }
