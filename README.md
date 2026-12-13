@@ -96,7 +96,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-13 21:10 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 21:12 UTC (refreshed every few minutes).*
 
 Four campaigns are planned in this repository: the root theorems of the continuum and lattice campaigns are proved, the planar campaign runs on its own branch, and the KPZ scaling limit has not yet started.
 
@@ -183,11 +183,9 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT3 e66f76c, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 
-### Workers now (1)
+### Workers now (0)
 
-| Job | Engine | Account | Running for |
-|---|---|---|---|
-| audit-AUD-K1 | Opus | claude-13 | 13 min |
+None running.
 
 ### Recent landings
 
@@ -206,6 +204,7 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-K1 | FAIL | 21:11 |
 | audit-AUD-PS3 | PASS | 21:07 |
 | audit-AUD-PS2 | PASS | 21:03 |
 | audit-AUD-PL41 | PASS | 21:01 |
@@ -213,7 +212,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-PL40 | PASS | 20:58 |
 | audit-AUD-PL39 | PASS | 20:23 |
 | audit-AUD-PL38 | PASS | 19:28 |
-| audit-AUD-PL37 | PASS | 19:26 |
 
 ![Lean lines](hq/lines.svg)
 
