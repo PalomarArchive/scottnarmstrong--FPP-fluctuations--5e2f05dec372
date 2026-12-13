@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 16:45 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 16:47 UTC (refreshed every few minutes).*
 
 Three campaigns run in this repository; the planar campaign works on its own branch.
 
@@ -114,21 +114,21 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CB-CENTRAL | Sol medium | codex-2 | 5 min |
-| CC-PIN | Sol medium | codex-2 | 5 min |
-| CC-SAVE | Sol medium | codex-2 | 3 min |
-| CD-INPUTS | Sol medium | codex-2 | 2 min |
-| CE-POSLEM | Sol medium | codex-2 | 1 min |
-| CE-ROOT | Sol medium | codex-2 | 36 min |
-| CG-JOINED | Sol medium | codex-2 | 26 min |
-| CG-ONE | Sol medium | codex-2 | 24 min |
-| CG-WHOLE | Sol medium | codex-2 | 34 min |
-| CK-TOTAL | Sol medium | codex-2 | 23 min |
-| CM-ENDS | Sol medium | codex-2 | 23 min |
-| CM-LATE | Sol medium | codex-2 | 21 min |
-| CM-REPAIR | Sol medium | codex-2 | 33 min |
-| CM-STRICT | Sol medium | codex-2 | 20 min |
-| audit-AUD-PL16 | Opus | claude-14 | 0 min |
+| CB-CENTRAL | Sol medium | codex-2 | 7 min |
+| CC-CLIP | Sol medium | codex-2 | 0 min |
+| CC-SAVE | Sol medium | codex-2 | 5 min |
+| CD-INPUTS | Sol medium | codex-2 | 4 min |
+| CE-POSLEM | Sol medium | codex-2 | 3 min |
+| CE-ROOT | Sol medium | codex-2 | 38 min |
+| CE-VARIATION | Sol medium | codex-2 | 1 min |
+| CF-COMPARE | Sol medium | codex-2 | 0 min |
+| CG-JOINED | Sol medium | codex-2 | 28 min |
+| CK-TOTAL | Sol medium | codex-2 | 25 min |
+| CM-ENDS | Sol medium | codex-2 | 25 min |
+| CM-LATE | Sol medium | codex-2 | 23 min |
+| CM-REPAIR | Sol medium | codex-2 | 35 min |
+| CM-STRICT | Sol medium | codex-2 | 22 min |
+| audit-AUD-PL16 | Opus | claude-14 | 2 min |
 
 ### Recent landings
 

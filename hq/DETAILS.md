@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:45 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:47 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -473,6 +473,8 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:45 | 204,810 | 1276 |
+| 2026-12-13 16:45 | 204,810 | 1276 |
 | 2026-12-13 16:43 | 204,810 | 1276 |
 | 2026-12-13 16:41 | 204,810 | 1276 |
 | 2026-12-13 16:39 | 204,810 | 1276 |
@@ -501,8 +503,6 @@
 | 2026-12-13 15:54 | 204,810 | 1276 |
 | 2026-12-13 15:52 | 204,810 | 1276 |
 | 2026-12-13 15:50 | 204,810 | 1276 |
-| 2026-12-13 15:48 | 204,810 | 1276 |
-| 2026-12-13 15:45 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -539,7 +539,7 @@
 | CB-ZERO | B | ✅ proved |
 | CC-ALLC | C | ◐ conditional (finishing packet pending) |
 | CC-ANGLE | C | ◐ conditional (finishing packet pending) |
-| CC-CLIP | C | · not started |
+| CC-CLIP | C | ⏳ in progress |
 | CC-CONE | C | ✅ proved |
 | CC-DEFS | C | ✅ proved |
 | CC-DETOUR | C | · not started |
@@ -549,7 +549,7 @@
 | CC-LOSS | C | · not started |
 | CC-OBST | C | · not started |
 | CC-ORIENT | C | ◐ conditional (finishing packet pending) |
-| CC-PIN | C | ⏳ in progress |
+| CC-PIN | C | · not started |
 | CC-SAME | C | ◐ conditional (finishing packet pending) |
 | CC-SAVE | C | ⏳ in progress |
 | CC-SHAPE | C | ◐ conditional (finishing packet pending) |
@@ -583,9 +583,9 @@
 | CE-ROUGH | E | ◐ conditional (finishing packet pending) |
 | CE-SCALE | E | ◐ conditional (finishing packet pending) |
 | CE-STRIP | E | ◐ conditional (finishing packet pending) |
-| CE-VARIATION | E | · not started |
+| CE-VARIATION | E | ⏳ in progress |
 | CF-BOX | F1 | ◐ conditional (finishing packet pending) |
-| CF-COMPARE | F1 | · not started |
+| CF-COMPARE | F1 | ⏳ in progress |
 | CF-CONTROL | F1 | ◐ conditional (finishing packet pending) |
 | CF-DECOUPLE | F1 | ✅ proved |
 | CF-GCOV | F1 | ✅ proved |
@@ -606,12 +606,12 @@
 | CG-GOAL | G1a | · not started |
 | CG-JOINED | G1a | ⏳ in progress |
 | CG-LABELS | G1a | ◐ conditional (finishing packet pending) |
-| CG-ONE | G1a | ⏳ in progress |
+| CG-ONE | G1a | · not started |
 | CG-OPTIONS | G1a | ✅ proved |
 | CG-SHORT | G1a | ◐ conditional (finishing packet pending) |
 | CG-TEL | G1a | ◐ conditional (finishing packet pending) |
 | CG-TRANSFER | G1a | · not started |
-| CG-WHOLE | G1a | ⏳ in progress |
+| CG-WHOLE | G1a | · not started |
 | CJ-ASM-SHAPE | F2 | · not started |
 | CJ-ASM-SIZE | F2 | · not started |
 | CJ-BM | F2 | · not started |
