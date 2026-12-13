@@ -203,7 +203,7 @@ private theorem scaleR_root_isGreatest (μ : PtNorm 1) {s : ℝ} (hs : 0 < s) (t
     (div_le_div_of_nonneg_right hsq hs.le))
 
 /-- **D-R1.** For every norm and `s > 0`, `scaleR μ s t` is a positive solution of `s d_t(R²/s) = R`. -/
-theorem scaleR_spec (μ : PtNorm 1) {s : ℝ} (hs : 0 < s) (t : ℝ) :
+theorem Provider.scaleR_spec (μ : PtNorm 1) {s : ℝ} (hs : 0 < s) (t : ℝ) :
     0 < scaleR μ s t ∧ s * secondDiff μ t (scaleR μ s t ^ 2 / s) = scaleR μ s t := by
   obtain ⟨R, hR, heq⟩ := scaleR_exists_root μ hs t
   have hscale : scaleR μ s t = R := (scaleR_root_isGreatest μ hs t R hR heq).csSup_eq
@@ -212,7 +212,7 @@ theorem scaleR_spec (μ : PtNorm 1) {s : ℝ} (hs : 0 < s) (t : ℝ) :
 
 /-- **D-R2.** The positive solution of `s d_t(R²/s) = R` is unique, for every norm (intrinsic.tex
 l.106; strict convexity is not needed, AUD-29). -/
-theorem scaleR_unique (μ : PtNorm 1) {s : ℝ} (hs : 0 < s) (t R : ℝ) (hR : 0 < R)
+theorem Provider.scaleR_unique (μ : PtNorm 1) {s : ℝ} (hs : 0 < s) (t R : ℝ) (hR : 0 < R)
     (h : s * secondDiff μ t (R ^ 2 / s) = R) : R = scaleR μ s t :=
   (scaleR_root_isGreatest μ hs t R hR h).csSup_eq.symm
 
@@ -220,8 +220,8 @@ private theorem scaleR_displacement_le (μ : PtNorm 1) {r s : ℝ} (hr : 0 < r)
     (hrs : r ≤ s) (t : ℝ) :
     scaleR μ s t ^ 2 / s ≤ scaleR μ r t ^ 2 / r := by
   have hs := hr.trans_le hrs
-  obtain ⟨hRr, heqr⟩ := scaleR_spec μ hr t
-  obtain ⟨hRs, heqs⟩ := scaleR_spec μ hs t
+  obtain ⟨hRr, heqr⟩ := Provider.scaleR_spec μ hr t
+  obtain ⟨hRs, heqs⟩ := Provider.scaleR_spec μ hs t
   by_contra! hlt
   have hR := scaleR_le_of_displacement_le μ t hr hs hRr hRs heqr heqs.le hlt.le
   have hsq := pow_le_pow_left₀ hRs.le hR 2
@@ -232,8 +232,8 @@ private theorem scaleR_displacement_le (μ : PtNorm 1) {r s : ℝ} (hr : 0 < r)
 theorem scaleR_mono (μ : PtNorm 1) {r s : ℝ} (hr : 0 < r) (hrs : r ≤ s) (t : ℝ) :
     scaleR μ r t ≤ scaleR μ s t := by
   have hs := hr.trans_le hrs
-  obtain ⟨hRr, heqr⟩ := scaleR_spec μ hr t
-  obtain ⟨hRs, heqs⟩ := scaleR_spec μ hs t
+  obtain ⟨hRr, heqr⟩ := Provider.scaleR_spec μ hr t
+  obtain ⟨hRs, heqs⟩ := Provider.scaleR_spec μ hs t
   exact scaleR_le_of_displacement_le μ t hs hr hRs hRr heqs heqr.le
     (scaleR_displacement_le μ hr hrs t)
 
@@ -244,7 +244,7 @@ theorem scaleR_le_sqrt_mul (μ : PtNorm 1) {r s : ℝ} (hr : 0 < r) (hrs : r ≤
   have hs := hr.trans_le hrs
   have h := Real.sqrt_le_sqrt (scaleR_displacement_le μ hr hrs t)
   rw [Real.sqrt_div (sq_nonneg _), Real.sqrt_div (sq_nonneg _),
-    Real.sqrt_sq (scaleR_spec μ hs t).1.le, Real.sqrt_sq (scaleR_spec μ hr t).1.le] at h
+    Real.sqrt_sq (Provider.scaleR_spec μ hs t).1.le, Real.sqrt_sq (Provider.scaleR_spec μ hr t).1.le] at h
   calc
     scaleR μ s t ≤ (scaleR μ r t / Real.sqrt r) * Real.sqrt s :=
       (div_le_iff₀ (Real.sqrt_pos.2 hs)).1 h
