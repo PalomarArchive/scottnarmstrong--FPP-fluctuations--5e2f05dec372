@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 19:12 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 19:14 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 19:14 | `8f8b573a9` | CX-TYPA |
+| 2026-12-13 19:13 | `d4809457f` | CK-PROJECT |
 | 2026-12-13 18:56 | `99a7b049f` | CK-RESAMPLE-fin |
 | 2026-12-13 18:55 | `e4d4edfdc` | CJ-ASM-SHAPE |
 | 2026-12-13 18:54 | `edb5b2995` | FINW-10 |
@@ -548,6 +550,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 19:12 | 204,810 | 1276 |
 | 2026-12-13 19:10 | 204,810 | 1276 |
 | 2026-12-13 19:08 | 204,810 | 1276 |
 | 2026-12-13 19:07 | 204,810 | 1276 |
@@ -576,7 +579,6 @@
 | 2026-12-13 18:46 | 204,810 | 1276 |
 | 2026-12-13 18:46 | 204,810 | 1276 |
 | 2026-12-13 18:46 | 204,810 | 1276 |
-| 2026-12-13 18:44 | 204,810 | 1276 |
 | 2026-12-13 18:44 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
@@ -705,7 +707,7 @@
 | CJ-SHAPE | F2 | ◐ conditional (finishing packet pending) |
 | CJ-SMOOTH | F2 | ✅ proved |
 | CJ-TILTS | F2 | ✅ proved |
-| CK-CYL | G1b | ⏳ in progress |
+| CK-CYL | G1b | · not started |
 | CK-DEFS | G1b | ✅ proved |
 | CK-EFFECT | G1b | ✅ proved |
 | CK-LBOX | G1b | ✅ proved |
@@ -713,7 +715,7 @@
 | CK-MANY | G1b | ◐ conditional (finishing packet pending) |
 | CK-MOMENT | G1b | ✅ proved |
 | CK-ODEFS | G1b | ✅ proved |
-| CK-PROJECT | G1b | ⏳ in progress |
+| CK-PROJECT | G1b | ◐ conditional (finishing packet pending) |
 | CK-RATE | G1b | ✅ proved |
 | CK-RENEW | G1b | ✅ proved |
 | CK-RESAMPLE | G1b | ✅ proved |
@@ -769,7 +771,7 @@
 | CX-SEP | G2b | ✅ proved |
 | CX-SPLICE | G2b | ⏳ in progress |
 | CX-SWAP | G2b | ✅ proved |
-| CX-TYPA | G2b | · not started |
+| CX-TYPA | G2b | ◐ conditional (finishing packet pending) |
 | CX-TYPB | G2b | ✅ proved |
 | CX-UPPER | G2b | ✅ proved |
 | CX-VECTOR | G2b | ✅ proved |
