@@ -565,7 +565,9 @@
       "tex": "archive/20261213T052836Z/ties.tex",
       "pdf_sha256": "cac3bd3afbb95c1a8dbbed35d34e85e6bc28fcd8904be28cdfe2747308915da3",
       "tex_sha256": "1dd58251d863ab1d18ee8dd6e8fb35964f9db53b7cbbd1b5e9ee438feabdfd42",
-      "block_heights": [],
+      "block_heights": [
+        979924
+      ],
       "historical_digest": false
     },
     {
@@ -696,10 +698,12 @@
       "folder": "archive/20261213T052836Z",
       "submitted_utc": "2026-12-13 05:28:36",
       "manifest_sha256": "040f65c775d5928ae50e2caeecd86b5f6f7a1a4d5e303fef17733d60894b8b53",
-      "last_check_utc": "2026-12-13T05:40:36+00:00",
+      "last_check_utc": "2026-12-13T06:01:35+00:00",
       "files": 3,
-      "confirmed": 0,
-      "heights": []
+      "confirmed": 3,
+      "heights": [
+        979924
+      ]
     },
     "B12": {
       "folder": "archive/20261213T055914Z",
@@ -753,6 +757,13 @@
       "block_time_utc": "2026-12-13T05:08:39+00:00",
       "merkle_root": "7a004dcce7784bc62f360e14b3703e9117a44a6a033597f68e5f4ee20ca294da",
       "header_hex": "00e0022050173877a6d9a5bc2bbaccef8482e240f7bf3fde31f501000000000000000000da94a20ce24e5f8ef69735036a4aa417913e70b3140e362fc64b78e7cc4d007a57281e6b091702177e646498"
+    },
+    "979924": {
+      "height": 979924,
+      "block_hash": "000000000000000000010a2d43f48b391c67023d129b4ed7b028effa71e24ba1",
+      "block_time_utc": "2026-12-13T05:35:20+00:00",
+      "merkle_root": "5e7f13f3ccfb1dba9491163ce0752860103722844bde5075c37bcdf9d3654136",
+      "header_hex": "0000d02ad76ae9c1f1d8e8b5195d1262aa4ba9ebf6d6a5dfd82100000000000000000000364165d3f9cd7bc37550de4b84223710602875e03c169194ba1dfbccf3137f5e982e1e6b09170217144a39d5"
     }
   }
 }
