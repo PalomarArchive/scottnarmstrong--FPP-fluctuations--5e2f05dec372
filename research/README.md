@@ -1,11 +1,11 @@
 # Planar first-passage percolation research
 
-**42 drafts and 9 earlier versions.** Last receipt check 2026-12-13 at 11:52:44 UTC. Individual Bitcoin proofs have been checked for 50 of 51 PDFs.
+**43 drafts and 9 earlier versions.** Last receipt check 2026-12-13 at 12:41:32 UTC. Individual Bitcoin proofs have been checked for 50 of 52 PDFs.
 
 These are proposed proofs and working notes. Paper hashes establish version identity. A timestamp gives evidence of prior existence. Mathematical review and Lean verification are separate questions.
 
 - For the planar scalar upper bound begin with [growth.pdf](archive/20261213T021053Z/growth.pdf). The [formalization input](../paper/growth.tex) is pinned separately in [paper/SHA256SUMS](../paper/SHA256SUMS). Its copy in this archive is [growth v2](archive/20261213T021053Z/growth.tex).
-- For the square lattice see [exchange.pdf](archive/20261213T072200Z/exchange.pdf) for a proposed proof of positive curvature and one-third fluctuations in every direction under the useful-law and exponential moment hypotheses. The key new claim is Theorem B. It still needs scrutiny along with the dependencies in the [guide](GUIDE.md). See [intrinsic.pdf](archive/20261213T030608Z/intrinsic.pdf) for the earlier estimate in terms of second differences. See the [separate lattice pins](../paper/lattice/SHA256SUMS) for the subset used in the formalization.
+- For the square lattice begin with [planar.pdf](archive/20261213T124127Z/planar.pdf) or its [planar.tex](archive/20261213T124127Z/planar.tex) source. This paper presents the proposed proof of one-third fluctuations and positive curvature under the useful-law and exponential moment hypotheses. The [separate lattice pins](../paper/lattice/SHA256SUMS) identify the inputs to the formalization.
 - See the [self-review of Exchange and its inputs](AUDIT.md) and the [reading guide](GUIDE.md) for hypotheses, dependencies, and cautions. The [machine-readable index](index.json) contains both TeX and PDF digests, receipt batches and Bitcoin headers.
 - See [Bitcoin timestamps](#bitcoin-timestamps) and [verification](#verification) below. Each row links to one archived PDF, its matching TeX file, and its individual receipt. Batch IDs give the UTC submission times in the timestamp table.
 
@@ -23,6 +23,7 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 
 ## Square lattice
 
+- [planar](archive/20261213T124127Z/planar.pdf) — Fluctuations and curvature in planar first-passage percolation. The first complete short draft, with the hypotheses and theorem on page 1.
 - [useful](archive/20261213T034728Z/useful.pdf) — Qualitative shape regularity for useful laws. Extension of the arguments of Armstrong and Bou-Rabee.
 - [corridors](archive/20261213T021053Z/corridors.pdf) — Contact counts and shifts without a curvature hypothesis.
 - [scales](archive/20261213T021053Z/scales.pdf) — Shape-dependent upper estimate and quantitative shape regularity.
@@ -51,6 +52,7 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 
 | Draft | Source | SHA-256 of PDF | Receipt | Bitcoin block heights |
 |---|---|---|---|---|
+| [planar v1](archive/20261213T124127Z/planar.pdf) | [TeX](archive/20261213T124127Z/planar.tex) | `19b5d74eb0510ce447a8ffaa31ab1bf6dd58c2aaf6c1787b6e3dfe5dca9938ca` | [B21 .ots](archive/20261213T124127Z/planar.pdf.ots) | Pending |
 | [useful v1](archive/20261213T034728Z/useful.pdf) | [TeX](archive/20261213T034728Z/useful.tex) | `1ec853e1124e3f9b59e85567cfc85ae66ed2971bd4475d9071cafba4165a3b0b` | [B05 .ots](archive/20261213T034728Z/useful.pdf.ots) | [979917](https://mempool.space/block/00000000000000000000a3cd7f11a49ea5a138b9a8bb6b4ae1bac49d83b3e94b) |
 | [corridors v2](archive/20261213T021053Z/corridors.pdf) | [TeX](archive/20261213T021053Z/corridors.tex) | `99c148aad649ee2993d181f5a1b80f2932998cab9144711b5837599260008a64` | [B01 .ots](archive/20261213T021053Z/corridors.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
 | [scales v2](archive/20261213T021053Z/scales.pdf) | [TeX](archive/20261213T021053Z/scales.tex) | `9e84be2967f6b045894f350db2ac3ff20fe7124b905569a3a5252231f67d940b` | [B01 .ots](archive/20261213T021053Z/scales.pdf.ots) | [979904](https://mempool.space/block/000000000000000000014af543ddc0334b0db1891255ded3790f8fa51d972092) · [979907](https://mempool.space/block/000000000000000000003948ca32d19a0493ec310247f00ba8597335b99e750f) |
@@ -159,6 +161,7 @@ Submissions used [OpenTimestamps](https://opentimestamps.org/). Only blinded com
 | [B18](archive/20261213T071420Z/) | 2026-12-13 07:14:20 | [3 / 3](archive/20261213T071420Z/report.json) | [List](archive/20261213T071420Z/SHA256SUMS) · [.ots](archive/20261213T071420Z/SHA256SUMS.ots) | [979946](https://mempool.space/block/0000000000000000000173ff1425d1e74fded53e3351b1465b36b9101ee05ecd) |
 | [B19](archive/20261213T072200Z/) | 2026-12-13 07:22:00 | [3 / 3](archive/20261213T072200Z/report.json) | [List](archive/20261213T072200Z/SHA256SUMS) · [.ots](archive/20261213T072200Z/SHA256SUMS.ots) | [979946](https://mempool.space/block/0000000000000000000173ff1425d1e74fded53e3351b1465b36b9101ee05ecd) |
 | [B20](archive/20261213T115242Z/) | 2026-12-13 11:52:42 | [0 / 3](archive/20261213T115242Z/report.json) | [List](archive/20261213T115242Z/SHA256SUMS) · [.ots](archive/20261213T115242Z/SHA256SUMS.ots) | Pending |
+| [B21](archive/20261213T124127Z/) | 2026-12-13 12:41:27 | [0 / 3](archive/20261213T124127Z/report.json) | [List](archive/20261213T124127Z/SHA256SUMS) · [.ots](archive/20261213T124127Z/SHA256SUMS.ots) | Pending |
 
 | Height | Block header time in UTC | Bitcoin block hash |
 |---|---|---|

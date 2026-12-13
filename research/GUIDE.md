@@ -106,3 +106,9 @@ Other files concern Poisson point models and a directed Gaussian action. Their a
 [Extended v1](archive/20261213T115242Z/extended.pdf) and its [source](archive/20261213T115242Z/extended.tex) preserve the 201-page working version for discussion. Sections 2–31 contain the argument for the fluctuation and curvature theorem. Sections 32–43 discuss deviations, geodesics, coalescence, collisions at a prescribed column, and local Brownian limits. These are proposed results. The review through Exchange does not cover the additional claims.
 
 The intermediate typesetting job used a temporary output name subsequently reused for a partial build. This copy recompiles the saved source with the same section selection. The component digests match the earlier build record apart from the final Brownian section, edited after the first rendering. The source starts with the theorem statements, without a title page or a contents page. The timestamp identifies the archived files linked here.
+
+## Fluctuations and curvature in planar first-passage percolation
+
+[Planar v1](archive/20261213T124127Z/planar.pdf) and its [TeX source](archive/20261213T124127Z/planar.tex) give the 117-page first draft. Page 1 states the hypothesis on the edge law and the main theorem. The introduction explains how a second difference of the time constant measures the cost of a transverse displacement and how two groups of sources enter the proof. The final sections develop the exchange argument for the Brownian comparison. All 12 figures are in the TeX source.
+
+This is the manuscript version of the argument. The earlier [self-review](AUDIT.md) covers the predecessor papers through Exchange. The formalization uses its own pinned sources.

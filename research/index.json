@@ -684,6 +684,17 @@
       "tex_sha256": "c1531e80548724bd552f46a5a3715cba906640ccf637f489252a43ed5c145a60",
       "block_heights": [],
       "historical_digest": false
+    },
+    {
+      "paper": "planar",
+      "version": 1,
+      "batch": "B21",
+      "pdf": "archive/20261213T124127Z/planar.pdf",
+      "tex": "archive/20261213T124127Z/planar.tex",
+      "pdf_sha256": "19b5d74eb0510ce447a8ffaa31ab1bf6dd58c2aaf6c1787b6e3dfe5dca9938ca",
+      "tex_sha256": "25809666e4ecd82503370d23c3647f77abba34bf46365f1dd12e6b0ef9e2ee26",
+      "block_heights": [],
+      "historical_digest": false
     }
   ],
   "batches": {
@@ -901,7 +912,16 @@
       "folder": "archive/20261213T115242Z",
       "submitted_utc": "2026-12-13 11:52:42",
       "manifest_sha256": "cef6fe62eeac9ed9539e26fc2416db07bef39194bd13252b6b0e4e624e93e808",
-      "last_check_utc": "2026-12-13T11:52:44+00:00",
+      "last_check_utc": "2026-12-13T12:05:14+00:00",
+      "files": 3,
+      "confirmed": 0,
+      "heights": []
+    },
+    "B21": {
+      "folder": "archive/20261213T124127Z",
+      "submitted_utc": "2026-12-13 12:41:27",
+      "manifest_sha256": "f171ea95bab7c805b7a087748b46ca6d461906f7f5596fa382e53b794722fd07",
+      "last_check_utc": "2026-12-13T12:41:32+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []
