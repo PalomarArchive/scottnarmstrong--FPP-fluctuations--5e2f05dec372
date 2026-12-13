@@ -149,6 +149,28 @@ def SampleInput (μ : PtNorm 1) (t : ℝ) (k : ℕ) (pr : LayerProblem)
     RadiusDiameter μ t (k ^ 19) 0 pr.m (problemInitPrice μ t pr) (problemFinalPrice μ t pr)
       ξ' D₀ (b / 10) 4 (2 ^ j) (siteVertex (k ^ 19) (respShift μ k t) o) (primaryField ω)
 
+/-- **Attainment of the arrays** of problem `pr` in the sample `ω` (pl:4675: "Require attainment
+including secondary minimizations, as holds almost surely under product laws, fixed interchanges and
+changes of bounded density"; AUD-P4d P4): for each class `J`, every arrival `D_c^J(y)` at a cut
+`1 ≤ c ≤ m` is finite and attained by a layered prefix whose secondary cost is the lexicographic
+arrival `secArrival`; every continuation `H_c(w)`, `c ≤ m`, is finite and attained by a layered
+suffix whose secondary cost is `secContinuation`. -/
+def ArraysAttained (μ : PtNorm 1) (t : ℝ) (L : ℕ) (pr : LayerProblem) (ω : RSample) : Prop :=
+  (∀ (J : Cls) (c : ℕ), 1 ≤ c → c ≤ pr.m → ∀ y : ℤ,
+    ∃ (a : ℝ) (y₀ : ℤ) (π : (latticeGraph 1).Walk (cutSite L 0 y₀) (cutSite L c y)),
+      arrival μ t L pr J (primaryField ω) c y = (a : EReal) ∧
+      IsLayeredWalk L 0 c π ∧
+      arrival μ t L pr J (primaryField ω) 0 y₀ +
+          ((kernelCost μ t (primaryField ω) π : ℝ) : EReal) = (a : EReal) ∧
+      secArrival μ t L pr J ω c y = ((walkCost (secondaryField ω) π : ℝ) : EReal)) ∧
+  (∀ c : ℕ, c ≤ pr.m → ∀ w : ℤ,
+    ∃ (a : ℝ) (y₁ : ℤ) (π : (latticeGraph 1).Walk (cutSite L c w) (cutSite L pr.m y₁)),
+      continuation μ t L pr (primaryField ω) c w = (a : EReal) ∧
+      IsLayeredWalk L c pr.m π ∧
+      ((kernelCost μ t (primaryField ω) π : ℝ) : EReal) +
+          ((-((pr.q - deriv (slopeCost μ) t) * y₁) : ℝ) : EReal) = (a : EReal) ∧
+      secContinuation μ t L pr ω c w = ((walkCost (secondaryField ω) π : ℝ) : EReal))
+
 /-- **The hypotheses of y:main** on the input pair `z` (pl:4669–4692): `SampleInput` in both
 original samples (problem `pr` at `o` in sample `false`, the reference problem at `ō` in sample
 `true`), and y:Z (all shells, central modifications) in the four assignments before changes, with
@@ -158,11 +180,12 @@ def MatchInput (μ : PtNorm 1) (t : ℝ) (k : ℕ) (h₀ : ℝ) (pr : LayerProbl
     Prop :=
   (∀ e : Bool, SampleInput μ t k (pairProblem pr (refProblem μ t (h₀ / 100) k) e)
       c₁ uStar ε Cε lam Z Cpl Bpl D₁ D₀ ξ ξ' b r (pairSite o ō e) (sampleOf e z)) ∧
-  ∀ e f : Bool,
+  (∀ e f : Bool,
     ShellTestOn μ t (k ^ 19) (respShift μ k t) (4 * ((k : ℝ) ^ 20) ^ (101 / 100 : ℝ)) c₁ uStar ε
       Cε lam Z r (fun _ => True) (pairSite o ō e)
       (assignment (scaledBox t r (scaleW μ r t) 1 D (siteVertex (k ^ 19) (respShift μ k t) o))
-        (siteShift (k ^ 19) (respShift μ k t) o ō) e f z)
+        (siteShift (k ^ 19) (respShift μ k t) o ō) e f z)) ∧
+  ∀ e : Bool, ArraysAttained μ t (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) e) (sampleOf e z)
 
 /-- **Admissible completion** (pl:4673–4675) of the changed and completed pair `y`: in all four
 assignments (modifications included) y:Z holds on the shells inside `|u| ≤ h`, and the
@@ -175,7 +198,7 @@ def AdmissibleCompletion (μ : PtNorm 1) (t : ℝ) (k : ℕ) (h₀ : ℝ) (pr : 
         Cε lam Z r (InHole (k ^ 19) h r) (pairSite o ō e)
         (assignment (scaledBox t r (scaleW μ r t) 1 D (siteVertex (k ^ 19) (respShift μ k t) o))
           (siteShift (k ^ 19) (respShift μ k t) o ō) e f y) ∧
-    ∀ J : Cls,
+    (∀ J : Cls,
       (∃! W : FullWalk (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) e).m,
         IsLexOptimal μ t (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) e) J
           (assignment (scaledBox t r (scaleW μ r t) 1 D (siteVertex (k ^ 19) (respShift μ k t) o))
@@ -187,7 +210,10 @@ def AdmissibleCompletion (μ : PtNorm 1) (t : ℝ) (k : ℕ) (h₀ : ℝ) (pr : 
       levelMin μ t (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) e) J
           (primaryField (assignment (scaledBox t r (scaleW μ r t) 1 D
             (siteVertex (k ^ 19) (respShift μ k t) o)) (siteShift (k ^ 19) (respShift μ k t) o ō)
-            e f y)) ≠ ⊤
+            e f y)) ≠ ⊤) ∧
+    ArraysAttained μ t (k ^ 19) (pairProblem pr (refProblem μ t (h₀ / 100) k) e)
+      (assignment (scaledBox t r (scaleW μ r t) 1 D (siteVertex (k ^ 19) (respShift μ k t) o))
+        (siteShift (k ^ 19) (respShift μ k t) o ō) e f y)
 
 /-- Confinement of the i:short family of problem `pr` at site `o` in the sample `ω` (pl:4646), in
 the form of hypothesis `hconf` of i:equal (`siteVector_eq_of_matched`): every option of value at

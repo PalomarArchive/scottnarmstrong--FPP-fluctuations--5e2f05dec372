@@ -186,6 +186,89 @@ private theorem yDefs_measurable_attainment (μ : PtNorm 1) (t : ℝ) (L : ℕ) 
       (Measurable.forall fun V => (hlex V).imp measurable_const)
   exact hu.and ((hm.eq_const ⊥).not.and (hm.eq_const ⊤).not)
 
+/-- (CX-YDEFS3, AUD-P4d P4) Measurability of the attainment of the arrays: countably many walks
+(between fixed vertices) and starts, measurable arrivals, continuations, kernel costs and secondary
+costs (`secArrival`, `secContinuation` are countable infima of measurable functions). -/
+theorem measurableSet_arraysAttained (μ : PtNorm 1) (t : ℝ) (L : ℕ) (pr : LayerProblem) :
+    MeasurableSet {ω : RSample | ArraysAttained μ t L pr ω} := by
+  classical
+  have measurableAttainment {ι : ℤ → Type} [∀ z, Countable (ι z)]
+      (layered : (z : ℤ) → ι z → Prop) (value : RSample → EReal)
+      (primary secondary : (z : ℤ) → ι z → RSample → EReal)
+      (hv : Measurable value) (hp : ∀ z i, Measurable (primary z i))
+      (hs : ∀ z i, Measurable (secondary z i)) :
+      Measurable (fun ω : RSample =>
+        ∃ (a : ℝ) (z : ℤ) (i : ι z), value ω = (a : EReal) ∧ layered z i ∧
+          primary z i ω = (a : EReal) ∧
+          (⨅ (z' : ℤ) (i' : ι z') (_ : layered z' i' ∧ primary z' i' ω = value ω),
+            secondary z' i' ω) = secondary z i ω) := by
+    let best (ω : RSample) :=
+      ⨅ (z : ℤ) (i : ι z) (_ : layered z i ∧ primary z i ω = value ω), secondary z i ω
+    have hcandidate (z : ℤ) (i : ι z) :
+        Measurable (fun ω => layered z i ∧ primary z i ω = value ω) :=
+      measurable_const.and ((hp z i).eq hv)
+    have hbest : Measurable best := by
+      refine Measurable.iInf fun z => Measurable.iInf fun i => ?_
+      have hite : Measurable (fun ω =>
+          if layered z i ∧ primary z i ω = value ω then secondary z i ω else ⊤) :=
+        Measurable.ite (measurableSet_setOfPred.mpr (hcandidate z i)) (hs z i) measurable_const
+      convert hite using 1
+      funext ω
+      by_cases h : layered z i ∧ primary z i ω = value ω
+      · rw [ite_eq_left h]
+        exact le_antisymm (iInf_le _ h) (le_iInf fun _ => le_rfl)
+      · rw [ite_eq_right h]
+        exact top_unique (le_iInf fun h' => (h h').elim)
+    have hfinite := (hv.eq_const ⊤).not.and (hv.eq_const ⊥).not
+    have hwitness := Measurable.exists fun z => Measurable.exists fun i =>
+      (hcandidate z i).and (hbest.eq (hs z i))
+    convert hfinite.and hwitness using 1
+    funext ω
+    apply propext
+    constructor
+    · rintro ⟨a, z, i, ha, hl, hp, hs⟩
+      exact ⟨⟨fun h => EReal.coe_ne_top a (ha.symm.trans h),
+        fun h => EReal.coe_ne_bot a (ha.symm.trans h)⟩, z, i, ⟨hl, hp.trans ha.symm⟩, hs⟩
+    · rintro ⟨⟨htop, hbot⟩, z, i, ⟨hl, hp⟩, hs⟩
+      have ha := (EReal.coe_toReal htop hbot).symm
+      exact ⟨(value ω).toReal, z, i, ha, hl, hp.trans ha, hs⟩
+  have hkernel {u v : Vertex 1} (π : (latticeGraph 1).Walk u v) :
+      Measurable (fun ω : RSample => (kernelCost μ t (primaryField ω) π : EReal)) :=
+    (((CurvatureVariance.Infra.FPP.measurable_walkCost_real π).comp
+      measurable_primaryField).sub_const _).coe_real_ereal
+  have hsecondary {u v : Vertex 1} (π : (latticeGraph 1).Walk u v) :
+      Measurable (fun ω : RSample => ((walkCost (secondaryField ω) π : ℝ) : EReal)) :=
+    ((CurvatureVariance.Infra.FPP.measurable_walkCost_real π).comp
+      measurable_secondaryField).coe_real_ereal
+  let : Countable Cls := Function.Injective.countable
+    (f := fun J => match J with | .A => false | .B => true) (by
+      intro J J' h
+      cases J <;> cases J' <;> first | rfl | contradiction)
+  apply measurableSet_setOfPred.mpr
+  unfold ArraysAttained
+  refine Measurable.and (Measurable.forall fun J => Measurable.forall fun c =>
+    measurable_const.imp (measurable_const.imp (Measurable.forall fun y => ?_)))
+    (Measurable.forall fun c => measurable_const.imp (Measurable.forall fun w => ?_))
+  · exact measurableAttainment
+      (fun (z : ℤ) (π : (latticeGraph 1).Walk (cutSite L 0 z) (cutSite L c y)) =>
+        IsLayeredWalk L 0 c π)
+      (fun ω => arrival μ t L pr J (primaryField ω) c y)
+      (fun z π ω => arrival μ t L pr J (primaryField ω) 0 z +
+        (kernelCost μ t (primaryField ω) π : EReal))
+      (fun _ π ω => ((walkCost (secondaryField ω) π : ℝ) : EReal))
+      ((measurable_arrival μ t L pr J c y).comp measurable_primaryField)
+      (fun z π => ((measurable_arrival μ t L pr J 0 z).comp measurable_primaryField).add (hkernel π))
+      (fun _ π => hsecondary π)
+  · exact measurableAttainment
+      (fun (z : ℤ) (π : (latticeGraph 1).Walk (cutSite L c w) (cutSite L pr.m z)) =>
+        IsLayeredWalk L c pr.m π)
+      (fun ω => continuation μ t L pr (primaryField ω) c w)
+      (fun z π ω => (kernelCost μ t (primaryField ω) π : EReal) +
+        ((-((pr.q - deriv (slopeCost μ) t) * z) : ℝ) : EReal))
+      (fun _ π ω => ((walkCost (secondaryField ω) π : ℝ) : EReal))
+      ((measurable_continuation μ t L pr c w).comp measurable_primaryField)
+      (fun _ π => (hkernel π).add_const _) (fun _ π => hsecondary π)
+
 /-- The completion predicate is measurable (P6): y:Z on the hole shells of the four assignments
 (`intervalZ` measurable by `hZ` at each shell, composed with the measurable
 assignments and, on the central layer, the measurable modified fields `OptionKind.field`, finitely many
@@ -216,9 +299,10 @@ theorem measurableSet_admissibleCompletion_of_inputs
     (f := fun J => match J with | .A => false | .B => true) (by
       intro J J' h
       cases J <;> cases J' <;> first | rfl | contradiction)
-  exact Measurable.forall fun J => (yDefs_measurable_attainment μ t (k ^ 19)
+  exact (Measurable.forall fun J => (yDefs_measurable_attainment μ t (k ^ 19)
     (pairProblem pr (refProblem μ t (h₀ / 100) k) e) J
     (h_measurable_arrival μ t (k ^ 19) _ J 0) (h_measurable_levelMin μ t (k ^ 19) _ J)).comp
-      hassignment
+      hassignment).and ((measurableSet_setOfPred.mp (measurableSet_arraysAttained μ t (k ^ 19)
+        (pairProblem pr (refProblem μ t (h₀ / 100) k) e))).comp hassignment)
 
 end FPPCurvature
