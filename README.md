@@ -92,7 +92,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-13 18:32 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 18:34 UTC (refreshed every few minutes).*
 
 Four campaigns are planned in this repository: the root theorems of the continuum and lattice campaigns are proved, the planar campaign runs on its own branch, and the KPZ scaling limit has not yet started.
 
@@ -183,17 +183,17 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CJ-BM | Sol medium | codex-2 | 17 min |
-| CJ-GAUSS | Sol medium | codex-2 | 1 min |
-| CJ-MATCH | Sol medium | codex-2 | 24 min |
-| CJ-SHAPE | Sol medium | codex-2 | 2 min |
-| CJ-SMOOTH | Sol medium | codex-2 | 22 min |
-| CK-RESAMPLE | Sol medium | codex-2 | 57 min |
-| CX-HIT | Sol medium | codex-2 | 23 min |
-| CX-RESTORE | Sol medium | codex-2 | 6 min |
-| CX-SPLICE | Sol medium | codex-2 | 21 min |
-| CX-TYPA | Sol medium | codex-2 | 26 min |
-| CX-YMAIN | Sol medium | codex-2 | 25 min |
+| CJ-BM | Sol medium | codex-2 | 19 min |
+| CJ-GAUSS | Sol medium | codex-2 | 3 min |
+| CJ-MATCH | Sol medium | codex-2 | 26 min |
+| CJ-SHAPE | Sol medium | codex-2 | 4 min |
+| CJ-SMOOTH | Sol medium | codex-2 | 24 min |
+| CK-RESAMPLE | Sol medium | codex-2 | 59 min |
+| CX-HIT | Sol medium | codex-2 | 25 min |
+| CX-RESTORE | Sol medium | codex-2 | 8 min |
+| CX-SPLICE | Sol medium | codex-2 | 23 min |
+| CX-TYPA | Sol medium | codex-2 | 28 min |
+| CX-YMAIN | Sol medium | codex-2 | 27 min |
 
 ### Recent landings
 
