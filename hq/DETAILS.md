@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 06:41 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 06:42 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -60,9 +60,9 @@
 | L-X-STRIP | strip graph, strip distance, independence of disjoint strips, translation invariance, strip vs free `0 ≤ d − T ≤ C(log s)^C` (pow §3) | infrastructure lat l.103–107; intr l.176–220 | 2,500 | X-STRIP-a (landed), X-STRIP-b (landed), X-STRIP-c (landed) | 🟦 landed, audit pending |
 | L-X-FKG | Harris–FKG for monotone events of product laws on `ℝ≥0^E` (finite, then limit) | infrastructure intr l.403–406 | 400 | X-BKFKG (planned) | · not started |
 | L-X-BK | BK for decreasing cheap-path events, with atoms (uniform coordinates) | infrastructure reg l.307; cor l.155; lat §7 | 600 | X-BKFKG (planned) | · not started |
-| L-X-PLANAR | planar ordering of routes, `K_{3,3}` obstruction, crossing/Monge interchange | infrastructure lat l.252–264; ape l.237; pow §4 | 3,000 | — | · not started |
-| L-X-EXPL | Dijkstra exploration with predictable labels; translated-field coupling preserving the law; relative entropy of predictable lowering | infrastructure lat l.265–287, 323–354; ape l.269, 288; intr l.273 | 4,000 | — | · not started |
-| L-X-LOC | local tests `𝒳(p,R)`, regularity above `l`, Lemma directions, Cor freeapprox, erasure | infrastructure lat l.164–222; pow §3; cor §§5–6 | 4,000 | — | · not started |
+| L-X-PLANAR | planar ordering of routes, `K_{3,3}` obstruction, crossing/Monge interchange | infrastructure lat l.252–264; ape l.237; pow §4 | 3,000 | P-PLANAR (running) | ⏳ in progress |
+| L-X-EXPL | Dijkstra exploration with predictable labels; translated-field coupling preserving the law; relative entropy of predictable lowering | infrastructure lat l.265–287, 323–354; ape l.269, 288; intr l.273 | 4,000 | P-LIK (running), P-EXPL (planned) | ⏳ in progress |
+| L-X-LOC | local tests `𝒳(p,R)`, regularity above `l`, Lemma directions, Cor freeapprox, erasure | infrastructure lat l.164–222; pow §3; cor §§5–6 | 4,000 | P-LOC (running) | ⏳ in progress |
 | L-X-LIM | random closed sets in the compactification: convergence in law, Skorokhod, positive association in the limit | infrastructure intr l.389–417 | 4,500 | — | · not started |
 | L-LAT-2 | standard estimates, strict comparison (via X-SC), curvature consequences (only for aperture), local tests, Lemma directions, Cor freeapprox | lattice.tex 120–222 | 2,500 | — | · not started |
 | L-LAT-3 | competition of two sources; Lemma planar (3.1); Prop shift (3.2) | lattice.tex 223–287 | 2,500 | — | · not started |
@@ -110,7 +110,7 @@
 | L-REG-8 | Thm collision (entropy/Jensen) | regularity.tex 448–467 | 1,250 | — | · not started |
 | L-REG-9 | variance test with a predictable multiplier ⇒ Thm main (= A-L1, A-L2) | regularity.tex 470–532 | 2,500 | — | · not started |
 | L-APE-2 | comparison for two families (Prop move), local directions (Lemma dirs), contacts for ordered families (modifies lat §§3–6) | aperture.tex 119–295 | 6,000 | — | · not started |
-| L-APE-3 | scales for a contradiction; Lemma sizes; the symmetric width under (G) | aperture.tex 296–392 | 1,750 | — | · not started |
+| L-APE-3 | scales for a contradiction; Lemma sizes; the symmetric width under (G) | aperture.tex 296–392 | 1,750 | P-GEOM (planned), P-RECORD (running) | ⏳ in progress |
 | L-APE-4 | cells; Lemma connect | aperture.tex 393–426 | 1,250 | — | · not started |
 | L-APE-5 | large values of the tail parameter | aperture.tex 427–479 | 1,750 | — | · not started |
 | L-APE-6 | penalties; Lemma tight | aperture.tex 480–531 | 1,750 | — | · not started |
@@ -225,6 +225,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 06:41 | 49,676 | 338 |
 | 2026-12-13 06:39 | 49,676 | 338 |
 | 2026-12-13 06:37 | 49,676 | 338 |
 | 2026-12-13 06:35 | 49,676 | 338 |
@@ -254,4 +255,3 @@
 | 2026-12-13 06:04 | 48,550 | 330 |
 | 2026-12-13 06:04 | 46,641 | 311 |
 | 2026-12-13 06:04 | 47,203 | 317 |
-| 2026-12-13 06:04 | 47,779 | 323 |
