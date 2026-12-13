@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 04:29 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 04:31 UTC (refreshed every few minutes).*
 
 **Progress: 34 of 40 graph nodes proved (85%) · 4 landed and awaiting audit · 1 in progress · 1 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -29,19 +29,22 @@ Gaussian white noise or Poisson noise):
 
 | Theorem (`FPPFluctuations.…`) | Source | State |
 |---|---|---|
-| `lintegral_exp_rpow_passageTime_le_of_isWhiteNoise` | growth.tex:53-71 | frozen, proof pending (`by sorry`) |
-| `lintegral_exp_rpow_passageTime_le_of_isPoissonProcess` | growth.tex:53-71 | frozen, proof pending (`by sorry`) |
-| `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
-| `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
+| `lintegral_exp_rpow_passageTime_le_of_isWhiteNoise` | growth.tex:53-71 | **sealed** ✅ |
+| `lintegral_exp_rpow_passageTime_le_of_isPoissonProcess` | growth.tex:53-71 | **sealed** ✅ |
+| `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | **sealed** ✅ |
+| `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | **sealed** ✅ |
 
-### Workers now (0)
+### Workers now (1)
 
-None running.
+| Job | Engine | Account | Running for |
+|---|---|---|---|
+| audit-AUD-27 | Opus | claude-13 | 0 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 04:30 | SEAL | providers apply the white-noise/Poisson bridges to Final.growthOfSquareArray; anchor bodies by exact Provider.x binders (seal.py); frozen guard OK, axioms clean, full kernel replay GUARD_OK (277 modules) |
 | 04:21 | ASM-2 | unconditional Lemma usable, Proposition boundJ, (flatinc), q(s) &lt;= C s^{1/3}, Theorem main (normalized) and growthOfSquareArray — assemblies of the landed twins |
 | 04:19 | USABLE-b | regularity from the annular tests (regular_of_annTests_of_growth), conditional on (growth) |
 | 04:15 | USABLE-d | Lemma usable and its glue from Lemma fresh, conditional on the regularity theorem (USABLE-b) |
@@ -50,7 +53,6 @@ None running.
 | 04:09 | BOUNDJ-B | boundary contacts (contact mass near the strip boundary, via Lemma direction) |
 | 04:09 | BOUNDJ-K | conditional-kernel layer (kernel bounds, a.e. transfer, info versions, gate rectangle, erase localization) |
 | 04:09 | BOUNDJ-G | good-interior step from usable (goodint_of_usable; glue conditional on usable) |
-| 04:07 | USABLE-a | annular tests and their tails, conditional on (growth) |
 
 ### Audits
 
@@ -68,10 +70,10 @@ None running.
 ![Lean lines](hq/lines.svg)
 
 ```text
-DRAFT_ANCHORS: 4 (LintegralExpRpowPassageTimeLeOfIsWhiteNoise, LintegralExpRpowPassageTimeLeOfIsPoissonProcess, VariancePassageTimeLeRpowOfIsWhiteNoise, VariancePassageTimeLeRpowOfIsPoissonProcess)
+DRAFT_ANCHORS: 0
 UNREGISTERED_SORRIES: 0
 DRAFT_IMPORT_VIOLATIONS: 0 (enforced by the landing guard)
-SEALED: 0
+SEALED: 4
 ```
 
 Full node table: [hq/DETAILS.md](hq/DETAILS.md).
