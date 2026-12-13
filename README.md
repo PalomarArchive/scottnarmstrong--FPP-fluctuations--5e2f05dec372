@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 16:29 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 16:31 UTC (refreshed every few minutes).*
 
 Three campaigns run in this repository; the planar campaign works on its own branch.
 
@@ -32,7 +32,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
 | **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 71 of 72 nodes proved · 0 conditional · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
-| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 70 of 197 packets proved (landed and audited) · 1 landed, audit pending · 37 conditional (finishing packet pending) · 14 in progress · 75 not started |
+| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 71 of 197 packets proved (landed and audited) · 0 landed, audit pending · 37 conditional (finishing packet pending) · 13 in progress · 76 not started |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -40,7 +40,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 
 Third formalization in this repository, on its own branch `planar`, merged into `main` only when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
 
-**Progress: 70 of 197 packets proved (landed and audited) · 1 landed, audit pending · 37 conditional (finishing packet pending) · 14 in progress · 75 not started · 69,901 Lean lines on `planar` (tip `227bd2c`) · block architects: 28 of 14 done.**
+**Progress: 71 of 197 packets proved (landed and audited) · 0 landed, audit pending · 37 conditional (finishing packet pending) · 13 in progress · 76 not started · 69,901 Lean lines on `planar` (tip `227bd2c`) · block architects: 28 of 14 done, running: G2bF.**
 
 ![planar progress](hq/progress-planar.svg)
 
@@ -110,25 +110,23 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT3 e66f76c, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 
-### Workers now (15)
+### Workers now (13)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CB-DET | Sol medium | codex-2 | 15 min |
-| CE-ROOT | Sol medium | codex-2 | 20 min |
-| CG-CENTER | Sol medium | codex-2 | 33 min |
-| CG-COMPACT | Sol medium | codex-2 | 50 min |
-| CG-JOINED | Sol medium | codex-2 | 9 min |
-| CG-ONE | Sol medium | codex-2 | 8 min |
-| CG-TEL | Sol medium | codex-2 | 31 min |
-| CG-WHOLE | Sol medium | codex-2 | 17 min |
-| CJ-JOIN | Sol medium | codex-2 | 0 min |
-| CK-TOTAL | Sol medium | codex-2 | 7 min |
-| CM-ENDS | Sol medium | codex-2 | 6 min |
-| CM-LATE | Sol medium | codex-2 | 5 min |
-| CM-REPAIR | Sol medium | codex-2 | 16 min |
-| CM-STRICT | Sol medium | codex-2 | 4 min |
-| audit-AUD-PL15 | Opus | claude-13 | 4 min |
+| CE-ROOT | Sol medium | codex-2 | 22 min |
+| CG-CENTER | Sol medium | codex-2 | 35 min |
+| CG-COMPACT | Sol medium | codex-2 | 52 min |
+| CG-JOINED | Sol medium | codex-2 | 11 min |
+| CG-ONE | Sol medium | codex-2 | 10 min |
+| CG-WHOLE | Sol medium | codex-2 | 19 min |
+| CJ-JOIN | Sol medium | codex-2 | 2 min |
+| CJ-REPAIR | Sol medium | codex-2 | 1 min |
+| CK-TOTAL | Sol medium | codex-2 | 9 min |
+| CM-ENDS | Sol medium | codex-2 | 8 min |
+| CM-LATE | Sol medium | codex-2 | 7 min |
+| CM-REPAIR | Sol medium | codex-2 | 18 min |
+| CM-STRICT | Sol medium | codex-2 | 6 min |
 
 ### Recent landings
 
@@ -150,6 +148,7 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-PL15 | PASS | 16:30 |
 | audit-AUD-P4c | FAIL | 16:28 |
 | audit-AUD-P4a | FAIL | 16:26 |
 | audit-AUD-P4b | PASS | 16:25 |
@@ -157,7 +156,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-PL13 | PASS | 16:16 |
 | audit-AUD-PL12 | PASS | 16:10 |
 | audit-AUD-PL11 | PASS | 16:06 |
-| audit-AUD-PL10 | PASS | 16:02 |
 
 ![Lean lines](hq/lines.svg)
 

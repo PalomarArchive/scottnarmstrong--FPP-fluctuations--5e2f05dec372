@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:29 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:31 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -467,6 +467,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:29 | 204,810 | 1276 |
 | 2026-12-13 16:27 | 204,810 | 1276 |
 | 2026-12-13 16:24 | 204,810 | 1276 |
 | 2026-12-13 16:22 | 204,810 | 1276 |
@@ -496,7 +497,6 @@
 | 2026-12-13 15:35 | 204,810 | 1276 |
 | 2026-12-13 15:33 | 204,810 | 1276 |
 | 2026-12-13 15:31 | 204,810 | 1276 |
-| 2026-12-13 15:29 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -513,7 +513,7 @@
 | CA-TILT | A | ✅ proved |
 | CB-CELL | B | ✅ proved |
 | CB-CENTRAL | B | · not started |
-| CB-DET | B | ⏳ in progress |
+| CB-DET | B | · not started |
 | CB-FORCE | B | ◐ conditional (finishing packet pending) |
 | CB-FRAME | B | ✅ proved |
 | CB-LARGE | B | ✅ proved |
@@ -601,9 +601,9 @@
 | CG-JOINED | G1a | ⏳ in progress |
 | CG-LABELS | G1a | ◐ conditional (finishing packet pending) |
 | CG-ONE | G1a | ⏳ in progress |
-| CG-OPTIONS | G1a | 🟦 landed, audit pending |
+| CG-OPTIONS | G1a | ✅ proved |
 | CG-SHORT | G1a | ◐ conditional (finishing packet pending) |
-| CG-TEL | G1a | ⏳ in progress |
+| CG-TEL | G1a | · not started |
 | CG-TRANSFER | G1a | · not started |
 | CG-WHOLE | G1a | ⏳ in progress |
 | CJ-ASM-SHAPE | F2 | · not started |
@@ -619,7 +619,7 @@
 | CJ-LOC | F2 | ◐ conditional (finishing packet pending) |
 | CJ-MATCH | F2 | · not started |
 | CJ-MOVE | F2 | · not started |
-| CJ-REPAIR | F2 | · not started |
+| CJ-REPAIR | F2 | ⏳ in progress |
 | CJ-SHAPE | F2 | · not started |
 | CJ-SMOOTH | F2 | · not started |
 | CJ-TILTS | F2 | ◐ conditional (finishing packet pending) |
