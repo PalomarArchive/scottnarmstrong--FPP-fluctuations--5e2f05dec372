@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 02:00 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 02:02 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -8,7 +8,7 @@
 | I-VAR | Tail bound ⇒ variance bound (root deduction) | main theorem, 70 | VAR (landed) | ✅ proved |
 | G-strip | Strip metric d, V, F, two sources, types, contacts, band, crude count | 86–120 | STRIP-0 (landed), STRIP-1 (landed) | ✅ proved |
 | I-EXPLORE | Predictable reading of an i.i.d. array; copy coupling | shift proof, 132–136 | EXPLORE-1b (landed) | 🟦 landed, audit pending |
-| G-array | Square-array presentation: locality and covariance | 136–138 | ARR-DEF (planned) | · not started |
+| G-array | Square-array presentation: locality and covariance | 136–138 | ARR-DEF (landed) | 🟦 landed, audit pending |
 | G-array-P | Poisson square array (constructed) | 136–138 | ARR-P (running) | ⏳ in progress |
 | G-array-W | White-noise square array (constructed) | 136–138 | ARR-W (running) | ⏳ in progress |
 | G-shift-transport | Shift: deterministic copy transport, U′ ≤ U + C·#contacts | 139–143 | SHIFT-b (running) | ⏳ in progress |
@@ -49,6 +49,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 02:01 | `932d2fdbc` | ARR-DEF |
 | 2026-12-13 01:58 | `3cb0fb8cf` | EXPLORE-1b |
 | 2026-12-13 01:56 | `707621a56` | DEFS-1 |
 | 2026-12-13 01:52 | `22a76ad1d` | STRIP-1 |
@@ -64,6 +65,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 02:01 | 4,200 | 36 |
+| 2026-12-13 02:01 | 4,200 | 36 |
+| 2026-12-13 02:00 | 4,123 | 35 |
 | 2026-12-13 01:58 | 4,123 | 35 |
 | 2026-12-13 01:58 | 4,123 | 35 |
 | 2026-12-13 01:58 | 3,420 | 31 |
@@ -91,6 +95,3 @@
 | 2026-12-13 01:36 | 2,554 | 21 |
 | 2026-12-13 01:33 | 2,522 | 20 |
 | 2026-12-13 01:33 | 2,522 | 20 |
-| 2026-12-13 01:33 | 1,801 | 17 |
-| 2026-12-13 01:33 | 1,801 | 17 |
-| 2026-12-13 01:28 | 1,468 | 9 |
