@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 10:04 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 10:05 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -70,25 +70,24 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (15)
+### Workers now (14)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
 | INT-CHAIN-DISCRETE | Sol medium | codex-2 | 5 min |
 | INT-LIMIT-POINT | Sol medium | codex-2 | 6 min |
-| INT-NEGATIVE | Sol medium | codex-2 | 4 min |
+| INT-NEGATIVE | Sol medium | codex-2 | 5 min |
 | INT-PIN | Sol medium | codex-2 | 4 min |
-| INT-RETURN-LOWER | Sol medium | codex-2 | 3 min |
+| INT-RETURN-LOWER | Sol medium | codex-2 | 4 min |
 | INT-RETURN-PIN | Sol medium | codex-2 | 3 min |
 | INT-STRIP-WINDOW | Sol medium | codex-2 | 7 min |
 | INT-SUPPORT-JOIN | Sol medium | codex-2 | 2 min |
-| INT-SUPPORT | Sol medium | codex-2 | 2 min |
-| INT-ZERO-SOFT | Sol medium | codex-2 | 5 min |
-| P-DROP-b | Sol medium | codex-2 | 24 min |
-| POW-SAVE | Sol medium | codex-2 | 26 min |
-| REG-MEAN | Sol medium | codex-2 | 13 min |
+| INT-SUPPORT | Sol medium | codex-2 | 3 min |
+| INT-ZERO-SOFT | Sol medium | codex-2 | 6 min |
+| P-DROP-b | Sol medium | codex-2 | 25 min |
+| POW-SAVE | Sol medium | codex-2 | 27 min |
+| REG-MEAN | Sol medium | codex-2 | 14 min |
 | SC-BAL-SHIFT | Sol medium | codex-2 | 16 min |
-| audit-AUD-59 | Opus | claude-14 | 7 min |
 
 ### Recent landings
 
@@ -108,6 +107,7 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-59 | PASS | 10:04 |
 | audit-AUD-60 | PASS | 10:02 |
 | audit-AUD-58 | PASS | 09:51 |
 | audit-AUD-53 | PASS | 09:50 |
@@ -115,7 +115,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-54 | PASS | 09:50 |
 | audit-AUD-56 | PASS | 09:49 |
 | audit-AUD-51 | PASS | 09:49 |
-| audit-AUD-55 | PASS | 09:49 |
 
 ![Lean lines](hq/lines.svg)
 
