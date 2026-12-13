@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 04:06 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 04:08 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -36,9 +36,9 @@
 | G-many | Corollary many: many record scales | 489–499 | MANY-1 (landed), MANY-2a (landed), ASM-1 (landed) | ✅ proved |
 | G-parity | Planar parity (side-crossing) lemma | 597–599 | GATE-a (landed) | ✅ proved |
 | G-gate | Prop gate: local change makes p a contact (aff, side, access, last) | 501–663 | GATE-0d (landed), GATE-0 (landed), GATE-b (landed), GATE-c (landed), GATE-d1 (landed), GATE-d2 (landed), GATE-d2F (landed), GATE-e (landed), GATE-F (landed) | ✅ proved |
-| G-fresh | Lemma fresh | 670–687 | BOUNDJ-0 (landed), FRESH-a (landed), FRESH-b (planned), FRESH-c (running) | ⏳ in progress |
-| G-usable | Lemma usable: P(𝒳_p) ≤ exp(−c(log h)²) | 689–728 | USABLE-s (landed), USABLE-a (planned), USABLE-b (running), USABLE-c (landed), USABLE-d (running) | ⏳ in progress |
-| G-boundJ | Prop boundJ: J(h) ≤ C h^C under (S) | 730–786 | BOUNDJ-K (running), BOUNDJ-M (planned), BOUNDJ-W (landed), BOUNDJ-B (running), BOUNDJ-E (landed), BOUNDJ-C (landed), BOUNDJ-G (running), BOUNDJ-R (running) | ⏳ in progress |
+| G-fresh | Lemma fresh | 670–687 | BOUNDJ-0 (landed), FRESH-a (landed), FRESH-b (landed), FRESH-c (running) | ⏳ in progress |
+| G-usable | Lemma usable: P(𝒳_p) ≤ exp(−c(log h)²) | 689–728 | USABLE-s (landed), USABLE-a (landed), USABLE-b (running), USABLE-c (landed), USABLE-d (running) | ⏳ in progress |
+| G-boundJ | Prop boundJ: J(h) ≤ C h^C under (S) | 730–786 | BOUNDJ-K (planned), BOUNDJ-M (landed), BOUNDJ-W (landed), BOUNDJ-B (planned), BOUNDJ-E (landed), BOUNDJ-C (landed), BOUNDJ-G (planned), BOUNDJ-R (running) | ⏳ in progress |
 | G-flatinc | E(F(a)−F(b))² ≤ C(1+|a−b|); new maxima are records | 792–796 | FINAL-1a (landed), FINAL-1b (planned) | ⏳ in progress |
 | G-little | Var F(0) = o(Q²) along new maxima; contradiction | 797–806 | FINAL-2 (landed), ASM-1 (landed) | ✅ proved |
 | G-tailup | Tail upgrade to (|T−μs|/(Cs^{1/3}))^{3/2} | 808–812 | FINAL-3 (landed) | ✅ proved |
@@ -49,6 +49,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 04:07 | `5f1586a3f` | USABLE-a |
+| 2026-12-13 04:07 | `7ae2cef96` | BOUNDJ-M, FRESH-b |
 | 2026-12-13 04:06 | `4eb93f36b` | BOUNDJ-E, FRESH-a |
 | 2026-12-13 04:06 | `0ea57c611` | BOUNDJ-C, USABLE-c, USABLE-s |
 | 2026-12-13 04:05 | `8d2335639` | BOUNDJ-W |
@@ -125,6 +127,12 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 04:07 | 39,923 | 253 |
+| 2026-12-13 04:07 | 39,923 | 253 |
+| 2026-12-13 04:07 | 39,600 | 252 |
+| 2026-12-13 04:07 | 39,237 | 251 |
+| 2026-12-13 04:07 | 39,600 | 252 |
+| 2026-12-13 04:06 | 38,968 | 250 |
 | 2026-12-13 04:06 | 38,968 | 250 |
 | 2026-12-13 04:06 | 38,684 | 249 |
 | 2026-12-13 04:06 | 38,968 | 250 |
@@ -149,9 +157,3 @@
 | 2026-12-13 03:44 | 37,607 | 242 |
 | 2026-12-13 03:42 | 37,607 | 242 |
 | 2026-12-13 03:40 | 37,607 | 242 |
-| 2026-12-13 03:38 | 37,607 | 242 |
-| 2026-12-13 03:36 | 37,607 | 242 |
-| 2026-12-13 03:34 | 37,607 | 242 |
-| 2026-12-13 03:33 | 37,607 | 242 |
-| 2026-12-13 03:33 | 37,607 | 242 |
-| 2026-12-13 03:32 | 37,318 | 236 |
