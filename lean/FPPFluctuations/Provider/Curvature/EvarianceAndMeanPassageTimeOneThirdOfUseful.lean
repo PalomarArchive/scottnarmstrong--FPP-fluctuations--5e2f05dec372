@@ -9,6 +9,7 @@ import FPPFluctuations.Curvature.Brownian.Third.Scale
 import FPPFluctuations.Curvature.Brownian.Third.Chart
 import FPPFluctuations.Curvature.Natural.Swap.Finw08
 import FPPFluctuations.Curvature.Profile.MeanExcess.Finw09
+import FPPFluctuations.Curvature.Brownian.Shape.Finw12
 
 /-! Passage-time variance and mean excess on all nonzero lattice displacements (pl:127–131). -/
 
@@ -120,5 +121,27 @@ theorem evariance_and_mean_passageTime_oneThird_of_useful_of_inputs
       _ ≤ CM * (b * q) := mul_le_mul_of_nonneg_left hsd hCM.le
       _ = (CM * b) * q := (mul_assoc _ _ _).symm
       _ ≤ C * q := mul_le_mul_of_nonneg_right (le_max_right _ _) hq
+
+/-- **A-P1** (`main:size`). -/
+theorem evariance_and_mean_passageTime_oneThird_of_useful (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (huse₀ : minWeight F = 0 → F {0} < 1 / 2)
+    (huse : 0 < minWeight F → F {minWeight F} < ENNReal.ofReal orientedCriticalProb)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧ ∀ z : Vertex 1, z ≠ 0 →
+      Integrable (fun ω => (passageTime ω 0 z : ℝ)) P ∧
+      ENNReal.ofReal ((c * ‖point z‖ ^ ((1 : ℝ) / 3)) ^ 2) ≤
+          evariance (fun ω => (passageTime ω 0 z : ℝ)) P ∧
+      evariance (fun ω => (passageTime ω 0 z : ℝ)) P ≤
+          ENNReal.ofReal ((C * ‖point z‖ ^ ((1 : ℝ) / 3)) ^ 2) ∧
+      c * ‖point z‖ ^ ((1 : ℝ) / 3) ≤ (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ∧
+      (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ≤ C * ‖point z‖ ^ ((1 : ℝ) / 3) := by
+  refine evariance_and_mean_passageTime_oneThird_of_useful_of_inputs ?_ F hexp huse₀ huse P hP μ hμ
+  intro F _ hexp huse₀ huse P _ hP μ hμ
+  obtain ⟨hg, _, hbounds⟩ :=
+    slopeCost_contDiff_two_of_useful F ⟨hexp, huse₀, huse⟩ P hP μ hμ
+  exact ⟨hg, hbounds⟩
 
 end FPPCurvature.Provider

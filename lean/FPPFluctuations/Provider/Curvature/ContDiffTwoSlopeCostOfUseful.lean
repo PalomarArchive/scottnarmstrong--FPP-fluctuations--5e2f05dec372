@@ -4,6 +4,7 @@ public import FPPFluctuations.Curvature.Brownian.Iterate.Defs
 public import FPPFluctuations.Curvature.Found.Useful.Defs
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Topology.MetricSpace.Holder
+import FPPFluctuations.Curvature.Brownian.Shape.Finw12
 
 /-! Conditional assembly of the planar shape theorem (pl:127–147). -/
 
@@ -42,5 +43,19 @@ theorem contDiff_two_slopeCost_of_useful_of_inputs
   obtain ⟨hg, _, hbounds⟩ :=
     h_slopeCost_contDiff_two_of_useful F ⟨hexp, huse₀, huse⟩ P hP μ hμ
   exact ⟨hg, hbounds⟩
+
+/-- **A-P3** (`main:shape`). -/
+theorem contDiff_two_slopeCost_of_useful (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (huse₀ : minWeight F = 0 → F {0} < 1 / 2)
+    (huse : 0 < minWeight F → F {minWeight F} < ENNReal.ofReal orientedCriticalProb)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ContDiff ℝ 2 (slopeCost μ) ∧
+    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧
+      (∀ t : ℝ, |t| ≤ 1 → c ≤ iteratedDeriv 2 (slopeCost μ) t ∧ iteratedDeriv 2 (slopeCost μ) t ≤ C) ∧
+      ∃ γ K : ℝ≥0, 0 < γ ∧ HolderOnWith K γ (iteratedDeriv 2 (slopeCost μ)) (Set.Icc (-1) 1) := by
+  exact contDiff_two_slopeCost_of_useful_of_inputs slopeCost_contDiff_two_of_useful F hexp huse₀ huse P hP μ hμ
 
 end FPPCurvature.Provider
