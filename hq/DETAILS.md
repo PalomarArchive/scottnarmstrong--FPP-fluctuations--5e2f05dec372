@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 07:08 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 07:10 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -61,7 +61,7 @@
 | L-X-FKG | Harris–FKG for monotone events of product laws on `ℝ≥0^E` (finite, then limit) | infrastructure intr l.403–406 | 400 | X-BKFKG (landed) | 🟦 landed, audit pending |
 | L-X-BK | BK for decreasing cheap-path events, with atoms (uniform coordinates) | infrastructure reg l.307; cor l.155; lat §7 | 600 | X-BKFKG (landed) | 🟦 landed, audit pending |
 | L-X-PLANAR | planar ordering of routes, `K_{3,3}` obstruction, crossing/Monge interchange | infrastructure lat l.252–264; ape l.237; pow §4 | 3,000 | P-PLANAR (landed) | 🟦 landed, audit pending |
-| L-X-EXPL | Dijkstra exploration with predictable labels; translated-field coupling preserving the law; relative entropy of predictable lowering | infrastructure lat l.265–287, 323–354; ape l.269, 288; intr l.273 | 4,000 | P-LIK (landed), P-EXPL (planned) | ⏳ in progress |
+| L-X-EXPL | Dijkstra exploration with predictable labels; translated-field coupling preserving the law; relative entropy of predictable lowering | infrastructure lat l.265–287, 323–354; ape l.269, 288; intr l.273 | 4,000 | P-LIK (landed), P-EXPL (running) | ⏳ in progress |
 | L-X-LOC | local tests `𝒳(p,R)`, regularity above `l`, Lemma directions, Cor freeapprox, erasure | infrastructure lat l.164–222; pow §3; cor §§5–6 | 4,000 | P-LOC (running) | ⏳ in progress |
 | L-X-LIM | random closed sets in the compactification: convergence in law, Skorokhod, positive association in the limit | infrastructure intr l.389–417 | 4,500 | — | · not started |
 | L-LAT-2 | standard estimates, strict comparison (via X-SC), curvature consequences (only for aperture), local tests, Lemma directions, Cor freeapprox | lattice.tex 120–222 | 2,500 | — | · not started |
@@ -230,6 +230,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 07:08 | 55,173 | 381 |
 | 2026-12-13 07:07 | 55,173 | 381 |
 | 2026-12-13 07:07 | 55,173 | 381 |
 | 2026-12-13 07:06 | 55,145 | 381 |
@@ -259,4 +260,3 @@
 | 2026-12-13 06:51 | 49,676 | 338 |
 | 2026-12-13 06:50 | 49,676 | 338 |
 | 2026-12-13 06:48 | 49,676 | 338 |
-| 2026-12-13 06:46 | 49,676 | 338 |
