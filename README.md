@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 05:18 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 05:20 UTC (refreshed every few minutes).*
 
 **Progress: 39 of 40 graph nodes proved (98%) · 0 landed and awaiting audit · 1 in progress · 0 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -38,7 +38,7 @@ Gaussian white noise or Poisson noise):
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 0 of 72 nodes proved · 3 landed, audit pending · 1 in progress · 68 not started · 641 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 152,450).**
+**Progress: 0 of 72 nodes proved · 4 landed, audit pending · 0 in progress · 68 not started · 1,605 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 152,450).**
 
 ### Proposed root theorems (not yet frozen: statement audits, then author approval)
 
@@ -48,20 +48,24 @@ Exact Lean text of every proposed root and definition, with plain readings: [hq/
 |---|---|---|---|
 | A-L2D | 1. the shape is C^{1,1/2+ε}: μ restricted to the unit circle | regularity.tex Thm main (1.4) | statement audit PASS (AUD-29); awaiting approval |
 | A-L1D | 2–3. c\|z\|^{1/4+ε} ≤ sd T(0,z) ≤ C\|z\|^{1/2−ε} | regularity.tex Thm main (1.3) | statement audit PASS (AUD-29); awaiting approval |
-| A-L3D | 4. sd T ≍ R(n,t) from the second differences, tail P(\|T−ng\| > Cx²R) ≤ e^{−x}, negative deviations | intrinsic.tex Thm main | statement faithful (AUD-29); freezes after the scale R(s,t) is characterized (LD-R running) |
+| A-L3D | 4. sd T ≍ R(n,t) from the second differences, tail P(\|T−ng\| > Cx²R) ≤ e^{−x}, negative deviations | intrinsic.tex Thm main | statement faithful (AUD-29); the scale R(s,t) is now proved well defined (LD-R landed; proof audit AUD-31 running); awaiting approval |
 | A-L4aD | 4. d_t(u) ≍ u^p ⇒ sd T ≍ n^{(p−1)/(2p−1)} (p = 2: n^{1/3}) | intrinsic.tex Cor power | statement audit PASS (AUD-29); awaiting approval |
 | A-L4bD | 4. converse: sd T ≤ Cn^{1/3} ⇒ d_t(u) ≥ cu² | intrinsic.tex Cor power | statement audit PASS (AUD-29); awaiting approval |
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | statement audit PASS (AUD-30); awaiting approval |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | statement audit PASS (AUD-30); awaiting approval |
 
-### Workers now (0)
+### Workers now (2)
 
-None running.
+| Job | Engine | Account | Running for |
+|---|---|---|---|
+| audit-AUD-31 | Opus | claude-13 | 1 min |
+| audit-AUD-32 | Opus | claude-14 | 0 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 05:19 | LD-C1 | Hölder slope-chart derivative ⇒ IsC1HolderOnCircle; IsC1HolderOnCircle ⇔ angular C^{1,α} (node D-C1, AUD-29 note 3) |
 | 05:13 | LD-R | scale R(s,t) well defined for every norm (scaleR_spec, scaleR_unique), monotone, R(s)/R(r) ≤ (s/r)^{1/2} (node D-R; unblocks A-L3D) |
 | 05:13 | LD-SYM | the lattice time constant is invariant under the coordinate swap and reflection |
 | 05:12 | LAT-DEFS3 | scaleR docstring — uniqueness holds for every norm (AUD-29 source note 1) |
@@ -70,7 +74,6 @@ None running.
 | 05:06 | LAT-DEFS2 | minWeight takes [IsProbabilityMeasure F], definitionally FPP-Geodesics weightEssInf (AUD-30 note 4) |
 | 05:04 | PAPER-LAT | pinned lattice drafts of the FPP agent (13 tex+pdf, SHA256SUMS, PIN.md) for the lattice campaign |
 | 04:58 | LAT-DEFS | lattice definitions (slope chart g, d_t, R(s,t), minimum weight, C^{1,α} on the circle); admit CurvatureVariance.* imports (narrow modules; umbrella refused) for the lattice campaign — guard, unit test, mutation, AGENTS.md |
-| 04:30 | SEAL | providers apply the white-noise/Poisson bridges to Final.growthOfSquareArray; anchor bodies by exact Provider.x binders (seal.py); frozen guard OK, axioms clean, full kernel replay GUARD_OK (277 modules) |
 
 ### Audits
 

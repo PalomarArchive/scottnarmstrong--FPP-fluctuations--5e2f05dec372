@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 05:18 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 05:20 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -52,7 +52,7 @@
 | L-F-DEF | §(d) definitions; `LatticeSetting` | foundations | 300 | LAT-DEFS (landed) | 🟦 landed, audit pending |
 | L-D-R | `scaleR_spec`, `scaleR_unique`; `R` nondecreasing in `s`; `R(s,t)/R(r,t) ≤ (s/r)^{1/2}`; `R(s,t) ≤ C√s` | foundations intr l.101–106, 165; sc l.85–89 | 650 | LD-R (landed) | 🟦 landed, audit pending |
 | L-D-CVX | convex analysis in the slope chart: `g` convex, Lipschitz, reflection `g(t) = | foundations reg l.178–182, 524–531; intr l.199–218; sc l.141–176 | 2,000 | — | · not started |
-| L-D-C1 | `g&#x27;` α-Hölder on `[−1,1]` (both charts) ⇒ `IsC1HolderOnCircle μ α` | foundations reg l.531 | 800 | LD-C1 (planned), LD-SYM (landed) | ⏳ in progress |
+| L-D-C1 | `g&#x27;` α-Hölder on `[−1,1]` (both charts) ⇒ `IsC1HolderOnCircle μ α` | foundations reg l.531 | 800 | LD-C1 (landed), LD-SYM (landed) | 🟦 landed, audit pending |
 | L-D-UC | neighbourhood two-sided `d_t` bounds ⇒ (G) with δ=1 at interior points; (G) δ=1 ⇒ `d_{t₀} ≍ u²`; homogeneity `μ(n,y) = n g(y/n)` (done) | foundations | 300 | LD-UC (landed) | 🟦 landed, audit pending |
 | L-X-CLASS | E2 in the drafts&#x27; form (both ranges), E3, E4, E6, uniform in direction; the same for `T⁺` | infrastructure reg l.169–174; intr l.180–185; cor l.137–153 | 1,500 | — | · not started |
 | L-X-THMD | `hexp ∧ hatom ⇒ (S)` for the CV time constant, through FPP-Geodesics; `hatom ⇒ (W)` (E7) | infrastructure reg l.105 | 900 | — | · not started |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 05:19 | `d3e174955` | LD-C1 |
 | 2026-12-13 05:13 | `e473d0453` | LD-R, LD-SYM |
 | 2026-12-13 05:12 | `32513079e` | LAT-DEFS3 |
 | 2026-12-13 05:09 | `e4e4f3472` | LEDGER-D16 |
@@ -219,6 +220,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 05:19 | 45,643 | 286 |
+| 2026-12-13 05:19 | 45,643 | 286 |
+| 2026-12-13 05:18 | 44,679 | 280 |
 | 2026-12-13 05:16 | 44,679 | 280 |
 | 2026-12-13 05:14 | 44,679 | 280 |
 | 2026-12-13 05:13 | 44,679 | 280 |
@@ -246,6 +250,3 @@
 | 2026-12-13 04:58 | 44,103 | 277 |
 | 2026-12-13 04:57 | 44,103 | 277 |
 | 2026-12-13 04:57 | 44,038 | 276 |
-| 2026-12-13 04:55 | 44,038 | 276 |
-| 2026-12-13 04:53 | 44,038 | 276 |
-| 2026-12-13 04:51 | 44,038 | 276 |
