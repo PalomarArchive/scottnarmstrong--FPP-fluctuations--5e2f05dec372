@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 07:55 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 07:57 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -71,15 +71,15 @@
 | L-LAT-6 | Prop poly ⇒ Thm increments (spatial second moments) | lattice.tex 428–481 | 1,750 | P-JPOLY (planned) | · not started |
 | L-LAT-7 | exponential estimate by disjoint paths | lattice.tex 482–503 | 1,000 | X-BKFKG (landed) | 🟦 landed, audit pending |
 | L-COR-2 | inputs: ordinary bounds by entropy tensorization (via aperture §3), strict comparison, BK | corridors.tex 133–157 | 1,000 | X-STRIP-a (landed), X-STRIP-b (landed), X-STRIP-c (landed), X-CLASS (landed) | 🟦 landed, audit pending |
-| L-COR-3 | uniform rate function for small savings; Prop rates, Lemma covers | corridors.tex 158–231 | 2,500 | COR-COVER (running), COR-RATE (planned), COR-SAVINGS (planned), COR-THIN (landed) | ⏳ in progress |
-| L-COR-4 | Lemma finitelower; Prop onevstwo (one fast crossing against two disjoint ones) | corridors.tex 232–308 | 2,500 | COR-CROSS (planned), COR-TUBE (planned) | · not started |
+| L-COR-3 | uniform rate function for small savings; Prop rates, Lemma covers | corridors.tex 158–231 | 2,500 | COR-COVER (landed), COR-RATE (landed), COR-SAVINGS (planned), COR-THIN (landed) | ⏳ in progress |
+| L-COR-4 | Lemma finitelower; Prop onevstwo (one fast crossing against two disjoint ones) | corridors.tex 232–308 | 2,500 | COR-CROSS (planned), COR-TUBE (running) | ⏳ in progress |
 | L-COR-5/6 | regular squares, fresh fillings; Lemma top, eraselemma | corridors.tex 309–404 | 2,500 | COR-CHART (landed), COR-COARSE (landed), COR-CONTACT (planned), COR-ERASE (planned), COR-FILL (running), COR-PLANAR (planned) | ⏳ in progress |
 | L-COR-7 | Lemma activation | corridors.tex 405–458 | 1,750 | COR-ACTIVATE (planned) | · not started |
 | L-COR-8 | counting and iteration ⇒ Thm main `J(h) ≤ C_ε e^{εh}` (l.118–123) | corridors.tex 459–521 | 1,750 | COR-COUNT (planned), COR-MAIN (planned) | · not started |
 | L-COR-9 | Cor move, Cor oblique (the vertical-shift comparisons used by sc/pow/int) | corridors.tex 522–570 | 1,250 | COR-CHARGE (planned), COR-CHART (landed), COR-INCREMENT (planned), COR-MOVE (planned) | ⏳ in progress |
 | L-SC-2 | Lemma scalelem, Lemma swap (deterministic scale comparisons, `B`, shift `B(s,t&#x27;) ≤ C(B + √(s | scales.tex 132–176 | 1,250 | SC-SCALE (landed), SC-SWAP (landed) | 🟦 landed, audit pending |
 | L-SC-3 | records for a contradiction; symmetric transverse width | scales.tex 177–260 | 1,750 | SC-TAIL (landed), SC-WIDTH (landed) | 🟦 landed, audit pending |
-| L-SC-4 | uniform estimates on small cells; Lemma connect | scales.tex 261–303 | 1,750 | SC-PAIR (landed), SC-CONNECT (running), SC-EXTEND (planned) | ⏳ in progress |
+| L-SC-4 | uniform estimates on small cells; Lemma connect | scales.tex 261–303 | 1,750 | SC-PAIR (landed), SC-CONNECT (landed), SC-EXTEND (running) | ⏳ in progress |
 | L-SC-5 | large values of the tail parameter (stopping construction with BK) | scales.tex 304–360 | 2,500 | SC-SUMTAIL (landed), SC-LARGE-CUT (planned), SC-LARGE-UP (planned), SC-LARGE-LOW (planned), SC-LARGE (planned) | ⏳ in progress |
 | L-SC-6 | choosing the penalties; trimming excursions | scales.tex 361–425 | 1,750 | SC-PEN (planned), SC-TRIM (planned) | · not started |
 | L-SC-7 | Lemma tight (localization) | scales.tex 426–460 | 1,250 | SC-TIGHT-GLOBAL (planned), SC-TIGHT-LOC (planned), SC-TIGHT (planned), SC-LIM (landed) | ⏳ in progress |
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 07:57 | `356215519` | COR-COVER, SC-CONNECT |
+| 2026-12-13 07:56 | `b73860ca7` | COR-RATE |
 | 2026-12-13 07:54 | `d2a27d118` | COR-COARSE, INT-PIN-LOGIC |
 | 2026-12-13 07:50 | `8d003ce7a` | INT-SPARSE, SC-CLOSE |
 | 2026-12-13 07:48 | `44fa9bcaf` | P-DROP-READER, P-MOVE-COPY, SC-FORCE-COV, SC-LIM |
@@ -258,6 +260,12 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 07:57 | 79,856 | 552 |
+| 2026-12-13 07:56 | 78,612 | 545 |
+| 2026-12-13 07:56 | 79,856 | 552 |
+| 2026-12-13 07:56 | 77,170 | 537 |
+| 2026-12-13 07:55 | 77,170 | 537 |
+| 2026-12-13 07:55 | 76,118 | 528 |
 | 2026-12-13 07:54 | 76,118 | 528 |
 | 2026-12-13 07:53 | 75,557 | 525 |
 | 2026-12-13 07:53 | 76,118 | 528 |
@@ -282,9 +290,3 @@
 | 2026-12-13 07:44 | 71,810 | 497 |
 | 2026-12-13 07:43 | 71,810 | 497 |
 | 2026-12-13 07:43 | 71,810 | 497 |
-| 2026-12-13 07:43 | 71,464 | 494 |
-| 2026-12-13 07:42 | 71,464 | 494 |
-| 2026-12-13 07:42 | 71,049 | 493 |
-| 2026-12-13 07:42 | 71,049 | 493 |
-| 2026-12-13 07:41 | 71,049 | 493 |
-| 2026-12-13 07:41 | 70,361 | 490 |

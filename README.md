@@ -24,14 +24,14 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 07:55 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 07:57 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
-| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 12 of 72 nodes proved · 10 landed, audit pending · 29 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 12 of 72 nodes proved · 10 landed, audit pending · 30 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 12 of 72 nodes proved · 10 landed, audit pending · 29 in progress · 21 not started · 31,459 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 12 of 72 nodes proved · 10 landed, audit pending · 30 in progress · 20 not started · 35,197 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -74,18 +74,21 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| COR-COVER | Sol medium | codex-2 | 17 min |
-| COR-FILL | Sol medium | codex-2 | 1 min |
-| P-CELLS | Sol medium | codex-2 | 19 min |
-| POW-PATCH | Sol medium | codex-2 | 20 min |
-| REG-FLAT | Sol medium | codex-2 | 12 min |
-| REG-PREDICTABLE | Sol medium | codex-2 | 17 min |
-| SC-CONNECT | Sol medium | codex-2 | 14 min |
+| COR-FILL | Sol medium | codex-2 | 3 min |
+| COR-TUBE | Sol medium | codex-2 | 1 min |
+| P-CELLS | Sol medium | codex-2 | 21 min |
+| POW-PATCH | Sol medium | codex-2 | 22 min |
+| REG-FLAT | Sol medium | codex-2 | 14 min |
+| REG-PREDICTABLE | Sol medium | codex-2 | 19 min |
+| SC-EXTEND | Sol medium | codex-2 | 0 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 07:57 | COR-COVER | Packet COR-COVER (dyadic covers of lattice paths) (1 theorems) |
+| 07:57 | SC-CONNECT | Packet SC-CONNECT (uniform connector and short-scale rounding) (2 theorems) |
+| 07:56 | COR-RATE | Packet COR-RATE (free lower-deviation rate at every rational direction) (2 theorems) |
 | 07:54 | COR-COARSE | Packet COR-COARSE (local certificates for coarse strip bounds) (2 theorems) |
 | 07:54 | INT-PIN-LOGIC | Packet INT-PIN-LOGIC (pin bound from clipped transfer) **CONDITIONAL.** (1 theorems) |
 | 07:50 | INT-SPARSE | Packet INT-SPARSE (Independent layers) (1 theorems) |
@@ -97,8 +100,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 07:47 | POW-DIRECT | the three definitions (PowForwardAt, ...) and 14 supporting lemmas; the two orientation theorems follow in POW-DIRECT-b, the unconditional free-direction theorem in POW-DIRECT-c after SC-ASM-B |
 | 07:46 | SC-PAIR | the pair estimate, eq. `pair`) (1 theorems) |
 | 07:43 | POW-MINLAW | Packet POW-MINLAW (POW-7) (1 theorems) |
-| 07:43 | POW-MAJORANT | Packet POW-MAJORANT (POW-2, POW-7) (1 theorems) |
-| 07:42 | POW-COPY | Packet POW-COPY (POW-4, X-EXPL extension) (1 theorems) |
 
 ### Audits
 
