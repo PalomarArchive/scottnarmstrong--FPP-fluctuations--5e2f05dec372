@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:06 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:08 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 17:07 | `cffb6988b` | CB-POSVANISH |
 | 2026-12-13 17:04 | `c1396bda0` | CE-VARIATION |
 | 2026-12-13 17:02 | `e576d7ff1` | CK-MOMENT |
 | 2026-12-13 16:56 | `4d2907d8c` | CC-SAVE, CM-ENDS |
@@ -484,6 +485,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:06 | 204,810 | 1276 |
 | 2026-12-13 17:04 | 204,810 | 1276 |
 | 2026-12-13 17:01 | 204,810 | 1276 |
 | 2026-12-13 16:59 | 204,810 | 1276 |
@@ -513,7 +515,6 @@
 | 2026-12-13 16:18 | 204,810 | 1276 |
 | 2026-12-13 16:17 | 204,810 | 1276 |
 | 2026-12-13 16:16 | 204,810 | 1276 |
-| 2026-12-13 16:14 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -529,7 +530,7 @@
 | CA-RATE | A | ✅ proved |
 | CA-TILT | A | ✅ proved |
 | CB-CELL | B | ✅ proved |
-| CB-CENTRAL | B | 🟦 landed, audit pending |
+| CB-CENTRAL | B | ✅ proved |
 | CB-DET | B | ✅ proved |
 | CB-FORCE | B | ◐ conditional (finishing packet pending) |
 | CB-FRAME | B | ✅ proved |
@@ -538,14 +539,14 @@
 | CB-LOCALFIX | B | ✅ proved |
 | CB-LOWER | B | ✅ proved |
 | CB-PAIR | B | ✅ proved |
-| CB-POSVANISH | B | · not started |
+| CB-POSVANISH | B | 🟦 landed, audit pending |
 | CB-RECORD | B | ✅ proved |
 | CB-SCALES | B | ✅ proved |
 | CB-SHAPE | B | ✅ proved |
 | CB-SMOOTH | B | ◐ conditional (finishing packet pending) |
 | CB-TIGHT | B | ✅ proved |
 | CB-TRIM | B | ✅ proved |
-| CB-TUBE | B | ⏳ in progress |
+| CB-TUBE | B | · not started |
 | CB-UPPER | B | ◐ conditional (finishing packet pending) |
 | CB-ZERO | B | ✅ proved |
 | CC-ALLC | C | ◐ conditional (finishing packet pending) |
@@ -553,7 +554,7 @@
 | CC-CLIP | C | ◐ conditional (finishing packet pending) |
 | CC-CONE | C | ✅ proved |
 | CC-DEFS | C | ✅ proved |
-| CC-DETOUR | C | ⏳ in progress |
+| CC-DETOUR | C | · not started |
 | CC-DUAL | C | ✅ proved |
 | CC-FINAL | C | ◐ conditional (finishing packet pending) |
 | CC-ITER | C | ◐ conditional (finishing packet pending) |
@@ -644,7 +645,7 @@
 | CK-DEFS | G1b | ✅ proved |
 | CK-EFFECT | G1b | ✅ proved |
 | CK-LBOX | G1b | · not started |
-| CK-MAKE | G1b | · not started |
+| CK-MAKE | G1b | ⏳ in progress |
 | CK-MANY | G1b | · not started |
 | CK-MOMENT | G1b | ◐ conditional (finishing packet pending) |
 | CK-ODEFS | G1b | ✅ proved |
@@ -700,7 +701,7 @@
 | CX-PROTECT | G2b | · not started |
 | CX-RESP | G2b | · not started |
 | CX-RESTORE | G2b | · not started |
-| CX-SEP | G2b | · not started |
+| CX-SEP | G2b | ⏳ in progress |
 | CX-SPLICE | G2b | · not started |
 | CX-SWAP | G2b | ✅ proved |
 | CX-TYPA | G2b | · not started |
