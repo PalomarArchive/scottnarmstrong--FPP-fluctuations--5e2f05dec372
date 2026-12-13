@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 02:33 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 02:35 UTC (refreshed every few minutes).*
 
-**Progress: 14 of 40 graph nodes proved (35%) · 5 landed and awaiting audit · 1 in progress · 20 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 14 of 40 graph nodes proved (35%) · 5 landed and awaiting audit · 8 in progress · 13 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -34,14 +34,26 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (0)
+### Workers now (10)
 
-None running.
+| Job | Engine | Account | Running for |
+|---|---|---|---|
+| DIR-1 | Sol medium | codex-2 | 0 min |
+| EXP-1 | Sol medium | codex-2 | 0 min |
+| FAST-1 | Sol medium | codex-2 | 0 min |
+| FINAL-1a | Sol medium | codex-2 | 0 min |
+| FINAL-3 | Sol medium | codex-2 | 0 min |
+| FLAT-0 | Sol medium | codex-2 | 0 min |
+| MANY-1 | Sol medium | codex-2 | 0 min |
+| POLY-1 | Sol medium | codex-2 | 0 min |
+| SHAPE-1 | Sol medium | codex-2 | 0 min |
+| SLAB-1a | Sol medium | codex-2 | 0 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 02:33 | S4-DEFS | §4 definitions (rectE1, CondS, wScale, EnvelopeGrowth, IsStripRoute, IsFreeRoute, flatEscape, IsFastEvent), text of notes/plan/SEC4.md §2 |
 | 02:31 | CELL-3b | Lemma cells for cells, unconditional (assembly of CELL-3 with the CELL-2b chain moment) |
 | 02:31 | TUBE-F | Lemma tube and corollary tube2, unconditional (assembly) |
 | 02:28 | CELL-4 | rectangle estimate at every fixed length ratio (R2-1), conditional + assembled with CELL-2b chain |
@@ -51,7 +63,6 @@ None running.
 | 02:23 | CDEV | cellDev boundedness, attainment bounds and a.e.-measurability for arbitrary endpoint sets |
 | 02:22 | SHIFT-c | Proposition shift (eq. increment): assembly |
 | 02:18 | SHIFT-a | first-arrival exploration, labels, ties (Fubini), copy coupling for Proposition shift |
-| 02:15 | LEDGER-1 | decisions D-4..D-9, deviations DV-1/2 RV-1/2, audit source notes |
 
 ### Audits
 

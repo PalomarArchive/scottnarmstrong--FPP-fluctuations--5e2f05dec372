@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 02:33 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 02:35 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -25,15 +25,15 @@
 | G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-SPIKE (planned) | · not started |
 | G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1 (planned) | · not started |
 | G-ratio | Prop ratio: (t/s)^ρ ≤ R(t)/R(s) ≤ C(t/s)^{7/10} | 316–354 | RATIO-1 (planned), RATIO-2 (planned) | · not started |
-| G-exp | Lemma exp: moment and tail at finite lengths | 360–379 | EXP-1 (planned) | · not started |
-| G-shape | Lemma shape | 385–391 | SHAPE-1 (planned) | · not started |
-| G-direction | Lemma direction: cone condition | 393–409 | DIR-1 (planned) | · not started |
+| G-exp | Lemma exp: moment and tail at finite lengths | 360–379 | EXP-1 (running) | ⏳ in progress |
+| G-shape | Lemma shape | 385–391 | SHAPE-1 (running) | ⏳ in progress |
+| G-direction | Lemma direction: cone condition | 393–409 | DIR-1 (running) | ⏳ in progress |
 | G-slab | Corollary slab | 411–421 | SLAB-1 (planned) | · not started |
 | G-flat | Lemma flat: E F(0) ≥ n, L⁴ bound, confinement | 423–437 | FLAT-1 (planned) | · not started |
 | G-S | Dichotomy (S) | 441–445 | SFAIL-1 (planned) | · not started |
-| G-fast | Lemma fast: fast balls | 447–459 | FAST-1 (planned) | · not started |
-| G-polylower | Prop polylower: q(n) ≥ c n^{1/20} under (S) | 461–487 | POLY-1 (planned) | · not started |
-| G-many | Corollary many: many record scales | 489–499 | MANY-1 (planned) | · not started |
+| G-fast | Lemma fast: fast balls | 447–459 | FAST-1 (running) | ⏳ in progress |
+| G-polylower | Prop polylower: q(n) ≥ c n^{1/20} under (S) | 461–487 | POLY-1 (running) | ⏳ in progress |
+| G-many | Corollary many: many record scales | 489–499 | MANY-1 (running) | ⏳ in progress |
 | G-parity | Planar parity (side-crossing) lemma | 597–599 | GATE-a (landed) | ✅ proved |
 | G-gate | Prop gate: local change makes p a contact (aff, side, access, last) | 501–663 | GATE-b (planned), GATE-c (planned), GATE-d (planned), GATE-e (planned) | · not started |
 | G-fresh | Lemma fresh | 670–687 | FRESH-1 (planned) | · not started |
@@ -41,7 +41,7 @@
 | G-boundJ | Prop boundJ: J(h) ≤ C h^C under (S) | 730–786 | BOUNDJ-1 (planned), BOUNDJ-2 (planned), BOUNDJ-3 (planned) | · not started |
 | G-flatinc | E(F(a)−F(b))² ≤ C(1+|a−b|); new maxima are records | 792–796 | FINAL-1 (planned) | · not started |
 | G-little | Var F(0) = o(Q²) along new maxima; contradiction | 797–806 | FINAL-2 (planned) | · not started |
-| G-tailup | Tail upgrade to (|T−μs|/(Cs^{1/3}))^{3/2} | 808–812 | FINAL-3 (planned) | · not started |
+| G-tailup | Tail upgrade to (|T−μs|/(Cs^{1/3}))^{3/2} | 808–812 | FINAL-3 (running) | ⏳ in progress |
 | G-final | Abstract main theorem; bridges to white noise and Poisson | 788–813 | FINAL-4a (landed), FINAL-4 (planned) | ⏳ in progress |
 | A-roots | Seal the four frozen roots A1–A4 | 53–71 | — | · not started |
 
@@ -49,6 +49,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 02:33 | `cba69d09c` | S4-DEFS |
 | 2026-12-13 02:31 | `aaaed5951` | CELL-3b, TUBE-F |
 | 2026-12-13 02:28 | `21b549efa` | CELL-4 |
 | 2026-12-13 02:28 | `1a4b4f828` | TUBE-1, CELL-3 |
@@ -81,6 +82,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 02:33 | 14,867 | 103 |
+| 2026-12-13 02:33 | 14,867 | 103 |
+| 2026-12-13 02:33 | 14,717 | 98 |
 | 2026-12-13 02:31 | 14,717 | 98 |
 | 2026-12-13 02:31 | 14,668 | 97 |
 | 2026-12-13 02:31 | 14,717 | 98 |
@@ -108,6 +112,3 @@
 | 2026-12-13 02:15 | 9,248 | 65 |
 | 2026-12-13 02:15 | 9,248 | 65 |
 | 2026-12-13 02:14 | 9,248 | 65 |
-| 2026-12-13 02:14 | 9,248 | 65 |
-| 2026-12-13 02:13 | 9,046 | 62 |
-| 2026-12-13 02:13 | 9,248 | 65 |
