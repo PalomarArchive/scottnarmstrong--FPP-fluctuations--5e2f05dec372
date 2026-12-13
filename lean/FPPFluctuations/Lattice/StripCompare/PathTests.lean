@@ -3,7 +3,7 @@ module
 public import CurvatureVariance.Statements.Weights.AssumptionW
 public import CurvatureVariance.Statements.Weights.IsIIDWeights
 public import FPPFluctuations.Lattice.Strip.Defs
-public import FPPFluctuations.Frozen.Lattice.Defs.Vtx
+public import FPPFluctuations.Lattice.Defs
 public import CurvatureVariance.Statements.Space.Point
 import FPPFluctuations.Lattice.Classical.Paths
 import FPPFluctuations.Lattice.Strip.Geometry
