@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 02:41 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 02:43 UTC (refreshed every few minutes).*
 
-**Progress: 16 of 40 graph nodes proved (40%) · 1 landed and awaiting audit · 12 in progress · 11 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 16 of 40 graph nodes proved (40%) · 3 landed and awaiting audit · 13 in progress · 8 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -34,26 +34,30 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (11)
+### Workers now (12)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| DIR-1 | Sol medium | codex-2 | 6 min |
-| EPS-POS | Sol medium | codex-2 | 3 min |
-| FAST-1 | Sol medium | codex-2 | 6 min |
-| FINAL-2 | Sol medium | codex-2 | 0 min |
-| FINAL-3 | Sol medium | codex-2 | 6 min |
-| FLAT-1 | Sol medium | codex-2 | 0 min |
-| POLY-1 | Sol medium | codex-2 | 6 min |
-| SHAPE-1 | Sol medium | codex-2 | 6 min |
-| SLAB-1a2 | Sol medium | codex-2 | 2 min |
-| audit-AUD-10 | Opus | claude-14 | 6 min |
-| audit-AUD-11 | Opus | claude-3 | 6 min |
+| DIR-1 | Sol medium | codex-2 | 8 min |
+| EPS-POS | Sol medium | codex-2 | 5 min |
+| FAST-1 | Sol medium | codex-2 | 8 min |
+| FINAL-2 | Sol medium | codex-2 | 2 min |
+| FLAT-1 | Sol medium | codex-2 | 2 min |
+| GATE-0 | Sol medium | codex-2 | 0 min |
+| GATE-b | Sol medium | codex-2 | 0 min |
+| GATE-d1 | Sol medium | codex-2 | 0 min |
+| GATE-d2 | Sol medium | codex-2 | 0 min |
+| POLY-1 | Sol medium | codex-2 | 8 min |
+| SHAPE-1 | Sol medium | codex-2 | 8 min |
+| SLAB-1a2 | Sol medium | codex-2 | 4 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 02:42 | FINAL-3 | tailup (trial scale from q ≤ C u^{1/3}, moment-step tail, integration to the 3/2-power form) |
+| 02:41 | FINAL-1a | (flatinc) telescoping, contact-mass monotonicity, increment bound conditional on boundJ; new-maxima record sequence |
+| 02:41 | MANY-1 | strict rise forces a record (Many/Rise); Corollary many conditional on growth; envelope lower bound conditional on polylower |
 | 02:41 | EXP-1 | Lemma exp (moment, trial and envelope forms; tail conditional on the growth bound), envelope monotone |
 | 02:40 | FLAT-0 | transverse stationarity of F in law; rectangle as strip competitor (Lemma flat inputs) |
 | 02:33 | S4-DEFS | §4 definitions (rectE1, CondS, wScale, EnvelopeGrowth, IsStripRoute, IsFreeRoute, flatEscape, IsFastEvent), text of notes/plan/SEC4.md §2 |
@@ -62,21 +66,19 @@ Gaussian white noise or Poisson noise):
 | 02:28 | CELL-4 | rectangle estimate at every fixed length ratio (R2-1), conditional + assembled with CELL-2b chain |
 | 02:28 | TUBE-1 | Lemma tube and corollary tube2, conditional on the cell and rectangle estimates (*_of_cells); inputs Tube/Inputs |
 | 02:28 | CELL-3 | Lemma cells for cells at every lambda (conditional *_of_chain + orchestrator assembly with CELL-2b chain) |
-| 02:26 | CELL-2b | slow/holder/amp: point bound at every fixed parameter; k-step chain moment |
-| 02:23 | CDEV | cellDev boundedness, attainment bounds and a.e.-measurability for arbitrary endpoint sets |
 
 ### Audits
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-10 | FAIL | 02:42 |
+| audit-AUD-11 | PASS | 02:42 |
 | audit-AUD-9 | PASS | 02:28 |
 | audit-AUD-8 | PASS | 02:21 |
 | audit-AUD-6 | PASS | 02:17 |
 | audit-AUD-7 | PASS | 02:16 |
 | audit-AUD-5 | PASS | 02:10 |
 | audit-AUD-4 | PASS | 02:06 |
-| audit-AUD-3 | PASS | 01:54 |
-| audit-AUD-2 | PASS | 01:40 |
 
 ![Lean lines](hq/lines.svg)
 

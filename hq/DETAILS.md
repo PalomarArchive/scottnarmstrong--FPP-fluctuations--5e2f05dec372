@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 02:41 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 02:43 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -33,15 +33,15 @@
 | G-S | Dichotomy (S) | 441–445 | SLAB-1b (planned) | · not started |
 | G-fast | Lemma fast: fast balls | 447–459 | FAST-1 (running) | ⏳ in progress |
 | G-polylower | Prop polylower: q(n) ≥ c n^{1/20} under (S) | 461–487 | POLY-1 (running) | ⏳ in progress |
-| G-many | Corollary many: many record scales | 489–499 | MANY-1 (planned) | · not started |
+| G-many | Corollary many: many record scales | 489–499 | MANY-1 (landed) | 🟦 landed, audit pending |
 | G-parity | Planar parity (side-crossing) lemma | 597–599 | GATE-a (landed) | ✅ proved |
-| G-gate | Prop gate: local change makes p a contact (aff, side, access, last) | 501–663 | GATE-b (planned), GATE-c (planned), GATE-d (planned), GATE-e (planned) | · not started |
+| G-gate | Prop gate: local change makes p a contact (aff, side, access, last) | 501–663 | GATE-b (running), GATE-c (planned), GATE-d (planned), GATE-e (planned) | ⏳ in progress |
 | G-fresh | Lemma fresh | 670–687 | FRESH-1 (planned) | · not started |
 | G-usable | Lemma usable: P(𝒳_p) ≤ exp(−c(log h)²) | 689–728 | USABLE-1 (planned) | · not started |
 | G-boundJ | Prop boundJ: J(h) ≤ C h^C under (S) | 730–786 | BOUNDJ-1 (planned), BOUNDJ-2 (planned), BOUNDJ-3 (planned) | · not started |
-| G-flatinc | E(F(a)−F(b))² ≤ C(1+|a−b|); new maxima are records | 792–796 | FINAL-1a (planned), FINAL-1b (planned) | · not started |
+| G-flatinc | E(F(a)−F(b))² ≤ C(1+|a−b|); new maxima are records | 792–796 | FINAL-1a (landed), FINAL-1b (planned) | ⏳ in progress |
 | G-little | Var F(0) = o(Q²) along new maxima; contradiction | 797–806 | FINAL-2 (running) | ⏳ in progress |
-| G-tailup | Tail upgrade to (|T−μs|/(Cs^{1/3}))^{3/2} | 808–812 | FINAL-3 (running) | ⏳ in progress |
+| G-tailup | Tail upgrade to (|T−μs|/(Cs^{1/3}))^{3/2} | 808–812 | FINAL-3 (landed) | 🟦 landed, audit pending |
 | G-final | Abstract main theorem; bridges to white noise and Poisson | 788–813 | FINAL-4a (landed), FINAL-4 (planned) | ⏳ in progress |
 | A-roots | Seal the four frozen roots A1–A4 | 53–71 | — | · not started |
 
@@ -49,6 +49,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 02:42 | `65fdbcf3f` | FINAL-3 |
+| 2026-12-13 02:41 | `faf754139` | FINAL-1a, MANY-1 |
 | 2026-12-13 02:41 | `5b1e6cae8` | EXP-1 |
 | 2026-12-13 02:40 | `0ebdbaf8a` | FLAT-0 |
 | 2026-12-13 02:33 | `cba69d09c` | S4-DEFS |
@@ -84,6 +86,12 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 02:42 | 16,225 | 114 |
+| 2026-12-13 02:42 | 16,225 | 114 |
+| 2026-12-13 02:41 | 15,823 | 111 |
+| 2026-12-13 02:41 | 15,497 | 108 |
+| 2026-12-13 02:41 | 15,823 | 111 |
+| 2026-12-13 02:41 | 15,257 | 106 |
 | 2026-12-13 02:41 | 15,257 | 106 |
 | 2026-12-13 02:40 | 15,257 | 106 |
 | 2026-12-13 02:40 | 14,983 | 105 |
@@ -108,9 +116,3 @@
 | 2026-12-13 02:26 | 12,331 | 83 |
 | 2026-12-13 02:26 | 12,331 | 83 |
 | 2026-12-13 02:24 | 11,188 | 77 |
-| 2026-12-13 02:23 | 11,188 | 77 |
-| 2026-12-13 02:23 | 11,188 | 77 |
-| 2026-12-13 02:22 | 11,055 | 76 |
-| 2026-12-13 02:22 | 11,055 | 76 |
-| 2026-12-13 02:21 | 11,055 | 76 |
-| 2026-12-13 02:20 | 10,585 | 75 |
