@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 05:44 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 05:46 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -54,7 +54,7 @@
 | L-D-CVX | convex analysis in the slope chart: `g` convex, Lipschitz, reflection `g(t) = | foundations reg l.178–182, 524–531; intr l.199–218; sc l.141–176 | 2,000 | D-CVX (running) | ⏳ in progress |
 | L-D-C1 | `g&#x27;` α-Hölder on `[−1,1]` (both charts) ⇒ `IsC1HolderOnCircle μ α` | foundations reg l.531 | 800 | LD-C1 (landed), LD-SYM (landed) | ✅ proved |
 | L-D-UC | neighbourhood two-sided `d_t` bounds ⇒ (G) with δ=1 at interior points; (G) δ=1 ⇒ `d_{t₀} ≍ u²`; homogeneity `μ(n,y) = n g(y/n)` (done) | foundations | 300 | LD-UC (landed) | ✅ proved |
-| L-X-CLASS | E2 in the drafts&#x27; form (both ranges), E3, E4, E6, uniform in direction; the same for `T⁺` | infrastructure reg l.169–174; intr l.180–185; cor l.137–153 | 1,500 | X-CLASS (running) | ⏳ in progress |
+| L-X-CLASS | E2 in the drafts&#x27; form (both ranges), E3, E4, E6, uniform in direction; the same for `T⁺` | infrastructure reg l.169–174; intr l.180–185; cor l.137–153 | 1,500 | X-CLASS (planned) | · not started |
 | L-X-THMD | `hexp ∧ hatom ⇒ (S)` for the CV time constant, through FPP-Geodesics; `hatom ⇒ (W)` (E7) | infrastructure reg l.105 | 900 | X-THMD (planned) | · not started |
 | L-X-SC | strict-comparison package in the D regime: `v_*`, `μ⁺ − μ ≥ c | infrastructure cor l.145–153; lat l.133–141 | 1,150 | X-SC (planned) | · not started |
 | L-X-STRIP | strip graph, strip distance, independence of disjoint strips, translation invariance, strip vs free `0 ≤ d − T ≤ C(log s)^C` (pow §3) | infrastructure lat l.103–107; intr l.176–220 | 2,500 | X-STRIP-a (running), X-STRIP-b (planned), X-STRIP-c (planned) | ⏳ in progress |
@@ -223,6 +223,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 05:44 | 46,218 | 309 |
 | 2026-12-13 05:42 | 46,218 | 309 |
 | 2026-12-13 05:41 | 46,218 | 309 |
 | 2026-12-13 05:41 | 46,218 | 309 |
@@ -252,4 +253,3 @@
 | 2026-12-13 05:20 | 45,643 | 286 |
 | 2026-12-13 05:19 | 45,643 | 286 |
 | 2026-12-13 05:19 | 45,643 | 286 |
-| 2026-12-13 05:18 | 44,679 | 280 |
