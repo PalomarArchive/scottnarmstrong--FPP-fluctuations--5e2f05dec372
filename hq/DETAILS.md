@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 18:30 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 18:32 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 18:32 | `f4aeffd4e` | CJ-ASM-SIZE |
+| 2026-12-13 18:30 | `fb2396858` | CJ-MOVE |
 | 2026-12-13 18:29 | `1fd8a6394` | CJ-ITER |
 | 2026-12-13 18:28 | `c26973e56` | CJ-KAPPA |
 | 2026-12-13 18:23 | `0101d9cca` | CM-MASS |
@@ -533,6 +535,8 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 18:31 | 204,810 | 1276 |
+| 2026-12-13 18:30 | 204,810 | 1276 |
 | 2026-12-13 18:28 | 204,810 | 1276 |
 | 2026-12-13 18:26 | 204,810 | 1276 |
 | 2026-12-13 18:24 | 204,810 | 1276 |
@@ -561,8 +565,6 @@
 | 2026-12-13 17:47 | 204,810 | 1276 |
 | 2026-12-13 17:45 | 204,810 | 1276 |
 | 2026-12-13 17:43 | 204,810 | 1276 |
-| 2026-12-13 17:41 | 204,810 | 1276 |
-| 2026-12-13 17:38 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -674,18 +676,18 @@
 | CG-TRANSFER | G1a | ✅ proved |
 | CG-WHOLE | G1a | ✅ proved |
 | CJ-ASM-SHAPE | F2 | · not started |
-| CJ-ASM-SIZE | F2 | · not started |
+| CJ-ASM-SIZE | F2 | ◐ conditional (finishing packet pending) |
 | CJ-BM | F2 | ⏳ in progress |
 | CJ-CRUDE | F2 | ✅ proved |
 | CJ-DEFS | F2 | ✅ proved |
-| CJ-GAUSS | F2 | · not started |
+| CJ-GAUSS | F2 | ⏳ in progress |
 | CJ-ITER | F2 | ◐ conditional (finishing packet pending) |
 | CJ-JOIN | F2 | ✅ proved |
 | CJ-KAPPA | F2 | ◐ conditional (finishing packet pending) |
 | CJ-LAYER | F2 | ✅ proved |
 | CJ-LOC | F2 | ✅ proved |
 | CJ-MATCH | F2 | ⏳ in progress |
-| CJ-MOVE | F2 | · not started |
+| CJ-MOVE | F2 | ◐ conditional (finishing packet pending) |
 | CJ-REPAIR | F2 | ✅ proved |
 | CJ-SHAPE | F2 | ⏳ in progress |
 | CJ-SMOOTH | F2 | ⏳ in progress |
