@@ -7,6 +7,8 @@ public import CurvatureVariance.Statements.TimeConstant.IsTimeConstant
 public import CurvatureVariance.Statements.Weights.IsIIDWeights
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import FPPFluctuations.Lattice.CorCharge.Uniform
+import FPPFluctuations.Lattice.CorMove.Comparison
 import FPPFluctuations.Lattice.ScBalShift.Frame
 import FPPFluctuations.Lattice.ScBalShift.Minimum
 import FPPFluctuations.Lattice.ScTight.Minimum
@@ -182,5 +184,47 @@ theorem sc_exists_two_offer_avgshift_of_atom_lt_half_of_inputs
         (Or.inl ⟨_, _, hI n, rfl, rfl, hstart _, hstart _, by rw [Finset.coe_Icc]; exact hord _ _⟩) hf)
       (fun σ hσ n => h_exists_coupling_corBest_le_add_corShiftCharge F hexp hatom P hP μ hμ κ hκ
         0 (N j) (-(n : ℤ)) n σ hk hN₂ (hI n) hσ G H f (hstart _) (hstart _) hf (hord _ _))
+
+theorem sc_exists_two_offer_avgshift_of_atom_lt_half
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (hatom : F {minWeight F} < 1 / 2) (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) (ρ : ℝ) (hρ : 0 < ρ)
+    (hρ' : ρ < 1 / 2)
+    (X₀ : ℝ) (hX₀ : 1 ≤ X₀) (c : ℕ → ScStripFrame) (A x : ℕ → ℝ)
+    (ht : ∀ j, |(c j).t| ≤ 2) (hA : ∀ j, 1 ≤ A j) (hx : ∀ j, 1 ≤ x j ∧ x j ≤ X₀)
+    (hreg : ∀ j, ScRecordTail P μ ρ (c j).n (A j))
+    (hQ : ∀ j, (c j).Q = envelopeB μ ρ (A j * x j) (c j).n (c j).t)
+    (hn : Tendsto (fun j => (c j).n) atTop atTop)
+    (hw : Tendsto (fun j => (c j).width μ / (c j).n) atTop (𝓝 0))
+    (N : ℕ → ℕ) (h : ℝ) (hh : 0 < h)
+    (hN : Tendsto (fun j => (N j : ℝ) / (c j).n) atTop (𝓝 h))
+
+    (d : ℝ) (hd : Tendsto (fun j => (c j).Q / (c j).width μ) atTop (𝓝 d))
+
+    (mode : ScPenaltyChoice) (lam : ℝ) (hlam : 0 < lam) (hlam₁ : lam ≤ 1)
+    (hmode : match mode with
+      | .symm M => 1 ≤ M ∧ d = 0
+      | .asymm δ => 0 < δ ∧ 4 * δ < d)
+
+    (ξ : ℕ → ℝ) (hξ : ∀ j, 0 < ξ j) :
+    ∃ L C : ℝ, 1 ≤ L ∧ 0 < C ∧ ∀ z : EuclideanSpace ℝ (Fin 2),
+      ∃ win : ℕ → Config 1 × ℝ → Bool × ℤ × ℤ,
+        (∀ j, Measurable (win j)) ∧ ∀ᶠ j in atTop,
+          let b := c j
+          let φ := b.penalty μ mode lam
+          (∀ᵐ ω ∂P, ∀ r : ℝ,
+            let a := win j (ω, r)
+            b.twoOffer μ (N j) φ (ξ j) r ω z a.1 a.2.1 a.2.2 =
+              b.twoMin μ (N j) φ (ξ j) r ω z) ∧
+          |∫ r in (-(L + 1))..(L + 1), ∫ ω,
+            let a := win j (ω, r)
+            if a.1 then deriv (φ 0) (b.startHeight μ a.2.1 - z 0 + ξ j) +
+              deriv (φ 1) (b.endHeight μ (N j) a.2.2 - z 1) else 0 ∂P| ≤
+              C * (1 / b.width μ + b.width μ / (ξ j * b.Q ^ 2)) :=
+  sc_exists_two_offer_avgshift_of_atom_lt_half_of_inputs
+    corShiftCharge_lintegral_le exists_coupling_corBest_le_add_corShiftCharge
+    F hexp hatom P hP μ hμ ρ hρ hρ' X₀ hX₀ c A x ht hA hx hreg hQ hn hw N h hh hN
+    d hd mode lam hlam hlam₁ hmode ξ hξ
 
 end FPPLattice
