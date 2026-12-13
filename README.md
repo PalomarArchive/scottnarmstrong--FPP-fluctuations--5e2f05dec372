@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 03:30 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 03:32 UTC (refreshed every few minutes).*
 
-**Progress: 27 of 40 graph nodes proved (68%) · 5 landed and awaiting audit · 4 in progress · 4 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 27 of 40 graph nodes proved (68%) · 6 landed and awaiting audit · 3 in progress · 4 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -38,12 +38,13 @@ Gaussian white noise or Poisson noise):
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| audit-AUD-22 | Opus | claude-3 | 3 min |
+| audit-AUD-22 | Opus | claude-3 | 5 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 03:30 | ARR-L | Lemma arr limit-field interface (existence of limits, stationarity, composability, independence, marginals, moments, unity, pressure), unconditional |
 | 03:26 | RATIO-1c | Proposition ratio assembly ((fixed), envelope growth), conditional on the arr limit interface and Lemma negative |
 | 03:26 | RATIO-1a | Proposition ratio cell bounds for limit fields at reference s (CELL-3 transfer, weak-limit Fatou), unconditional |
 | 03:25 | NEG-1b | Lemma negative (neg_of_record, variance lower bound, contradiction), conditional on the Lemma arr limit interface (_of_arr) |
@@ -57,7 +58,6 @@ Gaussian white noise or Poisson noise):
 | 03:15 | ARR-2 | spatial and real-time moduli of continuity of the prelimit fields |
 | 03:15 | RATIO-1b | Proposition ratio upper variance bound from the step properties (Efron–Stein, lexicographic cell selection) |
 | 03:15 | NEG-1a | abstract core of Lemma negative (no limit field with kin ≤ ζ a.s. and the limit properties) |
-| 03:12 | ARR-1 | unit-cell exponential moments of the prelimit fields (unconditional via RATIO-EXT) and the record unity identity |
 
 ### Audits
 
