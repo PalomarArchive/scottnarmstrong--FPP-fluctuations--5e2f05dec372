@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 08:16 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 08:18 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -95,12 +95,12 @@
 | L-POW-8 | Thm shape (A), Thm fluc (B) (= A-L7) | power.tex 743–760 | 1,000 | POW-DEDUCE (landed), POW-FLUC (planned), POW-SHAPE (planned) | ⏳ in progress |
 | L-INT-2 | coordinates; Lemma cell (connections, cell lower bounds with stretched-exponential `Z_i`, localization) | intrinsic.tex 156–262 | 3,500 | INT-CAPS (planned), INT-CELL (planned), INT-COORD (landed), INT-PAIR (planned) | ⏳ in progress |
 | L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), INT-SOFT (landed), POW-ENDPOINT (planned), POW-MOVE (planned), POW-SAVE (planned) | ⏳ in progress |
-| L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | INT-EPI (landed), INT-EPIPROPS (planned), INT-LAWS (landed), INT-LIMIT-LOGIC (landed) | ⏳ in progress |
+| L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | INT-EPI (landed), INT-EPIPROPS (landed), INT-LAWS (landed), INT-LIMIT-LOGIC (landed) | 🟦 landed, audit pending |
 | L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed) | 🟦 landed, audit pending |
 | L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (landed), INT-MOMENTS (landed), INT-RECORD (landed) | 🟦 landed, audit pending |
 | L-INT-7 | Thm main (A), Thm regular (B), Cor power (= A-L3, A-L4a/b) | intrinsic.tex 618–640 | 1,250 | INT-MOMENTS (landed), INT-POWERSCALE (landed), INT-REGULAR (planned) | ⏳ in progress |
 | L-REG-1 | inputs; extension to ` | regularity.tex 149–174 | 1,000 | REG-INPUTS (planned) | · not started |
-| L-REG-2 | the flat minimum `X_n`: existence, `0 ≤ EX_n`, `E(X_n)_+ ≤ CQ_n` (LLN/Borel–Cantelli) | regularity.tex 176–192 | 1,250 | REG-FLAT (landed), REG-FLATMEAN (planned), REG-GREEDY (running) | ⏳ in progress |
+| L-REG-2 | the flat minimum `X_n`: existence, `0 ≤ EX_n`, `E(X_n)_+ ≤ CQ_n` (LLN/Borel–Cantelli) | regularity.tex 176–192 | 1,250 | REG-FLAT (landed), REG-FLATMEAN (planned), REG-GREEDY (planned) | ⏳ in progress |
 | L-REG-3 | Lemma short; doubling of `σ = dg&#x27;`; Cor scales (exponents `p₀, P₀, β₀, β₁`) | regularity.tex 194–243 | 2,000 | REG-DOUBLE (planned), REG-POWERS (planned) | · not started |
 | L-REG-4 | Prop low (exponential lower tail across a strip), Lemma local | regularity.tex 246–318 | 3,500 | REG-CONNECTION (planned), REG-LOCAL (planned), REG-LOW (planned), REG-STOP (planned) | · not started |
 | L-REG-LT | optional: 3/2 *lower* tail wherever `d_t ≥ cu²` | regularity.tex | 200 | — | · not started |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 08:16 | `1c86e76f6` | INT-EPIPROPS |
 | 2026-12-13 08:14 | `f004d3ced` | P-LARGE-UPPER |
 | 2026-12-13 08:13 | `3a8a1c5a3` | INT-LAWS |
 | 2026-12-13 08:12 | `71bdf188a` | SC-LARGE-UP |
@@ -271,6 +272,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 08:16 | 87,706 | 594 |
+| 2026-12-13 08:16 | 87,706 | 594 |
+| 2026-12-13 08:16 | 87,336 | 593 |
 | 2026-12-13 08:15 | 87,336 | 593 |
 | 2026-12-13 08:14 | 87,336 | 593 |
 | 2026-12-13 08:14 | 87,336 | 593 |
@@ -298,6 +302,3 @@
 | 2026-12-13 08:03 | 81,546 | 558 |
 | 2026-12-13 08:02 | 81,546 | 558 |
 | 2026-12-13 08:02 | 81,546 | 558 |
-| 2026-12-13 08:02 | 81,395 | 557 |
-| 2026-12-13 08:01 | 81,395 | 557 |
-| 2026-12-13 08:01 | 81,356 | 556 |
