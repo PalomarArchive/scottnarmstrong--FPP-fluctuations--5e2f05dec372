@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 09:17 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 09:19 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@
 | L-POW-7 | improved contacts; Lemma rate, Prop allC | power.tex 669–742 | 2,500 | POW-ALLC (planned), POW-MINLAW (landed), POW-RATE (landed), POW-TUBE (landed) | ⏳ in progress |
 | L-POW-8 | Thm shape (A), Thm fluc (B) (= A-L7) | power.tex 743–760 | 1,000 | POW-DEDUCE (landed), POW-FLUC (landed), POW-SHAPE (planned) | ⏳ in progress |
 | L-INT-2 | coordinates; Lemma cell (connections, cell lower bounds with stretched-exponential `Z_i`, localization) | intrinsic.tex 156–262 | 3,500 | INT-CAPS (landed), INT-CELL (landed), INT-COORD (landed), INT-PAIR (landed) | 🟦 landed, audit pending |
-| L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), POW-ENDPOINT (running), POW-MOVE (planned), POW-SAVE (planned), INT-SOFT (landed), INT-NOMEET-FRAME (landed), INT-NOMEET-SCALE (running), INT-NOMEET-DOMAIN (running), INT-NOMEET-SEPARATION (running), INT-NOMEET-LOSS (running), INT-NOMEET-SAVE (running), INT-NOMEET-FINAL (running), INT-PIN (planned) | ⏳ in progress |
+| L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), POW-ENDPOINT (running), POW-MOVE (planned), POW-SAVE (planned), INT-SOFT (landed), INT-NOMEET-FRAME (landed), INT-NOMEET-SCALE (planned), INT-NOMEET-DOMAIN (running), INT-NOMEET-SEPARATION (running), INT-NOMEET-LOSS (landed), INT-NOMEET-SAVE (planned), INT-NOMEET-FINAL (running), INT-PIN (planned) | ⏳ in progress |
 | L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | INT-EPI (landed), INT-EPIPROPS (landed), INT-LAWS (landed), INT-LIMIT-LOGIC (landed), INT-SUPPORT (planned), INT-ZERO-IND (planned) | ⏳ in progress |
 | L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed), INT-CHAIN (planned), INT-FIXED-ZERO (planned), INT-NEAR-DIAG (planned), INT-RETURN (planned) | ⏳ in progress |
 | L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (landed), INT-MOMENTS (landed), INT-RECORD (landed), INT-VARTEST (planned), INT-COMPARE (planned) | ⏳ in progress |
@@ -115,7 +115,7 @@
 | L-APE-5 | large values of the tail parameter | aperture.tex 427–479 | 1,750 | P-SUMTAIL (landed), P-LARGE-UPPER (landed), P-LARGE (landed) | 🟦 landed, audit pending |
 | L-APE-6 | penalties; Lemma tight | aperture.tex 480–531 | 1,750 | P-TIGHT-LOC (landed), P-TIGHT (running) | ⏳ in progress |
 | L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | P-LIM (landed), P-BAL-a (planned), P-BAL-b (planned) | ⏳ in progress |
-| L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | P-CENTRAL (planned), P-TAILS-BLOCK (running) | ⏳ in progress |
+| L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | P-CENTRAL (planned), P-TAILS-BLOCK (planned) | · not started |
 | L-APE-9 | Thm tails (= A-L5) | aperture.tex 653–695 | 1,250 | P-TAILS (landed) | 🟦 landed, audit pending |
 | L-ASM-1 | A-L1, A-L2 from REG-9 (plus small `z` by positivity of the variance, l.524) | assembly | 750 | ASM-L1D (planned), ASM-L2D (planned) | · not started |
 | L-ASM-3 | A-L3, A-L4a, A-L4b from INT-7 | assembly | 500 | ASM-L3D (planned), ASM-L4aD (planned), ASM-L4bD (planned) | · not started |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 09:19 | `7665c9850` | INT-NOMEET-LOSS |
 | 2026-12-13 09:14 | `3f2a683c4` | COR-INCREMENT |
 | 2026-12-13 09:12 | `849209937` | P-EXPL-CHART |
 | 2026-12-13 09:11 | `b068dd727` | P-TIGHT-LOC-fin |
@@ -312,6 +313,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 09:19 | 141,144 | 904 |
+| 2026-12-13 09:18 | 141,144 | 904 |
+| 2026-12-13 09:17 | 140,809 | 903 |
 | 2026-12-13 09:15 | 140,809 | 903 |
 | 2026-12-13 09:14 | 140,809 | 903 |
 | 2026-12-13 09:14 | 140,809 | 903 |
@@ -339,6 +343,3 @@
 | 2026-12-13 09:07 | 128,946 | 837 |
 | 2026-12-13 09:07 | 130,357 | 840 |
 | 2026-12-13 09:07 | 128,545 | 837 |
-| 2026-12-13 09:05 | 128,545 | 837 |
-| 2026-12-13 09:05 | 128,545 | 837 |
-| 2026-12-13 09:04 | 128,545 | 837 |
