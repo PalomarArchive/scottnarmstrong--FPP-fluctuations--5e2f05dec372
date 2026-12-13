@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 11:28 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 11:30 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -115,17 +115,18 @@
 | L-APE-5 | large values of the tail parameter | aperture.tex 427–479 | 1,750 | P-SUMTAIL (landed), P-LARGE-UPPER (landed), P-LARGE (landed) | ✅ proved |
 | L-APE-6 | penalties; Lemma tight | aperture.tex 480–531 | 1,750 | P-TIGHT-LOC (landed), P-TIGHT (landed) | ✅ proved |
 | L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | P-LIM (landed), P-BAL-a (landed), P-BAL-b (landed) | ✅ proved |
-| L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | P-CENTRAL (landed), P-TAILS-BLOCK (landed) | ◐ conditional (finishing packet pending) |
-| L-APE-9 | Thm tails (= A-L5) | aperture.tex 653–695 | 1,250 | P-TAILS (landed) | ◐ conditional (finishing packet pending) |
+| L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | P-CENTRAL (landed), P-TAILS-BLOCK (landed) | 🟦 landed, audit pending |
+| L-APE-9 | Thm tails (= A-L5) | aperture.tex 653–695 | 1,250 | P-TAILS (landed) | 🟦 landed, audit pending |
 | L-ASM-1 | A-L1, A-L2 from REG-9 (plus small `z` by positivity of the variance, l.524) | assembly | 750 | ASM-L1D (landed), ASM-L2D (landed) | ◐ conditional (finishing packet pending) |
 | L-ASM-3 | A-L3, A-L4a, A-L4b from INT-7 | assembly | 500 | ASM-L3D (landed), ASM-L4aD (landed), ASM-L4bD (landed) | ✅ proved |
-| L-ASM-5 | A-L5 from APE-9; A-L6 = A-L4a (p=2) + A-L5 + D-UC | assembly | 400 | P-TAILS (landed) | ◐ conditional (finishing packet pending) |
-| L-ASM-D | `…D` forms: build `LatticeSetting` from `hatom` | assembly | 500 | P-TAILS-fin (planned), ASM-L6D (planned) | · not started |
+| L-ASM-5 | A-L5 from APE-9; A-L6 = A-L4a (p=2) + A-L5 + D-UC | assembly | 400 | P-TAILS (landed) | 🟦 landed, audit pending |
+| L-ASM-D | `…D` forms: build `LatticeSetting` from `hatom` | assembly | 500 | P-TAILS-fin (planned), ASM-L6D (running) | ⏳ in progress |
 
 ## All landings
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 11:30 | `4150af8bf` | FINW-04 |
 | 2026-12-13 11:26 | `ac5869ae3` | REG-COLLISION |
 | 2026-12-13 11:25 | `d13ebe2ef` | P-CENTRAL |
 | 2026-12-13 11:19 | `86ec8e9ad` | REG-CANCEL-fin |
@@ -377,6 +378,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 11:30 | 204,464 | 1273 |
+| 2026-12-13 11:29 | 204,464 | 1273 |
+| 2026-12-13 11:28 | 204,383 | 1272 |
 | 2026-12-13 11:27 | 204,383 | 1272 |
 | 2026-12-13 11:27 | 204,383 | 1272 |
 | 2026-12-13 11:26 | 204,383 | 1272 |
@@ -404,6 +408,3 @@
 | 2026-12-13 11:12 | 199,486 | 1234 |
 | 2026-12-13 11:12 | 199,486 | 1234 |
 | 2026-12-13 11:11 | 199,486 | 1234 |
-| 2026-12-13 11:10 | 199,486 | 1234 |
-| 2026-12-13 11:08 | 199,486 | 1234 |
-| 2026-12-13 11:07 | 199,486 | 1234 |
