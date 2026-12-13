@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 09:05 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 09:07 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -84,7 +84,7 @@
 | L-SC-6 | choosing the penalties; trimming excursions | scales.tex 361–425 | 1,750 | SC-PEN (landed), SC-TRIM (landed) | ✅ proved |
 | L-SC-7 | Lemma tight (localization) | scales.tex 426–460 | 1,250 | SC-TIGHT-GLOBAL (landed), SC-TIGHT-LOC (landed), SC-TIGHT (landed), SC-LIM (landed) | 🟦 landed, audit pending |
 | L-SC-8 | Prop balance (penalty derivatives in the limit; Monge ⇒ convex) | scales.tex 461–542 | 3,500 | SC-BAL-SHIFT (planned), SC-BAL-LIMIT (planned), SC-BAL (landed) | ⏳ in progress |
-| L-SC-9 | identifying the central cost ⇒ Thm main (A) | scales.tex 543–590 | 1,750 | SC-CENTRAL (planned), SC-UPPER (landed), SC-CLOSE (landed), SC-CORE (landed), SC-ASM-A (landed), SC-COR (landed) | ⏳ in progress |
+| L-SC-9 | identifying the central cost ⇒ Thm main (A) | scales.tex 543–590 | 1,750 | SC-CENTRAL (running), SC-UPPER (landed), SC-CLOSE (landed), SC-CORE (landed), SC-ASM-A (landed), SC-COR (landed) | ⏳ in progress |
 | L-SC-10 | Thm regular (B): `d_t(u) ≤ C_ε u^{3/2−ε}`, `R B³ ≥ c n` | scales.tex 595–652 | 1,750 | SC-REGDET (landed), SC-TUBE (landed), SC-FORCE-COV (landed), SC-FORCE (landed), SC-ASM-B (landed) | 🟦 landed, audit pending |
 | L-POW-2 | the upper bound in second differences; contact estimate; Lemma firstC | power.tex 120–219 | 2,500 | POW-CONTACT (planned), POW-MAJORANT (landed), POW-PINCORE (landed) | ⏳ in progress |
 | L-POW-3 | direction control at a contact; Lemma orient | power.tex 220–329 | 3,500 | POW-DIRECT (landed), POW-PINCORE (landed), POW-RARE (landed), POW-TEST (landed) | 🟦 landed, audit pending |
@@ -113,7 +113,7 @@
 | L-APE-3 | scales for a contradiction; Lemma sizes; the symmetric width under (G) | aperture.tex 296–392 | 1,750 | P-GEOM (landed), P-RECORD (landed), P-CELLS-SIZE (landed) | ✅ proved |
 | L-APE-4 | cells; Lemma connect | aperture.tex 393–426 | 1,250 | P-CELLS (landed) | ✅ proved |
 | L-APE-5 | large values of the tail parameter | aperture.tex 427–479 | 1,750 | P-SUMTAIL (landed), P-LARGE-UPPER (landed), P-LARGE (landed) | 🟦 landed, audit pending |
-| L-APE-6 | penalties; Lemma tight | aperture.tex 480–531 | 1,750 | P-TIGHT-LOC (running), P-TIGHT (planned) | ⏳ in progress |
+| L-APE-6 | penalties; Lemma tight | aperture.tex 480–531 | 1,750 | P-TIGHT-LOC (planned), P-TIGHT (planned) | · not started |
 | L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | P-LIM (landed), P-BAL-a (planned), P-BAL-b (planned) | ⏳ in progress |
 | L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | P-CENTRAL (planned), P-TAILS-BLOCK (running) | ⏳ in progress |
 | L-APE-9 | Thm tails (= A-L5) | aperture.tex 653–695 | 1,250 | P-TAILS (planned) | · not started |
@@ -305,6 +305,7 @@
 | Time (UTC) | Lines | Files |
 |---|---|---|
 | 2026-12-13 09:05 | 128,545 | 837 |
+| 2026-12-13 09:05 | 128,545 | 837 |
 | 2026-12-13 09:04 | 128,545 | 837 |
 | 2026-12-13 09:04 | 126,465 | 824 |
 | 2026-12-13 09:04 | 126,465 | 824 |
@@ -333,4 +334,3 @@
 | 2026-12-13 08:51 | 117,040 | 768 |
 | 2026-12-13 08:51 | 117,040 | 768 |
 | 2026-12-13 08:50 | 115,903 | 760 |
-| 2026-12-13 08:49 | 115,903 | 760 |
