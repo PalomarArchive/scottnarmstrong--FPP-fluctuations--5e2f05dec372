@@ -656,7 +656,9 @@
       "tex": "archive/20261213T071420Z/gates.tex",
       "pdf_sha256": "d9fa0ffeeb2042f116716c4e9600167bdc14ebf0311bbc123a3473b3db8d59e5",
       "tex_sha256": "7c53488689c0415d324a8a7fc3ad2706c60cdd68dbe0962d4889c71178dfb54d",
-      "block_heights": [],
+      "block_heights": [
+        979946
+      ],
       "historical_digest": false
     },
     {
@@ -667,7 +669,9 @@
       "tex": "archive/20261213T072200Z/exchange.tex",
       "pdf_sha256": "e41fab8624ef88dabd881a3e91de467c4bcd0b0d0091e9326f73d3fa4e09ab16",
       "tex_sha256": "e7eb5441d5fc18f6fa57a292ff9562825037f1420bb70ebc84b2b71fe74e7315",
-      "block_heights": [],
+      "block_heights": [
+        979946
+      ],
       "historical_digest": false
     }
   ],
@@ -864,19 +868,23 @@
       "folder": "archive/20261213T071420Z",
       "submitted_utc": "2026-12-13 07:14:20",
       "manifest_sha256": "3f82c8287c483d71b034752d4f5bd04b53e96558c70325af120d14e393e0c868",
-      "last_check_utc": "2026-12-13T07:48:12+00:00",
+      "last_check_utc": "2026-12-13T08:15:20+00:00",
       "files": 3,
-      "confirmed": 0,
-      "heights": []
+      "confirmed": 3,
+      "heights": [
+        979946
+      ]
     },
     "B19": {
       "folder": "archive/20261213T072200Z",
       "submitted_utc": "2026-12-13 07:22:00",
       "manifest_sha256": "6ffd6ac9db9b24621bb86b592bab1ec43979f34a141ab4f65bd995e9dd206232",
-      "last_check_utc": "2026-12-13T07:48:14+00:00",
+      "last_check_utc": "2026-12-13T08:15:21+00:00",
       "files": 3,
-      "confirmed": 0,
-      "heights": []
+      "confirmed": 3,
+      "heights": [
+        979946
+      ]
     }
   },
   "bitcoin_headers": {
@@ -949,6 +957,13 @@
       "block_time_utc": "2026-12-13T07:26:00+00:00",
       "merkle_root": "9d410119bb288e845763c7a4ccb4e25b6bf8bb25b9f68d54aebc920ff3b80d1b",
       "header_hex": "0040f221ae22f640dcf3a44f9923eaa7a3767ecb024f61eba2c9000000000000000000001b0db8f30f92bcae548df6b925bbf86b5be2b4cca4c76357848e28bb1901419d88481e6b09170217d4ffb2c8"
+    },
+    "979946": {
+      "height": 979946,
+      "block_hash": "0000000000000000000173ff1425d1e74fded53e3351b1465b36b9101ee05ecd",
+      "block_time_utc": "2026-12-13T07:43:19+00:00",
+      "merkle_root": "8fea3319a4f392d3934030ea05e534653757c03bc0a5999909c64992a254504f",
+      "header_hex": "0080be382d79fb418055b35b4e4dfa56c68793d12b179225d77d000000000000000000004f5054a29249c6099999a5c03bc057376534e505ea304093d392f3a41933ea8f974c1e6b0917021778ab39bb"
     }
   }
 }
