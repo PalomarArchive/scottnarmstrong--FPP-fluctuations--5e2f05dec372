@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 02:02 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 02:04 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -9,19 +9,19 @@
 | G-strip | Strip metric d, V, F, two sources, types, contacts, band, crude count | 86–120 | STRIP-0 (landed), STRIP-1 (landed) | ✅ proved |
 | I-EXPLORE | Predictable reading of an i.i.d. array; copy coupling | shift proof, 132–136 | EXPLORE-1b (landed) | 🟦 landed, audit pending |
 | G-array | Square-array presentation: locality and covariance | 136–138 | ARR-DEF (landed) | 🟦 landed, audit pending |
-| G-array-P | Poisson square array (constructed) | 136–138 | ARR-P (running) | ⏳ in progress |
+| G-array-P | Poisson square array (constructed) | 136–138 | ARR-P (planned) | · not started |
 | G-array-W | White-noise square array (constructed) | 136–138 | ARR-W (running) | ⏳ in progress |
 | G-shift-transport | Shift: deterministic copy transport, U′ ≤ U + C·#contacts | 139–143 | SHIFT-b (running) | ⏳ in progress |
 | G-shift-explore | Shift: exploration, labels, ties, coupling | 132–138 | SHIFT-a (running) | ⏳ in progress |
-| G-shift | Prop shift: ½E[(F(a)−F(b))² − (F(a+1)−F(b))²] ≤ C J(h₀) | 122–150 | SHIFT-c (planned) | · not started |
-| G-top | Lemma top: |p−q| ≤ C(h+|D(p)−D(q)|), window count | 152–174 | TOPL (planned) | · not started |
-| G-env | ψ₁ scale q, envelope R, records, trial scales | 176–192 | REC-1 (running) | ⏳ in progress |
-| G-rot | Rotation invariance of passage-time laws | §§3–5 | CELL-ROT (planned) | · not started |
+| G-shift | Prop shift: ½E[(F(a)−F(b))² − (F(a+1)−F(b))²] ≤ C J(h₀) | 122–150 | SHIFT-c1 (running), SHIFT-c (planned) | ⏳ in progress |
+| G-top | Lemma top: |p−q| ≤ C(h+|D(p)−D(q)|), window count | 152–174 | TOPL (landed) | 🟦 landed, audit pending |
+| G-env | ψ₁ scale q, envelope R, records, trial scales | 176–192 | REC-1 (planned) | · not started |
+| G-rot | Rotation invariance of passage-time laws | §§3–5 | CELL-ROT (landed) | 🟦 landed, audit pending |
 | G-connect | Dyadic connection at a trial scale | 201–210 | CELL-1 (running) | ⏳ in progress |
-| G-cellpair | Two cells at ψ₁ level | 211 | CELL-2a (planned) | · not started |
+| G-cellpair | Two cells at ψ₁ level | 211 | CELL-2a (running) | ⏳ in progress |
 | G-amp | slow / holder / amp at points; k-step moment | 213–227 | CELL-2b (planned) | · not started |
 | G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (planned) | · not started |
-| G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (planned) | · not started |
+| G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (running) | ⏳ in progress |
 | G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-SPIKE (planned) | · not started |
 | G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1 (planned) | · not started |
 | G-ratio | Prop ratio: (t/s)^ρ ≤ R(t)/R(s) ≤ C(t/s)^{7/10} | 316–354 | RATIO-1 (planned), RATIO-2 (planned) | · not started |
@@ -49,6 +49,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 02:03 | `7d99a78c9` | CELL-ROT, TOPL |
 | 2026-12-13 02:01 | `932d2fdbc` | ARR-DEF |
 | 2026-12-13 01:58 | `3cb0fb8cf` | EXPLORE-1b |
 | 2026-12-13 01:56 | `707621a56` | DEFS-1 |
@@ -65,6 +66,10 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 02:03 | 5,198 | 44 |
+| 2026-12-13 02:03 | 4,250 | 37 |
+| 2026-12-13 02:03 | 5,198 | 44 |
+| 2026-12-13 02:02 | 4,200 | 36 |
 | 2026-12-13 02:01 | 4,200 | 36 |
 | 2026-12-13 02:01 | 4,200 | 36 |
 | 2026-12-13 02:00 | 4,123 | 35 |
@@ -91,7 +96,3 @@
 | 2026-12-13 01:38 | 2,554 | 21 |
 | 2026-12-13 01:38 | 2,554 | 21 |
 | 2026-12-13 01:37 | 2,554 | 21 |
-| 2026-12-13 01:36 | 2,554 | 21 |
-| 2026-12-13 01:36 | 2,554 | 21 |
-| 2026-12-13 01:33 | 2,522 | 20 |
-| 2026-12-13 01:33 | 2,522 | 20 |
