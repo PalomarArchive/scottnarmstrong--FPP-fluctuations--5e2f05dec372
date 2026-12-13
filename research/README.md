@@ -6,7 +6,7 @@ These are proposed proofs and working notes. Paper hashes establish version iden
 
 - For the planar scalar upper bound begin with [growth.pdf](archive/20261213T021053Z/growth.pdf). The [formalization input](../paper/growth.tex) is pinned separately in [paper/SHA256SUMS](../paper/SHA256SUMS). Its copy in this archive is [growth v2](archive/20261213T021053Z/growth.tex).
 - For the square lattice see [exchange.pdf](archive/20261213T072200Z/exchange.pdf) for a proposed proof of positive curvature and one-third fluctuations in every direction under the useful-law and exponential moment hypotheses. The key new claim is Theorem B. It still needs scrutiny along with the dependencies in the [guide](GUIDE.md). See [intrinsic.pdf](archive/20261213T030608Z/intrinsic.pdf) for the earlier estimate in terms of second differences. See the [separate lattice pins](../paper/lattice/SHA256SUMS) for the subset used in the formalization.
-- See the [reading guide](GUIDE.md) for hypotheses, dependencies, and cautions. The [machine-readable index](index.json) contains both TeX and PDF digests, receipt batches and Bitcoin headers.
+- See the [self-review of Exchange and its inputs](AUDIT.md) and the [reading guide](GUIDE.md) for hypotheses, dependencies, and cautions. The [machine-readable index](index.json) contains both TeX and PDF digests, receipt batches and Bitcoin headers.
 - See [Bitcoin timestamps](#bitcoin-timestamps) and [verification](#verification) below. Each row links to one archived PDF, its matching TeX file, and its individual receipt. Batch IDs give the UTC submission times in the timestamp table.
 
 ## Planar isotropic scalar metric
