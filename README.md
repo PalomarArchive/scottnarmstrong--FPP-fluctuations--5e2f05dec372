@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 03:26 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 03:28 UTC (refreshed every few minutes).*
 
-**Progress: 27 of 40 graph nodes proved (68%) · 4 landed and awaiting audit · 5 in progress · 4 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 27 of 40 graph nodes proved (68%) · 5 landed and awaiting audit · 4 in progress · 4 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -34,18 +34,18 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (3)
+### Workers now (2)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| ARR-L | Sol medium | codex-2 | 7 min |
-| audit-AUD-19 | Opus | claude-13 | 4 min |
-| audit-AUD-20 | Opus | claude-13 | 5 min |
+| ARR-L | Sol medium | codex-2 | 9 min |
+| audit-AUD-22 | Opus | claude-3 | 1 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 03:26 | RATIO-1c | Proposition ratio assembly ((fixed), envelope growth), conditional on the arr limit interface and Lemma negative |
 | 03:26 | RATIO-1a | Proposition ratio cell bounds for limit fields at reference s (CELL-3 transfer, weak-limit Fatou), unconditional |
 | 03:25 | NEG-1b | Lemma negative (neg_of_record, variance lower bound, contradiction), conditional on the Lemma arr limit interface (_of_arr) |
 | 03:23 | SLAB-1b | failure of (S) (SFAIL): condS at large records and R(t) ≤ C t^ρ when (S) fails, conditional on (neg) |
@@ -59,20 +59,19 @@ Gaussian white noise or Poisson noise):
 | 03:15 | RATIO-1b | Proposition ratio upper variance bound from the step properties (Efron–Stein, lexicographic cell selection) |
 | 03:15 | NEG-1a | abstract core of Lemma negative (no limit field with kin ≤ ζ a.s. and the limit properties) |
 | 03:12 | ARR-1 | unit-cell exponential moments of the prelimit fields (unconditional via RATIO-EXT) and the record unity identity |
-| 03:11 | ARR-3 | stationarity, confinement, locality/independence, rotation of the prelimit fields |
 
 ### Audits
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-19 | PASS | 03:26 |
+| audit-AUD-20 | PASS | 03:26 |
 | audit-AUD-21 | PASS | 03:26 |
 | audit-AUD-17 | PASS | 03:23 |
 | audit-AUD-18 | PASS | 03:22 |
 | audit-AUD-16 | PASS | 03:10 |
 | audit-AUD-15 | PASS | 03:09 |
 | audit-AUD-14 | PASS | 02:58 |
-| audit-AUD-12 | PASS | 02:53 |
-| audit-AUD-13 | PASS | 02:53 |
 
 ![Lean lines](hq/lines.svg)
 

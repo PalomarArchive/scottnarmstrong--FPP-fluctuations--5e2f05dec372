@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 03:26 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 03:28 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@
 | G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (landed), TUBE-F (landed), EPS-POS (landed) | ✅ proved |
 | G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-0 (landed), RATIO-EXT (landed), ARR-A (landed), ARR-B (landed), ARR-C (landed), ARR-E (landed), ARR-LA (landed), ARR-1 (landed), ARR-2 (landed), ARR-3 (landed), ARR-4 (landed), ARR-L (running) | ⏳ in progress |
 | G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1a (landed), NEG-1b (landed) | 🟦 landed, audit pending |
-| G-ratio | Prop ratio: (t/s)^ρ ≤ R(t)/R(s) ≤ C(t/s)^{7/10} | 316–354 | RATIO-1a (landed), RATIO-1b (landed), RATIO-2a (landed), RATIO-1c (planned) | ⏳ in progress |
+| G-ratio | Prop ratio: (t/s)^ρ ≤ R(t)/R(s) ≤ C(t/s)^{7/10} | 316–354 | RATIO-1a (landed), RATIO-1b (landed), RATIO-2a (landed), RATIO-1c (landed) | 🟦 landed, audit pending |
 | G-exp | Lemma exp: moment and tail at finite lengths | 360–379 | EXP-1 (landed), EXP-2 (planned) | ⏳ in progress |
 | G-shape | Lemma shape | 385–391 | SHAPE-1 (landed) | ✅ proved |
 | G-direction | Lemma direction: cone condition | 393–409 | DIR-1 (landed), DIR-F (landed) | ✅ proved |
@@ -49,6 +49,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 03:26 | `becc3f9ff` | RATIO-1c |
 | 2026-12-13 03:26 | `63457176a` | RATIO-1a |
 | 2026-12-13 03:25 | `7c29adab1` | NEG-1b |
 | 2026-12-13 03:23 | `3d7c24bfe` | SLAB-1b, FINAL-4 |
@@ -118,6 +119,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 03:26 | 36,606 | 232 |
+| 2026-12-13 03:26 | 36,606 | 232 |
+| 2026-12-13 03:26 | 36,241 | 231 |
 | 2026-12-13 03:26 | 36,241 | 231 |
 | 2026-12-13 03:25 | 36,241 | 231 |
 | 2026-12-13 03:25 | 35,883 | 230 |
@@ -145,6 +149,3 @@
 | 2026-12-13 03:12 | 27,262 | 182 |
 | 2026-12-13 03:12 | 27,262 | 182 |
 | 2026-12-13 03:11 | 26,825 | 180 |
-| 2026-12-13 03:11 | 26,825 | 180 |
-| 2026-12-13 03:11 | 26,825 | 180 |
-| 2026-12-13 03:10 | 26,331 | 176 |
