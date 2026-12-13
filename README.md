@@ -96,7 +96,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-13 20:34 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 20:36 UTC (refreshed every few minutes).*
 
 Four campaigns are planned in this repository: the root theorems of the continuum and lattice campaigns are proved, the planar campaign runs on its own branch, and the KPZ scaling limit has not yet started.
 
@@ -187,7 +187,7 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CX-RESTORE | Sol medium | codex-2 | 29 min |
+| CX-RESTORE | Sol medium | codex-2 | 31 min |
 
 ### Recent landings
 
