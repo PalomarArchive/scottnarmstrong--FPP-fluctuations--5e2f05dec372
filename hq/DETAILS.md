@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 11:18 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 11:20 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -106,7 +106,7 @@
 | L-REG-LT | optional: 3/2 *lower* tail wherever `d_t ≥ cu²` | regularity.tex | 200 | — | · not started |
 | L-REG-5 | Prop mean (`EX_s ≥ c Q_s`); deficits `Z_s`; Lemma soft | regularity.tex 321–372 | 2,500 | REG-CONNECTION (landed), REG-MEAN (landed), REG-SOFT (landed) | 🟦 landed, audit pending |
 | L-REG-6 | the history inequality; mgf bound | regularity.tex 374–406 | 1,250 | REG-HISTORY (landed) | 🟦 landed, audit pending |
-| L-REG-7 | cancellation on a geodesic; the direction fact (l.428); smallhistory | regularity.tex 409–446 | 2,500 | REG-CANCEL (landed), REG-DIRECTION (landed), REG-PATHS (landed) | ◐ conditional (finishing packet pending) |
+| L-REG-7 | cancellation on a geodesic; the direction fact (l.428); smallhistory | regularity.tex 409–446 | 2,500 | REG-CANCEL (landed), REG-DIRECTION (landed), REG-PATHS (landed) | 🟦 landed, audit pending |
 | L-REG-8 | Thm collision (entropy/Jensen) | regularity.tex 448–467 | 1,250 | REG-COLLISION (running), REG-PATHS (landed) | ⏳ in progress |
 | L-REG-9 | variance test with a predictable multiplier ⇒ Thm main (= A-L1, A-L2) | regularity.tex 470–532 | 2,500 | REG-GAIN (landed), REG-PREDICTABLE (landed) | ◐ conditional (finishing packet pending) |
 | L-APE-2 | comparison for two families (Prop move), local directions (Lemma dirs), contacts for ordered families (modifies lat §§3–6) | aperture.tex 119–295 | 6,000 | P-MOVE (landed), P-DIRS (landed) | ✅ proved |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 11:19 | `86ec8e9ad` | REG-CANCEL-fin |
 | 2026-12-13 11:17 | `97978439b` | SEAL-LAT1 |
 | 2026-12-13 11:15 | `2034544bc` | REG-CANCEL |
 | 2026-12-13 11:14 | `997e64fdd` | FINW-02 |
@@ -374,6 +375,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 11:19 | 202,380 | 1264 |
+| 2026-12-13 11:19 | 202,380 | 1264 |
+| 2026-12-13 11:18 | 202,300 | 1263 |
 | 2026-12-13 11:17 | 202,300 | 1263 |
 | 2026-12-13 11:17 | 202,300 | 1263 |
 | 2026-12-13 11:16 | 202,300 | 1263 |
@@ -401,6 +405,3 @@
 | 2026-12-13 11:01 | 198,588 | 1230 |
 | 2026-12-13 10:59 | 198,006 | 1227 |
 | 2026-12-13 10:58 | 198,006 | 1227 |
-| 2026-12-13 10:57 | 198,006 | 1227 |
-| 2026-12-13 10:57 | 195,573 | 1180 |
-| 2026-12-13 10:55 | 195,573 | 1180 |
