@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 19:01 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 19:03 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -548,6 +548,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 19:01 | 204,810 | 1276 |
 | 2026-12-13 18:59 | 204,810 | 1276 |
 | 2026-12-13 18:57 | 204,810 | 1276 |
 | 2026-12-13 18:56 | 204,810 | 1276 |
@@ -577,7 +578,6 @@
 | 2026-12-13 18:15 | 204,810 | 1276 |
 | 2026-12-13 18:13 | 204,810 | 1276 |
 | 2026-12-13 18:11 | 204,810 | 1276 |
-| 2026-12-13 18:09 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -716,7 +716,7 @@
 | CK-PROJECT | G1b | ⏳ in progress |
 | CK-RATE | G1b | ✅ proved |
 | CK-RENEW | G1b | ✅ proved |
-| CK-RESAMPLE | G1b | 🟦 landed, audit pending |
+| CK-RESAMPLE | G1b | ✅ proved |
 | CK-TOTAL | G1b | ✅ proved |
 | CK-TRIAL | G1b | ✅ proved |
 | CM-DEFS | G2a | ✅ proved |
