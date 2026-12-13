@@ -24,14 +24,14 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 06:58 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 07:00 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
-| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 6 of 72 nodes proved · 1 landed, audit pending · 3 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 6 of 72 nodes proved · 5 landed, audit pending · 3 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 6 of 72 nodes proved · 1 landed, audit pending · 3 in progress · 62 not started · 5,017 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 6 of 72 nodes proved · 5 landed, audit pending · 3 in progress · 58 not started · 6,186 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -74,18 +74,22 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| P-GEOM | Sol medium | codex-3 | 3 min |
-| P-LIK | Sol medium | codex-3 | 16 min |
-| P-LIM | Sol medium | codex-3 | 3 min |
-| P-LOC | Sol medium | codex-2 | 16 min |
-| P-SUMTAIL | Sol medium | codex-2 | 3 min |
-| arch-LATI | Sol medium | codex-3 | 31 min |
-| arch-LATP2 | Sol medium | codex-3 | 15 min |
+| P-GEOM | Sol medium | codex-3 | 5 min |
+| P-LIK | Sol medium | codex-3 | 18 min |
+| P-LIM | Sol medium | codex-3 | 5 min |
+| P-LOC | Sol medium | codex-2 | 18 min |
+| P-SUMTAIL | Sol medium | codex-2 | 5 min |
+| arch-LATI | Sol medium | codex-3 | 33 min |
+| arch-LATP2 | Sol medium | codex-3 | 17 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 06:59 | X-THMD | under hexp and hatom, assumption (W), existence of the CV time constant, and strict convexity (S) via FPP-Geodesics strictConvex_shapeNorm (ABG Theorem D) |
+| 06:59 | CMP | Comparator Challenges for continuum Theorem A (WhiteNoise, Poisson), Solutions from the sealed roots A1/A2; lake comparator PASS both keys (con-ron, NanoDa, Lean); AUD-CMP PASS; guard layer restored for the two keys (common.py allow-list, comparator_axioms.py + nightly step, 2 test files, 31 comparator mutations; 203 tests, 98/98 mutations); ledger D-19..D-21 |
+| 06:59 | X-BKFKG | BK for disjoint cheap-path events and Harris-FKG for monotone events, for arbitrary i.i.d. weight laws (atoms allowed), bridged from FPP-Geodesics |
+| 06:59 | X-SC | strict-comparison package in the D regime (strict comparison with one threshold for both path estimates, the gap at every t0, minWeight * |.| &lt; slopeCost) |
 | 06:20 | X-STRIP-c | conditional strip-vs-free comparison (premises: shape C^{1,1/4} and strict convexity, discharged by SC-10 / X-THMD later) |
 | 06:04 | X-STRIP-b | direction control from the C^{1,α} norm (power.tex l.250–262): dual gradient bounds and the inverse estimate |
 | 06:04 | X-CLASS | classical lattice estimates in the drafts&#x27; form, uniform in direction (concentration both ranges, ET − μ, Kesten, prescribed paths) and the bumped weights T⁺ |
@@ -97,7 +101,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 05:19 | LD-C1 | Hölder slope-chart derivative ⇒ IsC1HolderOnCircle; IsC1HolderOnCircle ⇔ angular C^{1,α} (node D-C1, AUD-29 note 3) |
 | 05:13 | LD-R | scale R(s,t) well defined for every norm (scaleR_spec, scaleR_unique), monotone, R(s)/R(r) ≤ (s/r)^{1/2} (node D-R; unblocks A-L3D) |
 | 05:13 | LD-SYM | the lattice time constant is invariant under the coordinate swap and reflection |
-| 05:12 | LAT-DEFS3 | scaleR docstring — uniqueness holds for every norm (AUD-29 source note 1) |
 
 ### Audits
 
