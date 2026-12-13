@@ -20,7 +20,7 @@ $$\mathbb{E}\exp\Big[\Big(\frac{|T_s-\mu s|}{C\,s^{1/3}}\Big)^{3/2}\Big]\le 2 \q
 The bound includes the error in the mean. All four root theorems (tail and variance bounds, for white noise and for
 Poisson noise) are proved in Lean, on `main`.
 
-**2. The square lattice: formalization in progress.** This is first-passage percolation on $\mathbb{Z}^2$ with i.i.d. edge weights. The weights have a
+**2. The square lattice: proved in Lean.** This is first-passage percolation on $\mathbb{Z}^2$ with i.i.d. edge weights. The weights have a
 finite exponential moment, and their law is *useful*: the mass at the minimum weight is below the bond percolation
 threshold $1/2$ if the minimum is $0$, and below the oriented percolation threshold $\vec p_c$ otherwise. Then, in
 every direction:
@@ -30,9 +30,8 @@ every direction:
 - the boundary of the limit shape is uniformly convex and $C^{2,\gamma}$: its curvature is positive and Hölder
   continuous.
 
-These statements are fixed as four Lean theorems on the branch
-[`planar`](https://github.com/scottnarmstrong/FPP-fluctuations/tree/planar), where their proofs are being
-formalized; the live progress is below. The branch is merged into `main` when it is complete.
+All four root theorems (the two fluctuation bounds, the tail bound and the curvature statement) are proved in Lean, on
+`main`: sealed, audited, and checked by a clean rebuild with a full kernel replay (the planar campaign below).
 
 **3. The KPZ scaling limit (not yet Lean formalized).** The landscape paper gives a criterion for a random directed metric in one space dimension to
 have the law of the directed landscape. It applies the criterion to first-passage percolation on the square lattice,
@@ -78,7 +77,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 |---|---|---|
 | Continuum, $s^{1/3}$ with tails of exponent $3/2$ | 1 | proved: 4 root theorems, on `main` |
 | Lattice estimates (shape regularity, exponents, curvature implies $n^{1/3}$) | [`paper/lattice/`](paper/lattice/) | proved: 7 root theorems, on `main` |
-| Square lattice: $n^{1/3}$ fluctuations and positive curvature | 2 | in progress on `planar` (4 root statements fixed) |
+| Square lattice: $n^{1/3}$ fluctuations and positive curvature | 2 | proved: 4 root theorems, on `main` |
 | KPZ scaling limit | 3 | not yet Lean formalized |
 
 ## Repository layout
