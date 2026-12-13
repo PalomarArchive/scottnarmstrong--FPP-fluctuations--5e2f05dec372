@@ -1,0 +1,412 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false,colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Near ties and disjoint crossings}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Near ties and disjoint crossings}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+
+
+\newcommand{\one}{\mathbf 1}
+\title{Near ties and disjoint crossings\\in planar first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This paper proposes a small-interval estimate at the fluctuation scale for planar lattice first-passage percolation. The edge law can have atoms. We use a sparse random choice of boxes in which we lower the weights. This argument also treats two almost minimizing paths which are separated in a middle slab. For two very close disjoint paths we give a different estimate. We separate the weights used by the two paths into independent samples and bound the probability of agreement of the middle positions on many successive intervals. The results use the estimates proposed in the companion papers, as specified below.
+
+\section{Results}
+
+On the unoriented edges of the square lattice take independent nonnegative weights of common law~$\nu$ with~$\tau_*=\inf\operatorname{supp}\nu$. Assume
+\begin{equation}\label{U}\tag{U}
+ \E e^{b\tau_e}<\infty\ \text{for some }b>0,\qquad
+ \begin{cases}
+  \nu(\{0\})<p_c &\text{if }\tau_*=0,\\
+  \nu(\{\tau_*\})<\vec p_c &\text{if }\tau_*>0.
+ \end{cases}
+\end{equation}
+The thresholds are for ordinary and oriented bond percolation. Write~$T$ for unrestricted passage time and~$\mu$ for the time constant. Set~$g(t)=\mu(1,t)$, fix~$|t|\le1$, and use
+\[
+ p=g'(t),\qquad \ell(z)=z_1 g(t)+p(z_2-tz_1),\qquad P(z)=z_2-tz_1 .
+\]
+For a path~$\pi$ from~$x$ to~$y$ define its reduced cost by
+\[
+ A(\pi)=\sum_{e\in\pi}\tau_e-\ell(y-x)
+\]
+with multiplicities in the sum. This cost is additive under concatenation. For~$s\ge1$ put
+\begin{equation}\label{scales}
+ d_t(u)=\tfrac12(g(t+u)+g(t-u)-2g(t)),\qquad
+ s d_t(Q_s^2/s)=Q_s>0,\qquad W_s=Q_s^2.
+\end{equation}
+These are respectively the fluctuation and transverse scales in the preceding work. Strict convexity and differentiability of the shape are used through~\cite{use}. No extra hypothesis on the curvature is made.
+
+A strip of length~$n$ is the part of the lattice between columns~$0,n$, with the vertical edges on both faces omitted. We allow either the strip or the full lattice as the ambient graph. A path is simple unless indicated otherwise. Write~$S_i(\pi)$ for the set of heights visited by a path~$\pi$ in column~$i$, including all visits in case of backtracking. Write~$[v]$ for nearest integer rounding with a fixed rule for ties.
+
+Fix~$D\ge1$. Allow initial vertices~$a$ in column~$0$ and terminal vertices~$b$ in column~$n$ with
+\[
+ |P(a)|,|P(b)|\le D W_n.
+\]
+We can translate the reference line vertically. Take an arbitrary deterministic function~$f(a,b)$ of the pair with values in~$\R\cup\{+\infty\}$, finite for at least one pair. Set
+\[
+ X=\min_{a,b,\pi:a\to b}\{f(a,b)+A(\pi)\},
+ \qquad
+ \mathcal P_\epsilon=\{\pi:a\to b,\ f(a,b)+A(\pi)\le X+\epsilon Q_n\}.
+\]
+Minima exist almost surely for~$n\ge2$ by the usual bound on lengths of cheap simple paths. Constants in the next two results can depend on~$D$ and the law, uniformly over~$f$ and~$t$.
+
+\begin{thm}\label{small}
+Assume~\eqref{U}. For some~$C,c>0$ and all~$n\ge2$, $0\le\epsilon\le1$,
+\begin{equation}\label{anti}
+ \sup_{u\in\R}\PP\big(X\in[u,u+\epsilon Q_n]\big)
+ \le C(\epsilon+n^{-1})^c .
+\end{equation}
+In particular the bound holds for the passage time from the origin to~$(n,[nt])$ in the full plane.
+\end{thm}
+
+For comparison, Elboim~\cite{Elb} proves a small-ball estimate on intervals of length one, of order~$(\log n)^{-1/2}$ under absolute continuity of the edge law. The approach here uses substantial additional inputs about the fluctuation and transverse scales. The proposed bound~\eqref{anti} gives a power of~$n^{-1}$ for fixed length intervals and excludes atoms in any distributional limit on the scale~$Q_n$.
+
+\begin{thm}\label{two}
+Assume~\eqref{U}. Fix~$0<\alpha<1/2$. For some~$C,c>0$ and all~$n\ge2$, $0\le\epsilon\le1$, with probability at least~$1-C(\epsilon+n^{-1})^c$, the following hold for every pair~$\pi,\pi'\in\mathcal P_\epsilon$.
+\begin{enumerate}
+\item In every column~$i$ in~$[\alpha n,(1-\alpha)n]$,
+\begin{equation}\label{diam}
+ \operatorname{diam}\big(S_i(\pi)\cup S_i(\pi')\big)
+       \le C(\epsilon+n^{-1})^c W_n .
+\end{equation}
+\item The two paths have a common edge in the slab between columns~$\lceil\alpha n\rceil$ and~$\lfloor(1-\alpha)n\rfloor$.
+\end{enumerate}
+Here the constants can also depend on~$\alpha$.
+\end{thm}
+
+One can replace the central slab in the second assertion by any prescribed interval of positive fractional length strictly inside the crossing, changing constants. We prove this version as well. In particular at zero slack the estimate applies to \emph{all} optimal paths of the given problem, even without a secondary tie rule. It does not assert uniqueness at lattice resolution.
+
+We state the estimate underlying the second assertion separately. A crossing of a strip is a path from the initial face to the terminal face staying in the strip, with the convention above on its edges. The following result does not require the paths to be minimizers, and the endpoints are arbitrary within the two specified windows.
+
+\begin{thm}\label{twin}
+There exist~$\gamma,c,C>0$ under~\eqref{U} with the following property. For integers~$m$ sufficiently large and~$n\ge C m^2$, consider strip crossings with
+\[
+ |P(a)|, |P(b)|\le m^\gamma W_n,\qquad A(\pi)\le m^\gamma Q_n.
+\]
+The probability that two such crossings are edge-disjoint and satisfy
+\begin{equation}\label{close}
+ \operatorname{diam}\big(S_i(\pi)\cup S_i(\pi')\big)
+         \le m^{-2} W_n\qquad\text{for every }0\le i\le n
+\end{equation}
+is at most~$C\exp(-c m^c)$.
+\end{thm}
+
+We first prove the estimate for intervals and the diameter assertion. The proof of Theorem~\ref{twin} will use that assertion, without assuming any shared edges.
+\section{Input estimates and control of paths}\label{inputs}
+
+Constants in intermediate estimates are positive and can change between uses. They are uniform in~$|t|\le1$. All references to the preceding drafts are inputs whose proofs need checking.
+
+\paragraph{Scales.}
+By~\cite[Theorems~A and~B]{int}, \cite[Section~2]{reg}, and the strict convexity result of~\cite{use}, there are~$\eta>0$ and~$\rho=1/10$ with
+\begin{equation}\label{rat}
+ c s^{1/4}\le Q_s,\qquad
+ c(s/l)^\rho\le Q_s/Q_l\le \min\big(\sqrt{s/l},C(s/l)^{(1-\eta)/2}\big)
+ \quad(1\le l\le s).
+\end{equation}
+In particular the transverse ratio~$W_s/W_l$ is at most~$C(s/l)^{1-\eta}$. This power saving is used in the perturbation below. We can decrease~$\eta$ to be less than~$1/2$.
+
+\paragraph{Passage-time estimates.}
+For a length~$s$ use units~$s,W_s,Q_s$ for the longitudinal coordinate, the transverse coordinate~$P$, and reduced cost, respectively. We use the following facts.
+\begin{enumerate}
+\item From any fixed interval of initial heights of length~$W_s$ to the column~$s$ units to the right in physical coordinates, all paths in the full plane with displacement~$z$ have
+\begin{equation}\label{explow}
+ A(\pi)\ge c |P(z)|/Q_s-C v Q_s
+\end{equation}
+outside probability~$C e^{-c v}$ for~$v\ge1$. This is~\cite[Proposition~3.1]{reg}.
+\item From an anchor one can join all sites in a fixed small square centered one unit ahead on its line of slope~$t$ by free paths with reduced cost at most~$C v^2 Q_s$, outside probability~$C e^{-v}$, $v\ge1$, for large~$s$. Here the square has side~$\theta$ in the scaled coordinates, for a fixed sufficiently small~$\theta>0$. The reverse connection to an anchor one unit farther ahead is allowed as well. This follows from~\cite[Lemma~2.1]{int} with~$Q_s=R(s,t)$, changing the central secant to~$g'(t)$ as in~\cite[Section~3]{reg}.
+\item For any fixed~$B$ and opposite strip faces at distance~$s$, the supremum of the minimum reduced costs in strip units between endpoints in the windows~$|P|\le B W_s$ has upper tail at~$v\ge1$ bounded by~$C_B e^{-c_B v^\omega}$ for some~$\omega>0$. Use~\cite[Lemma~2.1]{prof} and the power bounds on the second differences in~\cite[Section~2]{reg}. This gives the bound up to~$v=s$, absorbing a stretched exponential in~$s$. For larger~$v$, use prescribed strip paths of length~$O_B(s)$, the exponential moment and a polynomial union bound, increasing~$C_B$ for bounded lengths.
+\item With probability at least~$c>0$ the rounded central point crossing in a strip of any sufficiently large length~$s$ has reduced cost at most~$-c Q_s$. This follows from~\cite[Theorem~A]{int} and the free-to-strip estimate of~\cite[Section~2]{prof}. A bounded change in rounding is harmless, using bounded-length connections in the free plane and then the strip estimate.
+\end{enumerate}
+
+We detail a consequence for arbitrary paths of bounded cost. For~$n$ write~$Q=Q_n$, $W=W_n$. In addition to endpoints on the two faces allow~$a_1\in[0,n/4]$ and~$b_1\in[3n/4,n]$. In this section we only constrain~$|P(a)|,|P(b)|\le H W$ and~$A(\pi)\le H Q$, where~$H\ge1$.
+
+\begin{lemma}\label{control}
+For~$M\ge2$ an integer, $n/M$ sufficiently large, outside probability~$C e^{-c H^\omega}$ the following hold for every such path.
+\begin{enumerate}
+\item At every visit to a vertex~$z$ with~$0\le z_1\le n$, one has~$|P(z)|\le C H W$. Every subpath between two such visits has reduced cost at most~$C H Q$.
+\item For two such visits~$z,z'$ with~$|z_1-z'_1|\le 2n/M$,
+\begin{equation}\label{mod}
+ |P(z)-P(z')|\le C H M^{-\rho}W .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+First, for every pair~$x,y$ in specified unit cells in the coordinates at length~$s$, with longitudinal separation at most four units in either direction, we have
+\begin{equation}\label{cell}
+ T(x,y)-\ell(y-x)\ge c|P(y)-P(x)|/Q_s-C v^2 Q_s
+\end{equation}
+outside probability~$C e^{-c v}$. Cover each cell by a bounded number of small squares. Extend the path at both ends using the anchor bound, taking anchors a fixed sufficiently large number of units behind and ahead. These bounds for anchors at larger fixed distances follow by using that multiple of~$s$ as base length and~\eqref{rat}. The resulting anchors are in forward order with their distance in columns comparable to~$s$. Apply~\eqref{explow} from the earlier anchor to the later one. Their transverse changes at the two ends are~$O(W_s)$. This proves~\eqref{cell} for all the required pairs.
+
+Take~$s=n$. For all pairs of cells meeting the longitudinal range~$[0,n]$ use~\eqref{cell} with~$v=K(\sqrt H+\log(2+|i|)+\log(2+|j|))$, where~$i,j$ are the transverse unit cell indices and~$K$ is a large constant. The sum of failure probabilities is at most~$C e^{-c\sqrt H}$. When one endpoint is in~$|P|\le H W$, the logarithmic terms can be absorbed in half the linear lower bound and~$C H Q$, using~$\log^2(2+r)\le C_\delta+\delta r$ for any~$\delta>0$. Thus the reduced cost from~$a$ to~$z$ is at least~$c|P(z)|/Q-C H Q$, and similarly from~$z$ to~$b$. Splitting the path proves the first assertion, including the cost bound after subtracting the costs before and after the subpath.
+
+At length~$s=\lceil n/M\rceil$ the bounded region just obtained is covered by polynomially many cells in~$H,M$ by~\eqref{rat}. Test all required pairs by~\eqref{cell} with~$v=K(\sqrt H+\log(2+M))$, increasing~$K$ if necessary. Hence
+\[
+ |P(z)-P(z')|\le C H Q Q_s+C(H+\log^2(2+M))W_s.
+\]
+Use~\eqref{rat} and boundedness of~$M^{-\rho}\log^2(2+M)$ to get~\eqref{mod}.
+\end{proof}
+
+
+\subsection{Heights at successive cuts}
+
+Use an integer~$m$ large with~$l=\lfloor n/m\rfloor$ sufficiently large. Divide the strip into~$m$ consecutive strips of lengths~$l_j$ in~$\{l,l+1\}$. Cut a crossing at its first visits to their successive terminal columns. Denote the vertices by~$z_0,\ldots,z_m$, starting with the initial vertex. Put~$h_j=\lfloor P(z_j)/W_l\rfloor$. The piece~$\pi_j$ between cuts~$j-1,j$ can return into earlier strips.
+
+\begin{lemma}\label{skeleton}
+There is a fixed~$B_0$ such that outside probability~$C e^{-c m}$, simultaneously for every simple crossing with~$|P(z_0)|\le m^{1/4} W_n$ and~$A(\pi)\le m^{1/4} Q_n$,
+\begin{equation}\label{variation}
+ \sum_{j=1}^m\left(|h_j-h_{j-1}|+
+          \frac{(-A(\pi_j))_+}{Q_l}\right)\le B_0 m.
+\end{equation}
+The test can be made using just the edges of the original strip.
+\end{lemma}
+
+\begin{proof}
+For a full-plane path segment~$\sigma$ of displacement~$z$ between columns at distance~$l$ or~$l+1$, set
+\[
+ V(\sigma)=-A(\sigma)/Q_l+b|P(z)|/W_l
+\]
+with~$b>0$ small. By~\eqref{explow} and~\eqref{rat}, the supremum of~$\exp(\lambda V(\sigma)_+)$, over segments from any given initial cell of length~$W_l$, has expectation bounded by a fixed constant for sufficiently small~$\lambda>0$. The same is true with the restriction to any deterministic graph.
+
+For a fixed height array~$h$ consider all families of edge-disjoint segments with the given initial cells and column increments. As in~\cite[Section~3]{crowd}, the expected supremum of the products of~$\exp(\lambda V_+)$ over such families is bounded by~$C^m$. Indeed write each product as the volume of a rectangle with those side lengths in the positive orthant. Move the supremum under the integral. The resulting events are disjoint occurrences of decreasing exceedance events, with the path edges as certificates. The van den Berg--Kesten inequality~\cite{BK} and integration give the claim. One may first restrict to finite boxes and round weights upwards, using strict exceedances, then exhaust and take limits. For finite-valued independent inputs the increasing-event inequality applies after reversing order, or by encoding the variables monotonically with independent bits.
+
+Write~$V_h=\sum_j|h_j-h_{j-1}|$ and~$N_\pi=\sum_j(-A(\pi_j))_+/Q_l$. For the actual pieces, which are edge-disjoint,
+\[
+ \sum_j V(\pi_j)_+\ge N_\pi,\qquad
+ \sum_j V(\pi_j)_+\ge b(V_h-m)-C m^{3/4}.
+\]
+The last bound uses~$Q_n/Q_l\le C\sqrt m$. Thus if~$V_h+N_\pi>B_0m$ then this sum is at least~$c_1 B_0 m+c_1 V_h-C_1 m$ for fixed~$c_1>0$. The probability for this array is at most~$\exp(C_2m-c_2B_0m-c_2 V_h)$. There are at most~$C m^2$ choices for~$h_0$. Summing over the increments using~$\sum_{k\in\Z}e^{-c_2|k|}<\infty$ proves the assertion with large~$B_0$. The event that any crossing inside the strip violates the bound depends only on that strip, even though we used full-plane estimates in its proof.
+\end{proof}
+
+In particular at least half the pieces satisfy
+\begin{equation}\label{ordinarypiece}
+ |P(z_j)-P(z_{j-1})|\le B W_l,\qquad A(\pi_j)\ge-B Q_l
+\end{equation}
+for a fixed large~$B$. We use this value of~$B$ in the next section.
+
+
+\section{A sparse change of weights}\label{sprinkle}
+
+\begin{lemma}\label{lowbox}
+There are~$L_0<\infty$ and~$p_0>0$ with the following property, uniformly over vertical translates of the reference line. In a strip of length~$l$ or~$l+1$ for large~$l$, with probability at least~$p_0$, every pair on opposite faces with~$|P|\le (B+2)W_l$ can be joined at reduced cost at most~$-(B+1)Q_l$ inside the strip and~$|P|\le L_0 W_l$. This is a decreasing event of the weights in that box.
+\end{lemma}
+
+\begin{proof}
+Reserve a quarter of the length at each end for connections from all the allowed sites to a central anchor on the inner face of that quarter, with all connections oriented in the forward direction. All longitudinal lengths can be rounded to integers, adjusting the final step of each subdivision. Each of the two requirements with reduced cost at most~$C_B Q_l$ has probability at least~$3/4$ by the strip upper bound in Section~\ref{inputs}. Divide the middle into~$k$ successive lengths differing by at most one, with anchors at the rounded points on the reference line. On each require the negative crossing of Section~\ref{inputs}. For fixed~$k$ and large~$l$ each requirement has probability bounded below and the total saving is at least~$c\sqrt k Q_l$ by~\eqref{rat}. Take~$k$ large enough to give the asserted cost after adding both end connections.
+
+The events of existence of the stated connections are decreasing. By positive association their intersection has probability at least a constant~$p_*>0$. For fixed~$B,k$, all the chosen connections stay in~$|P|\le L_0 W_l$ except on an event of probability below~$p_*/2$ if~$L_0$ is large, by Lemma~\ref{control} at the respective lengths. This proves the claim.
+\end{proof}
+
+\subsection{The local comparison}
+
+Consider a band of~$s$ columns in the longitudinal direction, from column~$d$ to column~$d+s$. Let~$P_*(z)=P(z)-u$ for a fixed real~$u$. Call
+\[
+ \mathcal B=\{d\le z_1\le d+s,\ |P_*(z)|\le 2R W_s\},\qquad R\ge1,
+\]
+the box. We use its internal edges, excluding the vertical edges on the end columns. Conditional on all other weights these edges still have their product law.
+
+Let~$U$ denote the minimum of path costs plus endpoint prices. The costs may include a linear subtraction. The admissible graph contains the edges of the box and paths can be replaced inside the box with the same endpoints. In particular one may erase loops, which can only lower cost. The graph and prices can depend on the conditioning but must stay fixed when the weights in the box change. We take finite minima in the sense that their values are finite and attained. The argument works with any countable family of candidates satisfying the replacement condition.
+
+\begin{prop}\label{local}
+There exist~$0<\gamma<1/4$ and~$C_0<\infty$ as follows. Suppose~$m$ is sufficiently large, $s\ge C_0 m$, $1\le R\le m^\gamma$ and
+\[
+ 0<d_0\le \frac{Q_s}{20\sqrt m}.
+\]
+For any real~$Z$ measurable outside the box, the conditional probability of the following event is at most~$C m^{-\gamma}$.
+\begin{enumerate}
+\item $|U-Z|\le d_0$.
+\item A path of value at most~$U+d_0$ contains a simple crossing of the band from left to right with~$|P_*|\le R W_s$ and reduced cost at most~$R Q_s$.
+\end{enumerate}
+Here the subpath is a crossing in the band, with vertical edges on its faces omitted. For the subpath the reduction uses~$\ell$.
+\end{prop}
+
+
+\begin{proof}
+Divide the band into~$m$ pieces as in Lemma~\ref{skeleton}, now with~$l=\lfloor s/m\rfloor$. Use~$\gamma=\eta/10$, decreasing it if necessary. Test~\eqref{variation} only for simple crossings contained in~$|P_*|\le R W_s$, using~$P_*$ in the height array. This restriction makes the test measurable in the box. Its conditional failure probability is at most~$C e^{-c m}$, since the unrestricted estimate applies to a translated window. On success choose a witness in the proposition if one exists, before making any changes. Its crossing has at least~$m/2$ good pieces as in~\eqref{ordinarypiece}.
+
+In each of the~$m$ short strips, independently translate a grid of transverse centers of spacing~$4L_0 W_l$ by a uniform random fraction of that spacing. Keep the boxes from Lemma~\ref{lowbox} that fit in~$\mathcal B$, with these centers. We can take~$L_0>B+3$. The boxes use disjoint edges, including between successive short strips, since the vertical edges on the end columns are omitted. Their number is bounded by
+\[
+ N_0=C m R W_s/W_l\le C' R m^{2-\eta}.
+\]
+Each good piece has probability at least~$c>0$ over its grid to have its initial point within~$W_l$ of a retained center. Indeed~$W_s/W_l\to\infty$ with~$m$ by~\eqref{rat}. Its two endpoints then meet the hypotheses of Lemma~\ref{lowbox}.
+
+Independently mark each retained box with probability
+\[
+ \theta=m^{-\gamma}/\sqrt{N_0}.
+\]
+In each marked box change the law to the product law conditioned on the event in Lemma~\ref{lowbox}, coupling the change so that all weights weakly decrease. For instance draw the new coordinates successively using the independent uniform variables used for the old coordinates. Given the previous new coordinates, the conditional density relative to the original one-coordinate law is proportional to the conditional probability of the decreasing event as a function of this coordinate. It is nonincreasing. The conditional quantile is therefore at most the original quantile, also for atoms. Use the same weights in unmarked boxes.
+
+With the grids fixed and the marks averaged out, the density in a retained box with event~$E$ of probability~$p$ is~$1+\theta(\one_E/p-1)$. Its second moment is at most~$1+\theta^2/p_0$. Multiplying over boxes, the full second moment is at most~$\exp(m^{-2\gamma}/p_0)$. Hence the conditional total variation distance is at most~$C m^{-\gamma}$, also after averaging the grids.
+
+Given the old field on the witness event with a successful test, the chance that no good piece has a suitable marked box is at most
+\[
+ (1-c\theta)^{m/2}\le\exp(-c_1 m^{\eta/2-3\gamma/2}).
+\]
+Otherwise replace that piece by the cheaper crossing. Even if the old piece returned to earlier columns, its two endpoints are correct for the replacement. The rest of the path has only become cheaper. The saving is at least~$Q_l\ge Q_s/\sqrt{2m}$, so for the new minimum~$U'$ we have~$U'<Z-d_0$. In every realization~$U'\le U$. The probability of the transition from~$U\ge Z-d_0$ to~$U'<Z-d_0$ is bounded above by the total variation distance. Combining these estimates proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{small}]
+Take~$m$ large and~$n\ge C_0 m$. Use the proposition for the band from zero to~$n$ with~$R=m^\gamma$ and~$u=0$ in the definition of~$P_*$. Except with probability~$C e^{-c m^\omega}$ an optimal path supplies the required crossing. Indeed take a deterministic endpoint pair minimizing~$f$ and use the simultaneous upper bound of Section~\ref{inputs}. This bounds the reduced cost of every optimizer from above by~$H Q$, where~$H$ is a sufficiently small fixed multiple of~$m^\gamma$. Apply Lemma~\ref{control} with this~$H$, which eventually exceeds~$D$. In the full plane use the subpath from the last visit to column zero before the first visit to column~$n$, up to that first visit. This gives a crossing within the band including the required cost bound.
+
+If~$\epsilon\le1/(20\sqrt m)$ we obtain probability at most~$C m^{-\gamma}$ in~\eqref{anti} by taking~$Z$ to be the left endpoint of the interval. Take~$m$ comparable to a small constant times~$(\epsilon+n^{-1})^{-1}$, using the trivial bound if this is bounded. This proves~\eqref{anti}.
+\end{proof}
+
+
+\section{Paths separated inside a slab}\label{apart}
+
+We prove the diameter assertion in a form that permits random boundary data. Suppose we minimize between vertices in the first and last quarters of the strip, with a price depending on the pair, in either the full lattice or the strip. Let~$J$ be a fixed closed interval in~$(1/4,3/4)$ of positive length. The endpoints of the allowed paths lie on opposite sides of this interval. Write~$\mathcal G$ for the information outside the middle half, namely all weights except those on edges internal to the middle half. We can allow any prices measurable in~$\mathcal G$, including the choice of a fixed pair. Write~$U$ for the minimum. We assume it is finite.
+
+\begin{lemma}\label{separate}
+For each~$d_1>0$ there is~$L<\infty$ with the following property. Take~$H$ sufficiently large, $n\ge H^L$ and slack~$\lambda Q$ with~$0\le\lambda\le H^{-L}$. Except on an event of conditional probability at most~$H^{-d_1}$ given~$\mathcal G$, the following holds on the event of Lemma~\ref{control} for~$H$ and~$M=\lceil H^{40}\rceil$. For all paths of priced value at most~$U+\lambda Q$, subject to
+\begin{equation}\label{moderate}
+ |P(a)|,|P(b)|\le H W,\qquad A(\pi)\le H Q ,
+\end{equation}
+the union of their visits in each column~$i\in nJ$ has diameter at most~$W/H$.
+\end{lemma}
+
+The conditional estimate concerns the intersection of failure with the path control event. There is no claim that the latter event has high conditional probability. The same proof works with any smaller fixed margins for the outer quarters and with the corresponding enlargement of the independent central region. One uses the same path control event, for endpoints between zero and~$n$.
+
+\begin{proof}
+Cover~$nJ$ by~$O(M)$ bands of lengths~$s\asymp n/M$ contained in the middle half and at most~$2n/M$ long. In a band containing the column of a hypothetical failure, take one path of the offending pair. All its visits to the band are within transverse distance~$CH M^{-\rho}W$ of the specified visit by~\eqref{mod}. This is at most~$W/(100H)$ for large~$H$. The same holds for the other path. In particular these must be two different paths.
+
+Choose a transverse center from a grid of spacing~$W/(100H)$ within that distance of the first visit. Only~$O(H^2)$ choices are needed by Lemma~\ref{control}. Use the box of Proposition~\ref{local} with~$R W_s=W/(10H)$. By~\eqref{rat}, for large~$H$,
+\[
+ 1\le R\le C M,\qquad R Q_s=Q^2/(10H Q_s)\ge C_1 H Q ,
+\]
+where~$C_1$ can be taken larger than the constant in Lemma~\ref{control}, since~$Q/Q_s\ge c M^\rho$. The first path has a crossing from the last visit to the left column before its first visit to the right column, up to that first visit. This crossing meets the cost and location bounds of the local comparison. The other path avoids the entire box, including its outer half.
+
+Let~$Z$ be the infimum of priced values among paths avoiding the internal edges of this box. It is determined outside the box and~$U\le Z\le U+\lambda Q$. If the avoiding family is empty the event is impossible. Apply Proposition~\ref{local} with~$m=\lceil H^{D_1}\rceil$, where~$D_1$ is fixed large enough for~$R\le m^\gamma$ and for the error summed over bands and centers to be below~$H^{-d_1}$. Take~$L$ sufficiently large for~$s\ge C_0 m$ and~$\lambda Q\le Q_s/(20\sqrt m)$, by~\eqref{rat}. The comparison with~$d_0=Q_s/(20\sqrt m)$ is uniform given everything outside the box. Conditioning back on~$\mathcal G$ and summing proves the lemma.
+\end{proof}
+
+For the original setting with endpoints on columns~$0,n$, take the independent region strictly between~$\alpha n/2$ and~$(1-\alpha/2)n$ in this proof. As in the proof of Theorem~\ref{small}, with probability at least~$1-C_D e^{-c_D H^\omega}$, all paths in~$\mathcal P_\epsilon$ satisfy~\eqref{moderate} for large~$H$. Take~$H$ a small power of~$(\epsilon+n^{-1})^{-1}$ and use Lemmas~\ref{control} and~\ref{separate}. This proves~\eqref{diam} with the asserted probability.
+
+\section{All near minimizers in a strip}\label{allnear}
+
+We now need to treat all endpoint pairs at once. In this section the ambient graph is the strip. For fixed~$D\ge1$ let~$\mathcal Y_n(D,\lambda)$ be the set of heights at the middle column~$\lfloor n/2\rfloor$ of paths with endpoints in the two windows~$|P|\le D W$ on the faces, whose cost exceeds the strip minimum \emph{for their own endpoints} by at most~$\lambda Q$. Include all visits to the column. We first prove a covering statement for this random set.
+
+\begin{lemma}\label{net}
+For any~$\delta>0$ there is an integer~$K=K(D,\delta)$ such that for every~$r>0$, all sufficiently large~$n$ and sufficiently small~$\lambda\ge0$, with probability at least~$1-\delta$, the set~$\mathcal Y_n(D,\lambda)$ can be covered by~$K$ intervals of length~$r W$.
+\end{lemma}
+
+\begin{proof}
+The following use of a fractional cover is important for uniformity in~$n$. A fractional cover of a family of paths in a finite graph consists of nonnegative vertex weights whose sum on each path is at least one. Its mass is the sum of all the weights. We use~\cite[Section~4]{crowd}, which shows that for strip crossings of length~$s$ starting in a given height interval of length~$C_* W_s$, of reduced cost at most~$C_* Q_s$, such covers have minimum mass bounded in expectation by a constant depending on~$C_*$, uniformly over finite subgraphs. This follows there by rounding flows in the dual packing problem and using a bound on the total cost of many disjoint crossings.
+
+Take early and late bands with their two bounding columns nearest to~$n/8,n/5$ and~$4n/5,7n/8$ respectively. On each path take the early crossing as in Lemma~\ref{separate}. For the late crossing use its last visit to the left column and then its first subsequent visit to the right column. Thus all middle visits are between the crossings in the order of the path.
+
+By the simultaneous strip upper bound and Lemma~\ref{control}, outside probability~$\delta/4$ every path in the definition of~$\mathcal Y_n(D,\lambda)$ for~$\lambda\le1$ has both these crossing pieces inside~$|P|\le C_* W$, with reduced costs at most~$C_* Q$. Its subpath between any vertex of the early piece and any vertex of the late piece also has reduced cost at most~$C_* Q$. Here~$C_*$ is a fixed constant depending on~$D,\delta$. The two bands have lengths comparable to~$n$. Use the cover result in the two corresponding finite graphs cut off at this transverse width, enlarging the cover parameters by fixed factors using~\eqref{rat}. Choose minimum covers~$u,v$ measurably using only the respective band weights. For instance there are finitely many possible families of simple paths in each graph. Outside probability~$\delta/4$ the product of their masses is bounded by an integer~$K$ depending on~$D,\delta$ only.
+
+For a fixed pair of vertices~$x,y$ charged by these covers, apply Lemma~\ref{separate} to the problem from~$x$ to~$y$ within the original strip, with~$J$ containing~$1/2$ in its interior. All subpaths from~$x$ to~$y$ under consideration have slack at most~$\lambda Q$ for this problem. A cheaper subpath could be substituted in the original path and loops erased. The endpoint and cost restrictions~\eqref{moderate} hold for these subpaths on the event above if~$H\ge C_*$. All pairs use the \emph{same} path control event. Its failure probability is below~$\delta/4$ for large~$H$.
+
+Let a pair be bad if the diameter conclusion at the middle column for this pair fails on the path control event. On the event of cover product mass at most~$K$, the conditional expected~$u\otimes v$ mass of bad pairs, given~$\mathcal G$, is at most~$K H^{-d_1}$. Indeed the two covers are measurable in~$\mathcal G$. Choose~$H$ large enough that~$2K H^{-d_1}<\delta/4$ and~$2/H<r$. Then choose~$n$ large and~$\lambda$ small as required in the lemma. Except for the stated exceptions, the bad mass is strictly below~$1/2$.
+
+Take a representative path for each point of a maximal subset of~$\mathcal Y_n(D,\lambda)$ with pairwise distances greater than~$W/H$. The Cartesian product of the two crossing pieces of each representative has mass at least one under~$u\otimes v$. Any pair lying in two such products is bad. Thus the good portions of the products are disjoint. Each good portion has mass at least~$1/2$, so there are at most~$2K$ representatives. Intervals of radius~$W/H$ around their heights suffice. Renaming~$2K$ proves the assertion.
+\end{proof}
+
+
+\begin{cor}\label{ind}
+Let~$\mathcal Y_n^1,\mathcal Y_n^2$ be the sets for two independent strips of the same length and the same parameters~$D,\lambda$. For every fixed~$D$ the probability that they have two heights, one from each, within~$r W$ of one another tends to zero as~$n\to\infty$ and~$\lambda,r\to0$, uniformly in the direction and the common reference line.
+\end{cor}
+
+\begin{proof}
+First the probability of hitting any specified interval of length~$3rW$ tends to zero uniformly. Indeed average over integer translates of the problem and the interval by~$j=0,\ldots,\lfloor W\rfloor$. The translates on a common sample all use endpoints allowed by the enlarged windows~$D+1$, and the distance in the strip is the same function of the endpoints for all these problems. On the event of Lemma~\ref{net} for~$D+1$, at most~$K(4rW+2)$ translates can hit their interval. Hence the probability is at most~$\delta+C K(r+1/W)$ in the range of that lemma. First fix~$\delta$, then take~$r$ small, ~$n$ large and~$\lambda$ small. The bound also applies to smaller radii by inclusion.
+
+Cover the first random set by Lemma~\ref{net} and enlarge its intervals by~$rW$ on each side. Given the first set, use the just proved uniform bound on the second set and sum over at most~$K(D,\delta)$ intervals. The covering may be chosen by taking the leftmost uncovered point successively. Letting~$\delta$ decrease proves the claim.
+\end{proof}
+
+\section{Disjoint paths in a narrow common region}\label{dec}
+
+\begin{lemma}\label{decouple}
+Consider any deterministic collection of ordered pairs of edge-disjoint finite paths. The probability that some pair has both costs below given thresholds in a common independent edge environment is at most the probability of the same event with the two costs taken in independent environments. The thresholds can depend on the pair, and weak inequalities are permitted.
+\end{lemma}
+
+\begin{proof}
+First take finitely many pairs. Separate the two copies of each edge weight one edge at a time. Given all the other variables, each pair uses the current edge in at most one path. The union event is therefore an event in the first copy or an event in the second copy, each a lower interval, allowing empty and full intervals. With a common variable the union probability is the larger of the two probabilities, which is at most the union probability with independent variables. This proves each step. An increasing exhaustion proves the countable case.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{twin}]
+Use~$\gamma=\eta/10$ as in Proposition~\ref{local}. The edge-disjointness, endpoints and location condition~\eqref{close} specify a deterministic collection of pairs, and the reduced cost conditions are thresholds for the two path costs. By Lemma~\ref{decouple} it suffices to bound the probability in two independent environments. There we can also drop the disjointness constraint.
+
+Cut both paths in the same~$m$ strips as in Lemma~\ref{skeleton}. We use superscripts to distinguish the two paths where necessary. Outside probability~$C e^{-c m}$ their two arrays of heights in units~$W_l$ satisfy~\eqref{variation}. In particular the first array has at most~$\exp(C_3 m)$ possibilities, with a fixed~$C_3$. Indeed its initial entry has polynomially many choices, and one can sum the exponential of minus the sum of absolute increments, multiplying afterwards by~$e^{B_0 m}$. On at least~$9m/10$ indices of any such first array,
+\begin{equation}\label{goodindex}
+ |h_j^1-h_{j-1}^1|\le 10 B_0 .
+\end{equation}
+For these indices take on each path the crossing from its last visit to the left column of the short strip before its first visit to the right column, up to that first visit to the right. All four endpoints belong to the two windows of width parameter~$D_0$ at length~$l_j$ about the line
+\[
+ P=h_{j-1}^1 W_l ,
+\]
+where~$D_0$ is fixed. This uses~\eqref{close} at the two bounding columns, including for different visits by a single path, and~$m^{-2}W\le 2W_l/m$ by~\eqref{rat}. The two crossings also have middle visits within~$2W_l/m$ of one another.
+
+We check that on most of these indices both crossings are nearly optimal within their own short strips. In each of the two full-length strips the reduced cost of every crossing from the allowed initial window is at least~$-C m^\gamma Q$ except with probability~$C e^{-c m^\gamma}$, by~\eqref{explow} and covering the window. On this event the sum of the excesses of the chosen short crossings over their respective strip minima for their own endpoints is at most~$C' m^\gamma Q$ on either path. Indeed the crossing pieces are disjoint in the traversal order. Replace all of them simultaneously by cheaper strip crossings, leaving all other parts unchanged. This gives a walk in the original strip, and the same lower bound applies by erasing loops. Linear reductions telescope. Consequently on at least~$m/2$ indices satisfying~\eqref{goodindex} both excesses are at most
+\[
+ C_4 m^{\gamma-1} Q\le C_5 m^{\gamma-1/2} Q_{l_j}
+\]
+by choosing~$C_4$ large enough.
+
+For a fixed first array these requirements imply on each of those indices the event of Corollary~\ref{ind} with~$D_0$, $\lambda=C_5 m^{\gamma-1/2}$ and~$r=2/m$. Denote by~$p_m$ the supremum of its probabilities for lengths at least~$\lfloor n/m\rfloor$ with~$n\ge C m^2$, over the stated directions and reference lines. Then~$p_m\to0$. These events are defined using only the two independent short strips at that index, so they are independent across indices. They refer to existence of suitable crossings, and independence is used before any paths are selected. Thus, besides the exceptions already stated, the probability of interest is bounded by
+\[
+  \exp(C_3 m)\,2^m\,p_m^{m/2}\le e^{-m}
+\]
+for all sufficiently large~$m$. This proves Theorem~\ref{twin}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{two}]
+Write~$\theta=\epsilon+n^{-1}$. Fix any interval~$[u,v]\subset(0,1)$ of positive length. Take~$m$ comparable to~$\theta^{-\kappa}$ for a sufficiently small fixed~$\kappa>0$. We need only treat small~$\theta$. Extract from each path the crossing of the band from~$\lceil un\rceil$ to~$\lfloor vn\rfloor$ by taking the last visit to the left column before the first visit to the right column. Write~$s\asymp n$ for the band length. We have~$s\ge C m^2$ for small~$\kappa$.
+
+Except with probability~$C\exp(-c m^c)$, all the extracted crossings have reduced cost at most~$m^\gamma Q_s$ and both endpoints satisfy~$|P|\le m^\gamma W_s$. Indeed use the simultaneous upper bound, comparison with a pair minimizing~$f$, and Lemma~\ref{control} with~$H$ a sufficiently small fixed multiple of~$m^\gamma$, using~\eqref{rat}. Moreover apply~\eqref{diam}, already proved, with a central interval containing~$[u,v]$. Outside probability~$C\theta^{c_1}$ this gives~\eqref{close} in the extracted band since~$C\theta^{c_1} W_n\le m^{-2}W_s$ for~$\kappa$ sufficiently small. A pair with no common edge there is now excluded by Theorem~\ref{twin}, with the stated exception. Decreasing the exponent and enlarging the constant in Theorem~\ref{two} finishes its proof.
+\end{proof}
+
+\section{An application to competition}\label{comp}
+
+Consider two initial price functions~$L_1,L_2$ in the strip and a common terminal price~$G$, all deterministic on the windows in Section~1. With the convention there, let~$X_j$ be the minimum for~$f_j(a,b)=L_j(a)+G(b)$, and define the arrival value~$D_j(x)$ by minimizing~$L_j(a)+A(\pi)$ from the initial window to~$x$ in the strip. Each problem has a finite minimum. Let~$0<u<v<1$ be fixed.
+
+\begin{cor}\label{margin}
+Outside probability~$C(\epsilon+n^{-1})^c$, suppose~$\pi_1,\pi_2$ are paths within~$\epsilon Q_n$ of their respective minima and have no common edge in the slab~$[un,vn]$. Then at every vertex~$x$ of~$\pi_1$ with~$x_1\le un/2$ one has
+\[
+  D_2(x)-X_2>D_1(x)-X_1+\epsilon Q_n .
+\]
+The reverse statement holds on~$\pi_2$.
+\end{cor}
+
+\begin{proof}
+It suffices to take~$\epsilon\le1/4$. We first exclude any walk of value at most~$X_j+2\epsilon Q_n$ that returns by at least~$un/8$ columns. This costs a stretched exponentially small exception. In fact all these walks have reduced cost at most~$H Q_n$, using the deterministic pair minimizing~$f_j$ and the simultaneous upper bound with~$H=n^{\eta/2}$ from~\eqref{rat}. Lemma~\ref{control} holds also for walks, as its proof only uses distance lower bounds. Every segment between such visits has reduced cost at most~$C H Q_n=o(n)$ and lies in a fixed box of side~$C n$, by~\eqref{rat}. A displacement~$z$ with~$z_1\le-un/8$ has~$\mu(z)-\ell(z)\ge c_u n$ uniformly by strict convexity. The ordinary lower bound about the norm simultaneously on the box, as in~\cite[Section~2]{reg}, excludes the return.
+
+If the claimed inequality fails, use an optimizing prefix for~$D_2(x)$ followed by the suffix of~$\pi_1$ after~$x$. This gives a walk for the second problem of value at most~$X_2+2\epsilon Q_n$, since the prefix of~$\pi_1$ costs at least~$D_1(x)$ including its initial price. By the no-return property this new prefix stays to the left of column~$un$. Erasing loops creates no new edges. Thus the resulting path and~$\pi_2$ have no common edge in the indicated slab. This is excluded by Theorem~\ref{two} for the second problem with twice the slack. Interchange the two indices for the other assertion.
+\end{proof}
+
+The estimate concerns the interval of lags for which the two prefixes have different strict winners. It gives a quantitative separation of arrival values when the routes remain disjoint. Determining the law of the competition near their eventual meeting would require further estimates. None of the arguments above identifies~$Q_n$ with~$n^{1/3}$ for a general direction.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BK} J.~van den Berg and H.~Kesten, \emph{Inequalities with applications to percolation and reliability}, J. Appl. Probab. \textbf{22} (1985), 556--569.
+\bibitem{Elb} D.~Elboim, \emph{Small ball probabilities for the passage time in planar first-passage percolation}, \href{https://arxiv.org/abs/2406.10971}{arXiv:2406.10971}.
+\bibitem{int} \emph{The fluctuation scale from a single second difference in planar first-passage percolation}, companion research draft.
+\bibitem{reg} \emph{Curvature and conditional crossings in planar first-passage percolation}, companion research draft.
+\bibitem{use} \emph{Shape regularity for useful laws in planar first-passage percolation}, companion research draft.
+\bibitem{prof} \emph{Tilted profiles and curvature in planar first-passage percolation}, companion research draft.
+\bibitem{crowd} \emph{Disjoint paths, midpoints and coalescence in planar first-passage percolation}, companion research draft.
+\end{thebibliography}
+\end{document}

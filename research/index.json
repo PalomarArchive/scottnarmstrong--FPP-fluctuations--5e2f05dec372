@@ -530,6 +530,17 @@
       "tex_sha256": "07be512bd342f909d0d93442912c8ff90c93a802d1d135cc7a7900c5ae3bab8f",
       "block_heights": [],
       "historical_digest": false
+    },
+    {
+      "paper": "ties",
+      "version": 1,
+      "batch": "B11",
+      "pdf": "archive/20261213T052836Z/ties.pdf",
+      "tex": "archive/20261213T052836Z/ties.tex",
+      "pdf_sha256": "cac3bd3afbb95c1a8dbbed35d34e85e6bc28fcd8904be28cdfe2747308915da3",
+      "tex_sha256": "1dd58251d863ab1d18ee8dd6e8fb35964f9db53b7cbbd1b5e9ee438feabdfd42",
+      "block_heights": [],
+      "historical_digest": false
     }
   ],
   "batches": {
@@ -630,6 +641,15 @@
       "submitted_utc": "2026-12-13 05:01:34",
       "manifest_sha256": "5c5c7f9ad65dbed80c8f0e9da73b19c883be5a2960fadf8ae41d40f216052167",
       "last_check_utc": "2026-12-13T05:10:02+00:00",
+      "files": 3,
+      "confirmed": 0,
+      "heights": []
+    },
+    "B11": {
+      "folder": "archive/20261213T052836Z",
+      "submitted_utc": "2026-12-13 05:28:36",
+      "manifest_sha256": "040f65c775d5928ae50e2caeecd86b5f6f7a1a4d5e303fef17733d60894b8b53",
+      "last_check_utc": "2026-12-13T05:28:38+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []

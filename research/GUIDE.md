@@ -51,3 +51,7 @@ Other files concern Poisson point models and a directed Gaussian action. Their a
 ## Disjoint crossings, midpoints and coalescence
 
 [Crowding v1](archive/20261213T050134Z/crowding.tex) uses the intrinsic estimates, the positive mean for a tilted crossing from a small interval, and location estimates from Profiles. Theorem A bounds the probability of many disjoint paths of small total cost. Theorem B treats selected full-plane geodesics. Its lower bound is for the most probable height. Theorem C treats coalescence in strips and includes a conclusion about limits in the half-plane. The selection rule uses common independent continuous secondary edge weights. The Brownian comparison is not used.
+
+## Near ties
+
+[Ties v1](archive/20261213T052836Z/ties.tex) builds on Crowding. Theorem A proposes an upper bound $C(\epsilon + n^{-1})^c$ on the probability of hitting any interval of length $\epsilon Q_n$ for passage times, including laws with atoms. Theorem B treats all paths within $\epsilon Q_n$ of a common minimum, with deterministic endpoint prices. It gives a diameter bound and a common edge for each pair in any prescribed slab of positive fractional length. The new comparison in Section 3 conditions sparse boxes on cheap crossings. Theorem C separates the two sets of path edges into independent environments. The last corollary gives a lower bound for the difference between competing arrival values ahead of a slab in which the paths are disjoint.
