@@ -24,14 +24,14 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 05:21 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 05:22 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 39 of 40 nodes proved |
-| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 proposed, statement audits passed, **awaiting your approval**: [exact Lean](hq/LATTICE-ROOTS.md) | 0 of 72 nodes proved · 4 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 proposed, statement audits passed, **awaiting your approval**: [exact Lean](hq/LATTICE-ROOTS.md) | 3 of 72 nodes proved · 1 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 0 of 72 nodes proved · 4 landed, audit pending · 0 in progress · 68 not started · 1,605 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 152,450).**
+**Progress: 3 of 72 nodes proved · 1 landed, audit pending · 0 in progress · 68 not started · 1,605 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 152,450).**
 
 ### Proposed root theorems (not yet frozen: statement audits, then author approval)
 
@@ -64,7 +64,7 @@ Exact Lean text of every proposed root and definition, with plain readings: [hq/
 |---|---|---|---|
 | A-L2D | 1. the shape is C^{1,1/2+ε}: μ restricted to the unit circle | regularity.tex Thm main (1.4) | statement audit PASS (AUD-29); awaiting approval |
 | A-L1D | 2–3. c\|z\|^{1/4+ε} ≤ sd T(0,z) ≤ C\|z\|^{1/2−ε} | regularity.tex Thm main (1.3) | statement audit PASS (AUD-29); awaiting approval |
-| A-L3D | 4. sd T ≍ R(n,t) from the second differences, tail P(\|T−ng\| > Cx²R) ≤ e^{−x}, negative deviations | intrinsic.tex Thm main | statement faithful (AUD-29); the scale R(s,t) is now proved well defined (LD-R landed; proof audit AUD-31 running); awaiting approval |
+| A-L3D | 4. sd T ≍ R(n,t) from the second differences, tail P(\|T−ng\| > Cx²R) ≤ e^{−x}, negative deviations | intrinsic.tex Thm main | statement faithful (AUD-29); the scale R(s,t) is proved well defined and unique (LD-R, proof audit AUD-31 PASS); awaiting approval |
 | A-L4aD | 4. d_t(u) ≍ u^p ⇒ sd T ≍ n^{(p−1)/(2p−1)} (p = 2: n^{1/3}) | intrinsic.tex Cor power | statement audit PASS (AUD-29); awaiting approval |
 | A-L4bD | 4. converse: sd T ≤ Cn^{1/3} ⇒ d_t(u) ≥ cu² | intrinsic.tex Cor power | statement audit PASS (AUD-29); awaiting approval |
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | statement audit PASS (AUD-30); awaiting approval |
@@ -74,7 +74,7 @@ Exact Lean text of every proposed root and definition, with plain readings: [hq/
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| audit-AUD-32 | Opus | claude-14 | 1 min |
+| audit-AUD-32 | Opus | claude-14 | 2 min |
 
 ### Recent landings
 
