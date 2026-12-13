@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 11:01 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 11:03 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -114,8 +114,8 @@
 | L-APE-4 | cells; Lemma connect | aperture.tex 393–426 | 1,250 | P-CELLS (landed) | ✅ proved |
 | L-APE-5 | large values of the tail parameter | aperture.tex 427–479 | 1,750 | P-SUMTAIL (landed), P-LARGE-UPPER (landed), P-LARGE (landed) | ✅ proved |
 | L-APE-6 | penalties; Lemma tight | aperture.tex 480–531 | 1,750 | P-TIGHT-LOC (landed), P-TIGHT (landed) | ✅ proved |
-| L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | P-LIM (landed), P-BAL-a (landed), P-BAL-b (planned) | ⏳ in progress |
-| L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | P-CENTRAL (planned), P-TAILS-BLOCK (landed) | ⏳ in progress |
+| L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | P-LIM (landed), P-BAL-a (landed), P-BAL-b (landed) | 🟦 landed, audit pending |
+| L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | P-CENTRAL (running), P-TAILS-BLOCK (landed) | ⏳ in progress |
 | L-APE-9 | Thm tails (= A-L5) | aperture.tex 653–695 | 1,250 | P-TAILS (landed) | ◐ conditional (finishing packet pending) |
 | L-ASM-1 | A-L1, A-L2 from REG-9 (plus small `z` by positivity of the variance, l.524) | assembly | 750 | ASM-L1D (landed), ASM-L2D (landed) | ◐ conditional (finishing packet pending) |
 | L-ASM-3 | A-L3, A-L4a, A-L4b from INT-7 | assembly | 500 | ASM-L3D (landed), ASM-L4aD (landed), ASM-L4bD (landed) | ◐ conditional (finishing packet pending) |
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 11:03 | `5e7536e3d` | P-BAL-b |
+| 2026-12-13 11:02 | `0367d409e` | INT-PIN-SWITCH-fin |
 | 2026-12-13 11:01 | `8a93012da` | INT-PIN-GAIN |
 | 2026-12-13 10:58 | `853f60b62` | FINW-01 |
 | 2026-12-13 10:51 | `51b043935` | INT-PIN-SWITCH |
@@ -369,6 +371,11 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 11:03 | 199,486 | 1234 |
+| 2026-12-13 11:02 | 199,486 | 1234 |
+| 2026-12-13 11:02 | 198,637 | 1231 |
+| 2026-12-13 11:02 | 198,637 | 1231 |
+| 2026-12-13 11:01 | 198,588 | 1230 |
 | 2026-12-13 11:01 | 198,588 | 1230 |
 | 2026-12-13 11:01 | 198,588 | 1230 |
 | 2026-12-13 10:59 | 198,006 | 1227 |
@@ -394,8 +401,3 @@
 | 2026-12-13 10:42 | 191,479 | 1156 |
 | 2026-12-13 10:41 | 190,916 | 1153 |
 | 2026-12-13 10:39 | 190,916 | 1153 |
-| 2026-12-13 10:37 | 190,916 | 1153 |
-| 2026-12-13 10:35 | 190,916 | 1153 |
-| 2026-12-13 10:35 | 190,916 | 1153 |
-| 2026-12-13 10:34 | 190,916 | 1153 |
-| 2026-12-13 10:33 | 190,874 | 1152 |
