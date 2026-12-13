@@ -12,7 +12,7 @@ SHA-256 hashes and the timestamps), read-only. Statements are copied from this p
 changes of the paper enter only through `lean/ledger/ERRATA.md` and `lean/ledger/DEVIATIONS.md`.
 
 Dependencies (pinned to exact commits in `lean/lakefile.lean`, read-only inputs): Mathlib `065356127b` and the package
-`FPPVariance` `95ee324` (Armstrong and Bou-Rabee), of which only the library `IsotropicVariance` is used.
+`FPPVariance` `95ee324` (Armstrong and Bou-Rabee), of which the library `IsotropicVariance` is used for the continuum and, for the lattice campaign (Scott, 2026-12-13), the library `CurvatureVariance`.
 
 ## Roles
 
@@ -82,10 +82,10 @@ Dependencies (pinned to exact commits in `lean/lakefile.lean`, read-only inputs)
   `#eval`, `run_cmd` (or any `run_*`/`by_elab`), `macro`, `syntax` or `elab` declarations, simprocs,
   `initialize`, `meta` code, `set_option debug.*`, or attributes that run code at build time. The landing guard
   (`lean/scripts/guards/lint_forbidden.py`) and the axiom sweep are the authority on this list.
-- Imports: only `Mathlib.*` modules, `IsotropicVariance.*` modules (of `FPPVariance`) and `FPPFluctuations.*`, each the narrowest
-  module that has what you need. No `import Mathlib` and no `import IsotropicVariance` (umbrellas), no `import Lean`, `Qq` or
-  `Lake`, no direct import of `Batteries`, `Aesop` or the other packages below Mathlib, and no import of `CurvatureVariance`
-  or of the dependencies' `Audit`/`docs` libraries. The guard `lean/scripts/guards/check_imports.py` is the authority.
+- Imports: only `Mathlib.*` modules, `IsotropicVariance.*` and `CurvatureVariance.*` modules (of `FPPVariance`; the latter for
+  the lattice campaign) and `FPPFluctuations.*`, each the narrowest module that has what you need. No `import Mathlib`, no
+  `import IsotropicVariance` and no `import CurvatureVariance` (umbrellas), no `import Lean`, `Qq` or `Lake`, no direct import
+  of `Batteries`, `Aesop` or the other packages below Mathlib, and no import of the dependencies' `Audit`/`docs` libraries. The guard `lean/scripts/guards/check_imports.py` is the authority.
 - No `lake clean`, `lake update` or Mathlib cache downloads. `lean/.lake/packages` (the pinned dependencies) is
   read-only.
 - Zero warnings (manifest-registered drafts excepted). Public names unique in the package; prefix generic helper

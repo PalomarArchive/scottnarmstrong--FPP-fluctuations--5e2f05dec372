@@ -37,10 +37,12 @@ META_ROOTS = {"Lean", "Qq", "Lake"}
 # FPPVariance's other libraries (`CurvatureVariance`, the `Audit` comparator library, `docs`) and the transitive packages of Mathlib
 # (direct imports of Batteries, Aesop, ...; their API reaches the campaign through Mathlib's own modules).  To admit one of them, remove
 # its root from this set by a reviewed --policy change.
-FORBIDDEN_ROOTS = {"CurvatureVariance", "Audit", "docs",
+# Lattice campaign (2026-12-13, Scott: formalize the lattice drafts on top of AB's lattice library): `CurvatureVariance.*` modules of the
+# same pinned FPPVariance are admitted (narrow modules only; the umbrella stays refused).
+FORBIDDEN_ROOTS = {"Audit", "docs",
                    "Batteries", "Aesop", "Plausible", "LeanSearchClient", "ImportGraph", "ProofWidgets", "Cli"}
 # Whole-library umbrellas (import the narrowest module instead).
-FORBIDDEN_UMBRELLAS = {"Mathlib", "IsotropicVariance"}
+FORBIDDEN_UMBRELLAS = {"Mathlib", "IsotropicVariance", "CurvatureVariance"}
 _TOKEN = re.compile(rf"({_IDENT}(?:\.{_IDENT})*)|(\S)")
 Module = tuple[str, ...]
 
