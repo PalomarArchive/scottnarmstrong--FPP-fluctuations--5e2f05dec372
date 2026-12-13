@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 01:42 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 01:44 UTC (refreshed every few minutes).*
 
-**Progress: 1 of 26 graph nodes proved (4%) · 1 landed and awaiting audit · 0 in progress · 24 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. The node list is provisional until the blueprint lands.
+**Progress: 2 of 26 graph nodes proved (8%) · 0 landed and awaiting audit · 4 in progress · 20 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. The node list is provisional until the blueprint lands.
 
 ![progress](hq/progress.svg)
 
@@ -34,9 +34,13 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (0)
+### Workers now (3)
 
-None running.
+| Job | Engine | Account | Running for |
+|---|---|---|---|
+| EXPLORE-1 | Sol medium | codex-2 | 1 min |
+| STRIP-1 | Sol medium | codex-2 | 1 min |
+| TOP-d | Sol medium | codex-2 | 1 min |
 
 ### Recent landings
 
