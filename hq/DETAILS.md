@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:43 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:45 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 16:45 | `2bc45bd17` | CJ-REPAIR |
+| 2026-12-13 16:43 | `bc16916ff` | CC-ORIENT |
 | 2026-12-13 16:41 | `b8a6fe0c7` | CC-ITER, CG-CENTER |
 | 2026-12-13 16:38 | `8f925ca48` | CX-XDEFS |
 | 2026-12-13 16:33 | `46d90e6a9` | CG-COMPACT |
@@ -471,6 +473,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:43 | 204,810 | 1276 |
 | 2026-12-13 16:41 | 204,810 | 1276 |
 | 2026-12-13 16:39 | 204,810 | 1276 |
 | 2026-12-13 16:37 | 204,810 | 1276 |
@@ -500,7 +503,6 @@
 | 2026-12-13 15:50 | 204,810 | 1276 |
 | 2026-12-13 15:48 | 204,810 | 1276 |
 | 2026-12-13 15:45 | 204,810 | 1276 |
-| 2026-12-13 15:43 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -546,7 +548,7 @@
 | CC-ITER | C | ◐ conditional (finishing packet pending) |
 | CC-LOSS | C | · not started |
 | CC-OBST | C | · not started |
-| CC-ORIENT | C | · not started |
+| CC-ORIENT | C | ◐ conditional (finishing packet pending) |
 | CC-PIN | C | ⏳ in progress |
 | CC-SAME | C | ◐ conditional (finishing packet pending) |
 | CC-SAVE | C | ⏳ in progress |
@@ -576,7 +578,7 @@
 | CE-MASS | E | · not started |
 | CE-MEANEXCESS | E | · not started |
 | CE-POSITIVE | E | ◐ conditional (finishing packet pending) |
-| CE-POSLEM | E | · not started |
+| CE-POSLEM | E | ⏳ in progress |
 | CE-ROOT | E | ⏳ in progress |
 | CE-ROUGH | E | ◐ conditional (finishing packet pending) |
 | CE-SCALE | E | ◐ conditional (finishing packet pending) |
@@ -617,13 +619,13 @@
 | CJ-DEFS | F2 | ✅ proved |
 | CJ-GAUSS | F2 | · not started |
 | CJ-ITER | F2 | · not started |
-| CJ-JOIN | F2 | ⏳ in progress |
+| CJ-JOIN | F2 | · not started |
 | CJ-KAPPA | F2 | · not started |
 | CJ-LAYER | F2 | ◐ conditional (finishing packet pending) |
 | CJ-LOC | F2 | ◐ conditional (finishing packet pending) |
 | CJ-MATCH | F2 | · not started |
 | CJ-MOVE | F2 | · not started |
-| CJ-REPAIR | F2 | · not started |
+| CJ-REPAIR | F2 | ◐ conditional (finishing packet pending) |
 | CJ-SHAPE | F2 | · not started |
 | CJ-SMOOTH | F2 | · not started |
 | CJ-TILTS | F2 | ◐ conditional (finishing packet pending) |
