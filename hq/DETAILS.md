@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 15:58 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:00 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 15:59 | `b80b32168` | CG-ENDS, CM-PRESC |
+| 2026-12-13 15:59 | `e0d9e762c` | CB-TIGHT |
 | 2026-12-13 15:58 | `395910c8a` | CG-SHORT |
 | 2026-12-13 15:56 | `10240a183` | CB-LOCALFIX, CG-LABELS |
 | 2026-12-13 15:55 | `01dba7d89` | CG-FREQ |
@@ -449,6 +451,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 15:58 | 204,810 | 1276 |
 | 2026-12-13 15:56 | 204,810 | 1276 |
 | 2026-12-13 15:54 | 204,810 | 1276 |
 | 2026-12-13 15:52 | 204,810 | 1276 |
@@ -478,7 +481,6 @@
 | 2026-12-13 15:04 | 204,810 | 1276 |
 | 2026-12-13 15:02 | 204,810 | 1276 |
 | 2026-12-13 15:01 | 204,810 | 1276 |
-| 2026-12-13 15:00 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -508,7 +510,7 @@
 | CB-SCALES | B | ✅ proved |
 | CB-SHAPE | B | ✅ proved |
 | CB-SMOOTH | B | ◐ conditional (finishing packet pending) |
-| CB-TIGHT | B | ⏳ in progress |
+| CB-TIGHT | B | 🟦 landed, audit pending |
 | CB-TRIM | B | ✅ proved |
 | CB-TUBE | B | · not started |
 | CB-UPPER | B | ◐ conditional (finishing packet pending) |
@@ -576,7 +578,7 @@
 | CG-COMPACT | G1a | ⏳ in progress |
 | CG-CONTRACT | G1a | · not started |
 | CG-DEFS | G1a | ◐ conditional (finishing packet pending) |
-| CG-ENDS | G1a | ⏳ in progress |
+| CG-ENDS | G1a | ◐ conditional (finishing packet pending) |
 | CG-EQUAL | G1a | · not started |
 | CG-FREQ | G1a | ◐ conditional (finishing packet pending) |
 | CG-GOAL | G1a | · not started |
@@ -591,7 +593,7 @@
 | CJ-ASM-SHAPE | F2 | · not started |
 | CJ-ASM-SIZE | F2 | · not started |
 | CJ-BM | F2 | · not started |
-| CJ-CRUDE | F2 | · not started |
+| CJ-CRUDE | F2 | ⏳ in progress |
 | CJ-DEFS | F2 | ✅ proved |
 | CJ-GAUSS | F2 | · not started |
 | CJ-ITER | F2 | · not started |
@@ -625,11 +627,11 @@
 | CM-GOOD | G2a | · not started |
 | CM-LATE | G2a | · not started |
 | CM-LONG | G2a | · not started |
-| CM-MASS | G2a | ⏳ in progress |
+| CM-MASS | G2a | · not started |
 | CM-OLD | G2a | · not started |
-| CM-PRESC | G2a | · not started |
+| CM-PRESC | G2a | 🟦 landed, audit pending |
 | CM-PRICE | G2a | · not started |
-| CM-REPAIR | G2a | ⏳ in progress |
+| CM-REPAIR | G2a | · not started |
 | CM-RUNS | G2a | · not started |
 | CM-STRICT | G2a | · not started |
 | CM-TUBES | G2a | · not started |
@@ -652,7 +654,7 @@
 | CV-STRICT | U2 | ✅ proved |
 | CX-CANCEL | G2b | · not started |
 | CX-COUNT | G2b | · not started |
-| CX-DECIDE | G2b | · not started |
+| CX-DECIDE | G2b | ⏳ in progress |
 | CX-EXP | G2b | · not started |
 | CX-FREQ | G2b | · not started |
 | CX-HIT | G2b | · not started |
