@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 07:49 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 07:51 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -84,7 +84,7 @@
 | L-SC-6 | choosing the penalties; trimming excursions | scales.tex 361–425 | 1,750 | SC-PEN (planned), SC-TRIM (planned) | · not started |
 | L-SC-7 | Lemma tight (localization) | scales.tex 426–460 | 1,250 | SC-TIGHT-GLOBAL (planned), SC-TIGHT-LOC (planned), SC-TIGHT (planned), SC-LIM (landed) | ⏳ in progress |
 | L-SC-8 | Prop balance (penalty derivatives in the limit; Monge ⇒ convex) | scales.tex 461–542 | 3,500 | SC-BAL-SHIFT (planned), SC-BAL-LIMIT (planned), SC-BAL (planned) | · not started |
-| L-SC-9 | identifying the central cost ⇒ Thm main (A) | scales.tex 543–590 | 1,750 | SC-CENTRAL (planned), SC-UPPER (planned), SC-CLOSE (planned), SC-CORE (planned), SC-ASM-A (planned), SC-COR (planned) | · not started |
+| L-SC-9 | identifying the central cost ⇒ Thm main (A) | scales.tex 543–590 | 1,750 | SC-CENTRAL (planned), SC-UPPER (planned), SC-CLOSE (landed), SC-CORE (planned), SC-ASM-A (planned), SC-COR (planned) | ⏳ in progress |
 | L-SC-10 | Thm regular (B): `d_t(u) ≤ C_ε u^{3/2−ε}`, `R B³ ≥ c n` | scales.tex 595–652 | 1,750 | SC-REGDET (landed), SC-TUBE (planned), SC-FORCE-COV (landed), SC-FORCE (planned), SC-ASM-B (planned) | ⏳ in progress |
 | L-POW-2 | the upper bound in second differences; contact estimate; Lemma firstC | power.tex 120–219 | 2,500 | POW-CONTACT (planned), POW-MAJORANT (landed), POW-PINCORE (landed) | ⏳ in progress |
 | L-POW-3 | direction control at a contact; Lemma orient | power.tex 220–329 | 3,500 | POW-DIRECT (landed), POW-PINCORE (landed), POW-RARE (planned), POW-TEST (landed) | ⏳ in progress |
@@ -96,7 +96,7 @@
 | L-INT-2 | coordinates; Lemma cell (connections, cell lower bounds with stretched-exponential `Z_i`, localization) | intrinsic.tex 156–262 | 3,500 | INT-CAPS (planned), INT-CELL (planned), INT-COORD (landed), INT-PAIR (planned) | ⏳ in progress |
 | L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (running), INT-SOFT (planned), POW-ENDPOINT (planned), POW-MOVE (planned), POW-SAVE (planned) | ⏳ in progress |
 | L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | INT-EPI (planned), INT-EPIPROPS (planned), INT-LAWS (planned), INT-LIMIT-LOGIC (landed) | ⏳ in progress |
-| L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (planned), INT-SPARSE-COUNT (landed) | ⏳ in progress |
+| L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed) | 🟦 landed, audit pending |
 | L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (planned), INT-MOMENTS (landed), INT-RECORD (landed) | ⏳ in progress |
 | L-INT-7 | Thm main (A), Thm regular (B), Cor power (= A-L3, A-L4a/b) | intrinsic.tex 618–640 | 1,250 | INT-MOMENTS (landed), INT-POWERSCALE (landed), INT-REGULAR (planned) | ⏳ in progress |
 | L-REG-1 | inputs; extension to ` | regularity.tex 149–174 | 1,000 | REG-INPUTS (planned) | · not started |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 07:50 | `8d003ce7a` | INT-SPARSE, SC-CLOSE |
 | 2026-12-13 07:48 | `44fa9bcaf` | P-DROP-READER, P-MOVE-COPY, SC-FORCE-COV, SC-LIM |
 | 2026-12-13 07:47 | `7c2796ac8` | POW-DIRECT |
 | 2026-12-13 07:46 | `a9b3cfc07` | SC-PAIR |
@@ -256,6 +257,10 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 07:50 | 74,824 | 518 |
+| 2026-12-13 07:49 | 74,596 | 517 |
+| 2026-12-13 07:49 | 74,824 | 518 |
+| 2026-12-13 07:49 | 74,050 | 512 |
 | 2026-12-13 07:48 | 74,050 | 512 |
 | 2026-12-13 07:48 | 73,356 | 509 |
 | 2026-12-13 07:48 | 73,605 | 510 |
@@ -282,7 +287,3 @@
 | 2026-12-13 07:40 | 70,289 | 489 |
 | 2026-12-13 07:40 | 70,289 | 489 |
 | 2026-12-13 07:40 | 70,031 | 488 |
-| 2026-12-13 07:39 | 70,031 | 488 |
-| 2026-12-13 07:39 | 69,446 | 484 |
-| 2026-12-13 07:37 | 69,446 | 484 |
-| 2026-12-13 07:37 | 69,446 | 484 |
