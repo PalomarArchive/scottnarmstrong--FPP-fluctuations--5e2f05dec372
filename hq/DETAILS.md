@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 14:30 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 14:32 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -384,6 +384,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 14:30 | 204,810 | 1276 |
 | 2026-12-13 14:27 | 204,810 | 1276 |
 | 2026-12-13 14:25 | 204,810 | 1276 |
 | 2026-12-13 14:23 | 204,810 | 1276 |
@@ -413,7 +414,6 @@
 | 2026-12-13 13:36 | 204,810 | 1276 |
 | 2026-12-13 13:36 | 204,810 | 1276 |
 | 2026-12-13 13:34 | 204,810 | 1276 |
-| 2026-12-13 13:32 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -428,11 +428,19 @@
 | CA-MONGE | A | · not started |
 | CA-RATE | A | · not started |
 | CA-TILT | A | · not started |
+| CD-ADM | D | · not started |
+| CD-COUPLE | D | · not started |
+| CD-INPUTS | D | · not started |
+| CD-NATFIN | D | · not started |
+| CD-NEGFIN | D | · not started |
+| CD-SMALLN | D | · not started |
+| CD-SWAP | D | · not started |
+| CD-WINFIN | D | · not started |
 | CE-ALLWALK | E | · not started |
 | CE-COMPACT | E | · not started |
 | CE-COST | E | · not started |
 | CE-CROWD | E | · not started |
-| CE-DEFS | E | · not started |
+| CE-DEFS | E | ⏳ in progress |
 | CE-DOUBLE | E | · not started |
 | CE-FLOW | E | · not started |
 | CE-LPDUAL | E | · not started |
@@ -446,13 +454,24 @@
 | CE-SCALE | E | · not started |
 | CE-STRIP | E | · not started |
 | CE-VARIATION | E | · not started |
+| CF-BOX | F1 | · not started |
+| CF-COMPARE | F1 | · not started |
+| CF-CONTROL | F1 | · not started |
+| CF-DECOUPLE | F1 | · not started |
+| CF-GCOV | F1 | · not started |
+| CF-GDENS | F1 | · not started |
+| CF-GSHIFT | F1 | · not started |
+| CF-GWALK | F1 | · not started |
+| CF-NET | F1 | · not started |
+| CF-SEPARATE | F1 | · not started |
+| CF-TWIN | F1 | · not started |
 | CU-DEF | U1 | ⏳ in progress |
 | CU-EXPLORE | U1 | · not started |
 | CU-RUNS | U1 | · not started |
 | CU-SHARP | U1 | · not started |
 | CU-SUPER | U1 | · not started |
 | CU-VDBK | U1 | · not started |
-| CV-BASE | U2 | · not started |
+| CV-BASE | U2 | ⏳ in progress |
 | CV-BOX | U2 | · not started |
 | CV-COUNT | U2 | · not started |
 | CV-HALF | U2 | · not started |
@@ -467,4 +486,4 @@
 | CZ-LAYER | FOUND | · not started |
 | CZ-PRED | FOUND | · not started |
 | CZ-SAMPLE | FOUND | · not started |
-| CZ-USEFUL | FOUND | · not started |
+| CZ-USEFUL | FOUND | ⏳ in progress |
