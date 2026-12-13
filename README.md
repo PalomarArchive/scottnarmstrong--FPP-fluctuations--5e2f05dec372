@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 04:19 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 04:21 UTC (refreshed every few minutes).*
 
 **Progress: 34 of 40 graph nodes proved (85%) · 4 landed and awaiting audit · 1 in progress · 1 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -34,17 +34,17 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (2)
+### Workers now (1)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| audit-AUD-25 | Opus | claude-13 | 3 min |
-| audit-AUD-26 | Opus | claude-14 | 3 min |
+| audit-AUD-26 | Opus | claude-14 | 5 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 04:21 | ASM-2 | unconditional Lemma usable, Proposition boundJ, (flatinc), q(s) &lt;= C s^{1/3}, Theorem main (normalized) and growthOfSquareArray — assemblies of the landed twins |
 | 04:19 | USABLE-b | regularity from the annular tests (regular_of_annTests_of_growth), conditional on (growth) |
 | 04:15 | USABLE-d | Lemma usable and its glue from Lemma fresh, conditional on the regularity theorem (USABLE-b) |
 | 04:12 | BOUNDJ-R | the contact-mass recursion and Proposition boundJ / FINAL-1b, conditional on Lemma usable (_of_usable_of_neg_of_growth) |
@@ -53,13 +53,12 @@ Gaussian white noise or Poisson noise):
 | 04:09 | BOUNDJ-K | conditional-kernel layer (kernel bounds, a.e. transfer, info versions, gate rectangle, erase localization) |
 | 04:09 | BOUNDJ-G | good-interior step from usable (goodint_of_usable; glue conditional on usable) |
 | 04:07 | USABLE-a | annular tests and their tails, conditional on (growth) |
-| 04:07 | BOUNDJ-M | measurability of contact and end-window events (joint null-measurability), contact-mass identities |
-| 04:07 | FRESH-b | goodlower event (radius-two net, tail bound), conditional on (growth) |
 
 ### Audits
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-25 | PASS | 04:20 |
 | audit-AUD-24 | PASS | 04:15 |
 | audit-AUD-23 | PASS | 03:40 |
 | audit-AUD-22 | PASS | 03:33 |
@@ -67,7 +66,6 @@ Gaussian white noise or Poisson noise):
 | audit-AUD-20 | PASS | 03:26 |
 | audit-AUD-21 | PASS | 03:26 |
 | audit-AUD-17 | PASS | 03:23 |
-| audit-AUD-18 | PASS | 03:22 |
 
 ![Lean lines](hq/lines.svg)
 
