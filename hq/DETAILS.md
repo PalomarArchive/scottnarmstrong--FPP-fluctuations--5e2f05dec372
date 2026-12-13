@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:22 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:24 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 17:22 | `20f7407f4` | CX-LOCAL, FINW-07 |
 | 2026-12-13 17:22 | `7126d7011` | CC-OBST |
 | 2026-12-13 17:20 | `6da432fa0` | CG-EQUAL |
 | 2026-12-13 17:16 | `fb8cf3573` | FINW-06 |
@@ -496,6 +497,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:22 | 204,810 | 1276 |
 | 2026-12-13 17:20 | 204,810 | 1276 |
 | 2026-12-13 17:18 | 204,810 | 1276 |
 | 2026-12-13 17:16 | 204,810 | 1276 |
@@ -525,7 +527,6 @@
 | 2026-12-13 16:37 | 204,810 | 1276 |
 | 2026-12-13 16:35 | 204,810 | 1276 |
 | 2026-12-13 16:33 | 204,810 | 1276 |
-| 2026-12-13 16:31 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -562,19 +563,19 @@
 | CB-ZERO | B | ✅ proved |
 | CC-ALLC | C | ◐ conditional (finishing packet pending) |
 | CC-ANGLE | C | ◐ conditional (finishing packet pending) |
-| CC-CLIP | C | ◐ conditional (finishing packet pending) |
+| CC-CLIP | C | ✅ proved |
 | CC-CONE | C | ✅ proved |
 | CC-DEFS | C | ✅ proved |
 | CC-DETOUR | C | ✅ proved |
 | CC-DUAL | C | ✅ proved |
 | CC-FINAL | C | ◐ conditional (finishing packet pending) |
 | CC-ITER | C | ◐ conditional (finishing packet pending) |
-| CC-LOSS | C | ◐ conditional (finishing packet pending) |
+| CC-LOSS | C | ✅ proved |
 | CC-OBST | C | ◐ conditional (finishing packet pending) |
 | CC-ORIENT | C | ✅ proved |
-| CC-PIN | C | ◐ conditional (finishing packet pending) |
+| CC-PIN | C | ✅ proved |
 | CC-SAME | C | ✅ proved |
-| CC-SAVE | C | ◐ conditional (finishing packet pending) |
+| CC-SAVE | C | ✅ proved |
 | CC-SHAPE | C | ◐ conditional (finishing packet pending) |
 | CC-SHRINK | C | ◐ conditional (finishing packet pending) |
 | CC-SIDE | C | ✅ proved |
@@ -679,7 +680,7 @@
 | CM-REPAIR | G2a | ◐ conditional (finishing packet pending) |
 | CM-RUNS | G2a | · not started |
 | CM-STRICT | G2a | ◐ conditional (finishing packet pending) |
-| CM-TUBES | G2a | ⏳ in progress |
+| CM-TUBES | G2a | · not started |
 | CM-UNITS | G2a | ◐ conditional (finishing packet pending) |
 | CM-VMAIN | G2a | · not started |
 | CU-DEF | U1 | ✅ proved |
@@ -705,7 +706,7 @@
 | CX-HIT | G2b | · not started |
 | CX-INVOL | G2b | ✅ proved |
 | CX-LIST | G2b | ✅ proved |
-| CX-LOCAL | G2b | · not started |
+| CX-LOCAL | G2b | 🟦 landed, audit pending |
 | CX-NONE | G2b | · not started |
 | CX-OUTSIDE | G2b | ⏳ in progress |
 | CX-PRESERVE | G2b | · not started |
