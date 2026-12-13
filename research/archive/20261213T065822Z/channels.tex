@@ -1,0 +1,290 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false,colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Prescribing crossing costs}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Prescribing crossing costs}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+
+
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Qz}{\mathcal Q_z}
+\newcommand{\hatP}{\widehat P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\QQ}{\mathcal Q}
+\title{Prescribing crossing costs along separated curves\\in planar first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This paper gives a local change of weights in a layered strip. It can prescribe two very low crossing costs with a specified difference along two separated curves. A path competitive with these costs must follow just one of the curves. The conclusion also controls pieces with arbitrary starting and ending sites. The change has bounded density cost, with constants allowed to depend on the scaled tolerances. The input field must satisfy tests of arbitrarily high probability. The curves and the target costs can be chosen after observing it. This construction is intended for comparing neighborhoods of encounters in~\cite{marks}. It uses the proposed intrinsic estimates of the previous papers.
+
+\section{Setting and statement}\label{intro}
+On the unoriented edges of the square lattice take independent nonnegative weights of common law~$\nu$ with~$\tau_*=\inf\operatorname{supp}\nu$. Assume
+\begin{equation}\label{U}\tag{U}
+ \E e^{b\tau_e}<\infty\ \text{for some }b>0,\qquad
+ \begin{cases}
+  \nu(\{0\})<p_c &\text{if }\tau_*=0,\\
+  \nu(\{\tau_*\})<\vec p_c &\text{if }\tau_*>0 .
+ \end{cases}
+\end{equation}
+The thresholds are for ordinary and oriented bond percolation. Write~$\mu$ for the time constant, set~$g(t)=\mu(1,t)$, fix~$|t|\le1$, and put
+\[
+ P(v)=v_2-tv_1,\qquad \ell(v)=g(t)v_1+g'(t)P(v).
+\]
+For a walk from~$x$ to~$y$ use the reduced cost
+\[
+ A(\pi)=\sum_{e\in\pi}\tau_e-\ell(y-x)
+\]
+with multiplicities in the sum. The estimates use the scales
+\begin{equation}\label{scales}
+ d_t(u)=\tfrac12(g(t+u)+g(t-u))-g(t),\qquad
+ s d_t(Q_s^2/s)=Q_s>0,\qquad W_s=Q_s^2 .
+\end{equation}
+We use the strict convexity and differentiability result of~\cite{use}. Constants here are uniform in the indicated slopes.
+
+\paragraph{Layers.}
+Time is the first coordinate. Divide a vertical strip of length~$N$ into layers of integer length~$L$ dividing~$N$, omitting the vertical edges on each of their faces. Walks cross the layers in order with arbitrary motion inside each one. More precisely, use separate copies of the layers, and a directed transition of cost zero from each exit site to the identical entrance site of the next layer. All ordinary edges can be traversed in either direction. A walk can visit a face in its own layer more than once. We count common edges only among ordinary edges. Subwalks can begin and end at arbitrary sites in the appropriate layer copies. The reduced cost uses the physical displacement. All transitions have zero displacement.
+
+
+Take a large integer~$k$, put~$n=k^{20}$ and~$L=k^{19}$, and use
+\[
+ r=2^m L,\qquad n^{19/20+\xi_0}\le r\le n,\qquad
+ \xi_0>0\ \text{fixed}.
+\]
+We work on an interval of whole layers of time length~$\alpha r$ for~$\alpha=1$ or~$1/2$. Center at its initial time and a given height, and use normalized coordinates and costs
+\[
+ a=v_1/r,\qquad y=P(v)/W_r,\qquad \mathcal A(\pi)=A(\pi)/Q_r ,
+\]
+where the physical vertex coordinates~$v$ are relative to the center. In particular~$0\le a\le\alpha$. The construction is invariant under integer translations of the reference system.
+
+\paragraph{Data.}
+Fix~$D\ge2$ and~$0<\delta_0<1$. Take one or two real functions~$f_l$ on~$[0,\alpha]$ with
+\[
+ |f_l|\le D,\qquad \operatorname{Lip}(f_l)\le D,\qquad
+ f_2-f_1\ge\delta_0\quad\text{in the two-curve case}.
+\]
+At either end use the site nearest the prescribed value of~$f_l$ in normalized height, with a fixed rounding rule. These sites will be called anchors. Specify also numbers~$b_l\in[-D,D]$. We will give a crossing near curve~$l$ with normalized cost close to~$-S+b_l$ for the same large deterministic~$S$.
+
+We may work with a fixed finite number of environments on the same interval. Each has the product law, and they agree in~$|y|\le D+1$. The ordinary edge variables in this common region are independent of all remaining variables. The remaining variables may be coupled arbitrarily across the environments. This allows different continuations outside the region of the curves. A single environment is permitted. Additional information, such as a separate sample or other time intervals, may be used for choosing the data. In stating a density bound for the joint law we use the underlying independent edge coordinates for the common region, independent of all additional coordinates.
+
+\begin{thm}\label{main}
+Assume~\eqref{U}. Given the fixed parameters,~$H\ge D+1$, $0<\epsilon<\delta_0/20$ and~$\eta_0>0$, there is a test of the input fields on the interval with probability at least~$1-\eta_0$ of passing. There are~$S=S(r,t)$ with~$10H\le S\le C$ and a random change which weakly decreases only weights in~$|y|\le D+1$. The following properties hold.
+\begin{enumerate}
+\item From the original joint law the output law has density at most~$C$ with respect to the original law, also if the data are chosen measurably using the full original sample.
+\item On every passing input, with conditional probability at least~$1/2$ given the full sample, the following conclusions hold simultaneously in all the environments.
+\begin{enumerate}
+\item[(a)] For each~$l$ there is a walk through the interval between its anchors staying within~$\epsilon$ of~$f_l$, of normalized cost at most~$-S+b_l+\epsilon$.
+\item[(b)] There is a specified union of boxes containing every changed edge. Any walk within the interval that visits a box and has normalized cost at most~$-S+H$ has initial time at most~$\epsilon$, final time at least~$\alpha-\epsilon$, and for one index~$l$ satisfies
+\begin{equation}\label{force}
+ |y-f_l(a)|\le\epsilon\quad\text{at every visit},\qquad
+ \mathcal A(\pi)\ge -S+b_l-\epsilon .
+\end{equation}
+In particular every segment visiting the boxes has normalized cost at least~$-S-D-\epsilon$.
+\end{enumerate}
+\end{enumerate}
+The test and~$S$ can be chosen without knowing the data. All bounds hold uniformly for sufficiently large~$n$. The threshold for~$n$ and the constant~$C$ may depend on all fixed parameters, including the number of environments. One may require an arbitrarily large fixed lower bound on~$S$.
+\end{thm}
+
+In (b) a visit means visiting a vertex in one of the specified boxes in its layer copy. Walks may begin or stop in a box. A walk that visits no box uses its original weights. This distinction allows arbitrary remote endpoints outside the controlled region.
+
+\paragraph{Proof idea.}
+Use many short time intervals. In each put a box whose weights can be changed to one of two strengths. We choose the strength from the cost attained so far in a tube about the curve. This keeps the accumulated cost close to a linear schedule. A group of visits to one curve can be compared to the same schedule by attaching short connections at its two ends. There is then an error per group. Movement between curves either loses a large part of the scheduled saving or costs a large amount in the original environment. The same applies to a departure and return to the tube.
+
+
+\section{Small boxes and input estimates}\label{inputs}
+
+Let~$K$ be a large power of two, fixed independently of~$n$. A slot is one of the~$K$ equal time intervals of physical length
+\[
+ s=\alpha r/K,\qquad q=Q_s,\quad w=W_s,\qquad Q=Q_r,\quad W=W_r .
+\]
+All indicated dyadic time cuts are whole layer cuts for sufficiently large~$n$. We use~\cite[Section~2]{layers}, in particular
+\begin{equation}\label{rat}
+ c_1 l^{1/4}\le Q_l,\qquad
+ c_1(l/l')^\rho\le Q_l/Q_{l'}\le\sqrt{l/l'}
+        \quad(1\le l'\le l),\qquad \rho=1/10.
+\end{equation}
+Thus~$q/Q\le C K^{-\rho}$ and~$K q/Q\ge\sqrt{\alpha K}$. Our estimates as~$K$ grows are uniform for all~$n$ sufficiently large depending on~$K$. We use fixed powers of~$\log K$ below, allowing constants and exponents to depend on the parameters of Theorem~\ref{main}. In particular every such power times~$q/Q$ tends to zero in this order.
+
+Place anchors at the rounded curve positions at each slot boundary. In each slot for each curve use a center line of physical slope~$t$ whose transverse coordinate is within~$w$ of the curve's physical transverse position at the middle of the slot. Use a fixed grid of spacing~$\lfloor w\rfloor$ so that there are at most~$C_D K$ possible centers per slot, by~\eqref{rat}. The corresponding box consists of the middle quarter of the slot and the sites within transverse distance~$D_1 w$ of this line, with~$D_1$ a fixed large constant below. Only edges with both endpoints there in those layers are used for changes. Let
+\[
+ \mathcal T_l=\{(a,y): |y-f_l(a)|\le \delta_0/10\}.
+\]
+Each box lies inside the tube of its curve, and the tubes are disjoint. Indeed the variation of the transverse position of a curve over a slot is at most~$D W/K\le 2D w$. The total distance of box sites from the curve in units of~$W$ tends to zero. The same observations apply to the rounded anchors. The union in Theorem~\ref{main} is that of these chosen boxes. Use only menu choices with boxes in the common region.
+
+\subsection{Bounds on the original environment}
+
+We may impose the following tests with failure probability less than~$\eta_0/3$ for all large~$K,n$, for a number~$P_*$ bounded by a fixed power of~$\log K$. The conditions apply to every environment under consideration, and the input tests are independent of the choices of curves.
+\begin{enumerate}
+\item In a slot one may join its initial anchor to any site of its chosen box and any site of the box to the final anchor at reduced costs at most~$P_* q$. These connections can be taken inside~$\mathcal T_l$.
+\item For every segment of the original walk graph staying within~$m$ successive slots with at least one endpoint in~$|y|\le D+1$, writing~$\Delta P$ for its physical transverse displacement,
+\begin{equation}\label{old}
+ A(\pi)\ge c_2 |\Delta P|/Q_{ms}-P_* Q_{ms},\qquad 1\le m\le K .
+\end{equation}
+\end{enumerate}
+Here an anchor can be any site within a fixed multiple of~$w$ of the box center line on the appropriate slot boundary, with this multiple chosen to include all the prescribed anchors. The connection test actually requires a path within~$P_* w$ of the line, which suffices for containment in the tube for large~$K$.
+
+To check the first assertion apply the minimum and walk estimates of~\cite[Theorem~A]{layers} at length~$s$ around every menu center. For sites inside a layer, complete the end portion along slope~$t$ to a neighboring cut by~\cite[Section~4.3]{layers}. The extra cost is bounded above by~$C(\log n)^C Q_L=o(q)$, and the transverse displacement relative to~$t$ is~$o(w)$ for fixed~$K$. All centers are in a fixed multiple of~$W$ from the reference line, and we may translate the whole system before applying the estimates. There are polynomially many tests in~$K$, so the stretched exponential tails give a power of~$\log K$ for the bound. For~\eqref{old} use the subinterval lower bound~\cite[(2.5),(2.9)]{layers} at~$ms$. In this bound the logarithm of the endpoint offsets in units of~$W_{ms}$ is bounded by
+\[
+ C_D\log(2K)+C\log(2+|\Delta P|/W_{ms}).
+\]
+Absorb a fixed power of the latter logarithm into half the linear lower bound and a constant. Then use~$Q_{ms}\le \sqrt m\, q$. The estimates hold for all endpoints, with no upper restriction on the second height.
+
+\subsection{A choice of strength}
+
+Let~$H_i\ge1$ denote a requested saving in units of~$q$. In a menu box condition on the existence of a walk in it between the two prescribed sites at its time ends nearest its center line, with reduced cost at most~$-H_i q$. This event is decreasing and has probability at least
+\begin{equation}\label{price}
+ \exp(-C_3 H_i^2)
+\end{equation}
+for fixed~$K,H_i$ and large~$n$. In fact divide the middle quarter of the slot into~$J$ parts where~$J$ is the least power of two above~$C_4 H_i^2$ for a sufficiently large~$C_4$. Use consecutive trials of~\cite[Lemma~2.1]{portal} on the central line. The saving on success is at least~$c_3 J Q_{s/(4J)}\ge c_3\sqrt J\, q/2$ by~\eqref{rat}. The confined trials fit for a single fixed~$D_1$ independent of~$H_i$, and are independent. This proves~\eqref{price}.
+
+Use the monotone conditional change of~\cite[Section~3]{portal} in that box, implemented with independent auxiliary variables at atoms. For a test with just this change, we require
+\begin{equation}\label{boxlow}
+ A_{\rm new}(\pi)\ge -B_i q
+\end{equation}
+for every segment of the slot with both endpoints in this box. It may leave and return. This test can use any one of the environments for which the inputs agree on the common region. We impose it in all of them. In the product law before the change the probability of violating the corresponding inequality is at most~$C e^{-c_4 B_i^\omega}$ for some~$\omega>0$ by~\cite[Lemma~2.1]{layers}, centering on the menu line and using its linear lower test with bounded endpoint offsets. In the changed law the bound is at most
+\begin{equation}\label{inputfail}
+ C\exp(C_3 H_i^2-c_4 B_i^\omega)
+\end{equation}
+by~\eqref{price}. The constants include the fixed number of environments.
+
+
+Take four numbers~$H_1,B_1,H_2,B_2$ as follows, all bounded by fixed powers of~$\log K$. Choose~$H_1$ with~$H_1/P_*\to\infty$, then~$B_1\ge H_1$ large enough to make~\eqref{inputfail} at most~$K^{-20}$. Put~$H_2=20 B_1$ and choose~$B_2\ge H_2$ with the corresponding bound~$K^{-20}$. Enlarging~$K$ we always have~$P_*\ge1$. The subscript~$i$ on these constants refers to strength, independently of the slot index.
+
+For every menu choice of box and strength pre-sample its auxiliary randomness. Demand that all the hypothetical single-box changes succeed in~\eqref{boxlow} and achieve their indicated saving. There are~$O_D(K^2)$ choices. The probability of failure in the joint sample is at most~$C_D K^{-18}$. Add to the test of the original fields the requirement that the conditional probability of this simultaneous success given those fields be at least~$1/2$. By averaging, the additional failure probability is at most~$2C_D K^{-18}$. Although many hypothetical changes may overlap, each actual choice in a given slot will concern one box per curve, with the actual boxes disjoint. We use no independence of the hypothetical success events.
+
+\section{Setting the costs}\label{balance}
+
+Assume the input tests and simultaneous success. Work first with a single curve, suppressing its index. Let~$U_j$ denote the minimum reduced cost from its first anchor to its anchor at the end of slot~$j$, restricted to~$\mathcal T_l$, with the changes made through this slot and~$U_0=0$. This value agrees for all the environments since the tube is in their common region. It depends only on the changes in that tube and through slot~$j$. In particular the other curve's choices cannot change this minimum.
+
+\begin{lemma}\label{diff}
+If the strength in slot~$j$ is~$i$, then independently of the previous choices,
+\begin{equation}\label{increment}
+ -(B_i+C_5 P_*) q\le U_j-U_{j-1}\le -(H_i-2P_*) q .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the upper bound use the old connections in item~1 and the new central walk, keeping the previous optimal part. The old connections cost no more under the new weights. In particular every step saves at least~$H_1 q/2$ for large~$K$.
+
+For the other direction use a minimizing walk to the~$j$th anchor. Consider its last visit to any chosen box of this tube in slots before~$j$. If this is in slot~$h$, its cost up to the visit is at least~$U_h-P_* q$, by completing to the~$h$th anchor with a connection. With no visit use~$h=0$ and the initial site with zero cost. If the walk visits the box of slot~$j$, its portion between first and last visit there costs at least~$-B_i q$ by~\eqref{boxlow}, since inside this tube the field in that slot agrees with the hypothetical single-box change. All remaining parts after the specified earlier visit use old weights, apart from the portion just bounded. Before a first visit in slot~$j$ and after its last, or in one piece if there is no visit, these parts cost in total at least~$-C_6 P_*\sqrt{j-h+1}\, q$ by~\eqref{old}. By the upper bound already proved,
+\[
+ U_h\ge U_{j-1}+(j-1-h)H_1 q/2.
+\]
+Combining, the missed slots pay for the error proportional to~$\sqrt{j-h+1}$ except for~$O(P_* q)$, since~$H_1/P_*$ is large. This proves~\eqref{increment}.
+\end{proof}
+
+Set
+\begin{equation}\label{S}
+ S=4B_1 K q/Q,\qquad
+ t_j^{(l)}=(-S+b_l)Q\,j/K .
+\end{equation}
+In tube~$l$ take strength~1 if~$U_{j-1}\le t_{j-1}^{(l)}$, and strength~2 otherwise. The scheduled saving per step lies in~$[3B_1 q,5B_1 q]$ since~$Q/(Kq)\le C/\sqrt K$. The weaker step saves at most~$2 B_1 q$, the stronger at least~$10 B_1 q$. Both have absolute size at most~$2B_2 q$. It follows by induction from~\eqref{increment} that
+\begin{equation}\label{target}
+ |U_j-t_j^{(l)}|\le 3 B_2 q
+\end{equation}
+throughout. Indeed the error moves toward zero until a sign change, when its size is bounded by the maximum overshoot. This uses the actual crossing cost to the intermediate anchor, including any advantage obtained by ignoring some boxes.
+
+The density bound holds for this procedure even if both the data and the choices depend on the input. For each fixed list of boxes and strengths the output law is the product conditioning on the disjoint chosen events, with all other variables left in place. Its density relative to the original law is at most~$\exp(2 C_3 K H_2^2)$. The number of lists is bounded by a constant depending on~$K,D$. For any output event, bound its probability by the sum of the probabilities for all these fixed lists, dropping every restriction specifying which list was selected. The actual change with that list uses exactly the pre-sampled auxiliary variables for its boxes. Include the option of leaving everything unchanged if an input test or a required auxiliary success fails. This proves the claimed density bound, with no restriction on the location of the rounded anchors within their permitted ranges.
+
+\section{Paths that can compete}\label{competitors}
+
+All the following estimates are deterministic on the indicated successful changes. They use the common tube costs and the original tests in the particular environment under consideration. We write~$o_K(1)$ for bounds tending to zero as~$K$ grows, uniformly in all the data and sufficiently large~$n$ depending on~$K$. In particular~$B_2 q=o_K(Q)$, meaning that its ratio to~$Q$ tends to zero.
+
+For a walk visiting a chosen box, list its visits to the chosen boxes in order. Group successive visits together if they are to the same tube and the intervening walk stays in that tube. A run consists of a maximal such group, including the intervening walk. Its first and last slots are~$a_j,b_j'$ for run~$j$ with~$1\le j\le J$. We use~$b_j'$ for a slot index, distinct from the prescribed offsets~$b_l$. Within a run in tube~$l$, the cost from its first to its last visit is bounded below by
+\begin{equation}\label{run}
+ U_{b_j'}-U_{a_j-1}-2P_* q
+ \ \ge\ (-S+b_l)Q\,\frac{b_j'-a_j+1}{K}-C_7 B_2 q .
+\end{equation}
+Indeed prepend a minimizing walk to the preceding anchor and a cheap connection, and append the connection to the last anchor. This yields a walk eligible for~$U_{b_j'}$. Then use~\eqref{target}. The bound holds also for a single visit.
+
+The gaps between runs use only unchanged edges, as do the portions before the first visit and after the last. For the latter two portions the respective numbers of missed slots are
+\[
+ m_0=a_1-1,\qquad m_J=K-b_J' .
+\]
+For an internal gap write~$m_j=a_{j+1}-b_j'-1$. This can be~$-1$ if the two visits occur in the same slot. We have the identity
+\begin{equation}\label{slots}
+ \sum_{j=1}^J (b_j'-a_j+1)+\sum_{j=0}^J m_j=K .
+\end{equation}
+For each gap, including the two end portions, add~$4B_1 m_j q$ to its original reduced cost and call the result~$G_j$. This accounts for all missed slots relative to the common schedule. Every gap is contained in at most~$m_j+2$ slots. If this exceeds~$K$ use~$K$. By~\eqref{old},
+\begin{equation}\label{gap}
+ G_j\ge (4B_1 m_j-P_*\sqrt{m_j+2})q .
+\end{equation}
+For the end portions this is at least~$-2P_* q$. For~$m_j+2\ge K^{3/4}$, it exceeds~$c_8 B_1 K^{3/4} q$, whose ratio to~$Q$ tends to infinity by~\eqref{rat}.
+
+\begin{lemma}\label{switch}
+For every internal gap,
+\[
+ G_j\ge A_K Q,\qquad A_K\longrightarrow\infty .
+\]
+\end{lemma}
+
+\begin{proof}
+It remains to consider~$m_j+2<K^{3/4}$. Set~$h=(m_j+2)s$. If the two visits are to different curves, the transverse change is at least~$\delta_0 W/2$ for large~$K$. Indeed each box lies within~$O_D(w)$ of its curve, the elapsed time in absolute value is at most~$h$, and~$h/r\le K^{-1/4}$. If the visits are to the same curve, some visit in the gap is outside the tube by the definition of a run. The change up to that visit has absolute value at least~$\delta_0 W/20$ by the same reasoning. Apply~\eqref{old} to the gap, splitting at this visit in the second case. Each part then has a box endpoint. In both cases
+\[
+ G_j\ge c_9\delta_0 W/Q_h-2P_* Q_h-4B_1 q .
+\]
+Now~$Q_h/Q\le C K^{-\rho/4}$ and~$W=Q^2$. The conclusion follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Summing~\eqref{run} and using~\eqref{slots} gives
+\begin{equation}\label{total}
+ A_{\rm new}(\pi)\ge -S Q-J(D Q+C_7 B_2 q)+\sum_{j=0}^J G_j .
+\end{equation}
+By Lemma~\ref{switch} and the end bounds, every walk visiting boxes with cost at most~$(-S+H)Q$ has~$J=1$ for large~$K$. Indeed the gain of~$(J-1)A_K Q$ in the lower bound exceeds the allowed losses even for unbounded~$J\ge2$. Both end gaps must satisfy~$m_j+2<K^{3/4}$, by~\eqref{gap}. Thus the one run covers a fraction at least~$1-2 K^{-1/4}$ of the slots. Keeping its actual offset in~\eqref{run}, we obtain
+\begin{equation}\label{total2}
+ A_{\rm new}(\pi)\ge (-S+b_l)Q-o_K(Q).
+\end{equation}
+The first and last times of the walk are within~$O(K^{-1/4})$ of the two ends of the interval in normalized units.
+
+We show that every visit is close to curve~$l$. Take any portion between consecutive box visits containing no intermediate box visit, or either end portion. Its edges are unchanged except possibly in the case of one ordinary edge with both endpoints in a chosen box, whose endpoints already have the desired locations. For an interior portion with unchanged edges we may split the run there into two runs for the purpose of the lower estimate. Use~\eqref{run} twice, with the missed slot count~$m$ for the resulting gap. Equations~\eqref{slots} and~\eqref{total} still hold for this decomposition. The other end gaps have their previous lower bounds. It follows that
+\[
+ A_{\rm old}(\text{portion})+4B_1 m q\le C_{D,H} Q .
+\]
+For an end portion the same estimate follows directly with the single run. In either case~$m+2<K^{3/4}$ by~\eqref{gap} and the old reduced cost is bounded above by~$C'_{D,H}Q$, since~$m\ge-1$.
+
+For a gap with two box endpoints split at any visit. For an end portion, which has just one prescribed endpoint, the other endpoint may be arbitrarily far. To see the needed bound in that case, first apply~\eqref{old} to the whole portion of at most~$m+2$ slots. With~$h=(m+2)s$, this gives a transverse change at most
+\[
+ C_{D,H}' Q Q_h+C P_* Q_h^2=o_K(W),
+\]
+so the other endpoint also has normalized offset bounded by~$D+1$ for large~$K$. Now split at any visit and apply~\eqref{old} on both pieces as for the internal gaps. This shows every visit on the portion is at transverse distance~$o_K(W)$ from the box endpoint. The variation of the curve during this time is~$O_D(K^{-1/4})$ in normalized units. Since every box visit is within~$O_D(w/W)=o_K(1)$ of the curve, this proves the required localization. Together with~\eqref{total2} it gives (b).
+
+For (a) take the minimizing walk for~$U_K$ for curve~$l$. By~\eqref{target} it has the required upper cost. It visits a chosen box since otherwise~\eqref{old} at~$Ks$ would give cost at least~$-P_* Q_{Ks}$, whereas~$S=4B_1 K q/Q\ge c_{10} B_1\sqrt K$. It lies in the prescribed tube and is available with the same cost in all environments. Apply (b), which identifies its curve by disjointness. Finally take~$K$ large enough for the asserted tolerances, probabilities and lower bound on~$S$. The ratio~$q/Q\le1$ gives a finite upper bound on~$S$ for this fixed choice. The test probabilities and density assertion follow from Sections~\ref{inputs} and~\ref{balance}.
+\end{proof}
+
+\paragraph{Scope.}
+The cost targets differ by bounded amounts in units of~$Q_r$. The method allows arbitrary precision in those units on taking the number of slots large. It gives no exact equality of costs for the two curves. To obtain exact agreements of differences of arrival values after a change of weights, one would also need a mechanism forcing the relevant paths to intersect in unchanged layers.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{use} \emph{Shape regularity for useful laws in planar first-passage percolation}, companion research draft.
+\bibitem{portal} \emph{Counting approaches of two paths in planar first-passage percolation}, companion research draft.
+\bibitem{layers} \emph{Passage costs across layers in planar first-passage percolation}, companion research draft.
+\bibitem{marks} \emph{A comparison at the first common cut in planar first-passage percolation}, companion research draft.
+\end{thebibliography}
+\end{document}

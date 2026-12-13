@@ -75,3 +75,7 @@ Other files concern Poisson point models and a directed Gaussian action. Their a
 ## The response and the first common cut
 
 [Marks v1](archive/20261213T065129Z/marks.tex) compares two quantities associated to a layer and a transverse interval. One records the contribution to the change in expected minimum. The other records the first common cut of two selected paths. Theorem A gives the representation and total mass bounds, and Theorem B isolates the near minimizers that must be considered. Proposition 7.1 gives exact equality under stated matching conditions on the arrival and continuation values. Estimate (7.2) is still needed in this draft to deduce (R) of Response.
+
+## Prescribed crossing costs
+
+[Channels v1](archive/20261213T065822Z/channels.tex) describes a random local change of weights with bounded density relative to the original law. It prescribes the crossing costs up to a small error along one or two separated curves. A walk that visits the changed boxes and competes with the prescribed cost has to follow a single curve. The targets may depend on the input. The test on the input and the conditional probability of success are part of Theorem A.
