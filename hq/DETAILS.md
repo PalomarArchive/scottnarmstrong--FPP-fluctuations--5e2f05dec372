@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 11:13 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 11:14 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -94,18 +94,18 @@
 | L-POW-7 | improved contacts; Lemma rate, Prop allC | power.tex 669–742 | 2,500 | POW-ALLC (landed), POW-MINLAW (landed), POW-RATE (landed), POW-TUBE (landed) | ✅ proved |
 | L-POW-8 | Thm shape (A), Thm fluc (B) (= A-L7) | power.tex 743–760 | 1,000 | POW-DEDUCE (landed), POW-FLUC (landed), POW-SHAPE (landed) | ✅ proved |
 | L-INT-2 | coordinates; Lemma cell (connections, cell lower bounds with stretched-exponential `Z_i`, localization) | intrinsic.tex 156–262 | 3,500 | INT-CAPS (landed), INT-CELL (landed), INT-COORD (landed), INT-PAIR (landed), INT-COORD-b (landed) | ✅ proved |
-| L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), POW-ENDPOINT (landed), POW-MOVE (landed), POW-SAVE (landed), INT-SOFT (landed), INT-NOMEET-FRAME (landed), INT-NOMEET-SCALE (landed), INT-NOMEET-DOMAIN (landed), INT-NOMEET-SEPARATION (landed), INT-NOMEET-LOSS (landed), INT-NOMEET-SAVE (landed), INT-NOMEET-FINAL (landed), INT-PIN (landed), INT-STRIP-WINDOW (landed), INT-PIN-SWITCH (landed), INT-PIN-GAIN (landed) | ◐ conditional (finishing packet pending) |
+| L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), POW-ENDPOINT (landed), POW-MOVE (landed), POW-SAVE (landed), INT-SOFT (landed), INT-NOMEET-FRAME (landed), INT-NOMEET-SCALE (landed), INT-NOMEET-DOMAIN (landed), INT-NOMEET-SEPARATION (landed), INT-NOMEET-LOSS (landed), INT-NOMEET-SAVE (landed), INT-NOMEET-FINAL (landed), INT-PIN (landed), INT-STRIP-WINDOW (landed), INT-PIN-SWITCH (landed), INT-PIN-GAIN (landed) | 🟦 landed, audit pending |
 | L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | INT-EPI (landed), INT-EPIPROPS (landed), INT-LAWS (landed), INT-LIMIT-LOGIC (landed), INT-SUPPORT (landed), INT-ZERO-IND (landed), INT-LIMIT-GEOM (landed), INT-LIMIT-ASSOC (landed), INT-LIMIT-POINT (landed), INT-LIMIT-MONGE (landed), INT-SUPPORT-JOIN (landed), INT-ZERO-SOFT (landed), INT-ZERO-OPT (landed) | 🟦 landed, audit pending |
-| L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed), INT-CHAIN (landed), INT-FIXED-ZERO (landed), INT-NEAR-DIAG (landed), INT-RETURN (landed), INT-CHAIN-DISCRETE (landed), INT-ZERO-LOCAL (landed), INT-RETURN-LOWER (landed), INT-RETURN-PIN (landed) | ◐ conditional (finishing packet pending) |
-| L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (landed), INT-MOMENTS (landed), INT-RECORD (landed), INT-WINDOW (landed), INT-LOCAL-CAPS (landed), INT-CUTS (landed), INT-LOCAL-TESTS (landed), INT-VARIANCE (landed), INT-COMPARE (landed), INT-MOMENTS-b (landed) | ◐ conditional (finishing packet pending) |
-| L-INT-7 | Thm main (A), Thm regular (B), Cor power (= A-L3, A-L4a/b) | intrinsic.tex 618–640 | 1,250 | INT-MOMENTS (landed), INT-POWERSCALE (landed), INT-REGULAR (landed), INT-GROWTH (landed), INT-NEGATIVE (landed), INT-MAIN (landed), INT-MAIN-ASSEMBLY (landed), INT-POWER-ASSEMBLY (landed) | ◐ conditional (finishing packet pending) |
-| L-REG-1 | inputs; extension to ` | regularity.tex 149–174 | 1,000 | REG-INPUTS (landed) | ◐ conditional (finishing packet pending) |
-| L-REG-2 | the flat minimum `X_n`: existence, `0 ≤ EX_n`, `E(X_n)_+ ≤ CQ_n` (LLN/Borel–Cantelli) | regularity.tex 176–192 | 1,250 | REG-FLAT (landed), REG-FLATMEAN (landed), REG-GREEDY (landed) | ◐ conditional (finishing packet pending) |
-| L-REG-3 | Lemma short; doubling of `σ = dg&#x27;`; Cor scales (exponents `p₀, P₀, β₀, β₁`) | regularity.tex 194–243 | 2,000 | REG-DOUBLE (landed), REG-POWERS (landed) | ◐ conditional (finishing packet pending) |
+| L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed), INT-CHAIN (landed), INT-FIXED-ZERO (landed), INT-NEAR-DIAG (landed), INT-RETURN (landed), INT-CHAIN-DISCRETE (landed), INT-ZERO-LOCAL (landed), INT-RETURN-LOWER (landed), INT-RETURN-PIN (landed) | 🟦 landed, audit pending |
+| L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (landed), INT-MOMENTS (landed), INT-RECORD (landed), INT-WINDOW (landed), INT-LOCAL-CAPS (landed), INT-CUTS (landed), INT-LOCAL-TESTS (landed), INT-VARIANCE (landed), INT-COMPARE (landed), INT-MOMENTS-b (landed) | 🟦 landed, audit pending |
+| L-INT-7 | Thm main (A), Thm regular (B), Cor power (= A-L3, A-L4a/b) | intrinsic.tex 618–640 | 1,250 | INT-MOMENTS (landed), INT-POWERSCALE (landed), INT-REGULAR (landed), INT-GROWTH (landed), INT-NEGATIVE (landed), INT-MAIN (landed), INT-MAIN-ASSEMBLY (landed), INT-POWER-ASSEMBLY (landed) | 🟦 landed, audit pending |
+| L-REG-1 | inputs; extension to ` | regularity.tex 149–174 | 1,000 | REG-INPUTS (landed) | 🟦 landed, audit pending |
+| L-REG-2 | the flat minimum `X_n`: existence, `0 ≤ EX_n`, `E(X_n)_+ ≤ CQ_n` (LLN/Borel–Cantelli) | regularity.tex 176–192 | 1,250 | REG-FLAT (landed), REG-FLATMEAN (landed), REG-GREEDY (landed) | 🟦 landed, audit pending |
+| L-REG-3 | Lemma short; doubling of `σ = dg&#x27;`; Cor scales (exponents `p₀, P₀, β₀, β₁`) | regularity.tex 194–243 | 2,000 | REG-DOUBLE (landed), REG-POWERS (landed) | 🟦 landed, audit pending |
 | L-REG-4 | Prop low (exponential lower tail across a strip), Lemma local | regularity.tex 246–318 | 3,500 | REG-CONNECTION (landed), REG-LOCAL (landed), REG-LOW (landed), REG-STOP (landed), REG-ASSEMBLY (landed) | ◐ conditional (finishing packet pending) |
 | L-REG-LT | optional: 3/2 *lower* tail wherever `d_t ≥ cu²` | regularity.tex | 200 | — | · not started |
-| L-REG-5 | Prop mean (`EX_s ≥ c Q_s`); deficits `Z_s`; Lemma soft | regularity.tex 321–372 | 2,500 | REG-CONNECTION (landed), REG-MEAN (landed), REG-SOFT (landed) | ◐ conditional (finishing packet pending) |
-| L-REG-6 | the history inequality; mgf bound | regularity.tex 374–406 | 1,250 | REG-HISTORY (landed) | ◐ conditional (finishing packet pending) |
+| L-REG-5 | Prop mean (`EX_s ≥ c Q_s`); deficits `Z_s`; Lemma soft | regularity.tex 321–372 | 2,500 | REG-CONNECTION (landed), REG-MEAN (landed), REG-SOFT (landed) | 🟦 landed, audit pending |
+| L-REG-6 | the history inequality; mgf bound | regularity.tex 374–406 | 1,250 | REG-HISTORY (landed) | 🟦 landed, audit pending |
 | L-REG-7 | cancellation on a geodesic; the direction fact (l.428); smallhistory | regularity.tex 409–446 | 2,500 | REG-CANCEL (running), REG-DIRECTION (landed), REG-PATHS (landed) | ⏳ in progress |
 | L-REG-8 | Thm collision (entropy/Jensen) | regularity.tex 448–467 | 1,250 | REG-COLLISION (planned), REG-PATHS (landed) | ⏳ in progress |
 | L-REG-9 | variance test with a predictable multiplier ⇒ Thm main (= A-L1, A-L2) | regularity.tex 470–532 | 2,500 | REG-GAIN (landed), REG-PREDICTABLE (landed) | ◐ conditional (finishing packet pending) |
@@ -118,7 +118,7 @@
 | L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | P-CENTRAL (running), P-TAILS-BLOCK (landed) | ⏳ in progress |
 | L-APE-9 | Thm tails (= A-L5) | aperture.tex 653–695 | 1,250 | P-TAILS (landed) | ◐ conditional (finishing packet pending) |
 | L-ASM-1 | A-L1, A-L2 from REG-9 (plus small `z` by positivity of the variance, l.524) | assembly | 750 | ASM-L1D (landed), ASM-L2D (landed) | ◐ conditional (finishing packet pending) |
-| L-ASM-3 | A-L3, A-L4a, A-L4b from INT-7 | assembly | 500 | ASM-L3D (landed), ASM-L4aD (landed), ASM-L4bD (landed) | ◐ conditional (finishing packet pending) |
+| L-ASM-3 | A-L3, A-L4a, A-L4b from INT-7 | assembly | 500 | ASM-L3D (landed), ASM-L4aD (landed), ASM-L4bD (landed) | 🟦 landed, audit pending |
 | L-ASM-5 | A-L5 from APE-9; A-L6 = A-L4a (p=2) + A-L5 + D-UC | assembly | 400 | P-TAILS (landed) | ◐ conditional (finishing packet pending) |
 | L-ASM-D | `…D` forms: build `LatticeSetting` from `hatom` | assembly | 500 | P-TAILS-fin (planned), ASM-L6D (planned) | · not started |
 
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 11:14 | `997e64fdd` | FINW-02 |
 | 2026-12-13 11:03 | `5e7536e3d` | P-BAL-b |
 | 2026-12-13 11:02 | `0367d409e` | INT-PIN-SWITCH-fin |
 | 2026-12-13 11:01 | `8a93012da` | INT-PIN-GAIN |
@@ -371,6 +372,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 11:14 | 200,416 | 1252 |
+| 2026-12-13 11:13 | 200,416 | 1252 |
+| 2026-12-13 11:13 | 199,486 | 1234 |
 | 2026-12-13 11:12 | 199,486 | 1234 |
 | 2026-12-13 11:12 | 199,486 | 1234 |
 | 2026-12-13 11:11 | 199,486 | 1234 |
@@ -398,6 +402,3 @@
 | 2026-12-13 10:50 | 194,671 | 1174 |
 | 2026-12-13 10:49 | 194,671 | 1174 |
 | 2026-12-13 10:49 | 193,678 | 1168 |
-| 2026-12-13 10:48 | 193,678 | 1168 |
-| 2026-12-13 10:48 | 193,678 | 1168 |
-| 2026-12-13 10:47 | 193,009 | 1165 |
