@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 09:15 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 09:17 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@
 | L-POW-7 | improved contacts; Lemma rate, Prop allC | power.tex 669–742 | 2,500 | POW-ALLC (planned), POW-MINLAW (landed), POW-RATE (landed), POW-TUBE (landed) | ⏳ in progress |
 | L-POW-8 | Thm shape (A), Thm fluc (B) (= A-L7) | power.tex 743–760 | 1,000 | POW-DEDUCE (landed), POW-FLUC (landed), POW-SHAPE (planned) | ⏳ in progress |
 | L-INT-2 | coordinates; Lemma cell (connections, cell lower bounds with stretched-exponential `Z_i`, localization) | intrinsic.tex 156–262 | 3,500 | INT-CAPS (landed), INT-CELL (landed), INT-COORD (landed), INT-PAIR (landed) | 🟦 landed, audit pending |
-| L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), POW-ENDPOINT (running), POW-MOVE (planned), POW-SAVE (planned), INT-SOFT (landed), INT-NOMEET-FRAME (landed), INT-NOMEET-SCALE (running), INT-NOMEET-DOMAIN (running), INT-NOMEET-SEPARATION (running), INT-NOMEET-LOSS (running), INT-NOMEET-SAVE (running), INT-NOMEET-FINAL (planned), INT-PIN (planned) | ⏳ in progress |
+| L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), POW-ENDPOINT (running), POW-MOVE (planned), POW-SAVE (planned), INT-SOFT (landed), INT-NOMEET-FRAME (landed), INT-NOMEET-SCALE (running), INT-NOMEET-DOMAIN (running), INT-NOMEET-SEPARATION (running), INT-NOMEET-LOSS (running), INT-NOMEET-SAVE (running), INT-NOMEET-FINAL (running), INT-PIN (planned) | ⏳ in progress |
 | L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | INT-EPI (landed), INT-EPIPROPS (landed), INT-LAWS (landed), INT-LIMIT-LOGIC (landed), INT-SUPPORT (planned), INT-ZERO-IND (planned) | ⏳ in progress |
 | L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed), INT-CHAIN (planned), INT-FIXED-ZERO (planned), INT-NEAR-DIAG (planned), INT-RETURN (planned) | ⏳ in progress |
 | L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (landed), INT-MOMENTS (landed), INT-RECORD (landed), INT-VARTEST (planned), INT-COMPARE (planned) | ⏳ in progress |
@@ -312,6 +312,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 09:15 | 140,809 | 903 |
 | 2026-12-13 09:14 | 140,809 | 903 |
 | 2026-12-13 09:14 | 140,809 | 903 |
 | 2026-12-13 09:13 | 140,043 | 900 |
@@ -341,4 +342,3 @@
 | 2026-12-13 09:05 | 128,545 | 837 |
 | 2026-12-13 09:05 | 128,545 | 837 |
 | 2026-12-13 09:04 | 128,545 | 837 |
-| 2026-12-13 09:04 | 126,465 | 824 |

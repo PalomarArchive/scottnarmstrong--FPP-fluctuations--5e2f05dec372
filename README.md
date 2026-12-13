@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 09:15 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 09:17 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -70,27 +70,28 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (17)
+### Workers now (18)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| COR-ACTIVATE-b | Sol medium | codex-2 | 1 min |
-| COR-COUNT | Sol medium | codex-2 | 1 min |
-| INT-NOMEET-DOMAIN | Sol medium | codex-2 | 3 min |
-| INT-NOMEET-LOSS | Sol medium | codex-2 | 2 min |
-| INT-NOMEET-SAVE | Sol medium | codex-2 | 2 min |
-| INT-NOMEET-SCALE | Sol medium | codex-2 | 4 min |
-| INT-NOMEET-SEPARATION | Sol medium | codex-2 | 0 min |
-| P-TAILS-BLOCK | Sol medium | codex-2 | 32 min |
-| P-TIGHT | Sol medium | codex-2 | 7 min |
-| POW-ENDPOINT | Sol medium | codex-2 | 0 min |
-| POW-SHRINK | Sol medium | codex-2 | 18 min |
-| POW-TRANSFER-b | Sol medium | codex-2 | 16 min |
-| POW-TREE | Sol medium | codex-2 | 25 min |
-| REG-LOW | Sol medium | codex-2 | 3 min |
-| SC-CENTRAL | Sol medium | codex-2 | 9 min |
-| arch-LATI2a | Sol medium | codex-2 | 11 min |
-| arch-LATI2b | Sol medium | codex-3 | 11 min |
+| COR-ACTIVATE-b | Sol medium | codex-2 | 3 min |
+| COR-COUNT | Sol medium | codex-2 | 3 min |
+| INT-NOMEET-DOMAIN | Sol medium | codex-2 | 5 min |
+| INT-NOMEET-FINAL | Sol medium | codex-2 | 1 min |
+| INT-NOMEET-LOSS | Sol medium | codex-2 | 4 min |
+| INT-NOMEET-SAVE | Sol medium | codex-2 | 4 min |
+| INT-NOMEET-SCALE | Sol medium | codex-2 | 6 min |
+| INT-NOMEET-SEPARATION | Sol medium | codex-2 | 2 min |
+| P-TAILS-BLOCK | Sol medium | codex-2 | 34 min |
+| P-TIGHT | Sol medium | codex-2 | 9 min |
+| POW-ENDPOINT | Sol medium | codex-2 | 2 min |
+| POW-SHRINK | Sol medium | codex-2 | 20 min |
+| POW-TRANSFER-b | Sol medium | codex-2 | 19 min |
+| POW-TREE | Sol medium | codex-2 | 27 min |
+| REG-LOW | Sol medium | codex-2 | 5 min |
+| SC-CENTRAL | Sol medium | codex-2 | 11 min |
+| arch-LATI2a | Sol medium | codex-2 | 13 min |
+| arch-LATI2b | Sol medium | codex-3 | 13 min |
 
 ### Recent landings
 
