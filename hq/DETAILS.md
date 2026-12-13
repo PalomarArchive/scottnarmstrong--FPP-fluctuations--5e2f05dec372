@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 02:18 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 02:20 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -9,15 +9,15 @@
 | G-strip | Strip metric d, V, F, two sources, types, contacts, band, crude count | 86–120 | STRIP-0 (landed), STRIP-1 (landed) | ✅ proved |
 | I-EXPLORE | Predictable reading of an i.i.d. array; copy coupling | shift proof, 132–136 | EXPLORE-1b (landed) | ✅ proved |
 | G-array | Square-array presentation: locality and covariance | 136–138 | ARR-DEF (landed) | ✅ proved |
-| G-array-P | Poisson square array (constructed) | 136–138 | ARR-P (landed) | 🟦 landed, audit pending |
-| G-array-W | White-noise square array (constructed) | 136–138 | ARR-W (landed) | 🟦 landed, audit pending |
-| G-shift-transport | Shift: deterministic copy transport, U′ ≤ U + C·#contacts | 139–143 | SHIFT-b (landed) | 🟦 landed, audit pending |
+| G-array-P | Poisson square array (constructed) | 136–138 | ARR-P (landed) | ✅ proved |
+| G-array-W | White-noise square array (constructed) | 136–138 | ARR-W (landed) | ✅ proved |
+| G-shift-transport | Shift: deterministic copy transport, U′ ≤ U + C·#contacts | 139–143 | SHIFT-b (landed) | ✅ proved |
 | G-shift-explore | Shift: exploration, labels, ties, coupling | 132–138 | SHIFT-a (landed) | 🟦 landed, audit pending |
-| G-shift | Prop shift: ½E[(F(a)−F(b))² − (F(a+1)−F(b))²] ≤ C J(h₀) | 122–150 | SHIFT-c1 (landed), SHIFT-c (running) | ⏳ in progress |
+| G-shift | Prop shift: ½E[(F(a)−F(b))² − (F(a+1)−F(b))²] ≤ C J(h₀) | 122–150 | SHIFT-c1 (landed), SHIFT-c (planned) | ⏳ in progress |
 | G-top | Lemma top: |p−q| ≤ C(h+|D(p)−D(q)|), window count | 152–174 | TOPL (landed) | ✅ proved |
-| G-env | ψ₁ scale q, envelope R, records, trial scales | 176–192 | REC-1 (landed) | 🟦 landed, audit pending |
+| G-env | ψ₁ scale q, envelope R, records, trial scales | 176–192 | REC-1 (landed) | ✅ proved |
 | G-rot | Rotation invariance of passage-time laws | §§3–5 | CELL-ROT (landed) | ✅ proved |
-| G-connect | Dyadic connection at a trial scale | 201–210 | CELL-1 (landed) | 🟦 landed, audit pending |
+| G-connect | Dyadic connection at a trial scale | 201–210 | CELL-1 (landed) | ✅ proved |
 | G-cellpair | Two cells at ψ₁ level | 211 | CELL-2a (landed) | 🟦 landed, audit pending |
 | G-amp | slow / holder / amp at points; k-step moment | 213–227 | CELL-2b (running) | ⏳ in progress |
 | G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (planned), CELL-4 (running) | ⏳ in progress |
@@ -34,7 +34,7 @@
 | G-fast | Lemma fast: fast balls | 447–459 | FAST-1 (planned) | · not started |
 | G-polylower | Prop polylower: q(n) ≥ c n^{1/20} under (S) | 461–487 | POLY-1 (planned) | · not started |
 | G-many | Corollary many: many record scales | 489–499 | MANY-1 (planned) | · not started |
-| G-parity | Planar parity (side-crossing) lemma | 597–599 | GATE-a (landed) | 🟦 landed, audit pending |
+| G-parity | Planar parity (side-crossing) lemma | 597–599 | GATE-a (landed) | ✅ proved |
 | G-gate | Prop gate: local change makes p a contact (aff, side, access, last) | 501–663 | GATE-b (planned), GATE-c (planned), GATE-d (planned), GATE-e (planned) | · not started |
 | G-fresh | Lemma fresh | 670–687 | FRESH-1 (planned) | · not started |
 | G-usable | Lemma usable: P(𝒳_p) ≤ exp(−c(log h)²) | 689–728 | USABLE-1 (planned) | · not started |
@@ -77,6 +77,7 @@
 |---|---|---|
 | 2026-12-13 02:18 | 10,585 | 75 |
 | 2026-12-13 02:18 | 10,585 | 75 |
+| 2026-12-13 02:18 | 10,585 | 75 |
 | 2026-12-13 02:16 | 9,248 | 65 |
 | 2026-12-13 02:15 | 9,248 | 65 |
 | 2026-12-13 02:15 | 9,248 | 65 |
@@ -104,4 +105,3 @@
 | 2026-12-13 02:04 | 5,198 | 44 |
 | 2026-12-13 02:03 | 5,198 | 44 |
 | 2026-12-13 02:03 | 4,250 | 37 |
-| 2026-12-13 02:03 | 5,198 | 44 |

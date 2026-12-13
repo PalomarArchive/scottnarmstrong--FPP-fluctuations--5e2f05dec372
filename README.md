@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 02:18 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 02:20 UTC (refreshed every few minutes).*
 
-**Progress: 7 of 40 graph nodes proved (18%) · 8 landed and awaiting audit · 5 in progress · 20 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 13 of 40 graph nodes proved (32%) · 2 landed and awaiting audit · 5 in progress · 20 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -38,11 +38,11 @@ Gaussian white noise or Poisson noise):
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CELL-2b | Sol medium | codex-2 | 13 min |
-| CELL-4 | Sol medium | codex-2 | 1 min |
-| SHIFT-c | Sol medium | codex-2 | 8 min |
-| TUBE-1 | Sol medium | codex-2 | 15 min |
-| audit-AUD-8 | Opus | claude-14 | 3 min |
+| CDEV | Sol medium | codex-2 | 1 min |
+| CELL-2b | Sol medium | codex-2 | 16 min |
+| CELL-4 | Sol medium | codex-2 | 3 min |
+| TUBE-1 | Sol medium | codex-2 | 17 min |
+| audit-AUD-8 | Opus | claude-14 | 5 min |
 
 ### Recent landings
 
