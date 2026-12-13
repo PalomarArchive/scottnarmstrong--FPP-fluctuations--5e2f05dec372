@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 15:27 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 15:29 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 15:28 | `9acb0addb` | CJ-DEFS |
 | 2026-12-13 15:25 | `d6ee56dda` | CB-FORCE |
 | 2026-12-13 15:24 | `fb1d93cad` | CD-NATFIN |
 | 2026-12-13 15:22 | `a5ee7c984` | CF-CONTROL |
@@ -425,6 +426,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 15:27 | 204,810 | 1276 |
 | 2026-12-13 15:25 | 204,810 | 1276 |
 | 2026-12-13 15:23 | 204,810 | 1276 |
 | 2026-12-13 15:21 | 204,810 | 1276 |
@@ -454,7 +456,6 @@
 | 2026-12-13 14:40 | 204,810 | 1276 |
 | 2026-12-13 14:38 | 204,810 | 1276 |
 | 2026-12-13 14:36 | 204,810 | 1276 |
-| 2026-12-13 14:34 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -489,7 +490,7 @@
 | CB-UPPER | B | ◐ conditional (finishing packet pending) |
 | CB-ZERO | B | · not started |
 | CC-ALLC | C | · not started |
-| CC-ANGLE | C | ⏳ in progress |
+| CC-ANGLE | C | · not started |
 | CC-CLIP | C | · not started |
 | CC-CONE | C | 🟦 landed, audit pending |
 | CC-DEFS | C | ✅ proved |
@@ -522,7 +523,7 @@
 | CE-COST | E | · not started |
 | CE-CROWD | E | · not started |
 | CE-DEFS | E | ✅ proved |
-| CE-DOUBLE | E | ⏳ in progress |
+| CE-DOUBLE | E | · not started |
 | CE-FLOW | E | 🟦 landed, audit pending |
 | CE-LPDUAL | E | ✅ proved |
 | CE-MANY | E | · not started |
@@ -550,7 +551,7 @@
 | CG-CENTER | G1a | · not started |
 | CG-COMPACT | G1a | · not started |
 | CG-CONTRACT | G1a | · not started |
-| CG-DEFS | G1a | · not started |
+| CG-DEFS | G1a | ⏳ in progress |
 | CG-ENDS | G1a | · not started |
 | CG-EQUAL | G1a | · not started |
 | CG-FREQ | G1a | · not started |
@@ -567,7 +568,7 @@
 | CJ-ASM-SIZE | F2 | · not started |
 | CJ-BM | F2 | · not started |
 | CJ-CRUDE | F2 | · not started |
-| CJ-DEFS | F2 | · not started |
+| CJ-DEFS | F2 | 🟦 landed, audit pending |
 | CJ-GAUSS | F2 | · not started |
 | CJ-ITER | F2 | · not started |
 | CJ-JOIN | F2 | · not started |
@@ -579,7 +580,7 @@
 | CJ-REPAIR | F2 | · not started |
 | CJ-SHAPE | F2 | · not started |
 | CJ-SMOOTH | F2 | · not started |
-| CJ-TILTS | F2 | · not started |
+| CJ-TILTS | F2 | ⏳ in progress |
 | CK-CYL | G1b | · not started |
 | CK-DEFS | G1b | · not started |
 | CK-EFFECT | G1b | · not started |
@@ -623,7 +624,7 @@
 | CV-MODB | U2 | 🟦 landed, audit pending |
 | CV-MODU | U2 | 🟦 landed, audit pending |
 | CV-RENORM | U2 | ✅ proved |
-| CV-STRICT | U2 | ⏳ in progress |
+| CV-STRICT | U2 | · not started |
 | CX-CANCEL | G2b | · not started |
 | CX-COUNT | G2b | · not started |
 | CX-DECIDE | G2b | · not started |
