@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 02:24 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 02:26 UTC (refreshed every few minutes).*
 
-**Progress: 14 of 40 graph nodes proved (35%) · 2 landed and awaiting audit · 4 in progress · 20 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 14 of 40 graph nodes proved (35%) · 3 landed and awaiting audit · 1 in progress · 22 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -34,19 +34,17 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (4)
+### Workers now (1)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CELL-2b | Sol medium | codex-2 | 20 min |
-| CELL-4 | Sol medium | codex-2 | 7 min |
-| TUBE-1 | Sol medium | codex-2 | 21 min |
-| audit-AUD-9 | Opus | claude-13 | 2 min |
+| audit-AUD-9 | Opus | claude-13 | 4 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 02:26 | CELL-2b | slow/holder/amp: point bound at every fixed parameter; k-step chain moment |
 | 02:23 | CDEV | cellDev boundedness, attainment bounds and a.e.-measurability for arbitrary endpoint sets |
 | 02:22 | SHIFT-c | Proposition shift (eq. increment): assembly |
 | 02:18 | SHIFT-a | first-arrival exploration, labels, ties (Fubini), copy coupling for Proposition shift |
@@ -55,8 +53,6 @@ Gaussian white noise or Poisson noise):
 | 02:14 | FINAL-4a | bridges from the abstract main theorem to the four frozen roots (conditional, distinct names) |
 | 02:13 | SHIFT-c1 | shift without the coupling: measurability of F, integrated crude bound, integrated minimum, stationarity |
 | 02:10 | CELL-1 | dyadic connection estimate at a trial scale (Lemma cells, connect) |
-| 02:09 | ARR-W | the white-noise square array (product law, locality, lattice covariance) |
-| 02:09 | SHIFT-b | deterministic copy transport U&#x27; &lt;= U + C #contacts (Proposition shift) |
 
 ### Audits
 
