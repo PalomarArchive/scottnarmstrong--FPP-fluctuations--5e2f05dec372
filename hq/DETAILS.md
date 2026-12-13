@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 03:09 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 03:11 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -19,19 +19,19 @@
 | G-rot | Rotation invariance of passage-time laws | §§3–5 | CELL-ROT (landed) | ✅ proved |
 | G-connect | Dyadic connection at a trial scale | 201–210 | CELL-1 (landed) | ✅ proved |
 | G-cellpair | Two cells at ψ₁ level | 211 | CELL-2a (landed) | ✅ proved |
-| G-amp | slow / holder / amp at points; k-step moment | 213–227 | CELL-2b (landed), EPS-POS (landed) | 🟦 landed, audit pending |
-| G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (landed), CELL-3b (landed), CELL-4 (landed), EPS-POS (landed) | 🟦 landed, audit pending |
-| G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (landed), TUBE-F (landed), EPS-POS (landed) | 🟦 landed, audit pending |
-| G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-0 (landed), RATIO-EXT (planned), ARR-A (landed), ARR-B (landed), ARR-C (landed), ARR-E (landed), ARR-LA (running), ARR-1 (planned), ARR-2 (running), ARR-3 (planned), ARR-4 (running), ARR-L (planned) | ⏳ in progress |
-| G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1a (running), NEG-1b (planned) | ⏳ in progress |
+| G-amp | slow / holder / amp at points; k-step moment | 213–227 | CELL-2b (landed), EPS-POS (landed) | ✅ proved |
+| G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (landed), CELL-3b (landed), CELL-4 (landed), EPS-POS (landed) | ✅ proved |
+| G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (landed), TUBE-F (landed), EPS-POS (landed) | ✅ proved |
+| G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-0 (landed), RATIO-EXT (landed), ARR-A (landed), ARR-B (landed), ARR-C (landed), ARR-E (landed), ARR-LA (running), ARR-1 (planned), ARR-2 (planned), ARR-3 (landed), ARR-4 (running), ARR-L (planned) | ⏳ in progress |
+| G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1a (planned), NEG-1b (planned) | · not started |
 | G-ratio | Prop ratio: (t/s)^ρ ≤ R(t)/R(s) ≤ C(t/s)^{7/10} | 316–354 | RATIO-1a (planned), RATIO-1b (running), RATIO-2a (landed), RATIO-1c (planned) | ⏳ in progress |
 | G-exp | Lemma exp: moment and tail at finite lengths | 360–379 | EXP-1 (landed), EXP-2 (planned) | ⏳ in progress |
-| G-shape | Lemma shape | 385–391 | SHAPE-1 (landed) | 🟦 landed, audit pending |
-| G-direction | Lemma direction: cone condition | 393–409 | DIR-1 (landed), DIR-F (landed) | 🟦 landed, audit pending |
+| G-shape | Lemma shape | 385–391 | SHAPE-1 (landed) | ✅ proved |
+| G-direction | Lemma direction: cone condition | 393–409 | DIR-1 (landed), DIR-F (landed) | ✅ proved |
 | G-slab | Corollary slab | 411–421 | SLAB-1a2 (landed), SLAB-1b (planned) | ⏳ in progress |
-| G-flat | Lemma flat: E F(0) ≥ n, L⁴ bound, confinement | 423–437 | FLAT-0 (landed), FLAT-1 (running) | ⏳ in progress |
+| G-flat | Lemma flat: E F(0) ≥ n, L⁴ bound, confinement | 423–437 | FLAT-0 (landed), FLAT-1 (planned) | ⏳ in progress |
 | G-S | Dichotomy (S) | 441–445 | SLAB-1b (planned) | · not started |
-| G-fast | Lemma fast: fast balls | 447–459 | FAST-1 (landed) | 🟦 landed, audit pending |
+| G-fast | Lemma fast: fast balls | 447–459 | FAST-1 (landed) | ✅ proved |
 | G-polylower | Prop polylower: q(n) ≥ c n^{1/20} under (S) | 461–487 | POLY-1 (planned) | · not started |
 | G-many | Corollary many: many record scales | 489–499 | MANY-1 (landed), MANY-2 (planned) | ⏳ in progress |
 | G-parity | Planar parity (side-crossing) lemma | 597–599 | GATE-a (landed) | ✅ proved |
@@ -49,6 +49,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 03:11 | `0263d30f7` | ARR-3 |
+| 2026-12-13 03:10 | `d41349ae4` | RATIO-EXT |
 | 2026-12-13 03:09 | `6dacf81ed` | RATIO-2a |
 | 2026-12-13 03:08 | `dabfb2750` | ARR-B |
 | 2026-12-13 03:05 | `4c88bfc2a` | ARR-A |
@@ -109,6 +111,11 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 03:11 | 26,825 | 180 |
+| 2026-12-13 03:11 | 26,825 | 180 |
+| 2026-12-13 03:10 | 26,331 | 176 |
+| 2026-12-13 03:10 | 26,331 | 176 |
+| 2026-12-13 03:09 | 25,462 | 174 |
 | 2026-12-13 03:09 | 25,462 | 174 |
 | 2026-12-13 03:08 | 25,462 | 174 |
 | 2026-12-13 03:08 | 25,163 | 173 |
@@ -134,8 +141,3 @@
 | 2026-12-13 02:58 | 22,728 | 158 |
 | 2026-12-13 02:58 | 22,682 | 157 |
 | 2026-12-13 02:57 | 22,682 | 157 |
-| 2026-12-13 02:57 | 22,005 | 154 |
-| 2026-12-13 02:57 | 22,005 | 154 |
-| 2026-12-13 02:56 | 22,005 | 154 |
-| 2026-12-13 02:56 | 21,233 | 149 |
-| 2026-12-13 02:56 | 21,233 | 149 |
