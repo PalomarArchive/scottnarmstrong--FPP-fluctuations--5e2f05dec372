@@ -95,7 +95,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-13 22:55 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 22:57 UTC (refreshed every few minutes).*
 
 Four campaigns in this repository. Continuum: complete, all root theorems proved. Lattice: complete, all root theorems proved. Planar: complete, all four root theorems proved, merged into `main`. KPZ scaling limit: root statements audited twice (Opus PASS; Sol: repairs confirmed, readings for Scott); awaiting Scott's choice of the form of Theorem A (restated A-K3′ ≈270k lines, or full uniqueness chain ≈1.3M more); prerequisite library plans: all 6 done (≈130–230k Lean lines; TASEP formulas, TASEP→KPZ limit, Airy/Tracy–Widom, Brownian motion, field-space probability, Fredholm determinants); cross-block audit running, then prover briefs; nothing frozen yet.
 
@@ -187,13 +187,16 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT3 e66f76c, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 
-### Workers now (3)
+### Workers now (6)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| BRIEFS-KP2 | Sol high | codex-2 | 12 min |
-| BRIEFS-KP5 | Sol high | codex-2 | 12 min |
-| BRIEFS-KP6 | Sol high | codex-2 | 12 min |
+| BRIEFS-KP2 | Sol high | codex-2 | 14 min |
+| BRIEFS-KP5 | Sol high | codex-2 | 14 min |
+| BRIEFS-KP6 | Sol high | codex-2 | 14 min |
+| KP1-WEAK | Sol medium | codex-2 | 0 min |
+| KP3-VERTICAL | Sol medium | codex-2 | 1 min |
+| KP4-CORE | Sol medium | codex-2 | 1 min |
 
 ### Recent landings
 
