@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:40 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:43 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 17:42 | `11bf6322d` | CM-PRICE |
 | 2026-12-13 17:39 | `499f04ae7` | CK-RATE, CX-YDEFS3 |
 | 2026-12-13 17:38 | `7db87b03d` | CE-CROWD |
 | 2026-12-13 17:37 | `5f3e95ad0` | CK-RENEW |
@@ -510,6 +511,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:41 | 204,810 | 1276 |
 | 2026-12-13 17:38 | 204,810 | 1276 |
 | 2026-12-13 17:36 | 204,810 | 1276 |
 | 2026-12-13 17:34 | 204,810 | 1276 |
@@ -539,7 +541,6 @@
 | 2026-12-13 16:51 | 204,810 | 1276 |
 | 2026-12-13 16:51 | 204,810 | 1276 |
 | 2026-12-13 16:50 | 204,810 | 1276 |
-| 2026-12-13 16:49 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -690,7 +691,7 @@
 | CM-MASS | G2a | ⏳ in progress |
 | CM-OLD | G2a | ⏳ in progress |
 | CM-PRESC | G2a | ✅ proved |
-| CM-PRICE | G2a | ⏳ in progress |
+| CM-PRICE | G2a | ◐ conditional (finishing packet pending) |
 | CM-REPAIR | G2a | ◐ conditional (finishing packet pending) |
 | CM-RUNS | G2a | ⏳ in progress |
 | CM-STRICT | G2a | ◐ conditional (finishing packet pending) |
@@ -718,7 +719,7 @@
 | CX-DECIDE | G2b | ✅ proved |
 | CX-EXP | G2b | · not started |
 | CX-FREQ | G2b | · not started |
-| CX-HIT | G2b | · not started |
+| CX-HIT | G2b | ⏳ in progress |
 | CX-INVOL | G2b | ✅ proved |
 | CX-LIST | G2b | ✅ proved |
 | CX-LOCAL | G2b | ✅ proved |
