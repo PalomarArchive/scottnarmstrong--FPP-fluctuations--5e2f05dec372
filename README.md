@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 16:41 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 16:43 UTC (refreshed every few minutes).*
 
 Three campaigns run in this repository; the planar campaign works on its own branch.
 
@@ -32,7 +32,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
 | **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 71 of 72 nodes proved · 0 conditional · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
-| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 71 of 197 packets proved (landed and audited) · 1 landed, audit pending · 40 conditional (finishing packet pending) · 14 in progress · 71 not started |
+| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 71 of 197 packets proved (landed and audited) · 1 landed, audit pending · 42 conditional (finishing packet pending) · 14 in progress · 69 not started |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -40,7 +40,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 
 Third formalization in this repository, on its own branch `planar`, merged into `main` only when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
 
-**Progress: 71 of 197 packets proved (landed and audited) · 1 landed, audit pending · 40 conditional (finishing packet pending) · 14 in progress · 71 not started · 78,215 Lean lines on `planar` (tip `2437b82`) · block architects: 28 of 14 done, running: G2bF.**
+**Progress: 71 of 197 packets proved (landed and audited) · 1 landed, audit pending · 42 conditional (finishing packet pending) · 14 in progress · 69 not started · 82,480 Lean lines on `planar` (tip `f090bdb`) · block architects: 28 of 14 done, running: G2bF.**
 
 ![planar progress](hq/progress-planar.svg)
 
@@ -59,14 +59,14 @@ Frozen files in `lean/FPPFluctuations/Frozen/Curvature/` on `planar`; exact Lean
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 16:41 | CG-CENTER | Packet CG-CENTER (l:center, l:motion) (0 theorems) |
+| 16:41 | CC-ITER | Packet CC-ITER (f:firstwidth, f:initial, f:finalW) (0 theorems) |
 | 16:38 | CX-XDEFS | Packet CX-XDEFS (x:test, x:split, x:G, x:guard, K_r, x:op, x:measure, x:typical set, list selection; pl:4928–4955, 4976–5051, 5100–5106, 5132–5133) (10 theorems) |
 | 16:33 | CG-COMPACT | Packet CG-COMPACT (l:compact, l:speed, l:short) (0 theorems) |
 | 16:31 | CG-TEL | Packet CG-TEL (i:tel, i:sum, i:plus, i:minus, i:star) (2 theorems) |
 | 16:31 | CB-DET | Packet CB-DET (u:det (reversal, u:inv, determinism, Monge convexity)) (1 theorems) |
 | 16:24 | CG-CONTRACT | Packet CG-CONTRACT (l:jensen, l:iterate, l:gamma) (0 theorems) |
 | 16:23 | CF-BOX | Packet CF-BOX (a:box) (0 theorems) |
-| 16:22 | CG-OPTIONS | Packet CG-OPTIONS (i:options, i:short) (6 theorems) |
-| 16:22 | CC-SAME | Packet CC-SAME (p:same, p:mean, confinement (pl:1581–1583)) (0 theorems) |
 
 ```text
 DRAFT_ANCHORS (planar): 4 (evariance_and_mean_passageTime_oneThird_of_useful, measure_abs_passageTime_sub_gt_le_of_useful, contDiff_two_slopeCost_of_useful, curvature_limitShape_pos_holder_of_useful)
@@ -114,25 +114,27 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CB-CENTRAL | Sol medium | codex-2 | 1 min |
-| CC-ORIENT | Sol medium | codex-2 | 9 min |
-| CC-PIN | Sol medium | codex-2 | 0 min |
-| CE-ROOT | Sol medium | codex-2 | 32 min |
-| CG-JOINED | Sol medium | codex-2 | 22 min |
-| CG-ONE | Sol medium | codex-2 | 20 min |
-| CG-WHOLE | Sol medium | codex-2 | 30 min |
-| CJ-JOIN | Sol medium | codex-2 | 12 min |
-| CJ-REPAIR | Sol medium | codex-2 | 11 min |
-| CK-TOTAL | Sol medium | codex-2 | 19 min |
-| CM-ENDS | Sol medium | codex-2 | 18 min |
-| CM-LATE | Sol medium | codex-2 | 17 min |
-| CM-REPAIR | Sol medium | codex-2 | 28 min |
-| CM-STRICT | Sol medium | codex-2 | 16 min |
+| CB-CENTRAL | Sol medium | codex-2 | 3 min |
+| CC-PIN | Sol medium | codex-2 | 2 min |
+| CC-SAVE | Sol medium | codex-2 | 1 min |
+| CD-INPUTS | Sol medium | codex-2 | 0 min |
+| CE-ROOT | Sol medium | codex-2 | 34 min |
+| CG-JOINED | Sol medium | codex-2 | 24 min |
+| CG-ONE | Sol medium | codex-2 | 22 min |
+| CG-WHOLE | Sol medium | codex-2 | 32 min |
+| CJ-JOIN | Sol medium | codex-2 | 14 min |
+| CK-TOTAL | Sol medium | codex-2 | 21 min |
+| CM-ENDS | Sol medium | codex-2 | 20 min |
+| CM-LATE | Sol medium | codex-2 | 19 min |
+| CM-REPAIR | Sol medium | codex-2 | 30 min |
+| CM-STRICT | Sol medium | codex-2 | 18 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 16:41 | CC-ITER | Packet CC-ITER (f:firstwidth, f:initial, f:finalW) (0 theorems) |
+| 16:41 | CG-CENTER | Packet CG-CENTER (l:center, l:motion) (0 theorems) |
 | 16:38 | CX-XDEFS | Packet CX-XDEFS (x:test, x:split, x:G, x:guard, K_r, x:op, x:measure, x:typical set, list selection; pl:4928–4955, 4976–5051, 5100–5106, 5132–5133) (10 theorems) |
 | 16:33 | CG-COMPACT | Packet CG-COMPACT (l:compact, l:speed, l:short) (0 theorems) |
 | 16:31 | CB-DET | Packet CB-DET (u:det (reversal, u:inv, determinism, Monge convexity)) (1 theorems) |
@@ -142,7 +144,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 16:22 | CC-SAME | Packet CC-SAME (p:same, p:mean, confinement (pl:1581–1583)) (0 theorems) |
 | 16:22 | CG-OPTIONS | Packet CG-OPTIONS (i:options, i:short) (6 theorems) |
 | 16:19 | CJ-LOC | Packet CJ-LOC (j:cost, j:value, j:dual, j:profile, j:loc, j:bound, j:out) (0 theorems) |
-| 16:16 | CE-POSITIVE | Packet CE-POSITIVE (d:positive, d:mean) (0 theorems) |
 
 ### Audits
 

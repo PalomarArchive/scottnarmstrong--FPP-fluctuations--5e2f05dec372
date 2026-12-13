@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:41 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:43 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 16:41 | `b8a6fe0c7` | CC-ITER, CG-CENTER |
 | 2026-12-13 16:38 | `8f925ca48` | CX-XDEFS |
 | 2026-12-13 16:33 | `46d90e6a9` | CG-COMPACT |
 | 2026-12-13 16:31 | `b847e66d5` | CB-DET, CG-TEL |
@@ -470,6 +471,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:41 | 204,810 | 1276 |
 | 2026-12-13 16:39 | 204,810 | 1276 |
 | 2026-12-13 16:37 | 204,810 | 1276 |
 | 2026-12-13 16:35 | 204,810 | 1276 |
@@ -499,7 +501,6 @@
 | 2026-12-13 15:48 | 204,810 | 1276 |
 | 2026-12-13 15:45 | 204,810 | 1276 |
 | 2026-12-13 15:43 | 204,810 | 1276 |
-| 2026-12-13 15:41 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -542,13 +543,13 @@
 | CC-DETOUR | C | · not started |
 | CC-DUAL | C | ✅ proved |
 | CC-FINAL | C | ◐ conditional (finishing packet pending) |
-| CC-ITER | C | · not started |
+| CC-ITER | C | ◐ conditional (finishing packet pending) |
 | CC-LOSS | C | · not started |
 | CC-OBST | C | · not started |
-| CC-ORIENT | C | ⏳ in progress |
+| CC-ORIENT | C | · not started |
 | CC-PIN | C | ⏳ in progress |
 | CC-SAME | C | ◐ conditional (finishing packet pending) |
-| CC-SAVE | C | · not started |
+| CC-SAVE | C | ⏳ in progress |
 | CC-SHAPE | C | ◐ conditional (finishing packet pending) |
 | CC-SHRINK | C | · not started |
 | CC-SIDE | C | ✅ proved |
@@ -557,7 +558,7 @@
 | CC-WIDTH | C | ◐ conditional (finishing packet pending) |
 | CD-ADM | D | ✅ proved |
 | CD-COUPLE | D | ✅ proved |
-| CD-INPUTS | D | · not started |
+| CD-INPUTS | D | ⏳ in progress |
 | CD-NATFIN | D | ◐ conditional (finishing packet pending) |
 | CD-NEGFIN | D | · not started |
 | CD-SMALLN | D | ✅ proved |
@@ -593,7 +594,7 @@
 | CF-SEPARATE | F1 | · not started |
 | CF-TWIN | F1 | · not started |
 | CG-ATTAIN | G1a | ◐ conditional (finishing packet pending) |
-| CG-CENTER | G1a | · not started |
+| CG-CENTER | G1a | ◐ conditional (finishing packet pending) |
 | CG-COMPACT | G1a | ◐ conditional (finishing packet pending) |
 | CG-CONTRACT | G1a | ◐ conditional (finishing packet pending) |
 | CG-DEFS | G1a | ◐ conditional (finishing packet pending) |
@@ -622,7 +623,7 @@
 | CJ-LOC | F2 | ◐ conditional (finishing packet pending) |
 | CJ-MATCH | F2 | · not started |
 | CJ-MOVE | F2 | · not started |
-| CJ-REPAIR | F2 | ⏳ in progress |
+| CJ-REPAIR | F2 | · not started |
 | CJ-SHAPE | F2 | · not started |
 | CJ-SMOOTH | F2 | · not started |
 | CJ-TILTS | F2 | ◐ conditional (finishing packet pending) |
