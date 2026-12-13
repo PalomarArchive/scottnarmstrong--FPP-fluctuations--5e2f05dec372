@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 05:42 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 05:44 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -70,15 +70,13 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (5)
+### Workers now (3)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| D-CVX | Sol medium | codex-2 | 5 min |
-| X-CLASS | Sol medium | codex-3 | 5 min |
-| X-STRIP-a | Sol medium | codex-2 | 5 min |
-| X-STRIP-b | Sol medium | codex-3 | 5 min |
-| audit-AUD-34 | Opus | claude-14 | 1 min |
+| D-CVX | Sol medium | codex-2 | 7 min |
+| X-CLASS | Sol medium | codex-3 | 7 min |
+| X-STRIP-a | Sol medium | codex-2 | 7 min |
 
 ### Recent landings
 
@@ -98,6 +96,7 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-34 | PASS | 05:43 |
 | audit-AUD-33 | FAIL | 05:37 |
 | audit-AUD-32 | PASS | 05:22 |
 | audit-AUD-31 | PASS | 05:21 |
@@ -105,7 +104,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-29 | FAIL | 04:57 |
 | audit-AUD-28 | PASS | 04:42 |
 | audit-AUD-27 | FAIL | 04:38 |
-| audit-AUD-26 | PASS | 04:22 |
 
 ![Lean lines](hq/lines.svg)
 

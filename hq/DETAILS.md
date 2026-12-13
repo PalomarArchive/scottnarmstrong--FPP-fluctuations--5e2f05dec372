@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 05:42 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 05:44 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -57,7 +57,7 @@
 | L-X-CLASS | E2 in the drafts&#x27; form (both ranges), E3, E4, E6, uniform in direction; the same for `T⁺` | infrastructure reg l.169–174; intr l.180–185; cor l.137–153 | 1,500 | X-CLASS (running) | ⏳ in progress |
 | L-X-THMD | `hexp ∧ hatom ⇒ (S)` for the CV time constant, through FPP-Geodesics; `hatom ⇒ (W)` (E7) | infrastructure reg l.105 | 900 | X-THMD (planned) | · not started |
 | L-X-SC | strict-comparison package in the D regime: `v_*`, `μ⁺ − μ ≥ c | infrastructure cor l.145–153; lat l.133–141 | 1,150 | X-SC (planned) | · not started |
-| L-X-STRIP | strip graph, strip distance, independence of disjoint strips, translation invariance, strip vs free `0 ≤ d − T ≤ C(log s)^C` (pow §3) | infrastructure lat l.103–107; intr l.176–220 | 2,500 | X-STRIP-a (running), X-STRIP-b (running), X-STRIP-c (planned) | ⏳ in progress |
+| L-X-STRIP | strip graph, strip distance, independence of disjoint strips, translation invariance, strip vs free `0 ≤ d − T ≤ C(log s)^C` (pow §3) | infrastructure lat l.103–107; intr l.176–220 | 2,500 | X-STRIP-a (running), X-STRIP-b (planned), X-STRIP-c (planned) | ⏳ in progress |
 | L-X-FKG | Harris–FKG for monotone events of product laws on `ℝ≥0^E` (finite, then limit) | infrastructure intr l.403–406 | 400 | X-BKFKG (planned) | · not started |
 | L-X-BK | BK for decreasing cheap-path events, with atoms (uniform coordinates) | infrastructure reg l.307; cor l.155; lat §7 | 600 | X-BKFKG (planned) | · not started |
 | L-X-PLANAR | planar ordering of routes, `K_{3,3}` obstruction, crossing/Monge interchange | infrastructure lat l.252–264; ape l.237; pow §4 | 3,000 | — | · not started |
@@ -223,6 +223,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 05:42 | 46,218 | 309 |
 | 2026-12-13 05:41 | 46,218 | 309 |
 | 2026-12-13 05:41 | 46,218 | 309 |
 | 2026-12-13 05:40 | 46,218 | 309 |
@@ -252,4 +253,3 @@
 | 2026-12-13 05:19 | 45,643 | 286 |
 | 2026-12-13 05:19 | 45,643 | 286 |
 | 2026-12-13 05:18 | 44,679 | 280 |
-| 2026-12-13 05:16 | 44,679 | 280 |
