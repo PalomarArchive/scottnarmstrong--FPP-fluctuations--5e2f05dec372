@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 08:28 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 08:30 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 12 of 72 nodes proved · 17 landed, audit pending · 27 in progress · 16 not started · 52,582 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 12 of 72 nodes proved · 17 landed, audit pending · 27 in progress · 16 not started · 57,232 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -70,28 +70,35 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (13)
+### Workers now (17)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| COR-CONTACT | Sol medium | codex-2 | 8 min |
-| COR-CROSS | Sol medium | codex-2 | 4 min |
-| INT-REGULAR | Sol medium | codex-2 | 2 min |
-| P-DIRS | Sol medium | codex-2 | 9 min |
-| P-ERASE | Sol medium | codex-2 | 0 min |
-| P-LARGE | Sol medium | codex-2 | 13 min |
-| POW-DIRECT-b | Sol medium | codex-2 | 9 min |
-| REG-INPUTS | Sol medium | codex-2 | 1 min |
-| SC-ASM-A | Sol medium | codex-2 | 3 min |
-| SC-ASM-B | Sol medium | codex-2 | 2 min |
-| SC-TIGHT | Sol medium | codex-2 | 0 min |
-| audit-AUD-40 | Opus | claude-13 | 0 min |
-| audit-AUD-41 | Opus | claude-14 | 0 min |
+| COR-CONTACT | Sol medium | codex-2 | 10 min |
+| COR-CROSS | Sol medium | codex-2 | 6 min |
+| INT-REGULAR | Sol medium | codex-2 | 4 min |
+| P-DIRS | Sol medium | codex-2 | 11 min |
+| P-ERASE | Sol medium | codex-2 | 3 min |
+| P-LARGE | Sol medium | codex-2 | 15 min |
+| POW-DIRECT-b | Sol medium | codex-2 | 11 min |
+| REG-INPUTS | Sol medium | codex-2 | 3 min |
+| SC-ASM-A | Sol medium | codex-2 | 5 min |
+| SC-CORE | Sol medium | codex-2 | 1 min |
+| SC-FORCE | Sol medium | codex-2 | 0 min |
+| SC-LARGE | Sol medium | codex-2 | 0 min |
+| SC-TIGHT | Sol medium | codex-2 | 2 min |
+| audit-AUD-39 | Opus | claude-13 | 1 min |
+| audit-AUD-40 | Opus | claude-13 | 2 min |
+| audit-AUD-41 | Opus | claude-14 | 2 min |
+| audit-AUD-44 | Opus | claude-3 | 1 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 08:30 | SC-ASM-B | Packet SC-ASM-B (Theorem B and the shape regularity exports) (0 theorems) |
+| 08:29 | POW-PATCH | Packet POW-PATCH (POW-4) (1 theorems) |
+| 08:29 | SC-LARGE-LOW | Packet SC-LARGE-LOW (large negative deviations via disjoint cheap steps) (1 theorems) |
 | 08:27 | COR-FILL | Packet COR-FILL (fine certificates and absence of long bad chains) (2 theorems) |
 | 08:27 | SC-TIGHT-LOC | Packet SC-TIGHT-LOC (confinement for free and strip paths of bounded reduced cost) (1 theorems) |
 | 08:27 | SC-TIGHT-GLOBAL | global free/strip-kernel shortfall tail (Lemma tight, global part) |
@@ -99,8 +106,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 08:20 | SC-TRIM | Packet SC-TRIM (remove excursions from free walks at both faces) (1 theorems) |
 | 08:19 | COR-SAVINGS | Packet COR-SAVINGS (a low price per unit of saving) (1 theorems) |
 | 08:19 | REG-GREEDY | Packet REG-GREEDY (REG-2 greedy concatenation) (1 theorems) |
-| 08:18 | P-CRUDE | finite strip balls, attainment of the terminal minimum, cubic contact-mass bound; 5 theorems |
-| 08:16 | INT-EPIPROPS | Packet INT-EPIPROPS (limit epigraph relations) (2 theorems) |
 
 ### Audits
 
