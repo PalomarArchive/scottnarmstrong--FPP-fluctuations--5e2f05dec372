@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 18:03 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 18:05 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 18:05 | `348f1ca2e` | CX-VECTOR |
 | 2026-12-13 18:03 | `e9117f39d` | CM-OLD-fin, CX-FREQ, CX-PROTECT |
 | 2026-12-13 18:02 | `8648d3281` | CF-NET |
 | 2026-12-13 18:00 | `38db29f15` | CX-OUTSIDE |
@@ -520,6 +521,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 18:03 | 204,810 | 1276 |
 | 2026-12-13 18:01 | 204,810 | 1276 |
 | 2026-12-13 17:59 | 204,810 | 1276 |
 | 2026-12-13 17:57 | 204,810 | 1276 |
@@ -549,7 +551,6 @@
 | 2026-12-13 17:14 | 204,810 | 1276 |
 | 2026-12-13 17:13 | 204,810 | 1276 |
 | 2026-12-13 17:12 | 204,810 | 1276 |
-| 2026-12-13 17:10 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -641,7 +642,7 @@
 | CF-GWALK | F1 | ✅ proved |
 | CF-NET | F1 | ◐ conditional (finishing packet pending) |
 | CF-SEPARATE | F1 | ✅ proved |
-| CF-TWIN | F1 | · not started |
+| CF-TWIN | F1 | ⏳ in progress |
 | CG-ATTAIN | G1a | ✅ proved |
 | CG-CENTER | G1a | ✅ proved |
 | CG-CENTERU | G2b | ✅ proved |
@@ -744,7 +745,7 @@
 | CX-TYPA | G2b | · not started |
 | CX-TYPB | G2b | ⏳ in progress |
 | CX-UPPER | G2b | ⏳ in progress |
-| CX-VECTOR | G2b | ⏳ in progress |
+| CX-VECTOR | G2b | 🟦 landed, audit pending |
 | CX-XDEFS | G2b | ✅ proved |
 | CX-YDEFS | G2b | ✅ proved |
 | CX-YDEFS2 | G2b | ✅ proved |

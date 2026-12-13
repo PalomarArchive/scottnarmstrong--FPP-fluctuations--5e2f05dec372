@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 18:03 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 18:05 UTC (refreshed every few minutes).*
 
 Three campaigns run in this repository; the planar campaign works on its own branch.
 
@@ -32,7 +32,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
 | **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 71 of 72 nodes proved · 0 conditional · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
-| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 162 of 202 packets proved (landed and audited) · 2 landed, audit pending · 8 conditional (finishing packet pending) · 12 in progress · 18 not started |
+| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 162 of 202 packets proved (landed and audited) · 3 landed, audit pending · 8 conditional (finishing packet pending) · 12 in progress · 17 not started |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -40,7 +40,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 
 Third formalization in this repository, on its own branch `planar`, merged into `main` only when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
 
-**Progress: 162 of 202 packets proved (landed and audited) · 2 landed, audit pending · 8 conditional (finishing packet pending) · 12 in progress · 18 not started · 161,650 Lean lines on `planar` (tip `2ea0dcf`) · block architects: 30 of 14 done.**
+**Progress: 162 of 202 packets proved (landed and audited) · 3 landed, audit pending · 8 conditional (finishing packet pending) · 12 in progress · 17 not started · 162,263 Lean lines on `planar` (tip `cad9b51`) · block architects: 30 of 14 done.**
 
 ![planar progress](hq/progress-planar.svg)
 
@@ -59,6 +59,7 @@ Frozen files in `lean/FPPFluctuations/Frozen/Curvature/` on `planar`; exact Lean
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 18:05 | CX-VECTOR | Packet CX-VECTOR (y:vector, x:decision; pl:4646–4652, 4990–4998) (1 theorems) |
 | 18:03 | CX-PROTECT | Packet CX-PROTECT (x:guard, x:protect, x:safe; pl:5005–5021) (1 theorems) |
 | 18:03 | CX-FREQ | Packet CX-FREQ (x:test, x:split, x:U, x:freq; pl:4945–4975) (0 theorems) |
 | 18:03 | CM-OLD-fin | prove the deferred deliverables of CM-OLD) (2 theorems) |
@@ -66,7 +67,6 @@ Frozen files in `lean/FPPFluctuations/Frozen/Curvature/` on `planar`; exact Lean
 | 18:00 | CX-OUTSIDE | Packet CX-OUTSIDE (y:outside, y:outerbound; pl:4828–4840) (0 theorems) |
 | 17:57 | CM-OLD | Packet CM-OLD (v:old) (1 theorems) |
 | 17:54 | CX-EXP | Packet CX-EXP (x:exp, x:moment, x:charge; pl:5100–5131) (0 theorems) |
-| 17:51 | CK-MANY | Packet CK-MANY (o:many, o:chain, o:seq) (1 theorems) |
 
 ```text
 DRAFT_ANCHORS (planar): 4 (evariance_and_mean_passageTime_oneThird_of_useful, measure_abs_passageTime_sub_gt_le_of_useful, contDiff_two_slopeCost_of_useful, curvature_limitShape_pos_holder_of_useful)
@@ -114,26 +114,27 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CF-NET-fin | Sol medium | codex-2 | 0 min |
-| CK-RESAMPLE | Sol medium | codex-2 | 28 min |
-| CM-GOOD | Sol medium | codex-2 | 24 min |
-| CM-MASS | Sol medium | codex-2 | 17 min |
-| CM-RUNS | Sol medium | codex-2 | 27 min |
-| CX-HIT | Sol medium | codex-2 | 22 min |
-| CX-NONE | Sol medium | codex-2 | 8 min |
-| CX-PRESERVE | Sol medium | codex-2 | 7 min |
-| CX-RESTORE | Sol medium | codex-2 | 1 min |
-| CX-SPLICE | Sol medium | codex-2 | 0 min |
-| CX-TYPB | Sol medium | codex-2 | 2 min |
-| CX-UPPER | Sol medium | codex-2 | 49 min |
-| CX-VECTOR | Sol medium | codex-2 | 10 min |
-| audit-AUD-PL29 | Opus | claude-5 | 2 min |
-| audit-AUD-PL30 | Opus | claude-3 | 2 min |
+| CF-NET-fin | Sol medium | codex-2 | 2 min |
+| CF-TWIN | Sol medium | codex-2 | 0 min |
+| CK-RESAMPLE | Sol medium | codex-2 | 30 min |
+| CM-GOOD | Sol medium | codex-2 | 26 min |
+| CM-MASS | Sol medium | codex-2 | 19 min |
+| CM-RUNS | Sol medium | codex-2 | 29 min |
+| CX-FREQ-fin | Sol medium | codex-2 | 1 min |
+| CX-HIT | Sol medium | codex-2 | 24 min |
+| CX-NONE | Sol medium | codex-2 | 10 min |
+| CX-PRESERVE | Sol medium | codex-2 | 9 min |
+| CX-RESTORE | Sol medium | codex-2 | 3 min |
+| CX-SPLICE | Sol medium | codex-2 | 2 min |
+| CX-TYPB | Sol medium | codex-2 | 4 min |
+| CX-UPPER | Sol medium | codex-2 | 51 min |
+| audit-AUD-PL29 | Opus | claude-5 | 4 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 18:05 | CX-VECTOR | Packet CX-VECTOR (y:vector, x:decision; pl:4646–4652, 4990–4998) (1 theorems) |
 | 18:03 | CM-OLD-fin | prove the deferred deliverables of CM-OLD) (2 theorems) |
 | 18:03 | CX-FREQ | Packet CX-FREQ (x:test, x:split, x:U, x:freq; pl:4945–4975) (0 theorems) |
 | 18:03 | CX-PROTECT | Packet CX-PROTECT (x:guard, x:protect, x:safe; pl:5005–5021) (1 theorems) |
@@ -144,12 +145,12 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 17:54 | CX-EXP | Packet CX-EXP (x:exp, x:moment, x:charge; pl:5100–5131) (0 theorems) |
 | 17:51 | CK-MANY | Packet CK-MANY (o:many, o:chain, o:seq) (1 theorems) |
 | 17:50 | CX-CANCEL | Packet CX-CANCEL (x:measure, cancellation, i:exchange; pl:5143–5166 (i:exchange pl:3533–3537)) (0 theorems) |
-| 17:47 | CX-ATTAIN | Packet CX-ATTAIN (almost sure attainment of the arrays, pl:4675; AUD-P4d P4) (0 theorems) |
 
 ### Audits
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-PL30 | PASS | 18:05 |
 | audit-AUD-PL26 | PASS | 18:00 |
 | audit-AUD-PL25 | PASS | 18:00 |
 | audit-AUD-PL28 | PASS | 18:00 |
@@ -157,7 +158,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-PL24 | PASS | 17:45 |
 | audit-AUD-PL23 | PASS | 17:41 |
 | audit-AUD-P4e | FAIL | 17:36 |
-| audit-AUD-PL22 | PASS | 17:35 |
 
 ![Lean lines](hq/lines.svg)
 
