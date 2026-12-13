@@ -1,0 +1,417 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false,colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={Passage costs across layers}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small Passage costs across layers}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+
+
+\newcommand{\one}{\mathbf 1}
+\newcommand{\Qz}{\mathcal Q_z}
+\newcommand{\hatP}{\widehat P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Zed}{\mathsf Z}
+\newcommand{\dd}{\mathop{}\!{\rm d}}
+\newcommand{\Ee}{\mathsf E}
+\newcommand{\rad}{\mathcal D}
+\title{Passage costs across layers\\in planar first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This paper gives quantitative estimates for a strip divided into independent layers. Walks may backtrack in each layer. We study the cost between moving endpoints and the direction of a path near a specified visit. The main point is to obtain bounded constants at most of the scales around the visit, simultaneously for every possible choice of its location. The estimates use the proposed intrinsic scale and its growth bounds in the preceding papers. The arguments use no Brownian approximation.
+
+\section{Setting}\label{intro}
+
+Take independent nonnegative weights of common law~$\nu$ on the ordinary edges of the square lattice, and put~$\tau_*=\inf\operatorname{supp}\nu$. Assume
+\begin{equation}\label{U}\tag{U}
+ \E e^{b\tau_e}<\infty\ \text{for some }b>0,\qquad
+ \begin{cases}
+  \nu(\{0\})<p_c &\text{if }\tau_*=0,\\
+  \nu(\{\tau_*\})<\vec p_c &\text{if }\tau_*>0 .
+ \end{cases}
+\end{equation}
+The thresholds are for ordinary and oriented bond percolation. Write~$\mu$ for the time constant, set~$g(t)=\mu(1,t)$, fix~$|t|\le1$, and use
+\[
+ p=g'(t),\quad P(v)=v_2-tv_1,\quad \ell(v)=g(t)v_1+p P(v),\quad
+ e(v)=g(t+v)-g(t)-pv .
+\]
+Thus a displacement with time component~$s>0$ and transverse component~$y$ has norm minus support
+\[
+ K(s,y)=s e(y/s).
+\]
+Here time means the first coordinate. Use the scales
+\begin{equation}\label{scales}
+ d_t(u)=\tfrac12(g(t+u)+g(t-u))-g(t),\qquad
+ s d_t(Q_s^2/s)=Q_s>0,\qquad W_s=Q_s^2,\quad u_s=W_s/s .
+\end{equation}
+These conventions, including the use of strict convexity and differentiability from~\cite{use}, agree with~\cite{ties,portal}.
+
+\paragraph{Layers.}
+For a large integer~$k$ take
+\[
+ n=k^{20},\qquad L=k^{19},\qquad N_*=4 n^{1.01}.
+\]
+Divide the lattice into vertical strips of length~$L$ called layers. Omit vertical edges on their faces. Use separate copies of the layers, and zero-cost directed transitions at every joining column from the exit sites of a layer to the corresponding entrance sites of the next. Walks cross the layers in order with arbitrary motion inside each one. The ordinary edges can be traversed in either direction. A cut is at a joining column. Cutting a walk there means cutting at its transition. A walk between cuts uses the intervening layers only. In notation for sites at cuts we suppress the distinction between the copies, using the entrance site to go forward and the exit site to come from the past. For a walk~$\pi$ between vertices~$a,b$ put
+\[
+ A(\pi)=\sum_{e\in\pi}\tau_e-\ell(b-a),
+\]
+using physical displacements and counting multiplicities. Write~$S(a,b)$ for the minimum of~$A$ from~$a$ to~$b$ between cuts at distinct times in forward order. It is finite and attained almost surely by the usual bound on lengths of cheap simple paths, applied on the countable set of endpoint pairs. For pinned endpoints, slack is the excess of the reduced cost above~$S$.
+
+\paragraph{Notation for constants.}
+All bounds are uniform on the slope chart, with constants allowed to depend on~$\nu$. A polynomial in a specified variable will always have fixed finite degree. By a polylogarithmic bound we mean a bound of the form~$C(\log n)^C$. Overwhelming probability means a probability at least~$1-C_D n^{-D}$ for every fixed~$D>0$, with the bound in the event independent of~$D$. Rounding of sites is to nearest integers.
+
+\subsection{Results}
+
+Here are consequences of the more precise estimates below. For a cut site~$o$ put~$P_o(v)=P(v-o)$. Use the coordinates
+\[
+ \left(\frac{v_1-o_1}{r},\frac{P_o(v)}{W_r}\right)
+\]
+at length~$r$, and divide reduced costs by~$Q_r$. Call these the coordinates and costs at scale~$r$.
+
+\begin{thm}\label{single}
+At any fixed cut site~$o$ and fixed length~$L\le r\le N_*/100$, the following bounds hold with a random constant having a uniform stretched exponential tail. Fix~$B\ge2$ and use the square~$[-B,B]^2$ at scale~$r$, taking~$Br\le N_*/2$. There is~$\alpha>0$ depending only on the law.
+\begin{enumerate}
+\item All minimum costs between cuts in the square at scaled time separation at least~$1/B$ are bounded in absolute value by the random constant. Changing either of the transverse endpoint coordinates by at most~$v\le1$, keeping the times and remaining in the square, changes the minimum by at most
+\[
+ C_B(\omega)(v+L/r)^\alpha
+\]
+in scaled cost.
+\item Every walk between these cuts with endpoints in the square and scaled cost at most~$B$ has all transverse coordinates bounded by~$C_B(\omega)$. Any two visits separated in time by at most~$v\le1$ in scaled coordinates differ transversely by at most~$C_B(\omega)(v+L/r)^\alpha$. Each of its subwalks has scaled cost bounded in absolute value by~$C_B(\omega)$.
+\end{enumerate}
+The constants in the tails may depend on~$B$.
+\end{thm}
+
+For a second result take any fixed~$0<\lambda_1<\lambda_2<1/20$ and the radii
+\begin{equation}\label{series}
+ r=2^j L\in[n^{1-\lambda_2}, n^{1-\lambda_1}].
+\end{equation}
+Take~$0<\upsilon<\lambda_1/2$ and~$B\ge 100$. We can use any~$B$ fixed in advance.
+
+\begin{thm}\label{many}
+For any~$\delta_0,D>0$ there is a constant~$C_0$ such that outside probability~$C n^{-D}$, simultaneously for every cut site~$o$ in~$[-n^3,n^3]^2$, at least a fraction~$1-\delta_0$ of~\eqref{series} satisfy the following properties.
+\begin{enumerate}
+\item The bounds in Theorem~\ref{single} hold at~$o,r$ with~$C_0$. For any two sites of the square in forward time order with scaled time separation at least~$1/B$, there is a connection of scaled cost at most~$C_0$ staying within transverse distance~$C_0$ of the reference line in these coordinates. Sites within layers are allowed.
+\item Suppose a walk between cuts goes through a cut site~$o'$ at the same time as~$o$, with~$|P_o(o')|\le (\log n)^B W_L$, and has slack at most~$(\log n)^B Q_L$. On one side of the visit, suppose it extends for time at least~$2r n^\upsilon$. At each cut at time distance~$s$ from the visit on this side with~$r n^\upsilon\le s\le 2r n^\upsilon$, suppose its site~$w_s$ satisfies~$|P_o(w_s)|\le(\log n)^B W_s$. Then for all cuts on this side with~$r/B\le s\le B r$,
+\begin{equation}\label{motion}
+ |P_o(w_s)|\le C_0 W_s,\qquad |A(\pi_s)|\le C_0 Q_s,
+\end{equation}
+where~$\pi_s$ is the part between the visit and the cut. In particular all visits out to time~$B r$ on that side have bounded transverse coordinates at scale~$r$.
+\end{enumerate}
+\end{thm}
+
+Section~\ref{global} supplies the polylogarithmic bounds at larger lengths for nearly optimal walks with a tilted free terminal as in~\cite{resp}. All the probability bounds here are for a deterministic slope with uniform constants. No union over a continuum of random tilts is required.
+
+
+\section{Estimates in one time interval}\label{time}
+
+The scale estimates of~\cite{int,reg,prof} give constants~$\rho=1/10$, $\eta>0$, $1<p_0\le P_0<\infty$ and a small~$u_0>0$ such that
+\begin{align}
+ c_1 s^{1/4}&\le Q_s,\qquad
+ c_1(s/l)^\rho\le Q_s/Q_l\le
+ \min\big(\sqrt{s/l},C(s/l)^{(1-\eta)/2}\big)
+       &&(1\le l\le s),\label{rat}\\
+ e(\pm u)&\asymp d_t(u),\qquad
+ c_1(v/u)^{p_0}\le d_t(v)/d_t(u)\le C(v/u)^{P_0}
+       &&(0<u\le v\le u_0).\label{power}
+\end{align}
+The measure~$\dd g'$ has comparable masses on adjacent equal intervals in~$[-3/2,3/2]$. Also
+\begin{equation}\label{strict}
+ u_{2s}\le \rho_1 u_s,\qquad \rho_1<1
+\end{equation}
+for large~$s$, by~\cite[Section~2]{prof}. Define~$\Ee_s(H)=s d_t(Hu_s)$ for~$H\ge1$. At~$H u_s\le u_0$ it lies between~$c_1 H^{p_0}Q_s$ and~$C H^{P_0}Q_s$. In particular
+\begin{equation}\label{upperK}
+ 0\le K(s,y)\le C(1+|y|/W_s)^{P_0}Q_s\qquad(y\in\R).
+\end{equation}
+For~$|y|/s>u_0$ use~$K(s,y)\le C|y|$ and~$Q_s\le C u_s^{1-P_0}$ from~\eqref{power} applied at~$u_s,u_0$.
+
+Use a reference line of slope~$t$ and denote by~$Y(x)$ the physical transverse offset of a site~$x$ from the line. In a time interval of whole layers of length at most~$8s$, $L\le s\le N_*$, consider the following tests with~$Z\ge1$ and a fixed~$\epsilon>0$. Use
+\[
+ H=2+(|Y(x)|+|Y(y)|)/W_s,\qquad
+ E=C_\epsilon(Z+\log H)^{C_\epsilon} Q_s .
+\]
+\begin{enumerate}
+\item For every walk from~$x$ to~$y$ staying in the interval, without restrictions on the time order of the endpoints,
+\begin{equation}\label{lin}
+ A(\pi)\ge c_2 |P(y-x)|/Q_s-E .
+\end{equation}
+\item For all cut pairs with~$s\le l=y_1-x_1\le4s$, $w=P(y-x)$,
+\begin{equation}\label{one}
+ S(x,y)\ge (1-\epsilon)K(l,w)-E .
+\end{equation}
+If~$|w|/l\le u_*$ for a small fixed~$u_*>0$ and~$|Y(x)|,|Y(y)|\le n^{10}$, also
+\begin{equation}\label{two}
+ S(x,y)\le (1+\epsilon)K(l,w)+E .
+\end{equation}
+\end{enumerate}
+The upper restriction on the location is just for convenience in a union bound. The tests refer only to weights in the interval.
+
+\begin{lemma}\label{local}
+With fixed suitable constants and~$Z\ge1$, the probability of failure of any test in the interval is at most~$C_\epsilon e^{-c_\epsilon Z^{\omega}}$ for some~$\omega>0$.
+\end{lemma}
+
+\begin{proof}
+For~\eqref{lin} it suffices to test unrestricted free distances in the plane. In cells of side lengths~$s,W_s$ in time and transverse coordinates this is the lower bound of~\cite[Lemma~2.1]{ties}. It uses the two connections to anchors of~\cite[Lemma~2.1]{int}, then the tilted free lower bound of~\cite[Proposition~3.1]{reg} over a fixed multiple of~$s$. More precisely the error for each pair of cells is~$C v^2 Q_s$ outside probability~$C e^{-v}$, $v\ge1$. That proof works for time displacements up to eight units by placing the anchors farther away. Sum over transverse cell indices~$i,j$ with~$v=Z+C_1\log(2+|i|+|j|)$, with~$C_1$ sufficiently large. Free distances bound the costs of projected layered walks from below.
+
+For~\eqref{one}--\eqref{two} take first~$|w|/l\le u_*$ and consider the analogous two bounds for free costs. We give details of the uniformity in the times. Group the pairs by the transverse unit index~$i$ of~$x$ and the least dyadic~$R\ge1$ with~$|w|\le R W_s$. Then~$R u_s\le 8u_*+u_s$. For~$R>1$ the shape cost is at least~$c_3\Ee_s(R)$ by~\eqref{power}. A change of~$l$ by at most~$a s$ and~$w$ by at most~$a W_s$, for small fixed~$a$, changes it by at most~$C a \Ee_s(R)$. This follows by the derivative bounds for the convex functions~$e(\pm v)$ at~$v\le 2 R u_s$, using~\eqref{power} at a fixed enlargement. Choose~$u_*$ sufficiently small.
+
+Cover the two endpoint regions by squares of side~$\theta a$ in scaled coordinates, with~$\theta$ small. The number of pairs of squares is at most~$C_a(1+R)^2$. From each square connect to an anchor a time~$[as]$ ahead on the central line of the square for the upper test, and from an anchor behind it for the lower test, using the reversed construction at the other end. The reduced costs are at most~$C_a v^2 Q_s$ except with probability~$C_a e^{-v}$ by~\cite[Lemma~2.1]{int}, with the change to tangent subtraction as in~\cite[Section~3]{reg}. For the chord between the anchors, the absolute error of the free cost from the norm is at most~$C v^2\sqrt R\, Q_s$ with the same exception by the point and slope comparisons of~\cite[Section~2]{prof}. The triangle inequality, extending for the lower bound, gives an error at most
+\[
+ C a \Ee_s(R)+C_a v^2\sqrt R\,Q_s .
+\]
+Choose~$a$ small depending on~$\epsilon$. For~$R>1$ absorb part of the second term in~$\epsilon K(l,w)$ by the lower power~$p_0>1$. The remaining error is polynomial in~$v$ times~$Q_s$. Use~$v=Z+C_4\log(2+|i|+R)$ and sum over~$i,R$. For~$R=1$ the full error is allowed. This proves the claimed free estimates, using half the specified relative tolerance.
+
+For the other slopes only a lower bound is needed. There is a uniform positive lower bound on the reduced norm divided by displacement length by strict convexity. For a pair of distance~$d$ the free lower tail for a fixed proportional deficit is at most~$C_\epsilon e^{-c_\epsilon d}$ by the ordinary estimates of~\cite[Section~2]{prof}. If the additive error is greater than~$C d$ the test follows by nonnegativity. Otherwise~$d\ge c C_\epsilon(Z+\log H) Q_s$ upon taking the constants in~$E$ large. Sum over both transverse cell indices, using part of the exponent for their logarithms and for~$Z$, and the fact~$d\ge s$ for the polynomial number of vertex pairs per pair of cells.
+
+
+It remains to pass from the free upper test to~\eqref{two}. Simultaneously for all the indicated cut pairs, the layered cost exceeds the free cost by at most
+\begin{equation}\label{repair}
+ C (N_*/L)L^{1/64}\le C n^{1/12}
+\end{equation}
+except with probability at most~$C e^{-c n^{\omega'}}$, $\omega'>0$. In fact use a free geodesic, cutting at first hits with the true endpoint at the last cut. The ordinary estimates and length bound as in~\cite[Section~2]{prof} give a length at most~$C N_*$ and every free error in the relevant ball at most~$C N_*^{3/4}$, outside a stretched exponential in~$n$. Subtract the supporting form for the direction of the \emph{whole} chord. The reduced norm of each piece is at most~$C' N_*^{3/4}=o(L)$, by the upper bound on the full cost and the lower bounds on the two complementary parts. All piece slopes are thus bounded by two, using the strict gap off the supported direction uniformly since~$|w|/l\le u_*$. For each piece use the free-to-strip bound of~\cite[Section~2]{prof} at length~$L$. All union bounds here are polynomial in~$n$ by the location restriction, with vertex counts uniform in the line. This proves~\eqref{repair}. Since~$Q_s\ge c_1 L^{1/4}$, the error is absorbed. For~$Z>n$ use a prescribed layered walk of length~$O(s)$ for each indicated pair and the exponential moment. It gives the upper bound with an exception~$C e^{-c Z}$ by taking the power in~$E$ large. For~$Z\le n$ absorb the exception of~\eqref{repair} by decreasing~$\omega$ in the lemma. This completes the proof.
+\end{proof}
+
+\subsection{Subintervals}
+
+For an interval~$I$ of whole layers of length~$h\le 2N_*$, one can take a variable~$Z_I\ge1$ depending only on those layers, with the same type of tail as in Lemma~\ref{local}, controlling all its subintervals as follows. In~\eqref{lin} for a walk contained in a time interval of length~$l\in[L,h]$, and in~\eqref{one}--\eqref{two} for time separation~$l$, use~$s=l$ for the units in the estimates and replace the error by
+\begin{equation}\label{sub}
+ C_\epsilon\left(Z_I+\log(2+h/l)
+       +\log(2+(|Y(x)|+|Y(y)|)/W_l)\right)^{C_\epsilon} Q_l .
+\end{equation}
+Indeed use dyadic lengths~$s=2^j L$ and cover~$I$ by intervals of at most~$8s$ of step~$s$, intersecting with~$I$ at its ends. Each interval of length in~$[s,2s]$ lies in one test interval. The ratios of the corresponding units are bounded by~\eqref{rat}. Sum the failure probabilities with parameters enlarged by~$C(\log(2+h/s))^{2/\omega}$, increasing the power in~\eqref{sub}. For the possible largest lengths above~$N_*$ use a base dyadic length just below~$N_*$, which allows displacements up to four times the base. One may define~$Z_I$ as the first positive integer at which the resulting simultaneous bounds hold. For a portion confined to a single layer, a time length of~$L$ always suffices for~\eqref{lin}.
+
+\section{Joining intervals around a cut}\label{radial}
+
+In applications we need the constants to be bounded at many radii despite the nesting. Center coordinates at the cut site~$o$ and use~$Y=P_o$. On each side of its time cut take independent intervals of layers at distances
+\begin{equation}\label{shell}
+ [0,L],\quad [L,2L],\quad [2L,4L],\quad \dots ,
+\end{equation}
+stopping after covering distances~$N_*$. Let~$h_I$ be the length of~$I$ and put~$d(a,b)=\max(a/b,b/a)$ for positive~$a,b$. Fix a small~$\gamma>0$ and take~$\lambda>0$ sufficiently small depending on~$\gamma,\epsilon$. Define
+\begin{equation}\label{weight}
+ Z_r=\max_I Z_I\,d(h_I,r)^{-\lambda}.
+\end{equation}
+For each~$r\in[L,N_*]$ this has a uniform stretched exponential tail by summation.
+
+\begin{lemma}\label{joined}
+Fix~$\gamma<\rho/4$, $0<\epsilon<1/10$, and use suitably small relative tolerance in~\eqref{sub}. One can take~$\lambda>0$ such that the following hold. Let~$L\le s\le N_*$ and consider the whole layers contained within time distance~$s$ of the center. For~$L\le l\le 2s$ write
+\[
+ V(s,l)=d(s,r)^\gamma(1+s/l)^\gamma,\qquad
+ H=2+(|Y(x)|+|Y(y)|)/W_s,
+\]
+\[
+ E_*(x,y)=C(Z_r+\log H)^{C} V(s,l) Q_l.
+\]
+\begin{enumerate}
+\item For every walk from~$x$ to~$y$ staying in these layers within a time interval of length~$l$,
+\begin{equation}\label{joinlin}
+ A(\pi)\ge c_5 |P(y-x)|/Q_l-E_*(x,y).
+\end{equation}
+\item For cut pairs in these layers of time separation~$l$, with~$w=P(y-x)$, one has
+\begin{equation}\label{joinshape}
+ S(x,y)\ge (1-\epsilon)K(l,w)-E_*(x,y).
+\end{equation}
+For~$|w|/l\le u_*/2$ and both offsets of absolute value at most~$n^6$,
+\begin{equation}\label{joinup}
+ S(x,y)\le (1+\epsilon)K(l,w)+E_*(x,y).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+
+\begin{proof}
+Cut at the boundaries of~\eqref{shell}. Denote by~$b_i$ the lengths in time of the portions in the individual intervals~$I_i$. In the walk estimate, use the number of layers occupied times~$L$ for a portion with ends inside layers, thus using at most~$l+2L$ in all. A walk cannot return across a directed transition. The list consists of whole intervals except for at most two end portions. Consequently for every fixed~$\theta>0$,
+\begin{equation}\label{geom}
+ \sum_i (b_i/l)^\theta\le C_\theta .
+\end{equation}
+Let~$w_i$ be the transverse increments and~$T=\sum_i |w_i|/W_l$. Every cut offset divided by~$W_s$ is at most~$H+2T$. The ratios~$W_s/W_{b_i}$ when~$b_i\le s$ are bounded by~$s/b_i$. Also~$h_{I_i}\ge b_i$ and~$h_{I_i}\le s$ by the choice of shells, with the initial length~$L$ allowed. We have
+\[
+ Z_{I_i}\le Z_r\big(d(s,r)s/b_i\big)^\lambda .
+\]
+It follows from~\eqref{sub} that the sum of errors is at most
+\begin{equation}\label{sumerr}
+ C (Z_r+\log(H+T))^C V(s,l)^{1/3} Q_l .
+\end{equation}
+In detail take~$\lambda$ so small that the powers of~$d(s,r)s/b_i$ after applying~\eqref{sub}, including absorption of the logarithms of~$2+s/b_i$, are at most~$\gamma/3$. Use~$Q_{b_i}\le C(b_i/l)^\rho Q_l$ for~$b_i\le3l$ by~\eqref{rat}, then sum by~\eqref{geom}. For any~$\theta>0$ the expression in~\eqref{sumerr} is bounded by
+\[
+ \theta T Q_l+C_\theta(Z_r+\log H)^{C_\theta} V(s,l) Q_l
+\]
+since every fixed power of~$\log(2+T)$ is bounded by a constant times~$1+\sqrt T$.
+
+For the walk bound the sum of the linear terms in~\eqref{lin} is at least~$c_6 T Q_l$ by~\eqref{rat}. Absorb the first error with small~$\theta$. For~\eqref{joinshape} use the lower shape tests for each cut pair. By convexity
+\[
+ \sum_i K(b_i,w_i)\ge K(l,w),\qquad
+ \sum_i K(b_i,w_i)\ge c_7 T Q_l-C Q_l .
+\]
+For the latter bound,~$e(v)\ge c_7 |v|/Q_l$ for~$|v|\ge u_l$ by~\eqref{power}, the scale equation and convexity. Smaller absolute slopes contribute at most~$W_l$ to the sum of absolute transverse increments. Using a small fraction of the second bound to absorb~$\theta T Q_l$, and starting with relative tolerance less than~$\epsilon/4$, proves~\eqref{joinshape}. For~\eqref{joinup} use sites obtained by rounding on the straight chord at each cut. The offsets are bounded by the larger original offset plus one and all slopes obey the upper test for large~$n$. The sum of the reduced norms differs from~$K(l,w)$ by at most a constant per cut by Lipschitz continuity. This is absorbed by~\eqref{geom} and~\eqref{rat}, and in~\eqref{sumerr} we can use~$H+2$ in place of~$H+T$. Concatenation proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{freq}
+Fix~$\lambda,\lambda_1,\lambda_2,\delta_0,D>0$ as above. With a fixed sufficiently large~$C_0$,
+\[
+ \PP\big(\text{more than a fraction }\delta_0\text{ of \eqref{series} have } Z_r>C_0\big)
+      \le C n^{-D}
+\]
+at a given cut site~$o$.
+\end{lemma}
+
+\begin{proof}
+A single interval~$I$ can contribute at most
+\[
+ V_I=\one_{\{Z_I>C_0\}}\big(2+2\lambda^{-1}\log_2(Z_I/C_0)\big)
+\]
+to the number of exceptional radii. For every fixed~$a>0$, $\E e^{a V_I}\to1$ uniformly as~$C_0\to\infty$ by the stretched exponential tail. There are~$O(\log n)$ independent intervals, and the number of radii is at least~$c(\lambda_1,\lambda_2)\log n$. Use the exponential moment at a sufficiently large fixed~$a$, then take~$C_0$ large. This proves the bound.
+\end{proof}
+
+
+\section{Endpoint changes and motion}\label{direc}
+
+We use Lemma~\ref{joined} with fixed small~$\epsilon$ specified just below and with
+\[
+ 0<\gamma<\frac{\rho}{10(P_0+2)}.
+\]
+We may decrease~$\gamma$ further depending on the law. This choice is made before using Lemma~\ref{freq}.
+
+\subsection{Comparing two successive increments}
+
+Take three visits at cuts in path order, with time gaps~$l,l$, $l\ge L$. Consider the transverse displacements~$w_1,w_2$ in forward order. Write
+\[
+ X=|w_1|/W_l,\qquad X'=|w_1+w_2|/W_{2l}.
+\]
+Suppose the two individual slopes relative to~$t$ are small enough (at most a fixed~$u_{**}\le u_*/2$ in absolute value). Fix~$\rho_1<\rho_2<\rho_3<1$ as in~\eqref{strict}. If~$X\ge1$ and~$X\ge\rho_2 X'$, then
+\begin{equation}\label{jensen}
+ K(l,w_1)+K(l,w_2)-K(2l,w_1+w_2)\ge c_8 \Ee_l(X) .
+\end{equation}
+In fact the total relative slope has absolute value at most~$(\rho_1/\rho_2)X u_l$, whereas the first has absolute value~$X u_l$. The two slopes differ by at least~$2(1-\rho_1/\rho_2) X u_l$ and both are within~$3X u_l$ of~$t$ in physical slope. The midpoint convexity gap of~$g$ is the integral against~$\dd g'$ of a triangular function on the two slopes, with height at least~$c_9 X u_l$ on the middle third. The mass of this third is at least a fixed proportion of the mass in~$[t-X u_l,t+X u_l]$ by adjacent-interval comparability. Use~$d_t(v)$ comparable to~$v$ times that mass at radius~$v$. This proves~\eqref{jensen}. All three shape costs are at most~$C\Ee_l(X)$ by~\eqref{power}, choosing~$u_{**}$ small. Take~$\epsilon$ small enough to spend at most half the right side in the relative errors.
+
+If the walk has slack~$b$ for its own endpoints, the cost of each part between cuts is at most the minimum for that part plus~$b$, by replacement. Hence from lower tests for the two parts and an upper test for the combined displacement we obtain
+\begin{equation}\label{iterate}
+ X\le \rho_2 X'+C\big(1+(b+E_1+E_2+E_3)/Q_l\big).
+\end{equation}
+Here~$E_i$ are the three additive errors. Indeed in the case of~\eqref{jensen} use~$\Ee_l(X)\ge c_{10} X Q_l$ and in the remaining cases the bound holds directly. We may instead take~$X=|w_2|/W_l$ with the same conclusion. This convention handles the two directions of travel from a specified visit. Fix~$\gamma$ small enough also that~$2^\gamma\rho_3<1$.
+
+\subsection{Proof at a single scale}
+
+\begin{proof}[Proof of Theorem~\ref{single}]
+Write~$Q=Q_r$, $W=W_r$ and use~$Z=Z_r$ from~\eqref{weight}. In estimates at this scale~$C_B(1+Z)^{C_B}$ denotes an arbitrary fixed polynomial bound, whose constants can change. If useful for complete layers, increase the time radius~$B r$ by~$L$, staying within~$N_*$. The minimum costs in the statement are bounded in scaled units by such a polynomial, by~\eqref{joinshape}--\eqref{joinup} and~\eqref{upperK}. Indeed all the displacements have small relative slope for sufficiently large~$n$ by~\eqref{rat}. In the same way we can allow any such polynomial for the upper budget on the cost in item~2.
+
+Split a walk at any visit. Apply~\eqref{joinlin} with lengths comparable to~$B r$ to the parts before and after the visit. If the largest absolute transverse coordinate in the walk is~$M$ in scaled units, the two lower bounds at a visit realizing it sum to at least
+\[
+ c_B M-C_B(Z+\log(2+M))^{C_B}
+\]
+in scaled cost. Comparing with the upper budget gives~$M\le C_B(1+Z)^{C_B}$. Apply the same lower tests before and after an arbitrary subwalk, and on it, to bound its absolute scaled cost. If the end times of a subwalk differ by at most~$v r$, the subwalk stays within an interval of length~$l\le v r+2L$, since it advances in layer order. We may take~$l\ge L$. Use~\eqref{joinlin} at that length with time radius~$(B+1)r$ when needed. The transverse change in physical units is bounded by
+\[
+ C_B(1+Z)^{C_B}\big(Q Q_l+(1+r/l)^\gamma W_l\big).
+\]
+By~\eqref{rat} this is at most~$C_B(1+Z)^{C_B} W(v+L/r)^\rho$ when~$0\le v\le1$. This proves the walk estimates.
+
+For the comparison of endpoint changes consider a minimizing walk. We can assume~$1+Z\le n^{c_*}$ with~$c_*>0$ sufficiently small depending on the law and~$B$. In the complementary range the absolute bound on the minimum costs proves the claim upon increasing the polynomial, since~$r/L\le n$ for large~$n$. In the indicated range all the cut offsets are at most~$n^6$ by the preceding estimates. Every portion between cuts has relative slope at most~$u_{**}$ for large~$n$. Indeed the lower bound~\eqref{joinshape} gives a cost at least~$c_{11} l$ minus the additive error for a relative slope greater than~$u_{**}$, by strict convexity. That error and the upper cost bound for the portion are at most
+\[
+ C_B(1+Z)^{C_B}(1+r/l)^\gamma Q_r=o(L)
+\]
+for sufficiently small~$c_*$ by~\eqref{rat} and the values of~$N_*,L$. This proves the assertion.
+
+Consider the displacement~$w_l$ at time~$l$ from the initial endpoint, for~$l$ a multiple of~$L$. Apply~\eqref{iterate} at~$l,2l,\ldots$ until the time reaches at least half the total length, where we have the walk bound. Use~\eqref{joinshape}--\eqref{joinup} with time radius~$(B+1)r$. The additive terms divided by the corresponding~$Q_l$ are at most~$C_B(1+Z)^{C_B}(1+r/l)^\gamma$. Summing the geometric series gives
+\begin{equation}\label{speed}
+ |w_l|\le C_B(1+Z)^{C_B}(1+r/l)^\gamma W_l .
+\end{equation}
+The same holds from the terminal endpoint.
+
+
+Take now~$v+L/r<1/(4B)$, since otherwise the absolute cost bounds suffice. Choose the first positive multiple~$l$ of~$L$ at least~$vr$. Thus~$v W\le W_l$ by~\eqref{rat}. A change of the starting height by at most~$v W$ permits a replacement of the initial piece to the very same site at time~$l$ with displacement differing by at most~$W_l$. Its relative slope is at most~$u_{**}+u_l\le u_*/2$ for large~$n$, choosing~$u_{**}<u_*/2$. Compare the lower and upper costs of the two pieces by~\eqref{joinshape}--\eqref{joinup},~\eqref{speed} and~\eqref{upperK}. The possible increase in physical reduced cost is bounded by
+\[
+ C_B(1+Z)^{C_B}(1+r/l)^{\gamma P_0}Q_l
+ \le C'_B(1+Z)^{C'_B} Q (v+L/r)^{\rho/2}.
+\]
+Use the reverse comparison and repeat at the other end. This proves the theorem with~$\alpha=\rho/2$.
+\end{proof}
+
+All estimates just proved with fixed~$Z$ are deterministic consequences of Lemma~\ref{joined}. In particular the walk estimates apply to pieces whose endpoints are within layers if the time interval is bounded as there and we already have the required upper budget. They also allow every fixed enlargement of the scaled square, with corresponding constants. We next supply upper connections to such sites.
+
+\subsection{End portions inside a layer}
+
+With overwhelming probability, for every site in~$[-n^4,n^4]^2$ in either layer copy, one can connect to it from the initial face of its layer and from it to the final face, using for each connection the rounded intersection of the face with the line of slope~$t$ through the site. Each connection has reduced cost at most~$(\log n)^{C} Q_L$ and stays within transverse distance~$(\log n)^C W_L$ of this line. When the time difference is zero take the empty connection.
+
+To check the cost assertion for a time difference greater than~$(\log n)^{C_1}$, use the smaller ordinary strip of that length inside the layer with the two vertical faces omitted. Apply the point and free-to-strip bounds of~\cite[Section~2]{prof} at these lengths, with~$C_1$ sufficiently large. At shorter lengths use a prescribed path with the exponential moment. In this last case, if the time difference is one and no vertical edge is available in the smaller strip, use a vertical segment on the interior column of the layer, which is available since~$L>2$. Use~\eqref{lin} at scale~$L$ on the two parts at any visit to bound the maximum transverse displacement as in Theorem~\ref{single}, with polylogarithmic parameters. The bounds hold simultaneously by polynomial union. This also covers arbitrary bounded changes in the rounding on a face for a positive time difference with the same construction at distance one.
+
+At~$r$ in~\eqref{series} these costs are~$o(Q_r)$ and the transverse distances are~$o(W_r)$ by~\eqref{rat}. Thus to join sites a fixed scaled time apart at such a radius one may complete the two end portions to the nearest intervening cuts and use the minimum between the cuts. The first item of Theorem~\ref{many} now follows from the proof of Theorem~\ref{single} and Lemma~\ref{freq}, increasing the fixed square before applying the estimates and taking a union over centers.
+
+\subsection{Motion from the center}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{many}]
+Apply Lemma~\ref{freq} and a union bound so that~$Z_r$ is bounded by a fixed constant for the required radii at each site. Use the same~$Z_r$ for the whole argument, including larger lengths.
+
+Take the visit~$o'$ as in the statement, and use the forward side for the notation. Fix a multiple of~$L$ in~$[r/B,Br]$. Double this length through the first one in~$[r n^\upsilon,2r n^\upsilon]$. The latter has transverse displacement at most~$C(\log n)^B W_s$ at its length~$s$. The entire portion from~$o'$ up to that length has cost at most a polylogarithmic bound times~$Q_s$, by~\eqref{sub} on the whole time range with polylogarithmic parameters,~\eqref{upperK}, and the slack comparison. For this use of~\eqref{sub}, impose at all sites under consideration one extra estimate on an interval of length comparable to~$N_*$ covering the required times, with the corresponding variable bounded by~$(\log n)^{C_2}$ with overwhelming probability. Constant enlargements at the ends can be avoided by restricting to length~$N_*$ on the given side. The total relative slope is small by~\eqref{rat}. The estimates for visits and individual portions in the proof of Theorem~\ref{single}, using~\eqref{sub} at the total length and at sublengths, now give polylogarithmic bounds on the scaled locations and absolute costs in units of this total length. In particular every cut portion has small relative slope, by~\eqref{one} and~$L\gg (\log n)^C Q_{N_*}$. All cut offsets are within~$n^6$.
+
+Return to the more precise~\eqref{joinshape}--\eqref{joinup}. In~\eqref{iterate} at length~$l$ along our chain use time radius~$2l$. The starting transverse offset from the line is at most~$W_l$ for large~$n$. The quantity~$H$ in Lemma~\ref{joined} is thus bounded by~$C(2+X+X')$. Since the original slack is~$o(Q_l)$, the recurrence gives
+\[
+ X\le \rho_2 X'+C d(l,r)^\gamma
+                \big(1+\log(2+X+X')\big)^C
+ .
+\]
+Bound the logarithmic term with its prefactor by a sufficiently small multiple of~$X+X'$ plus~$C' d(l,r)^{2\gamma}$ as after~\eqref{sumerr}. Absorbing the small multiple of~$X$ gives
+\[
+ X\le \rho_3 X'+C''d(l,r)^{2\gamma}.
+\] Choose~$\gamma$ initially so that~$2^{2\gamma}\rho_3<1$. Summing this recurrence to the largest length gives a uniform bound on~$X$ at the initial length, because the terminal polylogarithmic bound is multiplied by a negative power of~$n$. Use~\eqref{joinshape}--\eqref{joinup} once more with slack for the cost. The reverse side uses the second choice of~$X$ in~\eqref{iterate}. This proves~\eqref{motion}. For the final visit bound use the walk estimate at a cut just beyond the desired range, for example by proving~\eqref{motion} first with~$2B$ in the range of lengths. This only enlarges the constants. The asserted probability follows by taking the exponent in Lemma~\ref{freq} large enough in the union.
+\end{proof}
+
+
+\section{A tilted terminal on a long interval}\label{global}
+
+Take~$N\le 3 n^{1.01}$ divisible by~$L$ and~$q=g'(t')$ with~$|t'|\le1$. Write~$P',\ell',Q_s',W_s'$ for the analogous data at~$t'$. In any interval of whole layers in~$[0,N]$ consider walks from a prescribed site at its initial cut to any height at its terminal cut. Minimize cost minus~$\ell'$ of the displacement. Faces at~$0,N$ are interpreted as cuts on the appropriate sides. This is equivalent to using terminal price~$-q y$ at height~$y$ with a common constant at a given start.
+
+\begin{prop}\label{whole}
+Fix~$A_0>0$. With overwhelming probability the conclusions below hold simultaneously on every such interval and at every starting height of absolute value at most~$n^3$. For all walks of slack~$(\log n)^{A_0}Q_L'$ in these problems and all their portions~$\pi$ between cuts at time distance~$s\ge L$,
+\begin{equation}\label{globalest}
+ |P'(w)|\le (\log n)^C W_s',\qquad
+ |A'(\pi)|\le(\log n)^C Q_s',
+\end{equation}
+where~$w$ is the displacement and~$A'$ uses~$\ell'$. In particular all visits in a single layer are within transverse distance~$(\log n)^C W_L'$ of its starting line of slope~$t'$.
+\end{prop}
+
+\begin{proof}
+Use~\eqref{sub} for the whole interval~$[0,N]$ in the primed coordinates with a polylogarithmic parameter, using the line through the given start and taking a union over all starts. At the total length~$l$ of a problem the central competitor has cost at most~$(\log n)^C Q_l'$ by~\eqref{two}. Apply~\eqref{lin} at that length to control the terminal displacement, absorbing the logarithm in the linear term as before. Splitting at any visit gives the same location and subwalk cost bounds in units of~$l$. In particular all positions are in the polynomial range of~\eqref{two}. By~\eqref{one} and~$L\gg(\log n)^C Q_N'$, slopes between cuts are within~$u_{**}$ of~$t'$.
+
+Starting at an arbitrary portion between cuts, double its length by adjoining the same length at either end as long as this is possible within the problem. At stopping, its length is at least one third of the whole length, since each remaining part is shorter. Apply~\eqref{iterate} in reverse order. The additive terms divided by the scale at each length are polylogarithmically bounded, by~\eqref{sub} and the slack bound. This proves the first assertion in~\eqref{globalest}. The second follows from the cost estimates for that displacement and replacement. The bound inside a layer follows by splitting its crossing as for the whole problem.
+\end{proof}
+
+If~$q=p+x/Q_n$ with~$|x|\le1$ and~$|t'|\le1$, we can use the unprimed form of~\eqref{globalest} for every portion of length~$s\le n$. In fact~$|t'-t|\le C u_n$ as in~\cite[Section~3]{resp}, and~$u_n\le u_s$ by~\eqref{rat}. The mass comparison for adjacent intervals then gives~$Q_s'\asymp Q_s$ as in that same argument. The displacement bound follows by adding~$s|t'-t|$. The difference of the two linear forms on the displacement is bounded by
+\[
+ s e(t'-t)+|q-p|\,|P'(w)|\le(\log n)^C Q_s
+\]
+using~\eqref{upperK} and~$|q-p|\le 1/Q_n$. Thus the large length input of Theorem~\ref{many} holds at the specified visits to these walks for sufficiently large~$B$ in its polylogarithmic bounds.
+
+\paragraph{Scope.}
+The estimates concern locations, costs and endpoint changes. They do not assert that all almost optimal paths use the same vertices. The coincidence of paths in a fixed positive fraction of the interval is studied in~\cite{ties}. The issue of selecting intervals by an approach of two different paths motivates the conditional counting estimate of~\cite{portal}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{int} \emph{The fluctuation scale from a single second difference in planar first-passage percolation}, companion research draft.
+\bibitem{reg} \emph{Curvature and conditional crossings in planar first-passage percolation}, companion research draft.
+\bibitem{use} \emph{Shape regularity for useful laws in planar first-passage percolation}, companion research draft.
+\bibitem{prof} \emph{Tilted profiles and curvature in planar first-passage percolation}, companion research draft.
+\bibitem{ties} \emph{Near ties and disjoint crossings in planar first-passage percolation}, companion research draft.
+\bibitem{resp} \emph{Changing a gap between starts in planar first-passage percolation}, companion research draft.
+\bibitem{portal} \emph{Counting approaches of two paths in planar first-passage percolation}, companion research draft.
+\end{thebibliography}
+\end{document}
