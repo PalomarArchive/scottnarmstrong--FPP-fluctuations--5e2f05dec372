@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 15:33 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 15:35 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 15:34 | `9b93e0bd3` | CB-LOCAL, CV-STRICT-fin |
 | 2026-12-13 15:33 | `86a95122a` | CE-COMPACT |
 | 2026-12-13 15:31 | `a8ab98432` | CV-COUNT, CV-STRICT |
 | 2026-12-13 15:31 | `3e9b1c06b` | CC-ANGLE, CE-SCALE |
@@ -430,6 +431,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 15:33 | 204,810 | 1276 |
 | 2026-12-13 15:31 | 204,810 | 1276 |
 | 2026-12-13 15:29 | 204,810 | 1276 |
 | 2026-12-13 15:27 | 204,810 | 1276 |
@@ -459,7 +461,6 @@
 | 2026-12-13 14:46 | 204,810 | 1276 |
 | 2026-12-13 14:44 | 204,810 | 1276 |
 | 2026-12-13 14:42 | 204,810 | 1276 |
-| 2026-12-13 14:40 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -480,8 +481,8 @@
 | CB-FORCE | B | ◐ conditional (finishing packet pending) |
 | CB-FRAME | B | 🟦 landed, audit pending |
 | CB-LARGE | B | 🟦 landed, audit pending |
-| CB-LOCAL | B | · not started |
-| CB-LOWER | B | ⏳ in progress |
+| CB-LOCAL | B | ◐ conditional (finishing packet pending) |
+| CB-LOWER | B | · not started |
 | CB-PAIR | B | 🟦 landed, audit pending |
 | CB-POSVANISH | B | · not started |
 | CB-RECORD | B | 🟦 landed, audit pending |
@@ -514,7 +515,7 @@
 | CC-STRIP | C | ⏳ in progress |
 | CC-TWO | C | · not started |
 | CC-WIDTH | C | · not started |
-| CD-ADM | D | · not started |
+| CD-ADM | D | ⏳ in progress |
 | CD-COUPLE | D | 🟦 landed, audit pending |
 | CD-INPUTS | D | · not started |
 | CD-NATFIN | D | ◐ conditional (finishing packet pending) |
@@ -538,7 +539,7 @@
 | CE-ROOT | E | · not started |
 | CE-ROUGH | E | ⏳ in progress |
 | CE-SCALE | E | ◐ conditional (finishing packet pending) |
-| CE-STRIP | E | ⏳ in progress |
+| CE-STRIP | E | · not started |
 | CE-VARIATION | E | · not started |
 | CF-BOX | F1 | · not started |
 | CF-COMPARE | F1 | · not started |
@@ -628,7 +629,7 @@
 | CV-MODB | U2 | 🟦 landed, audit pending |
 | CV-MODU | U2 | 🟦 landed, audit pending |
 | CV-RENORM | U2 | ✅ proved |
-| CV-STRICT | U2 | ◐ conditional (finishing packet pending) |
+| CV-STRICT | U2 | 🟦 landed, audit pending |
 | CX-CANCEL | G2b | · not started |
 | CX-COUNT | G2b | · not started |
 | CX-DECIDE | G2b | · not started |
