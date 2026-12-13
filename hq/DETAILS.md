@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 15:04 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 15:06 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 15:06 | `9a28edf77` | CB-PAIR, CV-MODB |
 | 2026-12-13 15:03 | `14e16716f` | CZ-LAYER |
 | 2026-12-13 15:02 | `b54f0fa84` | CF-DECOUPLE |
 | 2026-12-13 15:01 | `df0d9b577` | CD-SMALLN, CF-GDENS |
@@ -408,6 +409,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 15:04 | 204,810 | 1276 |
 | 2026-12-13 15:02 | 204,810 | 1276 |
 | 2026-12-13 15:01 | 204,810 | 1276 |
 | 2026-12-13 15:00 | 204,810 | 1276 |
@@ -437,7 +439,6 @@
 | 2026-12-13 14:15 | 204,810 | 1276 |
 | 2026-12-13 14:13 | 204,810 | 1276 |
 | 2026-12-13 14:11 | 204,810 | 1276 |
-| 2026-12-13 14:09 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -452,7 +453,7 @@
 | CA-MONGE | A | 🟦 landed, audit pending |
 | CA-RATE | A | · not started |
 | CA-TILT | A | · not started |
-| CB-CELL | B | · not started |
+| CB-CELL | B | ⏳ in progress |
 | CB-CENTRAL | B | · not started |
 | CB-DET | B | · not started |
 | CB-FORCE | B | · not started |
@@ -460,7 +461,7 @@
 | CB-LARGE | B | · not started |
 | CB-LOCAL | B | · not started |
 | CB-LOWER | B | · not started |
-| CB-PAIR | B | · not started |
+| CB-PAIR | B | 🟦 landed, audit pending |
 | CB-POSVANISH | B | · not started |
 | CB-RECORD | B | 🟦 landed, audit pending |
 | CB-SCALES | B | ✅ proved |
@@ -498,7 +499,7 @@
 | CD-NATFIN | D | · not started |
 | CD-NEGFIN | D | · not started |
 | CD-SMALLN | D | 🟦 landed, audit pending |
-| CD-SWAP | D | · not started |
+| CD-SWAP | D | ⏳ in progress |
 | CD-WINFIN | D | · not started |
 | CE-ALLWALK | E | · not started |
 | CE-COMPACT | E | · not started |
@@ -602,7 +603,7 @@
 | CV-COUNT | U2 | · not started |
 | CV-HALF | U2 | ✅ proved |
 | CV-HIGHWAY | U2 | ✅ proved |
-| CV-MODB | U2 | ⏳ in progress |
+| CV-MODB | U2 | 🟦 landed, audit pending |
 | CV-MODU | U2 | · not started |
 | CV-RENORM | U2 | ✅ proved |
 | CV-STRICT | U2 | · not started |
@@ -613,7 +614,7 @@
 | CX-FREQ | G2b | · not started |
 | CX-HIT | G2b | · not started |
 | CX-INVOL | G2b | ⏳ in progress |
-| CX-LIST | G2b | · not started |
+| CX-LIST | G2b | ⏳ in progress |
 | CX-NONE | G2b | · not started |
 | CX-OUTSIDE | G2b | · not started |
 | CX-PRESERVE | G2b | · not started |
@@ -634,6 +635,6 @@
 | CZ-COND | FOUND | ✅ proved |
 | CZ-DEFS | FOUND | ✅ proved |
 | CZ-LAYER | FOUND | 🟦 landed, audit pending |
-| CZ-PRED | FOUND | ⏳ in progress |
+| CZ-PRED | FOUND | · not started |
 | CZ-SAMPLE | FOUND | 🟦 landed, audit pending |
 | CZ-USEFUL | FOUND | ✅ proved |
