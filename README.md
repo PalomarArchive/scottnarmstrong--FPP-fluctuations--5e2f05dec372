@@ -30,7 +30,7 @@ These statements are fixed as four Lean theorems on the branch
 [`planar`](https://github.com/scottnarmstrong/FPP-fluctuations/tree/planar), where their proofs are being
 formalized; the live progress is below. The branch is merged into `main` when it is complete.
 
-**3. The KPZ scaling limit: not yet formalized.** The landscape paper gives a criterion for a random directed metric in one space dimension to
+**3. The KPZ scaling limit (not yet Lean formalized).** The landscape paper gives a criterion for a random directed metric in one space dimension to
 have the law of the directed landscape. It applies the criterion to first-passage percolation on the square lattice,
 conditional on estimates listed in its Section 7.1. These estimates are drawn from paper 2. Under them, the full passage field converges, in characteristic
 coordinates, to the directed landscape, and the one-point fluctuations of the passage time have the reflected GUE
@@ -75,7 +75,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 | Continuum, $s^{1/3}$ with tails of exponent $3/2$ | 1 | proved: 4 root theorems, on `main` |
 | Lattice estimates (shape regularity, exponents, curvature implies $n^{1/3}$) | [`paper/lattice/`](paper/lattice/) | proved: 7 root theorems, on `main` |
 | Square lattice: $n^{1/3}$ fluctuations and positive curvature | 2 | in progress on `planar` (4 root statements fixed) |
-| KPZ scaling limit | 3 | not yet formalized |
+| KPZ scaling limit | 3 | not yet Lean formalized |
 
 ## Repository layout
 
