@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 06:46 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 06:48 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -74,16 +74,16 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| P-CONTACT | Sol medium | codex-3 | 4 min |
-| P-LIK | Sol medium | codex-3 | 4 min |
-| P-LOC | Sol medium | codex-2 | 4 min |
-| P-PLANAR | Sol medium | codex-2 | 4 min |
-| P-RECORD | Sol medium | codex-2 | 4 min |
-| arch-LATC | Sol medium | codex-3 | 19 min |
-| arch-LATI | Sol medium | codex-3 | 19 min |
-| arch-LATP2 | Sol medium | codex-3 | 3 min |
-| arch-LATR | Sol medium | codex-2 | 19 min |
-| arch-LATW | Sol medium | codex-2 | 19 min |
+| P-CONTACT | Sol medium | codex-3 | 6 min |
+| P-LIK | Sol medium | codex-3 | 6 min |
+| P-LOC | Sol medium | codex-2 | 6 min |
+| P-PLANAR | Sol medium | codex-2 | 6 min |
+| P-RECORD | Sol medium | codex-2 | 6 min |
+| arch-LATC | Sol medium | codex-3 | 21 min |
+| arch-LATI | Sol medium | codex-3 | 21 min |
+| arch-LATP2 | Sol medium | codex-3 | 5 min |
+| arch-LATR | Sol medium | codex-2 | 21 min |
+| arch-LATW | Sol medium | codex-2 | 21 min |
 
 ### Recent landings
 
