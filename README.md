@@ -24,14 +24,14 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 10:57 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 10:59 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
-| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 36 of 72 nodes proved · 25 conditional · 4 landed, audit pending · 5 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 42 of 72 nodes proved · 14 conditional · 9 landed, audit pending · 5 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 36 of 72 nodes proved · 4 landed, audit pending · 25 conditional (finishing packet pending) · 5 in progress · 2 not started · 150,291 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 42 of 72 nodes proved · 9 landed, audit pending · 14 conditional (finishing packet pending) · 5 in progress · 2 not started · 152,724 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -70,18 +70,20 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (3)
+### Workers now (4)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| INT-PIN-GAIN | Sol medium | codex-2 | 6 min |
-| P-BAL-b | Sol medium | codex-2 | 9 min |
-| REG-CANCEL | Sol medium | codex-2 | 7 min |
+| INT-PIN-GAIN | Sol medium | codex-2 | 8 min |
+| INT-PIN-SWITCH-fin | Sol medium | codex-2 | 1 min |
+| P-BAL-b | Sol medium | codex-2 | 11 min |
+| REG-CANCEL | Sol medium | codex-2 | 9 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 10:58 | FINW-01 | the deferred deliverables of 47 conditional packets, in order) (75 theorems) |
 | 10:51 | INT-PIN-SWITCH | Packet INT-PIN-SWITCH (0 theorems) |
 | 10:50 | REG-HISTORY | Packet REG-HISTORY (REG-6) (1 theorems) |
 | 10:48 | P-BAL-a | Packet P-BAL-a (endpoint derivative identities) (1 theorems) |
@@ -90,7 +92,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 10:35 | P-MOVE-fin | prove the deferred deliverables of P-MOVE) (1 theorems) |
 | 10:32 | INT-FIXED-ZERO | Packet INT-FIXED-ZERO (1 theorems) |
 | 10:32 | SC-BAL-SHIFT-b | Packet SC-BAL-SHIFT-b (the two-offer average shift with the derivative bound for the same L) (1 theorems) |
-| 10:31 | P-MOVE | Packet P-MOVE (integrable shift charge and shifted comparison) (0 theorems) |
 
 ### Audits
 
