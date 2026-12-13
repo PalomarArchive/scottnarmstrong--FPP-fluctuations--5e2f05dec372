@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 02:14 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 02:24 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -8,19 +8,19 @@
 | I-VAR | Tail bound ⇒ variance bound (root deduction) | main theorem, 70 | VAR (landed) | ✅ proved |
 | G-strip | Strip metric d, V, F, two sources, types, contacts, band, crude count | 86–120 | STRIP-0 (landed), STRIP-1 (landed) | ✅ proved |
 | I-EXPLORE | Predictable reading of an i.i.d. array; copy coupling | shift proof, 132–136 | EXPLORE-1b (landed) | ✅ proved |
-| G-array | Square-array presentation: locality and covariance | 136–138 | ARR-DEF (landed) | 🟦 landed, audit pending |
-| G-array-P | Poisson square array (constructed) | 136–138 | ARR-P (landed) | 🟦 landed, audit pending |
-| G-array-W | White-noise square array (constructed) | 136–138 | ARR-W (landed) | 🟦 landed, audit pending |
-| G-shift-transport | Shift: deterministic copy transport, U′ ≤ U + C·#contacts | 139–143 | SHIFT-b (landed) | 🟦 landed, audit pending |
-| G-shift-explore | Shift: exploration, labels, ties, coupling | 132–138 | SHIFT-a (running) | ⏳ in progress |
-| G-shift | Prop shift: ½E[(F(a)−F(b))² − (F(a+1)−F(b))²] ≤ C J(h₀) | 122–150 | SHIFT-c1 (landed), SHIFT-c (running) | ⏳ in progress |
-| G-top | Lemma top: |p−q| ≤ C(h+|D(p)−D(q)|), window count | 152–174 | TOPL (landed) | 🟦 landed, audit pending |
-| G-env | ψ₁ scale q, envelope R, records, trial scales | 176–192 | REC-1 (landed) | 🟦 landed, audit pending |
-| G-rot | Rotation invariance of passage-time laws | §§3–5 | CELL-ROT (landed) | 🟦 landed, audit pending |
-| G-connect | Dyadic connection at a trial scale | 201–210 | CELL-1 (landed) | 🟦 landed, audit pending |
-| G-cellpair | Two cells at ψ₁ level | 211 | CELL-2a (landed) | 🟦 landed, audit pending |
+| G-array | Square-array presentation: locality and covariance | 136–138 | ARR-DEF (landed) | ✅ proved |
+| G-array-P | Poisson square array (constructed) | 136–138 | ARR-P (landed) | ✅ proved |
+| G-array-W | White-noise square array (constructed) | 136–138 | ARR-W (landed) | ✅ proved |
+| G-shift-transport | Shift: deterministic copy transport, U′ ≤ U + C·#contacts | 139–143 | SHIFT-b (landed) | ✅ proved |
+| G-shift-explore | Shift: exploration, labels, ties, coupling | 132–138 | SHIFT-a (landed) | 🟦 landed, audit pending |
+| G-shift | Prop shift: ½E[(F(a)−F(b))² − (F(a+1)−F(b))²] ≤ C J(h₀) | 122–150 | SHIFT-c1 (landed), SHIFT-c (landed) | 🟦 landed, audit pending |
+| G-top | Lemma top: |p−q| ≤ C(h+|D(p)−D(q)|), window count | 152–174 | TOPL (landed) | ✅ proved |
+| G-env | ψ₁ scale q, envelope R, records, trial scales | 176–192 | REC-1 (landed) | ✅ proved |
+| G-rot | Rotation invariance of passage-time laws | §§3–5 | CELL-ROT (landed) | ✅ proved |
+| G-connect | Dyadic connection at a trial scale | 201–210 | CELL-1 (landed) | ✅ proved |
+| G-cellpair | Two cells at ψ₁ level | 211 | CELL-2a (landed) | ✅ proved |
 | G-amp | slow / holder / amp at points; k-step moment | 213–227 | CELL-2b (running) | ⏳ in progress |
-| G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (running) | ⏳ in progress |
+| G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (planned), CELL-4 (running) | ⏳ in progress |
 | G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (running) | ⏳ in progress |
 | G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-SPIKE (planned) | · not started |
 | G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1 (planned) | · not started |
@@ -34,7 +34,7 @@
 | G-fast | Lemma fast: fast balls | 447–459 | FAST-1 (planned) | · not started |
 | G-polylower | Prop polylower: q(n) ≥ c n^{1/20} under (S) | 461–487 | POLY-1 (planned) | · not started |
 | G-many | Corollary many: many record scales | 489–499 | MANY-1 (planned) | · not started |
-| G-parity | Planar parity (side-crossing) lemma | 597–599 | GATE-a (landed) | 🟦 landed, audit pending |
+| G-parity | Planar parity (side-crossing) lemma | 597–599 | GATE-a (landed) | ✅ proved |
 | G-gate | Prop gate: local change makes p a contact (aff, side, access, last) | 501–663 | GATE-b (planned), GATE-c (planned), GATE-d (planned), GATE-e (planned) | · not started |
 | G-fresh | Lemma fresh | 670–687 | FRESH-1 (planned) | · not started |
 | G-usable | Lemma usable: P(𝒳_p) ≤ exp(−c(log h)²) | 689–728 | USABLE-1 (planned) | · not started |
@@ -49,6 +49,10 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 02:23 | `cc4a6f61a` | CDEV |
+| 2026-12-13 02:22 | `41a2044f3` | SHIFT-c |
+| 2026-12-13 02:18 | `31396e4c0` | SHIFT-a |
+| 2026-12-13 02:15 | `83b948f88` | LEDGER-1 |
 | 2026-12-13 02:14 | `46dbb0a6d` | CELL-2a, FINAL-4a |
 | 2026-12-13 02:13 | `afeea0c97` | SHIFT-c1 |
 | 2026-12-13 02:10 | `c07ff02b7` | CELL-1 |
@@ -73,6 +77,19 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 02:23 | 11,188 | 77 |
+| 2026-12-13 02:23 | 11,188 | 77 |
+| 2026-12-13 02:22 | 11,055 | 76 |
+| 2026-12-13 02:22 | 11,055 | 76 |
+| 2026-12-13 02:21 | 11,055 | 76 |
+| 2026-12-13 02:20 | 10,585 | 75 |
+| 2026-12-13 02:18 | 10,585 | 75 |
+| 2026-12-13 02:18 | 10,585 | 75 |
+| 2026-12-13 02:18 | 10,585 | 75 |
+| 2026-12-13 02:16 | 9,248 | 65 |
+| 2026-12-13 02:15 | 9,248 | 65 |
+| 2026-12-13 02:15 | 9,248 | 65 |
+| 2026-12-13 02:14 | 9,248 | 65 |
 | 2026-12-13 02:14 | 9,248 | 65 |
 | 2026-12-13 02:13 | 9,046 | 62 |
 | 2026-12-13 02:13 | 9,248 | 65 |
@@ -90,16 +107,3 @@
 | 2026-12-13 02:06 | 6,377 | 48 |
 | 2026-12-13 02:06 | 5,896 | 46 |
 | 2026-12-13 02:05 | 5,896 | 46 |
-| 2026-12-13 02:05 | 5,896 | 46 |
-| 2026-12-13 02:05 | 5,511 | 45 |
-| 2026-12-13 02:04 | 5,511 | 45 |
-| 2026-12-13 02:04 | 5,198 | 44 |
-| 2026-12-13 02:03 | 5,198 | 44 |
-| 2026-12-13 02:03 | 4,250 | 37 |
-| 2026-12-13 02:03 | 5,198 | 44 |
-| 2026-12-13 02:02 | 4,200 | 36 |
-| 2026-12-13 02:01 | 4,200 | 36 |
-| 2026-12-13 02:01 | 4,200 | 36 |
-| 2026-12-13 02:00 | 4,123 | 35 |
-| 2026-12-13 01:58 | 4,123 | 35 |
-| 2026-12-13 01:58 | 4,123 | 35 |

@@ -1,22 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="220" viewBox="0 0 760 220" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
 <rect width="760" height="220" rx="8" fill="#ffffff" stroke="rgba(11,11,11,0.10)"/>
-<text x="56" y="18" font-size="13" fill="#191919" font-weight="600">Lean lines on main: 9,248</text>
+<text x="56" y="18" font-size="13" fill="#191919" font-weight="600">Lean lines on main: 11,188</text>
 <text x="744" y="18" font-size="12" fill="#666666" text-anchor="end">provisional estimate of the total: ~58,075 lines</text>
 <line x1="56" x2="744" y1="186.0" y2="186.0" stroke="#c2c2c2" stroke-width="1"/>
 <text x="50" y="190.0" font-size="11" fill="#666666" text-anchor="end">0</text>
 <line x1="56" x2="744" y1="146.5" y2="146.5" stroke="#e7e7e7" stroke-width="1"/>
-<text x="50" y="150.5" font-size="11" fill="#666666" text-anchor="end">2,500</text>
+<text x="50" y="150.5" font-size="11" fill="#666666" text-anchor="end">5,000</text>
 <line x1="56" x2="744" y1="107.0" y2="107.0" stroke="#e7e7e7" stroke-width="1"/>
-<text x="50" y="111.0" font-size="11" fill="#666666" text-anchor="end">5,000</text>
+<text x="50" y="111.0" font-size="11" fill="#666666" text-anchor="end">10,000</text>
 <line x1="56" x2="744" y1="67.5" y2="67.5" stroke="#e7e7e7" stroke-width="1"/>
-<text x="50" y="71.5" font-size="11" fill="#666666" text-anchor="end">7,500</text>
+<text x="50" y="71.5" font-size="11" fill="#666666" text-anchor="end">15,000</text>
 <line x1="56" x2="744" y1="28.0" y2="28.0" stroke="#e7e7e7" stroke-width="1"/>
-<text x="50" y="32.0" font-size="11" fill="#666666" text-anchor="end">10,000</text>
+<text x="50" y="32.0" font-size="11" fill="#666666" text-anchor="end">20,000</text>
 <text x="56.0" y="208" font-size="11" fill="#666666" text-anchor="start">13 Dec 01:16</text>
-<text x="228.0" y="208" font-size="11" fill="#666666" text-anchor="middle">13 Dec 01:31</text>
-<text x="400.0" y="208" font-size="11" fill="#666666" text-anchor="middle">13 Dec 01:45</text>
-<text x="572.0" y="208" font-size="11" fill="#666666" text-anchor="middle">13 Dec 01:59</text>
-<text x="744.0" y="208" font-size="11" fill="#666666" text-anchor="end">13 Dec 02:14</text>
-<path d="M56.0,185.9 L72.4,185.2 L172.2,185.2 L177.6,183.6 L181.1,183.6 L197.5,162.8 L199.3,162.8 L251.8,157.5 L255.2,157.5 L255.8,146.2 L259.6,146.2 L291.9,145.6 L294.7,145.6 L302.5,145.6 L311.1,145.6 L311.5,145.6 L335.8,145.6 L360.2,145.6 L384.5,145.6 L408.9,145.6 L415.1,143.8 L419.1,143.8 L423.7,142.2 L426.4,142.2 L433.2,142.2 L457.6,142.2 L474.7,135.3 L478.3,135.3 L481.9,135.3 L506.3,135.3 L530.6,135.3 L532.2,132.0 L535.4,132.0 L555.0,132.0 L555.8,120.9 L559.2,120.9 L579.5,120.9 L586.9,119.6 L590.9,119.6 L603.9,119.6 L610.1,103.9 L610.1,118.8 L614.5,103.9 L628.2,103.9 L631.0,98.9 L636.0,98.9 L640.4,92.8 L644.8,92.8 L652.8,92.8 L657.4,85.2 L662.6,85.2 L677.1,85.2 L683.1,63.9 L683.1,76.0 L689.9,63.9 L690.3,53.4 L695.7,53.4 L701.5,53.4 L725.8,53.4 L732.2,49.5 L737.0,49.5 L737.4,39.9 L737.4,43.1 L744.0,39.9" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="744.0" cy="39.9" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="228.0" y="208" font-size="11" fill="#666666" text-anchor="middle">13 Dec 01:33</text>
+<text x="400.0" y="208" font-size="11" fill="#666666" text-anchor="middle">13 Dec 01:50</text>
+<text x="572.0" y="208" font-size="11" fill="#666666" text-anchor="middle">13 Dec 02:06</text>
+<text x="744.0" y="208" font-size="11" fill="#666666" text-anchor="end">13 Dec 02:23</text>
+<path d="M56.0,186.0 L70.1,185.6 L155.8,185.6 L160.5,184.8 L163.5,184.8 L177.6,174.4 L179.2,174.4 L224.3,171.8 L227.2,171.8 L227.7,166.1 L231.0,166.1 L258.7,165.8 L261.1,165.8 L267.8,165.8 L275.2,165.8 L275.6,165.8 L296.5,165.8 L317.4,165.8 L338.3,165.8 L359.3,165.8 L364.6,164.9 L368.0,164.9 L372.0,164.1 L374.4,164.1 L380.2,164.1 L401.1,164.1 L415.9,160.6 L419.0,160.6 L422.0,160.6 L443.0,160.6 L463.9,160.6 L465.3,159.0 L468.0,159.0 L484.8,159.0 L485.5,153.4 L488.4,153.4 L505.9,153.4 L512.3,152.8 L515.7,152.8 L526.8,152.8 L532.2,144.9 L532.2,152.4 L535.9,144.9 L547.8,144.9 L550.2,142.5 L554.5,142.5 L558.2,139.4 L562.0,139.4 L568.9,139.4 L572.8,135.6 L577.3,135.6 L589.8,135.6 L594.9,124.9 L594.9,131.0 L600.8,124.9 L601.1,119.7 L605.7,119.7 L610.7,119.7 L631.6,119.7 L637.1,117.8 L641.3,117.8 L641.6,112.9 L641.6,114.5 L647.3,112.9 L652.7,112.9 L658.1,112.9 L658.9,112.9 L673.7,112.9 L690.8,102.4 L693.6,102.4 L694.6,102.4 L715.7,102.4 L725.0,98.7 L729.9,98.7 L736.8,98.7 L740.6,97.6 L744.0,97.6" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="744.0" cy="97.6" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 </svg>
