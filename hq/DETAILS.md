@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 14:56 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 14:58 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 14:56 | `3d60695db` | CB-RECORD |
 | 2026-12-13 14:52 | `62b320a1d` | CU-RUNS |
 | 2026-12-13 14:51 | `89a214738` | CM-DEFS |
 | 2026-12-13 14:50 | `514871164` | CV-BOX, CV-RENORM |
@@ -400,6 +401,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 14:56 | 204,810 | 1276 |
 | 2026-12-13 14:54 | 204,810 | 1276 |
 | 2026-12-13 14:53 | 204,810 | 1276 |
 | 2026-12-13 14:52 | 204,810 | 1276 |
@@ -429,7 +431,6 @@
 | 2026-12-13 14:05 | 204,810 | 1276 |
 | 2026-12-13 14:03 | 204,810 | 1276 |
 | 2026-12-13 14:01 | 204,810 | 1276 |
-| 2026-12-13 13:59 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -441,20 +442,20 @@
 | CA-INIT | A | · not started |
 | CA-ITER | A | · not started |
 | CA-MAIN | A | · not started |
-| CA-MONGE | A | ⏳ in progress |
+| CA-MONGE | A | · not started |
 | CA-RATE | A | · not started |
 | CA-TILT | A | · not started |
 | CB-CELL | B | · not started |
 | CB-CENTRAL | B | · not started |
 | CB-DET | B | · not started |
 | CB-FORCE | B | · not started |
-| CB-FRAME | B | · not started |
+| CB-FRAME | B | ⏳ in progress |
 | CB-LARGE | B | · not started |
 | CB-LOCAL | B | · not started |
 | CB-LOWER | B | · not started |
-| CB-PAIR | B | · not started |
+| CB-PAIR | B | ⏳ in progress |
 | CB-POSVANISH | B | · not started |
-| CB-RECORD | B | · not started |
+| CB-RECORD | B | 🟦 landed, audit pending |
 | CB-SCALES | B | 🟦 landed, audit pending |
 | CB-SHAPE | B | 🟦 landed, audit pending |
 | CB-SMOOTH | B | · not started |
@@ -516,11 +517,28 @@
 | CF-DECOUPLE | F1 | ⏳ in progress |
 | CF-GCOV | F1 | · not started |
 | CF-GDENS | F1 | ⏳ in progress |
-| CF-GSHIFT | F1 | ⏳ in progress |
+| CF-GSHIFT | F1 | · not started |
 | CF-GWALK | F1 | 🟦 landed, audit pending |
 | CF-NET | F1 | · not started |
 | CF-SEPARATE | F1 | · not started |
 | CF-TWIN | F1 | · not started |
+| CG-ATTAIN | G1a | · not started |
+| CG-CENTER | G1a | · not started |
+| CG-COMPACT | G1a | · not started |
+| CG-CONTRACT | G1a | · not started |
+| CG-DEFS | G1a | · not started |
+| CG-ENDS | G1a | · not started |
+| CG-EQUAL | G1a | · not started |
+| CG-FREQ | G1a | · not started |
+| CG-GOAL | G1a | · not started |
+| CG-JOINED | G1a | · not started |
+| CG-LABELS | G1a | · not started |
+| CG-ONE | G1a | · not started |
+| CG-OPTIONS | G1a | · not started |
+| CG-SHORT | G1a | · not started |
+| CG-TEL | G1a | · not started |
+| CG-TRANSFER | G1a | · not started |
+| CG-WHOLE | G1a | · not started |
 | CJ-ASM-SHAPE | F2 | · not started |
 | CJ-ASM-SIZE | F2 | · not started |
 | CJ-BM | F2 | · not started |
@@ -554,7 +572,7 @@
 | CM-UNITS | G2a | · not started |
 | CM-VMAIN | G2a | · not started |
 | CU-DEF | U1 | 🟦 landed, audit pending |
-| CU-EXPLORE | U1 | ⏳ in progress |
+| CU-EXPLORE | U1 | · not started |
 | CU-RUNS | U1 | 🟦 landed, audit pending |
 | CU-SHARP | U1 | · not started |
 | CU-SUPER | U1 | · not started |
@@ -564,7 +582,7 @@
 | CV-COUNT | U2 | · not started |
 | CV-HALF | U2 | 🟦 landed, audit pending |
 | CV-HIGHWAY | U2 | 🟦 landed, audit pending |
-| CV-MODB | U2 | · not started |
+| CV-MODB | U2 | ⏳ in progress |
 | CV-MODU | U2 | · not started |
 | CV-RENORM | U2 | 🟦 landed, audit pending |
 | CV-STRICT | U2 | · not started |
@@ -597,5 +615,5 @@
 | CZ-DEFS | FOUND | 🟦 landed, audit pending |
 | CZ-LAYER | FOUND | ⏳ in progress |
 | CZ-PRED | FOUND | · not started |
-| CZ-SAMPLE | FOUND | ⏳ in progress |
+| CZ-SAMPLE | FOUND | · not started |
 | CZ-USEFUL | FOUND | 🟦 landed, audit pending |
