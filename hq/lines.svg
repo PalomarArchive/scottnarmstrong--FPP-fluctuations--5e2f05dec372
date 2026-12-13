@@ -13,10 +13,10 @@
 <line x1="56" x2="744" y1="28.0" y2="28.0" stroke="#e7e7e7" stroke-width="1"/>
 <text x="50" y="32.0" font-size="11" fill="#666666" text-anchor="end">4,000</text>
 <text x="56.0" y="208" font-size="11" fill="#666666" text-anchor="start">13 Dec 01:16</text>
-<text x="228.0" y="208" font-size="11" fill="#666666" text-anchor="middle">13 Dec 01:25</text>
-<text x="400.0" y="208" font-size="11" fill="#666666" text-anchor="middle">13 Dec 01:34</text>
-<text x="572.0" y="208" font-size="11" fill="#666666" text-anchor="middle">13 Dec 01:43</text>
-<text x="744.0" y="208" font-size="11" fill="#666666" text-anchor="end">13 Dec 01:52</text>
-<path d="M56.0,185.8 L82.4,183.9 L243.6,183.9 L252.3,180.0 L258.1,180.0 L284.6,128.0 L287.5,128.0 L372.3,114.9 L377.8,114.9 L378.7,86.4 L384.8,86.4 L437.1,85.1 L441.6,85.1 L454.2,85.1 L468.0,85.1 L468.7,85.1 L508.0,85.1 L547.3,85.1 L586.7,85.1 L626.0,85.1 L636.0,80.5 L642.4,80.5 L649.9,76.4 L654.4,76.4 L665.3,76.4 L704.7,76.4 L732.4,59.1 L738.2,59.1 L744.0,59.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<text x="228.0" y="208" font-size="11" fill="#666666" text-anchor="middle">13 Dec 01:26</text>
+<text x="400.0" y="208" font-size="11" fill="#666666" text-anchor="middle">13 Dec 01:35</text>
+<text x="572.0" y="208" font-size="11" fill="#666666" text-anchor="middle">13 Dec 01:44</text>
+<text x="744.0" y="208" font-size="11" fill="#666666" text-anchor="end">13 Dec 01:54</text>
+<path d="M56.0,185.8 L81.0,183.9 L233.5,183.9 L241.7,180.0 L247.2,180.0 L272.2,128.0 L275.0,128.0 L355.2,114.9 L360.4,114.9 L361.3,86.4 L367.1,86.4 L416.5,85.1 L420.7,85.1 L432.6,85.1 L445.7,85.1 L446.4,85.1 L483.6,85.1 L520.8,85.1 L558.0,85.1 L595.2,85.1 L604.6,80.5 L610.7,80.5 L617.7,76.4 L622.0,76.4 L632.4,76.4 L669.6,76.4 L695.8,59.1 L701.3,59.1 L706.8,59.1 L744.0,59.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
 <circle cx="744.0" cy="59.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 </svg>
