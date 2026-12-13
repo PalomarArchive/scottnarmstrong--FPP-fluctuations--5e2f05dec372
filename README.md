@@ -19,7 +19,18 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 05:20 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 05:21 UTC (refreshed every few minutes).*
+
+Two campaigns run in this repository.
+
+| Campaign | Source | Root theorems | Progress |
+|---|---|---|---|
+| **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 39 of 40 nodes proved |
+| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 proposed, statement audits passed, **awaiting your approval**: [exact Lean](hq/LATTICE-ROOTS.md) | 0 of 72 nodes proved · 4 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+
+![lattice progress](hq/progress-lattice.svg)
+
+## Continuum campaign
 
 **Progress: 39 of 40 graph nodes proved (98%) · 0 landed and awaiting audit · 1 in progress · 0 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -58,8 +69,8 @@ Exact Lean text of every proposed root and definition, with plain readings: [hq/
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| audit-AUD-31 | Opus | claude-13 | 1 min |
-| audit-AUD-32 | Opus | claude-14 | 0 min |
+| audit-AUD-31 | Opus | claude-13 | 2 min |
+| audit-AUD-32 | Opus | claude-14 | 1 min |
 
 ### Recent landings
 
