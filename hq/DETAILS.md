@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 03:28 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 03:30 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@
 | G-amp | slow / holder / amp at points; k-step moment | 213–227 | CELL-2b (landed), EPS-POS (landed) | ✅ proved |
 | G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (landed), CELL-3b (landed), CELL-4 (landed), EPS-POS (landed) | ✅ proved |
 | G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (landed), TUBE-F (landed), EPS-POS (landed) | ✅ proved |
-| G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-0 (landed), RATIO-EXT (landed), ARR-A (landed), ARR-B (landed), ARR-C (landed), ARR-E (landed), ARR-LA (landed), ARR-1 (landed), ARR-2 (landed), ARR-3 (landed), ARR-4 (landed), ARR-L (running) | ⏳ in progress |
+| G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-0 (landed), RATIO-EXT (landed), ARR-A (landed), ARR-B (landed), ARR-C (landed), ARR-E (landed), ARR-LA (landed), ARR-1 (landed), ARR-2 (landed), ARR-3 (landed), ARR-4 (landed), ARR-L (planned) | ⏳ in progress |
 | G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1a (landed), NEG-1b (landed) | 🟦 landed, audit pending |
 | G-ratio | Prop ratio: (t/s)^ρ ≤ R(t)/R(s) ≤ C(t/s)^{7/10} | 316–354 | RATIO-1a (landed), RATIO-1b (landed), RATIO-2a (landed), RATIO-1c (landed) | 🟦 landed, audit pending |
 | G-exp | Lemma exp: moment and tail at finite lengths | 360–379 | EXP-1 (landed), EXP-2 (planned) | ⏳ in progress |
@@ -119,6 +119,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 03:28 | 36,606 | 232 |
 | 2026-12-13 03:26 | 36,606 | 232 |
 | 2026-12-13 03:26 | 36,606 | 232 |
 | 2026-12-13 03:26 | 36,241 | 231 |
@@ -148,4 +149,3 @@
 | 2026-12-13 03:13 | 27,262 | 182 |
 | 2026-12-13 03:12 | 27,262 | 182 |
 | 2026-12-13 03:12 | 27,262 | 182 |
-| 2026-12-13 03:11 | 26,825 | 180 |
