@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 03:20 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 03:22 UTC (refreshed every few minutes).*
 
-**Progress: 24 of 40 graph nodes proved (60%) · 3 landed and awaiting audit · 9 in progress · 4 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 24 of 40 graph nodes proved (60%) · 3 landed and awaiting audit · 8 in progress · 5 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -34,23 +34,26 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (8)
+### Workers now (9)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| ARR-L | Sol medium | codex-2 | 1 min |
-| FINAL-4 | Sol medium | codex-2 | 1 min |
-| NEG-1b | Sol medium | codex-2 | 1 min |
-| RATIO-1a | Sol medium | codex-2 | 1 min |
-| RATIO-1c | Sol medium | codex-2 | 1 min |
-| SLAB-1b | Sol medium | codex-2 | 1 min |
-| audit-AUD-17 | Opus | claude-14 | 0 min |
-| audit-AUD-18 | Opus | claude-3 | 0 min |
+| ARR-L | Sol medium | codex-2 | 3 min |
+| NEG-1b | Sol medium | codex-2 | 3 min |
+| RATIO-1a | Sol medium | codex-2 | 3 min |
+| RATIO-1c | Sol medium | codex-2 | 3 min |
+| audit-AUD-17 | Opus | claude-14 | 2 min |
+| audit-AUD-18 | Opus | claude-3 | 2 min |
+| audit-AUD-19 | Opus | claude-13 | 0 min |
+| audit-AUD-20 | Opus | claude-13 | 1 min |
+| audit-AUD-21 | Opus | claude-3 | 1 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 03:20 | ARR-4 | pressure of the prelimit fields (slab cutting, domination, mean limit) and the chain lemma |
+| 03:20 | ARR-LA | abstract limit assemblies (time shift, convergence in measure, composability with R1-04 coercivity, independence, pressure) |
 | 03:17 | MANY-2a | Corollary many, second assertion, unconditional (assembly with polylower) |
 | 03:15 | FLAT-1 | Lemma flat (mean lower bound by concatenation, fourth moment via AB slab comparison, Gaussian escape bound) |
 | 03:15 | POLY-1 | Proposition polylower (q_s ≥ s^c under (S), by resampling) |
@@ -62,13 +65,11 @@ Gaussian white noise or Poisson noise):
 | 03:10 | RATIO-EXT | Lemmas cells and tube at every fixed ratio s/L ≤ c₂ (R-ARR-1 extension) |
 | 03:09 | RATIO-2a | Proposition ratio iteration (envelope lower comparison; growth bound from (fixed)) |
 | 03:08 | ARR-B | integrals and independence through weak limits (truncation; limits in law and in measure; finite rational evaluations) |
-| 03:05 | ARR-A | compactness of modulus sets, continuity of functionals, tightness ⇒ convergent subsequence, Portmanteau wrappers |
 
 ### Audits
 
 | Audit | Verdict | Finished |
 |---|---|---|
-| audit-AUD-19 | no verdict | 03:19 |
 | audit-AUD-16 | PASS | 03:10 |
 | audit-AUD-15 | PASS | 03:09 |
 | audit-AUD-14 | PASS | 02:58 |
@@ -76,6 +77,7 @@ Gaussian white noise or Poisson noise):
 | audit-AUD-13 | PASS | 02:53 |
 | audit-AUD-10 | FAIL | 02:42 |
 | audit-AUD-11 | PASS | 02:42 |
+| audit-AUD-9 | PASS | 02:28 |
 
 ![Lean lines](hq/lines.svg)
 
