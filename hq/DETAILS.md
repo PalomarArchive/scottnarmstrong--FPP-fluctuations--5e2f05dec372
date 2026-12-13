@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 07:28 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 07:31 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -71,7 +71,7 @@
 | L-LAT-6 | Prop poly ⇒ Thm increments (spatial second moments) | lattice.tex 428–481 | 1,750 | P-JPOLY (planned) | · not started |
 | L-LAT-7 | exponential estimate by disjoint paths | lattice.tex 482–503 | 1,000 | X-BKFKG (landed) | 🟦 landed, audit pending |
 | L-COR-2 | inputs: ordinary bounds by entropy tensorization (via aperture §3), strict comparison, BK | corridors.tex 133–157 | 1,000 | X-STRIP-a (landed), X-STRIP-b (landed), X-STRIP-c (landed), X-CLASS (landed) | 🟦 landed, audit pending |
-| L-COR-3 | uniform rate function for small savings; Prop rates, Lemma covers | corridors.tex 158–231 | 2,500 | COR-COVER (planned), COR-RATE (planned), COR-SAVINGS (planned), COR-THIN (running) | ⏳ in progress |
+| L-COR-3 | uniform rate function for small savings; Prop rates, Lemma covers | corridors.tex 158–231 | 2,500 | COR-COVER (planned), COR-RATE (planned), COR-SAVINGS (planned), COR-THIN (landed) | ⏳ in progress |
 | L-COR-4 | Lemma finitelower; Prop onevstwo (one fast crossing against two disjoint ones) | corridors.tex 232–308 | 2,500 | COR-CROSS (planned), COR-TUBE (planned) | · not started |
 | L-COR-5/6 | regular squares, fresh fillings; Lemma top, eraselemma | corridors.tex 309–404 | 2,500 | COR-CHART (landed), COR-COARSE (planned), COR-CONTACT (planned), COR-ERASE (planned), COR-FILL (planned), COR-PLANAR (planned) | ⏳ in progress |
 | L-COR-7 | Lemma activation | corridors.tex 405–458 | 1,750 | COR-ACTIVATE (planned) | · not started |
@@ -97,7 +97,7 @@
 | L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (planned), INT-SOFT (planned), POW-ENDPOINT (planned), POW-MOVE (planned), POW-SAVE (planned) | · not started |
 | L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | INT-EPI (planned), INT-EPIPROPS (planned), INT-LAWS (planned), INT-LIMIT-LOGIC (landed) | ⏳ in progress |
 | L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (planned), INT-SPARSE-COUNT (planned) | ⏳ in progress |
-| L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (planned), INT-LOCAL-EVENT (planned), INT-MOMENTS (running), INT-RECORD (planned) | ⏳ in progress |
+| L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (planned), INT-MOMENTS (running), INT-RECORD (running) | ⏳ in progress |
 | L-INT-7 | Thm main (A), Thm regular (B), Cor power (= A-L3, A-L4a/b) | intrinsic.tex 618–640 | 1,250 | INT-MOMENTS (running), INT-POWERSCALE (landed), INT-REGULAR (planned) | ⏳ in progress |
 | L-REG-1 | inputs; extension to ` | regularity.tex 149–174 | 1,000 | REG-INPUTS (planned) | · not started |
 | L-REG-2 | the flat minimum `X_n`: existence, `0 ≤ EX_n`, `E(X_n)_+ ≤ CQ_n` (LLN/Borel–Cantelli) | regularity.tex 176–192 | 1,250 | REG-FLAT (planned), REG-FLATMEAN (planned), REG-GREEDY (planned) | · not started |
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 07:30 | `2520441fc` | COR-THIN |
+| 2026-12-13 07:29 | `acca52319` | INT-CONDITION |
 | 2026-12-13 07:28 | `f250c4798` | REG-PATHS |
 | 2026-12-13 07:26 | `042df31e3` | INT-LIMIT-LOGIC, POW-DEDUCE |
 | 2026-12-13 07:25 | `5255f737b` | COR-CHART, P-EXPL |
@@ -240,6 +242,11 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 07:30 | 64,654 | 446 |
+| 2026-12-13 07:29 | 64,654 | 446 |
+| 2026-12-13 07:29 | 64,196 | 445 |
+| 2026-12-13 07:29 | 64,196 | 445 |
+| 2026-12-13 07:28 | 63,689 | 441 |
 | 2026-12-13 07:28 | 63,689 | 441 |
 | 2026-12-13 07:27 | 63,689 | 441 |
 | 2026-12-13 07:26 | 63,346 | 440 |
@@ -265,8 +272,3 @@
 | 2026-12-13 07:21 | 58,044 | 403 |
 | 2026-12-13 07:20 | 57,517 | 398 |
 | 2026-12-13 07:20 | 57,517 | 398 |
-| 2026-12-13 07:20 | 57,517 | 398 |
-| 2026-12-13 07:18 | 57,368 | 396 |
-| 2026-12-13 07:18 | 57,368 | 396 |
-| 2026-12-13 07:17 | 57,368 | 396 |
-| 2026-12-13 07:17 | 57,108 | 395 |

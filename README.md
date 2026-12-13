@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 07:28 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 07:31 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 12 of 72 nodes proved · 7 landed, audit pending · 22 in progress · 31 not started · 19,030 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 12 of 72 nodes proved · 7 landed, audit pending · 22 in progress · 31 not started · 19,995 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -70,26 +70,29 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (11)
+### Workers now (12)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| COR-THIN | Sol medium | codex-2 | 7 min |
-| INT-MOMENTS | Sol medium | codex-2 | 0 min |
-| P-CELLS-SIZE | Sol medium | codex-2 | 6 min |
-| P-CRUDE | Sol medium | codex-2 | 5 min |
-| P-MOVE-TRACE | Sol medium | codex-2 | 2 min |
-| POW-TEST | Sol medium | codex-2 | 11 min |
-| POW-WIDTH | Sol medium | codex-2 | 10 min |
-| SC-SWAP | Sol medium | codex-2 | 4 min |
-| SC-TAIL | Sol medium | codex-2 | 3 min |
-| SC-WIDTH | Sol medium | codex-2 | 1 min |
-| arch-LATS2 | Sol medium | codex-2 | 16 min |
+| INT-MOMENTS | Sol medium | codex-2 | 2 min |
+| INT-POWER-ASSEMBLY | Sol medium | codex-2 | 1 min |
+| INT-RECORD | Sol medium | codex-2 | 0 min |
+| P-CELLS-SIZE | Sol medium | codex-2 | 8 min |
+| P-CRUDE | Sol medium | codex-2 | 7 min |
+| P-MOVE-TRACE | Sol medium | codex-2 | 4 min |
+| POW-TEST | Sol medium | codex-2 | 13 min |
+| POW-WIDTH | Sol medium | codex-2 | 12 min |
+| SC-SWAP | Sol medium | codex-2 | 6 min |
+| SC-TAIL | Sol medium | codex-2 | 5 min |
+| SC-WIDTH | Sol medium | codex-2 | 3 min |
+| arch-LATS2 | Sol medium | codex-2 | 18 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 07:30 | COR-THIN | Packet COR-THIN (finite-coordinate minimum thinning) (1 theorems) |
+| 07:29 | INT-CONDITION | Packet INT-CONDITION (Monotone coupling for local decreasing events) (2 theorems) |
 | 07:28 | REG-PATHS | Packet REG-PATHS (REG-7/8 infrastructure) (4 theorems) |
 | 07:26 | INT-LIMIT-LOGIC | Packet INT-LIMIT-LOGIC (The supporting line, sparse zeros and space superadditivity) (3 theorems) |
 | 07:26 | POW-DEDUCE | Packet POW-DEDUCE (POW-8) (2 theorems) |
@@ -99,9 +102,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 07:23 | P-CONTACT-b | the two planar theorems) (9 theorems) |
 | 07:23 | SC-SCALE | the scales with a parameter, Lemma `scalelem`) (19 theorems) |
 | 07:22 | INT-POWERSCALE | Packet INT-POWERSCALE (Power bounds and deterministic inverse) (4 theorems) |
-| 07:21 | SC-REGDET | Theorem B, the deterministic half) (5 theorems) |
-| 07:21 | SC-SUMTAIL | the cost of a collection of steps, eq. `sumtail`) (1 theorems) |
-| 07:20 | INT-HYPER | Packet INT-HYPER (Compact hyperspace and law subsequences) (3 theorems) |
 
 ### Audits
 
