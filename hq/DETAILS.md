@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:59 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 18:01 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 18:00 | `38db29f15` | CX-OUTSIDE |
 | 2026-12-13 17:57 | `f8d2909a6` | CM-OLD, FINW-09 |
 | 2026-12-13 17:54 | `8b5299d81` | CX-EXP |
 | 2026-12-13 17:51 | `10b785de5` | CK-MANY |
@@ -517,6 +518,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:59 | 204,810 | 1276 |
 | 2026-12-13 17:57 | 204,810 | 1276 |
 | 2026-12-13 17:55 | 204,810 | 1276 |
 | 2026-12-13 17:53 | 204,810 | 1276 |
@@ -546,7 +548,6 @@
 | 2026-12-13 17:12 | 204,810 | 1276 |
 | 2026-12-13 17:10 | 204,810 | 1276 |
 | 2026-12-13 17:08 | 204,810 | 1276 |
-| 2026-12-13 17:06 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -636,7 +637,7 @@
 | CF-GDENS | F1 | ✅ proved |
 | CF-GSHIFT | F1 | ✅ proved |
 | CF-GWALK | F1 | ✅ proved |
-| CF-NET | F1 | ⏳ in progress |
+| CF-NET | F1 | · not started |
 | CF-SEPARATE | F1 | ✅ proved |
 | CF-TWIN | F1 | · not started |
 | CG-ATTAIN | G1a | ✅ proved |
@@ -697,7 +698,7 @@
 | CM-MASS | G2a | ⏳ in progress |
 | CM-OLD | G2a | ◐ conditional (finishing packet pending) |
 | CM-PRESC | G2a | ✅ proved |
-| CM-PRICE | G2a | 🟦 landed, audit pending |
+| CM-PRICE | G2a | ✅ proved |
 | CM-REPAIR | G2a | ✅ proved |
 | CM-RUNS | G2a | ⏳ in progress |
 | CM-STRICT | G2a | ✅ proved |
@@ -719,7 +720,7 @@
 | CV-MODU | U2 | ✅ proved |
 | CV-RENORM | U2 | ✅ proved |
 | CV-STRICT | U2 | ✅ proved |
-| CX-ATTAIN | G2b | 🟦 landed, audit pending |
+| CX-ATTAIN | G2b | ✅ proved |
 | CX-CANCEL | G2b | ◐ conditional (finishing packet pending) |
 | CX-COUNT | G2b | ✅ proved |
 | CX-DECIDE | G2b | ✅ proved |
@@ -730,16 +731,16 @@
 | CX-LIST | G2b | ✅ proved |
 | CX-LOCAL | G2b | ✅ proved |
 | CX-NONE | G2b | ⏳ in progress |
-| CX-OUTSIDE | G2b | · not started |
+| CX-OUTSIDE | G2b | ◐ conditional (finishing packet pending) |
 | CX-PRESERVE | G2b | ⏳ in progress |
-| CX-PROTECT | G2b | ⏳ in progress |
+| CX-PROTECT | G2b | · not started |
 | CX-RESP | G2b | · not started |
 | CX-RESTORE | G2b | · not started |
 | CX-SEP | G2b | ✅ proved |
 | CX-SPLICE | G2b | · not started |
 | CX-SWAP | G2b | ✅ proved |
 | CX-TYPA | G2b | · not started |
-| CX-TYPB | G2b | · not started |
+| CX-TYPB | G2b | ⏳ in progress |
 | CX-UPPER | G2b | ⏳ in progress |
 | CX-VECTOR | G2b | ⏳ in progress |
 | CX-XDEFS | G2b | ✅ proved |
