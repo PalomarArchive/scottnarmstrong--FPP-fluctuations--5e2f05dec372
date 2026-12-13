@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 09:20 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 09:21 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 25 of 72 nodes proved · 17 landed, audit pending · 24 in progress · 6 not started · 99,499 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 25 of 72 nodes proved · 17 landed, audit pending · 24 in progress · 6 not started · 99,732 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -74,23 +74,24 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| COR-COUNT | Sol medium | codex-2 | 6 min |
-| INT-MAIN | Sol medium | codex-2 | 0 min |
-| INT-NOMEET-DOMAIN | Sol medium | codex-2 | 8 min |
-| INT-NOMEET-SEPARATION | Sol medium | codex-2 | 5 min |
-| P-TIGHT | Sol medium | codex-2 | 12 min |
-| POW-ENDPOINT | Sol medium | codex-2 | 5 min |
-| POW-SHRINK | Sol medium | codex-2 | 23 min |
-| POW-TRANSFER-b | Sol medium | codex-2 | 22 min |
-| POW-TREE | Sol medium | codex-2 | 30 min |
-| REG-LOW | Sol medium | codex-2 | 8 min |
-| SC-CENTRAL | Sol medium | codex-2 | 14 min |
-| arch-LATI2a | Sol medium | codex-2 | 16 min |
+| COR-COUNT | Sol medium | codex-2 | 7 min |
+| INT-GROWTH | Sol medium | codex-2 | 0 min |
+| INT-MAIN | Sol medium | codex-2 | 1 min |
+| INT-NOMEET-DOMAIN | Sol medium | codex-2 | 10 min |
+| INT-NOMEET-SEPARATION | Sol medium | codex-2 | 7 min |
+| INT-WINDOW | Sol medium | codex-2 | 0 min |
+| P-TIGHT | Sol medium | codex-2 | 13 min |
+| POW-ENDPOINT | Sol medium | codex-2 | 6 min |
+| POW-SHRINK | Sol medium | codex-2 | 24 min |
+| POW-TRANSFER-b | Sol medium | codex-2 | 23 min |
+| POW-TREE | Sol medium | codex-2 | 31 min |
+| REG-LOW | Sol medium | codex-2 | 9 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 09:21 | COR-ACTIVATE-b | Packet COR-ACTIVATE-b (shared witnesses for activation and the bad-chain tail; requested by COR-COUNT) (1 theorems) |
 | 09:20 | INT-NOMEET-SAVE | Packet INT-NOMEET-SAVE (Positive integrated saving at a meeting) (0 theorems) |
 | 09:20 | INT-NOMEET-SCALE | Packet INT-NOMEET-SCALE (Scale powers and ordered-offer estimates) (0 theorems) |
 | 09:20 | P-TAILS-BLOCK | Packet P-TAILS-BLOCK (block-scale stretched-tail estimate) (0 theorems) |
@@ -104,8 +105,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 09:10 | INT-NOMEET-FRAME | Packet INT-NOMEET-FRAME (Physical offers, minima and lag witness) (2 theorems) |
 | 09:10 | P-ERASE-fin | prove the deferred deliverables of P-ERASE) (3 theorems) |
 | 09:10 | POW-GAIN | Packet POW-GAIN (POW-4) (0 theorems) |
-| 09:10 | COR-ACTIVATE | Packet COR-ACTIVATE (one contact survives and is near the last possible arrivals) (1 theorems) |
-| 09:10 | INT-CELL | Packet INT-CELL (Uniform deficit and localization) (1 theorems) |
 
 ### Audits
 
