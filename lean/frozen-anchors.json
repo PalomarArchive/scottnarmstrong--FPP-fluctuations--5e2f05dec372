@@ -169,7 +169,7 @@
    },
    "source": {
     "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
-    "range": "intrinsic.tex:101-106"
+    "range": "intrinsic.tex:106"
    },
    "contract": {
     "id": "fpp.lattice.def.vtx",
@@ -198,7 +198,7 @@
    },
    "source": {
     "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
-    "range": "intrinsic.tex:101-106"
+    "range": "intrinsic.tex:106"
    },
    "contract": {
     "id": "fpp.lattice.def.pt2",
@@ -227,7 +227,7 @@
    },
    "source": {
     "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
-    "range": "intrinsic.tex:101-103"
+    "range": "intrinsic.tex:87"
    },
    "contract": {
     "id": "fpp.lattice.def.slopeCost",
@@ -369,8 +369,8 @@
     "approval_version": "1"
    },
    "source": {
-    "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
-    "range": "intrinsic.tex:101-106; regularity.tex:107-113"
+    "revision": "sha256:efd07f9f7f52dc1aa1480f3f418c9001a15a0aef7a314dba2f393d2c5f434491; sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
+    "range": "regularity.tex:112; intrinsic.tex:124"
    },
    "contract": {
     "id": "fpp.lattice.def.IsC1HolderOnCircle",
@@ -834,7 +834,7 @@
     "approval_version": "1"
    },
    "source": {
-    "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
+    "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b; sha256:fbb41bf6815ba247f1155ef8d8d7e6032d5b4967918577d3e897c60f70779a3d",
     "range": "intrinsic.tex:127-132; aperture.tex:70-83,655-663"
    },
    "contract": {
