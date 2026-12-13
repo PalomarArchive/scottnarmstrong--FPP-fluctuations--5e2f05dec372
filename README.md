@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 05:40 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 05:42 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -70,19 +70,21 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (4)
+### Workers now (5)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| D-CVX | Sol medium | codex-2 | 3 min |
-| X-CLASS | Sol medium | codex-3 | 3 min |
-| X-STRIP-a | Sol medium | codex-2 | 3 min |
-| X-STRIP-b | Sol medium | codex-3 | 3 min |
+| D-CVX | Sol medium | codex-2 | 5 min |
+| X-CLASS | Sol medium | codex-3 | 5 min |
+| X-STRIP-a | Sol medium | codex-2 | 5 min |
+| X-STRIP-b | Sol medium | codex-3 | 5 min |
+| audit-AUD-34 | Opus | claude-14 | 1 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 05:41 | MANIFEST-LAT | lattice manifest provenance (AUD-33 defects 1–3): IsC1HolderOnCircle cites regularity.tex:112 (+ intrinsic.tex:124) with both hashes; A-L6D records the intrinsic and aperture hashes; exact ranges for slopeCost, vtx, pt2. No frozen file changes. |
 | 05:39 | DEP-FPPG | FPP-Geodesics @9e730be as pinned lake dependency AhlbergHoffman for the lattice campaign (D-18); narrow AhlbergHoffman.* imports admitted, umbrella/Tools/Audit refused (guard, unit test, mutations); AGENTS.md updated |
 | 05:28 | FREEZE-LAT | Scott approved the seven lattice roots (D-17: &quot;approve all seven&quot;): A-L1D..A-L6D frozen DRAFT_SORRY; the seven definitions frozen SEALED; scaleR_spec, scaleR_unique frozen and SEALED from LD-R (AUD-31 PASS) |
 | 05:19 | LD-C1 | Hölder slope-chart derivative ⇒ IsC1HolderOnCircle; IsC1HolderOnCircle ⇔ angular C^{1,α} (node D-C1, AUD-29 note 3) |
@@ -91,7 +93,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 05:12 | LAT-DEFS3 | scaleR docstring — uniqueness holds for every norm (AUD-29 source note 1) |
 | 05:09 | LEDGER-D16 | decisions D-13 (arr limit route), D-14 (§6–7 architecture), D-15 (lattice campaign opened, targets), D-16 (Scott&#x27;s lattice rulings: D regime, A-L6D, no peano, gradient C^{1,α}, A-L5D pilot) |
 | 05:08 | LD-UC | lattice slope-chart homogeneity μ(n,y)=n g(y/n); (G) δ=1 ⇔ two-sided quadratic d_t bounds (node D-UC) |
-| 05:06 | LAT-DEFS2 | minWeight takes [IsProbabilityMeasure F], definitionally FPP-Geodesics weightEssInf (AUD-30 note 4) |
 
 ### Audits
 
