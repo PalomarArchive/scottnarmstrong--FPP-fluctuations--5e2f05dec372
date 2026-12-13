@@ -100,3 +100,9 @@ Other files concern Poisson point models and a directed Gaussian action. Their a
 ## Selecting the radius and exchanging the two samples
 
 [Exchange v1](archive/20261213T072200Z/exchange.tex) proposes a proof of (7.2) of Marks. The law-preserving swap is selected by the first success test in Section 4. The randomized changes in Gates are used only to estimate the weight of an unsuccessful search. Proposition 5.3 checks that these changes preserve both the local quantities and all earlier decisions. Lemma 6.1 counts opportunities before the first success. Section 7 then uses the sign change under the swap. These steps and their dependencies are discussed in the [self-review](AUDIT.md).
+
+## Extended lattice working copy
+
+[Extended v1](archive/20261213T115242Z/extended.pdf) and its [source](archive/20261213T115242Z/extended.tex) preserve the 201-page working version for discussion. Sections 2–31 contain the argument for the fluctuation and curvature theorem. Sections 32–43 discuss deviations, geodesics, coalescence, collisions at a prescribed column, and local Brownian limits. These are proposed results. The review through Exchange does not cover the additional claims.
+
+The intermediate typesetting job used a temporary output name subsequently reused for a partial build. This copy recompiles the saved source with the same section selection. The component digests match the earlier build record apart from the final Brownian section, edited after the first rendering. The source starts with the theorem statements, without a title page or a contents page. The timestamp identifies the archived files linked here.
