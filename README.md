@@ -96,7 +96,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-13 22:04 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 22:06 UTC (refreshed every few minutes).*
 
 Four campaigns in this repository. Continuum: complete, all root theorems proved. Lattice: complete, all root theorems proved. Planar: all four roots sealed and their seal audits passed; the clean rebuild with kernel replay is running, then the merge into `main`. KPZ scaling limit: start-up phase: root statements being revised after their first audits; prerequisite libraries being planned (TASEP formulas, Fredholm determinants, Airy/Tracy–Widom; 3 more blocks queued); nothing frozen yet.
 
@@ -183,15 +183,12 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT3 e66f76c, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 
-### Workers now (5)
+### Workers now (2)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| ARCH-KP3 | Sol high | codex-3 | 9 min |
-| ARCH-KP4 | Sol high | codex-3 | 9 min |
-| ARCH-KP5 | Sol high | codex-3 | 9 min |
-| audit-AUD-CMP2 | Opus | claude-14 | 5 min |
-| nightly: clean rebuild + kernel replay | Lean (nice 10) | — | 1 h 7 min |
+| ARCH-KP5 | Sol high | codex-3 | 11 min |
+| nightly: clean rebuild + kernel replay | Lean (nice 10) | — | 1 h 9 min |
 
 ### Recent landings
 
@@ -210,6 +207,7 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-CMP2 | PASS | 22:05 |
 | audit-AUD-K1 | FAIL | 21:11 |
 | audit-AUD-PS3 | PASS | 21:07 |
 | audit-AUD-PS2 | PASS | 21:03 |
@@ -217,7 +215,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-PS1 | FAIL | 20:59 |
 | audit-AUD-PL40 | PASS | 20:58 |
 | audit-AUD-PL39 | PASS | 20:23 |
-| audit-AUD-PL38 | PASS | 19:28 |
 
 ![Lean lines](hq/lines.svg)
 
