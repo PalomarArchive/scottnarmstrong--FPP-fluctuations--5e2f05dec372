@@ -1,22 +1,22 @@
 # HQ details
 
-*Updated 2026-12-13 01:58 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 02:00 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
-| I-K33 | Planar obstruction: no three disjoint arms (K₃,₃), bounded and unbounded forms | Lemma top, 151–174 | TOP-a (landed), TOP-b (landed), TOP-c (landed), TOP-d (landed) | 🟦 landed, audit pending |
+| I-K33 | Planar obstruction: no three disjoint arms (K₃,₃), bounded and unbounded forms | Lemma top, 151–174 | TOP-a (landed), TOP-b (landed), TOP-c (landed), TOP-d (landed) | ✅ proved |
 | I-VAR | Tail bound ⇒ variance bound (root deduction) | main theorem, 70 | VAR (landed) | ✅ proved |
-| G-strip | Strip metric d, V, F, two sources, types, contacts, band, crude count | 86–120 | STRIP-0 (landed), STRIP-1 (landed) | 🟦 landed, audit pending |
-| I-EXPLORE | Predictable reading of an i.i.d. array; copy coupling | shift proof, 132–136 | EXPLORE-1b (planned) | · not started |
-| G-array | Square-array presentation: locality and covariance | 136–138 | ARR-DEF (running) | ⏳ in progress |
-| G-array-P | Poisson square array (constructed) | 136–138 | ARR-P (planned) | · not started |
+| G-strip | Strip metric d, V, F, two sources, types, contacts, band, crude count | 86–120 | STRIP-0 (landed), STRIP-1 (landed) | ✅ proved |
+| I-EXPLORE | Predictable reading of an i.i.d. array; copy coupling | shift proof, 132–136 | EXPLORE-1b (landed) | 🟦 landed, audit pending |
+| G-array | Square-array presentation: locality and covariance | 136–138 | ARR-DEF (planned) | · not started |
+| G-array-P | Poisson square array (constructed) | 136–138 | ARR-P (running) | ⏳ in progress |
 | G-array-W | White-noise square array (constructed) | 136–138 | ARR-W (running) | ⏳ in progress |
 | G-shift-transport | Shift: deterministic copy transport, U′ ≤ U + C·#contacts | 139–143 | SHIFT-b (running) | ⏳ in progress |
-| G-shift-explore | Shift: exploration, labels, ties, coupling | 132–138 | SHIFT-a (planned) | · not started |
+| G-shift-explore | Shift: exploration, labels, ties, coupling | 132–138 | SHIFT-a (running) | ⏳ in progress |
 | G-shift | Prop shift: ½E[(F(a)−F(b))² − (F(a+1)−F(b))²] ≤ C J(h₀) | 122–150 | SHIFT-c (planned) | · not started |
-| G-top | Lemma top: |p−q| ≤ C(h+|D(p)−D(q)|), window count | 152–174 | TOPL (running) | ⏳ in progress |
+| G-top | Lemma top: |p−q| ≤ C(h+|D(p)−D(q)|), window count | 152–174 | TOPL (planned) | · not started |
 | G-env | ψ₁ scale q, envelope R, records, trial scales | 176–192 | REC-1 (running) | ⏳ in progress |
-| G-rot | Rotation invariance of passage-time laws | §§3–5 | CELL-ROT (running) | ⏳ in progress |
+| G-rot | Rotation invariance of passage-time laws | §§3–5 | CELL-ROT (planned) | · not started |
 | G-connect | Dyadic connection at a trial scale | 201–210 | CELL-1 (running) | ⏳ in progress |
 | G-cellpair | Two cells at ψ₁ level | 211 | CELL-2a (planned) | · not started |
 | G-amp | slow / holder / amp at points; k-step moment | 213–227 | CELL-2b (planned) | · not started |
@@ -49,6 +49,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 01:58 | `3cb0fb8cf` | EXPLORE-1b |
 | 2026-12-13 01:56 | `707621a56` | DEFS-1 |
 | 2026-12-13 01:52 | `22a76ad1d` | STRIP-1 |
 | 2026-12-13 01:47 | `f34dbd383` | STRIP-0 |
@@ -63,6 +64,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 01:58 | 4,123 | 35 |
+| 2026-12-13 01:58 | 4,123 | 35 |
+| 2026-12-13 01:58 | 3,420 | 31 |
 | 2026-12-13 01:56 | 3,420 | 31 |
 | 2026-12-13 01:56 | 3,420 | 31 |
 | 2026-12-13 01:56 | 3,212 | 27 |
@@ -90,6 +94,3 @@
 | 2026-12-13 01:33 | 1,801 | 17 |
 | 2026-12-13 01:33 | 1,801 | 17 |
 | 2026-12-13 01:28 | 1,468 | 9 |
-| 2026-12-13 01:28 | 1,468 | 9 |
-| 2026-12-13 01:27 | 153 | 3 |
-| 2026-12-13 01:26 | 153 | 3 |
