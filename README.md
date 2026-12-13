@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 03:13 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 03:16 UTC (refreshed every few minutes).*
 
-**Progress: 23 of 40 graph nodes proved (58%) · 2 landed and awaiting audit · 8 in progress · 7 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 23 of 40 graph nodes proved (58%) · 4 landed and awaiting audit · 8 in progress · 5 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -38,13 +38,18 @@ Gaussian white noise or Poisson noise):
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| ARR-4 | Sol medium | codex-2 | 15 min |
-| ARR-LA | Sol medium | codex-2 | 8 min |
+| ARR-4 | Sol medium | codex-2 | 17 min |
+| ARR-LA | Sol medium | codex-2 | 10 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 03:15 | FLAT-1 | Lemma flat (mean lower bound by concatenation, fourth moment via AB slab comparison, Gaussian escape bound) |
+| 03:15 | POLY-1 | Proposition polylower (q_s ≥ s^c under (S), by resampling) |
+| 03:15 | ARR-2 | spatial and real-time moduli of continuity of the prelimit fields |
+| 03:15 | RATIO-1b | Proposition ratio upper variance bound from the step properties (Efron–Stein, lexicographic cell selection) |
+| 03:15 | NEG-1a | abstract core of Lemma negative (no limit field with kin ≤ ζ a.s. and the limit properties) |
 | 03:12 | ARR-1 | unit-cell exponential moments of the prelimit fields (unconditional via RATIO-EXT) and the record unity identity |
 | 03:11 | ARR-3 | stationarity, confinement, locality/independence, rotation of the prelimit fields |
 | 03:10 | RATIO-EXT | Lemmas cells and tube at every fixed ratio s/L ≤ c₂ (R-ARR-1 extension) |
@@ -52,7 +57,6 @@ Gaussian white noise or Poisson noise):
 | 03:08 | ARR-B | integrals and independence through weak limits (truncation; limits in law and in measure; finite rational evaluations) |
 | 03:05 | ARR-A | compactness of modulus sets, continuity of functionals, tightness ⇒ convergent subsequence, Portmanteau wrappers |
 | 03:04 | ARR-C | composition (IsComposable.iter, passage time as an infimum over a line, crossing of 1-optimal curves, prelimReal_comp; R1-03) |
-| 03:03 | GATE-F | Proposition gate and eq. last, unconditional (assembly of the landed sub-statements) |
 
 ### Audits
 
