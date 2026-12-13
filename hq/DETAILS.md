@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 02:10 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 02:12 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -42,7 +42,7 @@
 | G-flatinc | E(F(a)−F(b))² ≤ C(1+|a−b|); new maxima are records | 792–796 | FINAL-1 (planned) | · not started |
 | G-little | Var F(0) = o(Q²) along new maxima; contradiction | 797–806 | FINAL-2 (planned) | · not started |
 | G-tailup | Tail upgrade to (|T−μs|/(Cs^{1/3}))^{3/2} | 808–812 | FINAL-3 (planned) | · not started |
-| G-final | Abstract main theorem; bridges to white noise and Poisson | 788–813 | FINAL-4a (running), FINAL-4 (planned) | ⏳ in progress |
+| G-final | Abstract main theorem; bridges to white noise and Poisson | 788–813 | FINAL-4a (planned), FINAL-4 (planned) | · not started |
 | A-roots | Seal the four frozen roots A1–A4 | 53–71 | — | · not started |
 
 ## All landings
@@ -72,6 +72,7 @@
 | Time (UTC) | Lines | Files |
 |---|---|---|
 | 2026-12-13 02:10 | 8,393 | 60 |
+| 2026-12-13 02:10 | 8,393 | 60 |
 | 2026-12-13 02:09 | 8,393 | 60 |
 | 2026-12-13 02:09 | 7,729 | 58 |
 | 2026-12-13 02:09 | 6,965 | 53 |
@@ -99,5 +100,4 @@
 | 2026-12-13 01:56 | 3,420 | 31 |
 | 2026-12-13 01:56 | 3,212 | 27 |
 | 2026-12-13 01:54 | 3,212 | 27 |
-| 2026-12-13 01:52 | 3,212 | 27 |
 | 2026-12-13 01:52 | 3,212 | 27 |

@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 02:10 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 02:12 UTC (refreshed every few minutes).*
 
-**Progress: 3 of 40 graph nodes proved (8%) · 10 landed and awaiting audit · 6 in progress · 21 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 3 of 40 graph nodes proved (8%) · 10 landed and awaiting audit · 5 in progress · 22 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -34,16 +34,17 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (6)
+### Workers now (7)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CELL-2b | Sol medium | codex-2 | 5 min |
-| CELL-3 | Sol medium | codex-2 | 4 min |
-| FINAL-4a | Sol medium | codex-2 | 3 min |
-| SHIFT-a | Sol medium | codex-2 | 11 min |
-| SHIFT-c | Sol medium | codex-2 | 0 min |
-| TUBE-1 | Sol medium | codex-2 | 7 min |
+| CELL-2b | Sol medium | codex-2 | 7 min |
+| CELL-3 | Sol medium | codex-2 | 6 min |
+| SHIFT-a | Sol medium | codex-2 | 13 min |
+| SHIFT-c | Sol medium | codex-2 | 1 min |
+| TUBE-1 | Sol medium | codex-2 | 9 min |
+| audit-AUD-6 | Opus | claude-3 | 1 min |
+| audit-AUD-7 | Opus | claude-3 | 1 min |
 
 ### Recent landings
 
