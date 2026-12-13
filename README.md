@@ -95,7 +95,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-13 22:32 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 22:34 UTC (refreshed every few minutes).*
 
 Four campaigns in this repository. Continuum: complete, all root theorems proved. Lattice: complete, all root theorems proved. Planar: complete, all four root theorems proved, merged into `main`. KPZ scaling limit: start-up phase: revised root statements under second audit (Opus + Sol; restated Theorem A drafted next to the original); prerequisite library plans: 5 of 6 done (TASEP formulas 89–156k Lean lines, Airy/Tracy–Widom 11–18k, Brownian motion 6–11k, field-space probability 4–8k, Fredholm determinants 2–5k), TASEP→KPZ limit in progress; nothing frozen yet.
 
@@ -193,8 +193,8 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| audit-AUD-K2 | Opus | claude-5 | 10 min |
-| audit-AUD-KPX | Opus | claude-3 | 3 min |
+| audit-AUD-K2 | Opus | claude-5 | 12 min |
+| audit-AUD-KPX | Opus | claude-3 | 5 min |
 
 ### Recent landings
 
