@@ -43,7 +43,7 @@ theorem evariance_and_mean_passageTime_oneThird_of_useful (F : Measure ℝ≥0)
       c * ‖point z‖ ^ ((1 : ℝ) / 3) ≤ (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ∧
       (∫ ω, (passageTime ω 0 z : ℝ) ∂P) - μ.1 (point z) ≤ C * ‖point z‖ ^ ((1 : ℝ) / 3) :=
 -- FROZEN_ANCHOR_PROOF_BEGIN
-  by sorry
+  by exact FPPCurvature.Provider.evariance_and_mean_passageTime_oneThird_of_useful F hexp huse₀ huse P hP μ hμ
 -- FROZEN_ANCHOR_PROOF_END
 -- FROZEN_ANCHOR_SUFFIX_BEGIN
 
