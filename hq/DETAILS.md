@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:27 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:29 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -467,6 +467,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:27 | 204,810 | 1276 |
 | 2026-12-13 16:24 | 204,810 | 1276 |
 | 2026-12-13 16:22 | 204,810 | 1276 |
 | 2026-12-13 16:20 | 204,810 | 1276 |
@@ -496,7 +497,6 @@
 | 2026-12-13 15:33 | 204,810 | 1276 |
 | 2026-12-13 15:31 | 204,810 | 1276 |
 | 2026-12-13 15:29 | 204,810 | 1276 |
-| 2026-12-13 15:27 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -613,7 +613,7 @@
 | CJ-DEFS | F2 | ✅ proved |
 | CJ-GAUSS | F2 | · not started |
 | CJ-ITER | F2 | · not started |
-| CJ-JOIN | F2 | · not started |
+| CJ-JOIN | F2 | ⏳ in progress |
 | CJ-KAPPA | F2 | · not started |
 | CJ-LAYER | F2 | ◐ conditional (finishing packet pending) |
 | CJ-LOC | F2 | ◐ conditional (finishing packet pending) |
@@ -682,7 +682,7 @@
 | CX-PROTECT | G2b | · not started |
 | CX-RESP | G2b | · not started |
 | CX-RESTORE | G2b | · not started |
-| CX-SEP | G2b | ⏳ in progress |
+| CX-SEP | G2b | · not started |
 | CX-SPLICE | G2b | · not started |
 | CX-SWAP | G2b | ✅ proved |
 | CX-TYPA | G2b | · not started |

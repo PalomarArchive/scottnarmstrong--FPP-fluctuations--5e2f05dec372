@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 16:27 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 16:29 UTC (refreshed every few minutes).*
 
 Three campaigns run in this repository; the planar campaign works on its own branch.
 
@@ -110,26 +110,25 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT3 e66f76c, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 
-### Workers now (16)
+### Workers now (15)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CB-DET | Sol medium | codex-2 | 13 min |
-| CE-ROOT | Sol medium | codex-2 | 18 min |
-| CG-CENTER | Sol medium | codex-2 | 31 min |
-| CG-COMPACT | Sol medium | codex-2 | 48 min |
-| CG-JOINED | Sol medium | codex-2 | 7 min |
-| CG-ONE | Sol medium | codex-2 | 6 min |
-| CG-TEL | Sol medium | codex-2 | 29 min |
-| CG-WHOLE | Sol medium | codex-2 | 15 min |
-| CK-TOTAL | Sol medium | codex-2 | 5 min |
-| CM-ENDS | Sol medium | codex-2 | 4 min |
-| CM-LATE | Sol medium | codex-2 | 3 min |
-| CM-REPAIR | Sol medium | codex-2 | 14 min |
-| CM-STRICT | Sol medium | codex-2 | 2 min |
-| CX-SEP | Sol medium | codex-2 | 11 min |
-| audit-AUD-P4c | Opus | codex-3 | 16 min |
-| audit-AUD-PL15 | Opus | claude-13 | 2 min |
+| CB-DET | Sol medium | codex-2 | 15 min |
+| CE-ROOT | Sol medium | codex-2 | 20 min |
+| CG-CENTER | Sol medium | codex-2 | 33 min |
+| CG-COMPACT | Sol medium | codex-2 | 50 min |
+| CG-JOINED | Sol medium | codex-2 | 9 min |
+| CG-ONE | Sol medium | codex-2 | 8 min |
+| CG-TEL | Sol medium | codex-2 | 31 min |
+| CG-WHOLE | Sol medium | codex-2 | 17 min |
+| CJ-JOIN | Sol medium | codex-2 | 0 min |
+| CK-TOTAL | Sol medium | codex-2 | 7 min |
+| CM-ENDS | Sol medium | codex-2 | 6 min |
+| CM-LATE | Sol medium | codex-2 | 5 min |
+| CM-REPAIR | Sol medium | codex-2 | 16 min |
+| CM-STRICT | Sol medium | codex-2 | 4 min |
+| audit-AUD-PL15 | Opus | claude-13 | 4 min |
 
 ### Recent landings
 
@@ -151,6 +150,7 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-P4c | FAIL | 16:28 |
 | audit-AUD-P4a | FAIL | 16:26 |
 | audit-AUD-P4b | PASS | 16:25 |
 | audit-AUD-PL14 | PASS | 16:23 |
@@ -158,7 +158,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-PL12 | PASS | 16:10 |
 | audit-AUD-PL11 | PASS | 16:06 |
 | audit-AUD-PL10 | PASS | 16:02 |
-| audit-AUD-PL9 | PASS | 15:55 |
 
 ![Lean lines](hq/lines.svg)
 
