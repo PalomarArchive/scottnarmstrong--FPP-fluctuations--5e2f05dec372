@@ -1,24 +1,92 @@
-# FPP-fluctuations (private)
+# Fluctuations and curvature in planar first-passage percolation: a Lean formalization
 
-Lean 4 / Mathlib formalization of a proposed proof of the optimal upper bound on fluctuations in planar
-rotation-invariant first-passage percolation (the model of Armstrong–Bou-Rabee, Assumption A, in the plane, with
-Gaussian white noise or Poisson noise):
+This repository holds Lean 4 / Mathlib proofs of fluctuation and curvature estimates for planar first-passage
+percolation, together with the research papers they formalize. It builds on the
+[FPP-variance](https://github.com/nitromannitol/FPP-variance) library of Armstrong and Bou-Rabee.
 
-    E exp[ (|T_s − μ s| / (C s^{1/3}))^{3/2} ] ≤ 2   for all s ≥ 1,   in particular   Var T_s ≤ C s^{2/3}.
+## Main results
 
-- Source: [`paper/growth.tex`](paper/growth.tex) (*Two sources and the fluctuation scale in planar first-passage
-  percolation*, research draft, pinned 2026-12-13; [`paper/PIN.md`](paper/PIN.md)). Three independent referee reads
-  found it correct modulo minor issues (logged in [`lean/ledger/FINDINGS.md`](lean/ledger/FINDINGS.md)).
-- Lean: [`lean/`](lean/) (library `FPPFluctuations`), on top of Mathlib and Armstrong–Bou-Rabee's
-  [FPP-variance](https://github.com/nitromannitol/FPP-variance) (`IsotropicVariance`, commit 95ee324). The four root
-  theorems are frozen, author-approved statements in [`lean/FPPFluctuations/Frozen/`](lean/FPPFluctuations/Frozen/),
-  stated in FPP-variance's vocabulary; everything else is proof.
-- **Lattice campaign (since 2026-12-13):** the FPP agent's planar lattice drafts ([`paper/lattice/`](paper/lattice/)), in
-  `lean/FPPFluctuations/Lattice/` on top of FPP-variance's lattice library `CurvatureVariance`: the shape is
-  C^{1,1/2+ε}; c|z|^{1/4+ε} ≤ sd T(0,z) ≤ C|z|^{1/2−ε}; the fluctuations are governed by the second differences of the
-  shape, and at a direction with upper and lower curvature bounds they are of order n^{1/3} with stretched-exponential
-  tails of exponent 3/2. Proposed root theorems (exact Lean, awaiting approval): [`hq/LATTICE-ROOTS.md`](hq/LATTICE-ROOTS.md).
-- Policy: [`AGENTS.md`](AGENTS.md). Decisions: [`lean/ledger/DECISIONS.md`](lean/ledger/DECISIONS.md).
+**1. Rotation-invariant continuum model: proved in Lean.** A planar random metric is defined by integrating a density that is bounded
+above and away from zero and is a local function of Gaussian white noise or Poisson noise, equivariant under
+translations and rotations (Assumption A of Armstrong and Bou-Rabee). The passage time $T_s$ over distance $s$
+satisfies
+
+$$\mathbb{E}\exp\Big[\Big(\frac{|T_s-\mu s|}{C\,s^{1/3}}\Big)^{3/2}\Big]\le 2 \quad (s\ge 1), \qquad\text{in particular}\qquad \mathrm{Var}\,T_s\le C\,s^{2/3}.$$
+
+The bound includes the error in the mean. All four root theorems (tail and variance bounds, for white noise and for
+Poisson noise) are proved in Lean, on `main`.
+
+**2. The square lattice: formalization in progress.** This is first-passage percolation on $\mathbb{Z}^2$ with i.i.d. edge weights. The weights have a
+finite exponential moment, and their law is *useful*: the mass at the minimum weight is below the bond percolation
+threshold $1/2$ if the minimum is $0$, and below the oriented percolation threshold $\vec p_c$ otherwise. Then, in
+every direction:
+
+- the standard deviation of $T(0,z)$ and the mean error $\mathbb{E}\,T(0,z)-\mu(z)$ are both of order $|z|^{1/3}$;
+- $\mathbb{P}\big(|T(0,z)-\mu(z)|>C v^2 |z|^{1/3}\big)\le e^{-v}$ for all $v\ge 1$;
+- the boundary of the limit shape is uniformly convex and $C^{2,\gamma}$: its curvature is positive and Hölder
+  continuous.
+
+These statements are fixed as four Lean theorems on the branch
+[`planar`](https://github.com/scottnarmstrong/FPP-fluctuations/tree/planar), where their proofs are being
+formalized; the live progress is below. The branch is merged into `main` when it is complete.
+
+**3. The KPZ scaling limit: not formalized.** The landscape paper gives a criterion for a random directed metric in one space dimension to
+have the law of the directed landscape. It applies the criterion to first-passage percolation on the square lattice,
+conditional on estimates listed in its Section 7.1. These estimates are drawn from paper 2. Under them, the full passage field converges, in characteristic
+coordinates, to the directed landscape, and the one-point fluctuations of the passage time have the reflected GUE
+Tracy–Widom law. Its identities for the KPZ fixed point itself (determinant martingales, Corollary 6.3) use no
+lattice input.
+
+**Also proved in Lean:** lattice estimates under an exponential moment and less than half the mass at the minimum
+weight. The limit shape is $C^{1,1/2+\varepsilon}$, and $c|z|^{1/4+\varepsilon}\le \mathrm{sd}\,T(0,z)\le C|z|^{1/2-\varepsilon}$. The
+variance is governed by the second differences of the time constant. In a direction with upper and lower curvature
+bounds, the fluctuations are of order $n^{1/3}$, with tails of exponent $3/2$. These are the seven root theorems of
+[`hq/LATTICE-ROOTS.md`](hq/LATTICE-ROOTS.md), from the drafts in [`paper/lattice/`](paper/lattice/).
+
+## What to read
+
+1. **Continuum:** *Two sources and the fluctuation scale in planar first-passage percolation*:
+   [PDF](paper/growth.pdf) · [TeX](paper/growth.tex) (25 pages; this is the version formalized). A later rewrite,
+   28 pages, is in [research/archive](research/archive/20261213T144830Z/growth.pdf).
+2. **Planar:** *Fluctuations and curvature in planar first-passage percolation*:
+   [PDF](research/archive/20261213T145302Z/planar.pdf) · [TeX](research/archive/20261213T145302Z/planar.tex)
+   (129 pages, latest version). The formalization follows the first version, pinned on the `planar` branch
+   ([PDF](https://github.com/scottnarmstrong/FPP-fluctuations/blob/planar/paper/planar/planar.pdf)).
+3. **Landscape:** *From planar first-passage percolation to the directed landscape*:
+   [PDF](research/archive/20261213T175129Z/landscape.pdf) · [TeX](research/archive/20261213T175129Z/landscape.tex)
+   (28 pages). The [proof map](research/LANDSCAPE.md) lists the inputs it takes from the planar paper.
+
+All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed in
+[`research/README.md`](research/README.md).
+
+## How results are checked
+
+- A Lean theorem counts as proved only when a clean rebuild compiles it with no `sorry` and with no axioms beyond
+  Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`).
+- The root theorems were fixed before their proofs were written. Scott Armstrong approved each exact statement, and
+  independent audits compared each one with the paper. Every landed proof is then audited independently.
+- Mathematical errors found in the papers during formalization are recorded in the ledgers in
+  [`lean/ledger/`](lean/ledger/).
+- The papers are research drafts written by an AI research agent. The Lean code was written and audited by AI agents
+  (OpenAI Codex and Anthropic Claude models), directed by Scott Armstrong.
+
+| Part | Paper | Lean |
+|---|---|---|
+| Continuum, $s^{1/3}$ with tails of exponent $3/2$ | 1 | proved: 4 root theorems, on `main` |
+| Lattice estimates (shape regularity, exponents, curvature implies $n^{1/3}$) | [`paper/lattice/`](paper/lattice/) | proved: 7 root theorems, on `main` |
+| Square lattice: $n^{1/3}$ fluctuations and positive curvature | 2 | in progress on `planar` (4 root statements fixed) |
+| KPZ scaling limit | 3 | not formalized |
+
+## Repository layout
+
+- [`lean/`](lean/): the Lean library `FPPFluctuations`. The root statements are in
+  [`lean/FPPFluctuations/Frozen/`](lean/FPPFluctuations/Frozen/), with manifest
+  [`lean/frozen-anchors.json`](lean/frozen-anchors.json). Decisions, findings and deviations are in
+  [`lean/ledger/`](lean/ledger/).
+- [`paper/`](paper/): the pinned versions of the papers that were formalized, with SHA-256 sums.
+- [`research/`](research/): all research drafts and earlier versions, with timestamps.
+- [`hq/`](hq/): status pages generated by the campaign tools.
+- [`AGENTS.md`](AGENTS.md): the rules for the agents that work in this repository.
 
 <!-- HQ:BEGIN (generated by bin/hq_update.py; do not edit) -->
 
@@ -171,3 +239,11 @@ SEALED: 20
 Full node table: [hq/DETAILS.md](hq/DETAILS.md).
 
 <!-- HQ:END -->
+
+## Author
+
+Scott Armstrong, CNRS and Laboratoire Jacques-Louis Lions, Sorbonne Université; Courant Institute School of
+Mathematics, Computing, and Data Science, New York University.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and
+innovation programme, grant agreement No. 101200828.
