@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Comparator.PlanarP4.Challenge",
+  "solution_module": "Comparator.PlanarP4.Solution",
+  "theorem_names": [
+    "FPPFluctuationsChallenge.curvature_limitShape_pos_holder_of_useful"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

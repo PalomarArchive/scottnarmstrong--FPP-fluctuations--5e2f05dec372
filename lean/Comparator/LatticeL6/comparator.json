@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Comparator.LatticeL6.Challenge",
+  "solution_module": "Comparator.LatticeL6.Solution",
+  "theorem_names": [
+    "FPPFluctuationsChallenge.passageTime_oneThird_of_curvatureBounds_of_atom_lt_half"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

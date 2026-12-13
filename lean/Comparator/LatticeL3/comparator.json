@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Comparator.LatticeL3.Challenge",
+  "solution_module": "Comparator.LatticeL3.Solution",
+  "theorem_names": [
+    "FPPFluctuationsChallenge.passageTime_scaleR_bounds_of_atom_lt_half"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

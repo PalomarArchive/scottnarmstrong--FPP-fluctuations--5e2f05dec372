@@ -5,7 +5,8 @@ The vocabulary (every definition the statement uses) is copied verbatim from the
 FPPVariance (`Audit/WhiteNoiseGeneral/Challenge.lean`, `Audit/PoissonGeneral/Challenge.lean`), which state the
 IsotropicVariance library's definitions in Mathlib terms: the namespace is renamed to `FPPFluctuationsChallenge`, and
 the section on the density psi(chi*omega) of the white-noise Challenge, which the statement here does not use, is
-omitted.  Run from `lean/`:  python3 Comparator/tools/gen_challenge.py
+omitted. The variance keys reuse the same vocabulary and take their theorem declarations from the frozen anchors.
+Run from `lean/`:  python3 Comparator/tools/gen_challenge.py
 """
 from pathlib import Path
 import sys
@@ -16,11 +17,16 @@ LEAN = HERE.parents[1]
 SRC = LEAN / ".lake/packages/FPPVariance/Audit"
 NS = "FPPFluctuationsChallenge"
 THEOREMS_START = "/-! ## The theorems -/"
+VARIANCE_ANCHORS = {
+    "WhiteNoiseVariance": "VariancePassageTimeLeRpowOfIsWhiteNoise",
+    "PoissonVariance": "VariancePassageTimeLeRpowOfIsPoissonProcess",
+}
 
 
 def vocabulary(key: str) -> tuple[str, str]:
     """(imports, body) of the dependency's Challenge: the Mathlib imports, and the text from `@[expose] public section`
     to the theorems, namespace renamed."""
+    key = key.removesuffix("Variance")
     src_key, src_ns = {"WhiteNoise": ("WhiteNoiseGeneral", "WhiteNoiseGeneral"),
                        "Poisson": ("PoissonGeneral", "PoissonGeneral")}[key]
     text = (SRC / src_key / "Challenge.lean").read_text(encoding="utf-8")
@@ -105,7 +111,13 @@ theorem lintegral_exp_rpow_passageTime_le_of_isPoissonProcess {lam : ℝ≥0} (h
 
 def statement(key: str) -> str:
     """The theorem's text without a proof (used by Challenge and Solution)."""
-    return THEOREM[key]
+    if key in THEOREM:
+        return THEOREM[key]
+    anchor = LEAN / "FPPFluctuations" / "Frozen" / f"{VARIANCE_ANCHORS[key]}.lean"
+    prefix = anchor.read_text(encoding="utf-8").split("\n-- FROZEN_ANCHOR_PROOF_BEGIN\n", 1)[0].rstrip()
+    start = prefix.rindex("\n/-- ") + 1
+    assert prefix.endswith(" :=")
+    return prefix[start:].removesuffix(" :=")
 
 
 def wrap(paragraph: str, first: str = "", rest: str = "") -> str:
@@ -117,9 +129,10 @@ def bullets(items: list[str]) -> str:
     return "\n".join(wrap(item, "* ", "  ") for item in items)
 
 
-def challenge_doc(key: str) -> str:
-    noise, noise_long, items, src, omitted, companions = HEADER[key]
-    name = THEOREM[key].split("theorem ")[1].split()[0]
+def challenge_doc(key: str, declaration: str) -> str:
+    noise, noise_long, items, src, omitted, companions = HEADER[key.removesuffix("Variance")]
+    name = declaration.split("\ntheorem ")[1].split()[0]
+    title = f"Theorem A of `growth.tex`, for {noise}: a statement in Mathlib terms"
     intro = wrap(f"""This module states Theorem `main` of `paper/growth.tex` (lines 53–71), the fluctuation bound of
 order `s^{{1/3}}` with stretched-exponential tails of exponent `3/2` for first-passage percolation in a
 rotation-invariant random environment in the plane, for {noise_long}, using only Mathlib. Every notion the
@@ -140,11 +153,22 @@ dependency `FPPVariance`), with the namespace renamed ({omitted}).""")
         "the only `s` that matter in the limit. The exponential moment is a Lebesgue integral, with values in "
         "`[0, ∞]`. The ambient probability space is standard Borel.",
     ]
+    if key in VARIANCE_ANCHORS:
+        title = f"Theorem A of `growth.tex`, variance bound for {noise}"
+        intro = wrap(f"""This module states the variance bound in Theorem `main` of `paper/growth.tex`
+(lines 53–61 and 70) for first-passage percolation in the plane with {noise_long}. The vocabulary
+comes from {src} of the pinned dependency `FPPVariance`, with the namespace
+renamed ({omitted}). The statement uses only Mathlib.""")
+        common[-1] = (
+            "**Conclusion.** There is a real constant `C` such that, for every `s ≥ 1`, "
+            "`T(0, s e₁)` is almost everywhere measurable and its extended variance "
+            "(`ProbabilityTheory.evariance`) is at most `ENNReal.ofReal (C * s ^ ((2 : ℝ) / 3))`."
+        )
     final = wrap(f"That the hypotheses can be met, for these same definitions, is proved in the dependency's "
                  f"comparator ({src}: {companions}).")
     closing = wrap(f"The proof is left open here; it is supplied by the module `Comparator.{key}.Solution`, from "
                    f"the project's sealed theorem `FPPFluctuations.{name}`.")
-    return (f"/-!\n# Theorem A of `growth.tex`, for {noise}: a statement in Mathlib terms\n\n{intro}\n\n"
+    return (f"/-!\n# {title}\n\n{intro}\n\n"
             f"{bullets(items + common)}\n\n{final}\n\n{closing}\n-/\n")
 
 
@@ -158,13 +182,18 @@ definition elaborates exactly as there.""")
 
 
 def main() -> int:
-    for key in ("WhiteNoise", "Poisson"):
+    for key in (*THEOREM, *VARIANCE_ANCHORS):
         imports, body = vocabulary(key)
-        tail = f"/-! ## The theorem -/\n\nopen Filter Topology\n\n{statement(key)} := by\n  sorry\n\nend {NS}\n"
-        challenge = f"module\n\n{imports}\n{challenge_doc(key)}\n{body}{tail}"
+        declaration = statement(key)
+        theorem_opens = "open Filter Topology\n\n" if key in THEOREM else ""
+        tail = f"/-! ## The theorem -/\n\n{theorem_opens}{declaration} := by\n  sorry\n\nend {NS}\n"
+        challenge = f"module\n\n{imports}\n{challenge_doc(key, declaration)}\n{body}{tail}"
         basic = f"module\n\n{imports}\n{basic_doc(key)}\n{body}end {NS}\n"
-        (LEAN / "Comparator" / key / "Challenge.lean").write_text(challenge, encoding="utf-8")
-        (LEAN / "Comparator" / key / "SolutionBasic.lean").write_text(basic, encoding="utf-8")
+        for filename, contents in (("Challenge.lean", challenge), ("SolutionBasic.lean", basic)):
+            path = LEAN / "Comparator" / key / filename
+            data = contents.encode("utf-8")
+            if not path.exists() or path.read_bytes() != data:
+                path.write_bytes(data)
         print(key, len(challenge.splitlines()), "lines;", len(basic.splitlines()), "lines")
     return 0
 
