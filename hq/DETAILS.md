@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 15:29 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 15:31 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 15:31 | `3e9b1c06b` | CC-ANGLE, CE-SCALE |
+| 2026-12-13 15:29 | `28fdc8070` | CE-DOUBLE |
 | 2026-12-13 15:28 | `9acb0addb` | CJ-DEFS |
 | 2026-12-13 15:25 | `d6ee56dda` | CB-FORCE |
 | 2026-12-13 15:24 | `fb1d93cad` | CD-NATFIN |
@@ -426,6 +428,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 15:29 | 204,810 | 1276 |
 | 2026-12-13 15:27 | 204,810 | 1276 |
 | 2026-12-13 15:25 | 204,810 | 1276 |
 | 2026-12-13 15:23 | 204,810 | 1276 |
@@ -455,7 +458,6 @@
 | 2026-12-13 14:42 | 204,810 | 1276 |
 | 2026-12-13 14:40 | 204,810 | 1276 |
 | 2026-12-13 14:38 | 204,810 | 1276 |
-| 2026-12-13 14:36 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -490,7 +492,7 @@
 | CB-UPPER | B | ◐ conditional (finishing packet pending) |
 | CB-ZERO | B | · not started |
 | CC-ALLC | C | · not started |
-| CC-ANGLE | C | · not started |
+| CC-ANGLE | C | ◐ conditional (finishing packet pending) |
 | CC-CLIP | C | · not started |
 | CC-CONE | C | 🟦 landed, audit pending |
 | CC-DEFS | C | ✅ proved |
@@ -507,7 +509,7 @@
 | CC-SHAPE | C | · not started |
 | CC-SHRINK | C | · not started |
 | CC-SIDE | C | · not started |
-| CC-STRIP | C | · not started |
+| CC-STRIP | C | ⏳ in progress |
 | CC-TWO | C | · not started |
 | CC-WIDTH | C | · not started |
 | CD-ADM | D | ⏳ in progress |
@@ -523,7 +525,7 @@
 | CE-COST | E | · not started |
 | CE-CROWD | E | · not started |
 | CE-DEFS | E | ✅ proved |
-| CE-DOUBLE | E | · not started |
+| CE-DOUBLE | E | ◐ conditional (finishing packet pending) |
 | CE-FLOW | E | 🟦 landed, audit pending |
 | CE-LPDUAL | E | ✅ proved |
 | CE-MANY | E | · not started |
@@ -533,7 +535,7 @@
 | CE-POSLEM | E | · not started |
 | CE-ROOT | E | · not started |
 | CE-ROUGH | E | ⏳ in progress |
-| CE-SCALE | E | ⏳ in progress |
+| CE-SCALE | E | ◐ conditional (finishing packet pending) |
 | CE-STRIP | E | ⏳ in progress |
 | CE-VARIATION | E | · not started |
 | CF-BOX | F1 | · not started |
@@ -573,7 +575,7 @@
 | CJ-ITER | F2 | · not started |
 | CJ-JOIN | F2 | · not started |
 | CJ-KAPPA | F2 | · not started |
-| CJ-LAYER | F2 | · not started |
+| CJ-LAYER | F2 | ⏳ in progress |
 | CJ-LOC | F2 | · not started |
 | CJ-MATCH | F2 | · not started |
 | CJ-MOVE | F2 | · not started |
@@ -618,7 +620,7 @@
 | CU-VDBK | U1 | 🟦 landed, audit pending |
 | CV-BASE | U2 | ✅ proved |
 | CV-BOX | U2 | ✅ proved |
-| CV-COUNT | U2 | ⏳ in progress |
+| CV-COUNT | U2 | · not started |
 | CV-HALF | U2 | ✅ proved |
 | CV-HIGHWAY | U2 | ✅ proved |
 | CV-MODB | U2 | 🟦 landed, audit pending |
