@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="150" viewBox="0 0 760 150" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
 <rect width="760" height="150" rx="8" fill="#ffffff" stroke="rgba(11,11,11,0.10)"/>
 <text x="16" y="32" font-size="13" fill="#191919" font-weight="600">Planar packets: 0 of 164 proved (0%)</text>
-<text x="744" y="32" font-size="12" fill="#666666" text-anchor="end">11 landed awaiting audit · 0 conditional · 9 in progress</text>
+<text x="744" y="32" font-size="12" fill="#666666" text-anchor="end">13 landed awaiting audit · 0 conditional · 10 in progress</text>
 <rect x="16" y="40" width="728" height="18" rx="4" fill="#efefef"/>
-<rect x="16.0" y="40" width="46.8" height="18" rx="4" fill="#338ced"><title>Landed, audit pending: 11</title></rect>
-<rect x="64.8" y="40" width="38.0" height="18" rx="4" fill="#cfe2f8"><title>In progress: 9</title></rect>
-<text x="16" y="88" font-size="13" fill="#191919" font-weight="600">Estimated effort: 0% proved, 7% landed</text>
+<rect x="16.0" y="40" width="55.7" height="18" rx="4" fill="#338ced"><title>Landed, audit pending: 13</title></rect>
+<rect x="73.7" y="40" width="42.4" height="18" rx="4" fill="#cfe2f8"><title>In progress: 10</title></rect>
+<text x="16" y="88" font-size="13" fill="#191919" font-weight="600">Estimated effort: 0% proved, 8% landed</text>
 <text x="744" y="88" font-size="12" fill="#666666" text-anchor="end">weights = estimated Lean lines per node (provisional)</text>
 <rect x="16" y="96" width="728" height="18" rx="4" fill="#efefef"/>
-<rect x="16.0" y="96" width="46.8" height="18" rx="4" fill="#338ced"><title>Landed, audit pending: 11</title></rect>
-<rect x="64.8" y="96" width="38.0" height="18" rx="4" fill="#cfe2f8"><title>In progress: 9</title></rect>
+<rect x="16.0" y="96" width="55.7" height="18" rx="4" fill="#338ced"><title>Landed, audit pending: 13</title></rect>
+<rect x="73.7" y="96" width="42.4" height="18" rx="4" fill="#cfe2f8"><title>In progress: 10</title></rect>
 <rect x="16" y="128" width="10" height="10" rx="2" fill="#1757ac" stroke="rgba(11,11,11,0.15)"/><text x="30" y="137" font-size="11" fill="#666666">Proved (landed + audited)</text>
 <rect x="223" y="128" width="10" height="10" rx="2" fill="#338ced" stroke="rgba(11,11,11,0.15)"/><text x="237" y="137" font-size="11" fill="#666666">Landed, audit pending</text>
 <rect x="402" y="128" width="10" height="10" rx="2" fill="#9ec5f0" stroke="rgba(11,11,11,0.15)"/><text x="416" y="137" font-size="11" fill="#666666">Conditional (proved from named inputs; finishing packet pending)</text>

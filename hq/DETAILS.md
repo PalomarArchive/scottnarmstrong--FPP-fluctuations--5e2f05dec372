@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 14:46 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 14:48 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 14:46 | `db5116182` | CE-LPDUAL, CV-HIGHWAY |
 | 2026-12-13 14:46 | `f83b0010c` | CC-DUAL |
 | 2026-12-13 14:44 | `b15d8e13e` | CZ-USEFUL-fin |
 | 2026-12-13 14:42 | `439107f9b` | CV-HALF |
@@ -395,6 +396,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 14:46 | 204,810 | 1276 |
 | 2026-12-13 14:44 | 204,810 | 1276 |
 | 2026-12-13 14:42 | 204,810 | 1276 |
 | 2026-12-13 14:40 | 204,810 | 1276 |
@@ -424,7 +426,6 @@
 | 2026-12-13 13:51 | 204,810 | 1276 |
 | 2026-12-13 13:49 | 204,810 | 1276 |
 | 2026-12-13 13:47 | 204,810 | 1276 |
-| 2026-12-13 13:45 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -480,7 +481,7 @@
 | CC-TWO | C | · not started |
 | CC-WIDTH | C | · not started |
 | CD-ADM | D | · not started |
-| CD-COUPLE | D | · not started |
+| CD-COUPLE | D | ⏳ in progress |
 | CD-INPUTS | D | · not started |
 | CD-NATFIN | D | · not started |
 | CD-NEGFIN | D | · not started |
@@ -494,7 +495,7 @@
 | CE-DEFS | E | 🟦 landed, audit pending |
 | CE-DOUBLE | E | · not started |
 | CE-FLOW | E | · not started |
-| CE-LPDUAL | E | · not started |
+| CE-LPDUAL | E | 🟦 landed, audit pending |
 | CE-MANY | E | · not started |
 | CE-MASS | E | · not started |
 | CE-MEANEXCESS | E | · not started |
@@ -510,9 +511,9 @@
 | CF-CONTROL | F1 | · not started |
 | CF-DECOUPLE | F1 | · not started |
 | CF-GCOV | F1 | · not started |
-| CF-GDENS | F1 | · not started |
+| CF-GDENS | F1 | ⏳ in progress |
 | CF-GSHIFT | F1 | · not started |
-| CF-GWALK | F1 | ⏳ in progress |
+| CF-GWALK | F1 | · not started |
 | CF-NET | F1 | · not started |
 | CF-SEPARATE | F1 | · not started |
 | CF-TWIN | F1 | · not started |
@@ -558,7 +559,7 @@
 | CV-BOX | U2 | ⏳ in progress |
 | CV-COUNT | U2 | · not started |
 | CV-HALF | U2 | 🟦 landed, audit pending |
-| CV-HIGHWAY | U2 | · not started |
+| CV-HIGHWAY | U2 | 🟦 landed, audit pending |
 | CV-MODB | U2 | · not started |
 | CV-MODU | U2 | · not started |
 | CV-RENORM | U2 | ⏳ in progress |
