@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 05:10 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 05:12 UTC (refreshed every few minutes).*
 
 **Progress: 39 of 40 graph nodes proved (98%) · 0 landed and awaiting audit · 1 in progress · 0 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -42,6 +42,8 @@ Second formalization in this repository: the FPP agent's planar **lattice** draf
 
 ### Proposed root theorems (not yet frozen: statement audits, then author approval)
 
+Exact Lean text of every proposed root and definition, with plain readings: [hq/LATTICE-ROOTS.md](hq/LATTICE-ROOTS.md).
+
 | Root | Target | Source | State |
 |---|---|---|---|
 | A-L2D | 1. the shape is C^{1,1/2+ε}: μ restricted to the unit circle | regularity.tex Thm main (1.4) | statement audit PASS (AUD-29); awaiting approval |
@@ -56,7 +58,7 @@ Second formalization in this repository: the FPP agent's planar **lattice** draf
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| LD-C1 | Sol medium | codex-2 | 6 min |
+| LD-C1 | Sol medium | codex-2 | 8 min |
 
 ### Recent landings
 
