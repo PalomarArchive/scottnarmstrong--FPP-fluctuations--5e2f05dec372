@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 15:00 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 15:02 UTC (refreshed every few minutes).*
 
 Three campaigns run in this repository; the planar campaign works on its own branch.
 
@@ -32,7 +32,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
 | **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 71 of 72 nodes proved · 0 conditional · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
-| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 0 of 194 packets proved (landed and audited) · 25 landed, audit pending · 0 conditional (finishing packet pending) · 8 in progress · 161 not started |
+| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 9 of 194 packets proved (landed and audited) · 20 landed, audit pending · 0 conditional (finishing packet pending) · 9 in progress · 156 not started |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -40,7 +40,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 
 Third formalization in this repository, on its own branch `planar`, merged into `main` only when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
 
-**Progress: 0 of 194 packets proved (landed and audited) · 25 landed, audit pending · 0 conditional (finishing packet pending) · 8 in progress · 161 not started · 11,233 Lean lines on `planar` (tip `bddc2d0`) · block architects: 15 of 14 done, running: CREF, FIXP, G2bX2, GRECON.**
+**Progress: 9 of 194 packets proved (landed and audited) · 20 landed, audit pending · 0 conditional (finishing packet pending) · 9 in progress · 156 not started · 13,272 Lean lines on `planar` (tip `50cc82d`) · block architects: 15 of 14 done, running: CREF, FIXP, G2bX2, GRECON.**
 
 ![planar progress](hq/progress-planar.svg)
 
@@ -59,14 +59,14 @@ Frozen files in `lean/FPPFluctuations/Frozen/Curvature/` on `planar`; exact Lean
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 15:02 | CF-DECOUPLE | Packet CF-DECOUPLE (a:decouple) (1 theorems) |
+| 15:01 | CF-GDENS | Packet CF-GDENS (Gaussian density derivatives, Gaussian Taylor, V₀ test identity, smoothing (h:noise)) (5 theorems) |
+| 15:01 | CD-SMALLN | Packet CD-SMALLN (w:eqv at bounded lengths, pl:1813, 2229–2230) (3 theorems) |
+| 15:00 | CD-COUPLE | the downward coupling as a FOUND `LocalChange`, pl:2201–2207) (2 theorems) |
 | 15:00 | CA-MONGE | Packet MONGE (b:monge, b:strips) (3 theorems) |
 | 14:59 | CZ-SAMPLE | Packet CZ-SAMPLE (found-sample-api, found-modLayer-law, found-ties) (18 theorems) |
 | 14:59 | CZ-CHANGE | Packet CZ-CHANGE (found-localChange-api) (6 theorems) |
 | 14:59 | CU-EXPLORE | Packet CU-EXPLORE (Duminil-Copin–Tassion exploration and decay for oriented percolation) (3 theorems) |
-| 14:59 | CF-GSHIFT | Packet CF-GSHIFT (j:shift as a lemma (Cameron–Martin on grid increments), Gaussian tilt derivatives) (6 theorems) |
-| 14:56 | CB-RECORD | Packet CB-RECORD (u:trial, u:record, u:reg, u:Z, u:fail, u:wbd (probabilistic part), the core reduction) (4 theorems) |
-| 14:52 | CU-RUNS | the deterministic half of van den Berg–Kesten Lemma 5.5) (3 theorems) |
-| 14:51 | CM-DEFS | definitions) (13 theorems) |
 
 ```text
 DRAFT_ANCHORS (planar): 4 (evariance_and_mean_passageTime_oneThird_of_useful, measure_abs_passageTime_sub_gt_le_of_useful, contDiff_two_slopeCost_of_useful, curvature_limitShape_pos_holder_of_useful)
@@ -110,26 +110,29 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT3 e66f76c, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 
-### Workers now (11)
+### Workers now (10)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CA-HATOM | Sol medium | codex-2 | 25 min |
-| CB-FRAME | Sol medium | codex-2 | 3 min |
-| CB-PAIR | Sol medium | codex-2 | 2 min |
-| CE-FLOW | Sol medium | codex-2 | 6 min |
-| CF-GCOV | Sol medium | codex-2 | 0 min |
-| CU-SHARP | Sol medium | codex-2 | 0 min |
-| CV-MODB | Sol medium | codex-2 | 3 min |
-| CZ-LAYER | Sol medium | codex-2 | 4 min |
-| audit-AUD-P3-sol | Opus | codex-3 | 18 min |
-| audit-AUD-PL1 | Opus | claude-13 | 5 min |
-| audit-AUD-PL2 | Opus | claude-14 | 5 min |
+| CA-HATOM | Sol medium | codex-2 | 27 min |
+| CB-FRAME | Sol medium | codex-2 | 5 min |
+| CB-PAIR | Sol medium | codex-2 | 4 min |
+| CE-FLOW | Sol medium | codex-2 | 8 min |
+| CF-GCOV | Sol medium | codex-2 | 2 min |
+| CM-GLUE | Sol medium | codex-2 | 0 min |
+| CU-SHARP | Sol medium | codex-2 | 2 min |
+| CV-MODB | Sol medium | codex-2 | 5 min |
+| CZ-PRED | Sol medium | codex-2 | 1 min |
+| audit-AUD-PL2 | Opus | claude-14 | 7 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 15:02 | CF-DECOUPLE | Packet CF-DECOUPLE (a:decouple) (1 theorems) |
+| 15:01 | CD-SMALLN | Packet CD-SMALLN (w:eqv at bounded lengths, pl:1813, 2229–2230) (3 theorems) |
+| 15:01 | CF-GDENS | Packet CF-GDENS (Gaussian density derivatives, Gaussian Taylor, V₀ test identity, smoothing (h:noise)) (5 theorems) |
+| 15:00 | CD-COUPLE | the downward coupling as a FOUND `LocalChange`, pl:2201–2207) (2 theorems) |
 | 15:00 | CA-MONGE | Packet MONGE (b:monge, b:strips) (3 theorems) |
 | 14:59 | CZ-CHANGE | Packet CZ-CHANGE (found-localChange-api) (6 theorems) |
 | 14:59 | CZ-SAMPLE | Packet CZ-SAMPLE (found-sample-api, found-modLayer-law, found-ties) (18 theorems) |
@@ -137,24 +140,19 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 14:59 | CU-EXPLORE | Packet CU-EXPLORE (Duminil-Copin–Tassion exploration and decay for oriented percolation) (3 theorems) |
 | 14:56 | CB-RECORD | Packet CB-RECORD (u:trial, u:record, u:reg, u:Z, u:fail, u:wbd (probabilistic part), the core reduction) (4 theorems) |
 | 14:52 | CU-RUNS | the deterministic half of van den Berg–Kesten Lemma 5.5) (3 theorems) |
-| 14:51 | CM-DEFS | definitions) (13 theorems) |
-| 14:50 | CV-BOX | typical boxes are typical) (2 theorems) |
-| 14:50 | CV-RENORM | good boxes are crossed linearly often) (1 theorems) |
-| 14:50 | CC-DEFS | Packet CC-DEFS (s:firstm, s:m, p:pin, p:clipgain (K), f:West, s:band, s:switch (defs)) (4 theorems) |
-| 14:50 | CF-GWALK | Packet CF-GWALK (Gaussian grid walks, sub-sampling, scaling, sub-Gaussian maxima) (9 theorems) |
 
 ### Audits
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-P3-sol | FAIL | 15:02 |
+| audit-AUD-PL1 | PASS | 15:01 |
 | audit-AUD-P3-opus | FAIL | 14:51 |
 | audit-AUD-P2-opus | PASS | 14:28 |
 | audit-AUD-P1-sol | PASS | 14:13 |
 | audit-AUD-P1-opus | PASS | 14:10 |
 | audit-AUD-78 | PASS | 11:57 |
 | audit-AUD-77 | PASS | 11:53 |
-| audit-AUD-76 | FAIL | 11:51 |
-| audit-AUD-75 | PASS | 11:44 |
 
 ![Lean lines](hq/lines.svg)
 
