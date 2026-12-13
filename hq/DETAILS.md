@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:32 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:34 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 17:34 | `db906e272` | CG-CENTERU |
+| 2026-12-13 17:33 | `f330ebaec` | CF-SEPARATE |
 | 2026-12-13 17:32 | `6410e76ca` | CE-MASS, CG-EQUAL-fin |
 | 2026-12-13 17:30 | `54d72b84b` | CG-GOAL |
 | 2026-12-13 17:29 | `44ce0cabc` | CE-MEANEXCESS |
@@ -503,6 +505,8 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:33 | 204,810 | 1276 |
+| 2026-12-13 17:32 | 204,810 | 1276 |
 | 2026-12-13 17:30 | 204,810 | 1276 |
 | 2026-12-13 17:28 | 204,810 | 1276 |
 | 2026-12-13 17:26 | 204,810 | 1276 |
@@ -531,8 +535,6 @@
 | 2026-12-13 16:47 | 204,810 | 1276 |
 | 2026-12-13 16:45 | 204,810 | 1276 |
 | 2026-12-13 16:45 | 204,810 | 1276 |
-| 2026-12-13 16:43 | 204,810 | 1276 |
-| 2026-12-13 16:41 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -622,12 +624,12 @@
 | CF-GDENS | F1 | ✅ proved |
 | CF-GSHIFT | F1 | ✅ proved |
 | CF-GWALK | F1 | ✅ proved |
-| CF-NET | F1 | · not started |
-| CF-SEPARATE | F1 | · not started |
+| CF-NET | F1 | ⏳ in progress |
+| CF-SEPARATE | F1 | ◐ conditional (finishing packet pending) |
 | CF-TWIN | F1 | · not started |
 | CG-ATTAIN | G1a | ◐ conditional (finishing packet pending) |
 | CG-CENTER | G1a | ◐ conditional (finishing packet pending) |
-| CG-CENTERU | G2b | ⏳ in progress |
+| CG-CENTERU | G2b | ◐ conditional (finishing packet pending) |
 | CG-COMPACT | G1a | ◐ conditional (finishing packet pending) |
 | CG-CONTRACT | G1a | ◐ conditional (finishing packet pending) |
 | CG-DEFS | G1a | ✅ proved |
@@ -669,7 +671,7 @@
 | CK-MOMENT | G1b | ◐ conditional (finishing packet pending) |
 | CK-ODEFS | G1b | ✅ proved |
 | CK-PROJECT | G1b | · not started |
-| CK-RATE | G1b | ⏳ in progress |
+| CK-RATE | G1b | · not started |
 | CK-RENEW | G1b | · not started |
 | CK-RESAMPLE | G1b | · not started |
 | CK-TOTAL | G1b | ⏳ in progress |
