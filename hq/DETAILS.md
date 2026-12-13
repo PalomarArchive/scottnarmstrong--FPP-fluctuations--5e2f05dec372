@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 10:27 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 10:28 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -92,11 +92,11 @@
 | L-POW-5 | lower bound for errors on an interval of slopes; Prop obstruction, Lemma binary | power.tex 484–571 | 2,500 | POW-MONGE (landed), POW-OBSTRUCT (landed), POW-TREE (landed) | ◐ conditional (finishing packet pending) |
 | L-POW-6 | shrinking intervals; Lemma iteration, Cor firstwidth | power.tex 572–668 | 2,500 | POW-SHRINK (landed), POW-WIDTH (landed) | ◐ conditional (finishing packet pending) |
 | L-POW-7 | improved contacts; Lemma rate, Prop allC | power.tex 669–742 | 2,500 | POW-ALLC (landed), POW-MINLAW (landed), POW-RATE (landed), POW-TUBE (landed) | ◐ conditional (finishing packet pending) |
-| L-POW-8 | Thm shape (A), Thm fluc (B) (= A-L7) | power.tex 743–760 | 1,000 | POW-DEDUCE (landed), POW-FLUC (landed), POW-SHAPE (planned) | ⏳ in progress |
+| L-POW-8 | Thm shape (A), Thm fluc (B) (= A-L7) | power.tex 743–760 | 1,000 | POW-DEDUCE (landed), POW-FLUC (landed), POW-SHAPE (landed) | ◐ conditional (finishing packet pending) |
 | L-INT-2 | coordinates; Lemma cell (connections, cell lower bounds with stretched-exponential `Z_i`, localization) | intrinsic.tex 156–262 | 3,500 | INT-CAPS (landed), INT-CELL (landed), INT-COORD (landed), INT-PAIR (landed), INT-COORD-b (landed) | ◐ conditional (finishing packet pending) |
 | L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), POW-ENDPOINT (landed), POW-MOVE (landed), POW-SAVE (landed), INT-SOFT (landed), INT-NOMEET-FRAME (landed), INT-NOMEET-SCALE (landed), INT-NOMEET-DOMAIN (landed), INT-NOMEET-SEPARATION (landed), INT-NOMEET-LOSS (landed), INT-NOMEET-SAVE (landed), INT-NOMEET-FINAL (landed), INT-PIN (landed), INT-STRIP-WINDOW (landed), INT-PIN-SWITCH (planned), INT-PIN-GAIN (planned) | ⏳ in progress |
 | L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | INT-EPI (landed), INT-EPIPROPS (landed), INT-LAWS (landed), INT-LIMIT-LOGIC (landed), INT-SUPPORT (landed), INT-ZERO-IND (landed), INT-LIMIT-GEOM (planned), INT-LIMIT-ASSOC (landed), INT-LIMIT-POINT (landed), INT-LIMIT-MONGE (landed), INT-SUPPORT-JOIN (landed), INT-ZERO-SOFT (landed), INT-ZERO-OPT (landed) | ⏳ in progress |
-| L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed), INT-CHAIN (landed), INT-FIXED-ZERO (running), INT-NEAR-DIAG (landed), INT-RETURN (planned), INT-CHAIN-DISCRETE (landed), INT-ZERO-LOCAL (landed), INT-RETURN-LOWER (landed), INT-RETURN-PIN (landed) | ⏳ in progress |
+| L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed), INT-CHAIN (landed), INT-FIXED-ZERO (running), INT-NEAR-DIAG (landed), INT-RETURN (landed), INT-CHAIN-DISCRETE (landed), INT-ZERO-LOCAL (landed), INT-RETURN-LOWER (landed), INT-RETURN-PIN (landed) | ⏳ in progress |
 | L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (landed), INT-MOMENTS (landed), INT-RECORD (landed), INT-WINDOW (landed), INT-LOCAL-CAPS (landed), INT-CUTS (landed), INT-LOCAL-TESTS (landed), INT-VARIANCE (landed), INT-COMPARE (landed), INT-MOMENTS-b (landed) | ◐ conditional (finishing packet pending) |
 | L-INT-7 | Thm main (A), Thm regular (B), Cor power (= A-L3, A-L4a/b) | intrinsic.tex 618–640 | 1,250 | INT-MOMENTS (landed), INT-POWERSCALE (landed), INT-REGULAR (landed), INT-GROWTH (landed), INT-NEGATIVE (landed), INT-MAIN (landed), INT-MAIN-ASSEMBLY (landed), INT-POWER-ASSEMBLY (landed) | ◐ conditional (finishing packet pending) |
 | L-REG-1 | inputs; extension to ` | regularity.tex 149–174 | 1,000 | REG-INPUTS (landed) | ◐ conditional (finishing packet pending) |
@@ -104,7 +104,7 @@
 | L-REG-3 | Lemma short; doubling of `σ = dg&#x27;`; Cor scales (exponents `p₀, P₀, β₀, β₁`) | regularity.tex 194–243 | 2,000 | REG-DOUBLE (landed), REG-POWERS (landed) | ◐ conditional (finishing packet pending) |
 | L-REG-4 | Prop low (exponential lower tail across a strip), Lemma local | regularity.tex 246–318 | 3,500 | REG-CONNECTION (landed), REG-LOCAL (landed), REG-LOW (landed), REG-STOP (landed), REG-ASSEMBLY (landed) | ◐ conditional (finishing packet pending) |
 | L-REG-LT | optional: 3/2 *lower* tail wherever `d_t ≥ cu²` | regularity.tex | 200 | — | · not started |
-| L-REG-5 | Prop mean (`EX_s ≥ c Q_s`); deficits `Z_s`; Lemma soft | regularity.tex 321–372 | 2,500 | REG-CONNECTION (landed), REG-MEAN (landed), REG-SOFT (running) | ⏳ in progress |
+| L-REG-5 | Prop mean (`EX_s ≥ c Q_s`); deficits `Z_s`; Lemma soft | regularity.tex 321–372 | 2,500 | REG-CONNECTION (landed), REG-MEAN (landed), REG-SOFT (planned) | ⏳ in progress |
 | L-REG-6 | the history inequality; mgf bound | regularity.tex 374–406 | 1,250 | REG-HISTORY (planned) | · not started |
 | L-REG-7 | cancellation on a geodesic; the direction fact (l.428); smallhistory | regularity.tex 409–446 | 2,500 | REG-CANCEL (planned), REG-DIRECTION (landed), REG-PATHS (landed) | ⏳ in progress |
 | L-REG-8 | Thm collision (entropy/Jensen) | regularity.tex 448–467 | 1,250 | REG-COLLISION (planned), REG-PATHS (landed) | ⏳ in progress |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 10:27 | `74d35ad88` | INT-RETURN, POW-SHAPE |
 | 2026-12-13 10:26 | `3733e5023` | INT-ZERO-IND, INT-ZERO-OPT |
 | 2026-12-13 10:22 | `1e3704250` | POW-MOVE |
 | 2026-12-13 10:20 | `20f26e121` | INT-CHAIN |
@@ -357,6 +358,10 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 10:27 | 187,483 | 1136 |
+| 2026-12-13 10:27 | 187,368 | 1135 |
+| 2026-12-13 10:27 | 187,483 | 1136 |
+| 2026-12-13 10:27 | 186,968 | 1134 |
 | 2026-12-13 10:26 | 186,968 | 1134 |
 | 2026-12-13 10:25 | 186,493 | 1133 |
 | 2026-12-13 10:25 | 186,968 | 1134 |
@@ -383,7 +388,3 @@
 | 2026-12-13 10:14 | 181,347 | 1108 |
 | 2026-12-13 10:13 | 179,842 | 1100 |
 | 2026-12-13 10:13 | 179,455 | 1098 |
-| 2026-12-13 10:13 | 179,842 | 1100 |
-| 2026-12-13 10:12 | 179,105 | 1097 |
-| 2026-12-13 10:12 | 179,105 | 1097 |
-| 2026-12-13 10:12 | 178,568 | 1096 |
