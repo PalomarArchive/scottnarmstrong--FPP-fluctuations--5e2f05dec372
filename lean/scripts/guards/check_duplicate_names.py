@@ -8,9 +8,12 @@ candidate: two packets can each pass alone.
 
     check_duplicate_names.py --root PACKAGE [--library DIR ...]
 
-Without --library every `.lean` file below the root is read (`.lake` and hidden directories excluded).
+Without --library every `.lean` file below the root is read except hidden paths and the six fixed
+Comparator files, whose declarations are checked in isolated Lean environments.
 Exit 0 when no name is declared twice, 1 otherwise."""
 import argparse, collections, pathlib, re, sys
+
+from common import COMPARATOR_SOURCES
 
 MODS = r"\s*(?:@\[[^\]]*\]\s*)*(?:protected\s+|noncomputable\s+|public\s+|scoped\s+)*"
 DECL = re.compile(MODS + r"(?:theorem|lemma|def|irreducible_def|abbrev|structure|class|inductive|opaque)\s+([^\s:({\[⦃]+)")
@@ -57,7 +60,7 @@ def lean_files(root, libraries):
     for base in bases:
         for p in sorted(base.rglob("*.lean")):
             rel = p.relative_to(root)
-            if not any(part.startswith(".") for part in rel.parts):
+            if rel.as_posix() not in COMPARATOR_SOURCES and not any(part.startswith(".") for part in rel.parts):
                 yield str(rel), p.read_text(encoding="utf-8")
 
 

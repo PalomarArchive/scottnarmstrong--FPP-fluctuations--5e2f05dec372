@@ -7,7 +7,7 @@ warns about orphaned artifacts. Object paths such as Fx/P.Q are exact module
 components, so Fx.«P.Q» stays distinct from Fx.P.Q.
 
 The Comparator library (Challenges, SolutionBasic, Solutions) is never replayed here: exactly the fixed
-modules of common.COMPARATOR_MODULE_SPECS are excluded (none in this campaign until P5), and any other
+modules of common.COMPARATOR_MODULE_SPECS are excluded, and any other
 Comparator source fails closed.
 
 Run after LAKE_RESTORE_ARTIFACTS=true lake build.

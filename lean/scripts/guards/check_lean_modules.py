@@ -200,7 +200,7 @@ def lean_files(root: Path) -> list[Path]:
 
 
 def comparator_configs(root: Path) -> list[Path]:
-    """Every tracked comparator.json, plus the three fixed ones when present (tracked or not)."""
+    """Every tracked comparator.json, plus the fixed ones when present (tracked or not)."""
     from common import COMPARATOR_CONFIGS
     fixed = [root / rel for rel in COMPARATOR_CONFIGS if (root / rel).is_file()]
     return sorted({*_listed_configs(root), *fixed})

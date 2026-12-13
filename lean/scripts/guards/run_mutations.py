@@ -59,7 +59,7 @@ def draft(root: Path, name: str, proposition: str = "True") -> None:
 
 
 COMPARATOR_STANZA = "\nlean_lib «Comparator» where\n  globs := #[.submodules `Comparator]\n"
-COMPARATOR_EXTRA_LIB = "\nlean_lib «ExtraCmp» where\n  roots := #[`Comparator.A.Challenge]\n"
+COMPARATOR_EXTRA_LIB = "\nlean_lib «ExtraCmp» where\n  roots := #[`Comparator.WhiteNoise.Challenge]\n"
 COMPARATOR_VARIANTS = {
     "": "", "1": COMPARATOR_STANZA, "extra_lib": COMPARATOR_STANZA + COMPARATOR_EXTRA_LIB,
     "srcdir": COMPARATOR_STANZA + '  srcDir := "Proj"\n',
@@ -69,7 +69,7 @@ REAL_COMPARATOR = HERE.parents[1] / "Comparator"
 
 
 def comparator_tree(root: Path) -> None:
-    """The three real Challenges (their `public import Mathlib.*` lines dropped: the toy has no Mathlib)
+    """The two real Challenges (their `public import Mathlib.*` lines dropped: the toy has no Mathlib)
     and real comparator.json files, with toy SolutionBasic/Solution declaring the same theorem names."""
     sys.path.insert(0, str(HERE))
     from common import COMPARATOR_KEYS

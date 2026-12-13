@@ -34,13 +34,11 @@ def old_text(root: Path, commit: str, path: Path) -> str:
 
 # --------------------------------------------------------------------------- Comparator Challenges
 # A Comparator Challenge states its theorem with a bare `sorry` by design (the Solution proves it).
-# FPP-fluctuations campaign (ported from ss-lean, 2026-12-13): no Challenge exists yet, so the tuple is EMPTY and
-# every derived set below is empty: no `sorry` is authorized outside DRAFT_SORRY anchors, and any source
-# under `Comparator/` fails closed (`comparator-unknown-source`).  The Challenges are added in P5 by a
-# reviewed (`--policy`) guard change that lists them here, with COMPARATOR_THEOREMS, the mutations and
-# the tests of the drift campaign's comparator exception (see VENDORED.md).  The tuple is fixed here; it
-# is never a glob and never derived from any file of the checked tree.
-COMPARATOR_CHALLENGES: tuple[str, ...] = ()
+# The allow-list is fixed here, independent of the files in the tree being checked.
+COMPARATOR_CHALLENGES: tuple[str, ...] = (
+    "Comparator/Poisson/Challenge.lean",
+    "Comparator/WhiteNoise/Challenge.lean",
+)
 # Everything below is derived from the tuple above (never from the tree).
 COMPARATOR_KEYS: tuple[str, ...] = tuple(p.split("/")[1] for p in COMPARATOR_CHALLENGES)
 COMPARATOR_SOURCES: tuple[str, ...] = tuple(
@@ -50,7 +48,10 @@ COMPARATOR_CONFIGS: tuple[str, ...] = tuple(f"Comparator/{k}/comparator.json" fo
 COMPARATOR_MODULE_SPECS: frozenset[str] = frozenset(p[: -len(".lean")] for p in COMPARATOR_SOURCES)
 # The theorem each Challenge states: `theorem_names` of its comparator.json must equal this list exactly, and the
 # single authorized `sorry` must lie in the body of that (last) declaration of the Challenge.
-COMPARATOR_THEOREMS: dict[str, tuple[str, ...]] = {}
+COMPARATOR_THEOREMS: dict[str, tuple[str, ...]] = {
+    "Poisson": ("FPPFluctuationsChallenge.lintegral_exp_rpow_passageTime_le_of_isPoissonProcess",),
+    "WhiteNoise": ("FPPFluctuationsChallenge.lintegral_exp_rpow_passageTime_le_of_isWhiteNoise",),
+}
 COMPARATOR_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
 COMPARATOR_LIB_LINES = ("lean_lib «Comparator» where", "  globs := #[.submodules `Comparator]")
 _LIB_START = re.compile(r"(?m)^lean_lib[ \t]+«Comparator»")
@@ -64,12 +65,12 @@ _IMPORT_ANY = re.compile(r"(?<![\w'.])import(?![\w'])\s+(?:all\s+)?([^\s]+)")
 
 
 def comparator_fixed_paths(root: Path) -> set[Path]:
-    """The fixed Challenges and their comparator.json (none yet): always re-checked in --changed mode."""
+    """The fixed Challenges and their comparator.json: always re-checked in --changed mode."""
     return {root / rel for rel in (*COMPARATOR_CHALLENGES, *COMPARATOR_CONFIGS)}
 
 
 def comparator_unknown_sources(root: Path) -> list[str]:
-    """Every `.lean` file of the Comparator library that is not one of the fixed sources (none yet)
+    """Every `.lean` file of the Comparator library that is not one of the fixed sources
     (also `Comparator.lean` itself).  Walks the disk, symlinks not followed."""
     found = []
     top = root / "Comparator.lean"
@@ -85,7 +86,7 @@ def comparator_unknown_sources(root: Path) -> list[str]:
 
 
 def comparator_exclusions(root: Path) -> frozenset[str]:
-    """Module specs excluded from the whole-package sweep and replay: exactly the fixed modules (none yet).
+    """Module specs excluded from the whole-package sweep and replay: exactly the six fixed modules.
     Fails closed (SystemExit) if any other Comparator source exists."""
     unknown = comparator_unknown_sources(root)
     if unknown:

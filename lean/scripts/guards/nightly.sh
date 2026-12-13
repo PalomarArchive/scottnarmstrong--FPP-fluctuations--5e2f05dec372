@@ -4,8 +4,9 @@ set -euo pipefail
 usage() {
     cat <<'EOF'
 Usage: nightly.sh [--root LEAN_PACKAGE] [--ref REF] [--deps PACKAGES_DIR]
-Builds the default target, runs the static layers, then sweeps and replays the default target's
-modules.  A Comparator library fails closed until P5 configures it. Uses GUARD_RUN_DIR (or TMPDIR) for its scratch clone. When dependencies are
+Builds the default target, runs the static layers, builds each Comparator Solution and checks its
+axioms in a separate process, then sweeps and replays the default target's modules.
+Uses GUARD_RUN_DIR (or TMPDIR) for its scratch clone. When dependencies are
 present, requires bubblewrap to make the existing dependency tree read-only.
 EOF
 }
@@ -104,11 +105,15 @@ timer=()
 "${timer[@]}" "${runner[@]}" nice -n 5 lake build || fail build
 mv "$work/lakefile.original" lakefile.lean || fail build
 "${runner[@]}" bash scripts/guards/static_checks.sh "$package" || fail static
-# No Comparator library exists yet (common.COMPARATOR_CHALLENGES is empty).  P5 adds the Challenges, the
-# comparator_axioms.py step and its keys by a reviewed guard change; until then a Comparator library or
-# directory fails the nightly (fail closed).
+# The sweep and replay exclude the six fixed Comparator modules. Build and check each Solution
+# separately to keep the shared FPPFluctuationsChallenge vocabulary in separate Lean environments.
 if grep -q 'lean_lib «Comparator»' lakefile.lean || [[ -e Comparator ]]; then
-    fail comparator
+    for key in WhiteNoise Poisson; do
+        "${runner[@]}" nice -n 5 lake build "Comparator.$key.Solution" || fail comparator
+    done
+    for key in WhiteNoise Poisson; do
+        "${runner[@]}" python3 -E -s -B scripts/guards/comparator_axioms.py --root "$package" --key "$key" || fail comparator
+    done
 fi
 "${runner[@]}" python3 -E -s -B scripts/guards/axiom_sweep.py --root "$package" --full || fail axiom_sweep
 "${runner[@]}" python3 -E -s -B scripts/guards/kernel_replay.py --root "$package" --full || fail kernel_replay
