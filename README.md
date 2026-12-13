@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 03:03 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 03:09 UTC (refreshed every few minutes).*
 
-**Progress: 17 of 40 graph nodes proved (42%) · 8 landed and awaiting audit · 10 in progress · 5 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 17 of 40 graph nodes proved (42%) · 8 landed and awaiting audit · 9 in progress · 6 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -34,41 +34,36 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (13)
+### Workers now (7)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| ARR-1 | Sol medium | codex-2 | 4 min |
-| ARR-2 | Sol medium | codex-2 | 8 min |
-| ARR-3 | Sol medium | codex-2 | 7 min |
-| ARR-4 | Sol medium | codex-2 | 5 min |
-| ARR-A | Sol medium | codex-2 | 7 min |
-| ARR-B | Sol medium | codex-2 | 4 min |
-| FLAT-1 | Sol medium | codex-2 | 23 min |
-| NEG-1a | Sol medium | codex-2 | 0 min |
-| POLY-1 | Sol medium | codex-2 | 28 min |
-| RATIO-1b | Sol medium | codex-2 | 8 min |
-| RATIO-2a | Sol medium | codex-2 | 4 min |
-| audit-AUD-15 | Opus | claude-13 | 0 min |
-| audit-AUD-16 | Opus | claude-3 | 0 min |
+| ARR-2 | Sol medium | codex-2 | 14 min |
+| ARR-4 | Sol medium | codex-2 | 11 min |
+| ARR-LA | Sol medium | codex-2 | 4 min |
+| FLAT-1 | Sol medium | codex-2 | 29 min |
+| NEG-1a | Sol medium | codex-2 | 7 min |
+| RATIO-1b | Sol medium | codex-2 | 14 min |
+| audit-AUD-16 | Opus | claude-3 | 6 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 03:09 | RATIO-2a | Proposition ratio iteration (envelope lower comparison; growth bound from (fixed)) |
+| 03:08 | ARR-B | integrals and independence through weak limits (truncation; limits in law and in measure; finite rational evaluations) |
+| 03:05 | ARR-A | compactness of modulus sets, continuity of functionals, tightness ⇒ convergent subsequence, Portmanteau wrappers |
+| 03:04 | ARR-C | composition (IsComposable.iter, passage time as an infimum over a line, crossing of 1-optimal curves, prelimReal_comp; R1-03) |
 | 03:03 | GATE-F | Proposition gate and eq. last, unconditional (assembly of the landed sub-statements) |
 | 03:02 | GATE-e | eq. last and Proposition gate, conditional on the sub-statements (*_of_subs) |
 | 02:59 | ARR-E | Euclidean corrections (eucCorr = phiCorr, kinetic limit, finite-difference bounds; R2-2) |
 | 02:59 | GATE-c | which side to use (side_of_regular; planar parity, affine arrival) |
-| 02:58 | GATE-d2F | route_of_regular unconditional (assembly with aff and save) |
-| 02:58 | GATE-d2 | access to the low crossing, conditional on aff and save (route_of_regular_of_aff_of_save) |
-| 02:57 | GATE-d1 | locality, eq. oldkeep, eq. join, eq. save (Proposition gate) |
-| 02:56 | FINAL-2 | (little) normalized-variance limit and q(s) ≤ C s^{1/3}, conditional on (flatinc), Lemma flat and Corollary slab (_of_flat, _of_slab) |
 
 ### Audits
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-15 | PASS | 03:09 |
 | audit-AUD-14 | PASS | 02:58 |
 | audit-AUD-12 | PASS | 02:53 |
 | audit-AUD-13 | PASS | 02:53 |
@@ -76,7 +71,6 @@ Gaussian white noise or Poisson noise):
 | audit-AUD-11 | PASS | 02:42 |
 | audit-AUD-9 | PASS | 02:28 |
 | audit-AUD-8 | PASS | 02:21 |
-| audit-AUD-6 | PASS | 02:17 |
 
 ![Lean lines](hq/lines.svg)
 
