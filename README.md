@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 03:32 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 03:34 UTC (refreshed every few minutes).*
 
-**Progress: 27 of 40 graph nodes proved (68%) · 6 landed and awaiting audit · 3 in progress · 4 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 27 of 40 graph nodes proved (68%) · 8 landed and awaiting audit · 1 in progress · 4 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -38,12 +38,13 @@ Gaussian white noise or Poisson noise):
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| audit-AUD-22 | Opus | claude-3 | 5 min |
+| audit-AUD-23 | Opus | claude-14 | 0 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 03:33 | ASM-1 | unconditional Lemma negative, Prop ratio, Corollary slab, failure of (S), Lemma exp (tail), Corollary many, and (little)/contradiction conditional only on (flatinc) — assemblies of the landed twins |
 | 03:30 | ARR-L | Lemma arr limit-field interface (existence of limits, stationarity, composability, independence, marginals, moments, unity, pressure), unconditional |
 | 03:26 | RATIO-1c | Proposition ratio assembly ((fixed), envelope growth), conditional on the arr limit interface and Lemma negative |
 | 03:26 | RATIO-1a | Proposition ratio cell bounds for limit fields at reference s (CELL-3 transfer, weak-limit Fatou), unconditional |
@@ -53,16 +54,12 @@ Gaussian white noise or Poisson noise):
 | 03:20 | ARR-4 | pressure of the prelimit fields (slab cutting, domination, mean limit) and the chain lemma |
 | 03:20 | ARR-LA | abstract limit assemblies (time shift, convergence in measure, composability with R1-04 coercivity, independence, pressure) |
 | 03:17 | MANY-2a | Corollary many, second assertion, unconditional (assembly with polylower) |
-| 03:15 | FLAT-1 | Lemma flat (mean lower bound by concatenation, fourth moment via AB slab comparison, Gaussian escape bound) |
-| 03:15 | POLY-1 | Proposition polylower (q_s ≥ s^c under (S), by resampling) |
-| 03:15 | ARR-2 | spatial and real-time moduli of continuity of the prelimit fields |
-| 03:15 | RATIO-1b | Proposition ratio upper variance bound from the step properties (Efron–Stein, lexicographic cell selection) |
-| 03:15 | NEG-1a | abstract core of Lemma negative (no limit field with kin ≤ ζ a.s. and the limit properties) |
 
 ### Audits
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-22 | PASS | 03:33 |
 | audit-AUD-19 | PASS | 03:26 |
 | audit-AUD-20 | PASS | 03:26 |
 | audit-AUD-21 | PASS | 03:26 |
@@ -70,7 +67,6 @@ Gaussian white noise or Poisson noise):
 | audit-AUD-18 | PASS | 03:22 |
 | audit-AUD-16 | PASS | 03:10 |
 | audit-AUD-15 | PASS | 03:09 |
-| audit-AUD-14 | PASS | 02:58 |
 
 ![Lean lines](hq/lines.svg)
 
