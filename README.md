@@ -95,7 +95,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-13 22:57 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 22:59 UTC (refreshed every few minutes).*
 
 Four campaigns in this repository. Continuum: complete, all root theorems proved. Lattice: complete, all root theorems proved. Planar: complete, all four root theorems proved, merged into `main`. KPZ scaling limit: root statements audited twice (Opus PASS; Sol: repairs confirmed, readings for Scott); awaiting Scott's choice of the form of Theorem A (restated A-K3′ ≈270k lines, or full uniqueness chain ≈1.3M more); prerequisite library plans: all 6 done (≈130–230k Lean lines; TASEP formulas, TASEP→KPZ limit, Airy/Tracy–Widom, Brownian motion, field-space probability, Fredholm determinants); cross-block audit running, then prover briefs; nothing frozen yet.
 
@@ -112,7 +112,7 @@ Four campaigns in this repository. Continuum: complete, all root theorems proved
 
 Third formalization in this repository, developed on the branch `planar` and merged into `main` when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
 
-**Progress: packet table not yet published (block architects running; plan: 62 packets) · 221,001 Lean lines on `planar` (tip `6f263d7`).**
+**Progress: packet table not yet published (block architects running; plan: 62 packets) · 221,001 Lean lines on `planar` (tip `bb72b0c`).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-24)
 
@@ -187,21 +187,21 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT3 e66f76c, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 
-### Workers now (6)
+### Workers now (5)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| BRIEFS-KP2 | Sol high | codex-2 | 14 min |
-| BRIEFS-KP5 | Sol high | codex-2 | 14 min |
-| BRIEFS-KP6 | Sol high | codex-2 | 14 min |
-| KP1-WEAK | Sol medium | codex-2 | 0 min |
-| KP3-VERTICAL | Sol medium | codex-2 | 1 min |
-| KP4-CORE | Sol medium | codex-2 | 1 min |
+| BRIEFS-KP6 | Sol high | codex-2 | 16 min |
+| KP1-WEAK | Sol medium | codex-2 | 2 min |
+| KP3-UNITARY | Sol medium | codex-2 | 1 min |
+| KP3-VERTICAL | Sol medium | codex-2 | 3 min |
+| KP4-THRESHOLDS | Sol medium | codex-2 | 1 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 22:58 | KP4-CORE | Packet KP4-CORE (certified Fredholm series and its empty term) (2 theorems) |
 | 22:12 | COMP-LAND | Comparator Challenges for the 13 remaining sealed roots (2 continuum variance, 7 lattice, 4 planar), generators, guard allow-list |
 | 20:55 | SEAL-PL2 | bodies by exact FPPCurvature.Provider.&lt;export&gt; binders (providers unconditional on planar); manifest DRAFT_SORRY -&gt; SEALED |
 | 20:53 | SEAL-PL1 | bodies by exact FPPCurvature.Provider.&lt;export&gt; binders (providers unconditional on planar); manifest DRAFT_SORRY -&gt; SEALED |
@@ -209,7 +209,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 20:43 | CX-RESTORE | Packet CX-RESTORE (y:bands, y:restore, y:slack, y:key; pl:4842–4863) (1 theorems) |
 | 19:37 | CX-OUTSIDE-fin | prove the deferred deliverables of CX-OUTSIDE) (1 theorems) |
 | 19:33 | CX-HIT | Packet CX-HIT (y:comp, y:hit; pl:4806–4826) (1 theorems) |
-| 19:23 | FINW-11 | the deferred deliverables of 9 conditional packets, in order) (15 theorems) |
 
 ### Audits
 

@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 22:57 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 22:59 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 22:58 | `44aebd314` | KP4-CORE |
 | 2026-12-13 22:12 | `d6cce9109` | COMP-LAND |
 | 2026-12-13 20:55 | `6dad346ab` | SEAL-PL2 |
 | 2026-12-13 20:53 | `ccc7a9cb4` | SEAL-PL1 |
@@ -560,6 +561,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 22:57 | 426,343 | 2648 |
 | 2026-12-13 22:55 | 426,343 | 2648 |
 | 2026-12-13 22:53 | 426,343 | 2648 |
 | 2026-12-13 22:51 | 426,343 | 2648 |
@@ -589,7 +591,6 @@
 | 2026-12-13 22:08 | 204,810 | 1276 |
 | 2026-12-13 22:06 | 204,810 | 1276 |
 | 2026-12-13 22:04 | 204,810 | 1276 |
-| 2026-12-13 22:02 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
