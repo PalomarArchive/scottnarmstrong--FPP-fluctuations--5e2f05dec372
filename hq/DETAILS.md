@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 11:14 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 11:16 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -106,8 +106,8 @@
 | L-REG-LT | optional: 3/2 *lower* tail wherever `d_t ≥ cu²` | regularity.tex | 200 | — | · not started |
 | L-REG-5 | Prop mean (`EX_s ≥ c Q_s`); deficits `Z_s`; Lemma soft | regularity.tex 321–372 | 2,500 | REG-CONNECTION (landed), REG-MEAN (landed), REG-SOFT (landed) | 🟦 landed, audit pending |
 | L-REG-6 | the history inequality; mgf bound | regularity.tex 374–406 | 1,250 | REG-HISTORY (landed) | 🟦 landed, audit pending |
-| L-REG-7 | cancellation on a geodesic; the direction fact (l.428); smallhistory | regularity.tex 409–446 | 2,500 | REG-CANCEL (running), REG-DIRECTION (landed), REG-PATHS (landed) | ⏳ in progress |
-| L-REG-8 | Thm collision (entropy/Jensen) | regularity.tex 448–467 | 1,250 | REG-COLLISION (planned), REG-PATHS (landed) | ⏳ in progress |
+| L-REG-7 | cancellation on a geodesic; the direction fact (l.428); smallhistory | regularity.tex 409–446 | 2,500 | REG-CANCEL (landed), REG-DIRECTION (landed), REG-PATHS (landed) | ◐ conditional (finishing packet pending) |
+| L-REG-8 | Thm collision (entropy/Jensen) | regularity.tex 448–467 | 1,250 | REG-COLLISION (running), REG-PATHS (landed) | ⏳ in progress |
 | L-REG-9 | variance test with a predictable multiplier ⇒ Thm main (= A-L1, A-L2) | regularity.tex 470–532 | 2,500 | REG-GAIN (landed), REG-PREDICTABLE (landed) | ◐ conditional (finishing packet pending) |
 | L-APE-2 | comparison for two families (Prop move), local directions (Lemma dirs), contacts for ordered families (modifies lat §§3–6) | aperture.tex 119–295 | 6,000 | P-MOVE (landed), P-DIRS (landed) | ✅ proved |
 | L-APE-3 | scales for a contradiction; Lemma sizes; the symmetric width under (G) | aperture.tex 296–392 | 1,750 | P-GEOM (landed), P-RECORD (landed), P-CELLS-SIZE (landed) | ✅ proved |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 11:15 | `2034544bc` | REG-CANCEL |
 | 2026-12-13 11:14 | `997e64fdd` | FINW-02 |
 | 2026-12-13 11:03 | `5e7536e3d` | P-BAL-b |
 | 2026-12-13 11:02 | `0367d409e` | INT-PIN-SWITCH-fin |
@@ -372,6 +373,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 11:15 | 202,300 | 1263 |
+| 2026-12-13 11:15 | 202,300 | 1263 |
+| 2026-12-13 11:14 | 200,416 | 1252 |
 | 2026-12-13 11:14 | 200,416 | 1252 |
 | 2026-12-13 11:13 | 200,416 | 1252 |
 | 2026-12-13 11:13 | 199,486 | 1234 |
@@ -399,6 +403,3 @@
 | 2026-12-13 10:51 | 195,573 | 1180 |
 | 2026-12-13 10:51 | 195,573 | 1180 |
 | 2026-12-13 10:50 | 195,573 | 1180 |
-| 2026-12-13 10:50 | 194,671 | 1174 |
-| 2026-12-13 10:49 | 194,671 | 1174 |
-| 2026-12-13 10:49 | 193,678 | 1168 |
