@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 03:16 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 03:18 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@
 | G-amp | slow / holder / amp at points; k-step moment | 213–227 | CELL-2b (landed), EPS-POS (landed) | ✅ proved |
 | G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (landed), CELL-3b (landed), CELL-4 (landed), EPS-POS (landed) | ✅ proved |
 | G-tube | Lemma tube: 1-optimal paths stay within HW_s of the chord | 234–250 | TUBE-1 (landed), TUBE-F (landed), EPS-POS (landed) | ✅ proved |
-| G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-0 (landed), RATIO-EXT (landed), ARR-A (landed), ARR-B (landed), ARR-C (landed), ARR-E (landed), ARR-LA (running), ARR-1 (landed), ARR-2 (landed), ARR-3 (landed), ARR-4 (running), ARR-L (planned) | ⏳ in progress |
+| G-arr | Lemma arr: subsequential limit fields (Prokhorov) | 255–294 | ARR-0 (landed), RATIO-EXT (landed), ARR-A (landed), ARR-B (landed), ARR-C (landed), ARR-E (landed), ARR-LA (planned), ARR-1 (landed), ARR-2 (landed), ARR-3 (landed), ARR-4 (running), ARR-L (planned) | ⏳ in progress |
 | G-negative | Lemma negative: P(T_L ≤ L − c R(L)) ≥ p at records | 296–312 | NEG-1a (landed), NEG-1b (planned) | ⏳ in progress |
 | G-ratio | Prop ratio: (t/s)^ρ ≤ R(t)/R(s) ≤ C(t/s)^{7/10} | 316–354 | RATIO-1a (planned), RATIO-1b (landed), RATIO-2a (landed), RATIO-1c (planned) | ⏳ in progress |
 | G-exp | Lemma exp: moment and tail at finite lengths | 360–379 | EXP-1 (landed), EXP-2 (planned) | ⏳ in progress |
@@ -49,6 +49,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 03:17 | `f2b4ff29b` | MANY-2a |
 | 2026-12-13 03:15 | `2348aa9ca` | FLAT-1, POLY-1, ARR-2, RATIO-1b, NEG-1a |
 | 2026-12-13 03:12 | `f0ef79962` | ARR-1 |
 | 2026-12-13 03:11 | `0263d30f7` | ARR-3 |
@@ -113,6 +114,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 03:17 | 33,457 | 216 |
+| 2026-12-13 03:17 | 33,457 | 216 |
+| 2026-12-13 03:16 | 33,428 | 215 |
 | 2026-12-13 03:15 | 33,428 | 215 |
 | 2026-12-13 03:14 | 28,665 | 189 |
 | 2026-12-13 03:14 | 30,867 | 203 |
@@ -140,6 +144,3 @@
 | 2026-12-13 03:04 | 24,430 | 168 |
 | 2026-12-13 03:03 | 24,242 | 166 |
 | 2026-12-13 03:03 | 24,242 | 166 |
-| 2026-12-13 03:02 | 24,242 | 166 |
-| 2026-12-13 03:02 | 24,168 | 165 |
-| 2026-12-13 03:01 | 24,168 | 165 |

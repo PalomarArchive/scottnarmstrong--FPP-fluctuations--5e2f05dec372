@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 03:16 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 03:18 UTC (refreshed every few minutes).*
 
 **Progress: 23 of 40 graph nodes proved (58%) · 4 landed and awaiting audit · 8 in progress · 5 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -34,17 +34,17 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (2)
+### Workers now (1)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| ARR-4 | Sol medium | codex-2 | 17 min |
-| ARR-LA | Sol medium | codex-2 | 10 min |
+| ARR-4 | Sol medium | codex-2 | 19 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 03:17 | MANY-2a | Corollary many, second assertion, unconditional (assembly with polylower) |
 | 03:15 | FLAT-1 | Lemma flat (mean lower bound by concatenation, fourth moment via AB slab comparison, Gaussian escape bound) |
 | 03:15 | POLY-1 | Proposition polylower (q_s ≥ s^c under (S), by resampling) |
 | 03:15 | ARR-2 | spatial and real-time moduli of continuity of the prelimit fields |
@@ -56,7 +56,6 @@ Gaussian white noise or Poisson noise):
 | 03:09 | RATIO-2a | Proposition ratio iteration (envelope lower comparison; growth bound from (fixed)) |
 | 03:08 | ARR-B | integrals and independence through weak limits (truncation; limits in law and in measure; finite rational evaluations) |
 | 03:05 | ARR-A | compactness of modulus sets, continuity of functionals, tightness ⇒ convergent subsequence, Portmanteau wrappers |
-| 03:04 | ARR-C | composition (IsComposable.iter, passage time as an infimum over a line, crossing of 1-optimal curves, prelimReal_comp; R1-03) |
 
 ### Audits
 
