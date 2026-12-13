@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:37 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:39 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 16:38 | `8f925ca48` | CX-XDEFS |
 | 2026-12-13 16:33 | `46d90e6a9` | CG-COMPACT |
 | 2026-12-13 16:31 | `b847e66d5` | CB-DET, CG-TEL |
 | 2026-12-13 16:24 | `b2ed360e0` | CG-CONTRACT |
@@ -469,6 +470,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:37 | 204,810 | 1276 |
 | 2026-12-13 16:35 | 204,810 | 1276 |
 | 2026-12-13 16:33 | 204,810 | 1276 |
 | 2026-12-13 16:31 | 204,810 | 1276 |
@@ -498,7 +500,6 @@
 | 2026-12-13 15:43 | 204,810 | 1276 |
 | 2026-12-13 15:41 | 204,810 | 1276 |
 | 2026-12-13 15:39 | 204,810 | 1276 |
-| 2026-12-13 15:37 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -691,7 +692,7 @@
 | CX-TYPB | G2b | · not started |
 | CX-UPPER | G2b | · not started |
 | CX-VECTOR | G2b | · not started |
-| CX-XDEFS | G2b | · not started |
+| CX-XDEFS | G2b | ◐ conditional (finishing packet pending) |
 | CX-YDEFS | G2b | ◐ conditional (finishing packet pending) |
 | CX-YMAIN | G2b | · not started |
 | CZ-CHANGE | FOUND | ✅ proved |
