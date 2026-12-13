@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 09:42 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 09:44 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 25 of 72 nodes proved · 23 landed, audit pending · 20 in progress · 4 not started · 116,176 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 25 of 72 nodes proved · 23 landed, audit pending · 20 in progress · 4 not started · 116,232 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -70,38 +70,38 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (23)
+### Workers now (22)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| COR-MAIN | Sol medium | codex-2 | 4 min |
-| INT-LOCAL-CAPS | Sol medium | codex-2 | 6 min |
-| INT-VARIANCE | Sol medium | codex-2 | 1 min |
-| P-DROP-b | Sol medium | codex-2 | 2 min |
-| POW-ALLC | Sol medium | codex-2 | 5 min |
-| POW-CONTACT | Sol medium | codex-2 | 3 min |
-| POW-ENDPOINT | Sol medium | codex-2 | 27 min |
-| POW-OBSTRUCT | Sol medium | codex-2 | 5 min |
-| POW-SAVE | Sol medium | codex-2 | 4 min |
-| REG-FLATMEAN | Sol medium | codex-2 | 3 min |
-| audit-AUD-46 | Opus | claude-2 | 2 min |
-| audit-AUD-47 | Opus | claude-3 | 2 min |
-| audit-AUD-48 | Opus | claude-13 | 0 min |
-| audit-AUD-49 | Opus | claude-13 | 2 min |
-| audit-AUD-50 | Opus | claude-14 | 2 min |
-| audit-AUD-51 | Opus | claude-5 | 2 min |
-| audit-AUD-52 | Opus | claude-2 | 2 min |
-| audit-AUD-53 | Opus | claude-3 | 1 min |
-| audit-AUD-54 | Opus | claude-5 | 0 min |
-| audit-AUD-55 | Opus | claude-13 | 1 min |
-| audit-AUD-56 | Opus | claude-14 | 1 min |
-| audit-AUD-57 | Opus | claude-5 | 1 min |
-| audit-AUD-58 | Opus | claude-3 | 0 min |
+| COR-MAIN | Sol medium | codex-2 | 6 min |
+| INT-LOCAL-CAPS | Sol medium | codex-2 | 8 min |
+| INT-VARIANCE | Sol medium | codex-2 | 3 min |
+| P-DROP-b | Sol medium | codex-2 | 4 min |
+| POW-ALLC | Sol medium | codex-2 | 7 min |
+| POW-CONTACT | Sol medium | codex-2 | 5 min |
+| POW-OBSTRUCT | Sol medium | codex-2 | 7 min |
+| POW-SAVE | Sol medium | codex-2 | 6 min |
+| REG-FLATMEAN | Sol medium | codex-2 | 5 min |
+| audit-AUD-46 | Opus | claude-2 | 4 min |
+| audit-AUD-47 | Opus | claude-3 | 4 min |
+| audit-AUD-48 | Opus | claude-13 | 2 min |
+| audit-AUD-49 | Opus | claude-13 | 4 min |
+| audit-AUD-50 | Opus | claude-14 | 4 min |
+| audit-AUD-51 | Opus | claude-5 | 4 min |
+| audit-AUD-52 | Opus | claude-2 | 4 min |
+| audit-AUD-53 | Opus | claude-3 | 3 min |
+| audit-AUD-54 | Opus | claude-5 | 2 min |
+| audit-AUD-55 | Opus | claude-13 | 3 min |
+| audit-AUD-56 | Opus | claude-14 | 3 min |
+| audit-AUD-57 | Opus | claude-5 | 2 min |
+| audit-AUD-58 | Opus | claude-3 | 2 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 09:43 | P-DROP-a-fin | prove the deferred deliverables of P-DROP-a) (3 theorems) |
 | 09:39 | INT-CUTS | Packet INT-CUTS (Many bounded, eligible pieces of a free geodesic) (0 theorems) |
 | 09:38 | COR-COUNT-fin | prove the deferred deliverables of COR-COUNT) (2 theorems) |
 | 09:38 | P-DROP-a | Packet P-DROP-a (thin-tube lowering and preserved prefixes) (2 theorems) |
@@ -111,11 +111,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 09:35 | COR-COUNT | Packet COR-COUNT (marked contact count and the reusable recurrence) (1 theorems) |
 | 09:35 | INT-WINDOW | Packet INT-WINDOW (Localizing a rounded cheap crossing) (1 theorems) |
 | 09:33 | ASM-L1D | the A-L1D provider module re-exports REG-ASSEMBLY&#x27;s conditional theorem; the provider export follows in ASM-L1D-fin |
-| 09:28 | ASM-L4aD | Packet ASM-L4aD (Forward intrinsic power comparison) (0 theorems) |
-| 09:28 | INT-NOMEET-SEPARATION | Packet INT-NOMEET-SEPARATION (Separated prefixes and the switch event) (0 theorems) |
-| 09:28 | POW-TRANSFER-b | Packet POW-TRANSFER-b (continuation of POW-TRANSFER) (0 theorems) |
-| 09:28 | ASM-L2D | Packet ASM-L2D (Improved Hölder exponent for the shape) (0 theorems) |
-| 09:28 | ASM-L4bD | Packet ASM-L4bD (Converse intrinsic quadratic lower bound) (0 theorems) |
 
 ### Audits
 

@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 09:42 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 09:44 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -88,13 +88,13 @@
 | L-SC-10 | Thm regular (B): `d_t(u) ≤ C_ε u^{3/2−ε}`, `R B³ ≥ c n` | scales.tex 595–652 | 1,750 | SC-REGDET (landed), SC-TUBE (landed), SC-FORCE-COV (landed), SC-FORCE (landed), SC-ASM-B (landed) | 🟦 landed, audit pending |
 | L-POW-2 | the upper bound in second differences; contact estimate; Lemma firstC | power.tex 120–219 | 2,500 | POW-CONTACT (running), POW-MAJORANT (landed), POW-PINCORE (landed), POW-MAJORANT-b (landed) | ⏳ in progress |
 | L-POW-3 | direction control at a contact; Lemma orient | power.tex 220–329 | 3,500 | POW-DIRECT (landed), POW-PINCORE (landed), POW-RARE (landed), POW-TEST (landed), POW-DIRECT-b (landed), POW-DIRECT-c (landed) | 🟦 landed, audit pending |
-| L-POW-4 | gain on separating pinned routes; Prop gain, Lemmas loss, patch | power.tex 330–483 | 5,000 | POW-COPY (landed), POW-ENDPOINT (running), POW-GAIN (landed), POW-MONGE (landed), POW-MOVE (planned), POW-PATCH (landed), POW-PINCORE (landed), POW-RAY (landed), POW-SAVE (running), POW-TRANSFER (landed), POW-TRANSFER-b (landed) | ⏳ in progress |
+| L-POW-4 | gain on separating pinned routes; Prop gain, Lemmas loss, patch | power.tex 330–483 | 5,000 | POW-COPY (landed), POW-ENDPOINT (planned), POW-GAIN (landed), POW-MONGE (landed), POW-MOVE (planned), POW-PATCH (landed), POW-PINCORE (landed), POW-RAY (landed), POW-SAVE (running), POW-TRANSFER (landed), POW-TRANSFER-b (landed) | ⏳ in progress |
 | L-POW-5 | lower bound for errors on an interval of slopes; Prop obstruction, Lemma binary | power.tex 484–571 | 2,500 | POW-MONGE (landed), POW-OBSTRUCT (running), POW-TREE (landed) | ⏳ in progress |
 | L-POW-6 | shrinking intervals; Lemma iteration, Cor firstwidth | power.tex 572–668 | 2,500 | POW-SHRINK (landed), POW-WIDTH (landed) | 🟦 landed, audit pending |
 | L-POW-7 | improved contacts; Lemma rate, Prop allC | power.tex 669–742 | 2,500 | POW-ALLC (running), POW-MINLAW (landed), POW-RATE (landed), POW-TUBE (landed) | ⏳ in progress |
 | L-POW-8 | Thm shape (A), Thm fluc (B) (= A-L7) | power.tex 743–760 | 1,000 | POW-DEDUCE (landed), POW-FLUC (landed), POW-SHAPE (planned) | ⏳ in progress |
 | L-INT-2 | coordinates; Lemma cell (connections, cell lower bounds with stretched-exponential `Z_i`, localization) | intrinsic.tex 156–262 | 3,500 | INT-CAPS (landed), INT-CELL (landed), INT-COORD (landed), INT-PAIR (landed), INT-COORD-b (landed) | 🟦 landed, audit pending |
-| L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), POW-ENDPOINT (running), POW-MOVE (planned), POW-SAVE (running), INT-SOFT (landed), INT-NOMEET-FRAME (landed), INT-NOMEET-SCALE (landed), INT-NOMEET-DOMAIN (landed), INT-NOMEET-SEPARATION (landed), INT-NOMEET-LOSS (landed), INT-NOMEET-SAVE (landed), INT-NOMEET-FINAL (landed), INT-PIN (planned) | ⏳ in progress |
+| L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), POW-ENDPOINT (planned), POW-MOVE (planned), POW-SAVE (running), INT-SOFT (landed), INT-NOMEET-FRAME (landed), INT-NOMEET-SCALE (landed), INT-NOMEET-DOMAIN (landed), INT-NOMEET-SEPARATION (landed), INT-NOMEET-LOSS (landed), INT-NOMEET-SAVE (landed), INT-NOMEET-FINAL (landed), INT-PIN (planned) | ⏳ in progress |
 | L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | INT-EPI (landed), INT-EPIPROPS (landed), INT-LAWS (landed), INT-LIMIT-LOGIC (landed), INT-SUPPORT (planned), INT-ZERO-IND (planned) | ⏳ in progress |
 | L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed), INT-CHAIN (planned), INT-FIXED-ZERO (planned), INT-NEAR-DIAG (planned), INT-RETURN (planned) | ⏳ in progress |
 | L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (landed), INT-MOMENTS (landed), INT-RECORD (landed), INT-WINDOW (landed), INT-LOCAL-CAPS (running), INT-CUTS (landed), INT-LOCAL-TESTS (planned), INT-VARIANCE (running), INT-COMPARE (planned), INT-MOMENTS-b (landed) | ⏳ in progress |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 09:43 | `85daeaf86` | P-DROP-a-fin |
 | 2026-12-13 09:39 | `b64f124fd` | INT-CUTS |
 | 2026-12-13 09:38 | `d9db5cf42` | COR-COUNT-fin, P-DROP-a |
 | 2026-12-13 09:37 | `e71999fe6` | POW-SHRINK |
@@ -328,6 +329,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 09:43 | 161,514 | 1000 |
+| 2026-12-13 09:42 | 161,514 | 1000 |
+| 2026-12-13 09:42 | 161,458 | 999 |
 | 2026-12-13 09:42 | 161,458 | 999 |
 | 2026-12-13 09:40 | 161,458 | 999 |
 | 2026-12-13 09:39 | 161,458 | 999 |
@@ -355,6 +359,3 @@
 | 2026-12-13 09:28 | 148,341 | 929 |
 | 2026-12-13 09:28 | 149,117 | 931 |
 | 2026-12-13 09:28 | 150,860 | 941 |
-| 2026-12-13 09:28 | 150,905 | 941 |
-| 2026-12-13 09:28 | 150,956 | 941 |
-| 2026-12-13 09:27 | 148,279 | 929 |
