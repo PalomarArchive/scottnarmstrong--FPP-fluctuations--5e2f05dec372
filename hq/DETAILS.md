@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 14:34 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 14:36 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 14:34 | `e8d0a6fe5` | CZ-USEFUL |
+| 2026-12-13 14:34 | `a46e5f318` | CZ-DEFS |
 | 2026-12-13 14:25 | `196d26956` | FREEZE-PL |
 | 2026-12-13 14:13 | `fe5565c8d` | CZ-PIN |
 | 2026-12-13 11:44 | `c77161186` | SEAL-LAT3 |
@@ -384,6 +386,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 14:34 | 204,810 | 1276 |
 | 2026-12-13 14:32 | 204,810 | 1276 |
 | 2026-12-13 14:30 | 204,810 | 1276 |
 | 2026-12-13 14:27 | 204,810 | 1276 |
@@ -413,7 +416,6 @@
 | 2026-12-13 13:39 | 204,810 | 1276 |
 | 2026-12-13 13:37 | 204,810 | 1276 |
 | 2026-12-13 13:36 | 204,810 | 1276 |
-| 2026-12-13 13:36 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -421,7 +423,7 @@
 |---|---|---|
 | CA-BASIC | A | · not started |
 | CA-DEFS | A | · not started |
-| CA-HATOM | A | · not started |
+| CA-HATOM | A | ⏳ in progress |
 | CA-INIT | A | · not started |
 | CA-ITER | A | · not started |
 | CA-MAIN | A | · not started |
@@ -493,16 +495,16 @@
 | CV-BASE | U2 | ⏳ in progress |
 | CV-BOX | U2 | · not started |
 | CV-COUNT | U2 | · not started |
-| CV-HALF | U2 | · not started |
+| CV-HALF | U2 | ⏳ in progress |
 | CV-HIGHWAY | U2 | · not started |
 | CV-MODB | U2 | · not started |
 | CV-MODU | U2 | · not started |
 | CV-RENORM | U2 | · not started |
 | CV-STRICT | U2 | · not started |
 | CZ-CHANGE | FOUND | · not started |
-| CZ-COND | FOUND | · not started |
-| CZ-DEFS | FOUND | · not started |
+| CZ-COND | FOUND | ⏳ in progress |
+| CZ-DEFS | FOUND | 🟦 landed, audit pending |
 | CZ-LAYER | FOUND | · not started |
 | CZ-PRED | FOUND | · not started |
 | CZ-SAMPLE | FOUND | · not started |
-| CZ-USEFUL | FOUND | ⏳ in progress |
+| CZ-USEFUL | FOUND | 🟦 landed, audit pending |
