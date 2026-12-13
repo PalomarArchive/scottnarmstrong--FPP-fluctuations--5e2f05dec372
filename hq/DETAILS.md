@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 05:46 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 05:48 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -51,7 +51,7 @@
 |---|---|---|---|---|---|
 | L-F-DEF | §(d) definitions; `LatticeSetting` | foundations | 300 | LAT-DEFS (landed) | ✅ proved |
 | L-D-R | `scaleR_spec`, `scaleR_unique`; `R` nondecreasing in `s`; `R(s,t)/R(r,t) ≤ (s/r)^{1/2}`; `R(s,t) ≤ C√s` | foundations intr l.101–106, 165; sc l.85–89 | 650 | LD-R (landed) | ✅ proved |
-| L-D-CVX | convex analysis in the slope chart: `g` convex, Lipschitz, reflection `g(t) = | foundations reg l.178–182, 524–531; intr l.199–218; sc l.141–176 | 2,000 | D-CVX (running) | ⏳ in progress |
+| L-D-CVX | convex analysis in the slope chart: `g` convex, Lipschitz, reflection `g(t) = | foundations reg l.178–182, 524–531; intr l.199–218; sc l.141–176 | 2,000 | D-CVX (planned) | · not started |
 | L-D-C1 | `g&#x27;` α-Hölder on `[−1,1]` (both charts) ⇒ `IsC1HolderOnCircle μ α` | foundations reg l.531 | 800 | LD-C1 (landed), LD-SYM (landed) | ✅ proved |
 | L-D-UC | neighbourhood two-sided `d_t` bounds ⇒ (G) with δ=1 at interior points; (G) δ=1 ⇒ `d_{t₀} ≍ u²`; homogeneity `μ(n,y) = n g(y/n)` (done) | foundations | 300 | LD-UC (landed) | ✅ proved |
 | L-X-CLASS | E2 in the drafts&#x27; form (both ranges), E3, E4, E6, uniform in direction; the same for `T⁺` | infrastructure reg l.169–174; intr l.180–185; cor l.137–153 | 1,500 | X-CLASS (planned) | · not started |
@@ -223,6 +223,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 05:46 | 46,218 | 309 |
 | 2026-12-13 05:44 | 46,218 | 309 |
 | 2026-12-13 05:42 | 46,218 | 309 |
 | 2026-12-13 05:41 | 46,218 | 309 |
@@ -251,5 +252,4 @@
 | 2026-12-13 05:21 | 45,643 | 286 |
 | 2026-12-13 05:21 | 45,643 | 286 |
 | 2026-12-13 05:20 | 45,643 | 286 |
-| 2026-12-13 05:19 | 45,643 | 286 |
 | 2026-12-13 05:19 | 45,643 | 286 |
