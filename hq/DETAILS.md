@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 10:47 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 10:49 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -105,7 +105,7 @@
 | L-REG-4 | Prop low (exponential lower tail across a strip), Lemma local | regularity.tex 246–318 | 3,500 | REG-CONNECTION (landed), REG-LOCAL (landed), REG-LOW (landed), REG-STOP (landed), REG-ASSEMBLY (landed) | ◐ conditional (finishing packet pending) |
 | L-REG-LT | optional: 3/2 *lower* tail wherever `d_t ≥ cu²` | regularity.tex | 200 | — | · not started |
 | L-REG-5 | Prop mean (`EX_s ≥ c Q_s`); deficits `Z_s`; Lemma soft | regularity.tex 321–372 | 2,500 | REG-CONNECTION (landed), REG-MEAN (landed), REG-SOFT (landed) | ◐ conditional (finishing packet pending) |
-| L-REG-6 | the history inequality; mgf bound | regularity.tex 374–406 | 1,250 | REG-HISTORY (running) | ⏳ in progress |
+| L-REG-6 | the history inequality; mgf bound | regularity.tex 374–406 | 1,250 | REG-HISTORY (planned) | · not started |
 | L-REG-7 | cancellation on a geodesic; the direction fact (l.428); smallhistory | regularity.tex 409–446 | 2,500 | REG-CANCEL (planned), REG-DIRECTION (landed), REG-PATHS (landed) | ⏳ in progress |
 | L-REG-8 | Thm collision (entropy/Jensen) | regularity.tex 448–467 | 1,250 | REG-COLLISION (planned), REG-PATHS (landed) | ⏳ in progress |
 | L-REG-9 | variance test with a predictable multiplier ⇒ Thm main (= A-L1, A-L2) | regularity.tex 470–532 | 2,500 | REG-GAIN (landed), REG-PREDICTABLE (landed) | ◐ conditional (finishing packet pending) |
@@ -114,7 +114,7 @@
 | L-APE-4 | cells; Lemma connect | aperture.tex 393–426 | 1,250 | P-CELLS (landed) | ✅ proved |
 | L-APE-5 | large values of the tail parameter | aperture.tex 427–479 | 1,750 | P-SUMTAIL (landed), P-LARGE-UPPER (landed), P-LARGE (landed) | ✅ proved |
 | L-APE-6 | penalties; Lemma tight | aperture.tex 480–531 | 1,750 | P-TIGHT-LOC (landed), P-TIGHT (landed) | ✅ proved |
-| L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | P-LIM (landed), P-BAL-a (planned), P-BAL-b (planned) | ⏳ in progress |
+| L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | P-LIM (landed), P-BAL-a (landed), P-BAL-b (running) | ⏳ in progress |
 | L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | P-CENTRAL (planned), P-TAILS-BLOCK (landed) | ⏳ in progress |
 | L-APE-9 | Thm tails (= A-L5) | aperture.tex 653–695 | 1,250 | P-TAILS (landed) | ◐ conditional (finishing packet pending) |
 | L-ASM-1 | A-L1, A-L2 from REG-9 (plus small `z` by positivity of the variance, l.524) | assembly | 750 | ASM-L1D (landed), ASM-L2D (landed) | ◐ conditional (finishing packet pending) |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 10:48 | `a879deaa8` | P-BAL-a |
 | 2026-12-13 10:44 | `76b449fc4` | SC-BAL-LIMIT |
 | 2026-12-13 10:42 | `dc9abe132` | INT-LIMIT-GEOM |
 | 2026-12-13 10:35 | `176320c0c` | P-MOVE-fin |
@@ -364,6 +365,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 10:48 | 193,678 | 1168 |
+| 2026-12-13 10:48 | 193,678 | 1168 |
+| 2026-12-13 10:47 | 193,009 | 1165 |
 | 2026-12-13 10:45 | 193,009 | 1165 |
 | 2026-12-13 10:44 | 193,009 | 1165 |
 | 2026-12-13 10:44 | 193,009 | 1165 |
@@ -391,6 +395,3 @@
 | 2026-12-13 10:27 | 187,368 | 1135 |
 | 2026-12-13 10:27 | 187,483 | 1136 |
 | 2026-12-13 10:27 | 186,968 | 1134 |
-| 2026-12-13 10:26 | 186,968 | 1134 |
-| 2026-12-13 10:25 | 186,493 | 1133 |
-| 2026-12-13 10:25 | 186,968 | 1134 |
