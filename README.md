@@ -24,14 +24,14 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 08:20 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 08:22 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
-| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 12 of 72 nodes proved · 16 landed, audit pending · 26 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 12 of 72 nodes proved · 17 landed, audit pending · 25 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 12 of 72 nodes proved · 16 landed, audit pending · 26 in progress · 18 not started · 46,112 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 12 of 72 nodes proved · 17 landed, audit pending · 25 in progress · 18 not started · 46,578 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -74,21 +74,22 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| COR-CONTACT | Sol medium | codex-2 | 0 min |
-| COR-FILL | Sol medium | codex-2 | 25 min |
-| COR-TUBE | Sol medium | codex-2 | 23 min |
-| P-DIRS | Sol medium | codex-2 | 1 min |
-| P-LARGE | Sol medium | codex-2 | 5 min |
-| POW-DIRECT-b | Sol medium | codex-2 | 0 min |
-| POW-PATCH | Sol medium | codex-2 | 44 min |
-| SC-LARGE-LOW | Sol medium | codex-2 | 13 min |
-| SC-TIGHT-GLOBAL | Sol medium | codex-2 | 10 min |
-| SC-TIGHT-LOC | Sol medium | codex-2 | 9 min |
+| COR-CONTACT | Sol medium | codex-2 | 2 min |
+| COR-FILL | Sol medium | codex-2 | 27 min |
+| COR-TUBE | Sol medium | codex-2 | 25 min |
+| P-DIRS | Sol medium | codex-2 | 3 min |
+| P-LARGE | Sol medium | codex-2 | 7 min |
+| POW-DIRECT-b | Sol medium | codex-2 | 3 min |
+| POW-PATCH | Sol medium | codex-2 | 46 min |
+| SC-LARGE-LOW | Sol medium | codex-2 | 15 min |
+| SC-TIGHT-GLOBAL | Sol medium | codex-2 | 12 min |
+| SC-TIGHT-LOC | Sol medium | codex-2 | 11 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 08:20 | SC-TRIM | Packet SC-TRIM (remove excursions from free walks at both faces) (1 theorems) |
 | 08:19 | COR-SAVINGS | Packet COR-SAVINGS (a low price per unit of saving) (1 theorems) |
 | 08:19 | REG-GREEDY | Packet REG-GREEDY (REG-2 greedy concatenation) (1 theorems) |
 | 08:18 | P-CRUDE | finite strip balls, attainment of the terminal minimum, cubic contact-mass bound; 5 theorems |
@@ -96,8 +97,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 08:14 | P-LARGE-UPPER | Packet P-LARGE-UPPER (large-x upper deviation) (1 theorems) |
 | 08:13 | INT-LAWS | Packet INT-LAWS (subsequential strip laws) (1 theorems) |
 | 08:12 | SC-LARGE-UP | Packet SC-LARGE-UP (large positive deviations by independent chord classes) (1 theorems) |
-| 08:09 | INT-LOCAL-EVENT | Packet INT-LOCAL-EVENT (finite-window cheap tests) (1 theorems) |
-| 08:09 | SC-PEN | Packet SC-PEN (strip frame, endpoint penalties and the strict directional gap) (4 theorems) |
 
 ### Audits
 

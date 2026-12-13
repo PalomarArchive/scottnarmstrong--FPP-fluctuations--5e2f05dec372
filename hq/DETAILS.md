@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 08:20 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 08:22 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -81,7 +81,7 @@
 | L-SC-3 | records for a contradiction; symmetric transverse width | scales.tex 177–260 | 1,750 | SC-TAIL (landed), SC-WIDTH (landed) | 🟦 landed, audit pending |
 | L-SC-4 | uniform estimates on small cells; Lemma connect | scales.tex 261–303 | 1,750 | SC-PAIR (landed), SC-CONNECT (landed), SC-EXTEND (landed) | 🟦 landed, audit pending |
 | L-SC-5 | large values of the tail parameter (stopping construction with BK) | scales.tex 304–360 | 2,500 | SC-SUMTAIL (landed), SC-LARGE-CUT (landed), SC-LARGE-UP (landed), SC-LARGE-LOW (running), SC-LARGE (planned) | ⏳ in progress |
-| L-SC-6 | choosing the penalties; trimming excursions | scales.tex 361–425 | 1,750 | SC-PEN (landed), SC-TRIM (planned) | ⏳ in progress |
+| L-SC-6 | choosing the penalties; trimming excursions | scales.tex 361–425 | 1,750 | SC-PEN (landed), SC-TRIM (landed) | 🟦 landed, audit pending |
 | L-SC-7 | Lemma tight (localization) | scales.tex 426–460 | 1,250 | SC-TIGHT-GLOBAL (running), SC-TIGHT-LOC (running), SC-TIGHT (planned), SC-LIM (landed) | ⏳ in progress |
 | L-SC-8 | Prop balance (penalty derivatives in the limit; Monge ⇒ convex) | scales.tex 461–542 | 3,500 | SC-BAL-SHIFT (planned), SC-BAL-LIMIT (planned), SC-BAL (planned) | · not started |
 | L-SC-9 | identifying the central cost ⇒ Thm main (A) | scales.tex 543–590 | 1,750 | SC-CENTRAL (planned), SC-UPPER (planned), SC-CLOSE (landed), SC-CORE (planned), SC-ASM-A (planned), SC-COR (planned) | ⏳ in progress |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 08:20 | `0e32a2d6c` | SC-TRIM |
 | 2026-12-13 08:19 | `e0dc16375` | COR-SAVINGS |
 | 2026-12-13 08:19 | `d19343e8d` | REG-GREEDY |
 | 2026-12-13 08:18 | `59a8b3536` | P-CRUDE |
@@ -275,6 +276,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 08:20 | 91,237 | 620 |
+| 2026-12-13 08:20 | 91,237 | 620 |
+| 2026-12-13 08:20 | 90,771 | 617 |
 | 2026-12-13 08:19 | 90,771 | 617 |
 | 2026-12-13 08:19 | 90,771 | 617 |
 | 2026-12-13 08:19 | 89,551 | 608 |
@@ -302,6 +306,3 @@
 | 2026-12-13 08:08 | 84,728 | 580 |
 | 2026-12-13 08:07 | 84,207 | 576 |
 | 2026-12-13 08:07 | 84,207 | 576 |
-| 2026-12-13 08:07 | 84,207 | 576 |
-| 2026-12-13 08:06 | 83,186 | 567 |
-| 2026-12-13 08:06 | 83,186 | 567 |
