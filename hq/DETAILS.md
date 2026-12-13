@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 11:26 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 11:27 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -107,7 +107,7 @@
 | L-REG-5 | Prop mean (`EX_s ≥ c Q_s`); deficits `Z_s`; Lemma soft | regularity.tex 321–372 | 2,500 | REG-CONNECTION (landed), REG-MEAN (landed), REG-SOFT (landed) | 🟦 landed, audit pending |
 | L-REG-6 | the history inequality; mgf bound | regularity.tex 374–406 | 1,250 | REG-HISTORY (landed) | ✅ proved |
 | L-REG-7 | cancellation on a geodesic; the direction fact (l.428); smallhistory | regularity.tex 409–446 | 2,500 | REG-CANCEL (landed), REG-DIRECTION (landed), REG-PATHS (landed) | 🟦 landed, audit pending |
-| L-REG-8 | Thm collision (entropy/Jensen) | regularity.tex 448–467 | 1,250 | REG-COLLISION (planned), REG-PATHS (landed) | ⏳ in progress |
+| L-REG-8 | Thm collision (entropy/Jensen) | regularity.tex 448–467 | 1,250 | REG-COLLISION (landed), REG-PATHS (landed) | ◐ conditional (finishing packet pending) |
 | L-REG-9 | variance test with a predictable multiplier ⇒ Thm main (= A-L1, A-L2) | regularity.tex 470–532 | 2,500 | REG-GAIN (landed), REG-PREDICTABLE (landed) | ◐ conditional (finishing packet pending) |
 | L-APE-2 | comparison for two families (Prop move), local directions (Lemma dirs), contacts for ordered families (modifies lat §§3–6) | aperture.tex 119–295 | 6,000 | P-MOVE (landed), P-DIRS (landed) | ✅ proved |
 | L-APE-3 | scales for a contradiction; Lemma sizes; the symmetric width under (G) | aperture.tex 296–392 | 1,750 | P-GEOM (landed), P-RECORD (landed), P-CELLS-SIZE (landed) | ✅ proved |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 11:26 | `ac5869ae3` | REG-COLLISION |
 | 2026-12-13 11:25 | `d13ebe2ef` | P-CENTRAL |
 | 2026-12-13 11:19 | `86ec8e9ad` | REG-CANCEL-fin |
 | 2026-12-13 11:17 | `97978439b` | SEAL-LAT1 |
@@ -376,6 +377,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 11:26 | 204,383 | 1272 |
+| 2026-12-13 11:26 | 204,383 | 1272 |
+| 2026-12-13 11:26 | 203,664 | 1267 |
 | 2026-12-13 11:25 | 203,664 | 1267 |
 | 2026-12-13 11:25 | 203,664 | 1267 |
 | 2026-12-13 11:24 | 202,380 | 1264 |
@@ -403,6 +407,3 @@
 | 2026-12-13 11:07 | 199,486 | 1234 |
 | 2026-12-13 11:06 | 199,486 | 1234 |
 | 2026-12-13 11:04 | 199,486 | 1234 |
-| 2026-12-13 11:03 | 199,486 | 1234 |
-| 2026-12-13 11:02 | 199,486 | 1234 |
-| 2026-12-13 11:02 | 198,637 | 1231 |

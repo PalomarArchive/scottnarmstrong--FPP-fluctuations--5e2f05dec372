@@ -24,14 +24,14 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 11:26 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 11:27 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
-| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 55 of 72 nodes proved · 6 conditional · 8 landed, audit pending · 1 in progress — [details below](#lattice-campaign-started-2026-12-13) |
+| **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 55 of 72 nodes proved · 7 conditional · 8 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 55 of 72 nodes proved · 8 landed, audit pending · 6 conditional (finishing packet pending) · 1 in progress · 2 not started · 158,331 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 55 of 72 nodes proved · 8 landed, audit pending · 7 conditional (finishing packet pending) · 0 in progress · 2 not started · 159,050 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -70,16 +70,19 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (1)
+### Workers now (3)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| FINW-04 | Sol medium | codex-2 | 0 min |
+| FINW-04 | Sol medium | codex-2 | 1 min |
+| FINW-05 | Sol medium | codex-2 | 0 min |
+| audit-AUD-73 | Opus | claude-13 | 0 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 11:26 | REG-COLLISION | Packet REG-COLLISION (REG-8) (0 theorems) |
 | 11:25 | P-CENTRAL | Packet P-CENTRAL (central cost and contradiction of the records) (3 theorems) |
 | 11:19 | REG-CANCEL-fin | prove the deferred deliverables of REG-CANCEL) (3 theorems) |
 | 11:17 | SEAL-LAT1 | bodies by exact FPPLattice.Provider.&lt;export&gt; binders (providers unconditional since FINW-02, main b9d4671); manifest DRAFT_SORRY -&gt; SEALED |
@@ -87,7 +90,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 11:14 | FINW-02 | the deferred deliverables of 25 conditional packets, in order) (34 theorems) |
 | 11:03 | P-BAL-b | Packet P-BAL-b (deterministic convex limiting cost) (1 theorems) |
 | 11:02 | INT-PIN-SWITCH-fin | prove the deferred deliverables of INT-PIN-SWITCH) (1 theorems) |
-| 11:01 | INT-PIN-GAIN | Packet INT-PIN-GAIN (0 theorems) |
 
 ### Audits
 
