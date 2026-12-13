@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 06:54 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 06:56 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -110,7 +110,7 @@
 | L-REG-8 | Thm collision (entropy/Jensen) | regularity.tex 448–467 | 1,250 | — | · not started |
 | L-REG-9 | variance test with a predictable multiplier ⇒ Thm main (= A-L1, A-L2) | regularity.tex 470–532 | 2,500 | — | · not started |
 | L-APE-2 | comparison for two families (Prop move), local directions (Lemma dirs), contacts for ordered families (modifies lat §§3–6) | aperture.tex 119–295 | 6,000 | — | · not started |
-| L-APE-3 | scales for a contradiction; Lemma sizes; the symmetric width under (G) | aperture.tex 296–392 | 1,750 | P-GEOM (planned), P-RECORD (running) | ⏳ in progress |
+| L-APE-3 | scales for a contradiction; Lemma sizes; the symmetric width under (G) | aperture.tex 296–392 | 1,750 | P-GEOM (running), P-RECORD (running) | ⏳ in progress |
 | L-APE-4 | cells; Lemma connect | aperture.tex 393–426 | 1,250 | — | · not started |
 | L-APE-5 | large values of the tail parameter | aperture.tex 427–479 | 1,750 | — | · not started |
 | L-APE-6 | penalties; Lemma tight | aperture.tex 480–531 | 1,750 | — | · not started |
@@ -225,6 +225,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 06:54 | 49,676 | 338 |
 | 2026-12-13 06:52 | 49,676 | 338 |
 | 2026-12-13 06:51 | 49,676 | 338 |
 | 2026-12-13 06:50 | 49,676 | 338 |
@@ -254,4 +255,3 @@
 | 2026-12-13 06:17 | 48,550 | 330 |
 | 2026-12-13 06:15 | 48,550 | 330 |
 | 2026-12-13 06:13 | 48,550 | 330 |
-| 2026-12-13 06:11 | 48,550 | 330 |
