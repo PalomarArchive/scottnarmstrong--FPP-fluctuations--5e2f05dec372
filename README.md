@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 07:02 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 07:04 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -70,15 +70,14 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (5)
+### Workers now (4)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| P-GEOM | Sol medium | codex-3 | 7 min |
-| P-LIK | Sol medium | codex-3 | 20 min |
-| P-LOC | Sol medium | codex-2 | 20 min |
-| arch-LATI | Sol medium | codex-3 | 35 min |
-| arch-LATP2 | Sol medium | codex-3 | 19 min |
+| P-GEOM | Sol medium | codex-3 | 9 min |
+| P-LIK | Sol medium | codex-3 | 22 min |
+| P-LOC | Sol medium | codex-2 | 22 min |
+| arch-LATP2 | Sol medium | codex-3 | 21 min |
 
 ### Recent landings
 
