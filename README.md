@@ -74,8 +74,8 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| audit-AUD-76 | Opus | claude-13 | 5 min |
-| audit-AUD-77 | Opus | claude-14 | 0 min |
+| audit-AUD-76 | Opus | claude-13 | 6 min |
+| audit-AUD-77 | Opus | claude-14 | 1 min |
 
 ### Recent landings
 
