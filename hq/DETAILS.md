@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 08:59 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 09:01 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -76,18 +76,18 @@
 | L-COR-5/6 | regular squares, fresh fillings; Lemma top, eraselemma | corridors.tex 309–404 | 2,500 | COR-CHART (landed), COR-COARSE (landed), COR-CONTACT (landed), COR-ERASE (running), COR-FILL (landed), COR-PLANAR (landed) | ⏳ in progress |
 | L-COR-7 | Lemma activation | corridors.tex 405–458 | 1,750 | COR-ACTIVATE (running) | ⏳ in progress |
 | L-COR-8 | counting and iteration ⇒ Thm main `J(h) ≤ C_ε e^{εh}` (l.118–123) | corridors.tex 459–521 | 1,750 | COR-COUNT (planned), COR-MAIN (planned) | · not started |
-| L-COR-9 | Cor move, Cor oblique (the vertical-shift comparisons used by sc/pow/int) | corridors.tex 522–570 | 1,250 | COR-CHARGE (landed), COR-CHART (landed), COR-INCREMENT (planned), COR-MOVE (planned) | ⏳ in progress |
+| L-COR-9 | Cor move, Cor oblique (the vertical-shift comparisons used by sc/pow/int) | corridors.tex 522–570 | 1,250 | COR-CHARGE (landed), COR-CHART (landed), COR-INCREMENT (planned), COR-MOVE (landed) | ⏳ in progress |
 | L-SC-2 | Lemma scalelem, Lemma swap (deterministic scale comparisons, `B`, shift `B(s,t&#x27;) ≤ C(B + √(s | scales.tex 132–176 | 1,250 | SC-SCALE (landed), SC-SWAP (landed) | ✅ proved |
 | L-SC-3 | records for a contradiction; symmetric transverse width | scales.tex 177–260 | 1,750 | SC-TAIL (landed), SC-WIDTH (landed) | ✅ proved |
 | L-SC-4 | uniform estimates on small cells; Lemma connect | scales.tex 261–303 | 1,750 | SC-PAIR (landed), SC-CONNECT (landed), SC-EXTEND (landed) | ✅ proved |
 | L-SC-5 | large values of the tail parameter (stopping construction with BK) | scales.tex 304–360 | 2,500 | SC-SUMTAIL (landed), SC-LARGE-CUT (landed), SC-LARGE-UP (landed), SC-LARGE-LOW (landed), SC-LARGE (landed) | 🟦 landed, audit pending |
 | L-SC-6 | choosing the penalties; trimming excursions | scales.tex 361–425 | 1,750 | SC-PEN (landed), SC-TRIM (landed) | ✅ proved |
 | L-SC-7 | Lemma tight (localization) | scales.tex 426–460 | 1,250 | SC-TIGHT-GLOBAL (landed), SC-TIGHT-LOC (landed), SC-TIGHT (landed), SC-LIM (landed) | 🟦 landed, audit pending |
-| L-SC-8 | Prop balance (penalty derivatives in the limit; Monge ⇒ convex) | scales.tex 461–542 | 3,500 | SC-BAL-SHIFT (planned), SC-BAL-LIMIT (planned), SC-BAL (running) | ⏳ in progress |
+| L-SC-8 | Prop balance (penalty derivatives in the limit; Monge ⇒ convex) | scales.tex 461–542 | 3,500 | SC-BAL-SHIFT (planned), SC-BAL-LIMIT (planned), SC-BAL (planned) | · not started |
 | L-SC-9 | identifying the central cost ⇒ Thm main (A) | scales.tex 543–590 | 1,750 | SC-CENTRAL (planned), SC-UPPER (landed), SC-CLOSE (landed), SC-CORE (landed), SC-ASM-A (landed), SC-COR (landed) | ⏳ in progress |
 | L-SC-10 | Thm regular (B): `d_t(u) ≤ C_ε u^{3/2−ε}`, `R B³ ≥ c n` | scales.tex 595–652 | 1,750 | SC-REGDET (landed), SC-TUBE (landed), SC-FORCE-COV (landed), SC-FORCE (landed), SC-ASM-B (landed) | 🟦 landed, audit pending |
 | L-POW-2 | the upper bound in second differences; contact estimate; Lemma firstC | power.tex 120–219 | 2,500 | POW-CONTACT (planned), POW-MAJORANT (landed), POW-PINCORE (landed) | ⏳ in progress |
-| L-POW-3 | direction control at a contact; Lemma orient | power.tex 220–329 | 3,500 | POW-DIRECT (landed), POW-PINCORE (landed), POW-RARE (running), POW-TEST (landed) | ⏳ in progress |
+| L-POW-3 | direction control at a contact; Lemma orient | power.tex 220–329 | 3,500 | POW-DIRECT (landed), POW-PINCORE (landed), POW-RARE (landed), POW-TEST (landed) | 🟦 landed, audit pending |
 | L-POW-4 | gain on separating pinned routes; Prop gain, Lemmas loss, patch | power.tex 330–483 | 5,000 | POW-COPY (landed), POW-ENDPOINT (planned), POW-GAIN (running), POW-MONGE (landed), POW-MOVE (planned), POW-PATCH (landed), POW-PINCORE (landed), POW-RAY (landed), POW-SAVE (planned), POW-TRANSFER (landed) | ⏳ in progress |
 | L-POW-5 | lower bound for errors on an interval of slopes; Prop obstruction, Lemma binary | power.tex 484–571 | 2,500 | POW-MONGE (landed), POW-OBSTRUCT (planned), POW-TREE (running) | ⏳ in progress |
 | L-POW-6 | shrinking intervals; Lemma iteration, Cor firstwidth | power.tex 572–668 | 2,500 | POW-SHRINK (running), POW-WIDTH (landed) | ⏳ in progress |
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 09:00 | `a33ddbe42` | COR-MOVE |
+| 2026-12-13 09:00 | `13f8836da` | POW-DIRECT-c, POW-RARE |
 | 2026-12-13 08:57 | `eeae6dd4c` | COR-PLANAR, REG-DOUBLE, REG-LOCAL |
 | 2026-12-13 08:54 | `ea18decca` | POW-TUBE |
 | 2026-12-13 08:51 | `a783ce05d` | SC-UPPER |
@@ -298,6 +300,12 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 09:00 | 123,607 | 806 |
+| 2026-12-13 09:00 | 123,607 | 806 |
+| 2026-12-13 09:00 | 122,893 | 799 |
+| 2026-12-13 08:59 | 121,741 | 793 |
+| 2026-12-13 08:59 | 122,893 | 799 |
+| 2026-12-13 08:59 | 120,420 | 786 |
 | 2026-12-13 08:57 | 120,420 | 786 |
 | 2026-12-13 08:57 | 118,153 | 773 |
 | 2026-12-13 08:57 | 119,107 | 780 |
@@ -322,9 +330,3 @@
 | 2026-12-13 08:46 | 111,988 | 740 |
 | 2026-12-13 08:46 | 111,988 | 740 |
 | 2026-12-13 08:45 | 111,988 | 740 |
-| 2026-12-13 08:45 | 111,449 | 739 |
-| 2026-12-13 08:44 | 111,449 | 739 |
-| 2026-12-13 08:44 | 111,449 | 739 |
-| 2026-12-13 08:43 | 111,449 | 739 |
-| 2026-12-13 08:43 | 110,945 | 736 |
-| 2026-12-13 08:43 | 110,552 | 733 |
