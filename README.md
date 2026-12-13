@@ -224,6 +224,12 @@ Full node table: [hq/DETAILS.md](hq/DETAILS.md).
 
 <!-- HQ:END -->
 
+## How this work was produced
+
+All mathematical results in this repository (the continuum, planar and landscape papers and their supplements) were
+obtained by Astra 6.3 on December 12–13, 2026. The autoformalization in Lean was also done by AI agents (OpenAI Codex
+and Anthropic Claude models), directed by Scott Armstrong.
+
 ## Author
 
 Scott Armstrong, CNRS and Laboratoire Jacques-Louis Lions, Sorbonne Université; Courant Institute School of
