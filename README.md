@@ -70,16 +70,15 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (7)
+### Workers now (6)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| COR-CHARGE-fin | Sol medium | codex-2 | 1 min |
 | INT-LOCAL-TESTS | Sol medium | codex-2 | 1 min |
 | P-DROP-b | Sol medium | codex-2 | 14 min |
-| POW-OBSTRUCT | Sol medium | codex-2 | 17 min |
+| POW-OBSTRUCT | Sol medium | codex-2 | 18 min |
 | POW-SAVE | Sol medium | codex-2 | 16 min |
-| REG-MEAN | Sol medium | codex-2 | 3 min |
+| REG-MEAN | Sol medium | codex-2 | 4 min |
 | SC-BAL-SHIFT | Sol medium | codex-2 | 6 min |
 
 ### Recent landings
