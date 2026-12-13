@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 12:01 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 12:03 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
