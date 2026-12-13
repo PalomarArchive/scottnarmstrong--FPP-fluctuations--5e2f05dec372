@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 10:02 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 10:04 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -96,8 +96,8 @@
 | L-INT-2 | coordinates; Lemma cell (connections, cell lower bounds with stretched-exponential `Z_i`, localization) | intrinsic.tex 156–262 | 3,500 | INT-CAPS (landed), INT-CELL (landed), INT-COORD (landed), INT-PAIR (landed), INT-COORD-b (landed) | ◐ conditional (finishing packet pending) |
 | L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | INT-PIN-LOGIC (landed), POW-ENDPOINT (landed), POW-MOVE (planned), POW-SAVE (running), INT-SOFT (landed), INT-NOMEET-FRAME (landed), INT-NOMEET-SCALE (landed), INT-NOMEET-DOMAIN (landed), INT-NOMEET-SEPARATION (landed), INT-NOMEET-LOSS (landed), INT-NOMEET-SAVE (landed), INT-NOMEET-FINAL (landed), INT-PIN (running), INT-STRIP-WINDOW (running), INT-PIN-SWITCH (planned), INT-PIN-GAIN (planned) | ⏳ in progress |
 | L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | INT-EPI (landed), INT-EPIPROPS (landed), INT-LAWS (landed), INT-LIMIT-LOGIC (landed), INT-SUPPORT (running), INT-ZERO-IND (planned), INT-LIMIT-GEOM (planned), INT-LIMIT-ASSOC (landed), INT-LIMIT-POINT (running), INT-LIMIT-MONGE (landed), INT-SUPPORT-JOIN (running), INT-ZERO-SOFT (running), INT-ZERO-OPT (planned) | ⏳ in progress |
-| L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed), INT-CHAIN (planned), INT-FIXED-ZERO (planned), INT-NEAR-DIAG (running), INT-RETURN (planned), INT-CHAIN-DISCRETE (running), INT-ZERO-LOCAL (running), INT-RETURN-LOWER (running), INT-RETURN-PIN (running) | ⏳ in progress |
-| L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (landed), INT-MOMENTS (landed), INT-RECORD (landed), INT-WINDOW (landed), INT-LOCAL-CAPS (landed), INT-CUTS (landed), INT-LOCAL-TESTS (planned), INT-VARIANCE (landed), INT-COMPARE (planned), INT-MOMENTS-b (landed) | ⏳ in progress |
+| L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | INT-LIMIT-LOGIC (landed), INT-SPARSE (landed), INT-SPARSE-COUNT (landed), INT-CHAIN (planned), INT-FIXED-ZERO (planned), INT-NEAR-DIAG (landed), INT-RETURN (planned), INT-CHAIN-DISCRETE (running), INT-ZERO-LOCAL (planned), INT-RETURN-LOWER (running), INT-RETURN-PIN (running) | ⏳ in progress |
+| L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | INT-CONDITION (landed), INT-LOCAL-EVENT (landed), INT-MOMENTS (landed), INT-RECORD (landed), INT-WINDOW (landed), INT-LOCAL-CAPS (landed), INT-CUTS (landed), INT-LOCAL-TESTS (landed), INT-VARIANCE (landed), INT-COMPARE (landed), INT-MOMENTS-b (landed) | ◐ conditional (finishing packet pending) |
 | L-INT-7 | Thm main (A), Thm regular (B), Cor power (= A-L3, A-L4a/b) | intrinsic.tex 618–640 | 1,250 | INT-MOMENTS (landed), INT-POWERSCALE (landed), INT-REGULAR (landed), INT-GROWTH (landed), INT-NEGATIVE (running), INT-MAIN (landed), INT-MAIN-ASSEMBLY (landed), INT-POWER-ASSEMBLY (landed) | ⏳ in progress |
 | L-REG-1 | inputs; extension to ` | regularity.tex 149–174 | 1,000 | REG-INPUTS (landed) | ◐ conditional (finishing packet pending) |
 | L-REG-2 | the flat minimum `X_n`: existence, `0 ≤ EX_n`, `E(X_n)_+ ≤ CQ_n` (LLN/Borel–Cantelli) | regularity.tex 176–192 | 1,250 | REG-FLAT (landed), REG-FLATMEAN (landed), REG-GREEDY (landed) | ◐ conditional (finishing packet pending) |
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 10:04 | `33cee8293` | INT-COMPARE, INT-NEAR-DIAG |
+| 2026-12-13 10:03 | `966622b25` | INT-LOCAL-TESTS |
 | 2026-12-13 10:02 | `50aa908bd` | INT-LIMIT-ASSOC |
 | 2026-12-13 10:01 | `6c527838b` | POW-OBSTRUCT |
 | 2026-12-13 10:00 | `f5430e543` | INT-LIMIT-MONGE |
@@ -341,6 +343,12 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 10:04 | 171,316 | 1057 |
+| 2026-12-13 10:03 | 170,836 | 1053 |
+| 2026-12-13 10:03 | 171,316 | 1057 |
+| 2026-12-13 10:03 | 170,585 | 1052 |
+| 2026-12-13 10:03 | 170,585 | 1052 |
+| 2026-12-13 10:02 | 170,012 | 1051 |
 | 2026-12-13 10:02 | 170,012 | 1051 |
 | 2026-12-13 10:02 | 170,012 | 1051 |
 | 2026-12-13 10:02 | 170,012 | 1051 |
@@ -365,9 +373,3 @@
 | 2026-12-13 09:52 | 168,091 | 1038 |
 | 2026-12-13 09:52 | 166,948 | 1031 |
 | 2026-12-13 09:51 | 166,948 | 1031 |
-| 2026-12-13 09:51 | 166,270 | 1026 |
-| 2026-12-13 09:51 | 166,904 | 1030 |
-| 2026-12-13 09:51 | 166,948 | 1031 |
-| 2026-12-13 09:51 | 166,222 | 1025 |
-| 2026-12-13 09:50 | 166,222 | 1025 |
-| 2026-12-13 09:50 | 166,222 | 1025 |
