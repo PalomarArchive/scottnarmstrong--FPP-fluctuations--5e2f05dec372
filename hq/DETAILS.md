@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 15:35 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 15:37 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,9 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 15:37 | `548883d59` | CE-ALLWALK |
+| 2026-12-13 15:36 | `593371ad2` | CG-DEFS |
+| 2026-12-13 15:36 | `716600367` | CB-LOWER, CE-STRIP |
 | 2026-12-13 15:34 | `9b93e0bd3` | CB-LOCAL, CV-STRICT-fin |
 | 2026-12-13 15:33 | `86a95122a` | CE-COMPACT |
 | 2026-12-13 15:31 | `a8ab98432` | CV-COUNT, CV-STRICT |
@@ -431,6 +434,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 15:35 | 204,810 | 1276 |
 | 2026-12-13 15:33 | 204,810 | 1276 |
 | 2026-12-13 15:31 | 204,810 | 1276 |
 | 2026-12-13 15:29 | 204,810 | 1276 |
@@ -460,7 +464,6 @@
 | 2026-12-13 14:48 | 204,810 | 1276 |
 | 2026-12-13 14:46 | 204,810 | 1276 |
 | 2026-12-13 14:44 | 204,810 | 1276 |
-| 2026-12-13 14:42 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -473,8 +476,8 @@
 | CA-ITER | A | · not started |
 | CA-MAIN | A | ◐ conditional (finishing packet pending) |
 | CA-MONGE | A | 🟦 landed, audit pending |
-| CA-RATE | A | · not started |
-| CA-TILT | A | · not started |
+| CA-RATE | A | ⏳ in progress |
+| CA-TILT | A | ⏳ in progress |
 | CB-CELL | B | 🟦 landed, audit pending |
 | CB-CENTRAL | B | · not started |
 | CB-DET | B | · not started |
@@ -482,7 +485,7 @@
 | CB-FRAME | B | 🟦 landed, audit pending |
 | CB-LARGE | B | 🟦 landed, audit pending |
 | CB-LOCAL | B | ◐ conditional (finishing packet pending) |
-| CB-LOWER | B | · not started |
+| CB-LOWER | B | 🟦 landed, audit pending |
 | CB-PAIR | B | 🟦 landed, audit pending |
 | CB-POSVANISH | B | · not started |
 | CB-RECORD | B | 🟦 landed, audit pending |
@@ -511,7 +514,7 @@
 | CC-SAVE | C | · not started |
 | CC-SHAPE | C | · not started |
 | CC-SHRINK | C | · not started |
-| CC-SIDE | C | · not started |
+| CC-SIDE | C | ⏳ in progress |
 | CC-STRIP | C | ⏳ in progress |
 | CC-TWO | C | · not started |
 | CC-WIDTH | C | · not started |
@@ -523,7 +526,7 @@
 | CD-SMALLN | D | 🟦 landed, audit pending |
 | CD-SWAP | D | ◐ conditional (finishing packet pending) |
 | CD-WINFIN | D | · not started |
-| CE-ALLWALK | E | ⏳ in progress |
+| CE-ALLWALK | E | ◐ conditional (finishing packet pending) |
 | CE-COMPACT | E | ◐ conditional (finishing packet pending) |
 | CE-COST | E | ⏳ in progress |
 | CE-CROWD | E | · not started |
@@ -539,7 +542,7 @@
 | CE-ROOT | E | · not started |
 | CE-ROUGH | E | ⏳ in progress |
 | CE-SCALE | E | ◐ conditional (finishing packet pending) |
-| CE-STRIP | E | · not started |
+| CE-STRIP | E | ◐ conditional (finishing packet pending) |
 | CE-VARIATION | E | · not started |
 | CF-BOX | F1 | · not started |
 | CF-COMPARE | F1 | · not started |
@@ -556,7 +559,7 @@
 | CG-CENTER | G1a | · not started |
 | CG-COMPACT | G1a | · not started |
 | CG-CONTRACT | G1a | · not started |
-| CG-DEFS | G1a | ⏳ in progress |
+| CG-DEFS | G1a | ◐ conditional (finishing packet pending) |
 | CG-ENDS | G1a | · not started |
 | CG-EQUAL | G1a | · not started |
 | CG-FREQ | G1a | · not started |
@@ -585,7 +588,7 @@
 | CJ-REPAIR | F2 | · not started |
 | CJ-SHAPE | F2 | · not started |
 | CJ-SMOOTH | F2 | · not started |
-| CJ-TILTS | F2 | ⏳ in progress |
+| CJ-TILTS | F2 | · not started |
 | CK-CYL | G1b | · not started |
 | CK-DEFS | G1b | · not started |
 | CK-EFFECT | G1b | · not started |
