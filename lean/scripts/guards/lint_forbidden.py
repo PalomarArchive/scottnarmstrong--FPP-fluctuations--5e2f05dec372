@@ -545,7 +545,7 @@ def manifest_authorization(root: Path, data: Any) -> tuple[dict[Path, set[tuple[
     return guard.allowed_sorry, []
 
 
-# Extra rules for the fixed Comparator files only (none until P5): `stop` is `repeat sorry`; `#exit` ends the file silently.
+# Extra rules for the fixed Comparator files: `stop` repeats `sorry`, and `#exit` ends the file silently.
 COMPARATOR_RULES: list[tuple[str, re.Pattern[str]]] = [
     ("stop", _tok("stop")),
     ("exit_command", re.compile(r"#exit(?![\w'])")),

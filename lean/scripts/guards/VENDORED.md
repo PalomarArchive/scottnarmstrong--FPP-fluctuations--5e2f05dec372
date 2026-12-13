@@ -18,7 +18,7 @@ Changes for this campaign:
   direct `Batteries` imports; this campaign refuses them (remove the root from the set by a `--policy` change to admit it).
   Tests (`tests/test_check_imports.py`): the fixture packages are now Mathlib, FPPVariance (libraries `CurvatureVariance`,
   `IsotropicVariance`, `Audit`), Batteries and Aesop.
-- `common.py`: no Comparator Challenge yet (`COMPARATOR_CHALLENGES = ()`), as in ss-lean.
+- The initial port left `COMPARATOR_CHALLENGES` empty. P5 enables the two fixed Challenges as recorded below.
 - Mutations: `import_algsuperdiff_umbrella` became `import_isotropicvariance_umbrella`; `import_homogenization_umbrella`,
   `import_mined_library` and `import_subdiffusive_library` were replaced by `import_curvaturevariance_library`,
   `import_audit_library`, `import_batteries_direct` and `import_lake`.
@@ -26,7 +26,7 @@ Changes for this campaign:
   (`paper/growth.tex`, pinned in `paper/PIN.md`) is named in every anchor's `source` once anchors exist; the bootstrap form has no
   field for it (`check_frozen_anchors.is_bootstrap_manifest` accepts exactly the four keys).
 
-Everything below is the provenance recorded by ss-lean, unchanged.
+The ss-lean provenance below includes the P5 restoration for this campaign.
 
 Ported on 2026-12-03 (P0) from the finished drift campaign (`/home/scott/data/drift-lean/repo/lean/scripts/guards`,
 commit `d432fc42e` of its `lean-campaign`), whose suite was audited independently and carried 450,000 landed lines.
@@ -36,18 +36,20 @@ Replaced by the installed `lean-orchestrator` skill's newer generic versions:
 
 - `check_frozen_anchors.py`: accepts `abbrev` and `structure` definition anchors and seal bodies `by exact
   Provider.export x y z` (explicit binders in order, one line, distinct names, no `simpa using`), which the drift
-  campaign added as extensions (drift PIPELINE-FINDINGS 9, 19, 29); its Comparator exception reads
-  `comparator.json` files. In this campaign `lint_forbidden` and the axiom sweep still refuse every Challenge
-  `sorry`, because `common.COMPARATOR_CHALLENGES` is empty.
+  campaign added as extensions (drift PIPELINE-FINDINGS 9, 19, 29). Its Comparator exception reads
+  `comparator.json` files.
 - `check_duplicate_names.py`: reads every `.lean` file below the package root (`.lake` and hidden directories
   excluded), not only the library directory.
 
 Changes for this campaign:
 
-- `common.py`: no Comparator Challenge yet (`COMPARATOR_CHALLENGES = ()`, `COMPARATOR_THEOREMS = {}`). Every derived
-  set is empty, so no `sorry` is authorized outside DRAFT_SORRY anchors and any `Comparator/` source fails closed.
-  `comparator_axioms.py`, the comparator tests and the 33 comparator mutations are not ported; P5 restores them with
-  this campaign's Challenges by a reviewed guard change. `nightly.sh` fails on a Comparator library until then.
+- P5 restores the Comparator exception for `WhiteNoise` and `Poisson`. `common.py` pins both Challenge paths and
+  theorem names and derives the six module exclusions for sweep and replay. The port restores
+  `comparator_axioms.py`, the per-Solution build and axiom check in `nightly.sh`, both Comparator test files, and
+  all 31 Comparator mutation fixtures from drift. The mutation control uses this campaign's Challenges.
+  The frozen checker uses drift's single-span authorization. The duplicate-name scan keeps its package-wide
+  scope with an exception for the six fixed sources, which intentionally repeat declarations across standalone
+  Challenges and Solution environments.
 - `lint_forbidden.py`: the drift-only ban of the token `EuclideanSpace` is removed (the ABK library `Algsuperdiff`
   that this campaign builds on uses `EuclideanSpace` in 71 files), with its two fixtures and two mutations.
 - `check_imports.py`: refused roots are the mined libraries (`IsotropicDrift`, `SubdiffusiveProcess`,

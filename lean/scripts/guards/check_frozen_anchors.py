@@ -14,6 +14,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from common import comparator_sorry_span
+
 HEX = re.compile(r"^[0-9a-f]{64}$")
 FQ = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)+$")
 MARKERS = ("FROZEN_ANCHOR_PREFIX_BEGIN", "FROZEN_ANCHOR_PROOF_BEGIN",
@@ -284,9 +286,9 @@ class Guard:
         if data.get("schema_version") != 1:
             self.fail("manifest: unsupported or missing schema_version (only 1 is authorized)")
         # Campaign extension (VENDORED.md): before the first freeze the manifest is the bootstrap state
-        # `DRAFT` with NO anchors.  It authorizes nothing (no draft, no frozen file), so every `sorry`,
-        # `admit`, `axiom` and `constant` in the package is still refused below.  Any anchor requires
-        # AUTHOR_APPROVED; an AUTHOR_APPROVED manifest must still be nonempty.
+        # `DRAFT` with no anchors. The manifest authorizes no draft proof region in this state.
+        # The fixed Comparator exception is checked separately. Any anchor requires AUTHOR_APPROVED,
+        # and an AUTHOR_APPROVED manifest must still be nonempty.
         bootstrap = is_bootstrap_manifest(data)
         if data.get("manifest_state") != "AUTHOR_APPROVED" and not bootstrap:
             self.fail("manifest: state must be AUTHOR_APPROVED (or DRAFT with no anchors: the bootstrap state)")
@@ -635,50 +637,22 @@ class Guard:
                     if provider_token is not None and provider_token.search(code):
                         self.fail(f"{anchor['id']}: DRAFT provider export used outside its provider and frozen anchor: {path.relative_to(self.root)}")
 
-    def comparator_challenges(self) -> set[Path]:
-        """The Challenge file named by the `challenge_module` of each tracked `comparator.json`.
-
-        A Comparator Challenge states its theorems with `sorry` by design; the comparator judges
-        the Solution. The Challenge must differ from the `solution_module`, and no project module
-        may import it, so its placeholders cannot flow into any proof.
-        """
-        found: set[Path] = set()
-        configs = sorted(path for path in self.root.rglob("comparator.json")
-                         if ".lake" not in path.parts and ".git" not in path.parts)
-        if not configs:
-            return found
-        modules, graph = self.project_module_graph()
-        for config in configs:
-            label = str(config.relative_to(self.root))
-            try:
-                data = json.loads(config.read_text(encoding="utf-8"))
-            except (OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-                self.fail(f"{label}: cannot read: {exc}")
-                continue
-            module = data.get("challenge_module") if isinstance(data, dict) else None
-            if not isinstance(module, str) or not module or module == data.get("solution_module"):
-                self.fail(f"{label}: challenge_module must be a module name other than solution_module")
-                continue
-            path = self.path(module.replace(".", "/") + ".lean", f"{label}: challenge_module")
-            if path is None:
-                continue
-            importers = sorted(name for name, imports in graph.items() if module in imports)
-            if importers:
-                self.fail(f"{label}: Challenge module {module} is imported by {', '.join(importers)}")
-                continue
-            found.add(path)
-        return found
-
     def check_all_sorries(self) -> None:
-        challenges = self.comparator_challenges()
         for path in self.project_files():
             code = self.code_mask(self.read_utf8(path))
             allowed = self.allowed_sorry.get(path.resolve(), set())
+            challenge = comparator_sorry_span(self.root, path)
+            if challenge is not None:
+                allowed = allowed | {challenge}
+            seen = set()
             for match in PLACEHOLDER.finditer(code):
-                authorized = match.group() == "sorry" and (
-                    (match.start(), match.end()) in allowed or path.resolve() in challenges)
+                span = match.span()
+                seen.add(span)
+                authorized = match.group() == "sorry" and span in allowed
                 if not authorized:
                     self.fail(f"unauthorized `{match.group()}` outside manifest-listed DRAFT proof region: {path.relative_to(self.root)}")
+            if challenge is not None and challenge not in seen:
+                self.fail(f"Comparator Challenge: this layer's lexer does not see the counted `sorry`: {path.relative_to(self.root)}")
 
     def check_forbidden_axioms_constants(self) -> None:
         for path in self.project_files():

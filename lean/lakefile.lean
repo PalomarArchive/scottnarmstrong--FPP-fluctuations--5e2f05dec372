@@ -32,3 +32,6 @@ require AhlbergHoffman from git
 @[default_target]
 lean_lib «FPPFluctuations» where
   globs := #[.andSubmodules `FPPFluctuations]
+
+lean_lib «Comparator» where
+  globs := #[.submodules `Comparator]
