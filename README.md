@@ -95,7 +95,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-13 22:14 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 22:16 UTC (refreshed every few minutes).*
 
 Four campaigns in this repository. Continuum: complete, all root theorems proved. Lattice: complete, all root theorems proved. Planar: complete, all four root theorems proved, merged into `main`. KPZ scaling limit: start-up phase: root statements being revised after their first audits; prerequisite libraries being planned (TASEP formulas, Fredholm determinants, Airy/Tracy–Widom; 3 more blocks queued); nothing frozen yet.
 
@@ -193,10 +193,10 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| ARCH-KP1 | Sol high | codex-3 | 2 min |
-| ARCH-KP2 | Sol high | codex-3 | 1 min |
-| ARCH-KP6 | Sol high | codex-3 | 2 min |
-| ROOTS-K2 | Sol high | codex-2 | 3 min |
+| ARCH-KP1 | Sol high | codex-3 | 4 min |
+| ARCH-KP2 | Sol high | codex-3 | 3 min |
+| ARCH-KP6 | Sol high | codex-3 | 4 min |
+| ROOTS-K2 | Sol high | codex-2 | 5 min |
 
 ### Recent landings
 
