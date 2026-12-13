@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 02:59 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 03:01 UTC (refreshed every few minutes).*
 
 **Progress: 17 of 40 graph nodes proved (42%) · 7 landed and awaiting audit · 10 in progress · 6 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -34,26 +34,26 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (11)
+### Workers now (10)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| ARR-1 | Sol medium | codex-2 | 0 min |
-| ARR-2 | Sol medium | codex-2 | 4 min |
-| ARR-3 | Sol medium | codex-2 | 3 min |
-| ARR-4 | Sol medium | codex-2 | 1 min |
-| ARR-A | Sol medium | codex-2 | 3 min |
-| ARR-B | Sol medium | codex-2 | 0 min |
-| ARR-C | Sol medium | codex-2 | 4 min |
-| FLAT-1 | Sol medium | codex-2 | 19 min |
-| POLY-1 | Sol medium | codex-2 | 24 min |
-| RATIO-1b | Sol medium | codex-2 | 4 min |
-| RATIO-2a | Sol medium | codex-2 | 0 min |
+| ARR-1 | Sol medium | codex-2 | 2 min |
+| ARR-2 | Sol medium | codex-2 | 6 min |
+| ARR-3 | Sol medium | codex-2 | 5 min |
+| ARR-4 | Sol medium | codex-2 | 3 min |
+| ARR-A | Sol medium | codex-2 | 5 min |
+| ARR-B | Sol medium | codex-2 | 2 min |
+| FLAT-1 | Sol medium | codex-2 | 21 min |
+| POLY-1 | Sol medium | codex-2 | 26 min |
+| RATIO-1b | Sol medium | codex-2 | 6 min |
+| RATIO-2a | Sol medium | codex-2 | 2 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 02:59 | ARR-E | Euclidean corrections (eucCorr = phiCorr, kinetic limit, finite-difference bounds; R2-2) |
 | 02:59 | GATE-c | which side to use (side_of_regular; planar parity, affine arrival) |
 | 02:58 | GATE-d2F | route_of_regular unconditional (assembly with aff and save) |
 | 02:58 | GATE-d2 | access to the low crossing, conditional on aff and save (route_of_regular_of_aff_of_save) |
@@ -61,7 +61,6 @@ Gaussian white noise or Poisson noise):
 | 02:56 | FINAL-2 | (little) normalized-variance limit and q(s) ≤ C s^{1/3}, conditional on (flatinc), Lemma flat and Corollary slab (_of_flat, _of_slab) |
 | 02:55 | ARR-0 | objects of Lemma arr (time pairs, field arrays, prelimit fields and laws, IsArrLimit, trial-scale rescaling) |
 | 02:53 | GATE-b | net of directions, rotated coordinates, tail direction, eq. aff (critical path of Proposition gate) |
-| 02:52 | FAST-1 | Lemma fast (fast-ball events from condition (S); translation) |
 
 ### Audits
 
