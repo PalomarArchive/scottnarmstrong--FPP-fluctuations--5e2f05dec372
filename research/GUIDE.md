@@ -4,7 +4,7 @@ The [catalogue](README.md) links to the full papers and source files. These are 
 
 ## The current lattice claim
 
-[Planar v4](archive/20261213T211228Z/planar.pdf) is the 131-page [literature revision](SOURCES.md). The [source file](archive/20261213T211228Z/planar.tex) retains the numbering of Planar v3. Under the useful-law condition below and a finite exponential moment it proposes uniform variance of order $|z|^{2/3}$, mean excess of order $|z|^{1/3}$ and positive Hölder continuous curvature. Page 1 gives the precise assumptions and conclusions. Section 22 states the response formula, Section 23 uses it to deduce the main theorem, and Sections 24–31 give the proposed proof of the formula. The [source map](PLANAR.md) locates the revisions to those sections for checking. The earlier [self-review](AUDIT.md) covers the predecessor papers through Exchange. Independent mathematical scrutiny is still needed.
+[Planar v5](archive/20261213T213238Z/planar.pdf) is the 132-page [literature revision](SOURCES.md). The [source file](archive/20261213T213238Z/planar.tex) retains the numbering of Planar v3. Under the useful-law condition below and a finite exponential moment it proposes uniform variance of order $|z|^{2/3}$, mean excess of order $|z|^{1/3}$ and positive Hölder continuous curvature. Page 1 gives the precise assumptions and conclusions. Section 22 states the response formula, Section 23 uses it to deduce the main theorem, and Sections 24–31 give the proposed proof of the formula. The [source map](PLANAR.md) locates the revisions to those sections for checking. The earlier [self-review](AUDIT.md) covers the predecessor papers through Exchange. Independent mathematical scrutiny is still needed.
 
 The scope of the law assumption is significant. For example, take weights 1 and 2, with mass at 1 strictly between the oriented threshold and one. The diagonal is inside a flat edge. The known upper estimate [recalled by Zhang, (1.11)](https://arxiv.org/pdf/math/0512537#page=5) and an elementary lower bound in Exchange Section 7.1 give order-one variance there. The proposed argument leaves out equality at the oriented threshold.
 
@@ -20,7 +20,7 @@ The archive preserves the originally stamped files. The following corrections co
 
 ## The scaling limit
 
-[From planar first-passage percolation to the directed landscape](archive/20261213T211230Z/landscape.pdf) is a separate 29-page manuscript. [Theorem A](archive/20261213T211230Z/landscape.tex#L125-L131) is conditional on the estimates enumerated in Section 7.1 from Planar v4. In particular it uses the comparison of a long tilted strip with Brownian boundary data at multiple starting sites. The [proof map](LANDSCAPE.md) separates these dependencies from the continuum criterion of Theorem B and the determinant martingales for the KPZ fixed point. The scaling is at fixed weight law.
+[From planar first-passage percolation to the directed landscape](archive/20261213T213243Z/landscape.pdf) is a separate 29-page manuscript. [Theorem A](archive/20261213T213243Z/landscape.tex#L125-L131) is conditional on the estimates enumerated in Section 7.1 from Planar v5. In particular it uses the comparison of a long tilted strip with Brownian boundary data at multiple starting sites. The [proof map](LANDSCAPE.md) separates these dependencies from the continuum criterion of Theorem B and the determinant martingales for the KPZ fixed point. The scaling is at fixed weight law.
 
 ## Planar isotropic scalar metric
 

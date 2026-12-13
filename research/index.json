@@ -825,6 +825,28 @@
       "tex_sha256": "603b377f3a0378ff5ce6538f29fd9501177a3480501a250c8a72e3fd2d16e70d",
       "block_heights": [],
       "historical_digest": false
+    },
+    {
+      "paper": "planar",
+      "version": 5,
+      "batch": "B32",
+      "pdf": "archive/20261213T213238Z/planar.pdf",
+      "tex": "archive/20261213T213238Z/planar.tex",
+      "pdf_sha256": "4881738485b1a45ef327ecb5519b23b5acea4247dc41014d52af00c85b715a09",
+      "tex_sha256": "10273d8fd899dad6dea80de120ec59db094cc0207e93590b59b6e1016a9f334f",
+      "block_heights": [],
+      "historical_digest": false
+    },
+    {
+      "paper": "landscape",
+      "version": 3,
+      "batch": "B33",
+      "pdf": "archive/20261213T213243Z/landscape.pdf",
+      "tex": "archive/20261213T213243Z/landscape.tex",
+      "pdf_sha256": "65afdd37ce625b0e112302d891b3a807e93bb3b1783c940cf124863f21f76727",
+      "tex_sha256": "b51d37c9eb0df61638fe374d2d140722aa6a44b5e432017c09bf452742c5e05b",
+      "block_heights": [],
+      "historical_digest": false
     }
   ],
   "batches": {
@@ -1143,7 +1165,7 @@
       "folder": "archive/20261213T211224Z",
       "submitted_utc": "2026-12-13 21:12:24",
       "manifest_sha256": "50a5e6beb66fd2038d5002391a99305dae73aaf74c0cb36e8f5797e193f8cf76",
-      "last_check_utc": "2026-12-13T21:12:26+00:00",
+      "last_check_utc": "2026-12-13T21:24:59+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []
@@ -1162,6 +1184,24 @@
       "submitted_utc": "2026-12-13 21:12:30",
       "manifest_sha256": "d666b1a1c0ae592a59f5625543db136be80e471a7c25ccc665edfd1894c74ed3",
       "last_check_utc": "2026-12-13T21:12:31+00:00",
+      "files": 3,
+      "confirmed": 0,
+      "heights": []
+    },
+    "B32": {
+      "folder": "archive/20261213T213238Z",
+      "submitted_utc": "2026-12-13 21:32:38",
+      "manifest_sha256": "6ad0afaeca2bd0a458b5ddd3483661a22ab5051eeb6b0a1aced17fdbebca93cd",
+      "last_check_utc": "2026-12-13T21:32:41+00:00",
+      "files": 3,
+      "confirmed": 0,
+      "heights": []
+    },
+    "B33": {
+      "folder": "archive/20261213T213243Z",
+      "submitted_utc": "2026-12-13 21:32:43",
+      "manifest_sha256": "20d5932cd790a95d734f2b5735e7e0a84703d4265a65e7beefd1e2f4ac651b41",
+      "last_check_utc": "2026-12-13T21:32:45+00:00",
       "files": 3,
       "confirmed": 0,
       "heights": []

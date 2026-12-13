@@ -1,0 +1,1263 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools,bm}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs,array,enumitem}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathreplacing,patterns}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{fancyhdr,needspace}
+\definecolor{paperlink}{RGB}{0,0,114}
+\definecolor{lowerline}{RGB}{23,73,125}
+\definecolor{upperline}{RGB}{169,68,31}
+\definecolor{guide}{RGB}{100,106,115}
+\definecolor{saving}{RGB}{0,104,89}
+\definecolor{window}{RGB}{214,231,236}
+\tikzset{flow/.style={-{Stealth[length=2.1mm]},line width=.73pt},
+ pathA/.style={draw=lowerline,line width=1.25pt,line join=round},
+ pathB/.style={draw=upperline,line width=1.25pt,line join=round,dash pattern=on 5pt off 1.8pt},
+ trace/.style={draw=guide,densely dashed},markpoint/.style={fill=black,circle,inner sep=1.25pt}}
+\usepackage[hypertexnames=false]{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,
+ urlcolor=paperlink,pdfstartview=FitH,bookmarksopen=true,bookmarksopenlevel=0,
+ pdftitle={From planar first-passage percolation to the directed landscape},
+ pdfsubject={A Brownian characterization of the KPZ fixed point and a conditional scaling limit for lattice passage times.}}
+\usepackage{bookmark}
+\setlist[itemize]{leftmargin=2em,itemsep=.25em,topsep=.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=.25em,topsep=.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\nouppercase{\leftmark}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\renewcommand{\headrulewidth}{.35pt}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{theorem}[proposition]{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[proposition]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\interfootnotelinepenalty=10000
+\clubpenalty=5000
+\widowpenalty=5000
+\displaywidowpenalty=4000
+\raggedbottom
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diff}{\mathop{}\!\mathrm d}
+\newcommand{\K}{\mathcal K}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\ie}{\mathrm i}
+\newcommand{\nearest}[1]{\lfloor #1\rceil}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\step}[1]{\smallskip\noindent\emph{#1.}\enspace}
+\newcommand{\Or}{\mathcal O}
+\newcommand{\law}{\overset{\rm law}{=}}
+\newcommand{\dd}{\mathfrak d}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\clip}{clip}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Rea}{Re}
+\DeclareMathOperator{\Ima}{Im}
+\makeatletter
+\renewcommand*\l@section{\@dottedtocline{1}{0pt}{2.25em}}
+\makeatother
+\date{}
+\begin{document}
+\markboth{From planar first-passage percolation to the directed landscape}{}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE From planar first-passage percolation\\[3pt] to the directed landscape\par}
+\end{center}
+\begin{abstract}
+We give a criterion for a random directed metric in one space dimension to have the law of the directed landscape. The main inputs are invariance of Brownian increments, the mean height change at small slopes and a local approximation by increasing functions of independent variables. The proof uses Brownian hitting probabilities. A change at one point of a barrier separates into a left and a right factor. This gives a family of determinant martingales for the KPZ fixed point. We apply the criterion to undirected first-passage percolation on the square lattice, conditional on the estimates specified in Section~\ref{sec:precise}. They imply convergence of the full passage field, in characteristic coordinates, to the directed landscape. In particular the limiting one-point fluctuation of the passage time has the reflected GUE Tracy--Widom law.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Consider a long trip across a random medium in the plane. How much does its duration change if we move the departure point, or the destination, or both? We study all these changes in the same environment. The random function that records their joint limit is the directed landscape~$\LL$ of Dauvergne, Ortmann and Vir\'ag~\cite{DOV}.
+
+This prediction belongs to the universality theory of Kardar, Parisi and Zhang~\cite{KPZ}. The directed landscape was constructed as the limit of Brownian last-passage percolation~\cite{DOV} and is expected to describe a much wider class of random metrics~\cite[Remark~1.2]{DOV}. Other convergence results include classical last-passage models~\cite{DV} and the narrow wedge solutions of the KPZ equation~\cite{Wu}. For convergence to the KPZ fixed point in the asymmetric simple exclusion and stochastic six-vertex models see~\cite{ACH}.
+
+Give the unoriented nearest-neighbor edges of~$\Z^2$ independent, identically distributed nonnegative weights~$\tau_e$ of law~$\nu$. Write~$T(u,v)$ for the minimum total weight from~$u$ to~$v$. Let~$\mathfrak g$ denote the time constant, given at lattice points by~$\mathfrak g(z)=\lim_{k\to\infty}k^{-1}\E[T(0,kz)]$ and extended by homogeneity and continuity. Put~$g(\theta)=\mathfrak g(1,\theta)$.
+
+The companion manuscript~\cite{P} studies laws with a finite exponential moment. It assumes the atom at the minimum of the support lies below the ordinary bond percolation threshold if that minimum is zero, and below the oriented threshold otherwise. Here we assume the estimates of that manuscript listed in Section~\ref{sec:precise}. They include a comparison with Brownian boundary data in long strips. The proof of the continuum criterion, Theorem~\ref{th:identify}, is independent of those estimates.
+
+For a slope~$|\theta|\le1$ let~$\ell_\theta(z)=g(\theta)z_1+g'(\theta)(z_2-\theta z_1)$ be the tangent to the time constant. Use the scaled coordinates
+\begin{equation}\label{eq:coord}
+ (x,s)=\left(\frac{u_2-\theta u_1}{a_\theta n^{2/3}},\frac{u_1}{n}\right)\,,\qquad
+ (y,t)=\left(\frac{v_2-\theta v_1}{a_\theta n^{2/3}},\frac{v_1}{n}\right)\,,
+\end{equation}
+and define the reward by
+\begin{equation}\label{eq:Kn}
+ K^{(n)}(x,s;y,t)=\frac{\ell_\theta(v-u)-T(u,v)}{b_\theta n^{1/3}}\,.
+\end{equation}
+Interpolate linearly in the transverse coordinates on each pair of columns and then in the column times at fixed transverse coordinates.
+
+\begin{maintheorem}[Planar passage times]\label{th:lattice}
+Assume the lattice estimates of Section~\ref{sec:precise}. With the positive continuous units~$a_\theta,b_\theta$ in~\eqref{eq:units}, for every deterministic sequence~$\theta=\theta_n\in[-1,1]$,
+\begin{equation}\label{eq:main}
+ K^{(n)}\ \Longrightarrow\ \LL\qquad\text{in } C_{\mathrm{loc}}(\R^4_\uparrow)\,,
+ \qquad \R^4_\uparrow=\{(x,s;y,t)\in\R^4:s<t\}\,.
+\end{equation}
+Convergence is in law for the topology of local uniform convergence.
+\end{maintheorem}
+
+By the lattice symmetries these charts cover every direction. A larger reward means a faster trip. Subtracting the tangent leaves the curvature visible. In the units~\eqref{eq:coord} the deterministic contribution~$(\ell_\theta-\mathfrak g)(v-u)/(b_\theta n^{1/3})$ tends to~$-(y-x)^2/(t-s)$.
+
+\subsection{Fluctuation laws}
+
+Let~$\mathcal A_2$ be the stationary Airy$_2$ process of Pr\"ahofer and Spohn~\cite{PS} and~$\chi_2=\mathcal A_2(0)$, with the GUE Tracy--Widom law~\cite{TW}. The slice of the limit at~$(0,0;y,1)$ is~$\mathcal A_2(y)-y^2$ in distribution~\cite[(4.14)]{MQR}. Thus subtracting the time constant at each destination gives the reflected \emph{stationary} process. For instance, with~$v_n(y)=(n,\nearest{\theta n+a_\theta n^{2/3}y})$,
+\begin{equation}\label{eq:airy}
+ \frac{T(0,v_n(y))-\mathfrak g(v_n(y))}{b_\theta n^{1/3}}
+       \ \Longrightarrow\ -\mathcal A_2(y)\qquad\text{in } C_{\mathrm{loc}}(\R)\,.
+\end{equation}
+Here we interpolate in~$y$ between lattice sites. At~$y=0$ all moments converge, by the point estimate in Section~\ref{sec:precise}. In particular
+\begin{align}
+ \E[T(0,v_n(0))]-\mathfrak g(v_n(0))
+    &=-b_\theta n^{1/3}\E[\chi_2]+o(n^{1/3})\,,\label{eq:mean}\\
+ \Var[T(0,v_n(0))]
+    &=b_\theta^2 n^{2/3}\Var[\chi_2]+o(n^{2/3})\,.\label{eq:variance}
+\end{align}
+
+For a fixed weight law the limiting evolution on this scale is the \emph{KPZ fixed point}~\cite{MQR}. Its transition from an initial profile~$h$ is the random variational formula
+\begin{equation}\label{eq:KPZ}
+ h\longmapsto \left(y\longmapsto\sup_x\{h(x)+\LL(x,s;y,t)\}\right)
+       \qquad(s<t)\,.
+\end{equation}
+Corwin, Quastel and Remenik~\cite{CQR} proposed this description in terms of a space-time Airy sheet. Matetski, Quastel and Remenik~\cite[Theorem~4.18]{MQR} give the fixed-time Airy sheet formula. Nica, Quastel and Remenik~\cite[Corollary~4.2]{NQR} identify the transition with~\eqref{eq:KPZ} for the landscape of~\cite{DOV}. In our limit the same landscape acts on every initial profile. Convergence to the finite-time stochastic KPZ equation would be a different scaling question. Section~\ref{sec:consequences} gives the profile version of~\eqref{eq:main}, convergence of near-minimizing paths and the joint limits for two directions.
+
+\subsection{How to recognize the limit}
+
+Fluctuation exponents leave a distributional problem. Even the knowledge that a two-sided Brownian motion is invariant for the increments of the evolving height does not directly give the law from a single site. The common change of height has been lost. There is a second problem. Tests from different initial conditions share the same randomness.
+
+We use the Brownian scattering transform of Matetski, Quastel and Remenik~\cite[Section~4.1]{MQR}, building on the Brownian hitting formula of Quastel and Remenik~\cite[Definition~1.17 and Theorem~1.19]{QR}. Test whether a Brownian path hits the region below the profile. Give the left and right ends of the path exponential weights with respective parameters~$\lambda,\mu$. We show that the mean of this test evolves by the factor
+\begin{equation*}
+ \exp\big(t(\lambda^3+\mu^3)/3\big)\,.
+\end{equation*}
+The two terms in the exponent come from the two ends of the path. To find the cubic, we take opposite parameters. The derivative in one parameter then measures the mean height change of Brownian data with a constant slope. This mean is quadratic in the slope.
+
+The determinant argument has a discrete precedent. In polynuclear growth, Matetski, Quastel and Remenik~\cite[Section~2.4 and Lemma~4.10]{PNG} show how a local change of height produces a rank-one change of the hitting kernel. A path counted by the change passes through a specified point, so its two sides separate. This factorization lets the determinant solve the backward equation. See also the argument for the totally asymmetric simple exclusion process in~\cite{NQT}.
+
+Here we have no formula for the generator. We prove that the factorization survives rough barriers, local changes of the medium and an unbounded number of random inputs. It makes the quadratic covariation terms cancel in every determinant of tests. The Fredholm formula in~\cite{MQR} then gives the full transition law. A characterization theorem of Dauvergne and Zhang~\cite{DZ} identifies the joint law of the kernel.
+
+For the application we have to construct the Brownian data, including its variance in physical coordinates. We do so using only finite strips. Comparing nearby strip lengths fixes the variance across scales. Adding one strip and averaging the length of the continuation recovers the missing common change of height.
+
+\begingroup
+\renewcommand{\contentsname}{Contents}
+\tableofcontents
+\endgroup
+\section{A Brownian criterion for the directed landscape}\label{sec:criterion}
+
+Write~$K_{s,t}(x,y)$ for a random continuous function of~$(x,s;y,t)\in\R^4_\uparrow=\{s<t\}$, and~$K_t=K_{0,t}$. Its forward and backward actions are
+\begin{equation}\label{eq:actions}
+ \K_{s,t} f(y)=\sup_x\{f(x)+K_{s,t}(x,y)\}\,,\qquad
+ \K^*_{s,t} g(x)=\inf_y\{g(y)-K_{s,t}(x,y)\}\,.
+\end{equation}
+We also suppress the initial zero in these operators. Assume stationarity under space and time translations, independence of the restrictions to time intervals with disjoint interiors, and the composition law
+\begin{equation}\label{eq:composition}
+ K_{s,t}(x,y)=\sup_z\{K_{s,u}(x,z)+K_{u,t}(z,y)\}\qquad(s<u<t)\,.
+\end{equation}
+Independence concerns the whole field between the two times. Here are the three additional hypotheses of the criterion.
+
+\paragraph{Geometry.} For constants~$c,C,\omega>0$ and~$\kappa>1$, any~$t>0$, interval~$I$ of length~$t^{2/3}$ and~$v\ge1$,
+\begin{align}
+ \PP\left(\sup_{\substack{0<q\le t\\x\in I,\ y\in\R}}
+     \left(K_q(x,y)+c\,\frac{|x-y|^2}{t}\right)> v t^{1/3}\right)
+   &\le C\exp(-c v^\kappa)\,,\label{eq:high}\\
+ \PP\left(\inf_{x\in I}K_t(x,x)<-v t^{1/3}\right)
+   &\le C\exp(-c v^\omega)\,.\label{eq:low}
+\end{align}
+For some~$\gamma\in(0,1)$ and~$m<\infty$, each fixed~$x$ and~$0<\delta<T$, almost surely
+\begin{equation}\label{eq:regular}
+ \sup_{\delta\le t\le T,\ k\in\Z}
+ (1+|k|)^{-m}\|K_t(x,\cdot)\|_{C^\gamma([k,k+1])}<\infty\,.
+\end{equation}
+The norm includes the supremum.
+
+\paragraph{Local dependence.} A passage between nearby points can be approximated from below using only independent variables near those points. Here is the precise version we use. Take~$t>0$, $\rho\ge1$, $r=\rho t^{2/3}$ and a finite list of pairs~$(x,y)$ with~$|x-y|\le r$. For each~$\eps>0$ one can couple~$K_t$ to independent real variables~$W_1,\ldots,W_N$ with deterministic spatial locations~$z_1,\ldots,z_N$, and form
+\begin{equation}\label{eq:local}
+ S(x,y)=F_{x,y}\big((W_i)_{|z_i-x|\le C r}\big)
+ \quad\text{with each } F_{x,y}\text{ Borel and nondecreasing in every variable}\,.
+\end{equation}
+Except with probability~$\eps$, $S\le K_t+\eps$ on the whole list. In the other direction, for every interval~$I$ of length~$t^{2/3}$ and every~$0<p<\infty$,
+\begin{equation}\label{eq:approx}
+ \PP\big(K_t(x,y)>S(x,y)+\eps
+       \text{ for some listed pair with }x\in I\big)\le C_p\rho^{-p}+\eps\,.
+\end{equation}
+The constants are independent of the list. In the application, the variables are negatives of edge weights and the approximation restricts paths to a tube.
+
+\paragraph{Brownian boundary data.} Throughout the paper~$B$ denotes two-sided Brownian motion of variance parameter two, started from zero and independent of the kernel. Put~$B_d(x)=B(x)+dx$. We assume that for some~$d_0>0$ and every~$t>0$,
+\begin{align}
+ \K_t^*B(\cdot)-\K_t^*B(0)&\law B(\cdot)\,,\label{eq:invariant}\\
+ -\E[\K_t^* B_d(0)]&=t d^2/4\qquad (|d|\le d_0)\,.\label{eq:current}
+\end{align}
+The first identity concerns the increments alone. The second gives the mean change in height, or \emph{current}, for slopes close to zero. The normalization is the one for which~$\sup_z\{-z^2/t-dz\}=td^2/4$.
+
+\begin{maintheorem}[Identification]\label{th:identify}
+Under these assumptions~$K$ has the law of the directed landscape.
+\end{maintheorem}
+
+We give the proof in Sections~\ref{sec:single}--\ref{sec:fredholm}. It suffices to identify the law at one positive time of the entire profile
+\begin{equation}\label{eq:evolution}
+ h_t=\K_t f\,,\qquad h_0=f\,,
+\end{equation}
+for each~$f$ finite on a finite nonempty set and equal to~$-\infty$ elsewhere. Such an~$f$ is a maximum of finitely many narrow wedges. The passage from these laws to the full random kernel is due to Dauvergne and Zhang~\cite[Theorem~1.3]{DZ}.
+
+\subsection{Two consequences of the geometry}\label{sec:envelopes}
+
+Call~$h$ \emph{parabolically bounded above} if~$h(y)\le M-b y^2$ for some~$M\in\R$ and~$b>0$. We always take~$h$ upper semicontinuous and somewhere finite. For~$0<t\le T$, apply~\eqref{eq:high} on the intervals~$t^{2/3}[k,k+1]$ with parameter~$v+C\log(2+|k|)$. Outside probability~$C\exp(-c v^\kappa)$ we have simultaneously for~$0<q\le t$ and all~$x,y$
+\begin{equation}\label{eq:envelope}
+ K_q(x,y)\le C t^{1/3}\big(v+\log(2+|x|/t^{2/3})\big)-c|x-y|^2/t\,.
+\end{equation}
+Thus, for deterministic~$h\le M-bx^2$,
+\begin{equation}\label{eq:output}
+ \K_q h(y)\le M+C_{b,T}(1+V)-b' y^2
+       \qquad(0<q\le T)\,,
+\end{equation}
+where~$b'=b'(b,T)>0$ and~$V$ has all positive exponential moments. Indeed, absorb the logarithm in half of~$b x^2$ and minimize the remaining quadratic. This also proves attainment and continuity of the output for positive times by restriction to compact sets.
+
+For~$h_t$ in~\eqref{eq:evolution}, estimates~\eqref{eq:regular} and~\eqref{eq:output} imply that, almost surely, all~$h_t$ for~$\delta\le t\le T$ belong to the following class for some finite random~$A\ge1$,
+\begin{equation}\label{eq:class}
+ \HH_A=\left\{h\in C(\R)\ \colon\ h(y)\le A-y^2/A\,,\
+ \|h\|_{C^\gamma([k,k+1])}\le A(1+|k|)^m\quad(k\in\Z)\right\}\,.
+\end{equation}
+Each such class is compact for local uniform convergence. We shall use the polynomial allowance in~\eqref{eq:class} only on intervals of logarithmic size.
+\section{One Brownian hitting probability}\label{sec:single}
+
+For~$\lambda,\mu>0$, write~$a=\lambda+\mu$ and set
+\begin{align}
+ X_{\lambda,\mu}(x)&=B(x)+2\lambda x_-+2\mu x_+\,,\qquad x_\pm=\max(\pm x,0)\,,\nonumber\\
+ Z_{\lambda,\mu}(h)&=\frac1{a}\,\E_B\left[\exp\left(a\sup_x
+          \{h(x)-X_{\lambda,\mu}(x)\}\right)\right]\,.\label{eq:transform}
+\end{align}
+Only the auxiliary Brownian motion is averaged here. Indeed, integrating the indicator that~$z+X_{\lambda,\mu}$ hits the hypograph of~$h$ against~$\exp(az)\diff z$ gives~\eqref{eq:transform}. For example, a single wedge of height~$v$ at~$u$ has test value~$a^{-1}\exp(av+u(\lambda^2-\mu^2))$ by the Gaussian moment formula. For~$h(x)\le M-bx^2$,
+\begin{equation}\label{eq:tailZ}
+ Z_{\lambda,\mu}(h)\le C\exp(a M)\,,\qquad
+ 0\le Z_{\lambda,\mu}(h)-Z_{\lambda,\mu}(h|_{[-L,L]})
+ \le C\exp(a M-c L^2)\,.
+\end{equation}
+Restriction sets the unlisted heights to~$-\infty$, and we assign the empty barrier value zero. To obtain these bounds sum over unit intervals, using the Gaussian exponential moment at the nearer endpoint and the reflection principle on the interval. Constants may depend on~$b,\lambda,\mu$. In particular~$Z$ is continuous for local uniform convergence with a common upper parabola.
+
+\begin{proposition}\label{prop:one}
+For~$h$ parabolically bounded above,
+\begin{equation}\label{eq:one}
+ \E[Z_{\lambda,\mu}(\K_t h)]
+       =\exp\big(t(\lambda^3+\mu^3)/3\big)\,Z_{\lambda,\mu}(h)\,.
+\end{equation}
+\end{proposition}
+
+We follow the idea in~\cite[Section~2.4]{PNG} of transferring the evolution to the path used to test the barrier. We impose the two Brownian drifts by weights at~$-R$ and~$R$. Pulling the hitting event back through the evolution preserves its Brownian form by~\eqref{eq:invariant}. It changes the endpoint weights. We show that in the logarithm the two changes separate from each other and from the event in the middle. Opposite endpoint parameters then turn the derivative of each change into the current~\eqref{eq:current}.
+
+\subsection{Localizing the change of height}
+
+Fix~$t>0$. Write~$X=B$, $Y=\K_t^*X$ and~$\bar Y=Y-Y(0)$. The change of height is
+\begin{equation}\label{eq:YD}
+ D(x)=X(x)-Y(x)=\sup_z\{K_t(x,z)-X(z)+X(x)\}\,.
+\end{equation}
+Both~$X$ and~$\bar Y$ are Brownian. No independence between them is assumed.
+
+\begin{lemma}\label{lem:local}
+Uniformly in~$x$, $D(x)$ has all positive exponential moments and~$\E[\exp(-c_t D(x))]<\infty$ for some~$c_t>0$. For fixed~$t$, the following approximation holds. Take a bounded number of points divided into two sets, the first to the left of the second, separated by a gap of length at least~$\eta R$ for fixed~$\eta>0$. For each~$p,A<\infty$ one can approximate their~$D$ values with error~$O(R^{-A})$ in~$L^p$ so that the two groups are independent. In each group we may include, unchanged, all~$X$ increments in its convex hull.
+\end{lemma}
+
+\begin{proof}
+For the upper tail use~\eqref{eq:high} and the supremum of Brownian motion minus a parabola. The latter has all positive exponential moments by the unit interval argument for~\eqref{eq:tailZ}.
+
+For the other tail consider~$D(0)<-u$ with~$u$ large. Except with probability~$C\exp(-c u)$ the oscillations of~$X$ and~$\bar Y$ from zero on~$[0,u]$ are each at most~$u/4$. We would then have~$K_t(x,x)\le D(x)<-u/2$ throughout the interval. Choose a large \emph{fixed}~$\rho$ in~\eqref{eq:approx}. Test the diagonal at points separated by more than~$2C\rho t^{2/3}$. The approximants are independent and each exceeds~$-u/2+1$ with probability at least~$1/2$ by~\eqref{eq:low} and~\eqref{eq:approx}. For~$\eps<1$, the chance of all the diagonal inequalities is at most~$\eps+2^{-\lfloor c_t u\rfloor}$ by the simultaneous upper bound on~$S$. Let~$\eps$ tend to zero. Translation gives the assertion at any~$x$.
+
+Here and below constants for fixed~$t$ may depend on~$t$. Outside probability~$C\exp(-c r^2)$, the supremum defining~$D(x)$ is attained within~$r$ of~$x$, for~$r$ large. Indeed~\eqref{eq:high} and the Gaussian bound on successive unit intervals make the objective at most~$-c' r^2$ farther away, and we just bounded the lower tail of~$D$. This argument for the far objective still works with a bounded additional drift.
+
+Now take~$r$ a sufficiently small fixed multiple of~$\eta R$. Use a fine finite grid in each interval~$[x-r,x+r]$, then replace its kernel values by~\eqref{eq:local} with~$\rho=r/t^{2/3}$, independently of~$X$. Clip the resulting maxima to~$[-R^2,R^2]$. Grid errors in probability can be made arbitrarily small at each~$R$ by continuity. The coupling errors are smaller than any prescribed inverse power by~\eqref{eq:approx} with a sufficiently high exponent and small~$\eps$. Clipping and the tail estimates just proved give the stated~$L^p$ accuracy. The labels used in the two groups lie on opposite sides of the midpoint of the gap. This is also true of the Brownian increments, since~\eqref{eq:YD} uses differences from~$X(x)$.
+\end{proof}
+
+\subsection{Separating the endpoints}
+
+Suppose first that~$h=f$ has finite support~$J$ as in~\eqref{eq:evolution}. Define
+\begin{equation}\label{eq:dual}
+ M=\max_{x\in J}\{f(x)-\bar Y(x)\}\,,\qquad
+ U=\sup_z\{\K_t f(z)-X(z)\}=M+D(0)\,.
+\end{equation}
+The equality just exchanges the two suprema. Let~$R$ be an integer with~$J\subset(-R,R)$. Introduce a third parameter~$u$ and the logarithm, near the origin, of a normalized moment generating function,
+\begin{equation}\label{eq:gen}
+ G_R=\log\E\left[\exp\big(\lambda X(-R)+\mu X(R)-R(\lambda^2+\mu^2)
+                   +(\lambda+\mu)D(0)+uM\big)\right]\,.
+\end{equation}
+Let~$G^0$ denote the same expression with~$X(\pm R)$ replaced by~$Y(\pm R)$. Indeed~$Y(\pm R)+D(0)=\bar Y(\pm R)$, so~$G^0$ is independent of~$R$ by the Brownian exponential martingale. At~$u=0$ it vanishes.
+
+\begin{lemma}\label{lem:split}
+There are analytic functions~$L,H$ vanishing at zero such that, locally uniformly near zero in the three complex parameters,
+\begin{equation}\label{eq:split}
+ \lim_{R\to\infty}G_R=G^0+L(\lambda)+H(\mu)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\step{Convergence}
+For~$x\in J\cup\{0\}$ restrict the supremum for~$D(x)$ to~$[-R,R]$ and clip its value to~$[-R^2,R^2]$. Use these same replacements in~$M$ by writing~$\bar Y(x)=X(x)-D(x)+D(0)$. The replacements fail to agree with the originals with probability at most~$C\exp(-cR^2)$ by Lemma~\ref{lem:local} and its proof. With the replacements, the expectations inside~\eqref{eq:gen} at radii~$R$ and~$R+1$ coincide. The extra Brownian increments integrate to one after normalization.
+
+On a complex polydisc of sufficiently small radius~$\alpha$, the original integrands have~$L^2$ norm at most~$C\exp(CR)$ by Lemma~\ref{lem:local} and Gaussian moments. The replacements give a bound~$C\exp(CR+C\alpha R^2)$. Cauchy--Schwarz therefore bounds the difference of the two original expectations by~$C\exp(-c'R^2)$. Their analytic limit is one at zero. This proves convergence also for the logarithms on a smaller polydisc.
+
+\step{The mixed coefficients}
+Expand at zero. A coefficient of degree~$k\ge1$ in the difference~$G_R-G^0$ is a linear combination of joint cumulants of~$k$ variables. By multilinearity and
+\begin{equation*}
+ X(\pm R)+D(0)=\bar Y(\pm R)+D(\pm R)\,,
+\end{equation*}
+at least one entry is~$D(-R)$ or~$D(R)$. The remaining entries are drawn from these two variables, $\bar Y(-R),\bar Y(R)$ and~$M$. The variables at the left endpoint are attached to~$\lambda$, those at the right to~$\mu$, and~$M$ to~$u$.
+
+Consider a term with~$D(-R)$ and at least one entry attached to~$\mu$ or~$u$. Fix~$b>0$ with~$J\subset[-b,b]$. Split~$\bar Y(-R)$ into the increment from zero to~$-b$ and increments over~$k+1$ equal intervals between~$-b$ and~$-R$. Expand by multilinearity. In every resulting term one of the intervals is unused (Figure~\ref{fig:gap}). There are entries on both sides. Every increment of~$\bar Y$ on either side is the corresponding increment of~$X$ minus a difference of two~$D$ values. Thus Lemma~\ref{lem:local} gives independent groups up to any inverse power in every fixed~$L^p$ norm. This applies also to~$M$, a Lipschitz function of the increments on~$[-b,b]$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.02cm,y=.88cm,font=\small]
+ \fill[window] (3,-.48) rectangle (4,1.08);
+ \fill[guide!9] (7,-.48) rectangle (9,1.08);
+ \draw[thin] (0,0)--(12.1,0);
+ \foreach \x in {0,...,7}{\draw (\x,-.1)--(\x,.1);}
+ \foreach \x in {8,9,12}{\draw (\x,-.1)--(\x,.1);}
+ \foreach \x in {1,2,5}{\draw[pathA] (\x,.33)--++(1,0);}
+ \node[markpoint] at (0,0){};
+ \node[above] at (0,.18){$D(-R)$};
+ \node[below] at (0,-.08){$-R$};
+ \node[above,saving] at (3.5,1.06){unused interval};
+ \draw[flow,saving] (3.5,1.06)--(3.5,.4);
+ \node[below] at (7,-.08){$-b$};
+ \node[below] at (8,-.08){$0$};
+ \node[below] at (9,-.08){$b$};
+ \node[above] at (8,.18){$M$};
+ \draw[pathB] (8,.94)--(12,.94);
+ \node[above,upperline] at (10.3,1){$\bar Y(R)$};
+ \node[below] at (12,-.08){$R$};
+ \draw[decorate,decoration={brace,mirror,amplitude=4pt},guide] (-.15,-.67)--(3,-.67);
+ \draw[decorate,decoration={brace,mirror,amplitude=4pt},guide] (4,-.67)--(12.15,-.67);
+ \node[below,guide] at (1.42,-.8){left group};
+ \node[below,guide] at (8.08,-.8){right group};
+\end{tikzpicture}
+\caption{A term in the cumulant expansion. Each occurrence of~$\bar Y(-R)$ selects only one increment (solid blue). A gap of order~$R$ separates the endpoint change from the central test and the right endpoint, even in a high but fixed degree.}\label{fig:gap}
+\end{figure}
+
+A joint cumulant vanishes for two independent nonempty groups, by factorization inside the logarithm. Its expression as a fixed polynomial in joint moments shows that the original term tends to zero, since all the norms grow at most polynomially in~$R$. The same proof applies from the right. Only pure powers of~$\lambda$ or of~$\mu$ can remain. Analytic convergence proves~\eqref{eq:split}.
+\end{proof}
+
+\subsection{The cubic factor}
+
+\begin{proof}[Proof of Proposition~\ref{prop:one}]
+At~$u=0$ and~$\mu=-\lambda$ the expectation inside~\eqref{eq:gen} equals one. For small real~$\lambda$, differentiate first in~$\mu$, then evaluate at this point. The tilted mean of~$X(R)$ is~$-2R\lambda$, which cancels the derivative of the normalizing term. Consequently
+\begin{equation}\label{eq:tilt}
+ \partial_\mu G_R(\lambda,-\lambda,0)
+ =\E\Big[\sup_z\{K_t(0,z)-B(z)+2\lambda\clip(z,-R,R)\}\Big]\,,
+\end{equation}
+where~$\clip$ denotes projection onto the indicated interval. The tilt adds slope~$-2\lambda$ on both sides of zero up to distance~$R$. The same formula holds for~$\partial_\lambda G_R$ at this point. The suprema converge in~$L^1$ by~\eqref{eq:high}, the Brownian bound with a linear drift and the fixed lower test~$K_t(0,0)$. Equations~\eqref{eq:current} and~\eqref{eq:split} now give
+\begin{equation*}
+ L'(\lambda)=H'(-\lambda)=t\lambda^2\,.
+\end{equation*}
+It follows that~$L(z)=H(z)=t z^3/3$. Opposite tilts, which remove the common height in~\eqref{eq:gen}, have determined the multiplier for two arbitrary tilts.
+
+Set~$u=\lambda+\mu=a$. The last two terms in the exponent in~\eqref{eq:gen} become~$aU$. For real positive~$\lambda,\mu$, the normalized endpoint weights give precisely the two outward drifts of~$X_{\lambda,\mu}$ up to distance~$R$ and constant shifts thereafter. Thus the expectation tends to~$a\,\E[Z_{\lambda,\mu}(\K_t f)]$. The convergence follows from~\eqref{eq:output} and the Brownian bound, since the drifts raise the path and agree on every fixed compact set for large~$R$. The corresponding expectation for~$G^0$ is~$a Z_{\lambda,\mu}(f)$.
+
+For clarity, the limiting equality extends from small positive parameters to all positive parameters. The expectations before taking logarithms at~$u=a$ converge locally uniformly on~$\Rea\lambda,\Rea\mu>0$. Repeat the comparison of successive radii, restricting only the supremum for~$U$ in~\eqref{eq:dual} to~$[-R,R]$. There is no need to clip. The restricted value is at most~$U$, which has all positive exponential moments, and equality fails with probability~$O(\exp(-cR^2))$ by the localization at the finitely many starts in~$J$. The Gaussian endpoint factors cost at most~$\exp(CR)$ on compact parameter sets. Analytic continuation of the exponentiated identity~\eqref{eq:split} proves~\eqref{eq:one} for~$f$.
+
+Finally take increasing finite subsets of the graph of~$h$ at its finite heights, dense in that graph in the limit. The suprema against continuous functions increase to the full supremum, both before and after the evolution. Monotone convergence and~\eqref{eq:tailZ}--\eqref{eq:output} finish the proof.
+\end{proof}
+
+Let~$\FF_t$ be the usual augmentation of the filtration generated by the restrictions of the kernel to~$[0,t]$. For~$s<t$ the increment~$K_{s,t}$ is independent of~$\FF_s$. Indeed~$K_{s+\eps,t}$ is independent of the raw filtration through~$s+\eps$ and hence of~$\FF_s$ for~$0<\eps<t-s$. Let~$\eps\downarrow0$ and use continuity. By~\eqref{eq:composition} and Proposition~\ref{prop:one}, the following process is a martingale for the evolution~\eqref{eq:evolution},
+\begin{equation}\label{eq:mart}
+ M_{\lambda,\mu}(t)=\exp\big(-t(\lambda^3+\mu^3)/3\big)\,Z_{\lambda,\mu}(h_t)\,.
+\end{equation}
+It has a continuous version on~$[0,T]$ whose maximum has every finite moment. Indeed, the bounds~\eqref{eq:output} and~\eqref{eq:tailZ} give the moment assertion and continuity at positive times. At zero, $h_t(x)\ge f(x)+K_t(x,x)$ for each~$x\in J$. By~\eqref{eq:low} the negative part of~$M_{\lambda,\mu}(t)-M_{\lambda,\mu}(0)$ converges to zero in probability, hence in~$L^1$. The mean is constant, giving~$L^1$ continuity. The martingale right limit at zero therefore agrees with the prescribed value. For instance, take the right-continuous martingale modification and use agreement at rational times and continuity at positive times.
+\section{Changing the height on a short interval}\label{sec:rank}
+
+Fix finite lists~$(\lambda_i)$ and~$(\mu_j)$ of positive parameters. Write~$Z_{ij}=Z_{\lambda_i,\mu_j}$ and take a reference test~$Z_*=Z_{\alpha,\alpha}$ with
+\begin{equation*}
+ 0<\alpha<\min_{i,j}(\lambda_i,\mu_j)\,.
+\end{equation*}
+A single change of height has a left factor and a right factor. For a rough barrier both factors may vanish at contact. We will compare them to the factors for~$Z_*$ \emph{before} going to contact.
+
+\begin{proposition}\label{prop:rank}
+For~$h\in\HH_A$ and~$x\in\R$ there are uniformly bounded coefficients~$v_{ij}(x,h)$ forming a matrix of rank at most one. Suppose~$g_0\le g_1$ are continuous, differ only on~$[x-r,x+r]$, and~$\|g_i-h\|_\infty\le r$ for~$i=0,1$. Then, writing~$\Delta Z=Z(g_1)-Z(g_0)$,
+\begin{equation}\label{eq:rank}
+ \big|\Delta Z_{ij}-v_{ij}(x,h)\Delta Z_*\big|
+       \le \epsilon_A(r)\Delta Z_*\,,\qquad \epsilon_A(r)\longrightarrow0
+         \quad(r\downarrow0)\,.
+\end{equation}
+The modulus is uniform in~$x,h,g_0,g_1$.
+\end{proposition}
+
+\subsection{The two sides of a contact}
+
+For a barrier~$g$ on a finite grid~$J\subset[-R,R]$, use a Brownian path~$X$ with Lebesgue measure for its height at zero and independent Brownian increments on the two sides. Denote this measure by~$\mathsf W$. Its description is the same at every anchor by translation invariance of Lebesgue measure and symmetry of the heat kernel. The drift change in~\eqref{eq:transform} gives
+\begin{equation}\label{eq:Lebesgue}
+ Z_{\lambda,\mu}(g)=\int\one_{\{\exists x\in J\,:\, X(x)\le g(x)\}}
+ \exp\big(\lambda X(-R)+\mu X(R)-R(\lambda^2+\mu^2)\big)\,\diff\mathsf W(X)\,.
+\end{equation}
+For~$x\in J$ and~$\nu>0$ define
+\begin{equation}\label{eq:sides}
+ H^\pm_\nu(z)=\exp(\nu z)\,
+ \PP\big(z+B(s)+2\nu s>g(x\pm s)
+      \text{ for all }s>0\text{ with }x\pm s\in J\big)\,.
+\end{equation}
+Here~$x,g,J$ are implicit. Vary only the height at~$x$. A path newly counted must avoid all other points. Anchoring~\eqref{eq:Lebesgue} at~$x$ therefore gives
+\begin{equation}\label{eq:derivative}
+ \frac{\partial Z_{\lambda,\mu}}{\partial g(x)}
+ =\exp\big(x(\lambda^2-\mu^2)\big)\,H^-_\lambda(g(x))H^+_\mu(g(x))\,.
+\end{equation}
+This is the Brownian grid counterpart of~\cite[Lemma~4.10]{PNG}. For rank-one derivatives of Brownian avoidance kernels at special barriers see Corwin, Hammond, Hegde and Matetski~\cite[Lemma~4.5]{CHHM}. The exponential accounts for the two durations~$R+x$ and~$R-x$. Differentiation follows from continuity of finite Gaussian probabilities in the starting height.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.04cm,y=1cm,font=\small]
+ \fill[window!70] (5,-.35) rectangle (5.36,2.52);
+ \draw[thin,guide] (0,-.35)--(10.4,-.35);
+ \foreach \x/\y in {0/.23, .6/.26,1.1/.67,1.6/.38,2.3/1.05,2.8/.85,3.35/.87,4/1.18,4.55/1.05,5.18/1.64,5.75/1.04,6.35/1.21,6.94/.9,7.36/.45,8.05/.65,8.7/.28,9.3/.34,10.4/.05}{
+  \draw[guide!45] (\x,-.35)--(\x,\y);
+  \fill (\x,\y) circle(1.15pt);}
+ \draw[pathA] (5.18,1.64)--(4.85,1.93)--(4.6,1.63)--(4.35,1.67)--(4.1,1.47)--(3.77,1.74)--(3.5,1.66)--(3.25,1.44)--(3,1.47)--(2.84,1.26)--(2.64,1.31)--(2.35,1.6)--(2.1,1.56)--(1.7,1.98)--(1.5,1.7)--(1.2,1.88)--(.87,1.68)--(.45,2.06)--(0,1.96);
+ \draw[pathB] (5.18,1.64)--(5.58,1.81)--(5.87,1.5)--(6.18,1.71)--(6.4,1.59)--(6.6,1.78)--(6.95,1.24)--(7.23,1.43)--(7.52,1.19)--(7.84,1.52)--(8.13,1.32)--(8.49,1.53)--(8.82,1.42)--(9.26,1.88)--(9.6,1.68)--(9.98,2.09)--(10.4,1.92);
+ \fill (5.18,1.64) circle(1.8pt);
+ \draw[flow,lowerline] (4.1,2.35)--node[above]{$H^-_\lambda$}(2.57,2.35);
+ \draw[flow,upperline] (6.28,2.35)--node[above]{$H^+_\mu$}(7.81,2.35);
+ \node[below] at (0,-.35){$-R$};
+ \node[below] at (5.18,-.35){$x$};
+ \node[below] at (10.4,-.35){$R$};
+ \node[below,fill=window!75,inner sep=1pt] at (5.18,1.35){$g(x)$};
+\end{tikzpicture}
+\caption{A path contributing to the derivative at~$x$ misses the rest of the barrier. Given its height there, its two sides are independent. The spectral parameters enter on opposite sides.}\label{fig:contact}
+\end{figure}
+
+\begin{lemma}\label{lem:ratio}
+For either sign, $\nu>\alpha$ and~$R_\nu(z)=H_\nu(z)/H_\alpha(z)$,
+\begin{equation}\label{eq:ratio}
+ 0\le\log R_\nu(z+b)-\log R_\nu(z)\le(\nu-\alpha)b\qquad(b\ge0)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Run the path with drift~$2\alpha$ from height~$z$ to time~$l$, beyond the last constraint on that side. Let~$V$ be the terminal height. By change of drift,
+\begin{equation*}
+ R_\nu(z)=\exp\big(-(\nu^2-\alpha^2)l\big)\,
+      \E[\exp((\nu-\alpha)V)\mid\text{survival}]\,,
+\end{equation*}
+where survival means satisfying the listed constraints on that side.
+
+Under the survival condition the successive heights form a Markov chain. Its transition density is the drifted Gaussian density multiplied by the indicator of the next constraint and the probability of surviving the remaining constraints, then normalized. The last two factors do not depend on the previous height. The Gaussian likelihood ratio shows that the transition is stochastically increasing in that height. Successive inverse distribution functions using common uniforms show that~$V$ increases stochastically with~$z$.
+
+The same construction expresses all heights as increasing functions of independent uniforms. Hence increasing functions of the heights are positively correlated, by the one-variable covariance inequality and induction. In particular raising the constraints, which conditions on a further increasing event, increases the terminal height stochastically. Starting at~$z+b$ and subtracting~$b$ throughout amounts to lowering the constraints by~$b$ at start~$z$. Thus the new terminal height lies stochastically between the old one and the old one plus~$b$. This proves~\eqref{eq:ratio}.
+\end{proof}
+
+\subsection{Passing to a continuous barrier}
+
+For a continuous~$h$ bounded above by a parabola, use~\eqref{eq:sides} with all positive times, barrier~$h$ and starting height~$z=h(x)+b$, $b>0$. Both survival probabilities are positive. On a short initial interval there is a gap by continuity. A Brownian motion can then follow a continuous path above the barrier to a height exceeding its global maximum, and from there the positive drift gives positive probability of staying above that maximum.
+
+At each such lifted height the grid probabilities converge to these probabilities when the grids fill the line, the anchors converge to~$x$, and the barriers converge locally uniformly with a common upper parabola. To see this, couple the paths by the same Brownian motion. Strict crossing is detected eventually, and strict avoidance on compact sets is stable. A touch without crossing has probability zero. On each interval~$[1/k,k]$ the minimum gap has a continuous distribution by conditioning on increments after~$1/k$ and retaining the Gaussian height at~$1/k$. There is a gap at zero, and all the paths eventually stay above the common upper bound by the positive drift. This proves the convergence. Grids filling the line here and below have vanishing mesh on every compact interval.
+
+By~\eqref{eq:ratio} the ratios have finite positive limits
+\begin{equation}\label{eq:sidecontact}
+ r^\pm_\nu(x,h)=\lim_{b\downarrow0}
+       \frac{H^\pm_\nu(h(x)+b)}{H^\pm_\alpha(h(x)+b)}\,.
+\end{equation}
+In fact the log error from using lift~$b$ is at most~$(\nu-\alpha)b$, for grids as well as in the limit. Thus grid ratios at their actual heights converge to~\eqref{eq:sidecontact} under the same hypotheses. The limiting ratios are continuous in~$(x,h)$ for locally uniform convergence under the given envelope.
+
+\begin{proof}[Proof of Proposition~\ref{prop:rank}]
+Set
+\begin{equation}\label{eq:v}
+ v_{ij}(x,h)=
+ \big(\exp(x\lambda_i^2)r^-_{\lambda_i}(x,h)\big)
+ \big(\exp(-x\mu_j^2)r^+_{\mu_j}(x,h)\big)\,.
+\end{equation}
+This has the required rank. We first bound the ratios of the derivatives in~\eqref{eq:derivative} to the reference derivative, uniformly over grids and barriers below~$M-bx^2$. For~$x\ge0$, lift to~$M+1$ on the left and~$M-bx^2+1$ on the right. At either lift the reference survival probability is at least~$1-\exp(-2\alpha)$ by the hitting formula for a Brownian motion of variance two and drift~$2\alpha$. Use monotonicity in~\eqref{eq:ratio} and bound the numerator probability by one. For~$x<0$ interchange sides. This gives
+\begin{equation}\label{eq:decay}
+ 0\le \frac{\partial Z_{ij}/\partial g(x)}
+                {\partial Z_*/\partial g(x)}
+       \le C\exp(C|x|-c x^2)\,.
+\end{equation}
+The same bound holds for~$v_{ij}$. Strict inequality of each parameter over~$\alpha$ is useful on the outward side.
+
+On a grid interpolate linearly from~$g_0$ to~$g_1$. All height changes are nonnegative and confined to~$[x-r,x+r]$. Each derivative ratio at a changing site approaches~$v_{ij}(x,h)$ uniformly as~$r\downarrow0$ and the grids fill the line. Indeed, take any such sequence. If the anchors escape to infinity, use~\eqref{eq:decay} with~$M=A+1$, $b=1/A$. Otherwise pass to a subsequence on which the anchors and the corresponding~$h\in\HH_A$ converge. All intermediate barriers converge to the same limit and all changing sites to the same anchor. Apply~\eqref{eq:sidecontact}.
+
+Integrate the derivative comparison and let the grid fill the line, using~\eqref{eq:tailZ} and continuity on compact sets. More explicitly, any violation with a fixed positive relative error along~$r\downarrow0$ persists with half that error on sufficiently fine grids, contradicting the preceding uniform comparison. The bound~\eqref{eq:decay} also covers~$\Delta Z_*=0$ by passage from grids.
+\end{proof}
+\section{Determinants of Brownian tests}\label{sec:bracket}
+
+For~$h_t$ as in~\eqref{eq:evolution} abbreviate~\eqref{eq:mart} by~$M_{ij}$ and~$M_*$. We prove
+\begin{equation}\label{eq:bracket}
+ [M_{ij},M_{kl}]=[M_{il},M_{kj}]\,.
+\end{equation}
+This is the infinitesimal form of the rank calculation. To pass to quadratic covariations we must sum over the randomness in a whole time interval. The number of independent variables used to approximate this randomness can be arbitrarily large.
+
+\subsection{Revealing independent variables}
+
+Suppose~$G$ is a random continuous profile, an increasing function of finitely many independent real variables. Fix~$h\in\HH_A$. Suppose that for every realization~$\|G-h\|_\infty\le r$ and that changing just variable~$n$ affects~$G$ only on~$[z_n-r,z_n+r]$. The locations~$z_n$ are deterministic. For~$U_{ij}=Z_{ij}(G)$, $U_*=Z_*(G)$ we claim that for small~$r$, uniformly in the number of variables,
+\begin{equation}\label{eq:reveal}
+ \big|\Cov[U_{ij},U_{kl}]-\Cov[U_{il},U_{kj}]\big|
+       \le C_A\epsilon_A(r)\Var[U_*]\,.
+\end{equation}
+
+Indeed reveal the variables in order. Conditional on the first~$n-1$, let~$u_{ij}(w)$ be the expectation of~$U_{ij}$ with the~$n$th variable set to~$w$, averaging the later variables. For two values~$w\ge w'$ compare using the same later variables. By Proposition~\ref{prop:rank} their differences satisfy
+\begin{equation*}
+ \big|\Delta u_{ij}-v_{ij}(z_n,h)\Delta u_*\big|
+       \le\epsilon_A(r)\Delta u_*\,,\qquad \Delta u_*\ge0\,.
+\end{equation*}
+The coefficients are fixed throughout this averaging. Their two-by-two minors vanish, so
+\begin{equation}\label{eq:products}
+ \big|\Delta u_{ij}\Delta u_{kl}-\Delta u_{il}\Delta u_{kj}\big|
+      \le C_A\epsilon_A(r)(\Delta u_*)^2\,.
+\end{equation}
+Evaluate at two independent copies of the~$n$th variable and take half the expectation. This bounds the difference of the two conditional covariances. Summing their expectations proves~\eqref{eq:reveal} by orthogonality of successive martingale differences. In particular every error is charged to a part of \emph{one} variance.
+
+\subsection{A short time interval}
+
+For deterministic~$h\in\HH_A$ let~$g=\K_\tau h$ and write
+\begin{equation*}
+ C_\tau(ij,kl;h)=\Cov[Z_{ij}(g),Z_{kl}(g)]\,,\qquad
+ V_\tau(h)=\Var[Z_*(g)]\,.
+\end{equation*}
+
+\begin{lemma}\label{lem:short}
+Uniformly on~$\HH_A$,
+\begin{equation}\label{eq:short}
+ |C_\tau(ij,kl;h)-C_\tau(il,kj;h)|
+       \le o_A(1)V_\tau(h)+O_A(\tau^2)\qquad(\tau\downarrow0)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put~$L=\log^2(1/\tau)$, $r=\tau^{1/4}$, $d=\tau^{\gamma/8}$. With failure probability~$O_{A,p}(\tau^p)$ for every~$p$, we have, simultaneously for~$|y|\le L+1$,
+\begin{equation}\label{eq:confine}
+ g(y)=\max_{|x-y|\le r}\{h(x)+K_\tau(x,y)\}\,,\qquad
+ |g(y)-h(y)|\le d/2\,.
+\end{equation}
+In fact use~\eqref{eq:envelope} with~$v=L$ and cover the indicated interval by~$O((L+1)\tau^{-2/3})$ cells in~\eqref{eq:low} with~$v=\tau^{-1/12}$. The diagonal gives~$g(y)\ge h(y)-\tau^{1/4}$. Outside radius~$r$, the loss~$c r^2/\tau=c\tau^{-1/2}$ dominates all powers of~$L$, including the bound for~$|h(y)|$, and the negative upper parabola for~$h(x)$ absorbs the logarithm at infinity. Inside, the oscillation of~$h$ is at most~$C A(2+L)^m r^\gamma=o_A(d)$. This proves both claims.
+
+Use a fine grid on~$[-L-1-r,L+1+r]$ with mesh smaller than~$r/2$, including the endpoints~$\pm(L+1)$ of the output interval. Take~$S$ from~\eqref{eq:local} at~$\rho=r\tau^{-2/3}$. For grid points~$y$ in the output interval set
+\begin{equation}\label{eq:clip}
+ w(y)=\clip\left(
+  \max_{\substack{x\text{ on grid}\\ |x-y|\le r}}\{h(x)+S(x,y)\}-h(y),-d,d\right)\,.
+\end{equation}
+Interpolate~$w$ linearly. Take~$G=h+\phi w$, where~$\phi$ equals one on~$[-L,L]$, decreases linearly to zero at the outer endpoints, and vanishes beyond. The perturbation is taken as zero where~$\phi=0$. Now~$\|G-h\|_\infty\le d$ for \emph{all} realizations. It increases with the variables, and changing one affects only an interval of radius~$(C+2)r$ about its label. Thus~\eqref{eq:reveal} applies with radius~$d+(C+2)r$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1cm,font=\small]
+ \fill[window!75] (2.6,.15) rectangle (7.4,2.4);
+ \foreach \y in {.15,2.4}{\draw[guide,thin] (.2,\y)--(9.8,\y);}
+ \draw[trace] (2.6,.15)--(2.6,2.4) (7.4,.15)--(7.4,2.4);
+ \draw[guide] (.2,.15)--(.2,2.4) (9.8,.15)--(9.8,2.4);
+ \draw[pathA] (3.25,.15)--(3.55,.47)--(3.35,.93)--(4.05,1.3)--(4.34,1.9)--(4.74,2.4);
+ \draw[pathB] (6.2,.15)--(5.85,.54)--(5.14,.91)--(4.84,1.36)--(4.05,1.64)--(4.74,2.4);
+ \draw[line width=2.2pt,saving] (4.72,1.15)--(4.9,1.45);
+ \draw[flow,saving] (7.5,1.3)--(5,1.3);
+ \node[right,saving] at (7.5,1.3){one variable};
+ \node[markpoint] at (4.74,2.4){};
+ \node[above] at (4.74,2.4){$y$};
+ \node[below] at (3.25,.15){$x$};
+ \node[below] at (6.2,.15){$x'$};
+ \node[left] at (.2,.15){$0$};
+ \node[left] at (.2,2.4){$\tau$};
+ \draw[decorate,decoration={brace,amplitude=4pt},guide] (2.6,2.95)--(7.4,2.95);
+ \node[above,guide] at (5,3.09){possible outputs within $O(r)$ of the variable};
+\end{tikzpicture}
+\caption{Local approximation on a short time interval. Restrict the starts competing for~$y$, then the variables allowed in each crossing. The height change is clipped \emph{after} maximization. This preserves order for every realization.}\label{fig:tube}
+\end{figure}
+
+For fixed~$\tau,h$ take the mesh and~$\eps$ in~\eqref{eq:approx} to zero. In the coupling, the error in replacing~$K_\tau$ by~$S$ is at most~$\eps$ on the whole grid except with limiting upper probability~$O_{A,p}(\tau^p)$ for each~$p$. Indeed~\eqref{eq:approx} costs only the number of spatial cells, independently of the mesh, and~$\rho=\tau^{-5/12}$. With the true kernel the grid maxima converge uniformly to the restricted maxima by continuity on a compact set. On~\eqref{eq:confine} clipping does not alter their limit. Thus, for every~$\eta>0$,
+\begin{equation*}
+ \limsup\PP\left(\sup_{|y|\le L}|G(y)-g(y)|>\eta\right)
+       \le C_{A,p}\tau^p\,.
+\end{equation*}
+Both profiles have the upper bounds needed in~\eqref{eq:tailZ}, deterministically for~$G$ and with the uniform exponential moments of~\eqref{eq:output} for~$g$. On the central interval an error~$\eta$ changes a test by at most a factor~$\exp((\lambda+\mu)\eta)$ in either direction. Apply Cauchy--Schwarz on the exceptional event and let~$\eta\downarrow0$. The tail error is~$O_A(\exp(-c_A L^2))$, so for every test, including the reference, and every~$p<\infty$,
+\begin{equation*}
+ \limsup\|Z(G)-Z(g)\|_{L^2}\le C_{A,p}\tau^p\,.
+\end{equation*}
+Here one starts with a larger power in the exceptional probability. This estimate passes~\eqref{eq:reveal} to~\eqref{eq:short}. The exceptional event has been used just once, after all variables have been revealed.
+\end{proof}
+
+\subsection{The cancellation in a determinant}
+
+\begin{proposition}\label{prop:minors}
+Identity~\eqref{eq:bracket} holds. Any two parameter lists of the same length~$k$ give a continuous martingale
+\begin{equation}\label{eq:minors}
+ \det[M_{ij}(t)]_{i,j=1}^k
+  =\exp\left(-\tfrac t3\sum_{i=1}^k(\lambda_i^3+\mu_i^3)\right)
+       \det[Z_{ij}(h_t)]_{i,j=1}^k\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Partition~$[\delta,T]$ into intervals of length~$\tau$. At a left endpoint~$s$, conditional on~$\FF_s$, the next profile has the law of~$\K_\tau h_s$ with fresh randomness. Hence the conditional expectation of~$\Delta M_{ij}\Delta M_{kl}$ is~$C_\tau(ij,kl;h_s)$ times the two discount factors evaluated at~$s+\tau$. Multiplying the swapped covariance gives exactly the same factor. On the event~$h_s\in\HH_A$ at all left endpoints, the absolute difference of the two sums of conditional expectations is therefore at most
+\begin{equation}\label{eq:energy}
+ o_{A,T}(1)\sum_s\E\big[(\Delta M_*)^2\mid\FF_s\big]+O_{A,T}(\tau)\,.
+\end{equation}
+Here the reference discount is bounded below on~$[0,T]$. The sum has bounded expectation by martingale orthogonality. For fixed~$\delta,T$ the probability of the event tends to one uniformly in the partition as~$A\to\infty$ by~\eqref{eq:class}.
+
+These conditional sums converge in probability to the respective covariations over~$[\delta,T]$. For example, for squares the difference from the realized sum has second moment at most~$\sum_s\E[(\Delta M)^4]$ by orthogonality. This tends to zero by continuity and the bounded~$L^2$ norms of the sums of squared increments. The latter follow from the discrete martingale square function inequality and the fourth moment of the maximum. Use polarization for products. Taking the mesh to zero and then~$A$ to infinity proves equality of the covariation increments. Rational endpoints and continuity give~\eqref{eq:bracket} from time zero.
+
+Apply the product rule to each term of the permutation expansion in~\eqref{eq:minors}. Each covariation term for two rows cancels with the term obtained by interchanging their two columns. The other factors coincide and the permutation signs are opposite. The result is a continuous local martingale, and the moment bounds following~\eqref{eq:mart} make it a true martingale on every bounded interval.
+\end{proof}
+\section{Recovering the transition law}\label{sec:fredholm}
+
+We now use the fixed point formula of Matetski, Quastel and Remenik~\cite{MQR}. Its Brownian scattering kernel is a double integral of the tests~$Z_{\lambda,\mu}$. We give the contour argument because the parameters in Proposition~\ref{prop:minors} are real, and a direct exchange of the random Fredholm series and expectation would need a bound uniform in its order.
+
+\subsection{The contours}
+
+Use the upward oriented contour
+\begin{equation}\label{eq:contour}
+ \mathcal C=\{\sqrt{1+y^2}+\ie y\ \colon\ y\in\R\}\,.
+\end{equation}
+Along it~$\Rea z^2=1$ and~$\Rea z^3\le C-c|z|^3$. Thus the real parts of the two quadratic terms balance at every spatial anchor.
+
+\begin{lemma}\label{lem:analytic}
+For~$h(x)\le M-bx^2$, $Z_{\lambda,\mu}(h)$ extends analytically to~$\Rea\lambda,\Rea\mu>0$, locally bounded uniformly over these barriers. On~$\mathcal C^2$, writing~$a_1=\Rea\lambda$, $a_2=\Rea\mu$,
+\begin{equation}\label{eq:complex}
+ |Z_{\lambda,\mu}(h)|\le C_b\exp\big((a_1+a_2)M+C(a_1+a_2)^2\big)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First take finitely many heights and use~\eqref{eq:Lebesgue}. The integral defines an analytic function on the two right half-planes, by the Gaussian tails for a hit from a high starting point and the exponential weight at~$-\infty$.
+
+Build the barrier from the origin by adding unit intervals alternately on the right and left. The initial contribution is at most~$\exp((a_1+a_2)M)/|\lambda+\mu|$. When adding~$(q,q+1]$ on the right, $q\ge0$, let the previously examined interval be~$[-l,q]$ with~$l\le q+1$. Anchor at~$q$ at height~$z$. The increment is
+\begin{equation}\label{eq:cell}
+ \exp\big(q(\lambda^2-\mu^2)\big)
+ \int_\R A_\lambda(z)\,
+   \E_z\left[\exp\big(\mu X(1)-\mu^2\big)\one_{\{\text{hit on the new interval}\}}\right]\diff z\,.
+\end{equation}
+Here~$\E_z$ starts Brownian motion at~$z$. The left factor weights avoidance of all old heights. If~$\sigma$ is the first hit looking left from~$q$ up to time~$q+l$ and is infinite if there is none, then
+\begin{equation*}
+ A_\lambda(z)=\exp(\lambda z)
+  -\E_z\big[\exp(\lambda X(\sigma)-\lambda^2\sigma)\one_{\{\sigma<\infty\}}\big]\,.
+\end{equation*}
+This follows by integrating the increments after the hit. On the contour its modulus is at most~$\exp(a_1 z)+\exp(a_1 M)$. A hit on the right requires
+\begin{equation*}
+ z\le M-bq^2+\sup_{0\le s\le1}|X(s)-z|\,.
+\end{equation*}
+Integrate in~$z$ first with the Brownian increments fixed. Since~$a_1,a_2\ge1$, the absolute contribution is at most
+\begin{equation*}
+ C\exp\big((a_1+a_2)M+C(a_1+a_2)^2-a_2 b q^2\big)\,.
+\end{equation*}
+The left extension has the same bound with~$a_1$ in the last term. Summation gives~\eqref{eq:complex}. On compact subsets of the two half-planes the extra factors are bounded by~$C\exp(Cq)$ and~$a_1,a_2$ are bounded below by a positive constant, so the sum remains locally bounded.
+
+Approximate~$h$ by increasing finite subsets of its graph as after~\eqref{eq:tilt}. These analytic functions form a normal family. All subsequential limits agree for real positive parameters by~\eqref{eq:transform}, hence everywhere by the identity theorem applied in each variable. This gives the extension, the bound and local uniform convergence. In particular the extension is measurable for the profiles used below, which can be approximated on fixed countable grids or are supported on a fixed finite set.
+\end{proof}
+
+\subsection{The fixed point formula}
+
+Fix spatial points~$\xi_1<\cdots<\xi_m$ and thresholds~$b_1,\ldots,b_m\in\R$. Let~$\Phi_r(h)$ be the probability that the KPZ fixed point from~$h$ at time~$r>0$ is at most~$b_i$ at every~$\xi_i$. We use the representation~\cite[Corollary~4.2]{NQR} of this process by an independent directed landscape~$\LL$,
+\begin{equation}\label{eq:DL}
+ \mathfrak h_r(h)(y)=\sup_x\{h(x)+\LL(x,0;y,r)\}\,,
+\end{equation}
+in the normalization of~\cite[Theorem~1.19]{DV} and~\cite[(6)]{DZ}.
+
+Let~$p_s(v,w)$ be the heat kernel of variance~$2s$. On the disjoint union~$E_b$ of the half-lines~$\{i\}\times(b_i,\infty)$, with Lebesgue measure on each, set
+\begin{align}
+ A_r^h(i,v;j,w)
+ &=\int_{\mathcal C}\int_{\mathcal C}
+   \exp\left(\tfrac r3(\lambda^3+\mu^3)-\xi_i\lambda^2+\xi_j\mu^2
+                         -v\lambda-w\mu\right)
+     Z_{\lambda,\mu}(h)\,\frac{\diff\lambda\,\diff\mu}{(2\pi\ie)^2}\,,\label{eq:scatter}\\
+ Q_r^h(i,v;j,w)&= A_r^h(i,v;j,w)-\one_{\{i<j\}}p_{\xi_j-\xi_i}(v,w)\,,\label{eq:Q}
+\end{align}
+where the heat term is zero when~$i\ge j$.
+
+\begin{lemma}\label{lem:formula}
+For a parabolically bounded above~$h$,
+\begin{equation}\label{eq:Fred}
+ \Phi_r(h)=\sum_{k\ge0}\frac{(-1)^k}{k!}\int_{E_b^k}
+      \det[Q_r^h(z_i,z_j)]_{i,j=1}^k\,\diff z_1\cdots\diff z_k\,.
+\end{equation}
+The series is absolutely convergent uniformly for~$h$ below a fixed upper parabola and~$r$ in a compact subinterval of~$(0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+First let~$h$ consist of finitely many heights in~$[-R,R]$. We check~\eqref{eq:scatter} from~\cite[(3.10), (3.11), (4.5), (4.7)]{MQR}. In that formula the free Airy operator has kernel
+\begin{equation*}
+ S_{r,x}(z,v)=\int_{\mathcal C}
+    \exp\big(r\lambda^3/3+x\lambda^2+(z-v)\lambda\big)
+        \,\frac{\diff\lambda}{2\pi\ie}\,.
+\end{equation*}
+Deformation from the usual Airy rays is justified by cubic decay between the limiting angles~$\pi/4$ and~$\pi/3$ and their negatives. The hitting version replaces~$(x,z)$ by~$(x-\sigma,X(\sigma))$ and averages on a finite first hit from~$z$.
+
+In~\cite[(4.5)]{MQR} split at zero. The three terms following the negative heat term count a left hit, a right hit, and subtract a hit on both sides. Insert the contours at the common height~$z$. The left parameter is~$\lambda$ and the right parameter is~$\mu$. On a side with first hit~$\sigma$ the factor~$\exp(\lambda X(\sigma)-\lambda^2\sigma)$ is the conditional expectation of~$\exp(\lambda X(R)-R\lambda^2)$ run out along that side. The unrestricted side uses its unconditional expectation. By independence of the sides at~$z$, inclusion and exclusion followed by integration in~$z$ gives exactly~\eqref{eq:Lebesgue}. The remaining factors are those in~\eqref{eq:scatter}. The changes of order for fixed~$R$ are absolute. For example, on a hit the anchor height is bounded above by~$M$ plus a Brownian supremum on~$[-R,R]$. Integrating that height first costs at most~$\exp(C_R(1+|\lambda|+|\mu|)^2+C_M(1+|\lambda|+|\mu|))$ before the cubic factors.
+
+To control the series, conjugate the kernel by~$\exp(\alpha_i v)$ with~$0<\alpha_1<\cdots<\alpha_m<1$. This leaves every determinant unchanged. By~\eqref{eq:complex} and cubic decay the conjugated scattering term is bounded by~$C\exp(-c(v_++w_+))$. The same holds for the heat term because it occurs only for~$i<j$ and has Gaussian decay in~$v-w$. Hadamard's inequality gives a summable majorant~$C^k k^{k/2}/k!$ after integration. To compare with the trace class convention of~\cite[Theorem~4.1]{MQR}, first cut all half-lines at a finite height. There the conjugations are bounded and invertible and the continuous kernels give the Fredholm series. Remove the cut by trace norm convergence in that convention and the preceding majorant for the series.
+
+Finally increase finite sets of heights to a dense subset of the graph. The left side of~\eqref{eq:Fred} converges by monotonicity and continuity of the landscape in~\eqref{eq:DL}. The right side converges by Lemma~\ref{lem:analytic}, cubic decay and the same majorant. This proves the formula.
+\end{proof}
+
+\subsection{Stopping and inversion}
+
+\begin{proof}[Proof of Theorem~\ref{th:identify}]
+Fix~$T,\eta>0$. By~\eqref{eq:output} there is~$b>0$ such that~$h_t(y)+by^2$ is bounded above almost surely over~$0\le t\le T$ and~$y\in\R$. For~$D$ larger than the corresponding bound for~$f$ let
+\begin{equation*}
+ \sigma=T\wedge\inf\{t>0\ \colon\ h_t(y)+by^2>D\text{ for some }y\}\,.
+\end{equation*}
+This is a stopping time by continuity at positive times and right continuity of the filtration. The strict test can be made at rational space and time points to detect~$\{\sigma<s\}$ for~$s\le T$. At~$\sigma$ the profile lies below~$D-by^2$, also if~$\sigma=0$.
+
+Write~$R=T+\eta$ and~$\Lambda=\sum_i(\lambda_i^3+\mu_i^3)/3$ for any two lists of the same length. Optional sampling in Proposition~\ref{prop:minors} gives
+\begin{equation}\label{eq:stop}
+ \E\left[\exp((R-\sigma)\Lambda)
+    \det[Z_{\lambda_i,\mu_j}(h_\sigma)]\right]
+   =\exp(R\Lambda)\det[Z_{\lambda_i,\mu_j}(f)]\,.
+\end{equation}
+By Lemma~\ref{lem:analytic} both sides are analytic for all parameters in the right half-plane, so the identity holds there.
+
+Apply~\eqref{eq:stop} to any minor of~$A_{R-\sigma}^{h_\sigma}$. In its determinant use one integration variable~$\lambda_i$ per row and one~$\mu_j$ per column. By multilinearity the only random part of the integrand is exactly the expression inside the expectation in~\eqref{eq:stop}. Hence the expected minor is the corresponding minor of~$A_R^f$. The heat term in~\eqref{eq:Q} is deterministic and independent of the remaining time. Expansion in complementary minors gives the same assertion for~$Q$. Since~$R-\sigma\ge\eta$, the contour bounds and the uniform series estimate justify these integrations and summation. We have proved
+\begin{equation*}
+ \E[\Phi_{R-\sigma}(h_\sigma)]=\Phi_R(f)\,.
+\end{equation*}
+The advantage of summing before removing the stop is that the sum is a probability. As~$D\to\infty$ the stop eventually equals~$T$ almost surely. Bounded convergence gives
+\begin{equation}\label{eq:unstop}
+ \E[\Phi_\eta(h_T)]=\Phi_{T+\eta}(f)\,.
+\end{equation}
+
+Thus the vector of values of~$\mathfrak h_\eta(h_T)$ at the prescribed points, with an independent landscape, has the law of that for~$\mathfrak h_{T+\eta}(f)$. Let~$\eta\downarrow0$ in this equality in law. The right vector converges by continuity at positive times. On the left, for continuous~$h$ below a parabola, $\mathfrak h_\eta(h)(y)\to h(y)$ almost surely. Indeed the landscape shape bound~\cite[Corollary~10.7]{DOV}, in the form of~\cite[Proposition~2.5]{DZ}, gives an error tending to zero on compact sets after adding~$(x-y)^2/\eta$, and its logarithmic growth in~$|x|$ excludes points outside any fixed neighborhood of~$y$ for sufficiently small~$\eta$. Apply this conditionally to~$h_T$. This argument needs no continuity of distribution functions at prescribed thresholds. Continuity of the profiles now gives
+\begin{equation*}
+ \K_T f\law \mathfrak h_T(f)\,.
+\end{equation*}
+
+Use~\cite[Theorem~1.3]{DZ} on rational times for all finite maxima of narrow wedges at rational sites and rational heights. Our operators have the just proved marginals by stationarity. They have independent increments, commute with vertical shifts, and satisfy the required monotonicity since~$g\le\K_{s,u}f$ implies~$\K_{u,t}g\le\K_{s,t}f$ by~\eqref{eq:composition}. At equal times take the identity. The theorem supplies a single directed landscape for these operators. Applying them to single wedges recovers all rational kernel values. Continuity finishes the identification.
+\end{proof}
+
+\subsection{The martingales for the KPZ fixed point}\label{sec:converse}
+
+We check that the hypotheses used to derive the determinant martingales hold for the landscape itself. For a single test and a narrow wedge we recover an exponential moment identity of Rains~\cite[Lemma~5.3]{R}.
+
+\begin{corollary}\label{cor:intrinsic}
+For the KPZ fixed point~$h_t=\mathfrak h_t(f)$ from a finite maximum of narrow wedges, the processes~\eqref{eq:minors} are martingales for every pair of positive parameter lists of equal length. In particular, for independent~$\mathcal A_2$ and~$B$ and real~$\lambda,\mu>0$,
+\begin{equation}\label{eq:airytest}
+ \E\left[\exp\left((\lambda+\mu)\sup_y
+  \{\mathcal A_2(y)-y^2-X_{\lambda,\mu}(y)\}\right)\right]
+   =\exp\big((\lambda^3+\mu^3)/3\big)\,.
+\end{equation}
+\end{corollary}
+
+To see the normalization, the supremum in~\eqref{eq:airytest} has the Baik--Rains distribution~$H(\,\cdot\,;w_+,w_-)$ of~\cite[(3.22)]{BR} with~$w_+=\lambda/2$ and~$w_-=\mu/2$. This follows from Corwin, Liu and Wang~\cite[Corollary~2.12(c)]{CLW}, since~$-B/\sqrt2$ is a standard two-sided Brownian motion. Thus~$2(w_++w_-)=\lambda+\mu$ and~$8(w_+^3+w_-^3)=\lambda^3+\mu^3$ in the identity of~\cite{R}.
+
+\begin{proof}
+Take~$K=\LL$. Stationarity, independent increments and composition hold by~\cite[Definition~1.4 and Lemma~10.2]{DOV}. For independence of whole time intervals refine any finite family of increments at all its endpoint times and use composition. Shared faces follow by continuity. The modulus and shape bounds of~\cite[Proposition~10.5 and Corollary~10.7]{DOV} give~\eqref{eq:high}--\eqref{eq:regular}. In detail, by scaling and translation take~$t=1$, $I=[0,1]$ in the first two bounds. After addition of~$(x-y)^2/q$ the absolute value at duration~$0<q\le1$ is at most~$C V\log^2(2+|y|)$, with~$\PP(V>z)\le C\exp(-c z^{3/2})$. Absorb half the parabola to bound the remaining supremum by~$C(1+V)^{5/4}$, giving~$\kappa=6/5$. For~\eqref{eq:regular} take any~$\gamma<1/2$ and sum the modulus estimates on growing boxes. Their probability prefactor grows only polynomially in the box size.
+
+By flip symmetry in~\cite[Lemma~10.2]{DOV}, negating the backward minimum and reflecting space gives a forward evolution from Brownian data. Brownian invariance~\cite[Theorem~4.5(ii)]{MQR} gives~\eqref{eq:invariant}. The mean~$m(t)=-\E[\K_t^*B(0)]$ is additive by composition, invariance of the increments and independence of the next slab. Scaling gives~$m(t)=t^{1/3}m(1)$, hence~$m(t)=0$. For drift~$d$, complete the square in~$-z^2/t-dz$. The process~$\LL(0,0;z,t)+z^2/t$ is stationary, and recentering Brownian motion at~$-dt/2$ changes the mean by zero. This proves~\eqref{eq:current}.
+
+We verify local dependence using the coupling with Brownian last-passage percolation in~\cite[Theorems~1.5, 1.7 and~1.8]{DOV}. First, except with probability~$C_p\rho^{-p}$, every landscape geodesic from~$x\in I$ to~$|y-x|\le\rho t^{2/3}$ over duration~$t$ stays within~$C\rho t^{2/3}$ of~$x$. Again take~$t=1$ and~$I=[0,1]$. At a visit~$z$ the sum of the two parabolic terms is at most~$-|z-x|^2$, whereas the direct term is at least~$-\rho^2$. The three errors together are bounded by~$C V\log^2(2+\rho+|z|)$ by the same shape theorem. On~$V\le\rho$ this excludes~$|z-x|>C_1\rho$ for a large fixed~$C_1$.
+
+For the given finite list take the Brownian approximation with index~$n$. The paths converge uniformly to the corresponding geodesics in the coordinates of~\cite[Theorem~1.8]{DOV}. On Brownian line~$i$ at horizontal position~$u$ the transverse coordinate is~$(i+nu)/(2n^{2/3})$. Restrict paths to twice the tubes above, and their jump positions to a common finite mesh including all endpoint abscissae. The normalized maxima over these paths are increasing functions of the independent Brownian increments on the mesh intervals of each line. Label each increment by its midpoint in transverse coordinates. Such paths exist for large~$n$ and fine mesh by following the rounded linear interpolation of the endpoint lines.
+
+For sufficiently large~$n$ the full rewards approximate the listed landscape values and the maximizing paths approximate their geodesics, with simultaneous error probability as small as desired. For this fixed~$n$, on the event that the maximizing paths lie within the tubes with room to spare, rounding the jumps in order to the mesh costs arbitrarily little in probability by continuity of finitely many Brownian paths. The restricted values never exceed the unrestricted ones. Thus, taking the reward errors below~$\eps/2$ and the total approximation error probability below~$\eps$, we obtain~\eqref{eq:local}--\eqref{eq:approx}. The only additional failure on each initial interval~$I$ is the landscape excursion already estimated. Proposition~\ref{prop:minors} applies. For~\eqref{eq:airytest} take a single test, time one, and a wedge of height zero at zero. Its initial test value is~$1/(\lambda+\mu)$, and the time-one profile has law~$\mathcal A_2(y)-y^2$ by~\cite[(4.14)]{MQR}.
+\end{proof}
+\section{The lattice estimates and the choice of units}\label{sec:inputs}
+
+We turn to Theorem~\ref{th:lattice}. We state all the lattice estimates we take from~\cite{P}. We continue to write~$\theta$ for the physical slope. In the first coordinate direction the transverse coordinate, tilt and supporting functional are
+\begin{equation}\label{eq:linear}
+ P_\theta(z)=z_2-\theta z_1\,,\qquad p=g'(\theta)\,,\qquad
+ \ell_\theta(z)=g(\theta)z_1+p P_\theta(z)\,.
+\end{equation}
+For~$q$ near such a~$p$ write
+\begin{equation}\label{eq:dualshape}
+ \psi(q)=\min_u\{g(u)-qu\}\,,\qquad g'(\theta_q)=q\,.
+\end{equation}
+All slope bounds below are uniform on the indicated chart. For the geometric estimates one can enlarge the chart to any fixed bounded interval as in~\cite[\S18]{P}. A variable has a uniform stretched exponential tail if the probability of exceeding~$v\ge1$ is at most~$C\exp(-c v^\omega)$ with fixed positive constants.
+
+\subsection{Inputs from planar first-passage percolation}\label{sec:precise}
+
+For lattice sites~$u,v$ with~$l=v_1-u_1\ge2$, let~$D(u,v)$ be the minimum cost within the strip between their columns, omitting vertical edges on both faces. Consecutive strips use disjoint edges. Write~$D_N(i,j)=D((0,i),(N,j))$ and
+\begin{equation}\label{eq:flat}
+ F_{N,q}(i)=\min_{j\in\Z}\{D_N(i,j)-q(j-i)\}\,,
+\end{equation}
+with linear interpolation in~$i$. For a unit strip only the horizontal edges are available. The process at integer starts is stationary. We use attainment of the minima as in~\cite[\S\S2--3]{P}. The path bounds apply to every simple minimizing path, so the choice among ties is immaterial.
+
+\paragraph{Shape and point estimates~\cite[Theorem~A, (23.16)--(23.17)]{P}.}
+The function~$g$ is~$C^2$ with~$0<c\le g''\le C$ on bounded intervals. We have the uniform stretched exponential tail bound
+\begin{equation*}
+ \PP\big(|T(0,z)-\mathfrak g(z)|>v|z|^{1/3}\big)\le C\exp(-c v^\omega)
+ \qquad (z\in\Z^2\setminus\{0\},\,v\ge1)\,.
+\end{equation*}
+Here~$\mathfrak g$ is the homogeneous time constant. In particular the scales~$Q_s,W_s$ of~\cite{P} satisfy~$Q_s\asymp s^{1/3}$ and~$W_s\asymp s^{2/3}$.
+
+\paragraph{Costs in a window~\cite[Proposition~18.4, Lemmas~19.1--19.2]{P}.}
+For~$m\ge1$ take a rectangle of dimensions~$m,m^{2/3}$ in coordinates~$(z_1,P_\theta(z))$. Outside probability~$C\exp(-c v)$, $v\ge1$, every walk~$\pi$ starting there with displacement~$z$ satisfies
+\begin{equation}\label{eq:walk}
+ \ell_\theta(z)-T(\pi)
+ \le C\big(v+(z_1)_+/m\big)m^{1/3}
+              -c|P_\theta(z)|/m^{1/3}\,.
+\end{equation}
+The same holds if the final site is prescribed to lie in the rectangle. This is~\cite[(18.9)]{P} with one favorable term dropped.
+
+For bounded chord slopes, $D(u,v)-T(u,v)$ has a uniform stretched exponential tail. In any time interval of length~$8s$, $s\ge2$, take a reference line of slope~$\theta$ and let~$Y$ be vertical distance from this line. For some fixed~$u_*>0$ and a single~$Z\ge1$ of uniform stretched exponential tail, all pairs in the interval with~$s\le l\le4s$, $w=P_\theta(v-u)$ and~$|w|\le u_* l$ satisfy
+\begin{equation}\label{eq:window}
+ |T(u,v)-\ell_\theta(v-u)|+|D(u,v)-\ell_\theta(v-u)|
+ \le C\frac{w^2}{s}+C s^{1/3}
+      \left(Z+\log\left(2+\frac{Y(u)+Y(v)}{s^{2/3}}\right)\right)^C\,.
+\end{equation}
+This follows from~\cite[(19.7)--(19.8)]{P} by the bound on~$g''$.
+
+\paragraph{Paths and profiles~\cite[Proposition~19.3, Theorem~19.4]{P}.}
+For a geodesic starting from zero with chord of slope~$\theta$ and horizontal length~$N$, all visits to column~$s$, $1\le s\le N$, have~$|P_\theta|\le Z s^{2/3}$ with~$Z$ of uniform stretched exponential tail for each~$s$. The same holds for a minimizer in~\eqref{eq:flat} from zero with~$\theta=\theta_q$. Both of the following quantities have uniform stretched exponential tails,
+\begin{equation}\label{eq:profile}
+ \frac{|F_{N,q}(0)-N\psi(q)|}{N^{1/3}}\,,\qquad
+ \frac{|F_{N,q}(i)-F_{N,q}(j)|}{\sqrt{|i-j|}}\quad(i\ne j)\,.
+\end{equation}
+
+\paragraph{Brownian comparison~\cite[Theorem~22.1, Lemma~22.2, Propositions~22.4 and~23.3]{P}.}
+For a fixed~$0<\zeta<1/100$ and integers~$n=k^{20}$ set
+\begin{equation}\label{eq:lengths}
+ L=k^{19}\,,\qquad M=\lceil n^{1+\zeta}/L\rceil\,,\qquad
+ N=mL\,,\quad M\le m<2M\,.
+\end{equation}
+There exist~$a_0,\beta,c_0>0$ and numbers~$c\le\sigma_n(\theta)\le C$ for~$|\theta|\le1$, common to \emph{all} these lengths and~$|q-p|\le c_0 n^{-1/3}$, with the following property. For every fixed~$j,R$, arbitrary real prices~$u_i$ and integer sites~$y_1<\cdots<y_j$ in~$[-R n^{2/3},R n^{2/3}]$ with gaps at least~$n^{2/3-a_0}$,
+\begin{equation}\label{eq:Brownian}
+ \left|\E[\min_i\{u_i+F_{N,q}(y_i)-F_{N,q}(0)\}]
+     -\E[\min_i\{u_i+\sigma_n(\theta) W(y_i)\}]\right|
+ \le C_{j,R} n^{1/3-\beta}\,,
+\end{equation}
+where~$W$ is standard two-sided Brownian motion of variance parameter \emph{one}. This is the ordinary strip assertion of~\cite[(22.15)]{P} with~$\sigma_n=\sqrt{2\Gamma_{n,\theta}}$, decreasing~$a_0,c_0$ if necessary.
+
+Finally require the crossing in~\eqref{eq:flat} to be a concatenation of crossings of the successive length~$L$ strips. By~\cite[(22.13)]{P} the increase in the minimum has expectation at most~$C n^{1/12}$ at each deterministic start. The same bound holds on imposing just one of these cuts, by inclusion of the sets of paths.
+
+\subsection{A single variance for each direction}\label{sec:units}
+
+\begin{lemma}\label{lem:sigma}
+The functions~$\sigma_n$ converge uniformly along twentieth powers to a positive continuous function~$\sigma$ on~$[-1,1]$.
+\end{lemma}
+
+\begin{proof}
+For~$w\asymp n^{2/3}$ an integer, take two zero prices at~$0,w$ in~\eqref{eq:Brownian}. Stationarity centers the increment. Using~$\E[\min(0,X)]=-\E[|X|]/2$ for a centered~$X$, we get
+\begin{equation}\label{eq:sigma}
+ \sqrt{\frac{\pi}{2w}}\,
+ \E[|F_{N,p}(w)-F_{N,p}(0)|]
+        =\sigma_n(\theta)+O(n^{-\beta})\,.
+\end{equation}
+
+Take two twentieth powers~$n\le n'\le 6n/5$. Their ranges of admissible lengths in~\eqref{eq:lengths} overlap in an interval of length comparable to~$n^{1+\zeta}$ before the divisibility conditions. Choose multiples in the respective ranges within~$C n^{19/20}$ of one another, for instance by rounding~$3n^{1+\zeta}/2$ to each grid. Call the ordered lengths~$s\le s+\Delta$ and use the same environment up to the shorter length. At~$i=0,w$ we have
+\begin{equation}\label{eq:comparelength}
+ \E\big[|F_{s+\Delta,p}(i)-F_{s,p}(i)-\Delta\psi(p)|\big]
+ \le C(1+\Delta)^{1/3}\log^2 n\,.
+\end{equation}
+Indeed, for~$\Delta>0$ extend a shorter minimizer by an independent optimal tilted crossing from its endpoint. The positive part is controlled by~\eqref{eq:profile}. For the negative part, cut a longer minimizer at its first hit of column~$s$. Its prefix is admissible in the shorter strip. The cut height is within~$n^3$ of the origin except with stretched exponentially small probability by the path bound. From all such sites apply~\eqref{eq:walk} with~$m=\Delta$ and~$v=\log^2 n$ to the remaining walk, which may return to earlier columns. Since~$\ell_\theta(z)=\Delta\psi(p)+p z_2$ for~$z_1=\Delta$, the loss is at most~$C\Delta^{1/3}\log^2 n$. The union bound costs only a polynomial, and~\eqref{eq:profile} controls the expectation on exceptions by Cauchy--Schwarz.
+
+Use the same~$w$ for both scales. After division by~$\sqrt w$, the right side of~\eqref{eq:comparelength} is~$O(n^{-1/60}\log^2 n)$. Thus~$|\sigma_n-\sigma_{n'}|\le C n^{-\chi}$ for some~$\chi>0$. Chaining with ratios between~$21/20$ and~$6/5$ except for the final step gives uniform convergence with the same power bound. Such a chain exists since consecutive twentieth powers have ratio tending to one.
+
+For fixed~$n,N,w$ the left side of~\eqref{eq:sigma} is continuous in~$\theta$. Indeed~$F_{N,p}(i)$ is finite and concave in~$p$ on an open interval about the chart, hence continuous there. Finiteness throughout follows by first taking two enclosing tilts and using concavity and a fixed terminal test. The uniform moment bound in~\eqref{eq:profile} gives continuity in expectation. Taking~$N,w$ independent of~$\theta$ in~\eqref{eq:sigma} proves the assertion.
+\end{proof}
+
+Define the transverse and height units~$a_\theta,b_\theta$ by
+\begin{equation}\label{eq:units}
+ a_\theta=\left(\frac{2\sigma(\theta)^2}{g''(\theta)^2}\right)^{1/3}\,,
+ \qquad b_\theta=\tfrac12 g''(\theta)a_\theta^2\,.
+\end{equation}
+They are the unique positive solution of
+\begin{equation}\label{eq:normalize}
+ \frac{g''(\theta)a_\theta^2}{2b_\theta}=1\,,\qquad
+ \frac{\sigma(\theta)^2 a_\theta}{b_\theta^2}=2\,.
+\end{equation}
+The first identity normalizes the quadratic cost of a transverse displacement. The second normalizes the variance of the Brownian data. Together they give the KPZ amplitude relation~$b_\theta^3=\sigma(\theta)^4/(2g''(\theta))$. For the scaling theory see Krug, Meakin and Halpin-Healy~\cite{KMH} and Quastel and Spohn~\cite[(1.16)]{QS}. For the curvature normalization in last-passage models see~\cite[Remark~1.9]{DV}.
+
+\begin{corollary}\label{cor:BM}
+Now let~$n$ be an arbitrary integer tending to infinity. In~\eqref{eq:lengths} and~\eqref{eq:Brownian} use the nearest twentieth power~$\widehat n$ to~$n$. Allow~$\theta=\theta_n\in[-1,1]$ to vary. Write~$a=a_\theta$, $b=b_\theta$. For any admissible~$N,q$ and integer origin~$j_0$,
+\begin{equation}\label{eq:functional}
+ \frac{F_{N,q}(j_0+a n^{2/3}x)-F_{N,q}(j_0)}{b n^{1/3}}
+       \ \Longrightarrow\ B(x)\qquad\text{in } C_{\mathrm{loc}}(\R)\,.
+\end{equation}
+The conclusion also holds for an independent random choice of~$N$ in the admissible range.
+\end{corollary}
+
+\begin{proof}
+Translate to~$j_0=0$. Tightness and uniform integrability on compact sets follow from the increment bound~\eqref{eq:profile} and Kolmogorov's criterion. For finitely many distinct nonzero arguments round the sites to integers and include the origin. Their gaps satisfy~\eqref{eq:Brownian} since~$\widehat n/n\to1$. After division by~$b n^{1/3}$, Brownian scaling, Lemma~\ref{lem:sigma} and~\eqref{eq:normalize} show that every limiting vector~$V$ has the same values as the Brownian vector for all tests of the form
+\begin{equation*}
+ \E\big[\min\{u,V_1-c_1,\ldots,V_j-c_j\}\big]\,,\qquad u,c_i\in\R\,.
+\end{equation*}
+Their right derivative at~$u=0$ is~$\PP(V_i>c_i\text{ for all }i)$. These probabilities determine the law. All bounds are uniform over admissible lengths.
+\end{proof}
+\section{Compactness and spatial localization}\label{sec:compact}
+
+Continue to allow the slope~$\theta=\theta_n$ to vary. We use the units~$a,b$ in~\eqref{eq:units}. Both and their reciprocals are uniformly bounded. For a lattice site~$u$ put
+\begin{equation*}
+ x(u)=P_\theta(u)/(a n^{2/3})\,,\qquad s(u)=u_1/n\,.
+\end{equation*}
+In this section~$K^{(n)}$ denotes the field~\eqref{eq:Kn} in these coordinates. Denote by~$\widehat K^{(n)}$ the same normalized reward with the strip cost~$D$ replacing~$T$ for endpoints at least two columns apart. On any compact subset of~$\R^4_\uparrow$ the fields differ by~$o(1)$ in probability in supremum norm, by the strip comparison and a union bound over polynomially many pairs.
+
+\subsection{Moving an endpoint}
+
+\begin{lemma}\label{lem:tight}
+The fields~$K^{(n)}$ are tight for local uniform convergence. Every limit satisfies~\eqref{eq:regular}.
+\end{lemma}
+
+\begin{proof}
+Use a box~$|x|,|y|\le R$, $|s|,|t|\le T$, $t-s\ge\delta>0$, with~$R\ge1$. Constants below may depend on~$\delta,T$. Take~$n$ sufficiently large depending on the box, so the physical slopes are bounded. For every finite~$p\ge1$ the~$L^p$ norm at any point in the box is bounded by~$C_p(1+R)^2$. Indeed the point estimate controls the distance from the norm, and Taylor's formula bounds the norm minus the support by~$C R^2 n^{1/3}$.
+
+We claim that moving the first endpoint from~$(x,s)$ to~$(x',s')$ changes the reward in~$L^p$ by at most
+\begin{equation}\label{eq:move}
+ C_p(1+R)^C\big(|x-x'|^{1/2}+|s-s'|^{1/3}\big)\,.
+\end{equation}
+The power of~$1+R$ is independent of~$p$. Start with distinct lattice sites~$u,u'$ and common destination~$v$. Set
+\begin{equation*}
+ l=\max\{2,|u_1-u'_1|,\lceil |P_\theta(u-u')|^{3/2}\rceil\}\,.
+\end{equation*}
+If the horizontal distance to~$v$ from the earlier site is at most~$4l$, then~$l\ge\delta n/4$ and the point estimate suffices. Otherwise take a column~$3l$ beyond the earlier site. The distances to it from the two starts are between~$2l$ and~$3l$.
+
+Cut a geodesic from each start to~$v$ at its first hit of this column. The chord slopes differ from~$\theta$ by at most~$C R n^{-1/3}$. Use the path bound in Section~\ref{sec:precise} at the actual chord slopes. For~$z\ge1$, outside probability~$C\exp(-c z^\omega)$, the transverse displacements from \emph{either} start to \emph{either} hit are bounded by
+\begin{equation}\label{eq:hit}
+ C(R+z)l^{2/3}\,.
+\end{equation}
+Here we used~$l\le C_T n$ and~$|P_\theta(u-u')|\le l^{2/3}$.
+
+Join the other start to each hit and then follow the old suffix. The support terms add exactly. It remains to bound four costs from the starts to the hits after subtraction of their supports. If~\eqref{eq:hit} is at most~$u_* l$, apply~\eqref{eq:window} at scale~$l$ with the reference line through the earlier start. The errors are bounded by~$C(1+R+z)^C l^{1/3}$ with stretched exponential error probability in~$z$. Otherwise~$l\le C(R+z)^3$. There are at most~$C(1+R+z)^3$ possible hit sites, and prescribed coordinate paths have at most this many edges. The weights have a stretched exponential tail since~$\PP(\tau_e>z)^4\le\PP(T(0,e_1)>z)$ by testing all edges incident to zero. A union bound at threshold~$1+R+z$ over the prescribed paths gives the same assertion with a larger polynomial, using nonnegativity for the lower bound. Thus the change in normalized reward has~$L^p$ norm bounded by~$C_p(1+R)^C(l/n)^{1/3}$, which gives~\eqref{eq:move}.
+
+For interpolation, on a fixed column use the spatial estimate at grid distances and linearity within a mesh interval. At two different grid times the neighboring transverse sites used for a common~$x$ differ in scaled transverse coordinates by~$O(n^{-2/3})$. Its square root is absorbed by the cube root of the time difference. Linear interpolation in the times now gives~\eqref{eq:move} for arbitrary points. Central reflection and reversal give the same estimate at the other end.
+
+Kolmogorov's criterion on four-dimensional boxes away from equal times, with~$p$ sufficiently large, gives tightness. For instance we can use exponent~$1/6$ by taking~$p>24$. On unit transverse intervals the moment bounds for this H\"older norm grow at most polynomially in their distance from zero, by the same criterion applied on boxes of bounded size. Passing to the limit and summing Markov bounds with a sufficiently high polynomial weight proves~\eqref{eq:regular}.
+\end{proof}
+
+\subsection{A parabolic upper bound}
+
+Take a subsequential limit~$K$. It is stationary in space and time, since simultaneous translations of the endpoints by lattice vectors preserve the laws, and such translations in scaled coordinates approximate any fixed translation. The strip replacement gives independence on time intervals with disjoint interiors. More explicitly, for any finite list of times round each time to one common column in all the pairs using it. The strip costs belonging to disjoint intervals then use disjoint edges, even at shared faces. Tightness permits these roundings. Independence for whole restrictions follows from countably many evaluations.
+
+\begin{lemma}\label{lem:parabola}
+Every such limit satisfies~\eqref{eq:high},~\eqref{eq:low} and~\eqref{eq:composition}.
+\end{lemma}
+
+\begin{proof}
+Fix a scaled duration~$t>0$. Consider all lattice walks starting with time in a fixed interval of length~$t$ and transverse coordinate in an interval~$I$ of length~$t^{2/3}$, with forward time displacement at most~$t$. For each positive integer~$k\le tn/2$ apply~\eqref{eq:walk} at~$m=\lfloor tn/k\rfloor$ with~$v=k$. Covering the starts takes at most~$C k^{5/3}$ rectangles. With failure probability at most~$C\exp(-c k)$, every such walk with transverse endpoints~$x,y$ and displacement~$z$ satisfies
+\begin{equation}\label{eq:linearwalk}
+ \frac{\ell_\theta(z)-T(\pi)}{b n^{1/3}}
+ \le t^{1/3}\left(C k^{2/3}-c k^{1/3}\frac{|x-y|}{t^{2/3}}\right)\,.
+\end{equation}
+The same holds for walks ending in the prescribed window. Bounded enlargements of the windows or the upper duration change only constants.
+
+Pass first to the limit for a finite set of values of~$k$ and on compact sets of endpoints away from equal times. The closed upper inequalities persist by convergence in law, using lattice approximations or taking rational evaluations first. For all~$k\ge\lceil v^{3/2}\rceil$ simultaneously the failure probability is then at most~$C\exp(-c v^{3/2})$, by exhaustion. With~$d=|x-y|/t^{2/3}$ choose~$k$ near~$c_1 d^3$ for a small fixed~$c_1$ if~$d\ge C_1\sqrt v$. Otherwise use the smallest allowed~$k$. Simultaneously for all the indicated starts and arbitrary~$y$, this gives
+\begin{equation}\label{eq:fullupper}
+ K_{s,s+q}(x,y)\le C v t^{1/3}-c|x-y|^2/t
+       \qquad(0<q\le t)\,.
+\end{equation}
+After changing constants this implies~\eqref{eq:high} with~$\kappa=3/2$. For~\eqref{eq:low} use~\eqref{eq:window} with~$s$ there comparable to~$tn$, the reference line through the center of the initial interval and transverse displacement bounded by a rounding error. The estimate is simultaneous on~$I$.
+
+For lattice endpoints on opposite sides of a column, minimizing over a point on the column gives exactly the free passage time by the triangle inequality and the fact that every connecting walk visits the column. Thus the composition in~\eqref{eq:composition} is exact on the grid, although the original paths need not move monotonically in time. For fixed~$s<u<t,x,y$, round to lattice points. The path bound at the chord slope makes the transverse location of a maximizing intermediate site tight, by considering the first hit of the intermediate column. On every fixed compact window the maximum converges to the continuum maximum by local uniform convergence in a Skorokhod coupling and vanishing mesh. Let the window grow. This proves~\eqref{eq:composition} at fixed arguments, hence simultaneously at rational arguments. To extend, cover bounded time ranges and all transverse starts by the windows of~\eqref{eq:fullupper} with parameter growing logarithmically in the transverse index, as in~\eqref{eq:envelope}. On compact sets of triples~$s<u<t$ and outer endpoints the sum tends to~$-\infty$ uniformly as the intermediate point escapes. The supremum is therefore continuous and the equality holds everywhere.
+\end{proof}
+
+\subsection{Restriction to independent edge sets}
+
+\begin{lemma}\label{lem:tube}
+Every limit satisfies the local dependence hypothesis~\eqref{eq:local}--\eqref{eq:approx}.
+\end{lemma}
+
+\begin{proof}
+Fix~$t,\rho$, a finite list as in that hypothesis, and~$r=\rho t^{2/3}$. Round the times to columns~$0,\nearest{tn}$ and the endpoints to the nearest transverse sites on them. Use the strip rewards, now allowing only paths inside~$|x(u)-x|\le A r$ from start~$x$, for a large fixed~$A$. These paths exist for large~$n$ by following the rounded straight segment and making vertical steps on interior columns. Their maximum reward is increasing in the finitely many variables~$-\tau_e$ in the union of the tubes. Label each by the scaled transverse midpoint of its edge. Restriction only decreases the reward.
+
+We show that the restriction has no effect except with probability~$C_p\rho^{-p}$ for all the listed pairs starting in any one interval~$I$ of length~$t^{2/3}$, uniformly in the size of the list. We can take~$n$ sufficiently large depending on~$t,\rho$. For these pairs the unrestricted strip reward is at least~$-C_0 \rho^2 t^{1/3}$ by~\eqref{eq:window}, with the indicated exception probability. Indeed~$|w|\le C\rho(tn)^{2/3}$, the logarithm is~$O(\log(2+\rho))$, and the random factor has a stretched exponential tail.
+
+If a strip path leaves its tube, split it at an outside vertex. Each piece has horizontal displacement between zero and the strip length. Apply~\eqref{eq:linearwalk} from the start to the first piece and with prescribed end to the second, both at~$k=\lceil\rho^3\rceil$. The endpoints on the far face occupy at most~$C(1+\rho)$ intervals of length~$t^{2/3}$. Except with probability~$C(1+\rho)\exp(-c\rho^3)$ the sum of rewards is at most
+\begin{equation*}
+ (C-c A)\rho^2 t^{1/3}\,,
+\end{equation*}
+using the displacement of the first piece alone. Take~$A$ large compared with~$C_0$. This excludes every escaping maximizer.
+
+Couple the finite vector of unrestricted strip rewards to the corresponding limiting vector to within~$\eps$ except with probability~$\eps$, possible for large~$n$ by weak convergence. Retain the joint law of the edges and the strip vector by sampling conditionally on that vector. The edge variables remain independent of one another in their marginal law. The one-sided bound on the entire list follows from restriction. The preceding estimate on a single interval gives~\eqref{eq:approx}, with at most a constant enlargement to cover rounded sites.
+\end{proof}
+\section{Brownian increments and the current}\label{sec:current}
+
+There remains a distinction between the Brownian comparison and the Brownian identities in Theorem~\ref{th:identify}. The comparison describes the differences in the cost of a long crossing as one varies its starting height. We need the effect on this profile of adding a new strip, including the mean change in its absolute height. For the latter we average the length of the long crossing, as in~\cite[\S23]{P}.
+
+\begin{proposition}\label{prop:current}
+For any subsequential limit~$K$ and~$t>0$, for all sufficiently small~$|d|$,
+\begin{equation}\label{eq:both}
+ \K_t^*B_d(\cdot)-\K_t^*B_d(0)\law B_d(\cdot)\,,\qquad
+ \E[\K_t^*B_d(0)]=-t d^2/4\,.
+\end{equation}
+The range of~$d$ is independent of~$t$.
+\end{proposition}
+
+\begin{proof}
+Use~$\widehat n$ as in Corollary~\ref{cor:BM} in the definitions of~$L,M$. Choose~$r=jL$ nearest to~$nt$ and choose~$N=mL$ uniformly with~$M\le m<2M-j$, independently of the weights. This is possible since~$j/M\to0$. Both~$N$ and~$N+r$ are admissible. Set
+\begin{equation}\label{eq:tiltq}
+ q=p-\frac{db}{a n^{1/3}}\,,\qquad j_0=\nearest{\theta r}\,.
+\end{equation}
+The allowed tilt window contains this~$q$ for all large~$n$ if~$|d|$ is small enough, uniformly over the chart.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.88cm,font=\small]
+ \fill[window!70] (0,-1.23) rectangle (4,1.63);
+ \fill[guide!7] (4,-1.23) rectangle (11,1.63);
+ \draw[thin,guide] (0,-1.23) rectangle (11,1.63);
+ \draw[guide] (4,-1.23)--(4,1.63);
+ \draw[trace] (0,0)--(11,0);
+ \draw[pathA] (0,.29)--(.5,.4)--(.78,.32)--(1.11,.61)--(1.45,.49)--(1.94,.76)--(2.42,.52)--(2.89,.59)--(3.55,.97)--(4,.87);
+ \draw[pathB] (4,.87)--(4.53,.61)--(5.03,.86)--(5.68,.37)--(6.31,.45)--(6.7,.91)--(7.16,.83)--(7.58,.95)--(8.02,.62)--(8.66,.47)--(9.25,.84)--(9.69,.55)--(10.27,1.01)--(11,.95);
+ \node[markpoint] at (0,.29){};
+ \node[markpoint] at (4,.87){};
+ \node[markpoint] at (4,0){};
+ \node[markpoint] at (11,.95){};
+ \node[left] at (0,.29){$i$};
+ \node[above right,inner sep=1.5pt] at (4,.95){$k$};
+ \node[below right] at (4,0){$j_0$};
+ \node[right] at (11,.95){free};
+ \node[lowerline] at (2,-.69){$D_r(i,k)-q(k-i)$};
+ \node[upperline] at (7.5,-.69){$F_{N,q}(k)$};
+ \draw[decorate,decoration={brace,amplitude=4pt}] (0,1.8)--(4,1.8) node[midway,above=5pt]{$r\sim nt$};
+ \draw[decorate,decoration={brace,amplitude=4pt}] (4,1.8)--(11,1.8) node[midway,above=5pt]{$N\asymp n^{1+\zeta}$};
+\end{tikzpicture}
+\caption{A single imposed cut in coordinates relative to the line of slope~$\theta$. The right strip supplies the Brownian profile. Subtracting its value at~$j_0$ leaves the full increment of the mean available for computing the current.}\label{fig:join}
+\end{figure}
+
+\step{One cut}
+Use an independent continuation after the length~$r$ strip. In the combined environment put
+\begin{equation}\label{eq:join}
+ G(i)=\min_{k\in\Z}\{D_r(i,k)-q(k-i)+F_{N,q}(k)\}\,.
+\end{equation}
+Here~$F_{N,q}$ uses the continuation. By the last input in Section~\ref{sec:precise},
+\begin{equation}\label{eq:cut}
+ 0\le G(i)-F_{N+r,q}(i)\,,\qquad
+ \E[G(i)-F_{N+r,q}(i)]\le C n^{1/12}\,.
+\end{equation}
+The ordinary profile on the right uses the whole strip. The inequalities follow by inserting first one cut and then all the cuts into the same environment.
+
+Put~$x_i=i/(a n^{2/3})$, $y_k=(k-\theta r)/(a n^{2/3})$, and let~$X_n$ be the interpolation of
+\begin{equation*}
+ X_n(y_k)=\frac{F_{N,q}(k)-F_{N,q}(j_0)}{b n^{1/3}}\,.
+\end{equation*}
+By Corollary~\ref{cor:BM}, $X_n\Rightarrow B$ independently of the first strip. The anchor~$y_{j_0}$ tends to zero. On substituting~\eqref{eq:linear} and~\eqref{eq:tiltq} into~\eqref{eq:join} we obtain the exact identity
+\begin{align}
+ V_n(x_i)&=\frac{G(i)-F_{N,q}(j_0)-r(g(\theta)-q\theta)}{b n^{1/3}}\nonumber\\
+ &=\min_k\{X_n(y_k)+d(y_k-x_i)
+          -\widehat K^{(n)}(x_i,0;y_k,r/n)\}\,.\label{eq:scaledjoin}
+\end{align}
+The linear term has positive sign because~$p-q=db/(a n^{1/3})$.
+
+\step{Passage to the limit}
+For any finite list of starts~$x_i\to x$, the corresponding values in~\eqref{eq:scaledjoin} converge jointly in law, and in first moments, to
+\begin{equation}\label{eq:V}
+ V(x)=\inf_y\{B(y)+d(y-x)-K_t(x,y)\}
+            =\K_t^*B_d(x)-dx\,.
+\end{equation}
+On compact windows this follows from the joint convergence, including the strip replacement. Here are bounds justifying the unrestricted minimum. For fixed~$t$ take~$m$ in~\eqref{eq:walk} near~$nt/k_0$ for a sufficiently large constant~$k_0=k_0(t,d)$. Applied at each of the finitely many starts, with variable tail parameter, this gives for all~$k$
+\begin{equation*}
+ \widehat K^{(n)}(x_i,0;y_k,r/n)
+     \le Z-(|d|+2)|y_k-x_i|\,,
+\end{equation*}
+with~$Z$ bounded in every~$L^p$ uniformly for large~$n$. Indeed the coefficient of~$|y_k-x_i|$ in the loss is at least~$c(k_0/t)^{1/3}$. By~\eqref{eq:profile}, $|X_n(y)|\le Z'(1+|y|)^{3/4}$ with~$Z'$ also bounded in every~$L^p$. To see this, on~$[l,l+1]$ use the increment bound from the anchor for the value at~$l$, and Kolmogorov's criterion on the unit interval. The resulting~$L^p$ bound for the supremum is~$C_p(1+|l|)^{1/2}$, so one can sum the weighted~$p$th moments for~$p>4$. The objective in~\eqref{eq:scaledjoin} is therefore at least~$|y_k|-C(1+Z+(Z')^4)$ for bounded starts. Testing~$k=j_0$ gives an upper bound with all moments by~\eqref{eq:window}. These estimates prove tightness of the minimizing locations and uniform integrability.
+
+Subtract~$V_n(0)$ in~\eqref{eq:scaledjoin}. By~\eqref{eq:cut} the resulting increments have the limit for the ordinary profile of length~$N+r$, which is again~$B$ by Corollary~\ref{cor:BM}. Equation~\eqref{eq:V} gives the first identity in~\eqref{eq:both}, by continuity.
+
+\step{The mean height}
+Write~$m_s(q)=\E[F_{s,q}(0)]=s\psi(q)+O(s^{1/3})$ by~\eqref{eq:profile}. By telescoping over~$m$,
+\begin{align*}
+ \E_N[m_{N+r}(q)-m_N(q)]
+  &=\frac{1}{M-j}\sum_{l=0}^{j-1}
+       \big(m_{(2M-j+l)L}(q)-m_{(M+l)L}(q)\big)\\
+  &=r\psi(q)+O\big((j/M)(ML)^{1/3}\big)
+    =r\psi(q)+o(n^{1/3})\,.
+\end{align*}
+Indeed~$j/M=O_t(n^{-\zeta})$. Stationarity at~$j_0$ and~\eqref{eq:cut} give
+\begin{equation*}
+ \E[V_n(0)]=\frac{r}{b n^{1/3}}\big(\psi(q)-g(\theta)+q\theta\big)+o(1)\,.
+\end{equation*}
+Since~$\psi'(p)=-\theta$ and~$\psi''(p)=-1/g''(\theta)$, the expression in parentheses is~$-(q-p)^2/(2g''(\theta))+o(n^{-2/3})$ uniformly. By~\eqref{eq:normalize} the leading term is
+\begin{equation*}
+ -\frac{t d^2 b}{2a^2 g''(\theta)}=-\frac{t d^2}{4}\,.
+\end{equation*}
+This proves the second identity in~\eqref{eq:both}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:lattice}]
+By Lemma~\ref{lem:tight} it suffices to identify any subsequential limit. Stationarity and independence on disjoint time intervals were checked in Section~\ref{sec:compact}. Lemmas~\ref{lem:parabola} and~\ref{lem:tube} supply the composition law, geometry and local dependence. Proposition~\ref{prop:current} supplies the Brownian hypotheses. Theorem~\ref{th:identify} identifies the limit as the directed landscape. All estimates were uniform in~$\theta$. Taylor's formula with~\eqref{eq:normalize} gives the stated parabolic correction and hence~\eqref{eq:airy}--\eqref{eq:variance}.
+\end{proof}
+\section{Profiles, paths and directions}\label{sec:consequences}
+
+We finish with three consequences of the joint convergence. Throughout this section we assume the lattice hypotheses of Theorem~\ref{th:lattice} and use the coordinates~\eqref{eq:coord}.
+
+\subsection{Evolution from a profile}
+
+Let~$f$ be continuous with~$f(x)\le C(1+|x|)$. Assign to the site~$(0,i)$ reward~$f(i/(a n^{2/3}))$ in rescaled units. At lattice destinations take the maximum reward including the trip,
+\begin{equation}\label{eq:latticeprofile}
+ H^{(n)}_t(y)=\sup_{i\in\Z}\left\{f\left(\frac{i}{a n^{2/3}}\right)
+       +K^{(n)}\left(\frac{i}{a n^{2/3}},0;y,t\right)\right\}\,,
+\end{equation}
+and interpolate as before.
+
+\begin{corollary}\label{cor:profiles}
+Jointly with~\eqref{eq:main}, the fields~$H^{(n)}$ for any finite list of such profiles converge locally uniformly in law on~$\R\times(0,\infty)$ to~\eqref{eq:KPZ} with~$s=0$.
+\end{corollary}
+
+\begin{proof}
+On a compact set of destinations with time bounded by~$T$ take~$t$ in~\eqref{eq:linearwalk} greater than~$T$. Cover the destinations with finitely many end windows. Taking~$k$ large makes the negative linear coefficient of~$|x-y|$ greater in magnitude than~$C+1$ and the exceptional probability arbitrarily small. For fixed~$k$ the bound holds for all large~$n$. A competing value from~$i=0$ is bounded below in probability uniformly on the compact set by~\eqref{eq:main}. Thus the maximizing starts are tight uniformly there. For each sufficiently large~$n$ finiteness follows also by letting the tail parameter in~\eqref{eq:walk} increase at fixed scale. On compact sets of starts convergence follows from~\eqref{eq:main}, continuity and the vanishing mesh. The landscape supremum localizes by its parabolic bound, which completes the proof.
+\end{proof}
+
+\subsection{The paths of almost optimal trips}
+
+Let~$u_n,v_n$ be deterministic sites tending in scaled coordinates to~$(x,s),(y,t)$ with~$s<t$. Given~$\eps_n\downarrow0$, include every walk~$\pi$ from~$u_n$ to~$v_n$ with
+\begin{equation}\label{eq:neargeo}
+ T(\pi)\le T(u_n,v_n)+\eps_n b n^{1/3}\,.
+\end{equation}
+Let~$G_n$ be the union of their scaled vertex sets. This is almost surely a finite set. Indeed for any fixed start the point estimate and positivity of the time constant give a linear lower bound on the cost to every sufficiently distant site, by summability. Edge weights are nonnegative.
+
+For convergence of geodesics from convergence of directed metrics see Dauvergne and Vir\'ag~\cite[Theorem~8.5]{DV}. Here we must control all visits of nearly minimizing lattice walks, including excursions beyond the two endpoint columns.
+
+\begin{corollary}\label{cor:path}
+Jointly with~\eqref{eq:main}, $G_n$ converges in law in Hausdorff distance to the graph of the directed landscape geodesic from~$(x,s)$ to~$(y,t)$. This holds jointly for finitely many deterministic pairs. For any measurable selection of the walks in~\eqref{eq:neargeo}, the transverse coordinates at first hits of successive columns, linearly interpolated and with time rescaled affinely to~$[s,t]$, converge in law in the uniform topology to the geodesic.
+\end{corollary}
+
+\begin{proof}
+Write~$u=u_n,v=v_n$. For any visit~$w$ on a walk in~\eqref{eq:neargeo}, add the rewards of the prefix and suffix. Their sum in scaled units is at least~$K^{(n)}(u,v)-\eps_n$, where we use the lattice sites to denote their scaled coordinates. This is bounded below in probability. If~$u_1\le w_1\le v_1$, apply~\eqref{eq:walk} at~$m=n$ from~$u$ and into~$v$. The scaled transverse coordinates of all these visits are bounded in probability, uniformly over the walks. For visits within~$\delta n$ columns of~$u$ inside this range, apply the prefix bound at~$m=\lfloor\delta n\rfloor$ instead. For each fixed small~$\delta>0$ this gives
+\begin{equation*}
+ \sup_{0\le w_1-u_1\le\delta n}|x(w)-x(u)|
+       \le \delta^{1/3} Z_{n,\delta}\,,
+\end{equation*}
+where~$Z_{n,\delta}$ are tight uniformly for~$n\delta\ge2$. The same holds at the other end.
+
+To treat excursions outside the strip, at every return to the initial column apply~\eqref{eq:walk} to the prefix with~$m=1$. The suffix bound at scale~$n$ shows that the return is within~$O_{\PP}(n^{1/3})$ sites of~$u$ and the raw cost up to that return is~$O_{\PP}(n^{1/3})$. By nonnegativity this bounds the cost to each preceding visit. Summing the point estimate over sites at distance at least~$D n^{1/3}$ from~$u$ bounds all these visits within~$O_{\PP}(n^{1/3})$ in both physical coordinates. Indeed the probability that any such distance costs less than half its time constant tends to zero. Use the reversed argument at~$v$. This accounts for all visits outside the strip.
+
+Couple~\eqref{eq:main} to hold almost surely, retaining the conditional laws of the environments. On compact sets away from the endpoint times every visit satisfies
+\begin{equation*}
+ 0\le K^{(n)}(u,v)-K^{(n)}(u,w)-K^{(n)}(w,v)\le\eps_n\,.
+\end{equation*}
+The limiting difference vanishes exactly on the geodesic graph. Indeed the landscape admits geodesics simultaneously between all pairs and almost surely has a unique one for the fixed outer pair~\cite[Theorem~1.7 and Lemma~13.2]{DOV}. Equality allows concatenation at the intermediate point. By compactness the limiting difference is strictly positive uniformly off every neighborhood of this graph. The bounds above allow restriction to bounded transverse windows with arbitrarily high probability and then passage to the endpoint times by taking~$\delta\downarrow0$. Thus the maximal distance of a visit to the graph tends to zero in probability. Every walk visits every intervening column. Uniform continuity of the limiting geodesic gives the reverse Hausdorff bound and the assertion for first hits.
+\end{proof}
+
+\subsection{The angular scale}
+
+A bounded change of direction in transverse units leads to the skew stationarity symmetry of the landscape~\cite[Lemma~10.2(4)]{DOV}.
+
+Write~$K^{(n)}_\theta$ when comparing slopes, using the same edge weights for all of them. For two sequences~$\theta,\theta'\in[-1,1]$ set
+\begin{equation*}
+ c_n=\frac{n^{1/3}(\theta'-\theta)}{a_\theta}\,.
+\end{equation*}
+
+\begin{corollary}\label{cor:angles}
+If~$c_n\to c\in\R$, the pair~$(K^{(n)}_\theta,K^{(n)}_{\theta'})$ converges jointly to~$(\LL,\LL_c)$, where
+\begin{equation}\label{eq:shear}
+ \LL_c(x,s;y,t)=\LL(x+cs,s;y+ct,t)+2c(y-x)+c^2(t-s)\,.
+\end{equation}
+If~$|c_n|\to\infty$, the two fields converge to independent directed landscapes.
+\end{corollary}
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=1cm,font=\small]
+ \foreach \x/\dy in {0/.65,6.93/1.76}{
+  \begin{scope}[xshift=\x cm]
+   \fill[lowerline!14] (-2.52,-.4) rectangle (2.52,.4);
+   \fill[upperline!15,opacity=.72] (-2.52,{-\dy-.4})--(2.52,{\dy-.4})--(2.52,{\dy+.4})--(-2.52,{.4-\dy})--cycle;
+   \draw[thin,lowerline!65] (-2.52,-.4)--(2.52,-.4) (-2.52,.4)--(2.52,.4);
+   \draw[thin,upperline!65] (-2.52,{-\dy-.4})--(2.52,{\dy-.4}) (-2.52,{.4-\dy})--(2.52,{\dy+.4});
+   \draw[pathA] (-2.52,0)--(2.52,0);
+   \draw[pathB] (-2.52,-\dy)--(2.52,\dy);
+   \node[markpoint] at (0,0){};
+   \node[right,lowerline] at (2.52,0){$\theta$};
+   \node[right,upperline] at (2.52,\dy){$\theta'$};
+  \end{scope}
+ }
+ \draw[trace] (5.31,-1.68)--(5.31,1.68) (7.89,-1.68)--(7.89,1.68);
+ \draw[decorate,decoration={brace,mirror,amplitude=3pt},guide] (5.31,-1.69)--(7.89,-1.69);
+ \node[below,guide] at (6.6,-1.78){near time zero};
+ \node at (0,2.52){bounded $c_n$};
+ \node at (6.6,2.52){$|c_n|\to\infty$};
+\end{tikzpicture}
+\caption{Two directions in a common coordinate system. Time runs horizontally. On the left a change of slope gives a finite shear in rescaled coordinates. On the right tubes of fixed scaled width meet only in a time interval shrinking to zero.}\label{fig:angles}
+\end{figure}
+
+\begin{proof}
+In the first case, a point~$(x,s)$ in the second chart has first-chart coordinates~$((a_{\theta'}/a_\theta)x+c_n s,s)$. The ratio of the two height units tends to one, as does that of the transverse units. For endpoints with coordinates~$(x,s),(y,t)$ in the second chart, the change in the support is
+\begin{align*}
+ (\ell_{\theta'}-\ell_\theta)(v-u)
+ &=n(t-s)\big(g(\theta')-g(\theta)-g'(\theta)(\theta'-\theta)\big)\\
+ &\quad +a_{\theta'} n^{2/3}(y-x)\big(g'(\theta')-g'(\theta)\big)\,.
+\end{align*}
+Divide by~$b_{\theta'} n^{1/3}$ and use Taylor's formula and~\eqref{eq:normalize} to obtain the last two terms of~\eqref{eq:shear}. Local uniform tightness handles interpolation.
+
+In the second case consider finite lists of crossings with both times strictly positive or both strictly negative. For fixed large~$\rho$, approximate each by a strip crossing restricted to a tube as in Lemma~\ref{lem:tube}. Use the original common lattice environment. All the tubes in one chart are disjoint from all those in the other for sufficiently large~$n$. Indeed the separation of their center lines, divided by~$n^{2/3}$, tends to infinity uniformly on common columns away from time zero (Figure~\ref{fig:angles}). Hence the two restricted lists are independent. Send~$n$ to infinity and then~$\rho$ to infinity, using the strip comparison and the error bound in Lemma~\ref{lem:tube}. In any subsequential joint limit the two fields restricted to these time regions are independent. Continuity determines the values with one time zero, and composition through zero determines every crossing of that time. The entire fields are therefore independent.
+\end{proof}
+\Needspace{16\baselineskip}
+\begin{thebibliography}{CHHM}
+\small\raggedright\setlength{\itemsep}{4.2pt}\setlength{\parsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem[ACH]{ACH} A.~Aggarwal, I.~Corwin and M.~Hegde, \emph{KPZ fixed point convergence of the ASEP and stochastic six-vertex models}.
+\href{https://arxiv.org/abs/2412.18117v1}{arXiv:2412.18117v1}.
+
+\bibitem[BR]{BR} J.~Baik and E.~M.~Rains, \emph{Limiting distributions for a polynuclear growth model with external sources}.
+\href{https://arxiv.org/abs/math/0003130v1}{arXiv:math/0003130v1}.
+
+\bibitem[CHHM]{CHHM} I.~Corwin, A.~Hammond, M.~Hegde and K.~Matetski, \emph{Exceptional times when the KPZ fixed point violates Johansson's conjecture on maximizer uniqueness}.
+\href{https://arxiv.org/abs/2101.04205v3}{arXiv:2101.04205v3}.
+
+\bibitem[CLW]{CLW} I.~Corwin, Z.~Liu and D.~Wang, \emph{Fluctuations of TASEP and LPP with general initial data}.
+\href{https://arxiv.org/abs/1412.5087v2}{arXiv:1412.5087v2}.
+
+\bibitem[CQR]{CQR} I.~Corwin, J.~Quastel and D.~Remenik, \emph{Renormalization fixed point of the KPZ universality class}.
+\href{https://arxiv.org/abs/1103.3422v5}{arXiv:1103.3422v5}.
+
+\bibitem[DOV]{DOV} D.~Dauvergne, J.~Ortmann and B.~Vir\'ag,
+\emph{The directed landscape}, Acta Math. \textbf{229} (2022), 201--285.
+\href{https://arxiv.org/abs/1812.00309v7}{arXiv:1812.00309v7}.
+
+\bibitem[DV]{DV} D.~Dauvergne and B.~Vir\'ag,
+\emph{The scaling limit of the longest increasing subsequence}.
+\href{https://arxiv.org/abs/2104.08210v4}{arXiv:2104.08210v4}.
+
+\bibitem[DZ]{DZ} D.~Dauvergne and L.~Zhang,
+\emph{Characterization of the directed landscape from the KPZ fixed point}.
+\href{https://arxiv.org/abs/2412.13032v3}{arXiv:2412.13032v3}.
+
+\bibitem[P]{P} \emph{Fluctuations and curvature in planar first-passage percolation}.
+Companion manuscript, version~5, 132~pp. PDF SHA-256 digest\par
+{\ttfamily\footnotesize 4881738485b1a45ef327ecb5519b23b5acea4247dc41014d52af00c85b715a09}
+
+\bibitem[KPZ]{KPZ} M.~Kardar, G.~Parisi and Y.-C.~Zhang, \emph{Dynamic scaling of growing interfaces}, \href{https://doi.org/10.1103/PhysRevLett.56.889}{Phys.\ Rev.\ Lett.\ \textbf{56} (1986), 889--892}.
+
+\bibitem[KMH]{KMH} J.~Krug, P.~Meakin and T.~Halpin-Healy, \emph{Amplitude universality for driven interfaces and directed polymers in random media}, \href{https://doi.org/10.1103/PhysRevA.45.638}{Phys.\ Rev.\ A \textbf{45} (1992), 638--653}.
+
+\bibitem[MQR1]{MQR} K.~Matetski, J.~Quastel and D.~Remenik,
+\emph{The KPZ fixed point}, Acta Math. \textbf{227} (2021), 115--203.
+\href{https://arxiv.org/abs/1701.00018v3}{arXiv:1701.00018v3}.
+
+\bibitem[MQR2]{PNG} K.~Matetski, J.~Quastel and D.~Remenik, \emph{Polynuclear growth and the Toda lattice}.
+\href{https://arxiv.org/abs/2209.02643v2}{arXiv:2209.02643v2}.
+
+\bibitem[NQR1]{NQT} M.~Nica, J.~Quastel and D.~Remenik, \emph{Solution of the Kolmogorov equation for TASEP}.
+\href{https://arxiv.org/abs/1906.01692v2}{arXiv:1906.01692v2}.
+
+\bibitem[NQR2]{NQR} M.~Nica, J.~Quastel and D.~Remenik, \emph{One-sided reflected Brownian motions and the KPZ fixed point}.
+\href{https://arxiv.org/abs/2002.02922v3}{arXiv:2002.02922v3}.
+
+\bibitem[PS]{PS} M.~Pr\"ahofer and H.~Spohn, \emph{Scale invariance of the PNG droplet and the Airy process}.
+\href{https://arxiv.org/abs/math/0105240v3}{arXiv:math/0105240v3}.
+
+\bibitem[QR]{QR} J.~Quastel and D.~Remenik, \emph{How flat is flat in random interface growth?}
+\href{https://arxiv.org/abs/1606.09228v2}{arXiv:1606.09228v2}.
+
+\bibitem[QS]{QS} J.~Quastel and H.~Spohn, \emph{The one-dimensional KPZ equation and its universality class}.
+\href{https://arxiv.org/abs/1503.06185v1}{arXiv:1503.06185v1}.
+
+\bibitem[R]{R} E.~M.~Rains, \emph{A mean identity for longest increasing subsequence problems}.
+\href{https://arxiv.org/abs/math/0004082v2}{arXiv:math/0004082v2}.
+
+\bibitem[TW]{TW} C.~A.~Tracy and H.~Widom, \emph{Level-spacing distributions and the Airy kernel}, \href{https://doi.org/10.1007/BF02100489}{Comm.\ Math.\ Phys.\ \textbf{159} (1994), 151--174}.
+
+\bibitem[Wu]{Wu} X.~Wu, \emph{The KPZ equation and the directed landscape}.
+\href{https://arxiv.org/abs/2301.00547v3}{arXiv:2301.00547v3}.
+\end{thebibliography}
+\end{document}
