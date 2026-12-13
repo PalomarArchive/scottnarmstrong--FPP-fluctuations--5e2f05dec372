@@ -78,12 +78,12 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | INT-POWERSCALE | Sol medium | codex-2 | 0 min |
 | P-CONTACT-b | Sol medium | codex-2 | 4 min |
 | P-EXPL | Sol medium | codex-2 | 5 min |
-| P-LOC | Sol medium | codex-2 | 32 min |
+| P-LOC | Sol medium | codex-2 | 33 min |
 | POW-PINCORE | Sol medium | codex-2 | 3 min |
 | POW-RAY | Sol medium | codex-2 | 2 min |
 | SC-REGDET | Sol medium | codex-2 | 0 min |
 | SC-SCALE | Sol medium | codex-2 | 1 min |
-| arch-LATP2 | Sol medium | codex-3 | 31 min |
+| arch-LATP2 | Sol medium | codex-3 | 32 min |
 | arch-LATS2 | Sol medium | codex-2 | 1 min |
 
 ### Recent landings
