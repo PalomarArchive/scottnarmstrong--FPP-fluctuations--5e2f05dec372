@@ -92,7 +92,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-13 18:52 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 18:54 UTC (refreshed every few minutes).*
 
 Four campaigns are planned in this repository: the root theorems of the continuum and lattice campaigns are proved, the planar campaign runs on its own branch, and the KPZ scaling limit has not yet started.
 
@@ -100,7 +100,7 @@ Four campaigns are planned in this repository: the root theorems of the continuu
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
 | **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 71 of 72 nodes proved · 0 conditional · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
-| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 171 of 202 packets proved (landed and audited) · 3 landed, audit pending · 19 conditional (finishing packet pending) · 7 in progress · 2 not started |
+| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 173 of 202 packets proved (landed and audited) · 3 landed, audit pending · 18 conditional (finishing packet pending) · 5 in progress · 3 not started |
 | **KPZ scaling limit** (convergence of lattice FPP to the directed landscape, conditional on estimates from the planar paper; reflected GUE Tracy–Widom one-point law) | [`landscape.tex`](research/archive/20261213T175129Z/landscape.tex) ([PDF](research/archive/20261213T175129Z/landscape.pdf)) | not yet drafted | not yet started (begins when the planar campaign is done) |
 
 ![lattice progress](hq/progress-lattice.svg)
@@ -109,7 +109,7 @@ Four campaigns are planned in this repository: the root theorems of the continuu
 
 Third formalization in this repository, on its own branch `planar`, merged into `main` only when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
 
-**Progress: 171 of 202 packets proved (landed and audited) · 3 landed, audit pending · 19 conditional (finishing packet pending) · 7 in progress · 2 not started · 191,236 Lean lines on `planar` (tip `12fc4db`) · block architects: 30 of 14 done.**
+**Progress: 173 of 202 packets proved (landed and audited) · 3 landed, audit pending · 18 conditional (finishing packet pending) · 5 in progress · 3 not started · 194,187 Lean lines on `planar` (tip `7aef044`) · block architects: 30 of 14 done.**
 
 ![planar progress](hq/progress-planar.svg)
 
@@ -128,6 +128,7 @@ Frozen files in `lean/FPPFluctuations/Frozen/Curvature/` on `planar`; exact Lean
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 18:53 | CK-RESAMPLE | Packet CK-RESAMPLE (o:resample) (0 theorems) |
 | 18:52 | CX-YMAIN | Packet CX-YMAIN (y:main; pl:4698–4704, 4917–4923) (1 theorems) |
 | 18:51 | CJ-GAUSS | Packet CJ-GAUSS (h:gauss, h:minima) (0 theorems) |
 | 18:49 | CJ-ASM-SIZE-r | Packet CJ-ASM-SIZE-r (re-land of CJ-ASM-SIZE&#x27;s two root-provider files; orchestrator, 2026-12-13 18:47) (0 theorems) |
@@ -135,7 +136,6 @@ Frozen files in `lean/FPPFluctuations/Frozen/Curvature/` on `planar`; exact Lean
 | 18:48 | CF-TWIN-fin | prove the deferred deliverables of CF-TWIN) (1 theorems) |
 | 18:44 | CF-TWIN | Packet CF-TWIN (a:twin, a:close, a:good) (0 theorems) |
 | 18:43 | CJ-SMOOTH | Packet CJ-SMOOTH (j:CM, j:curv, j:shift) (1 theorems) |
-| 18:42 | CJ-BM | Packet CJ-BM (j:BM, j:compare) (0 theorems) |
 
 ```text
 DRAFT_ANCHORS (planar): 4 (evariance_and_mean_passageTime_oneThird_of_useful, measure_abs_passageTime_sub_gt_le_of_useful, contDiff_two_slopeCost_of_useful, curvature_limitShape_pos_holder_of_useful)
@@ -183,27 +183,27 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CJ-ASM-SHAPE | Sol medium | codex-2 | 4 min |
-| CK-CYL | Sol medium | codex-2 | 6 min |
-| CK-PROJECT | Sol medium | codex-2 | 11 min |
-| CX-HIT | Sol medium | codex-2 | 15 min |
-| CX-RESTORE | Sol medium | codex-2 | 26 min |
-| CX-SPLICE | Sol medium | codex-2 | 42 min |
-| CX-TYPA | Sol medium | codex-2 | 0 min |
-| audit-AUD-PL35 | Opus | claude-14 | 3 min |
+| CK-CYL | Sol medium | codex-2 | 8 min |
+| CK-PROJECT | Sol medium | codex-2 | 13 min |
+| CK-RESAMPLE-fin | Sol medium | codex-2 | 1 min |
+| CX-HIT | Sol medium | codex-2 | 17 min |
+| CX-RESTORE | Sol medium | codex-2 | 28 min |
+| CX-TYPA | Sol medium | codex-2 | 2 min |
+| audit-AUD-PL35 | Opus | claude-14 | 5 min |
+| audit-AUD-PL36 | Opus | claude-14 | 0 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 18:54 | FINW-10 | the deferred deliverables of 2 conditional packets, in order) (4 theorems) |
+| 18:53 | CK-RESAMPLE | Packet CK-RESAMPLE (o:resample) (0 theorems) |
 | 18:52 | CX-YMAIN | Packet CX-YMAIN (y:main; pl:4698–4704, 4917–4923) (1 theorems) |
 | 18:51 | CJ-GAUSS | Packet CJ-GAUSS (h:gauss, h:minima) (0 theorems) |
 | 18:49 | CJ-ASM-SIZE-r | Packet CJ-ASM-SIZE-r (re-land of CJ-ASM-SIZE&#x27;s two root-provider files; orchestrator, 2026-12-13 18:47) (0 theorems) |
 | 18:48 | CJ-SHAPE | Packet CJ-SHAPE (j:iterate (Hölder, −h″ = A₀, inversion, chart extension)) (1 theorems) |
 | 18:48 | CF-TWIN-fin | prove the deferred deliverables of CF-TWIN) (1 theorems) |
 | 18:44 | CF-TWIN | Packet CF-TWIN (a:twin, a:close, a:good) (0 theorems) |
-| 18:43 | CJ-SMOOTH | Packet CJ-SMOOTH (j:CM, j:curv, j:shift) (1 theorems) |
-| 18:42 | CJ-BM | Packet CJ-BM (j:BM, j:compare) (0 theorems) |
 
 ### Audits
 

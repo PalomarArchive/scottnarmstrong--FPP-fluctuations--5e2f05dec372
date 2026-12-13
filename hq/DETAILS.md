@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 18:52 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 18:54 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 18:54 | `edb5b2995` | FINW-10 |
+| 2026-12-13 18:53 | `45d28535f` | CK-RESAMPLE |
 | 2026-12-13 18:52 | `b82d80786` | CX-YMAIN |
 | 2026-12-13 18:51 | `528e2b191` | CJ-GAUSS |
 | 2026-12-13 18:49 | `9836db18a` | CJ-ASM-SIZE-r |
@@ -544,6 +546,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 18:52 | 204,810 | 1276 |
 | 2026-12-13 18:50 | 204,810 | 1276 |
 | 2026-12-13 18:48 | 204,810 | 1276 |
 | 2026-12-13 18:46 | 204,810 | 1276 |
@@ -573,7 +576,6 @@
 | 2026-12-13 18:06 | 204,810 | 1276 |
 | 2026-12-13 18:05 | 204,810 | 1276 |
 | 2026-12-13 18:03 | 204,810 | 1276 |
-| 2026-12-13 18:01 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -684,7 +686,7 @@
 | CG-TEL | G1a | ✅ proved |
 | CG-TRANSFER | G1a | ✅ proved |
 | CG-WHOLE | G1a | ✅ proved |
-| CJ-ASM-SHAPE | F2 | ⏳ in progress |
+| CJ-ASM-SHAPE | F2 | · not started |
 | CJ-ASM-SIZE | F2 | ◐ conditional (finishing packet pending) |
 | CJ-BM | F2 | ◐ conditional (finishing packet pending) |
 | CJ-CRUDE | F2 | ✅ proved |
@@ -712,7 +714,7 @@
 | CK-PROJECT | G1b | ⏳ in progress |
 | CK-RATE | G1b | ✅ proved |
 | CK-RENEW | G1b | ✅ proved |
-| CK-RESAMPLE | G1b | · not started |
+| CK-RESAMPLE | G1b | ◐ conditional (finishing packet pending) |
 | CK-TOTAL | G1b | ✅ proved |
 | CK-TRIAL | G1b | ✅ proved |
 | CM-DEFS | G2a | ✅ proved |
@@ -750,7 +752,7 @@
 | CX-CANCEL | G2b | ◐ conditional (finishing packet pending) |
 | CX-COUNT | G2b | ✅ proved |
 | CX-DECIDE | G2b | ✅ proved |
-| CX-EXP | G2b | ◐ conditional (finishing packet pending) |
+| CX-EXP | G2b | ✅ proved |
 | CX-FREQ | G2b | ✅ proved |
 | CX-HIT | G2b | ⏳ in progress |
 | CX-INVOL | G2b | ✅ proved |
@@ -763,11 +765,11 @@
 | CX-RESP | G2b | ◐ conditional (finishing packet pending) |
 | CX-RESTORE | G2b | ⏳ in progress |
 | CX-SEP | G2b | ✅ proved |
-| CX-SPLICE | G2b | ⏳ in progress |
+| CX-SPLICE | G2b | · not started |
 | CX-SWAP | G2b | ✅ proved |
 | CX-TYPA | G2b | ⏳ in progress |
 | CX-TYPB | G2b | ✅ proved |
-| CX-UPPER | G2b | ◐ conditional (finishing packet pending) |
+| CX-UPPER | G2b | ✅ proved |
 | CX-VECTOR | G2b | ✅ proved |
 | CX-XDEFS | G2b | ✅ proved |
 | CX-YDEFS | G2b | ✅ proved |
