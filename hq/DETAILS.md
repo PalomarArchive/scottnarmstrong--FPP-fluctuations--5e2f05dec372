@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 15:52 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 15:54 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 15:54 | `c74146d7b` | CK-ODEFS |
 | 2026-12-13 15:51 | `c2a5f60db` | CC-STRIP |
 | 2026-12-13 15:50 | `02c6260dc` | CA-ITER |
 | 2026-12-13 15:49 | `b2c0101f8` | CA-INIT, CE-ROUGH |
@@ -444,6 +445,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 15:52 | 204,810 | 1276 |
 | 2026-12-13 15:50 | 204,810 | 1276 |
 | 2026-12-13 15:48 | 204,810 | 1276 |
 | 2026-12-13 15:45 | 204,810 | 1276 |
@@ -473,7 +475,6 @@
 | 2026-12-13 15:00 | 204,810 | 1276 |
 | 2026-12-13 14:58 | 204,810 | 1276 |
 | 2026-12-13 14:56 | 204,810 | 1276 |
-| 2026-12-13 14:54 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -566,8 +567,8 @@
 | CF-NET | F1 | · not started |
 | CF-SEPARATE | F1 | · not started |
 | CF-TWIN | F1 | · not started |
-| CG-ATTAIN | G1a | ⏳ in progress |
-| CG-CENTER | G1a | ⏳ in progress |
+| CG-ATTAIN | G1a | · not started |
+| CG-CENTER | G1a | · not started |
 | CG-COMPACT | G1a | ⏳ in progress |
 | CG-CONTRACT | G1a | · not started |
 | CG-DEFS | G1a | ◐ conditional (finishing packet pending) |
@@ -578,7 +579,7 @@
 | CG-JOINED | G1a | · not started |
 | CG-LABELS | G1a | ⏳ in progress |
 | CG-ONE | G1a | · not started |
-| CG-OPTIONS | G1a | ⏳ in progress |
+| CG-OPTIONS | G1a | · not started |
 | CG-SHORT | G1a | ⏳ in progress |
 | CG-TEL | G1a | · not started |
 | CG-TRANSFER | G1a | · not started |
@@ -602,12 +603,12 @@
 | CJ-TILTS | F2 | ◐ conditional (finishing packet pending) |
 | CK-CYL | G1b | · not started |
 | CK-DEFS | G1b | 🟦 landed, audit pending |
-| CK-EFFECT | G1b | · not started |
+| CK-EFFECT | G1b | ⏳ in progress |
 | CK-LBOX | G1b | · not started |
 | CK-MAKE | G1b | · not started |
 | CK-MANY | G1b | · not started |
 | CK-MOMENT | G1b | · not started |
-| CK-ODEFS | G1b | ⏳ in progress |
+| CK-ODEFS | G1b | 🟦 landed, audit pending |
 | CK-PROJECT | G1b | · not started |
 | CK-RATE | G1b | · not started |
 | CK-RENEW | G1b | · not started |
@@ -622,6 +623,7 @@
 | CM-LONG | G2a | · not started |
 | CM-MASS | G2a | · not started |
 | CM-OLD | G2a | · not started |
+| CM-PRESC | G2a | ⏳ in progress |
 | CM-PRICE | G2a | · not started |
 | CM-REPAIR | G2a | · not started |
 | CM-RUNS | G2a | · not started |
