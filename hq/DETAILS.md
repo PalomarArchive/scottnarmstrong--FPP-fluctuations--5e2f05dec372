@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 15:02 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 15:04 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 15:03 | `14e16716f` | CZ-LAYER |
 | 2026-12-13 15:02 | `b54f0fa84` | CF-DECOUPLE |
 | 2026-12-13 15:01 | `df0d9b577` | CD-SMALLN, CF-GDENS |
 | 2026-12-13 15:00 | `fa0b02663` | CD-COUPLE |
@@ -407,6 +408,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 15:02 | 204,810 | 1276 |
 | 2026-12-13 15:01 | 204,810 | 1276 |
 | 2026-12-13 15:00 | 204,810 | 1276 |
 | 2026-12-13 14:58 | 204,810 | 1276 |
@@ -436,14 +438,13 @@
 | 2026-12-13 14:13 | 204,810 | 1276 |
 | 2026-12-13 14:11 | 204,810 | 1276 |
 | 2026-12-13 14:09 | 204,810 | 1276 |
-| 2026-12-13 14:07 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
 | Packet | Block | Status |
 |---|---|---|
 | CA-BASIC | A | · not started |
-| CA-DEFS | A | 🟦 landed, audit pending |
+| CA-DEFS | A | ✅ proved |
 | CA-HATOM | A | ⏳ in progress |
 | CA-INIT | A | · not started |
 | CA-ITER | A | · not started |
@@ -459,11 +460,11 @@
 | CB-LARGE | B | · not started |
 | CB-LOCAL | B | · not started |
 | CB-LOWER | B | · not started |
-| CB-PAIR | B | ⏳ in progress |
+| CB-PAIR | B | · not started |
 | CB-POSVANISH | B | · not started |
 | CB-RECORD | B | 🟦 landed, audit pending |
-| CB-SCALES | B | 🟦 landed, audit pending |
-| CB-SHAPE | B | 🟦 landed, audit pending |
+| CB-SCALES | B | ✅ proved |
+| CB-SHAPE | B | ✅ proved |
 | CB-SMOOTH | B | · not started |
 | CB-TIGHT | B | · not started |
 | CB-TRIM | B | · not started |
@@ -473,10 +474,10 @@
 | CC-ALLC | C | · not started |
 | CC-ANGLE | C | · not started |
 | CC-CLIP | C | · not started |
-| CC-CONE | C | · not started |
-| CC-DEFS | C | 🟦 landed, audit pending |
+| CC-CONE | C | ⏳ in progress |
+| CC-DEFS | C | ✅ proved |
 | CC-DETOUR | C | · not started |
-| CC-DUAL | C | 🟦 landed, audit pending |
+| CC-DUAL | C | ✅ proved |
 | CC-FINAL | C | · not started |
 | CC-ITER | C | · not started |
 | CC-LOSS | C | · not started |
@@ -503,10 +504,10 @@
 | CE-COMPACT | E | · not started |
 | CE-COST | E | · not started |
 | CE-CROWD | E | · not started |
-| CE-DEFS | E | 🟦 landed, audit pending |
+| CE-DEFS | E | ✅ proved |
 | CE-DOUBLE | E | · not started |
 | CE-FLOW | E | ⏳ in progress |
-| CE-LPDUAL | E | 🟦 landed, audit pending |
+| CE-LPDUAL | E | ✅ proved |
 | CE-MANY | E | · not started |
 | CE-MASS | E | · not started |
 | CE-MEANEXCESS | E | · not started |
@@ -524,7 +525,7 @@
 | CF-GCOV | F1 | ⏳ in progress |
 | CF-GDENS | F1 | 🟦 landed, audit pending |
 | CF-GSHIFT | F1 | 🟦 landed, audit pending |
-| CF-GWALK | F1 | 🟦 landed, audit pending |
+| CF-GWALK | F1 | ✅ proved |
 | CF-NET | F1 | · not started |
 | CF-SEPARATE | F1 | · not started |
 | CF-TWIN | F1 | · not started |
@@ -575,7 +576,7 @@
 | CK-RESAMPLE | G1b | · not started |
 | CK-TOTAL | G1b | · not started |
 | CK-TRIAL | G1b | · not started |
-| CM-DEFS | G2a | 🟦 landed, audit pending |
+| CM-DEFS | G2a | ✅ proved |
 | CM-ENDS | G2a | · not started |
 | CM-GLUE | G2a | ⏳ in progress |
 | CM-GOOD | G2a | · not started |
@@ -603,7 +604,7 @@
 | CV-HIGHWAY | U2 | ✅ proved |
 | CV-MODB | U2 | ⏳ in progress |
 | CV-MODU | U2 | · not started |
-| CV-RENORM | U2 | 🟦 landed, audit pending |
+| CV-RENORM | U2 | ✅ proved |
 | CV-STRICT | U2 | · not started |
 | CX-CANCEL | G2b | · not started |
 | CX-COUNT | G2b | · not started |
@@ -611,7 +612,7 @@
 | CX-EXP | G2b | · not started |
 | CX-FREQ | G2b | · not started |
 | CX-HIT | G2b | · not started |
-| CX-INVOL | G2b | · not started |
+| CX-INVOL | G2b | ⏳ in progress |
 | CX-LIST | G2b | · not started |
 | CX-NONE | G2b | · not started |
 | CX-OUTSIDE | G2b | · not started |
@@ -621,7 +622,7 @@
 | CX-RESTORE | G2b | · not started |
 | CX-SEP | G2b | · not started |
 | CX-SPLICE | G2b | · not started |
-| CX-SWAP | G2b | · not started |
+| CX-SWAP | G2b | ⏳ in progress |
 | CX-TYPA | G2b | · not started |
 | CX-TYPB | G2b | · not started |
 | CX-UPPER | G2b | · not started |
@@ -632,7 +633,7 @@
 | CZ-CHANGE | FOUND | 🟦 landed, audit pending |
 | CZ-COND | FOUND | ✅ proved |
 | CZ-DEFS | FOUND | ✅ proved |
-| CZ-LAYER | FOUND | · not started |
+| CZ-LAYER | FOUND | 🟦 landed, audit pending |
 | CZ-PRED | FOUND | ⏳ in progress |
 | CZ-SAMPLE | FOUND | 🟦 landed, audit pending |
 | CZ-USEFUL | FOUND | ✅ proved |
