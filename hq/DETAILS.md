@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 04:59 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 05:01 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -44,6 +44,83 @@
 | G-tailup | Tail upgrade to (|T−μs|/(Cs^{1/3}))^{3/2} | 808–812 | FINAL-3 (landed) | ✅ proved |
 | G-final | Abstract main theorem; bridges to white noise and Poisson | 788–813 | FINAL-4a (landed), FINAL-4 (landed), ASM-2 (landed) | ✅ proved |
 | A-roots | Seal the four frozen roots A1–A4 | 53–71 | SEAL (landed) | ✅ proved |
+
+## Lattice campaign nodes
+
+| Node | What | Where | Est. lines | Packets | Status |
+|---|---|---|---|---|---|
+| L-F-DEF | §(d) definitions; `LatticeSetting` | foundations | 300 | LAT-DEFS (landed) | 🟦 landed, audit pending |
+| L-D-R | `scaleR_spec`, `scaleR_unique`; `R` nondecreasing in `s`; `R(s,t)/R(r,t) ≤ (s/r)^{1/2}`; `R(s,t) ≤ C√s` | foundations intr l.101–106, 165; sc l.85–89 | 650 | LD-R (planned) | · not started |
+| L-D-CVX | convex analysis in the slope chart: `g` convex, Lipschitz, reflection `g(t) = | foundations reg l.178–182, 524–531; intr l.199–218; sc l.141–176 | 2,000 | — | · not started |
+| L-D-C1 | `g&#x27;` α-Hölder on `[−1,1]` (both charts) ⇒ `IsC1HolderOnCircle μ α` | foundations reg l.531 | 800 | LD-C1 (planned), LD-SYM (planned) | · not started |
+| L-D-UC | neighbourhood two-sided `d_t` bounds ⇒ (G) with δ=1 at interior points; (G) δ=1 ⇒ `d_{t₀} ≍ u²`; homogeneity `μ(n,y) = n g(y/n)` (done) | foundations | 300 | LD-UC (planned) | · not started |
+| L-X-CLASS | E2 in the drafts&#x27; form (both ranges), E3, E4, E6, uniform in direction; the same for `T⁺` | infrastructure reg l.169–174; intr l.180–185; cor l.137–153 | 1,500 | — | · not started |
+| L-X-THMD | `hexp ∧ hatom ⇒ (S)` for the CV time constant, through FPP-Geodesics; `hatom ⇒ (W)` (E7) | infrastructure reg l.105 | 900 | — | · not started |
+| L-X-SC | strict-comparison package in the D regime: `v_*`, `μ⁺ − μ ≥ c | infrastructure cor l.145–153; lat l.133–141 | 1,150 | — | · not started |
+| L-X-STRIP | strip graph, strip distance, independence of disjoint strips, translation invariance, strip vs free `0 ≤ d − T ≤ C(log s)^C` (pow §3) | infrastructure lat l.103–107; intr l.176–220 | 2,500 | — | · not started |
+| L-X-FKG | Harris–FKG for monotone events of product laws on `ℝ≥0^E` (finite, then limit) | infrastructure intr l.403–406 | 1,500 | — | · not started |
+| L-X-BK | BK for decreasing cheap-path events, with atoms (uniform coordinates) | infrastructure reg l.307; cor l.155; lat §7 | 2,250 | — | · not started |
+| L-X-PLANAR | planar ordering of routes, `K_{3,3}` obstruction, crossing/Monge interchange | infrastructure lat l.252–264; ape l.237; pow §4 | 3,000 | — | · not started |
+| L-X-EXPL | Dijkstra exploration with predictable labels; translated-field coupling preserving the law; relative entropy of predictable lowering | infrastructure lat l.265–287, 323–354; ape l.269, 288; intr l.273 | 4,000 | — | · not started |
+| L-X-LOC | local tests `𝒳(p,R)`, regularity above `l`, Lemma directions, Cor freeapprox, erasure | infrastructure lat l.164–222; pow §3; cor §§5–6 | 4,000 | — | · not started |
+| L-X-LIM | random closed sets in the compactification: convergence in law, Skorokhod, positive association in the limit | infrastructure intr l.389–417 | 4,500 | — | · not started |
+| L-LAT-2 | standard estimates, strict comparison (via X-SC), curvature consequences (only for aperture), local tests, Lemma directions, Cor freeapprox | lattice.tex 120–222 | 2,500 | — | · not started |
+| L-LAT-3 | competition of two sources; Lemma planar (3.1); Prop shift (3.2) | lattice.tex 223–287 | 2,500 | — | · not started |
+| L-LAT-4 | Lemma erase | lattice.tex 288–320 | 1,500 | — | · not started |
+| L-LAT-5 | Lemmas likelihood, nouse, drop; Prop last | lattice.tex 321–427 | 3,500 | — | · not started |
+| L-LAT-6 | Prop poly ⇒ Thm increments (spatial second moments) | lattice.tex 428–481 | 1,750 | — | · not started |
+| L-LAT-7 | exponential estimate by disjoint paths | lattice.tex 482–503 | 1,000 | — | · not started |
+| L-COR-2 | inputs: ordinary bounds by entropy tensorization (via aperture §3), strict comparison, BK | corridors.tex 133–157 | 1,000 | — | · not started |
+| L-COR-3 | uniform rate function for small savings; Prop rates, Lemma covers | corridors.tex 158–231 | 2,500 | — | · not started |
+| L-COR-4 | Lemma finitelower; Prop onevstwo (one fast crossing against two disjoint ones) | corridors.tex 232–308 | 2,500 | — | · not started |
+| L-COR-5/6 | regular squares, fresh fillings; Lemma top, eraselemma | corridors.tex 309–404 | 2,500 | — | · not started |
+| L-COR-7 | Lemma activation | corridors.tex 405–458 | 1,750 | — | · not started |
+| L-COR-8 | counting and iteration ⇒ Thm main `J(h) ≤ C_ε e^{εh}` (l.118–123) | corridors.tex 459–521 | 1,750 | — | · not started |
+| L-COR-9 | Cor move, Cor oblique (the vertical-shift comparisons used by sc/pow/int) | corridors.tex 522–570 | 1,250 | — | · not started |
+| L-SC-2 | Lemma scalelem, Lemma swap (deterministic scale comparisons, `B`, shift `B(s,t&#x27;) ≤ C(B + √(s | scales.tex 132–176 | 1,250 | — | · not started |
+| L-SC-3 | records for a contradiction; symmetric transverse width | scales.tex 177–260 | 1,750 | — | · not started |
+| L-SC-4 | uniform estimates on small cells; Lemma connect | scales.tex 261–303 | 1,750 | — | · not started |
+| L-SC-5 | large values of the tail parameter (stopping construction with BK) | scales.tex 304–360 | 2,500 | — | · not started |
+| L-SC-6 | choosing the penalties; trimming excursions | scales.tex 361–425 | 1,750 | — | · not started |
+| L-SC-7 | Lemma tight (localization) | scales.tex 426–460 | 1,250 | — | · not started |
+| L-SC-8 | Prop balance (penalty derivatives in the limit; Monge ⇒ convex) | scales.tex 461–542 | 3,500 | — | · not started |
+| L-SC-9 | identifying the central cost ⇒ Thm main (A) | scales.tex 543–590 | 1,750 | — | · not started |
+| L-SC-10 | Thm regular (B): `d_t(u) ≤ C_ε u^{3/2−ε}`, `R B³ ≥ c n` | scales.tex 595–652 | 1,750 | — | · not started |
+| L-POW-2 | the upper bound in second differences; contact estimate; Lemma firstC | power.tex 120–219 | 2,500 | — | · not started |
+| L-POW-3 | direction control at a contact; Lemma orient | power.tex 220–329 | 3,500 | — | · not started |
+| L-POW-4 | gain on separating pinned routes; Prop gain, Lemmas loss, patch | power.tex 330–483 | 5,000 | — | · not started |
+| L-POW-5 | lower bound for errors on an interval of slopes; Prop obstruction, Lemma binary | power.tex 484–571 | 2,500 | — | · not started |
+| L-POW-6 | shrinking intervals; Lemma iteration, Cor firstwidth | power.tex 572–668 | 2,500 | — | · not started |
+| L-POW-7 | improved contacts; Lemma rate, Prop allC | power.tex 669–742 | 2,500 | — | · not started |
+| L-POW-8 | Thm shape (A), Thm fluc (B) (= A-L7) | power.tex 743–760 | 1,000 | — | · not started |
+| L-INT-2 | coordinates; Lemma cell (connections, cell lower bounds with stretched-exponential `Z_i`, localization) | intrinsic.tex 156–262 | 3,500 | — | · not started |
+| L-INT-3 | the pow §§3–4 facts (l.273–292); Lemma nomeet; Lemma pin | intrinsic.tex 264–377 | 4,500 | — | · not started |
+| L-INT-4 | Prop negativeprop; limiting epigraphs; Lemmas support, ind, locfinite | intrinsic.tex 378–461 | 6,500 | — | · not started |
+| L-INT-5 | Lemma sparse; Prop fixedzero; small costs near the diagonal | intrinsic.tex 462–544 | 3,500 | — | · not started |
+| L-INT-6 | `B ≤ C R` (compare): steps on a longer scale, local event, variance test | intrinsic.tex 545–617 | 3,500 | — | · not started |
+| L-INT-7 | Thm main (A), Thm regular (B), Cor power (= A-L3, A-L4a/b) | intrinsic.tex 618–640 | 1,250 | — | · not started |
+| L-REG-1 | inputs; extension to ` | regularity.tex 149–174 | 1,000 | — | · not started |
+| L-REG-2 | the flat minimum `X_n`: existence, `0 ≤ EX_n`, `E(X_n)_+ ≤ CQ_n` (LLN/Borel–Cantelli) | regularity.tex 176–192 | 1,250 | — | · not started |
+| L-REG-3 | Lemma short; doubling of `σ = dg&#x27;`; Cor scales (exponents `p₀, P₀, β₀, β₁`) | regularity.tex 194–243 | 2,000 | — | · not started |
+| L-REG-4 | Prop low (exponential lower tail across a strip), Lemma local | regularity.tex 246–318 | 3,500 | — | · not started |
+| L-REG-LT | optional: 3/2 *lower* tail wherever `d_t ≥ cu²` | regularity.tex | 200 | — | · not started |
+| L-REG-5 | Prop mean (`EX_s ≥ c Q_s`); deficits `Z_s`; Lemma soft | regularity.tex 321–372 | 2,500 | — | · not started |
+| L-REG-6 | the history inequality; mgf bound | regularity.tex 374–406 | 1,250 | — | · not started |
+| L-REG-7 | cancellation on a geodesic; the direction fact (l.428); smallhistory | regularity.tex 409–446 | 2,500 | — | · not started |
+| L-REG-8 | Thm collision (entropy/Jensen) | regularity.tex 448–467 | 1,250 | — | · not started |
+| L-REG-9 | variance test with a predictable multiplier ⇒ Thm main (= A-L1, A-L2) | regularity.tex 470–532 | 2,500 | — | · not started |
+| L-APE-2 | comparison for two families (Prop move), local directions (Lemma dirs), contacts for ordered families (modifies lat §§3–6) | aperture.tex 119–295 | 6,000 | — | · not started |
+| L-APE-3 | scales for a contradiction; Lemma sizes; the symmetric width under (G) | aperture.tex 296–392 | 1,750 | — | · not started |
+| L-APE-4 | cells; Lemma connect | aperture.tex 393–426 | 1,250 | — | · not started |
+| L-APE-5 | large values of the tail parameter | aperture.tex 427–479 | 1,750 | — | · not started |
+| L-APE-6 | penalties; Lemma tight | aperture.tex 480–531 | 1,750 | — | · not started |
+| L-APE-7 | Prop balance (shares the engine with SC-8) | aperture.tex 532–611 | 2,500 | — | · not started |
+| L-APE-8 | central cost ⇒ Thm main (goal, exponential tail at `n^{1/3}`) | aperture.tex 612–651 | 1,250 | — | · not started |
+| L-APE-9 | Thm tails (= A-L5) | aperture.tex 653–695 | 1,250 | — | · not started |
+| L-ASM-1 | A-L1, A-L2 from REG-9 (plus small `z` by positivity of the variance, l.524) | assembly | 750 | — | · not started |
+| L-ASM-3 | A-L3, A-L4a, A-L4b from INT-7 | assembly | 500 | — | · not started |
+| L-ASM-5 | A-L5 from APE-9; A-L6 = A-L4a (p=2) + A-L5 + D-UC | assembly | 400 | — | · not started |
+| L-ASM-D | `…D` forms: build `LatticeSetting` from `hatom` | assembly | 500 | — | · not started |
 
 ## All landings
 
@@ -136,6 +213,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 04:59 | 44,103 | 277 |
 | 2026-12-13 04:58 | 44,103 | 277 |
 | 2026-12-13 04:57 | 44,103 | 277 |
 | 2026-12-13 04:57 | 44,038 | 276 |
@@ -165,4 +243,3 @@
 | 2026-12-13 04:19 | 43,565 | 272 |
 | 2026-12-13 04:18 | 43,565 | 272 |
 | 2026-12-13 04:17 | 42,698 | 268 |
-| 2026-12-13 04:15 | 42,698 | 268 |

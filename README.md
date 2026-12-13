@@ -19,7 +19,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 04:59 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 05:01 UTC (refreshed every few minutes).*
 
 **Progress: 39 of 40 graph nodes proved (98%) · 0 landed and awaiting audit · 1 in progress · 0 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
@@ -34,11 +34,27 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | **sealed** ✅ |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | **sealed** ✅ |
 
-### Workers now (1)
+## Lattice campaign (started 2026-12-13)
 
-| Job | Engine | Account | Running for |
+Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
+
+**Progress: 0 of 72 nodes proved · 1 landed, audit pending · 0 in progress · 71 not started · 1,192 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 152,450).**
+
+### Proposed root theorems (not yet frozen: statement audits, then author approval)
+
+| Root | Target | Source | State |
 |---|---|---|---|
-| audit-AUD-30 | Opus | claude-14 | 6 min |
+| A-L2D | 1. the shape is C^{1,1/2+ε}: μ restricted to the unit circle | regularity.tex Thm main (1.4) | statement audit PASS (AUD-29); awaiting approval |
+| A-L1D | 2–3. c|z|^{1/4+ε} ≤ sd T(0,z) ≤ C|z|^{1/2−ε} | regularity.tex Thm main (1.3) | statement audit PASS (AUD-29); awaiting approval |
+| A-L3D | 4. sd T ≍ R(n,t) from the second differences, tail P(|T−ng| > Cx²R) ≤ e^{−x}, negative deviations | intrinsic.tex Thm main | statement faithful (AUD-29); freezes after the scale R(s,t) is characterized (LD-R running) |
+| A-L4aD | 4. d_t(u) ≍ u^p ⇒ sd T ≍ n^{(p−1)/(2p−1)} (p = 2: n^{1/3}) | intrinsic.tex Cor power | statement audit PASS (AUD-29); awaiting approval |
+| A-L4bD | 4. converse: sd T ≤ Cn^{1/3} ⇒ d_t(u) ≥ cu² | intrinsic.tex Cor power | statement audit PASS (AUD-29); awaiting approval |
+| A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | statement audit running (AUD-30) |
+| A-L6D | 4. assembled: at a point with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails | intrinsic.tex Cor power + aperture.tex Thm tails | statement audit running (AUD-30) |
+
+### Workers now (0)
+
+None running.
 
 ### Recent landings
 
@@ -57,6 +73,7 @@ Gaussian white noise or Poisson noise):
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-30 | PASS | 04:59 |
 | audit-AUD-29 | FAIL | 04:57 |
 | audit-AUD-28 | PASS | 04:42 |
 | audit-AUD-27 | FAIL | 04:38 |
@@ -64,7 +81,6 @@ Gaussian white noise or Poisson noise):
 | audit-AUD-25 | PASS | 04:20 |
 | audit-AUD-24 | PASS | 04:15 |
 | audit-AUD-23 | PASS | 03:40 |
-| audit-AUD-22 | PASS | 03:33 |
 
 ![Lean lines](hq/lines.svg)
 
