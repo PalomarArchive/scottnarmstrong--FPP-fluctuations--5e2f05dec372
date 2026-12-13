@@ -12,7 +12,8 @@ SHA-256 hashes and the timestamps), read-only. Statements are copied from this p
 changes of the paper enter only through `lean/ledger/ERRATA.md` and `lean/ledger/DEVIATIONS.md`.
 
 Dependencies (pinned to exact commits in `lean/lakefile.lean`, read-only inputs): Mathlib `065356127b` and the package
-`FPPVariance` `95ee324` (Armstrong and Bou-Rabee), of which the library `IsotropicVariance` is used for the continuum and, for the lattice campaign (Scott, 2026-12-13), the library `CurvatureVariance`.
+`FPPVariance` `95ee324` (Armstrong and Bou-Rabee), of which the library `IsotropicVariance` is used for the continuum and, for the lattice campaign (Scott, 2026-12-13), the library `CurvatureVariance`; and, for the lattice campaign only (D-18), the package `AhlbergHoffman` @9e730be
+(FPP-Geodesics, Ahlberg–Bou-Rabee–Hoffman), library `AhlbergHoffman`.
 
 ## Roles
 
@@ -83,8 +84,9 @@ Dependencies (pinned to exact commits in `lean/lakefile.lean`, read-only inputs)
   `initialize`, `meta` code, `set_option debug.*`, or attributes that run code at build time. The landing guard
   (`lean/scripts/guards/lint_forbidden.py`) and the axiom sweep are the authority on this list.
 - Imports: only `Mathlib.*` modules, `IsotropicVariance.*` and `CurvatureVariance.*` modules (of `FPPVariance`; the latter for
-  the lattice campaign) and `FPPFluctuations.*`, each the narrowest module that has what you need. No `import Mathlib`, no
-  `import IsotropicVariance` and no `import CurvatureVariance` (umbrellas), no `import Lean`, `Qq` or `Lake`, no direct import
+  the lattice campaign), `AhlbergHoffman.*` modules (FPP-Geodesics; lattice campaign) and `FPPFluctuations.*`, each the narrowest
+  module that has what you need. No `import Mathlib`, no `import IsotropicVariance`, no `import CurvatureVariance` and no
+  `import AhlbergHoffman` (umbrellas), no `AhlbergHoffmanTools.*` or `AhlbergHoffmanAudit.*`, no `import Lean`, `Qq` or `Lake`, no direct import
   of `Batteries`, `Aesop` or the other packages below Mathlib, and no import of the dependencies' `Audit`/`docs` libraries. The guard `lean/scripts/guards/check_imports.py` is the authority.
 - No `lake clean`, `lake update` or Mathlib cache downloads. `lean/.lake/packages` (the pinned dependencies) is
   read-only.
@@ -93,10 +95,11 @@ Dependencies (pinned to exact commits in `lean/lakefile.lean`, read-only inputs)
 
 ## Other repositories
 
-`/home/scott/data/fpp-lean/src/FPP-Geodesics` (nitromannitol/FPP-Geodesics, public, Apache-2.0) is for **mining only**: never
-imported, built or edited. Its planar files may be ported when a graph node or an approved infrastructure packet needs them.
-Every ported file says `Ported from nitromannitol/FPP-Geodesics@9e730be: <path>` in its module docstring, is re-read against its
-new statement, and earns credit only after a new audit.
+FPP-Geodesics (nitromannitol/FPP-Geodesics, public, Apache-2.0) is a pinned dependency for the lattice campaign (D-18): lake
+package `AhlbergHoffman` @9e730be. Its `AhlbergHoffman.*` modules may be imported (narrowest module; the umbrella
+`import AhlbergHoffman`, `AhlbergHoffmanTools.*` and `AhlbergHoffmanAudit.*` are refused); it is never edited. Its files may still be
+ported when a node needs a variant: every ported file says `Ported from nitromannitol/FPP-Geodesics@9e730be: <path>` in its module
+docstring, is re-read against its new statement, and earns credit only after a new audit.
 
 ## Errata
 

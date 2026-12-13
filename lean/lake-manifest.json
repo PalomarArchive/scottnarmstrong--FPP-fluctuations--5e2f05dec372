@@ -27,6 +27,18 @@
    "configFile": "lakefile.lean"
   },
   {
+   "url": "https://github.com/nitromannitol/FPP-Geodesics.git",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "9e730be7ed4d18f8fbc5b5d78447c65f77e258cd",
+   "name": "AhlbergHoffman",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "9e730be7ed4d18f8fbc5b5d78447c65f77e258cd",
+   "inherited": false,
+   "configFile": "lakefile.lean"
+  },
+  {
    "url": "https://github.com/leanprover-community/plausible",
    "type": "git",
    "subDir": null,
