@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 14:11 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 14:13 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -70,16 +70,15 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT2 a1602d5, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | **proved** ✅ (seal SEAL-LAT3 e66f76c, seal audits AUD-76 + AUD-78, nightly 2035582 (2026-12-13 12:36 UTC, clean rebuild + kernel replay of 1277 modules + axiom sweep, PASSED)) |
 
-### Workers now (1)
+### Workers now (0)
 
-| Job | Engine | Account | Running for |
-|---|---|---|---|
-| audit-AUD-P1-sol | Opus | codex-2 | 5 min |
+None running.
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 14:13 | CZ-PIN | Pin planar.tex v1 (paper/planar), open the planar ledgers, record D-22/D-23 |
 | 11:44 | SEAL-LAT3 | body by exact FPPLattice.Provider.passageTime_oneThird_of_curvatureBounds_of_atom_lt_half binders (provider ASM-L6D landed 7cd97b1, unconditional); manifest DRAFT_SORRY -&gt; SEALED |
 | 11:42 | ASM-L6D | Packet ASM-L6D (Quadratic direction variance and stretched-exponential tail) (1 theorems) |
 | 11:39 | SEAL-LAT2 | bodies by exact FPPLattice.Provider.&lt;export&gt; binders (providers unconditional since FINW-05 5a97167 and FINW-04); manifest DRAFT_SORRY -&gt; SEALED |
@@ -87,12 +86,12 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 11:30 | FINW-04 | the deferred deliverables of 2 conditional packets, in order) (5 theorems) |
 | 11:26 | REG-COLLISION | Packet REG-COLLISION (REG-8) (0 theorems) |
 | 11:25 | P-CENTRAL | Packet P-CENTRAL (central cost and contradiction of the records) (3 theorems) |
-| 11:19 | REG-CANCEL-fin | prove the deferred deliverables of REG-CANCEL) (3 theorems) |
 
 ### Audits
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-P1-sol | PASS | 14:13 |
 | audit-AUD-P1-opus | PASS | 14:10 |
 | audit-AUD-78 | PASS | 11:57 |
 | audit-AUD-77 | PASS | 11:53 |
@@ -100,7 +99,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-75 | PASS | 11:44 |
 | audit-AUD-74 | PASS | 11:42 |
 | audit-AUD-73 | PASS | 11:33 |
-| audit-AUD-72 | FAIL | 11:24 |
 
 ![Lean lines](hq/lines.svg)
 

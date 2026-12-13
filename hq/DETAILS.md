@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 14:11 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 14:13 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 14:13 | `fe5565c8d` | CZ-PIN |
 | 2026-12-13 11:44 | `c77161186` | SEAL-LAT3 |
 | 2026-12-13 11:42 | `00fb43090` | ASM-L6D |
 | 2026-12-13 11:39 | `688c0ac82` | SEAL-LAT2 |
@@ -382,6 +383,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 14:11 | 204,810 | 1276 |
 | 2026-12-13 14:09 | 204,810 | 1276 |
 | 2026-12-13 14:07 | 204,810 | 1276 |
 | 2026-12-13 14:05 | 204,810 | 1276 |
@@ -411,4 +413,3 @@
 | 2026-12-13 13:20 | 204,810 | 1276 |
 | 2026-12-13 13:18 | 204,810 | 1276 |
 | 2026-12-13 13:16 | 204,810 | 1276 |
-| 2026-12-13 13:14 | 204,810 | 1276 |
