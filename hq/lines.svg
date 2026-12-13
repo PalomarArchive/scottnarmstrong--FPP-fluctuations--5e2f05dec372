@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="220" viewBox="0 0 760 220" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
 <rect width="760" height="220" rx="8" fill="#ffffff" stroke="rgba(11,11,11,0.10)"/>
-<text x="56" y="18" font-size="13" fill="#191919" font-weight="600">Lean lines on main: 5,198</text>
+<text x="56" y="18" font-size="13" fill="#191919" font-weight="600">Lean lines on main: 5,896</text>
 <text x="744" y="18" font-size="12" fill="#666666" text-anchor="end">provisional estimate of the total: ~58,075 lines</text>
 <line x1="56" x2="744" y1="186.0" y2="186.0" stroke="#c2c2c2" stroke-width="1"/>
 <text x="50" y="190.0" font-size="11" fill="#666666" text-anchor="end">0</text>
@@ -13,10 +13,10 @@
 <line x1="56" x2="744" y1="28.0" y2="28.0" stroke="#e7e7e7" stroke-width="1"/>
 <text x="50" y="32.0" font-size="11" fill="#666666" text-anchor="end">6,000</text>
 <text x="56.0" y="208" font-size="11" fill="#666666" text-anchor="start">13 Dec 01:16</text>
-<text x="228.0" y="208" font-size="11" fill="#666666" text-anchor="middle">13 Dec 01:28</text>
-<text x="400.0" y="208" font-size="11" fill="#666666" text-anchor="middle">13 Dec 01:40</text>
-<text x="572.0" y="208" font-size="11" fill="#666666" text-anchor="middle">13 Dec 01:51</text>
-<text x="744.0" y="208" font-size="11" fill="#666666" text-anchor="end">13 Dec 02:03</text>
-<path d="M56.0,185.9 L76.2,184.6 L199.1,184.6 L205.7,182.0 L210.2,182.0 L230.3,147.3 L232.5,147.3 L297.2,138.6 L301.4,138.6 L302.1,119.6 L306.8,119.6 L346.6,118.7 L350.1,118.7 L359.7,118.7 L370.2,118.7 L370.7,118.7 L400.7,118.7 L430.7,118.7 L460.7,118.7 L490.7,118.7 L498.4,115.7 L503.3,115.7 L508.9,113.0 L512.4,113.0 L520.7,113.0 L550.7,113.0 L571.9,101.4 L576.3,101.4 L580.7,101.4 L610.7,101.4 L640.7,101.4 L642.7,95.9 L646.6,95.9 L670.7,95.9 L671.7,77.4 L675.9,77.4 L701.0,77.4 L710.1,75.4 L715.0,75.4 L731.0,75.4 L738.6,49.1 L738.6,74.1 L744.0,49.1" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
-<circle cx="744.0" cy="49.1" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="228.0" y="208" font-size="11" fill="#666666" text-anchor="middle">13 Dec 01:29</text>
+<text x="400.0" y="208" font-size="11" fill="#666666" text-anchor="middle">13 Dec 01:41</text>
+<text x="572.0" y="208" font-size="11" fill="#666666" text-anchor="middle">13 Dec 01:53</text>
+<text x="744.0" y="208" font-size="11" fill="#666666" text-anchor="end">13 Dec 02:05</text>
+<path d="M56.0,185.9 L75.1,184.6 L191.7,184.6 L198.0,182.0 L202.2,182.0 L221.4,147.3 L223.5,147.3 L284.8,138.6 L288.8,138.6 L289.5,119.6 L293.9,119.6 L331.7,118.7 L334.9,118.7 L344.0,118.7 L354.1,118.7 L354.5,118.7 L383.0,118.7 L411.4,118.7 L439.9,118.7 L468.3,118.7 L475.6,115.7 L480.2,115.7 L485.6,113.0 L488.9,113.0 L496.8,113.0 L525.2,113.0 L545.3,101.4 L549.5,101.4 L553.7,101.4 L582.1,101.4 L610.6,101.4 L612.5,95.9 L616.2,95.9 L639.1,95.9 L640.0,77.4 L643.9,77.4 L667.7,77.4 L676.4,75.4 L681.0,75.4 L696.2,75.4 L703.4,49.1 L703.4,74.1 L708.6,49.1 L724.6,49.1 L727.9,40.9 L733.7,40.9 L738.9,30.7 L744.0,30.7" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="744.0" cy="30.7" r="4" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
 </svg>

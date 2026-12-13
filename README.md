@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 02:04 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 02:06 UTC (refreshed every few minutes).*
 
-**Progress: 3 of 40 graph nodes proved (8%) · 4 landed and awaiting audit · 8 in progress · 25 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 3 of 40 graph nodes proved (8%) · 6 landed and awaiting audit · 9 in progress · 22 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -38,21 +38,23 @@ Gaussian white noise or Poisson noise):
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| ARR-W | Sol medium | codex-2 | 6 min |
-| CELL-1 | Sol medium | codex-2 | 6 min |
-| CELL-2a | Sol medium | codex-2 | 0 min |
-| GATE-a | Sol medium | codex-2 | 6 min |
-| SHIFT-a | Sol medium | codex-2 | 5 min |
-| SHIFT-b | Sol medium | codex-2 | 7 min |
-| SHIFT-c1 | Sol medium | codex-2 | 0 min |
-| TUBE-1 | Sol medium | codex-2 | 0 min |
-| audit-AUD-4 | Opus | claude-14 | 4 min |
-| audit-AUD-5 | Opus | claude-13 | 0 min |
+| ARR-W | Sol medium | codex-2 | 8 min |
+| CELL-1 | Sol medium | codex-2 | 8 min |
+| CELL-2a | Sol medium | codex-2 | 2 min |
+| CELL-2b | Sol medium | codex-2 | 1 min |
+| CELL-3 | Sol medium | codex-2 | 0 min |
+| SHIFT-a | Sol medium | codex-2 | 7 min |
+| SHIFT-b | Sol medium | codex-2 | 9 min |
+| SHIFT-c1 | Sol medium | codex-2 | 2 min |
+| TUBE-1 | Sol medium | codex-2 | 2 min |
+| audit-AUD-5 | Opus | claude-13 | 2 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 02:05 | ARR-P | the Poisson square array (law, locality, lattice covariance) |
+| 02:05 | REC-1 | psi1 scale bounds, envelope o(t), records, trial scale of the envelope |
 | 02:03 | CELL-ROT | joint laws of passage times are invariant under proper rigid motions |
 | 02:03 | TOPL | Lemma top (contacts at comparable arrival times are close; window count) |
 | 02:01 | ARR-DEF | square arrays: full-measure good cells, measure-preserving glue and shifts, locality and covariance of the density |
@@ -60,13 +62,12 @@ Gaussian white noise or Poisson noise):
 | 01:56 | DEFS-1 | shared definitions from the blueprint (SquareArray, records and trial scales, vertical segments and cell deviations, shift frames and copy predicates) |
 | 01:52 | STRIP-1 | strip metric bounds, triangle inequality, V bounds, type propagation, band estimate, crude contact count |
 | 01:47 | STRIP-0 | strip metric, V, F, two sources and contacts: definitions (shared API, from STRIP-1) |
-| 01:47 | TOP-d | three-arms obstruction with unbounded arms (form used by Lemma top) |
-| 01:36 | TOP-c | unconditional planar three-arms obstruction (assembly of TOP-a, TOP-b) |
 
 ### Audits
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-4 | PASS | 02:06 |
 | audit-AUD-3 | PASS | 01:54 |
 | audit-AUD-2 | PASS | 01:40 |
 | audit-AUD-1 | PASS | 01:33 |
