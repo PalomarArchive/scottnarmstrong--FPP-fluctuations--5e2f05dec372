@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:06 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:08 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 16:06 | `2eb250daf` | CX-COUNT |
 | 2026-12-13 16:05 | `c6d631726` | CE-COST |
 | 2026-12-13 16:04 | `228daefa1` | CX-DECIDE |
 | 2026-12-13 16:04 | `d8c96202e` | CC-SIDE, CM-UNITS |
@@ -454,6 +455,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:06 | 204,810 | 1276 |
 | 2026-12-13 16:04 | 204,810 | 1276 |
 | 2026-12-13 16:02 | 204,810 | 1276 |
 | 2026-12-13 16:00 | 204,810 | 1276 |
@@ -483,7 +485,6 @@
 | 2026-12-13 15:12 | 204,810 | 1276 |
 | 2026-12-13 15:11 | 204,810 | 1276 |
 | 2026-12-13 15:09 | 204,810 | 1276 |
-| 2026-12-13 15:06 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -558,7 +559,7 @@
 | CE-MANY | E | ◐ conditional (finishing packet pending) |
 | CE-MASS | E | · not started |
 | CE-MEANEXCESS | E | · not started |
-| CE-POSITIVE | E | · not started |
+| CE-POSITIVE | E | ⏳ in progress |
 | CE-POSLEM | E | · not started |
 | CE-ROOT | E | · not started |
 | CE-ROUGH | E | ◐ conditional (finishing packet pending) |
@@ -656,7 +657,7 @@
 | CV-RENORM | U2 | ✅ proved |
 | CV-STRICT | U2 | ✅ proved |
 | CX-CANCEL | G2b | · not started |
-| CX-COUNT | G2b | · not started |
+| CX-COUNT | G2b | 🟦 landed, audit pending |
 | CX-DECIDE | G2b | 🟦 landed, audit pending |
 | CX-EXP | G2b | · not started |
 | CX-FREQ | G2b | · not started |
