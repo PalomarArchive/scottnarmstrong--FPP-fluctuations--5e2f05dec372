@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 17:20 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 17:22 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 17:22 | `7126d7011` | CC-OBST |
 | 2026-12-13 17:20 | `6da432fa0` | CG-EQUAL |
 | 2026-12-13 17:16 | `fb8cf3573` | FINW-06 |
 | 2026-12-13 17:16 | `621612b7f` | CF-COMPARE |
@@ -495,6 +496,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 17:20 | 204,810 | 1276 |
 | 2026-12-13 17:18 | 204,810 | 1276 |
 | 2026-12-13 17:16 | 204,810 | 1276 |
 | 2026-12-13 17:14 | 204,810 | 1276 |
@@ -524,7 +526,6 @@
 | 2026-12-13 16:35 | 204,810 | 1276 |
 | 2026-12-13 16:33 | 204,810 | 1276 |
 | 2026-12-13 16:31 | 204,810 | 1276 |
-| 2026-12-13 16:29 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -569,7 +570,7 @@
 | CC-FINAL | C | ◐ conditional (finishing packet pending) |
 | CC-ITER | C | ◐ conditional (finishing packet pending) |
 | CC-LOSS | C | ◐ conditional (finishing packet pending) |
-| CC-OBST | C | ⏳ in progress |
+| CC-OBST | C | ◐ conditional (finishing packet pending) |
 | CC-ORIENT | C | ✅ proved |
 | CC-PIN | C | ◐ conditional (finishing packet pending) |
 | CC-SAME | C | ✅ proved |
@@ -598,7 +599,7 @@
 | CE-LPDUAL | E | ✅ proved |
 | CE-MANY | E | ◐ conditional (finishing packet pending) |
 | CE-MASS | E | ⏳ in progress |
-| CE-MEANEXCESS | E | · not started |
+| CE-MEANEXCESS | E | ⏳ in progress |
 | CE-POSITIVE | E | ◐ conditional (finishing packet pending) |
 | CE-POSLEM | E | ◐ conditional (finishing packet pending) |
 | CE-ROOT | E | ◐ conditional (finishing packet pending) |
@@ -625,7 +626,7 @@
 | CG-ENDS | G1a | ◐ conditional (finishing packet pending) |
 | CG-EQUAL | G1a | ◐ conditional (finishing packet pending) |
 | CG-FREQ | G1a | ◐ conditional (finishing packet pending) |
-| CG-GOAL | G1a | · not started |
+| CG-GOAL | G1a | ⏳ in progress |
 | CG-JOINED | G1a | ◐ conditional (finishing packet pending) |
 | CG-LABELS | G1a | ◐ conditional (finishing packet pending) |
 | CG-ONE | G1a | ◐ conditional (finishing packet pending) |
@@ -720,7 +721,7 @@
 | CX-VECTOR | G2b | · not started |
 | CX-XDEFS | G2b | ◐ conditional (finishing packet pending) |
 | CX-YDEFS | G2b | ✅ proved |
-| CX-YDEFS2 | G2b | 🟦 landed, audit pending |
+| CX-YDEFS2 | G2b | ✅ proved |
 | CX-YMAIN | G2b | · not started |
 | CZ-CHANGE | FOUND | ✅ proved |
 | CZ-COND | FOUND | ✅ proved |
