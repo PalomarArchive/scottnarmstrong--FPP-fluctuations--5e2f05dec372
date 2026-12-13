@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 10:05 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 10:06 UTC (refreshed every few minutes).*
 
 Two campaigns run in this repository.
 
@@ -54,7 +54,7 @@ Two campaigns run in this repository.
 
 Second formalization in this repository: the FPP agent's planar **lattice** drafts (pinned in `paper/lattice/`, SHA-256 in `paper/lattice/SHA256SUMS`), on top of Armstrong–Bou-Rabee's lattice library `CurvatureVariance` and Bou-Rabee's FPP-Geodesics (strict convexity of the shape, ABG Theorem D). Hypotheses of the proposed roots: i.i.d. weights with an exponential moment and mass below 1/2 at the minimum weight. Design: about 116 pages in seven drafts (regularity ← intrinsic ← power, scales, corridors ← lattice §§2–7; aperture for the 3/2 tails), estimated 150,000 Lean lines (range 130k–280k). The drafts have had no independent review: the formalization is the check.
 
-**Progress: 36 of 72 nodes proved · 1 landed, audit pending · 17 conditional (finishing packet pending) · 14 in progress · 4 not started · 126,034 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
+**Progress: 36 of 72 nodes proved · 1 landed, audit pending · 17 conditional (finishing packet pending) · 14 in progress · 4 not started · 126,524 Lean lines landed under `lean/FPPFluctuations/Lattice/` (estimate 149,700).**
 
 ### Root theorems (frozen 2026-12-13, author-approved: D-17)
 
@@ -70,29 +70,26 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | A-L5D | 4. 3/2 stretched-exponential tails under curvature bounds (G) at the direction | aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 | A-L6D | 4. assembled: at a direction with upper and lower curvature bounds, sd ≍ n^{1/3} and 3/2 tails (constants depend on the direction) | intrinsic.tex Cor power + aperture.tex Thm tails | frozen, proof pending (`by sorry`) |
 
-### Workers now (14)
+### Workers now (10)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| INT-CHAIN-DISCRETE | Sol medium | codex-2 | 5 min |
-| INT-LIMIT-POINT | Sol medium | codex-2 | 6 min |
-| INT-NEGATIVE | Sol medium | codex-2 | 5 min |
-| INT-PIN | Sol medium | codex-2 | 4 min |
-| INT-RETURN-LOWER | Sol medium | codex-2 | 4 min |
-| INT-RETURN-PIN | Sol medium | codex-2 | 3 min |
-| INT-STRIP-WINDOW | Sol medium | codex-2 | 7 min |
-| INT-SUPPORT-JOIN | Sol medium | codex-2 | 2 min |
-| INT-SUPPORT | Sol medium | codex-2 | 3 min |
-| INT-ZERO-SOFT | Sol medium | codex-2 | 6 min |
-| P-DROP-b | Sol medium | codex-2 | 25 min |
-| POW-SAVE | Sol medium | codex-2 | 27 min |
-| REG-MEAN | Sol medium | codex-2 | 14 min |
-| SC-BAL-SHIFT | Sol medium | codex-2 | 16 min |
+| INT-CHAIN-DISCRETE | Sol medium | codex-2 | 7 min |
+| INT-LIMIT-POINT | Sol medium | codex-2 | 8 min |
+| INT-NEGATIVE | Sol medium | codex-2 | 6 min |
+| INT-RETURN-LOWER | Sol medium | codex-2 | 5 min |
+| INT-RETURN-PIN | Sol medium | codex-2 | 5 min |
+| INT-SUPPORT-JOIN | Sol medium | codex-2 | 4 min |
+| INT-SUPPORT | Sol medium | codex-2 | 4 min |
+| INT-ZERO-SOFT | Sol medium | codex-2 | 7 min |
+| POW-SAVE | Sol medium | codex-2 | 28 min |
+| SC-BAL-SHIFT | Sol medium | codex-2 | 18 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 10:05 | INT-ZERO-LOCAL | Packet INT-ZERO-LOCAL (1 theorems) |
 | 10:04 | INT-COMPARE | Packet INT-COMPARE (Remove the supremum over shorter lengths) (0 theorems) |
 | 10:04 | INT-NEAR-DIAG | Packet INT-NEAR-DIAG (1 theorems) |
 | 10:03 | INT-LOCAL-TESTS | Packet INT-LOCAL-TESTS (Simultaneous cheap connections at long record scales) (0 theorems) |
@@ -101,7 +98,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 10:00 | INT-LIMIT-MONGE | Packet INT-LIMIT-MONGE (1 theorems) |
 | 09:58 | COR-INCREMENT-fin | prove the deferred deliverables of COR-INCREMENT) (2 theorems) |
 | 09:55 | COR-CHARGE-fin | prove the deferred deliverables of COR-CHARGE) (1 theorems) |
-| 09:53 | POW-CONTACT-fin | prove the deferred deliverables of POW-CONTACT) (2 theorems) |
 
 ### Audits
 
