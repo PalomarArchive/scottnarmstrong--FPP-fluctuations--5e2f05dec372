@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 16:35 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 16:37 UTC (refreshed every few minutes).*
 
 Three campaigns run in this repository; the planar campaign works on its own branch.
 
@@ -114,20 +114,20 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CC-ITER | Sol medium | codex-2 | 4 min |
-| CC-ORIENT | Sol medium | codex-2 | 3 min |
-| CE-ROOT | Sol medium | codex-2 | 26 min |
-| CG-CENTER | Sol medium | codex-2 | 39 min |
-| CG-JOINED | Sol medium | codex-2 | 16 min |
-| CG-ONE | Sol medium | codex-2 | 14 min |
-| CG-WHOLE | Sol medium | codex-2 | 24 min |
-| CJ-JOIN | Sol medium | codex-2 | 6 min |
-| CJ-REPAIR | Sol medium | codex-2 | 5 min |
-| CK-TOTAL | Sol medium | codex-2 | 13 min |
-| CM-ENDS | Sol medium | codex-2 | 12 min |
-| CM-LATE | Sol medium | codex-2 | 11 min |
-| CM-REPAIR | Sol medium | codex-2 | 22 min |
-| CM-STRICT | Sol medium | codex-2 | 10 min |
+| CC-ITER | Sol medium | codex-2 | 6 min |
+| CC-ORIENT | Sol medium | codex-2 | 5 min |
+| CE-ROOT | Sol medium | codex-2 | 28 min |
+| CG-CENTER | Sol medium | codex-2 | 41 min |
+| CG-JOINED | Sol medium | codex-2 | 18 min |
+| CG-ONE | Sol medium | codex-2 | 16 min |
+| CG-WHOLE | Sol medium | codex-2 | 26 min |
+| CJ-JOIN | Sol medium | codex-2 | 8 min |
+| CJ-REPAIR | Sol medium | codex-2 | 7 min |
+| CK-TOTAL | Sol medium | codex-2 | 15 min |
+| CM-ENDS | Sol medium | codex-2 | 14 min |
+| CM-LATE | Sol medium | codex-2 | 13 min |
+| CM-REPAIR | Sol medium | codex-2 | 24 min |
+| CM-STRICT | Sol medium | codex-2 | 12 min |
 
 ### Recent landings
 
