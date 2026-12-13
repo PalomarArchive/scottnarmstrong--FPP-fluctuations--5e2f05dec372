@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 10:43 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 10:45 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -83,7 +83,7 @@
 | L-SC-5 | large values of the tail parameter (stopping construction with BK) | scales.tex 304–360 | 2,500 | SC-SUMTAIL (landed), SC-LARGE-CUT (landed), SC-LARGE-UP (landed), SC-LARGE-LOW (landed), SC-LARGE (landed) | ✅ proved |
 | L-SC-6 | choosing the penalties; trimming excursions | scales.tex 361–425 | 1,750 | SC-PEN (landed), SC-TRIM (landed) | ✅ proved |
 | L-SC-7 | Lemma tight (localization) | scales.tex 426–460 | 1,250 | SC-TIGHT-GLOBAL (landed), SC-TIGHT-LOC (landed), SC-TIGHT (landed), SC-LIM (landed) | ✅ proved |
-| L-SC-8 | Prop balance (penalty derivatives in the limit; Monge ⇒ convex) | scales.tex 461–542 | 3,500 | SC-BAL-SHIFT (landed), SC-BAL-LIMIT (planned), SC-BAL (landed), SC-BAL-SHIFT-b (landed) | ⏳ in progress |
+| L-SC-8 | Prop balance (penalty derivatives in the limit; Monge ⇒ convex) | scales.tex 461–542 | 3,500 | SC-BAL-SHIFT (landed), SC-BAL-LIMIT (landed), SC-BAL (landed), SC-BAL-SHIFT-b (landed) | ◐ conditional (finishing packet pending) |
 | L-SC-9 | identifying the central cost ⇒ Thm main (A) | scales.tex 543–590 | 1,750 | SC-CENTRAL (landed), SC-UPPER (landed), SC-CLOSE (landed), SC-CORE (landed), SC-ASM-A (landed), SC-COR (landed) | ◐ conditional (finishing packet pending) |
 | L-SC-10 | Thm regular (B): `d_t(u) ≤ C_ε u^{3/2−ε}`, `R B³ ≥ c n` | scales.tex 595–652 | 1,750 | SC-REGDET (landed), SC-TUBE (landed), SC-FORCE-COV (landed), SC-FORCE (landed), SC-ASM-B (landed) | ◐ conditional (finishing packet pending) |
 | L-POW-2 | the upper bound in second differences; contact estimate; Lemma firstC | power.tex 120–219 | 2,500 | POW-CONTACT (landed), POW-MAJORANT (landed), POW-PINCORE (landed), POW-MAJORANT-b (landed) | 🟦 landed, audit pending |
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 10:44 | `76b449fc4` | SC-BAL-LIMIT |
 | 2026-12-13 10:42 | `dc9abe132` | INT-LIMIT-GEOM |
 | 2026-12-13 10:35 | `176320c0c` | P-MOVE-fin |
 | 2026-12-13 10:32 | `10b7241a3` | INT-FIXED-ZERO, SC-BAL-SHIFT-b |
@@ -363,6 +364,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 10:44 | 193,009 | 1165 |
+| 2026-12-13 10:44 | 193,009 | 1165 |
+| 2026-12-13 10:43 | 191,479 | 1156 |
 | 2026-12-13 10:42 | 191,479 | 1156 |
 | 2026-12-13 10:42 | 191,479 | 1156 |
 | 2026-12-13 10:41 | 190,916 | 1153 |
@@ -390,6 +394,3 @@
 | 2026-12-13 10:25 | 186,493 | 1133 |
 | 2026-12-13 10:25 | 186,968 | 1134 |
 | 2026-12-13 10:25 | 185,877 | 1132 |
-| 2026-12-13 10:23 | 185,877 | 1132 |
-| 2026-12-13 10:22 | 185,877 | 1132 |
-| 2026-12-13 10:22 | 185,877 | 1132 |
