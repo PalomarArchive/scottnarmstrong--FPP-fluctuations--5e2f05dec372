@@ -19,9 +19,9 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 02:06 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 02:08 UTC (refreshed every few minutes).*
 
-**Progress: 3 of 40 graph nodes proved (8%) · 6 landed and awaiting audit · 9 in progress · 22 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
+**Progress: 3 of 40 graph nodes proved (8%) · 7 landed and awaiting audit · 6 in progress · 24 not started.**  A node is proved when its Lean is on `main` and an independent Opus audit passed; the four root theorems count only when sealed. Nodes and line estimates follow the blueprint ([notes](hq/DETAILS.md)); estimates total about 58,000 lines.
 
 ![progress](hq/progress.svg)
 
@@ -34,25 +34,23 @@ Gaussian white noise or Poisson noise):
 | `variance_passageTime_le_rpow_of_isWhiteNoise` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 | `variance_passageTime_le_rpow_of_isPoissonProcess` | growth.tex:53-61,70 | frozen, proof pending (`by sorry`) |
 
-### Workers now (10)
+### Workers now (7)
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| ARR-W | Sol medium | codex-2 | 8 min |
-| CELL-1 | Sol medium | codex-2 | 8 min |
-| CELL-2a | Sol medium | codex-2 | 2 min |
-| CELL-2b | Sol medium | codex-2 | 1 min |
-| CELL-3 | Sol medium | codex-2 | 0 min |
-| SHIFT-a | Sol medium | codex-2 | 7 min |
-| SHIFT-b | Sol medium | codex-2 | 9 min |
-| SHIFT-c1 | Sol medium | codex-2 | 2 min |
-| TUBE-1 | Sol medium | codex-2 | 2 min |
-| audit-AUD-5 | Opus | claude-13 | 2 min |
+| CELL-2a | Sol medium | codex-2 | 4 min |
+| CELL-2b | Sol medium | codex-2 | 3 min |
+| CELL-3 | Sol medium | codex-2 | 2 min |
+| FINAL-4a | Sol medium | codex-2 | 1 min |
+| SHIFT-a | Sol medium | codex-2 | 9 min |
+| TUBE-1 | Sol medium | codex-2 | 4 min |
+| audit-AUD-5 | Opus | claude-13 | 4 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 02:07 | GATE-a | planar parity (side-crossing) lemma for Proposition gate |
 | 02:05 | ARR-P | the Poisson square array (law, locality, lattice covariance) |
 | 02:05 | REC-1 | psi1 scale bounds, envelope o(t), records, trial scale of the envelope |
 | 02:03 | CELL-ROT | joint laws of passage times are invariant under proper rigid motions |
@@ -61,7 +59,6 @@ Gaussian white noise or Poisson noise):
 | 01:58 | EXPLORE-1b | predictable reading of an i.i.d. array is i.i.d.; copy coupling of the shift exploration (StandardBorel cells, D-4) |
 | 01:56 | DEFS-1 | shared definitions from the blueprint (SquareArray, records and trial scales, vertical segments and cell deviations, shift frames and copy predicates) |
 | 01:52 | STRIP-1 | strip metric bounds, triangle inequality, V bounds, type propagation, band estimate, crude contact count |
-| 01:47 | STRIP-0 | strip metric, V, F, two sources and contacts: definitions (shared API, from STRIP-1) |
 
 ### Audits
 

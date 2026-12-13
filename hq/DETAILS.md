@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 02:06 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 02:08 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -10,14 +10,14 @@
 | I-EXPLORE | Predictable reading of an i.i.d. array; copy coupling | shift proof, 132–136 | EXPLORE-1b (landed) | 🟦 landed, audit pending |
 | G-array | Square-array presentation: locality and covariance | 136–138 | ARR-DEF (landed) | 🟦 landed, audit pending |
 | G-array-P | Poisson square array (constructed) | 136–138 | ARR-P (landed) | 🟦 landed, audit pending |
-| G-array-W | White-noise square array (constructed) | 136–138 | ARR-W (running) | ⏳ in progress |
-| G-shift-transport | Shift: deterministic copy transport, U′ ≤ U + C·#contacts | 139–143 | SHIFT-b (running) | ⏳ in progress |
+| G-array-W | White-noise square array (constructed) | 136–138 | ARR-W (planned) | · not started |
+| G-shift-transport | Shift: deterministic copy transport, U′ ≤ U + C·#contacts | 139–143 | SHIFT-b (planned) | · not started |
 | G-shift-explore | Shift: exploration, labels, ties, coupling | 132–138 | SHIFT-a (running) | ⏳ in progress |
-| G-shift | Prop shift: ½E[(F(a)−F(b))² − (F(a+1)−F(b))²] ≤ C J(h₀) | 122–150 | SHIFT-c1 (running), SHIFT-c (planned) | ⏳ in progress |
+| G-shift | Prop shift: ½E[(F(a)−F(b))² − (F(a+1)−F(b))²] ≤ C J(h₀) | 122–150 | SHIFT-c1 (planned), SHIFT-c (planned) | · not started |
 | G-top | Lemma top: |p−q| ≤ C(h+|D(p)−D(q)|), window count | 152–174 | TOPL (landed) | 🟦 landed, audit pending |
 | G-env | ψ₁ scale q, envelope R, records, trial scales | 176–192 | REC-1 (landed) | 🟦 landed, audit pending |
 | G-rot | Rotation invariance of passage-time laws | §§3–5 | CELL-ROT (landed) | 🟦 landed, audit pending |
-| G-connect | Dyadic connection at a trial scale | 201–210 | CELL-1 (running) | ⏳ in progress |
+| G-connect | Dyadic connection at a trial scale | 201–210 | CELL-1 (planned) | · not started |
 | G-cellpair | Two cells at ψ₁ level | 211 | CELL-2a (running) | ⏳ in progress |
 | G-amp | slow / holder / amp at points; k-step moment | 213–227 | CELL-2b (running) | ⏳ in progress |
 | G-cells | Lemma cells: cells and rectangles at every λ, all s/L ≤ 1 | 195–232 | CELL-3 (running) | ⏳ in progress |
@@ -34,7 +34,7 @@
 | G-fast | Lemma fast: fast balls | 447–459 | FAST-1 (planned) | · not started |
 | G-polylower | Prop polylower: q(n) ≥ c n^{1/20} under (S) | 461–487 | POLY-1 (planned) | · not started |
 | G-many | Corollary many: many record scales | 489–499 | MANY-1 (planned) | · not started |
-| G-parity | Planar parity (side-crossing) lemma | 597–599 | GATE-a (planned) | · not started |
+| G-parity | Planar parity (side-crossing) lemma | 597–599 | GATE-a (landed) | 🟦 landed, audit pending |
 | G-gate | Prop gate: local change makes p a contact (aff, side, access, last) | 501–663 | GATE-b (planned), GATE-c (planned), GATE-d (planned), GATE-e (planned) | · not started |
 | G-fresh | Lemma fresh | 670–687 | FRESH-1 (planned) | · not started |
 | G-usable | Lemma usable: P(𝒳_p) ≤ exp(−c(log h)²) | 689–728 | USABLE-1 (planned) | · not started |
@@ -42,13 +42,14 @@
 | G-flatinc | E(F(a)−F(b))² ≤ C(1+|a−b|); new maxima are records | 792–796 | FINAL-1 (planned) | · not started |
 | G-little | Var F(0) = o(Q²) along new maxima; contradiction | 797–806 | FINAL-2 (planned) | · not started |
 | G-tailup | Tail upgrade to (|T−μs|/(Cs^{1/3}))^{3/2} | 808–812 | FINAL-3 (planned) | · not started |
-| G-final | Abstract main theorem; bridges to white noise and Poisson | 788–813 | FINAL-4 (planned) | · not started |
+| G-final | Abstract main theorem; bridges to white noise and Poisson | 788–813 | FINAL-4a (running), FINAL-4 (planned) | ⏳ in progress |
 | A-roots | Seal the four frozen roots A1–A4 | 53–71 | — | · not started |
 
 ## All landings
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 02:07 | `24dc95694` | GATE-a |
 | 2026-12-13 02:05 | `269c10e67` | ARR-P |
 | 2026-12-13 02:05 | `2ea6bde16` | REC-1 |
 | 2026-12-13 02:03 | `7d99a78c9` | CELL-ROT, TOPL |
@@ -68,6 +69,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 02:07 | 6,377 | 48 |
+| 2026-12-13 02:06 | 6,377 | 48 |
+| 2026-12-13 02:06 | 5,896 | 46 |
 | 2026-12-13 02:05 | 5,896 | 46 |
 | 2026-12-13 02:05 | 5,896 | 46 |
 | 2026-12-13 02:05 | 5,511 | 45 |
@@ -95,6 +99,3 @@
 | 2026-12-13 01:47 | 2,774 | 23 |
 | 2026-12-13 01:47 | 2,774 | 23 |
 | 2026-12-13 01:47 | 2,670 | 22 |
-| 2026-12-13 01:46 | 2,670 | 22 |
-| 2026-12-13 01:46 | 2,554 | 21 |
-| 2026-12-13 01:44 | 2,554 | 21 |
