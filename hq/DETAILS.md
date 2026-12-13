@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 18:01 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 18:03 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,8 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 18:03 | `e9117f39d` | CM-OLD-fin, CX-FREQ, CX-PROTECT |
+| 2026-12-13 18:02 | `8648d3281` | CF-NET |
 | 2026-12-13 18:00 | `38db29f15` | CX-OUTSIDE |
 | 2026-12-13 17:57 | `f8d2909a6` | CM-OLD, FINW-09 |
 | 2026-12-13 17:54 | `8b5299d81` | CX-EXP |
@@ -518,6 +520,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 18:01 | 204,810 | 1276 |
 | 2026-12-13 17:59 | 204,810 | 1276 |
 | 2026-12-13 17:57 | 204,810 | 1276 |
 | 2026-12-13 17:55 | 204,810 | 1276 |
@@ -547,7 +550,6 @@
 | 2026-12-13 17:13 | 204,810 | 1276 |
 | 2026-12-13 17:12 | 204,810 | 1276 |
 | 2026-12-13 17:10 | 204,810 | 1276 |
-| 2026-12-13 17:08 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -637,7 +639,7 @@
 | CF-GDENS | F1 | ✅ proved |
 | CF-GSHIFT | F1 | ✅ proved |
 | CF-GWALK | F1 | ✅ proved |
-| CF-NET | F1 | · not started |
+| CF-NET | F1 | ◐ conditional (finishing packet pending) |
 | CF-SEPARATE | F1 | ✅ proved |
 | CF-TWIN | F1 | · not started |
 | CG-ATTAIN | G1a | ✅ proved |
@@ -696,7 +698,7 @@
 | CM-LATE | G2a | ◐ conditional (finishing packet pending) |
 | CM-LONG | G2a | ◐ conditional (finishing packet pending) |
 | CM-MASS | G2a | ⏳ in progress |
-| CM-OLD | G2a | ◐ conditional (finishing packet pending) |
+| CM-OLD | G2a | 🟦 landed, audit pending |
 | CM-PRESC | G2a | ✅ proved |
 | CM-PRICE | G2a | ✅ proved |
 | CM-REPAIR | G2a | ✅ proved |
@@ -704,7 +706,7 @@
 | CM-STRICT | G2a | ✅ proved |
 | CM-TUBES | G2a | ✅ proved |
 | CM-UNITS | G2a | ✅ proved |
-| CM-VMAIN | G2a | ⏳ in progress |
+| CM-VMAIN | G2a | · not started |
 | CU-DEF | U1 | ✅ proved |
 | CU-EXPLORE | U1 | ✅ proved |
 | CU-RUNS | U1 | ✅ proved |
@@ -725,7 +727,7 @@
 | CX-COUNT | G2b | ✅ proved |
 | CX-DECIDE | G2b | ✅ proved |
 | CX-EXP | G2b | ◐ conditional (finishing packet pending) |
-| CX-FREQ | G2b | ⏳ in progress |
+| CX-FREQ | G2b | ◐ conditional (finishing packet pending) |
 | CX-HIT | G2b | ⏳ in progress |
 | CX-INVOL | G2b | ✅ proved |
 | CX-LIST | G2b | ✅ proved |
@@ -733,11 +735,11 @@
 | CX-NONE | G2b | ⏳ in progress |
 | CX-OUTSIDE | G2b | ◐ conditional (finishing packet pending) |
 | CX-PRESERVE | G2b | ⏳ in progress |
-| CX-PROTECT | G2b | · not started |
+| CX-PROTECT | G2b | 🟦 landed, audit pending |
 | CX-RESP | G2b | · not started |
-| CX-RESTORE | G2b | · not started |
+| CX-RESTORE | G2b | ⏳ in progress |
 | CX-SEP | G2b | ✅ proved |
-| CX-SPLICE | G2b | · not started |
+| CX-SPLICE | G2b | ⏳ in progress |
 | CX-SWAP | G2b | ✅ proved |
 | CX-TYPA | G2b | · not started |
 | CX-TYPB | G2b | ⏳ in progress |
