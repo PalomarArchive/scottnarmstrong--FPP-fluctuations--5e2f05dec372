@@ -1,0 +1,365 @@
+module
+
+public import FPPFluctuations.Curvature.Found.Useful.Defs
+public import FPPFluctuations.Curvature.Lower.Defs.Defs
+public import FPPFluctuations.Lattice.PowTest.Defs
+public import CurvatureVariance.Statements.Weights.IsIIDWeights
+public import CurvatureVariance.Statements.TimeConstant.IsTimeConstant
+import FPPFluctuations.Curvature.Contact.Basic.Contacts
+import FPPFluctuations.Curvature.Found.Useful.Basic
+import FPPFluctuations.Lattice.CorContact.Axis
+import FPPFluctuations.Lattice.CorCoarse.Geometry
+import FPPFluctuations.Lattice.PowRare.Events
+import FPPFluctuations.Lattice.PowRare.Weight
+import FPPFluctuations.Lattice.PowRare.Erasure
+import FPPFluctuations.Lattice.PowRare.Integrals
+import FPPFluctuations.Lattice.PowTest
+
+/-! Rare contacts and large movement charges under a useful law (pl:1333–1345). -/
+
+public section
+
+open MeasureTheory ProbabilityTheory Filter Set
+open scoped NNReal ENNReal Topology
+
+namespace FPPCurvature
+
+open CurvatureVariance FPPLattice
+
+open scoped Classical in
+/-- `s:bad` and `s:big` (pl:1333–1345) under (U). -/
+theorem rare_contact_of_useful
+    (F : Measure ℝ≥0) [IsProbabilityMeasure F] (hU : UsefulLaw F)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P] (hP : IsIIDWeights P F)
+    (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ (K : ℕ) (A : ℝ), 2 ≤ K ∧ 0 < A ∧
+    ∀ κ a : ℝ, 0 < κ → 0 < a → ContactBound P μ a →
+    ∀ C₀ : ℝ, 0 < C₀ → ∃ l₀ c C : ℝ, 2 ≤ l₀ ∧ 0 < c ∧ 0 < C ∧
+      ∀ n : ℕ, 2 ≤ n → ∀ (I₁ I₂ : Finset ℤ) (g₁ g₂ f : ℤ → ℝ),
+      PowOrderedOffers μ κ I₁ I₂ g₁ g₂ f → ∀ l : ℝ, l₀ ≤ l →
+      (∫⁻ lag : ℝ, ∑' x : Vertex 1, P {ω |
+        (powCompetition n I₁ I₂ g₁ g₂ f).IsContact ω lag (C₀ * l) x ∧
+        ∃ y ∈ stripCompare_box x 1, ¬ PowRegularFrom μ n y K A a l ω}) ≤
+          ENNReal.ofReal (C * Real.exp (-(c * l / (Real.log l) ^ (4 * a / 10)))) ∧
+      (∀ m : ℕ, 1 ≤ m → m ≤ C₀ * l →
+        (∫⁻ lag : ℝ, ∫⁻ ω, ∑' x : Vertex 1,
+          if C * l < powMoveCharge n m x ω ∧
+            (powCompetition n I₁ I₂ g₁ g₂ f).IsContact ω lag (powMoveCharge n m x ω) x then
+            ENNReal.ofReal (powMoveCharge n m x ω) else 0 ∂P) ≤
+          ENNReal.ofReal (C * Real.exp (-(c * l / (Real.log l) ^ (4 * a / 10))))) := by
+  obtain ⟨K, Rf, A, df, Df, δ₀, hK, _, hA, hdf, hDf, hδ₀, _, hf, _⟩ :=
+    pow_measure_localTest_fail_of_exp F hU.exp_moment hU.assumptionW P hP μ hμ
+  refine ⟨K, A, hK, hA, ?_⟩
+  intro κ a hκ ha hcb
+  obtain ⟨ε, hε, herase⟩ := cor_lintegral_erase_le_of_useful F hU P hP μ hμ κ hκ
+  obtain ⟨Dc, dc, Bc, Kc, Rc, hDc, hdc, hBc, hKc, _, hc⟩ :=
+    corCoarse_measure_compl_le_of_useful F hU P hP μ hμ ε hε
+  obtain ⟨L, Dw, dw, hL, hDw, hdw, hw⟩ := powRare_measure_moveCharge F hU.exp_moment P hP
+  obtain ⟨Jc, hJc, hcontact⟩ := powCompetition_contactMass_le_of_contactBound P μ a hcb κ hκ
+  let W := max Kc (K + 1)
+  have hW : 1 ≤ W := (show 1 ≤ K + 1 by omega).trans (le_max_right _ _)
+  obtain ⟨B, Re, hB, _, herase⟩ := herase ε Bc hε le_rfl hBc Kc W hKc hW
+  let b := 4 * a / 10
+  have hb : 0 < b := by dsimp [b]; positivity
+  have hba : b < a := by dsimp [b]; linarith
+  let E := max B Jc
+  have hE : 1 ≤ E := hB.trans (le_max_left _ _)
+  intro C₀ hC₀
+  let L₀ := 2 * L * (C₀ + 1) + C₀ + 4
+  let M := 2 * L₀
+  have hL₀ : 1 ≤ L₀ := by dsimp [L₀]; nlinarith only [hL, hC₀, mul_nonneg (by linarith : 0 ≤ L) hC₀.le]
+  have hM : 1 ≤ M := by dsimp [M]; linarith
+  have hMpos : 0 < M := by linarith
+  let d := min (df / (2 * M)) (min dc (dw / 2))
+  have hd : 0 < d := lt_min (by positivity) (lt_min hdc (by positivity))
+  let D := 18 * Df + Dc + Dw
+  have hD : 0 < D := by dsimp [D]; positivity
+  obtain ⟨Rδ, hRδ⟩ := eventually_atTop.mp (powRare_eventually_delta a δ₀ ha hδ₀)
+  obtain ⟨Rp, hRp⟩ := eventually_atTop.mp
+    (powRare_eventually_poly_le_exp b (df / (2 * M)) 1 (by positivity))
+  obtain ⟨Rl, hRl⟩ := eventually_atTop.mp (Real.tendsto_log_atTop.eventually_ge_atTop (1 : ℝ))
+  obtain ⟨Rb, hRb⟩ := eventually_atTop.mp
+    (powRare_eventually_erasure_bound hba hd hD hE hB)
+  obtain ⟨U, Rs, hUpos, hsum⟩ := powRare_dyadic_sum hb (show 0 < d / 2 by positivity)
+    (show 0 < B * D * (1 + E) by positivity)
+  let Rn := max (max Rf Rc) (max Re Rb)
+  let l₀ := max 2 (max (Rn : ℝ) (max Rδ (max Rp (max Rl Rs))))
+  let C := max U M
+  refine ⟨l₀, d / 2 / 2, C, le_max_left .., by positivity, hUpos.trans_le (le_max_left ..), ?_⟩
+  intro n hn I₁ I₂ g₁ g₂ f ho l hl
+  have hN : 2 ≤ (n : ℤ) := by exact_mod_cast hn
+  obtain ⟨hI₁, hI₂, hord, hterm⟩ := powRare_orderedOffers ho
+  have hchart := ae_corContact_zero_chart_iff F hU.exp_moment hU.assumptionW.2 P hP μ hμ κ hκ
+    (powCompetition n I₁ I₂ g₁ g₂ f) hN hI₁ hI₂ hterm
+  change ∀ᵐ ω ∂P, ∀ h c : ℝ, 0 ≤ h → ∀ x : Vertex 1,
+    corContact 0 n I₁ I₂ g₁ g₂ f h c ω x ↔
+      (powCompetition n I₁ I₂ g₁ g₂ f).IsContact ω c h x at hchart
+  have hl₂ : 2 ≤ l := (le_max_left ..).trans hl
+  have hlpos : 0 < l := by linarith
+  have hl' : max (Rn : ℝ) (max Rδ (max Rp (max Rl Rs))) ≤ l :=
+    (le_max_right ..).trans hl
+  have hRn : (Rn : ℝ) ≤ l := (le_max_left ..).trans hl'
+  have hRδl : Rδ ≤ l := (le_max_left ..).trans ((le_max_right ..).trans hl')
+  have hRpl : Rp ≤ l := (le_max_left ..).trans (le_max_right _ _ |>.trans
+    (le_max_right _ _ |>.trans hl'))
+  have hRlRs : max Rl Rs ≤ l := (le_max_right _ _).trans ((le_max_right _ _).trans
+    ((le_max_right _ _).trans hl'))
+  have hL₀l : 1 ≤ L₀ * l := by nlinarith only [hL₀, hl₂, mul_nonneg (sub_nonneg.mpr hL₀) hlpos.le]
+  obtain ⟨J, hbase, hbase'⟩ := powRare_exists_dyadic hL₀l
+  let r (i : ℕ) : ℕ := 2 ^ (J + i)
+  have hrbase (i : ℕ) : ((2 ^ J : ℕ) : ℝ) ≤ r i := by
+    dsimp [r]
+    exact_mod_cast (Nat.pow_le_pow_right (by decide : 0 < (2 : ℕ)) (Nat.le_add_right J i))
+  have hrL (i : ℕ) : L₀ * l ≤ r i := hbase.trans (hrbase i)
+  have hrl (i : ℕ) : l ≤ r i :=
+    (by nlinarith only [hL₀, hlpos, mul_nonneg (sub_nonneg.mpr hL₀) hlpos.le] : l ≤ L₀ * l).trans (hrL i)
+  have hr₂ (i : ℕ) : 2 ≤ r i := by
+    exact_mod_cast (hl₂.trans (hrl i))
+  have hnr (i : ℕ) : Rn ≤ r i := by
+    exact_mod_cast (hRn.trans (hrl i))
+  have hcharge (m i : ℕ) (hm : (m : ℝ) ≤ C₀ * l) : L * (m + 1) ≤ (r i : ℝ) / 2 := by
+    have hh : (m : ℝ) + 1 ≤ (C₀ + 1) * l := by nlinarith only [hm, hl₂]
+    have hmul := mul_le_mul_of_nonneg_left hh (show 0 ≤ L by linarith)
+    have hLr := hrL i
+    dsimp [L₀] at hLr
+    nlinarith only [hmul, hLr, mul_nonneg hC₀.le hlpos.le, hlpos]
+  have hsupport (m i : ℕ) (hm : (m : ℝ) ≤ C₀ * l) : m + 4 ≤ r i := by
+    have hLr := hrL i
+    have hpos : 0 ≤ 2 * L * (C₀ + 1) * l := by positivity
+    have hml : (m : ℝ) + 4 ≤ r i := by
+      dsimp [L₀] at hLr
+      nlinarith only [hLr, hpos, hm, hl₂]
+    exact_mod_cast hml
+  have hrate (i : ℕ) : powRareRate b (r i) ≤ r i := by
+    have hlog := hRl (r i) (((le_max_left _ _).trans hRlRs).trans (hrl i))
+    have h := Real.one_le_rpow hlog hb.le
+    exact div_le_self (Nat.cast_nonneg _) h
+  have hfinite := powRare_ae_coarse_finite hDc hdc
+    (fun x hx r hr => (hc 0 n (by norm_num) hN x hx r hr).2)
+  let Fine (i : ℕ) := powRareFineEvent μ n K (r i) A a l M
+  let Bad (m i : ℕ) (x : Vertex 1) : Set (Config 1) :=
+    (Fine i x ∪ {ω | corInStrip 0 0 n x ∧ ¬corCoarse μ 0 n ε Bc Kc ω x (r i)}) ∪
+      {ω | (r i : ℝ) / 4 < powMoveCharge n m x ω}
+  let Good (m i : ℕ) (x : Vertex 1) : Set (Config 1) :=
+    {ω | corRegularAbove μ 0 n ε Bc Kc ω x (2 * r i)} ∩ Bad m i x
+  have hbadmeas (m i : ℕ) (x : Vertex 1) : MeasurableSet (Bad m i x) :=
+    ((powRareFineEvent_measurable ..).union (measurable_const.setOf.inter
+      (measurableSet_corCoarse μ 0 n ε Bc Kc x (r i)).compl)).union
+        (measurableSet_lt measurable_const (powRare_measurable_moveCharge n m x))
+  have hgoodmeas (m i : ℕ) (x : Vertex 1) : MeasurableSet (Good m i x) :=
+    (measurableSet_corRegularAbove ..).inter (hbadmeas m i x)
+  have hbadcongr (m : ℕ) (hm : (m : ℝ) ≤ C₀ * l) (i : ℕ) (x : Vertex 1) (ω ξ : Config 1)
+      (he : ∀ e ∈ corInternalEdges (corBox 0 x (W * r i)), ω e = ξ e) :
+      ω ∈ Bad m i x ↔ ξ ∈ Bad m i x := by
+    have restrict {s : ℕ} (hs : s ≤ W * r i) (e : Edge 1)
+        (he' : e ∈ corInternalEdges (corBox 0 x s)) : ω e = ξ e :=
+      he e fun z hz => corCoarse_box_mono hs (he' z hz)
+    have hF := powRareFineEvent_congr (μ := μ) (n := n) (K := K) (A := A) (a := a)
+      (l := l) (M := M) (hr₂ i) (restrict (Nat.mul_le_mul_right _ (le_max_right _ _)))
+    have hC := corCoarse_congr (μ := μ) (ε := ε) (C := Bc) (N := (n : ℤ))
+      (restrict (Nat.mul_le_mul_right _ (le_max_left _ _)))
+    have hWr : r i ≤ W * r i := by
+      simpa only [one_mul] using Nat.mul_le_mul_right (r i) hW
+    have hweight := powRare_moveCharge_congr (n := n) (restrict ((hsupport m i hm).trans hWr))
+    simp only [Bad, Fine, mem_union, mem_ofPred_eq, hF, hC, hweight]
+  have hrescale (i : ℕ) {e : ℝ} (he : d ≤ e) :
+      Real.exp (-(e * (r i : ℝ))) ≤ Real.exp (-(d * powRareRate b (r i))) := by
+    apply Real.exp_le_exp.mpr
+    exact neg_le_neg (mul_le_mul he (hrate i)
+      (powRareRate_nonneg _ (by have := hrl i; linarith)) (by linarith))
+  have hbadprob (m : ℕ) (hm : (m : ℝ) ≤ C₀ * l) (i : ℕ) (x : Vertex 1) :
+      P (Bad m i x) ≤ ENNReal.ofReal (D * Real.exp (-(d * powRareRate b (r i)))) := by
+    have hpoly : (r i : ℝ) ≤ Real.exp (df / (2 * M) * powRareRate b (r i)) := by
+      simpa only [Real.rpow_one] using hRp (r i) (hRpl.trans (hrl i))
+    have hfine := powRareFineEvent_measure (P := P) (μ := μ) (n := n) (K := K) (A := A) (a := a)
+      hl₂ (hrl i) hMpos hb.le hdf hDf hpoly (fun s hs y => by
+        have hδ := hRδ s (hRδl.trans hs)
+        have hRf : Rf ≤ s := by
+          exact_mod_cast ((show (Rf : ℝ) ≤ (Rn : ℝ) by
+            exact_mod_cast ((le_max_left Rf Rc).trans (le_max_left _ _))).trans (hRn.trans hs))
+        have hh := (hf s hRf (powDelta a s) hδ.1 hδ.2 n hn y).2
+        rw [show df * powDelta a s ^ 4 * (s : ℝ) = df * powRareRate b s by
+          rw [mul_assoc, powDelta, powRare_delta_four (show 1 < (s : ℝ) by linarith)]] at hh
+        simpa only [mul_assoc] using hh) x
+    have hfine' : P (Fine i x) ≤ ENNReal.ofReal
+        (18 * Df * Real.exp (-(d * powRareRate b (r i)))) := by
+      refine hfine.trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left ?_ (by positivity)))
+      exact Real.exp_le_exp.mpr (neg_le_neg (mul_le_mul_of_nonneg_right
+        (show d ≤ df / (2 * M) from min_le_left _ _)
+        (powRareRate_nonneg _ (by have := hrl i; linarith))))
+    have hcoarse : P {ω | corInStrip 0 0 n x ∧ ¬corCoarse μ 0 n ε Bc Kc ω x (r i)} ≤
+        ENNReal.ofReal (Dc * Real.exp (-(d * powRareRate b (r i)))) := by
+      by_cases hx : corInStrip 0 0 n x
+      · simp only [hx, true_and]
+        exact ((hc 0 n (by norm_num) hN x hx (r i)
+          (((le_max_right Rf Rc).trans (le_max_left _ _)).trans (hnr i))).2).trans
+          (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left
+            (hrescale i ((min_le_right _ _).trans (min_le_left _ _))) hDc.le))
+      · simp [hx]
+    have hweight : P {ω | (r i : ℝ) / 4 < powMoveCharge n m x ω} ≤
+        ENNReal.ofReal (Dw * Real.exp (-(d * powRareRate b (r i)))) := by
+      have hh := hw n m x ((r i : ℝ) / 2) (hcharge m i hm)
+      rw [show (r i : ℝ) / 2 / 2 = (r i : ℝ) / 4 by ring,
+        show dw * ((r i : ℝ) / 2) = dw / 2 * (r i : ℝ) by ring] at hh
+      exact hh.trans (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_left
+        (hrescale i ((min_le_right _ _).trans (min_le_right _ _))) hDw.le))
+    refine (measure_union_le _ _).trans (add_le_add
+      ((measure_union_le _ _).trans (add_le_add hfine' hcoarse)) hweight) |>.trans ?_
+    rw [← ENNReal.ofReal_add (by positivity) (by positivity),
+      ← ENNReal.ofReal_add (by positivity) (by positivity)]
+    apply ENNReal.ofReal_le_ofReal
+    dsimp [D]
+    ring_nf
+    exact le_rfl
+  have hm₀ (i : ℕ) : 1 ≤ B * (r i : ℝ) := by
+    have hi : (1 : ℝ) ≤ r i := by have := hrl i; linarith
+    nlinarith only [hB, hi, mul_nonneg (sub_nonneg.mpr hB) (sub_nonneg.mpr hi)]
+  have hmass (i : ℕ) :
+      corContactMass P 0 n I₁ I₂ g₁ g₂ f (B * r i) ≤
+        ENNReal.ofReal (E * Real.exp (E * (E * (r i : ℝ)) / Real.log (r i : ℝ) ^ a)) := by
+    have heq := corContactMass_zero_chart_eq F hU.exp_moment hU.assumptionW.2 P hP μ hμ κ hκ
+      (powCompetition n I₁ I₂ g₁ g₂ f) hN hI₁ hI₂ hterm (B * r i) (by linarith only [hm₀ i])
+    change corContactMass P 0 n I₁ I₂ g₁ g₂ f (B * r i) =
+      (powCompetition n I₁ I₂ g₁ g₂ f).contactMass P (B * r i) at heq
+    rw [heq]
+    refine (hcontact n hn I₁ I₂ g₁ g₂ f ho _ (hm₀ i)).trans (ENNReal.ofReal_le_ofReal ?_)
+    have hJE : Jc ≤ E := le_max_right _ _
+    have hBE : B ≤ E := le_max_left _ _
+    have hrad : (r i : ℝ) ≤ B * r i := by
+      simpa only [one_mul] using mul_le_mul_of_nonneg_right hB (Nat.cast_nonneg (r i))
+    have hlog : 0 < Real.log (r i : ℝ) := Real.log_pos (by have := hrl i; linarith)
+    have hlcomp : Real.log (r i : ℝ) ≤ Real.log (2 + B * r i) :=
+      Real.log_le_log (by positivity) (by linarith)
+    have hnum : Jc * (B * (r i : ℝ)) ≤ E * (E * (r i : ℝ)) :=
+      mul_le_mul hJE (mul_le_mul_of_nonneg_right hBE (Nat.cast_nonneg _)) (by positivity) (by linarith)
+    have hdiv := (div_le_div_of_nonneg_left (show 0 ≤ Jc * (B * (r i : ℝ)) by positivity)
+      (Real.rpow_pos_of_pos hlog a) (Real.rpow_le_rpow hlog.le hlcomp ha.le)).trans
+        (div_le_div_of_nonneg_right hnum (Real.rpow_nonneg hlog.le a))
+    exact mul_le_mul hJE (Real.exp_le_exp.mpr hdiv) (Real.exp_nonneg _) (by linarith)
+  have hseries (m : ℕ) (hm : (m : ℝ) ≤ C₀ * l) :
+      (∑' i, (r i : ℝ≥0∞) * powRareContactMass P n I₁ I₂ g₁ g₂ f (r i) (Good m i)) ≤
+        ENNReal.ofReal (C * Real.exp (-(d / 2 / 2 * l / Real.log l ^ (4 * a / 10)))) := by
+    refine le_trans ?_ ((hsum l ((le_max_right _ _).trans hRlRs) hl₂ J
+      (hrl 0 |>.trans_eq (by simp only [r, Nat.add_zero]))).trans (ENNReal.ofReal_le_ofReal ?_))
+    · apply ENNReal.tsum_le_tsum
+      intro i
+      have h := herase 0 n (by norm_num) hN I₁ I₂ g₁ g₂ f hord hterm (J + i) (r i)
+        (((le_max_left Re Rb).trans (le_max_right _ _)).trans (hnr i))
+        (by have := hrl i; linarith) le_rfl (Bad m i)
+        (ENNReal.ofReal (D * Real.exp (-(d * powRareRate b (r i)))))
+        (hbadmeas m i) (hbadcongr m hm i) (hbadprob m hm i)
+      exact (mul_le_mul_right h _).trans
+        (hRb (r i) (((le_max_right Re Rb).trans (le_max_right _ _)).trans (hnr i)) _ (hmass i))
+    · rw [show d / 2 / 2 * powRareRate b l = d / 2 / 2 * l / Real.log l ^ (4 * a / 10) by
+        simp only [b, powRareRate, mul_div_assoc]]
+      exact mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.exp_nonneg _)
+  have happly {j : ℕ} (hj : J ≤ j) :
+      r (j - J) = 2 ^ j := by
+    dsimp [r]
+    rw [show J + (j - J) = j by omega]
+  have hpow {i j : ℕ} (h : i ≤ j) : (2 : ℕ) ^ i ≤ 2 ^ j :=
+    Nat.pow_le_pow_right (by decide) h
+  constructor
+  · have hh₀ : 0 ≤ C₀ * l := by positivity
+    have hallow : C₀ * l ≤ (r 0 : ℝ) := by
+      have hh := hrL 0
+      have hpos : 0 ≤ 2 * L * (C₀ + 1) * l := by positivity
+      dsimp [L₀] at hh
+      nlinarith only [hh, hpos, hlpos]
+    let Fail (x : Vertex 1) : Set (Config 1) :=
+      {ω | ∃ y ∈ stripCompare_box x 1, ¬ PowRegularFrom μ n y K A a l ω}
+    have hrewrite : (∫⁻ lag : ℝ, ∑' x : Vertex 1, P {ω |
+        (powCompetition n I₁ I₂ g₁ g₂ f).IsContact ω lag (C₀ * l) x ∧ ω ∈ Fail x}) =
+        powRareContactMass P n I₁ I₂ g₁ g₂ f (C₀ * l) Fail := by
+      apply lintegral_congr
+      intro c
+      apply tsum_congr
+      intro x
+      apply measure_congr
+      filter_upwards [hchart] with ω hh
+      exact propext (and_congr (hh _ c hh₀ x).symm Iff.rfl)
+    change (∫⁻ lag : ℝ, ∑' x : Vertex 1, P {ω |
+      (powCompetition n I₁ I₂ g₁ g₂ f).IsContact ω lag (C₀ * l) x ∧ ω ∈ Fail x}) ≤ _
+    rw [hrewrite]
+    refine (powRare_contact_le_series P n I₁ I₂ g₁ g₂ f (C₀ * l) Fail r (Good 0)
+      (hgoodmeas 0) (fun i => (by decide : 1 ≤ 2).trans (hr₂ i)) ?_).trans (hseries 0 (by simpa using hh₀))
+    filter_upwards [hfinite] with ω hw c x hcont hfail
+    obtain ⟨y, hy, hybad⟩ := hfail
+    simp only [PowRegularFrom, not_forall] at hybad
+    obtain ⟨s, ⟨j, rfl⟩, hls, htest⟩ := hybad
+    let j₀ := max J j
+    have hJj₀ : J ≤ j₀ := le_max_left _ _
+    obtain ⟨k, hk, hreg, hkbad⟩ := powRare_promote_scale (j := j₀) (hw x hcont.1)
+    have hJk := hJj₀.trans hk
+    have hkr : (r 0 : ℝ) ≤ r (k - J) := by
+      simpa only [r, Nat.add_zero] using hrbase (k - J)
+    refine ⟨k - J, powRare_corContact_mono (hallow.trans hkr) hcont, ?_, ?_⟩
+    · simpa only [mem_ofPred_eq, happly hJk] using hreg
+    · rcases hkbad with rfl | hkbad
+      · apply Or.inl (Or.inl ?_)
+        have hsle : (2 : ℕ) ^ j ≤ r (j₀ - J) := by
+          rw [happly hJj₀]
+          exact hpow (le_max_right _ _)
+        have hcomp : (r (j₀ - J) : ℝ) ≤ M * ((2 ^ j : ℕ) : ℝ) := by
+          rw [happly hJj₀]
+          by_cases h : J ≤ j
+          · rw [show j₀ = j from max_eq_right h]
+            simpa only [one_mul] using mul_le_mul_of_nonneg_right hM (Nat.cast_nonneg (2 ^ j))
+          · rw [show j₀ = J from max_eq_left (by omega)]
+            exact hbase'.trans (by
+              rw [← mul_assoc]
+              change M * l ≤ M * ((2 ^ j : ℕ) : ℝ)
+              exact mul_le_mul_of_nonneg_left hls hMpos.le)
+        exact ⟨2 ^ j, hsle, hls, hcomp, y, hy, htest⟩
+      · exact Or.inl (Or.inr ⟨hcont.1, by simpa only [happly hJk] using hkbad⟩)
+  · intro m _hm₁ hm
+    have hcut : (r 0 : ℝ) ≤ C * l := by
+      have hbase'' : (r 0 : ℝ) ≤ M * l := by
+        simpa only [r, Nat.add_zero, M, mul_assoc] using hbase'
+      exact hbase''.trans (mul_le_mul_of_nonneg_right (le_max_right U M) hlpos.le)
+    have hrewrite : (∫⁻ lag : ℝ, ∫⁻ ω, ∑' x : Vertex 1,
+        if C * l < powMoveCharge n m x ω ∧
+          (powCompetition n I₁ I₂ g₁ g₂ f).IsContact ω lag (powMoveCharge n m x ω) x then
+          ENNReal.ofReal (powMoveCharge n m x ω) else 0 ∂P) =
+      (∫⁻ lag : ℝ, ∫⁻ ω, ∑' x : Vertex 1, if C * l < powMoveCharge n m x ω ∧
+        corContact 0 n I₁ I₂ g₁ g₂ f (powMoveCharge n m x ω) lag ω x then
+        ENNReal.ofReal (powMoveCharge n m x ω) else 0 ∂P) := by
+      apply lintegral_congr
+      intro c
+      apply lintegral_congr_ae
+      filter_upwards [hchart] with ω hh
+      apply tsum_congr
+      intro x
+      by_cases h : C * l < powMoveCharge n m x ω
+      · have ht : 0 ≤ powMoveCharge n m x ω :=
+          (show 0 ≤ C * l by positivity).trans h.le
+        exact if_congr (and_congr Iff.rfl (hh _ c ht x).symm) rfl rfl
+      · simp only [h, false_and, ite_false]
+    rw [hrewrite]
+    refine (powRare_weight_le_series P n I₁ I₂ g₁ g₂ f (C * l) (powMoveCharge n m) r
+      (Good m) (hgoodmeas m) ?_).trans (hseries m hm)
+    filter_upwards [hfinite] with ω hw c x hweight hcont
+    let t := powMoveCharge n m x ω
+    have ht : 1 ≤ t := (show (1 : ℝ) ≤ r 0 by have := hrl 0; linarith).trans
+      (hcut.trans hweight.le)
+    obtain ⟨j, hj, hj'⟩ := powRare_exists_dyadic ht
+    have hJj : J ≤ j := by
+      by_contra! h
+      have hh : ((2 ^ j : ℕ) : ℝ) ≤ r 0 := by
+        simpa only [r, Nat.add_zero] using (show ((2 ^ j : ℕ) : ℝ) ≤ ((2 ^ J : ℕ) : ℝ) by
+          exact_mod_cast hpow h.le)
+      exact (hcut.trans_lt hweight).not_ge (hj.trans hh)
+    obtain ⟨k, hk, hreg, hkbad⟩ := powRare_promote_scale (j := j) (hw x hcont.1)
+    have hJk := hJj.trans hk
+    have htk : t ≤ r (k - J) := hj.trans (by rw [happly hJk]; exact_mod_cast hpow hk)
+    refine ⟨k - J, htk, powRare_corContact_mono htk hcont, ?_, ?_⟩
+    · simpa only [mem_ofPred_eq, happly hJk] using hreg
+    · rcases hkbad with heq | hkbad
+      · subst k
+        apply Or.inr
+        change (r (j - J) : ℝ) / 4 < t
+        rw [happly hJj]
+        linarith
+      · exact Or.inl (Or.inr ⟨hcont.1, by simpa only [happly hJk] using hkbad⟩)
+
+end FPPCurvature
