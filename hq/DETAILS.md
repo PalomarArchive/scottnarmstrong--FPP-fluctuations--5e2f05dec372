@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:57 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:59 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -482,6 +482,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:57 | 204,810 | 1276 |
 | 2026-12-13 16:55 | 204,810 | 1276 |
 | 2026-12-13 16:53 | 204,810 | 1276 |
 | 2026-12-13 16:53 | 204,810 | 1276 |
@@ -511,7 +512,6 @@
 | 2026-12-13 16:12 | 204,810 | 1276 |
 | 2026-12-13 16:10 | 204,810 | 1276 |
 | 2026-12-13 16:08 | 204,810 | 1276 |
-| 2026-12-13 16:06 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -691,6 +691,7 @@
 | CX-HIT | G2b | · not started |
 | CX-INVOL | G2b | ✅ proved |
 | CX-LIST | G2b | ✅ proved |
+| CX-LOCAL | G2b | · not started |
 | CX-NONE | G2b | · not started |
 | CX-OUTSIDE | G2b | · not started |
 | CX-PRESERVE | G2b | · not started |
@@ -706,6 +707,7 @@
 | CX-VECTOR | G2b | · not started |
 | CX-XDEFS | G2b | ◐ conditional (finishing packet pending) |
 | CX-YDEFS | G2b | ◐ conditional (finishing packet pending) |
+| CX-YDEFS2 | G2b | · not started |
 | CX-YMAIN | G2b | · not started |
 | CZ-CHANGE | FOUND | ✅ proved |
 | CZ-COND | FOUND | ✅ proved |

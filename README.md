@@ -24,7 +24,7 @@ Gaussian white noise or Poisson noise):
 
 ## HQ — live status
 
-*Updated 2026-12-13 16:57 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 16:59 UTC (refreshed every few minutes).*
 
 Three campaigns run in this repository; the planar campaign works on its own branch.
 
@@ -32,7 +32,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
 | **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), proofs in progress: [exact Lean](hq/LATTICE-ROOTS.md) | 71 of 72 nodes proved · 0 conditional · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
-| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 72 of 197 packets proved (landed and audited) · 1 landed, audit pending · 55 conditional (finishing packet pending) · 14 in progress · 55 not started |
+| **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, branch `planar` | `paper/planar/planar.tex` on `planar` | 4 frozen (approved, D-24), proofs pending | 72 of 199 packets proved (landed and audited) · 1 landed, audit pending · 55 conditional (finishing packet pending) · 14 in progress · 57 not started |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -40,7 +40,7 @@ Three campaigns run in this repository; the planar campaign works on its own bra
 
 Third formalization in this repository, on its own branch `planar`, merged into `main` only when complete: the FPP agent's draft `planar.tex` v1 (pinned in `paper/planar/` on that branch, SHA-256 in `paper/planar/SHA256SUMS`). Hypotheses: i.i.d. weights with an exponential moment whose law is *useful* (mass at the minimum weight below 1/2 if the minimum is 0, below the oriented-percolation threshold p⃗_c otherwise). Plan: `notes/plan/PLANAR.md` (about 178,000 Lean lines, range 150k–215k). The draft has had no independent review: the formalization is the check.
 
-**Progress: 72 of 197 packets proved (landed and audited) · 1 landed, audit pending · 55 conditional (finishing packet pending) · 14 in progress · 55 not started · 101,604 Lean lines on `planar` (tip `551108b`) · block architects: 28 of 14 done, running: G2bF.**
+**Progress: 72 of 199 packets proved (landed and audited) · 1 landed, audit pending · 55 conditional (finishing packet pending) · 14 in progress · 57 not started · 101,604 Lean lines on `planar` (tip `551108b`) · block architects: 29 of 14 done.**
 
 ![planar progress](hq/progress-planar.svg)
 
@@ -114,21 +114,21 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| CB-POSVANISH | Sol medium | codex-2 | 7 min |
-| CC-DETOUR | Sol medium | codex-2 | 1 min |
-| CE-POSLEM | Sol medium | codex-2 | 14 min |
-| CE-VARIATION | Sol medium | codex-2 | 11 min |
-| CF-COMPARE | Sol medium | codex-2 | 11 min |
-| CG-EQUAL | Sol medium | codex-2 | 9 min |
-| CK-MOMENT | Sol medium | codex-2 | 8 min |
-| CK-RENEW | Sol medium | codex-2 | 3 min |
-| CK-TOTAL | Sol medium | codex-2 | 36 min |
-| CM-LATE | Sol medium | codex-2 | 33 min |
-| CM-LONG | Sol medium | codex-2 | 3 min |
-| CM-REPAIR | Sol medium | codex-2 | 45 min |
-| CM-STRICT | Sol medium | codex-2 | 33 min |
-| CM-TUBES | Sol medium | codex-2 | 2 min |
-| audit-AUD-PL18 | Opus | claude-3 | 0 min |
+| CB-POSVANISH | Sol medium | codex-2 | 9 min |
+| CC-DETOUR | Sol medium | codex-2 | 3 min |
+| CE-POSLEM | Sol medium | codex-2 | 16 min |
+| CE-VARIATION | Sol medium | codex-2 | 13 min |
+| CF-COMPARE | Sol medium | codex-2 | 13 min |
+| CG-EQUAL | Sol medium | codex-2 | 11 min |
+| CK-MOMENT | Sol medium | codex-2 | 10 min |
+| CK-RENEW | Sol medium | codex-2 | 5 min |
+| CK-TOTAL | Sol medium | codex-2 | 38 min |
+| CM-LATE | Sol medium | codex-2 | 35 min |
+| CM-LONG | Sol medium | codex-2 | 5 min |
+| CM-REPAIR | Sol medium | codex-2 | 47 min |
+| CM-STRICT | Sol medium | codex-2 | 35 min |
+| CM-TUBES | Sol medium | codex-2 | 4 min |
+| audit-AUD-PL18 | Opus | claude-3 | 2 min |
 
 ### Recent landings
 
