@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 16:55 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 16:57 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 16:56 | `4d2907d8c` | CC-SAVE, CM-ENDS |
 | 2026-12-13 16:55 | `eb4a593a0` | CD-WINFIN |
 | 2026-12-13 16:55 | `71ca70304` | CC-CLIP |
 | 2026-12-13 16:51 | `910e4e524` | CJ-JOIN |
@@ -481,6 +482,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 16:55 | 204,810 | 1276 |
 | 2026-12-13 16:53 | 204,810 | 1276 |
 | 2026-12-13 16:53 | 204,810 | 1276 |
 | 2026-12-13 16:51 | 204,810 | 1276 |
@@ -510,7 +512,6 @@
 | 2026-12-13 16:10 | 204,810 | 1276 |
 | 2026-12-13 16:08 | 204,810 | 1276 |
 | 2026-12-13 16:06 | 204,810 | 1276 |
-| 2026-12-13 16:04 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -550,7 +551,7 @@
 | CC-CLIP | C | ◐ conditional (finishing packet pending) |
 | CC-CONE | C | ✅ proved |
 | CC-DEFS | C | ✅ proved |
-| CC-DETOUR | C | · not started |
+| CC-DETOUR | C | ⏳ in progress |
 | CC-DUAL | C | ✅ proved |
 | CC-FINAL | C | ◐ conditional (finishing packet pending) |
 | CC-ITER | C | ◐ conditional (finishing packet pending) |
@@ -559,7 +560,7 @@
 | CC-ORIENT | C | ◐ conditional (finishing packet pending) |
 | CC-PIN | C | ◐ conditional (finishing packet pending) |
 | CC-SAME | C | ◐ conditional (finishing packet pending) |
-| CC-SAVE | C | · not started |
+| CC-SAVE | C | ◐ conditional (finishing packet pending) |
 | CC-SHAPE | C | ◐ conditional (finishing packet pending) |
 | CC-SHRINK | C | · not started |
 | CC-SIDE | C | ✅ proved |
@@ -652,7 +653,7 @@
 | CK-TOTAL | G1b | ⏳ in progress |
 | CK-TRIAL | G1b | ◐ conditional (finishing packet pending) |
 | CM-DEFS | G2a | ✅ proved |
-| CM-ENDS | G2a | · not started |
+| CM-ENDS | G2a | ◐ conditional (finishing packet pending) |
 | CM-GLUE | G2a | ✅ proved |
 | CM-GOOD | G2a | · not started |
 | CM-LATE | G2a | ⏳ in progress |
