@@ -30,7 +30,7 @@ These statements are fixed as four Lean theorems on the branch
 [`planar`](https://github.com/scottnarmstrong/FPP-fluctuations/tree/planar), where their proofs are being
 formalized; the live progress is below. The branch is merged into `main` when it is complete.
 
-**3. The KPZ scaling limit: not formalized.** The landscape paper gives a criterion for a random directed metric in one space dimension to
+**3. The KPZ scaling limit: not yet formalized.** The landscape paper gives a criterion for a random directed metric in one space dimension to
 have the law of the directed landscape. It applies the criterion to first-passage percolation on the square lattice,
 conditional on estimates listed in its Section 7.1. These estimates are drawn from paper 2. Under them, the full passage field converges, in characteristic
 coordinates, to the directed landscape, and the one-point fluctuations of the passage time have the reflected GUE
@@ -75,7 +75,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 | Continuum, $s^{1/3}$ with tails of exponent $3/2$ | 1 | proved: 4 root theorems, on `main` |
 | Lattice estimates (shape regularity, exponents, curvature implies $n^{1/3}$) | [`paper/lattice/`](paper/lattice/) | proved: 7 root theorems, on `main` |
 | Square lattice: $n^{1/3}$ fluctuations and positive curvature | 2 | in progress on `planar` (4 root statements fixed) |
-| KPZ scaling limit | 3 | not formalized |
+| KPZ scaling limit | 3 | not yet formalized |
 
 ## Repository layout
 
@@ -234,10 +234,11 @@ Full node table: [hq/DETAILS.md](hq/DETAILS.md).
 
 <!-- HQ:END -->
 
-## Author
+## Authors
 
-Scott Armstrong, CNRS and Laboratoire Jacques-Louis Lions, Sorbonne Université; Courant Institute School of
-Mathematics, Computing, and Data Science, New York University.
+- Scott Armstrong, CNRS and Laboratoire Jacques-Louis Lions, Sorbonne Université; Courant Institute School of
+  Mathematics, Computing, and Data Science, New York University.
+- Ahmed Bou-Rabee, Department of Mathematics, University of Pennsylvania.
 
 This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and
 innovation programme, grant agreement No. 101200828.
