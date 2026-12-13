@@ -71,3 +71,7 @@ Other files concern Poisson point models and a directed Gaussian action. Their a
 ## Encounters at many scales
 
 [Encounters v1](archive/20261213T064350Z/encounters.tex) combines the preceding two estimates and the arguments of Ties. An encounter has two near minimizers with disjoint prefixes and specified motion bounds. The expected number of fine locations admitting such an encounter grows more slowly than any fixed positive power. Theorem A bounds the expected number of locations where near minimizers of the same problem fail to intersect or to stay close at many scales. The test only uses paths satisfying the compactness condition of Section 1. Section 5 also treats a rare event that persists when a smaller cylinder is refreshed.
+
+## The response and the first common cut
+
+[Marks v1](archive/20261213T065129Z/marks.tex) compares two quantities associated to a layer and a transverse interval. One records the contribution to the change in expected minimum. The other records the first common cut of two selected paths. Theorem A gives the representation and total mass bounds, and Theorem B isolates the near minimizers that must be considered. Proposition 7.1 gives exact equality under stated matching conditions on the arrival and continuation values. Estimate (7.2) is still needed in this draft to deduce (R) of Response.

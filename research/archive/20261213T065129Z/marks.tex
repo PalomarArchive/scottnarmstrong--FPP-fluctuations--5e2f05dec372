@@ -1,0 +1,464 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.09in]{geometry}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage[hypertexnames=false,colorlinks=true,linktoc=all,linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink]{hyperref}
+\hypersetup{pdftitle={A comparison at the first common cut}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1em}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small A comparison at the first common cut}
+\fancyhead[R]{\small\thepage}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diff}{\mathop{}\!{\rm d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sd}{\operatorname{sd}}
+\newtheorem{thm}{Theorem}
+\renewcommand{\thethm}{\Alph{thm}}
+\newtheorem{prop}{Proposition}[section]
+\newtheorem{lemma}[prop]{Lemma}
+\newtheorem{cor}[prop]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\clip}{\operatorname{clip}}
+
+\newcommand{\Bw}{\mathcal B}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\HS}{\mathsf H}
+\newcommand{\LK}{\mathsf K}
+\newcommand{\DW}{\mathsf d}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cost}{\operatorname{val}}
+\newcommand{\sign}{\operatorname{sgn}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\LL}{\mathcal L}
+\title{A comparison at the first common cut\\in planar first-passage percolation}
+\author{\normalsize Research draft \quad\textbullet\quad Proposed proof for checking}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-1em}
+
+\noindent This paper localizes the response to a change in the distance between two groups of starts. We work with the independent layers of~\cite{resp} and its exact sum of comparisons with a terminal error. We give a signed quantity supported near competing paths and a second quantity supported at the first common cut of two optimal paths. The expected total mass in absolute value grows more slowly than any power of length. We show that both quantities can be restricted to locations satisfying geometric estimates at many radii. The paper concludes with a sufficient comparison between their laws for the curvature and fluctuation bounds of~\cite{resp}. That comparison is left open here. The proof uses the estimates proposed in the companion papers.
+
+\section{Setting and notation}\label{intro}
+Take independent nonnegative weights of common law~$\nu$ on the unoriented edges of the square lattice, and let~$m_*=\inf\operatorname{supp}\nu$. Assume
+\begin{equation}\label{use}\tag{U}
+ \E e^{b_*\tau_e}<\infty\quad\text{for some }b_*>0,\qquad
+ \begin{cases}
+  \nu(\{0\})<p_c &\text{if }m_*=0,\\
+  \nu(\{m_*\})<\vec p_c &\text{if }m_*>0.
+ \end{cases}
+\end{equation}
+The thresholds are for ordinary and oriented bond percolation. Write~$T$ for passage time, $\mu$ for the time constant and $g(t)=\mu(1,t)$. We use strict convexity and differentiability from~\cite{use}. Given~$|t|\le1$ let
+\[
+ p=g'(t),\qquad h(p)=\min_y\{g(y)-py\}=g(t)-pt,
+ \qquad t_p=t.
+\]
+Thus $h'(p)=-t_p$. For $s\ge1$ put
+\[
+ d_t(u)=\tfrac12(g(t+u)+g(t-u))-g(t),\qquad
+ s d_t(Q_s^2/s)=Q_s>0,\qquad W_s=Q_s^2 .
+\]
+When necessary we write~$Q_s(t)$ and~$W_s(t)$.
+
+\paragraph{Scales and tilts.}
+Let~$k$ be a large integer. Set
+\begin{equation}\label{sizes}
+ n=k^{20},\qquad L=k^{19},\qquad Q=Q_n,\qquad W=W_n,
+ \qquad d=\lfloor W_L\rfloor .
+\end{equation}
+The displacement of a group of starts will be~$d$. Fix~$0<\zeta<1/100$ and take
+\begin{equation}\label{length}
+ N=mL,\qquad M=\lceil n^{1+\zeta}/L\rceil,\qquad M\le m<2M.
+\end{equation}
+We will use the tilt window
+\begin{equation}\label{window}
+ q=p+x/Q,\qquad 0\le \iota x\le1,\qquad
+ \iota=\begin{cases}-1 & p\ge0,\\1 & p<0.\end{cases}
+\end{equation}
+In particular,~$|t_q|\le1$ for large~$n$. The one-sided choice will suffice even on the diagonals.
+
+\paragraph{Strip profile.}
+In a vertical strip of integer length~$s$ omit the vertical edges on its two faces, and let~$d_s(y,z)$ be the minimum cost from height~$y$ on its initial face to height~$z$ on the other. The argument list distinguishes the distance from the earlier second difference. Set
+\[
+ F_{s,q}(y)=\min_z\{d_s(y,z)-q(z-y)\}.
+\]
+Unless indicated otherwise face heights are integers. To form a layered profile~$F$ at length~$N$, use~$m$ independent such strips of length~$L$ and take
+\begin{equation}\label{layer}
+ F(y)=\min_{y_0=y,\,y_1,\dots,y_m}
+ \ \sum_{i=0}^{m-1}\big(d_L^{(i)}(y_i,y_{i+1})-q(y_{i+1}-y_i)\big).
+\end{equation}
+The path may backtrack in each strip. It crosses the joining columns exactly once. Both profiles are stationary under integer translations of their argument.
+
+\paragraph{Initial data.}
+Fix an exponent $a>0$. Take nonempty sets $I_A,I_B$ of integers in $[-n^aW,n^aW]$ with
+\begin{equation}\label{gap}
+ \min I_B-\max I_A\ge n^{-a}W.
+\end{equation}
+Take any real functions~$f_A,f_B$ on these sets. Put
+\begin{align*}
+ U_A&=\min_{y\in I_A}\{f_A(y)+F(y)\},
+ &U_B&=\min_{y\in I_B}\{f_B(y)+F(y)\},\\
+ U_A^d&=\min_{y\in I_A}\{f_A(y)+F(y-d)\},
+ &\Delta&=U_A-U_B .
+\end{align*}
+For a real lag~$c$ define
+\[
+ V_0(c)=\E\min(U_A,U_B+c),\qquad V_d(c)=\E\min(U_A^d,U_B+c).
+\]
+Expectations here are at fixed length~$N$. Define
+\begin{equation}\label{resp}
+ \mathcal R(\phi)=\frac1d\int_\R \phi(c/Q)\big(V_0(c)-V_d(c)\big)\diff c
+\end{equation}
+for real functions~$\phi$ with $|\phi|\le1$ and $\Lip(\phi)\le1$. This integral is absolutely convergent, as checked below.
+
+
+Take~$\min f_A=\min f_B=0$. Subtracting these minima only translates the lag and the test, with matching translation in~$\Delta$. We will choose~$\zeta,a>0$ small. The aim of~\cite{resp} is to prove that for some~$c_1>0$
+\begin{equation}\label{R}\tag{R}
+ |\RR(\phi)-\kappa_{n,t}\E\phi(\Delta/Q)|\le C n^{-c_1}
+\end{equation}
+with a common coefficient for all the data at fixed~$n,t$.
+
+\subsection{The two operations on a layer}
+
+Set~$\delta=q-p$, $P(v)=v_2-tv_1$ and~$\ell(v)=h(p)v_1+p v_2$. The reduced cost of a walk is the sum of its edge weights, with multiplicities, minus~$\ell$ of its displacement. We use the layer copies of~\cite{layers}, with zero-cost directed transitions at the cuts and arbitrary motion inside each layer. Define
+\begin{align*}
+ K_i(y,w)&=d_L^{(i)}(y,w)-Lh(p)-p(w-y),\qquad 0\le i<m,\\
+ D_0^J(y)&=f_J(y)+\delta y\quad(y\in I_J),\qquad J=A,B,\\
+ D_{i+1}^J(w)&=\min_y\{D_i^J(y)+K_i(y,w)\},\\
+ H_m(y)&=-\delta y,\qquad H_i(y)=\min_w\{K_i(y,w)+H_{i+1}(w)\}.
+\end{align*}
+Use~$+\infty$ at missing initial sites. Thus~$D_i^J$ and~$H_i$ are the arrival and continuation costs at cut~$i$ located at time~$iL$. Write
+\[
+ M_J=\min_y\{D_i^J(y)+H_i(y)\}=U_J-Nh(p),\qquad
+ V(b)=\min(M_A,M_B+b).
+\]
+In particular~$\Delta=M_A-M_B$. At lag~$b$ put
+\[
+ C_i(y)=\min(D_i^A(y),D_i^B(y)+b),\qquad
+ \alpha_i(y)=\one_{\{D_i^A(y)<D_i^B(y)+b\}} .
+\]
+At~$i\ge1$ this label is one on a lower interval with last height~$z_i(b)$ by the Monge property, allowing~$\pm\infty$ for full and empty. At~$i=0$ use the cutoff halfway between~$\max I_A$ and~$\min I_B$ rounded down. The missing sites have infinite cost. For~$i\ge1$, outside a countable set of lags in each sample, all comparisons are strict.
+
+For a finite integer cutoff~$z$ in layer~$i$, use the midpoint~$(u,v)$ of each edge in its own layer coordinates with~$u$ measured from cut~$i$. Translate the old edges with~$v-tu\le z+1/2$ down by~$d$, leave the others unchanged, and fill the gap from an independent auxiliary field. Use the same auxiliary field for all choices in that layer. Call the resulting reduced cost~$\widetilde K_i^z$. At~$+\infty$ translate everything, and at~$-\infty$ nothing. In taking the sum of comparisons only, we use the corresponding infinite cutoff for the change of weights if~$|z|>n^3$. This clipping does not affect its product law given the other layers, since the cutoff uses the past alone.
+
+Define
+\begin{align}
+ V_i^+(b)&=\min_w\{C_{i+1}(w)+H_{i+1}(w-d\alpha_{i+1}(w))\},\label{plus}\\
+ V_i^-(b)&=\min_{y,w}\{C_i(y)+
+       \widetilde K_i^{z_i(b)}(y-d\alpha_i(y),w)+H_{i+1}(w)\},\label{minus}\\
+ D_i^*(b)&=V_i^+(b)-V_i^-(b).\label{star}
+\end{align}
+By~\cite[Proposition~2.1]{resp},
+\begin{equation}\label{tel}
+ \RR(\phi)=\frac1d\sum_{i=0}^{m-1}
+ \E\int_{-n^4}^{n^4}\phi((b-\delta d)/Q)D_i^*(b)\diff b
+       + O(d/W+n^{-2}).
+\end{equation}
+The shift in the lag accounts for using~$p$ inside the layers with terminal tilt~$q$. The proof of~\eqref{tel} uses only the conditional law in the second term, so it allows the clipping above.
+
+For use with these formulas, an \emph{optional displacement} refers to the following relaxed path choices for each~$J$ separately, without the lag. In~\eqref{plus} allow either zero or~$-d$ at cut~$i+1$, and in~\eqref{minus} allow either at cut~$i$, using any specified translated layer~$\widetilde K_i^z$ there. The displacement itself has zero cost. Costs on each actual walk piece subtract~$\ell$ of that piece, and the original initial and terminal prices~$D_0^J,H_m$ are used. Include the ordinary walks. This family permits comparisons of labels using the same suffix even when it would be ineligible for one of the classes in~\eqref{plus} or~\eqref{minus}.
+
+
+
+\section{The quantities to compare}\label{results}
+
+Put~$b_L=(\log n)^{B_0}Q_L$ for a large fixed exponent~$B_0$. Take~$0<h_0<10^{-4}$ sufficiently small depending only on the law. We use
+\begin{equation}\label{choice}
+ \zeta=h_0/100,\qquad 0<a<\zeta/100 .
+\end{equation}
+Keep only the sites
+\[
+ \OO=\{o=(iL,jd):\ n^{1-h_0/16}\le iL<N/2,\quad |jd|\le n^3/2\}
+\]
+with integer~$i,j$. Associate to~$o$ the height interval~$J_o=[jd,(j+1)d)\cap\Z$. For~$|v|\le b_L$ set~$b=\Delta+v$. Require
+\begin{enumerate}
+\item the cutoff~$z=z_i(b)$ lies in~$J_o$, with all comparisons at cuts~$i,i+1$ strict,
+\item both~$|V_i^\pm(b)-V(b)|$ are at most~$b_L$,
+\item the two ordinary paths through the opposite sides of the cutoff have near-minimum values in the sense that
+\begin{equation}\label{gate}
+ D_i^A(z)+H_i(z)\le M_A+b_L,\qquad
+ D_i^B(z+1)+H_i(z+1)\le M_B+b_L .
+\end{equation}
+\end{enumerate}
+Write~$R_o(v)$ for~$D_i^*(b)$ if these conditions hold, and zero otherwise. Strictness conditions can always be taken up to null sets of the lag. Set
+\begin{equation}\label{X}
+ X_o=d^{-1}\int_{-b_L}^{b_L} R_o(v)\diff v,\qquad
+ X_o^{\rm abs}=d^{-1}\int_{-b_L}^{b_L}|R_o(v)|\diff v .
+\end{equation}
+For an individual layer the sum of~$X_o^{\rm abs}$ is bounded deterministically by~$4b_L^2/d$, since there is just one cutoff at any lag.
+
+For the other quantity take common independent continuous secondary edge costs uniform on~$[1,2]$, independent also of the original weights. Use the lexicographic minimum of the priced cost and the sum of secondary costs to select one optimal walk for each problem. Almost surely the selected paths are unique and simple in each layer. Indeed the usual length and location bounds ensure attainment, and distinct simple crossings between the two outside faces have distinct ordinary edge sets. A primary minimizer cannot be improved in the secondary criterion by retaining any loop. The selected paths share their continuation from every common vertex in a layer copy, since the terminal price is common. Let
+\[
+ Y_o=\one_{\{\text{first common cut is }i+1,\ 
+                 \text{height of the selected }A\text{ path at cut }i
+                  \text{ is in }J_o\}} .
+\]
+Here a common cut means equal sites at the two transitions, including equality of the final sites at~$m$. Equivalently, the sites differ at~$i$ and agree at~$i+1$. Put~$\Lambda_o=X_o^{\rm abs}+Y_o$.
+
+\begin{thm}\label{mass}
+Under~\eqref{use} with the choices above, for~$B_0$ sufficiently large and some~$c_1>0$, uniformly in the data,
+\begin{align}
+ \RR(\phi)&=\sum_{o\in\OO}\E[X_o\phi(\Delta/Q)]+O(n^{-c_1}),\label{sumX}\\
+ \E\phi(\Delta/Q)&=\sum_{o\in\OO}\E[Y_o\phi(\Delta/Q)]+O(n^{-c_1}),\label{sumY}\\
+ \sum_{o\in\OO}\E\Lambda_o&\le C_\theta n^\theta\quad\text{for every }\theta>0 .
+ \label{absmass}
+\end{align}
+\end{thm}
+
+Write~$P_o(y)=P(y-o)$ for a physical vertex~$y$. A useful range of radii is
+\begin{equation}\label{range}
+ r=2^j L\in[n^{1-h_0/4},n^{1-h_0/8}].
+\end{equation}
+For each~$o$ with~$\Lambda_o>0$ the two problems will admit an encounter in the sense of~\cite[Section~1]{enc} outside negligible exceptions. In particular two walks of slack~$(\log n)^{A_0}Q_L$ pass within~$(\log n)^{A_0} W_L$ of~$o$ at its cut with disjoint prefixes. Here~$A_0$ is fixed, sufficiently large after~$B_0$.
+
+\begin{thm}\label{good}
+For fixed~$T_0,D_0,\tau$ as in~\cite[Section~1]{enc} and any~$\omega_0>0$, there exist~$\sigma,c_2>0$ with the following conclusions. We may discard sample-location pairs with total expected~$\Lambda_o$ mass at most~$C n^{-c_2}$. Among the remaining pairs of positive mass,
+\begin{enumerate}
+\item the encounter condition holds and at least a fraction~$1-\omega_0$ of~\eqref{range} pass the two near-minimizer tests of~\cite[Theorem~A]{enc} with tolerance~$\sigma Q_r$,
+\item for~$J=A,B$, all ordinary walks and all walks using an optional displacement at the indicated layer with~$z\in J_o$, of priced cost at most~$M_J+4 b_L$, have sites at cut~$i$ within
+\begin{equation}\label{close}
+ n^{-h_0/2} W_r
+\end{equation}
+of~$o$ for every radius in~\eqref{range}. This holds on both sides of any displacement at this cut.
+\end{enumerate}
+One can also require the geometric estimates of~\cite[Theorem~B]{layers} with fixed parameters at the same fraction of radii, increasing the constants.
+\end{thm}
+
+The neighborhood in~\eqref{close} need not be of order~$W_L$. Its purpose is to control all competing paths in a much larger window when changing the exterior.
+
+
+\section{Localization of a nonzero layer comparison}\label{loc}
+
+As in~\cite{layers}, a polylogarithmic factor is at most~$C(\log n)^C$, and an event holds with overwhelming probability if its complement has probability~$O_D(n^{-D})$ for each~$D>0$ with no change to the event. In this section we use~$P_*$ for polylogarithmic factors which can increase between uses. Put~$t'=t_q$, and use primes on the scales and on the linear form to mean evaluation at~$t'$. The estimates of~\cite[Section~2]{layers} and~\cite[Section~3]{resp} give
+\begin{align}
+ c_3 s^{1/4}\le Q_s,\qquad
+ c_3(s/l)^{1/10}\le Q_s/Q_l&\le \sqrt{s/l}
+                 \qquad(1\le l\le s),\label{rat}\\
+ |t'-t|\le C W/n,\qquad Q_s'&\asymp Q_s\quad(s\le n),\qquad
+ Q_N'\le C \sqrt{N/n}\,Q .\label{near}
+\end{align}
+The first display holds at both slopes. In particular~$d/W\le C n^{-1/100}$ and~$Q_L/Q\le C n^{-1/200}$.
+
+\begin{lemma}\label{optional}
+With overwhelming probability the following hold simultaneously in all layers and for all finite~$|z|\le n^3$ and both infinite cutoffs in the optional choices.
+\begin{enumerate}
+\item Every minimum for one class in any of the fixed optional choices differs from~$M_J$ by at most~$P_* Q_L$. At any lag,
+\begin{equation}\label{uniform}
+ |V_i^\pm(b)-V(b)|\le P_* Q_L .
+\end{equation}
+\item For any fixed~$B_1$ and within~$(\log n)^{B_1}Q_L$ above~$M_J$, every such walk has all sites within height~$n^2$. Within layer~$i$ its transverse displacement at every visit from its initial site there is at most~$P_* W_L$. It can be made into an ordinary walk of slack~$P_* Q_L$ for~$J$ using the same cuts outside this layer, the same height before any displacement at~$i$, and the same height after any displacement at~$i+1$. The factors here may depend on~$B_1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For each fixed option the only changes are a product layer and possibly a shift at one joining column. Remove the shift by translating the future vertically. The resulting environment again has the independent product law. In reduced coordinates this translation changes the terminal price by at most~$|\delta|d\le C Q_L$. This observation applies to a fixed option for an entire group, and does not impose its label. In each resulting environment the optimal walks and those within any fixed polylogarithmic multiple of~$Q_L$ of the corresponding minimum satisfy~\cite[Proposition~5.1]{layers}, simultaneously by a polynomial union bound. Indeed each one is within that same amount of the optimum for its own starting point. This gives the stated height and layer motion bounds in view of~\eqref{near}, first relative to the minimum of each option. In any one layer and in any of the fields under consideration, all endpoint pairs in the stated polynomial height range with transverse displacement at most~$P_* W_L$ have minimum reduced cost of absolute value at most~$P_*' Q_L$, by the tests of~\cite[Section~2]{layers}. Increase the height range temporarily by~$2d$ to include the shifts.
+
+An optimal walk in one problem can thus be repaired in the other by replacing the one layer, retaining both neighboring pieces. This works between the ordinary problem and any option in either order. The required change of displacement in the layer is at most~$d$. The old piece has cost bounded below by the same uniform lower estimate. This proves the first assertion for the minima and then the repair statement for all the indicated walks by applying the motion bounds with the enlarged polylogarithmic tolerance.
+
+For the lower bound in~\eqref{uniform} remove the label restrictions and use the minimum estimates. For the upper bound we give a detail at the cut carrying the displacement. In~\eqref{minus} take the ordinary minimizing site for~$C_i+H_i$. With its assigned label use the modified layer from the required new height to the old next cut height, then continue unchanged. For~\eqref{plus} take the ordinary minimizing site for~$C_{i+1}+H_{i+1}$. A shift at this site changes the continuation cost by at most~$P_* Q_L$. Indeed repair the first layer of the continuation to the same next height using the uniform motion bounds for tilted optima from all possible starts in the height range. A minimum continuation from a fixed height satisfies the same bounds since it goes to a free tilted endpoint. For~$i+1=m$ the change is at most~$|\delta|d$. These choices give the upper bound.
+\end{proof}
+
+\begin{lemma}\label{strict}
+With overwhelming probability, for every layer~$i$ and almost every lag~$b$, if~$D_i^*(b)\ne0$ then~$i\ge1$, the cutoff~$z=z_i(b)$ is finite with~$|z|\le 2n^2$, and
+\begin{equation}\label{lag}
+ |b-\Delta|\le P_* Q_L,\qquad
+ D_i^A(z)+H_i(z)\le M_A+P_* Q_L,\quad
+ D_i^B(z+1)+H_i(z+1)\le M_B+P_* Q_L .
+\end{equation}
+Moreover the two ordinary witnesses for the last two values have edge-disjoint prefixes up to cut~$i$.
+\end{lemma}
+
+\begin{proof}
+Fix a lag with strict comparisons. Each minimizing walk in~\eqref{plus} or~\eqref{minus} is within~$P_* Q_L$ of the ordinary minimum for its own class after removing any lag. Indeed its charged value is at most~$V(b)+P_* Q_L$ and~$V(b)$ is at most the ordinary minimum of that class plus its lag. Apply Lemma~\ref{optional}. The layer motion and repair conclusions thus apply uniformly. We claim that if the cheaper of~\eqref{plus} and~\eqref{minus} is strictly cheaper, its minimizing walk has height~$y$ at cut~$i$, before displacement, with
+\begin{equation}\label{cutnear}
+ |y-z_i(b)|\le P_* W_L .
+\end{equation}
+
+Suppose first~$V_i^+< V_i^-$. Use a minimizing prefix to height~$w$ at~$i+1$ through~$y$ at~$i$. The prefix uses the same class at both cuts. This follows by optimality and strictness, or by the prescribed labels on the initial sites. If~$y$ is sufficiently far below the cutoff, the whole layer path lies below its separating line by the motion bound. It can be translated down by~$d$ in the modified layer with identical cost. The continuation in~\eqref{plus} is precisely the required one. If~$y$ is sufficiently far above the cutoff the path already works unchanged. The statements also hold for infinite cutoffs and for the clipping of remote cutoffs, by the height bounds. Either case would contradict strict improvement.
+
+Now suppose~$V_i^-< V_i^+$. Start the modified layer at~$y-d\alpha_i(y)$ and end at~$w$. Far from the cutoff the layer path can be put back in the original environment exactly, ending at~$w'=w+d\alpha_i(y)$. If~$\alpha_{i+1}(w')=\alpha_i(y)$, the first minimum is no greater than the second, a contradiction. Otherwise take an ordinary prefix minimizing~$C_{i+1}(w')$ and continue with the ordinary optimal suffix there. Its charged value is at most~$V(b)+P_* Q_L$ by the continuation change bound in Lemma~\ref{optional}. Its height~$y'$ at cut~$i$ has label opposite to that of~$y$, and~$|y'-y|\le P_* W_L$ by the two layer motion bounds. This proves~\eqref{cutnear} in all cases. For~$i=0$ it is impossible since every initial site is at distance at least~$n^{-a}W/2-1\gg P_*W_L$ from that cutoff.
+
+
+By repair there is now an ordinary charged walk through~$y$ with value at most~$V(b)+P_* Q_L$. Replace the layers immediately before and after the cut to go through~$z$ or~$z+1$ instead. The cost increase is at most~$P_* Q_L$ by the same uniform bounds. Minimizing the prefix there can only lower the cost, so
+\[
+ D_i^A(z)+H_i(z),\quad D_i^B(z+1)+b+H_i(z+1)\le V(b)+P_* Q_L .
+\]
+They are at least~$M_A,M_B+b$ respectively, giving~\eqref{lag}. If the two optimal prefixes met at a vertex in the same layer, exchanging their remaining portions to the two heights would give competitors with the same sum of charged costs, contradicting the two strict inequalities at~$z,z+1$. This proves disjointness.
+\end{proof}
+
+All the factors establishing~\eqref{uniform} and~\eqref{lag} can be chosen before~$B_0$. Fix~$B_0$ large enough to dominate them. A second application of Lemma~\ref{optional} with tolerance~$4b_L$ can use larger polylogarithmic factors.
+
+\section{An estimate for the entire length}\label{full}
+
+We will need a small power saving at the much larger length~$N$. The exponents in this section are independent of~$\zeta,a$. Let~$f$ be any prices on a nonempty finite set of initial heights with~$|y|\le W_N'$, with minimum zero, and with no other starts. Use the reduced cost for~$\ell'$ and a free terminal, adding~$f$ at the start. In this normalization the original problems use~$f_A$ and~$f_B$ respectively, up to a common deterministic constant. For~\eqref{choice} their supports are indeed in this window since
+\begin{equation}\label{ratioN}
+ Q_N'\ge c_4 n^{\zeta/10} Q
+\end{equation}
+by~\eqref{rat}--\eqref{near}.
+
+\begin{lemma}\label{long}
+Fix~$0<e_0<1/10$. For some~$h_e,c_e>0$ depending only on the law and~$e_0$, the following hold for the layered walks of slack~$n^{-e_0}Q_N'$ for these prices outside probability~$C n^{-c_e}$.
+\begin{enumerate}
+\item All their heights at each cut in~$[N n^{-h_e}, N-N n^{-h_e}]$ have diameter at most~$n^{-h_e}W_N'$.
+\item Each pair has a common ordinary edge between times~$N/4$ and~$N/3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Couple the layers with the ordinary strip. With overwhelming probability their respective minima differ by at most~$C n^{1/12}$ by~\cite[Lemma~3.1]{resp} and its proof, comparing the tilted profiles simultaneously at every start. The difference is~$o(n^{-e_0}Q_N')$. In the ordinary strip, with overwhelming probability every walk of slack~$2 n^{-e_0} Q_N'$ has absolute terminal offset from slope~$t'$ at most~$P_* W_N'$ and reduced cost at most~$P_* Q_N'$. Indeed the central choice at a site of price zero bounds the cost by the point and strip estimates from~\cite[Section~2]{prof}. For the location apply the free lower bound of~\cite[Proposition~3.1]{reg} over the bounded number of starting cells in the window. Thus the relevant layered walks, upon erasure within layers, are ordinary crossings of this slack, with the same cut heights.
+
+We describe the quantitative use of~\cite[Lemma~4.1]{ties} when the margins shrink. Put~$H=n^{h_e}$ with~$h_e$ sufficiently small and~$M=\lceil H^{40}\rceil$. With overwhelming probability the crossed paths after erasure satisfy the location, subpiece cost and motion bounds there from~\cite[Lemma~2.1]{ties} with parameter~$H$ and~$M$. The cost and endpoint conditions just established are absorbed by~$H$. Cover~$[N/H,N-N/H]$ by~$O(M)$ bands of length~$s\asymp N/M$ between~$N/(2H)$ and~$N-N/(2H)$. In each use the comparison boxes of~\cite[Proposition~3.2]{ties} of transverse half width~$2R W_s'$ with~$R W_s'= W_N'/(10H)$. The number of possible centers needed is polynomial in~$H$, since all visits have absolute offset at most~$C H W_N'$. Moreover~$1\le R\le C M$, $R Q_s'\ge C_5 H Q_N'$ with~$C_5$ arbitrarily large for large~$n$, by~\eqref{rat}. Two paths separated by more than~$W_N'/H$ at a column in a band supply a witness inside a box and a competitor avoiding the box by the motion bound~$C H M^{-\rho}W_N'$ with~$\rho=1/10$.
+
+Use the minimum avoiding that box for the exterior level in the cited comparison. Choose its integer parameter~$m_1=\lceil H^{C_6}\rceil$ with~$C_6$ sufficiently large that~$R\le m_1^\gamma$ and the exceptional probability after the polynomial union is at most~$H^{-1}$. Here~$\gamma>0$ is fixed there. Finally take~$h_e$ sufficiently small so that~$s\ge C m_1$ and~$2 n^{-e_0}Q_N'\le Q_s'/(20\sqrt{m_1})$. This is possible by~$Q_N'/Q_s'\le C\sqrt M$. This proves the diameter conclusion, in fact for all visits of these erased paths throughout the specified range. The original prices and the free terminal are allowed in the comparison. One can restrict to a deterministic large terminal window using the location bound and the central candidate.
+
+For the second assertion use crossings from last left visit before first right visit to that first right visit, in a fixed slightly smaller band within~$[N/4,N/3]$. To apply~\cite[Theorem~C]{ties}, use its parameter~$m_2=\lfloor n^\beta\rfloor$ with~$\beta>0$ small enough that the diameter bound just proved is at most~$m_2^{-2}$ times the transverse unit in this band, and the band length exceeds~$C m_2^2$. The required cost and location bounds at power~$m_2^\gamma$ follow outside a negligible exception by using the path control lemma once more with a smaller power of~$n$, above the polylogarithmic bounds. Thus edge-disjoint crossings are excluded outside the stated exception, proving the lemma.
+\end{proof}
+
+
+\section{Early and late terms}\label{end}
+
+Choose~$h_0$ as in Section~\ref{results}, less than the exponent~$h_e$ of Lemma~\ref{long} at~$e_0=1/1000$. This fixes~$\zeta,a$. In applying the lemma to either group, we can use the larger exceptional diameter~$n^{-h_0}W_N'$ and the smaller time interval with margins~$N n^{-h_0}$. Also
+\begin{equation}\label{smallDelta}
+ |\Delta|\le P_* n^{a/2} Q
+\end{equation}
+with overwhelming probability. In fact each of the two minima lies between the smallest and largest values of~$F$ on the union of the initial sets. Use the profile increment bound of~\cite[Theorem~A]{prof} and the layered comparison from~\cite[Lemma~3.1]{resp} with polynomial unions. The~$O(n^{1/12})$ repair error is smaller than~$Q$.
+
+Temporarily consider all layers, using the indicators defining~$X_o^{\rm abs},Y_o$ there, without the time restriction on~$\OO$, and with~$|jd|\le n^3/2$. In the initial layer take the contribution of the comparison to be zero by Lemma~\ref{strict} on its good event. The height restriction loses no contributions on the good events of Section~\ref{loc}. We first give a common description of the walks supplied by a positive mass at~$o$.
+
+If~$X_o^{\rm abs}>0$, use~\eqref{gate} and the disjointness argument of Lemma~\ref{strict}. If~$Y_o=1$ the two selected walks have disjoint prefixes by the common continuation property. Their heights at cut~$i$ differ by at most~$P_* W_L$ by~\cite[Proposition~5.1]{layers}, since they coincide at cut~$i+1$. Thus in either case on an event of overwhelming probability both walks are within~$P_* W_L$ of~$o$ at its cut and have slack at most~$b_L$. From~\cite[Proposition~5.1]{layers} with~\eqref{near}, they also satisfy the remaining motion condition in the encounter definition of~\cite{enc} wherever the required cuts are available. Fix~$A_0$ large enough for these statements, including the addition of the location error to the motion bounds. This gives encounters in any of the ranges of that paper used below, subject only to the required distance from the ends.
+
+\paragraph{Early layers.}
+If~$iL<n^{1-h_0/16}$ the two walks just described would start at distance at least~$n^{-a}W$ and reach distance at most~$P_* W_L$. But by the same motion bounds each would have transverse change at most
+\[
+ P_* W_{\max(L,iL)}\le C P_* n^{-h_0/80}W=o(n^{-a}W).
+\]
+Thus on the good events these layers make no contribution, including to~$Y$.
+
+\paragraph{A common problem at late layers.}
+Use the union of the two starting sets with their given prices as a single problem with the same free tilted terminal in the primed units of Lemma~\ref{long}. Put~$e_1=\zeta/40$. By~\eqref{ratioN} and~\eqref{smallDelta}, with overwhelming probability any walk of either problem of slack at most~$b_L$ has slack at most~$n^{-e_1}Q_N'/2$ in this common problem. By Lemma~\ref{long} at~$e_1$ there is some~$c_7>0$ such that
+\begin{equation}\label{late}
+ \PP(B_{\rm late})\le C n^{-c_7},
+\end{equation}
+where~$B_{\rm late}$ means there are two walks of slack~$n^{-e_1}Q_N'$ for the common problem with no shared edge between~$N/4$ and~$N/3$. Thus the selected paths have a common cut before time~$N/2$ except on this event and negligible exceptions. A common edge gives a common vertex in a layer copy and a common exit in the next cut. In particular with these exceptions exactly one~$Y_o$ in~$\OO$ equals one.
+
+\paragraph{Summing the late contributions.}
+We need the bound also with the mass of the comparisons. Take~$0<\epsilon_1<\min(c_7/4,1/100)$ fixed. If~$N-iL<n^{19/20+\epsilon_1}$, the number of such layers is at most~$C n^{\epsilon_1}$. On our good events, any positive mass supplies disjoint prefixes through time~$N/2$, so implies~$B_{\rm late}$. Use the deterministic polylogarithmic bound for the mass per layer and~\eqref{late}. This gives a negative power bound on the expected sum in these layers.
+
+For the other layers with~$iL\ge N/2$ use~\cite[Corollary~5.1]{enc}. To meet its distance requirement, take exponents there with
+\[
+ 19/20<1-\lambda_2<1-\lambda_1<19/20+\epsilon_1/2
+\]
+and its large-length parameter~$\upsilon>0$ small enough. Consider encounters at these layers with the property~\eqref{smallDelta}. They include the positive masses on our good events. In the proof of that corollary the terminal refresh has radius~$r_*\le n^{19/20+\theta/5}$, for arbitrarily small fixed~$\theta$. By~\cite[Lemma~3.1]{enc}, on the specified good refresh the infima change by at most~$C_\theta Q_{r_*}$ and there are two new walks of respective slack~$C_\theta Q_{r_*}$ with disjoint old prefixes until time~$iL-C_\theta r_*$. This time exceeds~$N/3$ for large~$n$. By~\eqref{rat},~\eqref{near},~\eqref{ratioN} and~\eqref{smallDelta}, the new walks have common-problem slack at most
+\[
+ |\Delta|+C_\theta' Q_{r_*}\le n^{-e_1} Q_N'.
+\]
+Here the infima of the original two problems are compared before the refresh. Thus the refresh forces~$B_{\rm late}$ in the new sample. The corollary and~\eqref{late} give a negative power bound on the expected number of these encounters. Multiplying by the deterministic polylogarithmic bound proves
+\begin{equation}\label{sumnoncentral}
+ \E\sum_{o\text{ outside the retained time range}}\Lambda_o\le C n^{-c_8}
+\end{equation}
+for some~$c_8>0$. All overwhelming exceptions are harmless because of the deterministic bounds and the polynomial number of layers.
+
+
+\section{Proof of the mass and location statements}\label{massproof}
+
+\begin{proof}[Proof of Theorem~\ref{mass}]
+By Section~\ref{end} we have~\eqref{sumY}. In the retained time range use the encoun\-ter definition of~\cite{enc} at
+\begin{equation}\label{radial}
+ \lambda_1=h_0/8,\qquad \lambda_2=h_0/4,\qquad \upsilon=h_0/32 .
+\end{equation}
+The required time margin is~$2n^{1-3h_0/32}$, smaller than the available margin. Theorem~B of that paper gives~\eqref{absmass} using the polylogarithmic bound per site and taking the exponent there smaller than~$\theta$. This uses the change to the common reduced form with separate endpoint prices~$D_0^J,H_m$, which preserves all slacks.
+
+In~\eqref{tel} the integrands in the bounded lag interval have moments of every fixed order bounded polynomially in~$n$, uniformly in the prices after normalization, by the proof of~\cite[Proposition~2.1]{resp}. In particular we may use the good events of Section~\ref{loc} with negligible error after summation and integration, by Cauchy--Schwarz. On them every nonzero contribution meets the requirements in~\eqref{X} by Lemmas~\ref{optional} and~\ref{strict}. Conversely~$[\Delta-b_L,\Delta+b_L]\subset[-n^4,n^4]$ by~\eqref{smallDelta}. Discard the end terms by~\eqref{sumnoncentral}. We can replace~$\phi((b-\delta d)/Q)$ by~$\phi(\Delta/Q)$ in the remaining sum with absolute error bounded by
+\[
+ \left(\frac{b_L}Q+\frac dW\right)\sum_{o\in\OO}\E X_o^{\rm abs}.
+\]
+This is bounded by a negative power by~\eqref{absmass} and~\eqref{rat}. This proves~\eqref{sumX}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{good}]
+The first item follows by~\cite[Theorem~A]{enc} at~\eqref{radial}, again using the polylogarithmic mass per site. The geometric estimates follow by the simultaneous conclusion in~\cite[Theorem~B]{layers}, with the exceptional exponent there sufficiently large. Use smaller exceptional fractions before taking the intersection.
+
+We verify that the diameter bound of Lemma~\ref{long} can be used after weighting. Write~$D_*=n^{-h_0}W_N'$. Consider the encounters in the retained range admitting a walk for one of the classes of slack~$P_* Q_L$ passing at distance greater than~$3 D_*$ from~$o$ at its cut. Here~$P_*$ is a fixed polylogarithmic bound, large enough for the repair in Lemma~\ref{optional} at tolerance~$4b_L$. Intersect this condition with the overwhelming probability motion bounds of~\cite[Proposition~5.1]{layers} for the walk, which apply by comparison with its own start. Use~\cite[Corollary~5.1]{enc} with event~$B$ that for at least one of the problems two walks of slack~$n^{-1/1000}Q_N'$ have diameter greater than~$D_*$ at a cut in~$[N n^{-h_0},N-N n^{-h_0}]$. This has probability bounded by a negative power by Lemma~\ref{long}. Our retained interval lies in this time range for large~$n$ by~\eqref{choice}.
+
+In the terminal refresh of that corollary the more distant walk avoids the refreshed cylinder. Indeed its motion from the cut of~$o$ over the whole time range of that cylinder, measured relative to~$t$, is at most~$P_*' W_{r_*}$ by the imposed bounds, including the motion within each layer. The transverse size of the cylinder is at most~$C_\theta W_{r_*}$ and~$P_*' W_{r_*}=o(D_*)$ by~\eqref{rat},~\eqref{ratioN} for small fixed~$\theta$. This walk therefore remains available. The restored encounter witness for the same problem is within~$C_\theta W_{r_*}$ of~$o$ at that cut. The change in either minimum and the slack of each restored witness are bounded by~$C_\theta Q_{r_*}$. Since
+\[
+ C_\theta Q_{r_*}+P_* Q_L=o(n^{-1/1000}Q_N'),
+\]
+the event~$B$ is forced by the prescribed refresh. The corollary thus gives a negative power bound on the expected count of these exceptional locations. This proves after weighting the asserted exclusion for ordinary walks with the indicated polylogarithmic slack.
+
+For optional displacements use Lemma~\ref{optional} to repair the walk keeping its cut~$i$ height before the displacement. The change to the other side is at most~$d$. Finally
+\[
+ \frac{W_N'}{W_r}\le C n^{\zeta+h_0/4},\qquad
+ 3D_*+d\le n^{-h_0/2} W_r
+\]
+for large~$n$ throughout~\eqref{range}, by~\eqref{rat}--\eqref{near}. This proves the second item.
+\end{proof}
+
+\paragraph{Use with the motion estimate.}
+For a retained pair in Theorem~\ref{good}, the ordinary walks in its second item, including the repairs in the proof with their enlarged slack, satisfy the fixed-scale motion estimates~\cite[(1.3)]{layers} at the indicated good radii. To check the starting offset in that argument, its proof in~\cite[Section~4.4]{layers} only requires the offset at the specified visit to be at most~$W_l$ throughout the doubling chain from~$l\ge r/B$ to the tested larger lengths, for fixed~$B$. This follows from~\eqref{close} and~\eqref{rat}. The larger length displacements from the visit are bounded by~\cite[Proposition~5.1]{layers} with fixed polylogarithmic factors. Thus in any fixed enlargement in time at those radii these walks stay in a fixed transverse window with bounded scaled cost on every part. The optional walks agree outside the single layer with the repaired pieces and have the local bounds of Lemma~\ref{optional} inside it. In particular the individual pieces in that layer can be taken to have absolute reduced cost at most~$P_* Q_L$ for a near minimizer, by replacement and the uniform layer bounds.
+
+
+\section{An exact comparison and a remaining estimate}\label{exact}
+
+We state a deterministic observation. Use two instances, denoting the second by bars. They use the same~$n,t$ and thus~$p,d$ but may have different tilts, lengths and prices. Identify a neighborhood of~$o$ in the first with one of~$\bar o$ in the second by integer translation in both coordinates, sending~$o$ to~$\bar o$. Take a region between two matched cuts, the first strictly earlier than layer~$i$, the other strictly later than this layer. Specify windows on both cuts. Assume the following conditions.
+\begin{enumerate}
+\item All ordinary and optional walks in the definition of Theorem~\ref{good}, item~2, with their indicated cost bound, pass through these windows and stay within the matched region between the cuts, in each instance. This condition includes all cutoffs in the respective cell.
+\item Within the region the interior costs of all allowed pieces agree after translation, including the translated-layer costs on corresponding edges for each cutoff in the cell. The secondary costs also agree on ordinary edges.
+\item On the earlier window the arrival values for~$J$ in the second instance equal those in the first plus a constant~$a_J$, and on the later window the continuation values have the analogous relation with constant~$a_H$. For lexicographically minimal costs the same assertion holds with additional constants for the secondary coordinates.
+\end{enumerate}
+Here equality of interior costs means equality on walks confined to the region. All displacements have the same size, and a translated cutoff is shifted by the vertical translation. The optional family includes all choices without regard to class labels.
+
+\begin{prop}\label{equal}
+With these conditions and unique lexicographic minimizing walks, we have
+\begin{equation}\label{invariance}
+ \bar M_J=M_J+a_J+a_H,\qquad
+ (\bar X_{\bar o},\bar X_{\bar o}^{\rm abs},\bar Y_{\bar o})
+             =(X_o,X_o^{\rm abs},Y_o).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Both ordinary minima can be calculated with the windows and interior restriction, giving the first equality. The same comparison of lexicographic minima identifies the selected interior walks and proves equality of~$Y$. In particular~$\bar\Delta=\Delta+a_A-a_B$. Match the two lags~$b=\Delta+v$ and~$\bar b=\bar\Delta+v$. For a fixed class, any ordinary or optional value through specified interior sites or using specified interior pieces, minimized at both exterior ends, agrees up to~$a_J+a_H$ if it is within~$4b_L$ above the corresponding~$M_J$ in one instance. Indeed first transfer the minimizing walk using the matched windows. Then any smaller competitor in the other instance also lies in this cost range and can be put back. The argument includes values far below the ordinary minima for optional walks. Equivalently one can work with the full set of interior pieces with exterior costs minimized and truncate their excesses from above at~$4b_L$.
+
+If the conditions in~\eqref{gate} hold at a strict cutoff~$z$ in the cell, both relevant values transfer. To check the labels at~$z,z+1$, compare with the other class using exactly the same ordinary continuation. Any competing prefix at or below the charged value there gives a full comparison within~$2b_L$ of its own class minimum or lower since~$|v|\le b_L$. Thus the two strict labels persist in both instances. They determine the cutoff by monotonicity. There are only countably many excluded lags.
+
+Finally, test each of the two minima~\eqref{plus}--\eqref{minus} at charged levels at most~$V(b)+b_L$. A path below such a level is at most~$b_L$ above its own class minimum before charging the lag. Its feasibility is determined by comparing its prefix with the rival prefix, using the very same suffix, including the same displacement and the same modified layer when applicable. Any prefix capable of changing the label gives an optional comparison in the permitted cost range. Thus after matching the two lags the same interior choices are eligible at all these levels, with the common charged shift~$a_A+a_H$. The reverse comparison holds as well. This proves equality of the filtered differences almost everywhere in~$v$, including the truncation by the lower levels~$V(b)-b_L$. Integration gives~\eqref{invariance}.
+\end{proof}
+
+\subsection{Comparison with one fixed problem}
+
+For each~$n,t$ take an independent second instance with~$q=p$, $m=M$, two singletons~$0,\lfloor W\rfloor$ of price zero, and the same definitions in Section~\ref{results}. Denote its quantities by bars. To prove~\eqref{R} it suffices to show, for some~$c_9>0$,
+\begin{equation}\label{needed}
+ \left|\sum_{o\in\OO,\ \bar o\in\bar\OO}
+ \E\left[\phi(\Delta/Q)
+        \big(X_o\bar Y_{\bar o}-Y_o\bar X_{\bar o}\big)\right]\right|
+       \le C n^{-c_9}.
+\end{equation}
+Indeed take~$\kappa_{n,t}=\sum_{\bar o}\E\bar X_{\bar o}$. The expression inside the absolute value is then~$\RR(\phi)-\kappa_{n,t}\E\phi(\Delta/Q)$ up to a negative power by independence and Theorem~\ref{mass}, using~\eqref{absmass} with an arbitrarily small exponent. By the same reasoning we may discard the exceptional pairs in Theorem~\ref{good} from either instance. The total absolute weight of the two families multiplied together is bounded in expectation by~$C_\theta n^\theta$ for every~$\theta>0$.
+
+Proposition~\ref{equal} describes a possible way to compare the two terms in~\eqref{needed}. Exchanging a region with suitable windows would interchange the quantities there. This would require a measure-preserving rule for the exchange, control of the change to~$\Delta$ in the test, and a sufficiently small contribution from pairs where the exchange is unavailable. The estimates here alone do not prove~\eqref{needed}.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{use} \emph{Shape regularity for useful laws in planar first-passage percolation}, companion research draft.
+\bibitem{reg} \emph{Curvature and conditional crossings in planar first-passage percolation}, companion research draft.
+\bibitem{prof} \emph{Tilted profiles and curvature in planar first-passage percolation}, companion research draft.
+\bibitem{ties} \emph{Near ties and disjoint crossings in planar first-passage percolation}, companion research draft.
+\bibitem{resp} \emph{Changing a gap between starts in planar first-passage percolation}, companion research draft.
+\bibitem{layers} \emph{Passage costs across layers in planar first-passage percolation}, companion research draft.
+\bibitem{enc} \emph{Competing paths at many scales in planar first-passage percolation}, companion research draft.
+\end{thebibliography}
+\end{document}
