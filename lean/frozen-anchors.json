@@ -1,162 +1,883 @@
 {
-  "schema_version": 1,
-  "manifest_state": "AUTHOR_APPROVED",
-  "seal_limits": {
-    "max_body_lines": 3,
-    "max_body_bytes": 240
+ "schema_version": 1,
+ "manifest_state": "AUTHOR_APPROVED",
+ "seal_limits": {
+  "max_body_lines": 3,
+  "max_body_bytes": 240
+ },
+ "anchors": [
+  {
+   "id": "thm_lintegral_exp_rpow_passageTime_le_of_isWhiteNoise_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-1",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:2b8d81a4c56c36b61d931f4c1be9f2c800199c5ed0b1d85dd019cba59f1046ce",
+    "range": "growth.tex:53-71"
+   },
+   "contract": {
+    "id": "fpp.A1.lintegral_exp_rpow_passageTime_le_of_isWhiteNoise",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/LintegralExpRpowPassageTimeLeOfIsWhiteNoise.lean",
+   "export": "FPPFluctuations.lintegral_exp_rpow_passageTime_le_of_isWhiteNoise",
+   "implementation": {
+    "module": "FPPFluctuations.Provider.LintegralExpRpowPassageTimeLeOfIsWhiteNoise",
+    "export": "FPPFluctuations.Provider.lintegral_exp_rpow_passageTime_le_of_isWhiteNoise"
+   },
+   "split_policy": {
+    "source_group": "fpp.thm.main",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-1"
+   },
+   "abi_sha256": "ec8b500812f527b4b537997f8242efddf82d6cf22271a1d3d0688808c479429e",
+   "definition_closure": [],
+   "state": "SEALED",
+   "prefix_sha256": "b5ff0e7d64fb98a934c9e14d45d56a111ebcbfa065c2fe88c8cfe0a0b1cd83e8",
+   "suffix_sha256": "264ad0916415c1cf440b612c7ed8e5d5b71e67edcdb12ca374b34dde96199c5c",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
   },
-  "anchors": [
+  {
+   "id": "thm_lintegral_exp_rpow_passageTime_le_of_isPoissonProcess_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-1",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:2b8d81a4c56c36b61d931f4c1be9f2c800199c5ed0b1d85dd019cba59f1046ce",
+    "range": "growth.tex:53-71"
+   },
+   "contract": {
+    "id": "fpp.A2.lintegral_exp_rpow_passageTime_le_of_isPoissonProcess",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/LintegralExpRpowPassageTimeLeOfIsPoissonProcess.lean",
+   "export": "FPPFluctuations.lintegral_exp_rpow_passageTime_le_of_isPoissonProcess",
+   "implementation": {
+    "module": "FPPFluctuations.Provider.LintegralExpRpowPassageTimeLeOfIsPoissonProcess",
+    "export": "FPPFluctuations.Provider.lintegral_exp_rpow_passageTime_le_of_isPoissonProcess"
+   },
+   "split_policy": {
+    "source_group": "fpp.thm.main",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-1"
+   },
+   "abi_sha256": "6d2ab8a7dd077d5150c06028bdb9ab37d8975183bf0774e01616896a6c5f54ed",
+   "definition_closure": [],
+   "state": "SEALED",
+   "prefix_sha256": "fe8f41424ae622efaf9a090af46c8001865b6e2f10ae417e338483382ab98b4b",
+   "suffix_sha256": "264ad0916415c1cf440b612c7ed8e5d5b71e67edcdb12ca374b34dde96199c5c",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "thm_variance_passageTime_le_rpow_of_isWhiteNoise_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-1",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:2b8d81a4c56c36b61d931f4c1be9f2c800199c5ed0b1d85dd019cba59f1046ce",
+    "range": "growth.tex:53-61,70"
+   },
+   "contract": {
+    "id": "fpp.A3.variance_passageTime_le_rpow_of_isWhiteNoise",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/VariancePassageTimeLeRpowOfIsWhiteNoise.lean",
+   "export": "FPPFluctuations.variance_passageTime_le_rpow_of_isWhiteNoise",
+   "implementation": {
+    "module": "FPPFluctuations.Provider.VariancePassageTimeLeRpowOfIsWhiteNoise",
+    "export": "FPPFluctuations.Provider.variance_passageTime_le_rpow_of_isWhiteNoise"
+   },
+   "split_policy": {
+    "source_group": "fpp.thm.main",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-1"
+   },
+   "abi_sha256": "3f590a80574455a270f9a14e000a16088d88929aef6e038eac48c0039ec80237",
+   "definition_closure": [],
+   "state": "SEALED",
+   "prefix_sha256": "3dc491eb23685d23b3b47aecb01a60c202301a345d9f64dca4a0b538c42704f6",
+   "suffix_sha256": "264ad0916415c1cf440b612c7ed8e5d5b71e67edcdb12ca374b34dde96199c5c",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "thm_variance_passageTime_le_rpow_of_isPoissonProcess_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-1",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:2b8d81a4c56c36b61d931f4c1be9f2c800199c5ed0b1d85dd019cba59f1046ce",
+    "range": "growth.tex:53-61,70"
+   },
+   "contract": {
+    "id": "fpp.A4.variance_passageTime_le_rpow_of_isPoissonProcess",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/VariancePassageTimeLeRpowOfIsPoissonProcess.lean",
+   "export": "FPPFluctuations.variance_passageTime_le_rpow_of_isPoissonProcess",
+   "implementation": {
+    "module": "FPPFluctuations.Provider.VariancePassageTimeLeRpowOfIsPoissonProcess",
+    "export": "FPPFluctuations.Provider.variance_passageTime_le_rpow_of_isPoissonProcess"
+   },
+   "split_policy": {
+    "source_group": "fpp.thm.main",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-1"
+   },
+   "abi_sha256": "48957a88fdfd7c03d108d7548bf897e104da7ff687ec7cb6a457d75c001cc0a2",
+   "definition_closure": [],
+   "state": "SEALED",
+   "prefix_sha256": "790843fd99f36122ec94ff29db683092e31463726bba3fd331ec8385fa0356e2",
+   "suffix_sha256": "264ad0916415c1cf440b612c7ed8e5d5b71e67edcdb12ca374b34dde96199c5c",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "def_lattice_vtx_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-17",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
+    "range": "intrinsic.tex:101-106"
+   },
+   "contract": {
+    "id": "fpp.lattice.def.vtx",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Lattice/Defs/Vtx.lean",
+   "export": "FPPLattice.vtx",
+   "split_policy": {
+    "source_group": "fpp.lattice.def.vtx",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-17"
+   },
+   "abi_sha256": "a422e3a5ed412c32e6e64d5e30c14f9bec8eedbb13f2053012b47e492bf88a9e",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "2cc4a8f7f7f1af8008336dc38fea079f8bede245dc3d30a64abf5057ed63b426"
+  },
+  {
+   "id": "def_lattice_pt2_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-17",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
+    "range": "intrinsic.tex:101-106"
+   },
+   "contract": {
+    "id": "fpp.lattice.def.pt2",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Lattice/Defs/Pt2.lean",
+   "export": "FPPLattice.pt2",
+   "split_policy": {
+    "source_group": "fpp.lattice.def.pt2",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-17"
+   },
+   "abi_sha256": "e2eb4718e7f26e7f7a26c0b357ece06175290432dbe7901b5179eea09f28b775",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "d255b52f971200e24b614457a7de740383c95d6cbcf3fd42ae3788dc60c82619"
+  },
+  {
+   "id": "def_lattice_slopeCost_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-17",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
+    "range": "intrinsic.tex:101-103"
+   },
+   "contract": {
+    "id": "fpp.lattice.def.slopeCost",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Lattice/Defs/SlopeCost.lean",
+   "export": "FPPLattice.slopeCost",
+   "split_policy": {
+    "source_group": "fpp.lattice.def.slopeCost",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-17"
+   },
+   "abi_sha256": "4152e35757bb4535af494cd47d6cc0fbf1fcf148035da8951a4bbd8c2349f6e5",
+   "definition_closure": [
     {
-      "id": "thm_lintegral_exp_rpow_passageTime_le_of_isWhiteNoise_v1",
-      "kind": "theorem",
-      "author_approval": {
-        "approved_by": "Scott Armstrong",
-        "approved_at": "2026-12-13",
-        "approval_ref": "lean/ledger/DECISIONS.md#D-1",
-        "approval_version": "1"
-      },
-      "source": {
-        "revision": "sha256:2b8d81a4c56c36b61d931f4c1be9f2c800199c5ed0b1d85dd019cba59f1046ce",
-        "range": "growth.tex:53-71"
-      },
-      "contract": {
-        "id": "fpp.A1.lintegral_exp_rpow_passageTime_le_of_isWhiteNoise",
-        "version": "1"
-      },
-      "path": "FPPFluctuations/Frozen/LintegralExpRpowPassageTimeLeOfIsWhiteNoise.lean",
-      "export": "FPPFluctuations.lintegral_exp_rpow_passageTime_le_of_isWhiteNoise",
-      "implementation": {
-        "module": "FPPFluctuations.Provider.LintegralExpRpowPassageTimeLeOfIsWhiteNoise",
-        "export": "FPPFluctuations.Provider.lintegral_exp_rpow_passageTime_le_of_isWhiteNoise"
-      },
-      "split_policy": {
-        "source_group": "fpp.thm.main",
-        "mode": "INDEPENDENT_BY_AUTHOR",
-        "ruling_ref": "lean/ledger/DECISIONS.md#D-1"
-      },
-      "abi_sha256": "ec8b500812f527b4b537997f8242efddf82d6cf22271a1d3d0688808c479429e",
-      "definition_closure": [],
-      "state": "SEALED",
-      "prefix_sha256": "b5ff0e7d64fb98a934c9e14d45d56a111ebcbfa065c2fe88c8cfe0a0b1cd83e8",
-      "suffix_sha256": "264ad0916415c1cf440b612c7ed8e5d5b71e67edcdb12ca374b34dde96199c5c",
-      "draft_allowlist": {
-        "frozen_paths": [],
-        "audit_paths": []
-      }
-    },
-    {
-      "id": "thm_lintegral_exp_rpow_passageTime_le_of_isPoissonProcess_v1",
-      "kind": "theorem",
-      "author_approval": {
-        "approved_by": "Scott Armstrong",
-        "approved_at": "2026-12-13",
-        "approval_ref": "lean/ledger/DECISIONS.md#D-1",
-        "approval_version": "1"
-      },
-      "source": {
-        "revision": "sha256:2b8d81a4c56c36b61d931f4c1be9f2c800199c5ed0b1d85dd019cba59f1046ce",
-        "range": "growth.tex:53-71"
-      },
-      "contract": {
-        "id": "fpp.A2.lintegral_exp_rpow_passageTime_le_of_isPoissonProcess",
-        "version": "1"
-      },
-      "path": "FPPFluctuations/Frozen/LintegralExpRpowPassageTimeLeOfIsPoissonProcess.lean",
-      "export": "FPPFluctuations.lintegral_exp_rpow_passageTime_le_of_isPoissonProcess",
-      "implementation": {
-        "module": "FPPFluctuations.Provider.LintegralExpRpowPassageTimeLeOfIsPoissonProcess",
-        "export": "FPPFluctuations.Provider.lintegral_exp_rpow_passageTime_le_of_isPoissonProcess"
-      },
-      "split_policy": {
-        "source_group": "fpp.thm.main",
-        "mode": "INDEPENDENT_BY_AUTHOR",
-        "ruling_ref": "lean/ledger/DECISIONS.md#D-1"
-      },
-      "abi_sha256": "6d2ab8a7dd077d5150c06028bdb9ab37d8975183bf0774e01616896a6c5f54ed",
-      "definition_closure": [],
-      "state": "SEALED",
-      "prefix_sha256": "fe8f41424ae622efaf9a090af46c8001865b6e2f10ae417e338483382ab98b4b",
-      "suffix_sha256": "264ad0916415c1cf440b612c7ed8e5d5b71e67edcdb12ca374b34dde96199c5c",
-      "draft_allowlist": {
-        "frozen_paths": [],
-        "audit_paths": []
-      }
-    },
-    {
-      "id": "thm_variance_passageTime_le_rpow_of_isWhiteNoise_v1",
-      "kind": "theorem",
-      "author_approval": {
-        "approved_by": "Scott Armstrong",
-        "approved_at": "2026-12-13",
-        "approval_ref": "lean/ledger/DECISIONS.md#D-1",
-        "approval_version": "1"
-      },
-      "source": {
-        "revision": "sha256:2b8d81a4c56c36b61d931f4c1be9f2c800199c5ed0b1d85dd019cba59f1046ce",
-        "range": "growth.tex:53-61,70"
-      },
-      "contract": {
-        "id": "fpp.A3.variance_passageTime_le_rpow_of_isWhiteNoise",
-        "version": "1"
-      },
-      "path": "FPPFluctuations/Frozen/VariancePassageTimeLeRpowOfIsWhiteNoise.lean",
-      "export": "FPPFluctuations.variance_passageTime_le_rpow_of_isWhiteNoise",
-      "implementation": {
-        "module": "FPPFluctuations.Provider.VariancePassageTimeLeRpowOfIsWhiteNoise",
-        "export": "FPPFluctuations.Provider.variance_passageTime_le_rpow_of_isWhiteNoise"
-      },
-      "split_policy": {
-        "source_group": "fpp.thm.main",
-        "mode": "INDEPENDENT_BY_AUTHOR",
-        "ruling_ref": "lean/ledger/DECISIONS.md#D-1"
-      },
-      "abi_sha256": "3f590a80574455a270f9a14e000a16088d88929aef6e038eac48c0039ec80237",
-      "definition_closure": [],
-      "state": "SEALED",
-      "prefix_sha256": "3dc491eb23685d23b3b47aecb01a60c202301a345d9f64dca4a0b538c42704f6",
-      "suffix_sha256": "264ad0916415c1cf440b612c7ed8e5d5b71e67edcdb12ca374b34dde96199c5c",
-      "draft_allowlist": {
-        "frozen_paths": [],
-        "audit_paths": []
-      }
-    },
-    {
-      "id": "thm_variance_passageTime_le_rpow_of_isPoissonProcess_v1",
-      "kind": "theorem",
-      "author_approval": {
-        "approved_by": "Scott Armstrong",
-        "approved_at": "2026-12-13",
-        "approval_ref": "lean/ledger/DECISIONS.md#D-1",
-        "approval_version": "1"
-      },
-      "source": {
-        "revision": "sha256:2b8d81a4c56c36b61d931f4c1be9f2c800199c5ed0b1d85dd019cba59f1046ce",
-        "range": "growth.tex:53-61,70"
-      },
-      "contract": {
-        "id": "fpp.A4.variance_passageTime_le_rpow_of_isPoissonProcess",
-        "version": "1"
-      },
-      "path": "FPPFluctuations/Frozen/VariancePassageTimeLeRpowOfIsPoissonProcess.lean",
-      "export": "FPPFluctuations.variance_passageTime_le_rpow_of_isPoissonProcess",
-      "implementation": {
-        "module": "FPPFluctuations.Provider.VariancePassageTimeLeRpowOfIsPoissonProcess",
-        "export": "FPPFluctuations.Provider.variance_passageTime_le_rpow_of_isPoissonProcess"
-      },
-      "split_policy": {
-        "source_group": "fpp.thm.main",
-        "mode": "INDEPENDENT_BY_AUTHOR",
-        "ruling_ref": "lean/ledger/DECISIONS.md#D-1"
-      },
-      "abi_sha256": "48957a88fdfd7c03d108d7548bf897e104da7ff687ec7cb6a457d75c001cc0a2",
-      "definition_closure": [],
-      "state": "SEALED",
-      "prefix_sha256": "790843fd99f36122ec94ff29db683092e31463726bba3fd331ec8385fa0356e2",
-      "suffix_sha256": "264ad0916415c1cf440b612c7ed8e5d5b71e67edcdb12ca374b34dde96199c5c",
-      "draft_allowlist": {
-        "frozen_paths": [],
-        "audit_paths": []
-      }
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Pt2.lean",
+     "sha256": "d255b52f971200e24b614457a7de740383c95d6cbcf3fd42ae3788dc60c82619"
     }
-  ]
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "f7e485dc03093a58f4c251626e183e9038338a4535da21a796b59783271abc81"
+  },
+  {
+   "id": "def_lattice_secondDiff_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-17",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
+    "range": "intrinsic.tex:101-105"
+   },
+   "contract": {
+    "id": "fpp.lattice.def.secondDiff",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Lattice/Defs/SecondDiff.lean",
+   "export": "FPPLattice.secondDiff",
+   "split_policy": {
+    "source_group": "fpp.lattice.def.secondDiff",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-17"
+   },
+   "abi_sha256": "904fabef3c82b33aa9498468cd8336150b66509899af735a4d1f16412ce47da9",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Pt2.lean",
+     "sha256": "d255b52f971200e24b614457a7de740383c95d6cbcf3fd42ae3788dc60c82619"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/SlopeCost.lean",
+     "sha256": "f7e485dc03093a58f4c251626e183e9038338a4535da21a796b59783271abc81"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "cc69ba444b93b4dfc82c318e7abfbd824033b28b889109c762c0ceed37bc3b62"
+  },
+  {
+   "id": "def_lattice_scaleR_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-17",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
+    "range": "intrinsic.tex:101-106"
+   },
+   "contract": {
+    "id": "fpp.lattice.def.scaleR",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Lattice/Defs/ScaleR.lean",
+   "export": "FPPLattice.scaleR",
+   "split_policy": {
+    "source_group": "fpp.lattice.def.scaleR",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-17"
+   },
+   "abi_sha256": "8f6b10c8c5bb7cf40ba00111fa370a40875b5db2dbfc33f8e0bfb5afd32fe5e6",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Pt2.lean",
+     "sha256": "d255b52f971200e24b614457a7de740383c95d6cbcf3fd42ae3788dc60c82619"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/SecondDiff.lean",
+     "sha256": "cc69ba444b93b4dfc82c318e7abfbd824033b28b889109c762c0ceed37bc3b62"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/SlopeCost.lean",
+     "sha256": "f7e485dc03093a58f4c251626e183e9038338a4535da21a796b59783271abc81"
+    }
+   ],
+   "state": "SEALED",
+   "full_file_sha256": "7a49f4c8b24d9e3c7ee1ea580bd37987ef331ec9b493f2afbf74375263280825"
+  },
+  {
+   "id": "def_lattice_minWeight_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-17",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
+    "range": "intrinsic.tex:87-99"
+   },
+   "contract": {
+    "id": "fpp.lattice.def.minWeight",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Lattice/Defs/MinWeight.lean",
+   "export": "FPPLattice.minWeight",
+   "split_policy": {
+    "source_group": "fpp.lattice.def.minWeight",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-17"
+   },
+   "abi_sha256": "a798db5b79b87824fd4bbb20825582536c90618f1110aaad4806a909157b03bd",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "47cc98f57bca913340b3b4d4095b51cdb722368e5b2e5edd2dfc52aa2af4cbf0"
+  },
+  {
+   "id": "def_lattice_IsC1HolderOnCircle_v1",
+   "kind": "definition",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-17",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
+    "range": "intrinsic.tex:101-106; regularity.tex:107-113"
+   },
+   "contract": {
+    "id": "fpp.lattice.def.IsC1HolderOnCircle",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Lattice/Defs/IsC1HolderOnCircle.lean",
+   "export": "FPPLattice.IsC1HolderOnCircle",
+   "split_policy": {
+    "source_group": "fpp.lattice.def.IsC1HolderOnCircle",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-17"
+   },
+   "abi_sha256": "cd05dcce51fb4d19cf662dd626fa8edc8221adb687b3433b1197889c6e8e6b6e",
+   "definition_closure": [],
+   "state": "SEALED",
+   "full_file_sha256": "6a646239478808f9a6c703be6d6942cdef989a0be6814d735d77276f2a04b4fb"
+  },
+  {
+   "id": "thm_lattice_scaleR_spec_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-17",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
+    "range": "intrinsic.tex:101-106"
+   },
+   "contract": {
+    "id": "fpp.lattice.scaleR_spec",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Lattice/ScaleRSpec.lean",
+   "export": "FPPLattice.scaleR_spec",
+   "implementation": {
+    "module": "FPPFluctuations.Lattice.Scale",
+    "export": "FPPLattice.Provider.scaleR_spec"
+   },
+   "split_policy": {
+    "source_group": "fpp.lattice.scaleR",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-17"
+   },
+   "abi_sha256": "e8124823a4f2054d54688e91ad6139392d920f26d5bea7f4536d6bf8a5c35542",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Pt2.lean",
+     "sha256": "d255b52f971200e24b614457a7de740383c95d6cbcf3fd42ae3788dc60c82619"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/ScaleR.lean",
+     "sha256": "7a49f4c8b24d9e3c7ee1ea580bd37987ef331ec9b493f2afbf74375263280825"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/SecondDiff.lean",
+     "sha256": "cc69ba444b93b4dfc82c318e7abfbd824033b28b889109c762c0ceed37bc3b62"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/SlopeCost.lean",
+     "sha256": "f7e485dc03093a58f4c251626e183e9038338a4535da21a796b59783271abc81"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "dd9f6fb3e61d39977af4a101dec5159a84936bddca8655856f49ee62044e7415",
+   "suffix_sha256": "9067539481ee0e1477c5cc23572f354149b8f3bc887f5282caf875c94999524d",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "thm_lattice_scaleR_unique_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-17",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
+    "range": "intrinsic.tex:101-106"
+   },
+   "contract": {
+    "id": "fpp.lattice.scaleR_unique",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Lattice/ScaleRUnique.lean",
+   "export": "FPPLattice.scaleR_unique",
+   "implementation": {
+    "module": "FPPFluctuations.Lattice.Scale",
+    "export": "FPPLattice.Provider.scaleR_unique"
+   },
+   "split_policy": {
+    "source_group": "fpp.lattice.scaleR",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-17"
+   },
+   "abi_sha256": "94cf7b4db5655b26770f030e03ff5f653e3e605abd3e691e4e473476de9baf9f",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Pt2.lean",
+     "sha256": "d255b52f971200e24b614457a7de740383c95d6cbcf3fd42ae3788dc60c82619"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/ScaleR.lean",
+     "sha256": "7a49f4c8b24d9e3c7ee1ea580bd37987ef331ec9b493f2afbf74375263280825"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/SecondDiff.lean",
+     "sha256": "cc69ba444b93b4dfc82c318e7abfbd824033b28b889109c762c0ceed37bc3b62"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/SlopeCost.lean",
+     "sha256": "f7e485dc03093a58f4c251626e183e9038338a4535da21a796b59783271abc81"
+    }
+   ],
+   "state": "SEALED",
+   "prefix_sha256": "1f73b923d4a94c402dc49f6e6b6b5f2fa95579efb56b0c91fc25efc766bc613b",
+   "suffix_sha256": "9067539481ee0e1477c5cc23572f354149b8f3bc887f5282caf875c94999524d",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "thm_lattice_A-L1D_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-17",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:efd07f9f7f52dc1aa1480f3f418c9001a15a0aef7a314dba2f393d2c5f434491",
+    "range": "regularity.tex:105-113"
+   },
+   "contract": {
+    "id": "fpp.lattice.A-L1D",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Lattice/EvariancePassageTimeRpowBoundsOfAtomLtHalf.lean",
+   "export": "FPPLattice.evariance_passageTime_rpow_bounds_of_atom_lt_half",
+   "implementation": {
+    "module": "FPPFluctuations.Provider.Lattice.EvariancePassageTimeRpowBoundsOfAtomLtHalf",
+    "export": "FPPLattice.Provider.evariance_passageTime_rpow_bounds_of_atom_lt_half"
+   },
+   "split_policy": {
+    "source_group": "fpp.lattice.regularity.main",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-17"
+   },
+   "abi_sha256": "ba259bc1795ef2aceb50857b3865794842ee708f81dcab7972426c5d6761aa4d",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/MinWeight.lean",
+     "sha256": "47cc98f57bca913340b3b4d4095b51cdb722368e5b2e5edd2dfc52aa2af4cbf0"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "adbb2b27c06612dacbc1d834842ca6910fde1c702869f6da767309e2e9b570b8",
+   "suffix_sha256": "9067539481ee0e1477c5cc23572f354149b8f3bc887f5282caf875c94999524d",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "thm_lattice_A-L2D_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-17",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:efd07f9f7f52dc1aa1480f3f418c9001a15a0aef7a314dba2f393d2c5f434491",
+    "range": "regularity.tex:105-113"
+   },
+   "contract": {
+    "id": "fpp.lattice.A-L2D",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Lattice/IsC1HolderOnCircleTimeConstantOfAtomLtHalf.lean",
+   "export": "FPPLattice.isC1HolderOnCircle_timeConstant_of_atom_lt_half",
+   "implementation": {
+    "module": "FPPFluctuations.Provider.Lattice.IsC1HolderOnCircleTimeConstantOfAtomLtHalf",
+    "export": "FPPLattice.Provider.isC1HolderOnCircle_timeConstant_of_atom_lt_half"
+   },
+   "split_policy": {
+    "source_group": "fpp.lattice.regularity.main",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-17"
+   },
+   "abi_sha256": "2ee1014f03a13387d0211d1d7ec5e47a6b571c524d69959d3c1a53f63791dcf6",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/IsC1HolderOnCircle.lean",
+     "sha256": "6a646239478808f9a6c703be6d6942cdef989a0be6814d735d77276f2a04b4fb"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/MinWeight.lean",
+     "sha256": "47cc98f57bca913340b3b4d4095b51cdb722368e5b2e5edd2dfc52aa2af4cbf0"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "b3e481212f8acd3057dce40ca4a4bd85cd0c64edf6fe1050a808ac50fd398270",
+   "suffix_sha256": "9067539481ee0e1477c5cc23572f354149b8f3bc887f5282caf875c94999524d",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "thm_lattice_A-L3D_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-17",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
+    "range": "intrinsic.tex:99-116"
+   },
+   "contract": {
+    "id": "fpp.lattice.A-L3D",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Lattice/PassageTimeScaleRBoundsOfAtomLtHalf.lean",
+   "export": "FPPLattice.passageTime_scaleR_bounds_of_atom_lt_half",
+   "implementation": {
+    "module": "FPPFluctuations.Provider.Lattice.PassageTimeScaleRBoundsOfAtomLtHalf",
+    "export": "FPPLattice.Provider.passageTime_scaleR_bounds_of_atom_lt_half"
+   },
+   "split_policy": {
+    "source_group": "fpp.lattice.intrinsic.main",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-17"
+   },
+   "abi_sha256": "02963c8491b1aab5b4489a7aa4cfea250f8dc594b9ccb83ce583d80f75f5c72d",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/MinWeight.lean",
+     "sha256": "47cc98f57bca913340b3b4d4095b51cdb722368e5b2e5edd2dfc52aa2af4cbf0"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Pt2.lean",
+     "sha256": "d255b52f971200e24b614457a7de740383c95d6cbcf3fd42ae3788dc60c82619"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/ScaleR.lean",
+     "sha256": "7a49f4c8b24d9e3c7ee1ea580bd37987ef331ec9b493f2afbf74375263280825"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/SecondDiff.lean",
+     "sha256": "cc69ba444b93b4dfc82c318e7abfbd824033b28b889109c762c0ceed37bc3b62"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/SlopeCost.lean",
+     "sha256": "f7e485dc03093a58f4c251626e183e9038338a4535da21a796b59783271abc81"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Vtx.lean",
+     "sha256": "2cc4a8f7f7f1af8008336dc38fea079f8bede245dc3d30a64abf5057ed63b426"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "adc7757cd7a59d78636c34d0fd6f93e4053ae3fd71a58ad65a565f2088115337",
+   "suffix_sha256": "9067539481ee0e1477c5cc23572f354149b8f3bc887f5282caf875c94999524d",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "thm_lattice_A-L4aD_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-17",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
+    "range": "intrinsic.tex:99,127-132"
+   },
+   "contract": {
+    "id": "fpp.lattice.A-L4aD",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Lattice/EvariancePassageTimeAsympOfSecondDiffOfAtomLtHalf.lean",
+   "export": "FPPLattice.evariance_passageTime_asymp_of_secondDiff_of_atom_lt_half",
+   "implementation": {
+    "module": "FPPFluctuations.Provider.Lattice.EvariancePassageTimeAsympOfSecondDiffOfAtomLtHalf",
+    "export": "FPPLattice.Provider.evariance_passageTime_asymp_of_secondDiff_of_atom_lt_half"
+   },
+   "split_policy": {
+    "source_group": "fpp.lattice.intrinsic.power",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-17"
+   },
+   "abi_sha256": "66be8a49ae2d07a31e8bf8bdb652efe52c3aec7e96534f1904bed885b91c360c",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/MinWeight.lean",
+     "sha256": "47cc98f57bca913340b3b4d4095b51cdb722368e5b2e5edd2dfc52aa2af4cbf0"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Pt2.lean",
+     "sha256": "d255b52f971200e24b614457a7de740383c95d6cbcf3fd42ae3788dc60c82619"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/SecondDiff.lean",
+     "sha256": "cc69ba444b93b4dfc82c318e7abfbd824033b28b889109c762c0ceed37bc3b62"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/SlopeCost.lean",
+     "sha256": "f7e485dc03093a58f4c251626e183e9038338a4535da21a796b59783271abc81"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Vtx.lean",
+     "sha256": "2cc4a8f7f7f1af8008336dc38fea079f8bede245dc3d30a64abf5057ed63b426"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "97f2baea713bb15de8d7275c57f70fa90fea7562d37f75067dba83a86946eeec",
+   "suffix_sha256": "9067539481ee0e1477c5cc23572f354149b8f3bc887f5282caf875c94999524d",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "thm_lattice_A-L4bD_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-17",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
+    "range": "intrinsic.tex:99,131-132"
+   },
+   "contract": {
+    "id": "fpp.lattice.A-L4bD",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Lattice/SecondDiffGeOfEvarianceLeOfAtomLtHalf.lean",
+   "export": "FPPLattice.secondDiff_ge_of_evariance_le_of_atom_lt_half",
+   "implementation": {
+    "module": "FPPFluctuations.Provider.Lattice.SecondDiffGeOfEvarianceLeOfAtomLtHalf",
+    "export": "FPPLattice.Provider.secondDiff_ge_of_evariance_le_of_atom_lt_half"
+   },
+   "split_policy": {
+    "source_group": "fpp.lattice.intrinsic.power",
+    "mode": "INDEPENDENT_BY_AUTHOR",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-17"
+   },
+   "abi_sha256": "d5d7517f081982418258f43982f00436229ab587794c7d1ee460986741e5385d",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/MinWeight.lean",
+     "sha256": "47cc98f57bca913340b3b4d4095b51cdb722368e5b2e5edd2dfc52aa2af4cbf0"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Pt2.lean",
+     "sha256": "d255b52f971200e24b614457a7de740383c95d6cbcf3fd42ae3788dc60c82619"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/SecondDiff.lean",
+     "sha256": "cc69ba444b93b4dfc82c318e7abfbd824033b28b889109c762c0ceed37bc3b62"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/SlopeCost.lean",
+     "sha256": "f7e485dc03093a58f4c251626e183e9038338a4535da21a796b59783271abc81"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Vtx.lean",
+     "sha256": "2cc4a8f7f7f1af8008336dc38fea079f8bede245dc3d30a64abf5057ed63b426"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "4396648f5af4a5ac3c585874c4bec249423d6a7d8aa8dc62bd03f58e37070628",
+   "suffix_sha256": "9067539481ee0e1477c5cc23572f354149b8f3bc887f5282caf875c94999524d",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "thm_lattice_A-L5D_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-17",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:fbb41bf6815ba247f1155ef8d8d7e6032d5b4967918577d3e897c60f70779a3d",
+    "range": "aperture.tex:70-83,655-663"
+   },
+   "contract": {
+    "id": "fpp.lattice.A-L5D",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Lattice/MeasureAbsPassageTimeSubGtLeOfBoundsOfAtomLtHalf.lean",
+   "export": "FPPLattice.measure_abs_passageTime_sub_gt_le_of_bounds_of_atom_lt_half",
+   "implementation": {
+    "module": "FPPFluctuations.Provider.Lattice.MeasureAbsPassageTimeSubGtLeOfBoundsOfAtomLtHalf",
+    "export": "FPPLattice.Provider.measure_abs_passageTime_sub_gt_le_of_bounds_of_atom_lt_half"
+   },
+   "split_policy": {
+    "source_group": "fpp.lattice.aperture.tails",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-17"
+   },
+   "abi_sha256": "477762de0e27bb7903676866c9334109f7a3f7d0960c199f3c0a587fbffbb3d7",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/MinWeight.lean",
+     "sha256": "47cc98f57bca913340b3b4d4095b51cdb722368e5b2e5edd2dfc52aa2af4cbf0"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Pt2.lean",
+     "sha256": "d255b52f971200e24b614457a7de740383c95d6cbcf3fd42ae3788dc60c82619"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/SlopeCost.lean",
+     "sha256": "f7e485dc03093a58f4c251626e183e9038338a4535da21a796b59783271abc81"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Vtx.lean",
+     "sha256": "2cc4a8f7f7f1af8008336dc38fea079f8bede245dc3d30a64abf5057ed63b426"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "7aa150de1127d3d259a78163554420422dc59e9b8e1810cb89316ada7a886ab0",
+   "suffix_sha256": "9067539481ee0e1477c5cc23572f354149b8f3bc887f5282caf875c94999524d",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  },
+  {
+   "id": "thm_lattice_A-L6D_v1",
+   "kind": "theorem",
+   "author_approval": {
+    "approved_by": "Scott Armstrong",
+    "approved_at": "2026-12-13",
+    "approval_ref": "lean/ledger/DECISIONS.md#D-17",
+    "approval_version": "1"
+   },
+   "source": {
+    "revision": "sha256:12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b",
+    "range": "intrinsic.tex:127-132; aperture.tex:70-83,655-663"
+   },
+   "contract": {
+    "id": "fpp.lattice.A-L6D",
+    "version": "1"
+   },
+   "path": "FPPFluctuations/Frozen/Lattice/PassageTimeOneThirdOfCurvatureBoundsOfAtomLtHalf.lean",
+   "export": "FPPLattice.passageTime_oneThird_of_curvatureBounds_of_atom_lt_half",
+   "implementation": {
+    "module": "FPPFluctuations.Provider.Lattice.PassageTimeOneThirdOfCurvatureBoundsOfAtomLtHalf",
+    "export": "FPPLattice.Provider.passageTime_oneThird_of_curvatureBounds_of_atom_lt_half"
+   },
+   "split_policy": {
+    "source_group": "fpp.lattice.target4",
+    "mode": "NOT_SPLIT",
+    "ruling_ref": "lean/ledger/DECISIONS.md#D-17"
+   },
+   "abi_sha256": "7d4edf5a7f9dfa8aa5b71dcb31adf01b7990e0b19079209cdce916c371b2a51a",
+   "definition_closure": [
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/MinWeight.lean",
+     "sha256": "47cc98f57bca913340b3b4d4095b51cdb722368e5b2e5edd2dfc52aa2af4cbf0"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Pt2.lean",
+     "sha256": "d255b52f971200e24b614457a7de740383c95d6cbcf3fd42ae3788dc60c82619"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/SlopeCost.lean",
+     "sha256": "f7e485dc03093a58f4c251626e183e9038338a4535da21a796b59783271abc81"
+    },
+    {
+     "path": "FPPFluctuations/Frozen/Lattice/Defs/Vtx.lean",
+     "sha256": "2cc4a8f7f7f1af8008336dc38fea079f8bede245dc3d30a64abf5057ed63b426"
+    }
+   ],
+   "state": "DRAFT_SORRY",
+   "prefix_sha256": "97c9c8b2a7f8ac6d065321d46387eb8ec1fbca1171caef7b9b68242e8b471a52",
+   "suffix_sha256": "9067539481ee0e1477c5cc23572f354149b8f3bc887f5282caf875c94999524d",
+   "draft_allowlist": {
+    "frozen_paths": [],
+    "audit_paths": []
+   }
+  }
+ ]
 }
