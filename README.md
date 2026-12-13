@@ -96,7 +96,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-13 20:58 UTC (refreshed every few minutes).*
+*Updated 2026-12-13 21:00 UTC (refreshed every few minutes).*
 
 Four campaigns are planned in this repository: the root theorems of the continuum and lattice campaigns are proved, the planar campaign runs on its own branch, and the KPZ scaling limit has not yet started.
 
@@ -187,10 +187,10 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| AUD-K1-SOL | Sol medium | codex-2 | 0 min |
-| audit-AUD-K1 | Opus | claude-13 | 0 min |
-| audit-AUD-PS1 | Opus | claude-5 | 4 min |
-| audit-AUD-PS2 | Opus | claude-3 | 3 min |
+| AUD-K1-SOL | Sol medium | codex-2 | 2 min |
+| audit-AUD-K1 | Opus | claude-13 | 2 min |
+| audit-AUD-PL41 | Opus | claude-14 | 0 min |
+| audit-AUD-PS2 | Opus | claude-3 | 5 min |
 
 ### Recent landings
 
@@ -209,6 +209,7 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-PS1 | FAIL | 20:59 |
 | audit-AUD-PL40 | PASS | 20:58 |
 | audit-AUD-PL39 | PASS | 20:23 |
 | audit-AUD-PL38 | PASS | 19:28 |
@@ -216,7 +217,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-PL36 | PASS | 19:00 |
 | audit-AUD-PL35 | PASS | 18:55 |
 | audit-AUD-PL34 | FAIL | 18:41 |
-| audit-AUD-PL33 | PASS | 18:25 |
 
 ![Lean lines](hq/lines.svg)
 
