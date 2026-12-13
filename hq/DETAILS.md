@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 23:48 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 23:53 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,10 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 23:51 | `ff25e58fe` | KP5-MASTER, KP5-MINORS |
+| 2026-12-13 23:51 | `bc3b80d28` | KP1-ASCOLI, KP3-GRAM |
+| 2026-12-13 23:49 | `953ede7b6` | KP5-ANTISYM, KP5-FCONTOUR |
+| 2026-12-13 23:48 | `b0c472d4e` | KP2-REFLECT |
 | 2026-12-13 23:47 | `b2faf48a6` | KP5-RIGHTHIT, KP5-SCHUR |
 | 2026-12-13 23:46 | `968fc8081` | KP2-TILT, KP6-WALKMAX |
 | 2026-12-13 23:45 | `514876ed9` | KP3-REAL |
@@ -605,6 +609,9 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 23:51 | 426,343 | 2648 |
+| 2026-12-13 23:51 | 426,343 | 2648 |
+| 2026-12-13 23:49 | 426,343 | 2648 |
 | 2026-12-13 23:46 | 426,343 | 2648 |
 | 2026-12-13 23:44 | 426,343 | 2648 |
 | 2026-12-13 23:42 | 426,343 | 2648 |
@@ -632,11 +639,210 @@
 | 2026-12-13 22:57 | 426,343 | 2648 |
 | 2026-12-13 22:55 | 426,343 | 2648 |
 | 2026-12-13 22:53 | 426,343 | 2648 |
-| 2026-12-13 22:51 | 426,343 | 2648 |
-| 2026-12-13 22:49 | 426,343 | 2648 |
-| 2026-12-13 22:47 | 426,343 | 2648 |
 
 ## Planar campaign packets (branch `planar`)
 
 | Packet | Block | Status |
 |---|---|---|
+| CA-BASIC | A | ✅ proved |
+| CA-DEFS | A | ✅ proved |
+| CA-HATOM | A | ✅ proved |
+| CA-INIT | A | ✅ proved |
+| CA-ITER | A | ✅ proved |
+| CA-MAIN | A | ✅ proved |
+| CA-MONGE | A | ✅ proved |
+| CA-RATE | A | ✅ proved |
+| CA-TILT | A | ✅ proved |
+| CB-CELL | B | ✅ proved |
+| CB-CENTRAL | B | ✅ proved |
+| CB-DET | B | ✅ proved |
+| CB-FORCE | B | ✅ proved |
+| CB-FRAME | B | ✅ proved |
+| CB-LARGE | B | ✅ proved |
+| CB-LOCAL | B | ✅ proved |
+| CB-LOCALFIX | B | ✅ proved |
+| CB-LOWER | B | ✅ proved |
+| CB-PAIR | B | ✅ proved |
+| CB-POSVANISH | B | ✅ proved |
+| CB-RECORD | B | ✅ proved |
+| CB-SCALES | B | ✅ proved |
+| CB-SHAPE | B | ✅ proved |
+| CB-SMOOTH | B | ✅ proved |
+| CB-TIGHT | B | ✅ proved |
+| CB-TRIM | B | ✅ proved |
+| CB-TUBE | B | ✅ proved |
+| CB-UPPER | B | ✅ proved |
+| CB-ZERO | B | ✅ proved |
+| CC-ALLC | C | ✅ proved |
+| CC-ANGLE | C | ✅ proved |
+| CC-CLIP | C | ✅ proved |
+| CC-CONE | C | ✅ proved |
+| CC-DEFS | C | ✅ proved |
+| CC-DETOUR | C | ✅ proved |
+| CC-DUAL | C | ✅ proved |
+| CC-FINAL | C | ✅ proved |
+| CC-ITER | C | ✅ proved |
+| CC-LOSS | C | ✅ proved |
+| CC-OBST | C | ✅ proved |
+| CC-ORIENT | C | ✅ proved |
+| CC-PIN | C | ✅ proved |
+| CC-SAME | C | ✅ proved |
+| CC-SAVE | C | ✅ proved |
+| CC-SHAPE | C | ✅ proved |
+| CC-SHRINK | C | ✅ proved |
+| CC-SIDE | C | ✅ proved |
+| CC-STRIP | C | ✅ proved |
+| CC-TWO | C | ✅ proved |
+| CC-WIDTH | C | ✅ proved |
+| CD-ADM | D | ✅ proved |
+| CD-COUPLE | D | ✅ proved |
+| CD-INPUTS | D | ✅ proved |
+| CD-NATFIN | D | ✅ proved |
+| CD-NEGFIN | D | ✅ proved |
+| CD-SMALLN | D | ✅ proved |
+| CD-SWAP | D | ✅ proved |
+| CD-WINFIN | D | ✅ proved |
+| CE-ALLWALK | E | ✅ proved |
+| CE-COMPACT | E | ✅ proved |
+| CE-COST | E | ✅ proved |
+| CE-CROWD | E | ✅ proved |
+| CE-DEFS | E | ✅ proved |
+| CE-DOUBLE | E | ✅ proved |
+| CE-FLOW | E | ✅ proved |
+| CE-LPDUAL | E | ✅ proved |
+| CE-MANY | E | ✅ proved |
+| CE-MASS | E | ✅ proved |
+| CE-MEANEXCESS | E | ✅ proved |
+| CE-POSITIVE | E | ✅ proved |
+| CE-POSLEM | E | ✅ proved |
+| CE-ROOT | E | ✅ proved |
+| CE-ROUGH | E | ✅ proved |
+| CE-SCALE | E | ✅ proved |
+| CE-STRIP | E | ✅ proved |
+| CE-VARIATION | E | ✅ proved |
+| CF-BOX | F1 | ✅ proved |
+| CF-COMPARE | F1 | ✅ proved |
+| CF-CONTROL | F1 | ✅ proved |
+| CF-DECOUPLE | F1 | ✅ proved |
+| CF-GCOV | F1 | ✅ proved |
+| CF-GDENS | F1 | ✅ proved |
+| CF-GSHIFT | F1 | ✅ proved |
+| CF-GWALK | F1 | ✅ proved |
+| CF-NET | F1 | ✅ proved |
+| CF-SEPARATE | F1 | ✅ proved |
+| CF-TWIN | F1 | ✅ proved |
+| CG-ATTAIN | G1a | ✅ proved |
+| CG-CENTER | G1a | ✅ proved |
+| CG-CENTERU | G2b | ✅ proved |
+| CG-COMPACT | G1a | ✅ proved |
+| CG-CONTRACT | G1a | ✅ proved |
+| CG-DEFS | G1a | ✅ proved |
+| CG-ENDS | G1a | ✅ proved |
+| CG-EQUAL | G1a | ✅ proved |
+| CG-FREQ | G1a | ✅ proved |
+| CG-GOAL | G1a | ✅ proved |
+| CG-JOINED | G1a | ✅ proved |
+| CG-LABELS | G1a | ✅ proved |
+| CG-ONE | G1a | ✅ proved |
+| CG-OPTIONS | G1a | ✅ proved |
+| CG-SHORT | G1a | ✅ proved |
+| CG-TEL | G1a | ✅ proved |
+| CG-TRANSFER | G1a | ✅ proved |
+| CG-WHOLE | G1a | ✅ proved |
+| CJ-ASM-SHAPE | F2 | ✅ proved |
+| CJ-ASM-SIZE | F2 | ✅ proved |
+| CJ-BM | F2 | ✅ proved |
+| CJ-CRUDE | F2 | ✅ proved |
+| CJ-DEFS | F2 | ✅ proved |
+| CJ-GAUSS | F2 | ✅ proved |
+| CJ-ITER | F2 | ✅ proved |
+| CJ-JOIN | F2 | ✅ proved |
+| CJ-KAPPA | F2 | ✅ proved |
+| CJ-LAYER | F2 | ✅ proved |
+| CJ-LOC | F2 | ✅ proved |
+| CJ-MATCH | F2 | ✅ proved |
+| CJ-MOVE | F2 | ✅ proved |
+| CJ-REPAIR | F2 | ✅ proved |
+| CJ-SHAPE | F2 | ✅ proved |
+| CJ-SMOOTH | F2 | ✅ proved |
+| CJ-TILTS | F2 | ✅ proved |
+| CK-CYL | G1b | ✅ proved |
+| CK-DEFS | G1b | ✅ proved |
+| CK-EFFECT | G1b | ✅ proved |
+| CK-LBOX | G1b | ✅ proved |
+| CK-MAKE | G1b | ✅ proved |
+| CK-MANY | G1b | ✅ proved |
+| CK-MOMENT | G1b | ✅ proved |
+| CK-ODEFS | G1b | ✅ proved |
+| CK-PROJECT | G1b | ✅ proved |
+| CK-RATE | G1b | ✅ proved |
+| CK-RENEW | G1b | ✅ proved |
+| CK-RESAMPLE | G1b | ✅ proved |
+| CK-TOTAL | G1b | ✅ proved |
+| CK-TRIAL | G1b | ✅ proved |
+| CM-DEFS | G2a | ✅ proved |
+| CM-ENDS | G2a | ✅ proved |
+| CM-GLUE | G2a | ✅ proved |
+| CM-GOOD | G2a | ✅ proved |
+| CM-LATE | G2a | ✅ proved |
+| CM-LONG | G2a | ✅ proved |
+| CM-MASS | G2a | ✅ proved |
+| CM-OLD | G2a | ✅ proved |
+| CM-PRESC | G2a | ✅ proved |
+| CM-PRICE | G2a | ✅ proved |
+| CM-REPAIR | G2a | ✅ proved |
+| CM-RUNS | G2a | ✅ proved |
+| CM-STRICT | G2a | ✅ proved |
+| CM-TUBES | G2a | ✅ proved |
+| CM-UNITS | G2a | ✅ proved |
+| CM-VMAIN | G2a | ✅ proved |
+| CU-DEF | U1 | ✅ proved |
+| CU-EXPLORE | U1 | ✅ proved |
+| CU-RUNS | U1 | ✅ proved |
+| CU-SHARP | U1 | ✅ proved |
+| CU-SUPER | U1 | · not started |
+| CU-VDBK | U1 | ✅ proved |
+| CV-BASE | U2 | ✅ proved |
+| CV-BOX | U2 | ✅ proved |
+| CV-COUNT | U2 | ✅ proved |
+| CV-HALF | U2 | ✅ proved |
+| CV-HIGHWAY | U2 | ✅ proved |
+| CV-MODB | U2 | ✅ proved |
+| CV-MODU | U2 | ✅ proved |
+| CV-RENORM | U2 | ✅ proved |
+| CV-STRICT | U2 | ✅ proved |
+| CX-ATTAIN | G2b | ✅ proved |
+| CX-CANCEL | G2b | ✅ proved |
+| CX-COUNT | G2b | ✅ proved |
+| CX-DECIDE | G2b | ✅ proved |
+| CX-EXP | G2b | ✅ proved |
+| CX-FREQ | G2b | ✅ proved |
+| CX-HIT | G2b | ✅ proved |
+| CX-INVOL | G2b | ✅ proved |
+| CX-LIST | G2b | ✅ proved |
+| CX-LOCAL | G2b | ✅ proved |
+| CX-NONE | G2b | ✅ proved |
+| CX-OUTSIDE | G2b | ✅ proved |
+| CX-PRESERVE | G2b | ✅ proved |
+| CX-PROTECT | G2b | ✅ proved |
+| CX-RESP | G2b | ✅ proved |
+| CX-RESTORE | G2b | ✅ proved |
+| CX-SEP | G2b | ✅ proved |
+| CX-SPLICE | G2b | ✅ proved |
+| CX-SWAP | G2b | ✅ proved |
+| CX-TYPA | G2b | ✅ proved |
+| CX-TYPB | G2b | ✅ proved |
+| CX-UPPER | G2b | ✅ proved |
+| CX-VECTOR | G2b | ✅ proved |
+| CX-XDEFS | G2b | ✅ proved |
+| CX-YDEFS | G2b | ✅ proved |
+| CX-YDEFS2 | G2b | ✅ proved |
+| CX-YDEFS3 | G2b | ✅ proved |
+| CX-YMAIN | G2b | ✅ proved |
+| CZ-CHANGE | FOUND | ✅ proved |
+| CZ-COND | FOUND | ✅ proved |
+| CZ-DEFS | FOUND | ✅ proved |
+| CZ-LAYER | FOUND | ✅ proved |
+| CZ-PRED | FOUND | ✅ proved |
+| CZ-SAMPLE | FOUND | ✅ proved |
+| CZ-USEFUL | FOUND | ✅ proved |
