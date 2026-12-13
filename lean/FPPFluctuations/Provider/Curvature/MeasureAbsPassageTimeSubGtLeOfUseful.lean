@@ -8,6 +8,7 @@ import FPPFluctuations.Curvature.Brownian.Third.Scale
 import FPPFluctuations.Curvature.Brownian.Third.Chart
 import FPPFluctuations.Curvature.Natural.Swap.Finw08
 import FPPFluctuations.Curvature.Upper.Theorem.Useful
+import FPPFluctuations.Curvature.Brownian.Shape.Finw12
 
 /-! The passage-time tail centred at the time constant (pl:132–135). -/
 
@@ -79,5 +80,22 @@ theorem measure_abs_passageTime_sub_gt_le_of_useful_of_inputs
   change cutoff < |(passageTime ω 0 (vtx n y) : ℝ) - μ.1 (point z)| at hω
   rw [hcenter] at hω
   exact hcut.trans_lt hω
+
+/-- **A-P2** (`main:tail`). -/
+theorem measure_abs_passageTime_sub_gt_le_of_useful (F : Measure ℝ≥0)
+    [IsProbabilityMeasure F]
+    (hexp : ∃ b : ℝ, 0 < b ∧ Integrable (fun x : ℝ≥0 => Real.exp (b * x)) F)
+    (huse₀ : minWeight F = 0 → F {0} < 1 / 2)
+    (huse : 0 < minWeight F → F {minWeight F} < ENNReal.ofReal orientedCriticalProb)
+    (P : Measure (Config 1)) [IsProbabilityMeasure P]
+    (hP : IsIIDWeights P F) (μ : PtNorm 1) (hμ : IsTimeConstant P μ) :
+    ∃ C : ℝ, 0 < C ∧ ∀ z : Vertex 1, z ≠ 0 → ∀ v : ℝ, 1 ≤ v →
+      P {ω | C * v ^ 2 * ‖point z‖ ^ ((1 : ℝ) / 3) <
+          |(passageTime ω 0 z : ℝ) - μ.1 (point z)|} ≤ ENNReal.ofReal (Real.exp (-v)) := by
+  refine measure_abs_passageTime_sub_gt_le_of_useful_of_inputs ?_ F hexp huse₀ huse P hP μ hμ
+  intro F _ hexp huse₀ huse P _ hP μ hμ
+  obtain ⟨hg, _, hbounds⟩ :=
+    slopeCost_contDiff_two_of_useful F ⟨hexp, huse₀, huse⟩ P hP μ hμ
+  exact ⟨hg, hbounds⟩
 
 end FPPCurvature.Provider
