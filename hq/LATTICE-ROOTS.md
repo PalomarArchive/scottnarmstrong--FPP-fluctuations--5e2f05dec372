@@ -10,7 +10,7 @@
 
 | Root | Target | Source | Plain reading |
 |---|---|---|---|
-| A-L2D | Target 1 | regularity.tex Theorem main, (1.4), l.112 | For some ε > 0, the time constant μ restricted to the unit circle is C^{1,1/2+ε}: μ is differentiable away from 0 and its gradient is (1/2+ε)-Hölder on the Euclidean unit circle (equivalent to the angular form θ ↦ μ(cos θ, sin θ) ∈ C^{1,1/2+ε}; that equivalence is being proved, packet LD-C1). |
+| A-L2D | Target 1 | regularity.tex Theorem main, (1.4), l.112 | For some ε > 0, the time constant μ restricted to the unit circle is C^{1,1/2+ε}: μ is differentiable away from 0 and its gradient is (1/2+ε)-Hölder on the Euclidean unit circle (equivalent to the angular form θ ↦ μ(cos θ, sin θ) ∈ C^{1,1/2+ε}: proved in Lean, `isC1HolderOnCircle_iff_angle`, packet LD-C1, proof audit AUD-32 PASS). |
 | A-L1D | Targets 2 and 3 | regularity.tex Theorem main, (1.3), l.107–113 | For some ε > 0 and constants c, C > 0: for every lattice point z ≠ 0, (c&#124;z&#124;^{1/4+ε})² ≤ Var T(0,z) ≤ (C&#124;z&#124;^{1/2−ε})². (A-L2D picks its own ε; a common ε follows by taking the minimum.) |
 | A-L3D | Target 4 (intrinsic scale) | intrinsic.tex Theorem main, l.108–116 | With T = T(0,(n,[nt])) and R = R(n,t) the scale defined from the second differences d_t of g(t) = μ(1,t) by s·d_t(R²/s) = R: for &#124;t&#124; ≤ 1 and n ≥ n₀, c R ≤ sd T ≤ C R; P(&#124;T − n g(t)&#124; > C x² R) ≤ e^{−x} for x ≥ 1; and P(T < n g(t) − cR) ≥ c (negative deviations of order R). |
 | A-L4aD | Target 4 (power laws) | intrinsic.tex Corollary power, l.127–132 | Given p > 1 and a, b, u₀ > 0, there are c, C, n₀ such that for every slope &#124;t&#124; ≤ 1 with a u^p ≤ d_t(u) ≤ b u^p on (0, u₀]: c n^{(p−1)/(2p−1)} ≤ sd T(0,(n,[nt])) ≤ C n^{(p−1)/(2p−1)} for n ≥ n₀. With p = 2: order n^{1/3}. Constants are uniform over all slopes with the same input bounds. |
@@ -75,7 +75,7 @@ end FPPLattice
 
 ## A-L2D — Target 1
 
-*Source: regularity.tex Theorem main, (1.4), l.112.* For some ε > 0, the time constant μ restricted to the unit circle is C^{1,1/2+ε}: μ is differentiable away from 0 and its gradient is (1/2+ε)-Hölder on the Euclidean unit circle (equivalent to the angular form θ ↦ μ(cos θ, sin θ) ∈ C^{1,1/2+ε}; that equivalence is being proved, packet LD-C1).
+*Source: regularity.tex Theorem main, (1.4), l.112.* For some ε > 0, the time constant μ restricted to the unit circle is C^{1,1/2+ε}: μ is differentiable away from 0 and its gradient is (1/2+ε)-Hölder on the Euclidean unit circle (equivalent to the angular form θ ↦ μ(cos θ, sin θ) ∈ C^{1,1/2+ε}: proved in Lean, `isC1HolderOnCircle_iff_angle`, packet LD-C1, proof audit AUD-32 PASS).
 
 ```lean
 /-- **A-L2D** — A-L2 with (U) and (S) replaced by an exponential moment and
