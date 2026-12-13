@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-13 18:38 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-13 18:40 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-13 18:39 | `85e6db0ac` | CJ-MATCH |
 | 2026-12-13 18:32 | `f4aeffd4e` | CJ-ASM-SIZE |
 | 2026-12-13 18:30 | `fb2396858` | CJ-MOVE |
 | 2026-12-13 18:29 | `1fd8a6394` | CJ-ITER |
@@ -535,6 +536,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-13 18:38 | 204,810 | 1276 |
 | 2026-12-13 18:36 | 204,810 | 1276 |
 | 2026-12-13 18:34 | 204,810 | 1276 |
 | 2026-12-13 18:32 | 204,810 | 1276 |
@@ -564,7 +566,6 @@
 | 2026-12-13 17:53 | 204,810 | 1276 |
 | 2026-12-13 17:53 | 204,810 | 1276 |
 | 2026-12-13 17:51 | 204,810 | 1276 |
-| 2026-12-13 17:49 | 204,810 | 1276 |
 
 ## Planar campaign packets (branch `planar`)
 
@@ -686,7 +687,7 @@
 | CJ-KAPPA | F2 | ◐ conditional (finishing packet pending) |
 | CJ-LAYER | F2 | ✅ proved |
 | CJ-LOC | F2 | ✅ proved |
-| CJ-MATCH | F2 | · not started |
+| CJ-MATCH | F2 | 🟦 landed, audit pending |
 | CJ-MOVE | F2 | ◐ conditional (finishing packet pending) |
 | CJ-REPAIR | F2 | ✅ proved |
 | CJ-SHAPE | F2 | ⏳ in progress |
