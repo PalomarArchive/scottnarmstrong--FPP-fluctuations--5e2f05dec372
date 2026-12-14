@@ -33,12 +33,23 @@ every direction:
 All four root theorems (the two fluctuation bounds, the tail bound and the curvature statement) are proved in Lean, on
 `main`: sealed, audited, and checked by a clean rebuild with a full kernel replay (the planar campaign below).
 
-**3. The KPZ scaling limit (not yet Lean formalized).** The landscape paper gives a criterion for a random directed metric in one space dimension to
+**3. The KPZ scaling limit (Lean formalization in progress).** The landscape paper gives a criterion for a random directed metric in one space dimension to
 have the law of the directed landscape. It applies the criterion to first-passage percolation on the square lattice,
 conditional on estimates listed in its Section 7.1. These estimates are drawn from paper 2. Under them, the full passage field converges, in characteristic
 coordinates, to the directed landscape, and the one-point fluctuations of the passage time have the reflected GUE
 Tracy–Widom law. Its identities for the KPZ fixed point itself (determinant martingales, Corollary 6.3) use no
 lattice input.
+
+*Why this part takes longer.* The landscape paper uses the directed landscape as a known object. Its distribution is
+given by the Fredholm determinant formulas of Matetski, Quastel and Remenik, and it is constructed and characterized in
+papers of Dauvergne, Ortmann and Virág and of Dauvergne and Zhang. None of this exists in Lean, and no published result
+may be assumed as a hypothesis, so these papers have to be formalized as well: TASEP and its limit to the KPZ fixed
+point, Fredholm determinants, the Airy kernel and the Tracy–Widom law, then Brownian last-passage percolation, the Airy
+line ensemble and the Airy sheet. The construction and characterization alone are estimated at 0.5–1.1 million lines
+of Lean, more than all the first-passage percolation campaigns combined (about 426,000 lines on `main`). This work is in
+a separate repository, [KPZ-directed-landscape](https://github.com/scottnarmstrong/KPZ-directed-landscape), so that it
+can be used independently (about 51,000 lines so far); the theorems of the landscape paper itself are formalized on
+the `landscape` branch here.
 
 **Also proved in Lean:** lattice estimates under an exponential moment and less than half the mass at the minimum
 weight. The limit shape is $C^{1,1/2+\varepsilon}$, and $c|z|^{1/4+\varepsilon}\le \mathrm{sd}\,T(0,z)\le C|z|^{1/2-\varepsilon}$. The
@@ -81,7 +92,7 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 | Continuum, $s^{1/3}$ with tails of exponent $3/2$ | [`paper/growth.pdf`](paper/growth.pdf) | proved: 4 root theorems, on `main` |
 | Lattice estimates (shape regularity, exponents, curvature implies $n^{1/3}$) | [`paper/lattice/`](paper/lattice/) | proved: 7 root theorems, on `main` |
 | Square lattice: $n^{1/3}$ fluctuations and positive curvature | [`paper/planar/planar.pdf`](paper/planar/planar.pdf) | proved: 4 root theorems, on `main` |
-| KPZ scaling limit | [`landscape.pdf`](research/archive/20261213T175129Z/landscape.pdf) | not yet Lean formalized |
+| KPZ scaling limit | [`landscape.pdf`](research/archive/20261213T175129Z/landscape.pdf) | in progress: branch `landscape` and [KPZ-directed-landscape](https://github.com/scottnarmstrong/KPZ-directed-landscape) |
 
 ## Repository layout
 
