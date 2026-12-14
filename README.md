@@ -109,16 +109,16 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-14 11:46 UTC (refreshed every few minutes).*
+*Updated 2026-12-14 11:48 UTC (refreshed every few minutes).*
 
-Four campaigns in this repository. Continuum: complete, all root theorems proved. Lattice: complete, all root theorems proved. Planar: complete, all four root theorems proved, merged into `main`. KPZ scaling limit: Scott's root decisions taken (2026-12-14): Theorem A in the form A-K3′; the directed-landscape libraries and definitions moved to the new public repository KPZ-directed-landscape (created 08:45, 418 files ported unchanged up to renames); the definitions are being frozen there, then the FPP roots here; A-K4 (identification with the Dauvergne–Ortmann–Virág landscape, planned at about 760k lines) will be built there after the main proofs; prerequisite libraries (six blocks): field-space probability, Brownian motion and Fredholm determinants complete, Airy/Tracy–Widom, TASEP and TASEP→KPZ waiting for the frozen definitions; the paper's own proofs (§§1–10): five blocks, 131 packets (≈95–110k Lean lines), plans audited and briefs written; the packets that need no root definition are done and audited, the other 113 wait for the root freeze; prerequisite libraries (branch `landscape`): 100 of 132 packets landed; the paper's own proofs: 84 of 131 packets landed, 7 provers running (11:46 UTC).
+Four campaigns in this repository. Continuum: complete, all root theorems proved. Lattice: complete, all root theorems proved. Planar: complete, all four root theorems proved, merged into `main`. KPZ scaling limit: Scott's root decisions taken (2026-12-14): Theorem A in the form A-K3′; the directed-landscape libraries and definitions moved to the new public repository KPZ-directed-landscape (created 08:45, 418 files ported unchanged up to renames); the definitions are being frozen there, then the FPP roots here; A-K4 (identification with the Dauvergne–Ortmann–Virág landscape, planned at about 760k lines) will be built there after the main proofs; prerequisite libraries (six blocks): field-space probability, Brownian motion and Fredholm determinants complete, Airy/Tracy–Widom, TASEP and TASEP→KPZ waiting for the frozen definitions; the paper's own proofs (§§1–10): five blocks, 131 packets (≈95–110k Lean lines), plans audited and briefs written; the packets that need no root definition are done and audited, the other 113 wait for the root freeze; prerequisite libraries (branch `landscape`): 100 of 132 packets landed; the paper's own proofs: 86 of 131 packets landed, 8 provers running (11:48 UTC).
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
 | **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), all proved: [exact Lean](hq/LATTICE-ROOTS.md) | 71 of 71 nodes proved · 0 conditional · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 | **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, merged into `main` | `paper/planar/planar.tex` | 4 frozen (approved, D-24), all proved | 201 of 201 packets proved (landed and audited) · 0 landed, audit pending · 0 conditional (finishing packet pending) · 0 in progress · 0 not started · 1 optional packet not needed by any root (CU-SUPER), on hold |
-| **KPZ scaling limit** (convergence of lattice FPP to the directed landscape, reflected GUE Tracy–Widom one-point law; to be formalized unconditionally, D-K1) | [`landscape.tex`](research/archive/20261213T175129Z/landscape.tex) ([PDF](research/archive/20261213T175129Z/landscape.pdf)) | not yet frozen | Scott's root decisions taken (2026-12-14): Theorem A in the form A-K3′; the directed-landscape libraries and definitions moved to the new public repository KPZ-directed-landscape (created 08:45, 418 files ported unchanged up to renames); the definitions are being frozen there, then the FPP roots here; A-K4 (identification with the Dauvergne–Ortmann–Virág landscape, planned at about 760k lines) will be built there after the main proofs; prerequisite libraries (six blocks): field-space probability, Brownian motion and Fredholm determinants complete, Airy/Tracy–Widom, TASEP and TASEP→KPZ waiting for the frozen definitions; the paper's own proofs (§§1–10): five blocks, 131 packets (≈95–110k Lean lines), plans audited and briefs written; the packets that need no root definition are done and audited, the other 113 wait for the root freeze; prerequisite libraries (branch `landscape`): 100 of 132 packets landed; the paper's own proofs: 84 of 131 packets landed, 7 provers running (11:46 UTC) |
+| **KPZ scaling limit** (convergence of lattice FPP to the directed landscape, reflected GUE Tracy–Widom one-point law; to be formalized unconditionally, D-K1) | [`landscape.tex`](research/archive/20261213T175129Z/landscape.tex) ([PDF](research/archive/20261213T175129Z/landscape.pdf)) | not yet frozen | Scott's root decisions taken (2026-12-14): Theorem A in the form A-K3′; the directed-landscape libraries and definitions moved to the new public repository KPZ-directed-landscape (created 08:45, 418 files ported unchanged up to renames); the definitions are being frozen there, then the FPP roots here; A-K4 (identification with the Dauvergne–Ortmann–Virág landscape, planned at about 760k lines) will be built there after the main proofs; prerequisite libraries (six blocks): field-space probability, Brownian motion and Fredholm determinants complete, Airy/Tracy–Widom, TASEP and TASEP→KPZ waiting for the frozen definitions; the paper's own proofs (§§1–10): five blocks, 131 packets (≈95–110k Lean lines), plans audited and briefs written; the packets that need no root definition are done and audited, the other 113 wait for the root freeze; prerequisite libraries (branch `landscape`): 100 of 132 packets landed; the paper's own proofs: 86 of 131 packets landed, 8 provers running (11:48 UTC) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -207,21 +207,23 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| KM1-GAPS | Sol medium | codex-3 | 0 min |
-| KM1-TILT | Sol medium | codex-3 | 4 min |
-| KM2-COUPLE | Sol medium | codex-3 | 6 min |
-| KM3-WINDOW | Sol medium | codex-3 | 9 min |
-| KM4-INTERP | Sol medium | codex-3 | 4 min |
-| KM4-SIGMA | Sol medium | codex-3 | 10 min |
-| KM4-TUBE | Sol medium | codex-3 | 3 min |
-| audit-AUD-KL29 | Opus | claude-5 | 3 min |
-| audit-AUD-PINBUMP3 | Opus | claude-3 | 3 min |
-| nightly: clean rebuild + kernel replay | Lean (nice 10) | — | 14 h 50 min |
+| KM1-GAPS | Sol medium | codex-3 | 2 min |
+| KM1-TILT | Sol medium | codex-3 | 6 min |
+| KM2-COUPLE | Sol medium | codex-3 | 8 min |
+| KM3-WINDOW | Sol medium | codex-3 | 11 min |
+| KM4-BPATH | Sol medium | codex-3 | 1 min |
+| KM4-INTERP | Sol medium | codex-3 | 6 min |
+| KM4-TUBE | Sol medium | codex-3 | 5 min |
+| KM5-SAMESTART | Sol medium | codex-3 | 1 min |
+| audit-AUD-PINBUMP3 | Opus | claude-3 | 5 min |
+| nightly: clean rebuild + kernel replay | Lean (nice 10) | — | 14 h 52 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 11:48 | KM5-OBSERVE | Packet KM5-OBSERVE (Pass tightness and subsequential constancy through a law observable) (1 theorems) |
+| 11:47 | KM2-COMPARE | Packet KM2-COMPARE (Proposition 4.1 on rank-one relative test increments) (1 theorems) |
 | 11:45 | KM1-GROUPS | Packet KM1-GROUPS (Independent grouped approximants retaining Brownian increments) (1 theorems) |
 | 11:45 | KM5-GRIDLIMIT | Packet KM5-GRIDLIMIT (Recover continuum joint evaluations from increasing finite grids) (1 theorems) |
 | 11:42 | KM5-DISJOINT | Packet KM5-DISJOINT (Determine the joint profile law over disjoint closed time intervals) (1 theorems) |
@@ -230,13 +232,12 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 11:40 | KM4-MOVE | Packet KM4-MOVE (moment estimate for moving a departure site) (1 theorems) |
 | 11:40 | KM2-CONFINE | Packet KM2-CONFINE (simultaneous short-time confinement and central closeness) (1 theorems) |
 | 11:39 | KM4-COMPOSE | Packet KM4-COMPOSE (metric composition of the limit field) (1 theorems) |
-| 11:38 | KM3-STOP | Packet KM3-STOP (capped strict crossing and the measurable envelope locus) (7 theorems) |
-| 11:37 | KM2-UNIFORM | Packet KM2-UNIFORM (uniform approximation of the derivative ratio on changing grids) (2 theorems) |
 
 ### Audits
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-KL29 | PASS | 11:47 |
 | audit-AUD-KL28 | PASS | 11:37 |
 | audit-AUD-KL27 | PASS | 11:33 |
 | audit-AUD-PINBUMP2 | FAIL | 11:23 |
@@ -244,7 +245,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-KL25 | PASS | 11:12 |
 | audit-AUD-KL24 | PASS | 11:10 |
 | audit-AUD-KP6-NITS | PASS | 11:06 |
-| audit-AUD-KL23 | PASS | 11:03 |
 
 ![Lean lines](hq/lines.svg)
 
