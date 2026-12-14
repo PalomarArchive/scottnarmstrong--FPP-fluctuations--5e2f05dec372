@@ -78,10 +78,10 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 | Part | Paper | Lean |
 |---|---|---|
-| Continuum, $s^{1/3}$ with tails of exponent $3/2$ | 1 | proved: 4 root theorems, on `main` |
+| Continuum, $s^{1/3}$ with tails of exponent $3/2$ | [`paper/growth.pdf`](paper/growth.pdf) | proved: 4 root theorems, on `main` |
 | Lattice estimates (shape regularity, exponents, curvature implies $n^{1/3}$) | [`paper/lattice/`](paper/lattice/) | proved: 7 root theorems, on `main` |
-| Square lattice: $n^{1/3}$ fluctuations and positive curvature | 2 | proved: 4 root theorems, on `main` |
-| KPZ scaling limit | 3 | not yet Lean formalized |
+| Square lattice: $n^{1/3}$ fluctuations and positive curvature | [`paper/planar/planar.pdf`](paper/planar/planar.pdf) | proved: 4 root theorems, on `main` |
+| KPZ scaling limit | [`landscape.pdf`](research/archive/20261213T175129Z/landscape.pdf) | not yet Lean formalized |
 
 ## Repository layout
 
