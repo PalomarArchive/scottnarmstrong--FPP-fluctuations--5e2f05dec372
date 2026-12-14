@@ -1,0 +1,583 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "FPP-fluctuations"
+  description: >-
+    A Lean 4 / Mathlib formalization of three completed results on
+    first-passage percolation (FPP) in the plane, each taken from a pinned
+    research draft written by an AI research agent (Astra 6.3, in one session
+    on December 12-13, 2026). The three campaigns on main use the README's own
+    names. Continuum (rotation-invariant planar FPP, s^(1/3) bound): for
+    Gaussian white noise or a homogeneous Poisson process on R^2 and a density
+    that is a local function of the noise, bounded above and away from zero and
+    equivariant under translations and rotations (Assumption A of Armstrong
+    and Bou-Rabee), the passage time T_s over distance s satisfies E
+    exp[(|T_s - mu s| / (C s^(1/3)))^(3/2)] <= 2 for s >= 1, and in particular
+    Var T_s <= C s^(2/3); four root theorems (tail and variance bounds, for
+    white noise and for Poisson noise). Lattice (i.i.d. planar FPP: shape
+    C^{1,1/2+eps}, exponents 1/4+eps and 1/2-eps, curvature implies n^(1/3)
+    with 3/2 tails): for i.i.d. edge weights on Z^2 with an exponential moment
+    and mass below 1/2 at the minimum weight, the limit shape is
+    C^{1,1/2+eps}, c |z|^(1/4+eps) <= sd T(0,z) <= C |z|^(1/2-eps), the
+    variance is governed by the second differences of the time constant, and
+    in a direction with upper and lower curvature bounds the fluctuations are
+    of order n^(1/3) with tails of exponent 3/2; seven root theorems. Planar
+    (i.i.d. planar FPP, useful laws: n^(1/3) fluctuations, C^2 limit shape
+    with positive curvature): for i.i.d. weights with an exponential moment
+    whose law is useful (mass at the minimum weight below 1/2 if the minimum is
+    0, below the oriented percolation threshold otherwise), in every direction
+    sd T(0,z) and E T(0,z) - mu(z) are both of order |z|^(1/3),
+    P(|T(0,z) - mu(z)| > C v^2 |z|^(1/3)) <= e^(-v) for v >= 1, and the
+    boundary of the limit shape is C^2 with positive Hölder continuous
+    curvature; four root theorems. All 15 root theorems are proved in Lean
+    with no sorry and no custom axiom, and each has a Lean comparator
+    challenge over Mathlib alone (15 keys, all passing). The KPZ scaling limit
+    (the landscape paper) is not formalized on main.
+  authors:
+    - "Scott Armstrong"
+  responsible_maintainers:
+    - "Scott Armstrong"
+  affiliations:
+    - "Scott Armstrong: CNRS and Laboratoire Jacques-Louis Lions, Sorbonne Université; Courant Institute School of Mathematics, Computing, and Data Science, New York University"
+  license: "unknown"   # no LICENSE file in the repository
+  funding:
+    - "Scott Armstrong was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme, grant agreement No. 101200828."
+
+sources:
+  - title: "Two sources and the fluctuation scale in planar first-passage percolation"
+    type: "other"
+    location: "paper/growth.tex in this repository (pinned 2026-12-13; SHA-256 2b8d81a4c56c36b61d931f4c1be9f2c800199c5ed0b1d85dd019cba59f1046ce)"
+    relationship: "formalizes"
+    note: >-
+      A research draft written by Astra 6.3 and pinned as the continuum
+      source (growth v2 of the research archive); no arXiv identifier. The
+      four continuum roots state Theorem A (label main, l.53-71) and its
+      variance consequence (l.70), under Assumption A of Armstrong and
+      Bou-Rabee, for white noise and for a Poisson process. Later versions
+      (growth v4 is the latest in research/archive) keep the statements and
+      numbering and are not formalized.
+    license: "unknown"
+  - title: "Curvature and conditional crossings in planar first-passage percolation"
+    type: "other"
+    location: "paper/lattice/regularity.tex in this repository; SHA-256 efd07f9f7f52dc1aa1480f3f418c9001a15a0aef7a314dba2f393d2c5f434491"
+    relationship: "formalizes"
+    note: >-
+      A research draft written by Astra 6.3; no arXiv identifier. Source of
+      the roots A-L1D and A-L2D (Theorem main, (1.3) and (1.4)). Its
+      hypotheses (U) and (S) are replaced by an exponential moment and
+      F{tau_*} < 1/2; see fidelity.divergences.
+    license: "unknown"
+  - title: "The fluctuation scale from a single second difference in planar first-passage percolation"
+    type: "other"
+    location: "paper/lattice/intrinsic.tex in this repository; SHA-256 12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b"
+    relationship: "formalizes"
+    note: >-
+      A research draft written by Astra 6.3; no arXiv identifier. Source of
+      the roots A-L3D (Theorem main), A-L4aD and A-L4bD (Corollary power)
+      and, with aperture.tex, of A-L6D; it also defines the scale R(s,t),
+      whose existence and uniqueness are the sealed theorems
+      FPPLattice.scaleR_spec and FPPLattice.scaleR_unique.
+    license: "unknown"
+  - title: "Endpoint penalties and fluctuations in planar lattice first-passage percolation"
+    type: "other"
+    location: "paper/lattice/aperture.tex in this repository; SHA-256 fbb41bf6815ba247f1155ef8d8d7e6032d5b4967918577d3e897c60f70779a3d"
+    relationship: "formalizes"
+    note: >-
+      A research draft written by Astra 6.3; no arXiv identifier. Source of
+      the root A-L5D (Theorem tails, with assumption (G)) and, with
+      intrinsic.tex, of A-L6D.
+    license: "unknown"
+  - title: "A power bound on the flatness of the shape in planar first-passage percolation"
+    type: "other"
+    location: "paper/lattice/power.tex in this repository; SHA-256 e20775ca29a735a2109d429fd6f1f5e0ce116546d89e94ba69175dcc342f68a0"
+    relationship: "formalizes"
+    note: >-
+      A research draft written by Astra 6.3; no arXiv identifier. One of the
+      seven lattice drafts the README lists for the lattice campaign
+      (regularity, intrinsic, power, scales, corridors, lattice Sections
+      2-7, aperture). No root states a result of it directly; the frozen
+      roots cite only regularity.tex, intrinsic.tex and aperture.tex.
+    license: "unknown"
+  - title: "A shape-dependent fluctuation bound for planar lattice first-passage percolation"
+    type: "other"
+    location: "paper/lattice/scales.tex in this repository; SHA-256 4aeaedfef0701b2e6cb54973d3b620043e5ed397cfc672c48e0f0c01b2afb55c"
+    relationship: "formalizes"
+    note: >-
+      A research draft written by Astra 6.3; no arXiv identifier. One of the
+      seven lattice drafts the README lists for the lattice campaign. No
+      root states a result of it directly.
+    license: "unknown"
+  - title: "Contacts without curvature in planar lattice first-passage percolation"
+    type: "other"
+    location: "paper/lattice/corridors.tex in this repository; SHA-256 b0de40bc7cb2474c488d145f85dd5ba3901310df62df84b8ec7b38e8e138f89b"
+    relationship: "formalizes"
+    note: >-
+      A research draft written by Astra 6.3; no arXiv identifier. One of the
+      seven lattice drafts the README lists for the lattice campaign. No
+      root states a result of it directly.
+    license: "unknown"
+  - title: "Competition and the fluctuation scale on the square lattice"
+    type: "other"
+    location: "paper/lattice/lattice.tex in this repository; SHA-256 fb267a37a68820b9f90c4a39e9427f15189ccf97d9fe0914ecc997d8a778cfb5"
+    relationship: "formalizes"
+    note: >-
+      A research draft written by Astra 6.3; no arXiv identifier. One of the
+      seven lattice drafts the README lists for the lattice campaign (its
+      Sections 2-7). No root states a result of it directly.
+    license: "unknown"
+  - title: "Fluctuations and curvature in planar first-passage percolation"
+    type: "other"
+    location: "paper/planar/planar.tex in this repository (planar v1, pinned 2026-12-13; SHA-256 25809666e4ecd82503370d23c3647f77abba34bf46365f1dd12e6b0ef9e2ee26)"
+    relationship: "formalizes"
+    note: >-
+      A research draft written by Astra 6.3; no arXiv identifier. The four
+      planar roots state its Theorem th:main (l.127-147): n^(1/3) fluctuations
+      and mean error, the tail bound, the C^2 slope cost and the positive
+      Hölder continuous curvature of the limit shape, under an exponential
+      moment and a useful law. The formalization follows v1; later versions
+      (planar v5 is the latest in research/archive) keep the theorem
+      statements and numbering and are not formalized. The README states that this draft had
+      no independent review: the formalization is the check.
+    license: "unknown"
+
+related_formalizations:
+  - id: "https://github.com/nitromannitol/FPP-variance"
+    relationship: "builds-on"
+    note: >-
+      FPP-variance, a Lake dependency pinned at commit
+      95ee324efc21343ba0149ef092418dffaf728ace (lean/lake-manifest.json), the
+      library of Armstrong and Bou-Rabee. The continuum roots are stated in the
+      vocabulary of its library IsotropicVariance (passage time over
+      rectifiable curves, white noise, Poisson process, Assumption A as
+      IsLocalDensity); the lattice and planar roots in the vocabulary of its
+      library CurvatureVariance (i.i.d. weights, time constant, passage time
+      on Z^2), and the proofs use its theorems.
+  - id: "https://github.com/nitromannitol/FPP-Geodesics"
+    relationship: "builds-on"
+    note: >-
+      FPP-Geodesics (Lake package AhlbergHoffman), a Lake dependency pinned at
+      commit 9e730be7ed4d18f8fbc5b5d78447c65f77e258cd. Used by the lattice and
+      planar proofs for strict convexity of the limit shape (Theorem D of the
+      Armstrong-Bou-Rabee geodesics paper,
+      AhlbergHoffman.Strict.strictConvex_shapeNorm), long paths with few high
+      edges, Harris's inequality and the BK inequality (ruling D-18 in
+      lean/ledger/DECISIONS.md).
+
+status:
+  scope: >-
+    A Lean 4 / Mathlib formalization, in the library FPPFluctuations (2,649
+    modules, 426,346 lines under lean/FPPFluctuations/, counted on main), of
+    the three completed campaigns of project.description: continuum (4 root
+    theorems; 40 of 40 nodes proved), lattice (7 root theorems; 71 of 71 nodes
+    proved) and planar (4 root theorems; 201 of 201 packets proved), 15 root
+    theorems in all. The roots are declarations in the namespaces
+    FPPFluctuations (continuum), FPPLattice (lattice) and FPPCurvature
+    (planar). The manifest lean/frozen-anchors.json freezes 27 declarations,
+    all in state SEALED: the 15 root theorems, the two theorems
+    FPPLattice.scaleR_spec and FPPLattice.scaleR_unique (existence and
+    uniqueness of the scale R(s,t)), and ten definitions (seven in FPPLattice,
+    three in FPPCurvature for oriented percolation). Each exact statement was
+    approved by Scott Armstrong before its proof was written, and a root is
+    sealed when its proof body applies a proved provider theorem. Hypotheses
+    are those of the frozen statements: the continuum roots are for the plane,
+    the direction e_1 and s >= 1; the lattice roots assume i.i.d. weights on Z^2
+    with an exponential moment and F{tau_*} < 1/2; the planar roots assume an
+    exponential moment and a useful law. Two optional items that no root needs
+    are not formalized: the lattice node L-REG-LT and the planar packet CU-SUPER
+    (on hold). The other drafts pinned in paper/lattice/ (outward, peano,
+    microscopic, profiles, useful) and the other documents in research/ are
+    archived, and no root theorem states a result of them. SCOPE BOUNDARY: the
+    KPZ scaling limit (convergence of planar FPP fluctuations to the KPZ
+    directed landscape, landscape.tex, "From planar first-passage percolation
+    to the directed landscape") is NOT yet formalized on main. Work on it is in
+    progress on the branch landscape, and this file will be updated when it
+    is done.
+  sorry_count: 0
+  sorry_count_scope: "FPPFluctuations production library (lean/FPPFluctuations/), including the sealed Frozen/ files"
+  comparator_challenge_sorry_count: 15
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "FPPFluctuations.lintegral_exp_rpow_passageTime_le_of_isWhiteNoise"
+      file: "lean/FPPFluctuations/Frozen/LintegralExpRpowPassageTimeLeOfIsWhiteNoise.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/WhiteNoise/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPFluctuations.lintegral_exp_rpow_passageTime_le_of_isPoissonProcess"
+      file: "lean/FPPFluctuations/Frozen/LintegralExpRpowPassageTimeLeOfIsPoissonProcess.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Poisson/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPFluctuations.variance_passageTime_le_rpow_of_isWhiteNoise"
+      file: "lean/FPPFluctuations/Frozen/VariancePassageTimeLeRpowOfIsWhiteNoise.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/WhiteNoiseVariance/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPFluctuations.variance_passageTime_le_rpow_of_isPoissonProcess"
+      file: "lean/FPPFluctuations/Frozen/VariancePassageTimeLeRpowOfIsPoissonProcess.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/PoissonVariance/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPLattice.evariance_passageTime_rpow_bounds_of_atom_lt_half"
+      file: "lean/FPPFluctuations/Frozen/Lattice/EvariancePassageTimeRpowBoundsOfAtomLtHalf.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/LatticeL1/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPLattice.isC1HolderOnCircle_timeConstant_of_atom_lt_half"
+      file: "lean/FPPFluctuations/Frozen/Lattice/IsC1HolderOnCircleTimeConstantOfAtomLtHalf.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/LatticeL2/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPLattice.passageTime_scaleR_bounds_of_atom_lt_half"
+      file: "lean/FPPFluctuations/Frozen/Lattice/PassageTimeScaleRBoundsOfAtomLtHalf.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/LatticeL3/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPLattice.evariance_passageTime_asymp_of_secondDiff_of_atom_lt_half"
+      file: "lean/FPPFluctuations/Frozen/Lattice/EvariancePassageTimeAsympOfSecondDiffOfAtomLtHalf.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/LatticeL4a/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPLattice.secondDiff_ge_of_evariance_le_of_atom_lt_half"
+      file: "lean/FPPFluctuations/Frozen/Lattice/SecondDiffGeOfEvarianceLeOfAtomLtHalf.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/LatticeL4b/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPLattice.measure_abs_passageTime_sub_gt_le_of_bounds_of_atom_lt_half"
+      file: "lean/FPPFluctuations/Frozen/Lattice/MeasureAbsPassageTimeSubGtLeOfBoundsOfAtomLtHalf.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/LatticeL5/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPLattice.passageTime_oneThird_of_curvatureBounds_of_atom_lt_half"
+      file: "lean/FPPFluctuations/Frozen/Lattice/PassageTimeOneThirdOfCurvatureBoundsOfAtomLtHalf.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/LatticeL6/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPCurvature.evariance_and_mean_passageTime_oneThird_of_useful"
+      file: "lean/FPPFluctuations/Frozen/Curvature/EvarianceAndMeanPassageTimeOneThirdOfUseful.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/PlanarP1/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPCurvature.measure_abs_passageTime_sub_gt_le_of_useful"
+      file: "lean/FPPFluctuations/Frozen/Curvature/MeasureAbsPassageTimeSubGtLeOfUseful.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/PlanarP2/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPCurvature.contDiff_two_slopeCost_of_useful"
+      file: "lean/FPPFluctuations/Frozen/Curvature/ContDiffTwoSlopeCostOfUseful.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/PlanarP3/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPCurvature.curvature_limitShape_pos_holder_of_useful"
+      file: "lean/FPPFluctuations/Frozen/Curvature/CurvatureLimitShapePosHolderOfUseful.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/PlanarP4/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPFluctuationsChallenge.lintegral_exp_rpow_passageTime_le_of_isWhiteNoise"
+      file: "lean/Comparator/WhiteNoise/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/WhiteNoise/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPFluctuationsChallenge.lintegral_exp_rpow_passageTime_le_of_isPoissonProcess"
+      file: "lean/Comparator/Poisson/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Poisson/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPFluctuationsChallenge.variance_passageTime_le_rpow_of_isWhiteNoise"
+      file: "lean/Comparator/WhiteNoiseVariance/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/WhiteNoiseVariance/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPFluctuationsChallenge.variance_passageTime_le_rpow_of_isPoissonProcess"
+      file: "lean/Comparator/PoissonVariance/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/PoissonVariance/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPFluctuationsChallenge.evariance_passageTime_rpow_bounds_of_atom_lt_half"
+      file: "lean/Comparator/LatticeL1/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/LatticeL1/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPFluctuationsChallenge.isC1HolderOnCircle_timeConstant_of_atom_lt_half"
+      file: "lean/Comparator/LatticeL2/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/LatticeL2/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPFluctuationsChallenge.passageTime_scaleR_bounds_of_atom_lt_half"
+      file: "lean/Comparator/LatticeL3/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/LatticeL3/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPFluctuationsChallenge.evariance_passageTime_asymp_of_secondDiff_of_atom_lt_half"
+      file: "lean/Comparator/LatticeL4a/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/LatticeL4a/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPFluctuationsChallenge.secondDiff_ge_of_evariance_le_of_atom_lt_half"
+      file: "lean/Comparator/LatticeL4b/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/LatticeL4b/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPFluctuationsChallenge.measure_abs_passageTime_sub_gt_le_of_bounds_of_atom_lt_half"
+      file: "lean/Comparator/LatticeL5/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/LatticeL5/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPFluctuationsChallenge.passageTime_oneThird_of_curvatureBounds_of_atom_lt_half"
+      file: "lean/Comparator/LatticeL6/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/LatticeL6/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPFluctuationsChallenge.evariance_and_mean_passageTime_oneThird_of_useful"
+      file: "lean/Comparator/PlanarP1/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/PlanarP1/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPFluctuationsChallenge.measure_abs_passageTime_sub_gt_le_of_useful"
+      file: "lean/Comparator/PlanarP2/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/PlanarP2/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPFluctuationsChallenge.contDiff_two_slopeCost_of_useful"
+      file: "lean/Comparator/PlanarP3/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/PlanarP3/comparator.json"
+      literature_dependencies: []
+    - declaration: "FPPFluctuationsChallenge.curvature_limitShape_pos_holder_of_useful"
+      file: "lean/Comparator/PlanarP4/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/PlanarP4/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+        - "GPT-6.2 Sol"
+        - "Astra 6.3 (GPT-6.3-Astra)"
+      framework: >-
+        The mathematics (the research drafts in paper/ and research/) was
+        obtained by Astra 6.3 (GPT-6.3-Astra in OpenAI's Codex command-line
+        agent) in one session on December 12-13, 2026, directed by Scott
+        Armstrong with short messages; the complete transcript is in
+        transcript/. The Lean formalization was done afterwards by AI agents
+        (OpenAI Codex and Anthropic Claude models) directed by Scott Armstrong:
+        Claude Code with Claude Opus as orchestrator and auditor, and Codex
+        with GPT-6.2 Sol at effort medium as prover (lean/ledger/landings.jsonl
+        records 537 of 574 landed packets as sol-medium and 36 as orchestrator;
+        AGENTS.md fixes the roles).
+      tool_setup: >-
+        Lean toolchain leanprover/lean4:v4.35.0-rc2 and Mathlib at commit
+        065356127b1dc0016f66b7283ce0ce2c4055aa55, built with Lake; the
+        dependencies are pinned to exact commits in lean/lakefile.lean. The
+        exact Lean statement of every root and definition was written first,
+        audited against the pinned draft by independent models, approved by
+        Scott Armstrong and frozen in lean/frozen-anchors.json (which records
+        hashes of every byte outside the proof body); a root is sealed when its
+        proof body applies a proved provider theorem. Every landing passes
+        static guards (no sorry or admit outside registered anchors and
+        comparator challenges, no axiom declaration, no native_decide, no
+        heartbeat or recursion-limit options, import allow-list, frozen-byte
+        check), an axiom sweep and a zero-warning build, and every landed
+        proof is then audited independently. A nightly job builds a fresh
+        clone with an empty cache and runs the full axiom sweep and a kernel
+        replay of all 2,649 modules (passed at commit 928df3f, 2026-12-13
+        20:56 UTC; and on 2026-12-14 at commit 79349391 of the branch
+        landscape, whose tree contains main's library unchanged); it also builds
+        each comparator Solution and checks that its theorem depends on
+        exactly the three standard axioms. Each of the 15 root theorems has a
+        Lean comparator challenge over Mathlib alone, judged with lake
+        comparator by Lean's kernel and the NanoDa and con-ron kernels; all
+        15 passed on 2026-12-13 (WhiteNoise and Poisson at 06:25 and 06:31 UTC
+        on the tree of commit fa2304c, the other 13 between 22:26 and 23:51 UTC
+        at commit 6f263d7; lean/Comparator/README.md).
+      cost:
+        wall_time: "about one day of Lean formalization (2026-12-13, 00:52 to 23:51 UTC, from the commit history)"
+        spend_usd: "not separately tracked (subscription accounts)"
+        hardware: "one shared 16-core Linux machine"
+      prompting_notes: >-
+        Scott Armstrong approved each exact root statement before its proof
+        was written. Lean provers worked on bounded packets with owned paths
+        and never committed; one integrator landed packets through the guards.
+        Differences between the Lean statements and the drafts are recorded in
+        lean/ledger/.
+  notes: >-
+    All mathematical results were obtained by Astra 6.3 and all Lean code was
+    written by AI agents, under the supervision of Scott Armstrong. The Lean
+    kernel checks the formal proofs; the library contains no sorry and no
+    custom axiom.
+
+fidelity:
+  divergences: >-
+    lean/ledger/ (DECISIONS.md, DEVIATIONS.md, PLANAR-DEVIATIONS.md,
+    FINDINGS.md, PLANAR-FINDINGS.md, ERRATA.md) records where the Lean differs
+    from the printed drafts; ERRATA.md holds no confirmed erratum yet. In
+    summary. Continuum: Theorem A is split into four declarations (tail and
+    variance bounds, for white noise and for Poisson noise), stated in the
+    plane for the direction e_1 and s >= 1 as in the draft (D-1); internal
+    lemmas carry extra hypotheses or readings that leave the roots unchanged
+    (DV-1, DV-2, RV-1 to RV-4). Lattice: the drafts' hypotheses (U) and (S),
+    and (W) with a gap condition in aperture.tex, are replaced by an
+    exponential moment and F{tau_*} < 1/2, which give them through strict
+    convexity of the limit shape in FPP-Geodesics (D-16); regularity.tex
+    Theorem main is split into two declarations with separate epsilon (D-17);
+    C^{1,alpha} regularity on the circle is stated as Hölder continuity of the
+    gradient (the angular form is proved equivalent); the scale R(s,t) is
+    defined as the largest R > 0 with s d_t(R^2/s) <= R and proved to be the
+    unique positive solution; the statement of target 4 (A-L6D) assembles
+    intrinsic.tex Corollary power with p = 2 and aperture.tex Theorem tails,
+    with constants depending on the direction t_0; the lattice statements are
+    uniform in the slope |t| <= 1 or over all vertices, not in one direction
+    only (D-20); power.tex Theorem fluc and peano.tex are not frozen. Planar:
+    Theorem th:main is split into four roots (PD-1); the C^2 property of the slope cost
+    is stated on all of R, with the second-derivative bounds and Hölder
+    continuity on [-1,1] (PD-2); the curvature is stated in the chart
+    t -> (1,t)/g(t), |t| <= 1 (PD-3); the pattern bound (b:strict) is proved in
+    expectation for a measurable selected geodesic (a van den Berg-Kesten
+    plan) instead of for every geodesic with exponentially small exceptional
+    probability, a proof-route change that leaves the statement unchanged
+    (PD-4); two errata of planar.tex v1 (PF-1, PF-2) are applied, and PF-3 to
+    PF-5 record an open reading and citation issues. The statements follow the
+    pinned growth v2 and planar v1.
+
+review:
+  status: "author-approved-statements"
+  reviewers:
+    - "Scott Armstrong"
+  notes: >-
+    Correctness of every proof is guaranteed by the Lean kernel and Mathlib (no
+    sorry, no custom axiom). Scott Armstrong approved each exact root statement
+    before its proof was written (rulings D-1, D-17 and D-24 in
+    lean/ledger/DECISIONS.md). Independent model audits compared the
+    statements with the pinned drafts: the continuum roots (verdict faithful
+    with notes, D-1), the lattice roots (AUD-29 and AUD-30, Claude Opus) and
+    the planar roots (AUD-P1, by Claude Opus and by GPT Sol at high effort; the
+    freeze audit AUD-P2). Each seal was then audited independently (lattice:
+    AUD-72, AUD-75, AUD-76, AUD-78; planar: AUD-PS1, AUD-PS2, AUD-PS3), and a
+    nightly clean rebuild with kernel replay passed. The continuum draft also
+    had three independent referee reads by GPT Sol at xhigh effort (all
+    correct modulo minor issues, lean/ledger/FINDINGS.md). The lattice and
+    planar drafts had no independent review before the formalization. This is
+    not external peer review.
+
+alignment:
+  namespace: "FPPFluctuations, FPPLattice, FPPCurvature"
+  statements:
+    - source: "growth.tex Theorem A (label main), l.53-71: E exp[(|T_s - mu s| / (C s^{1/3}))^{3/2}] <= 2 for s >= 1, Gaussian white noise"
+      lean: "FPPFluctuations.lintegral_exp_rpow_passageTime_le_of_isWhiteNoise"
+      module: "FPPFluctuations.Frozen.LintegralExpRpowPassageTimeLeOfIsWhiteNoise"
+      status: "proved"
+      note: "Frozen root A1 (thm_lintegral_exp_rpow_passageTime_le_of_isWhiteNoise_v1; contract fpp.A1.lintegral_exp_rpow_passageTime_le_of_isWhiteNoise), approved by Scott Armstrong (D-1), state SEALED. Comparator key WhiteNoise (lean/Comparator/WhiteNoise/)."
+    - source: "growth.tex Theorem A (label main), l.53-71: the same tail bound for a homogeneous Poisson process"
+      lean: "FPPFluctuations.lintegral_exp_rpow_passageTime_le_of_isPoissonProcess"
+      module: "FPPFluctuations.Frozen.LintegralExpRpowPassageTimeLeOfIsPoissonProcess"
+      status: "proved"
+      note: "Frozen root A2 (thm_lintegral_exp_rpow_passageTime_le_of_isPoissonProcess_v1; contract fpp.A2.lintegral_exp_rpow_passageTime_le_of_isPoissonProcess), approved by Scott Armstrong (D-1), state SEALED. Comparator key Poisson (lean/Comparator/Poisson/)."
+    - source: "growth.tex Theorem A (label main), l.70: Var T_s <= C' s^{2/3}, Gaussian white noise"
+      lean: "FPPFluctuations.variance_passageTime_le_rpow_of_isWhiteNoise"
+      module: "FPPFluctuations.Frozen.VariancePassageTimeLeRpowOfIsWhiteNoise"
+      status: "proved"
+      note: "Frozen root A3 (thm_variance_passageTime_le_rpow_of_isWhiteNoise_v1; contract fpp.A3.variance_passageTime_le_rpow_of_isWhiteNoise), approved by Scott Armstrong (D-1), state SEALED. Comparator key WhiteNoiseVariance (lean/Comparator/WhiteNoiseVariance/)."
+    - source: "growth.tex Theorem A (label main), l.70: Var T_s <= C' s^{2/3}, homogeneous Poisson process"
+      lean: "FPPFluctuations.variance_passageTime_le_rpow_of_isPoissonProcess"
+      module: "FPPFluctuations.Frozen.VariancePassageTimeLeRpowOfIsPoissonProcess"
+      status: "proved"
+      note: "Frozen root A4 (thm_variance_passageTime_le_rpow_of_isPoissonProcess_v1; contract fpp.A4.variance_passageTime_le_rpow_of_isPoissonProcess), approved by Scott Armstrong (D-1), state SEALED. Comparator key PoissonVariance (lean/Comparator/PoissonVariance/)."
+    - source: "regularity.tex Theorem main, (1.3), l.105-113: c |z|^{1/4+eps} <= sd T(0,z) <= C |z|^{1/2-eps}"
+      lean: "FPPLattice.evariance_passageTime_rpow_bounds_of_atom_lt_half"
+      module: "FPPFluctuations.Frozen.Lattice.EvariancePassageTimeRpowBoundsOfAtomLtHalf"
+      status: "proved"
+      note: "Frozen root A-L1D (thm_lattice_A-L1D_v1; contract fpp.lattice.A-L1D), approved by Scott Armstrong (D-17), state SEALED. Comparator key LatticeL1 (lean/Comparator/LatticeL1/)."
+    - source: "regularity.tex Theorem main, (1.4), l.112: the time constant restricted to the unit circle is C^{1,1/2+eps}"
+      lean: "FPPLattice.isC1HolderOnCircle_timeConstant_of_atom_lt_half"
+      module: "FPPFluctuations.Frozen.Lattice.IsC1HolderOnCircleTimeConstantOfAtomLtHalf"
+      status: "proved"
+      note: "Frozen root A-L2D (thm_lattice_A-L2D_v1; contract fpp.lattice.A-L2D), approved by Scott Armstrong (D-17), state SEALED. Comparator key LatticeL2 (lean/Comparator/LatticeL2/)."
+    - source: "intrinsic.tex Theorem main, l.99-116: c R(n,t) <= sd T <= C R(n,t), the tail bound P(|T - n g(t)| > C x^2 R) <= e^{-x} and the negative deviations"
+      lean: "FPPLattice.passageTime_scaleR_bounds_of_atom_lt_half"
+      module: "FPPFluctuations.Frozen.Lattice.PassageTimeScaleRBoundsOfAtomLtHalf"
+      status: "proved"
+      note: "Frozen root A-L3D (thm_lattice_A-L3D_v1; contract fpp.lattice.A-L3D), approved by Scott Armstrong (D-17), state SEALED. Uses the scale scaleR, whose existence and uniqueness are the sealed theorems FPPLattice.scaleR_spec and FPPLattice.scaleR_unique. Comparator key LatticeL3 (lean/Comparator/LatticeL3/)."
+    - source: "intrinsic.tex Corollary power, l.127-132: d_t(u) of order u^p gives sd T of order n^{(p-1)/(2p-1)}"
+      lean: "FPPLattice.evariance_passageTime_asymp_of_secondDiff_of_atom_lt_half"
+      module: "FPPFluctuations.Frozen.Lattice.EvariancePassageTimeAsympOfSecondDiffOfAtomLtHalf"
+      status: "proved"
+      note: "Frozen root A-L4aD (thm_lattice_A-L4aD_v1; contract fpp.lattice.A-L4aD), approved by Scott Armstrong (D-17), state SEALED. Comparator key LatticeL4a (lean/Comparator/LatticeL4a/)."
+    - source: "intrinsic.tex Corollary power, l.131-132 (converse): sd T <= C n^{1/3} implies d_t(u) >= c u^2"
+      lean: "FPPLattice.secondDiff_ge_of_evariance_le_of_atom_lt_half"
+      module: "FPPFluctuations.Frozen.Lattice.SecondDiffGeOfEvarianceLeOfAtomLtHalf"
+      status: "proved"
+      note: "Frozen root A-L4bD (thm_lattice_A-L4bD_v1; contract fpp.lattice.A-L4bD), approved by Scott Armstrong (D-17), state SEALED. Comparator key LatticeL4b (lean/Comparator/LatticeL4b/)."
+    - source: "aperture.tex Theorem tails, l.655-663, under assumption (G), l.70-83"
+      lean: "FPPLattice.measure_abs_passageTime_sub_gt_le_of_bounds_of_atom_lt_half"
+      module: "FPPFluctuations.Frozen.Lattice.MeasureAbsPassageTimeSubGtLeOfBoundsOfAtomLtHalf"
+      status: "proved"
+      note: "Frozen root A-L5D (thm_lattice_A-L5D_v1; contract fpp.lattice.A-L5D), approved by Scott Armstrong (D-17), state SEALED. Comparator key LatticeL5 (lean/Comparator/LatticeL5/)."
+    - source: "intrinsic.tex Corollary power (p = 2) with aperture.tex Theorem tails, assembled: n^{1/3} fluctuations with tails of exponent 3/2 at a direction with upper and lower curvature bounds"
+      lean: "FPPLattice.passageTime_oneThird_of_curvatureBounds_of_atom_lt_half"
+      module: "FPPFluctuations.Frozen.Lattice.PassageTimeOneThirdOfCurvatureBoundsOfAtomLtHalf"
+      status: "proved"
+      note: "Frozen root A-L6D (thm_lattice_A-L6D_v1; contract fpp.lattice.A-L6D), approved by Scott Armstrong (D-17), state SEALED. Comparator key LatticeL6 (lean/Comparator/LatticeL6/)."
+    - source: "planar.tex Theorem th:main (Fluctuations and curvature), display main:size, l.129-131: sd T(0,z) and E T(0,z) - mu(z) both of order |z|^{1/3}"
+      lean: "FPPCurvature.evariance_and_mean_passageTime_oneThird_of_useful"
+      module: "FPPFluctuations.Frozen.Curvature.EvarianceAndMeanPassageTimeOneThirdOfUseful"
+      status: "proved"
+      note: "Frozen root A-P1 (thm_planar_A-P1_v1; contract fpp.planar.A-P1), approved by Scott Armstrong (D-24), state SEALED. Comparator key PlanarP1 (lean/Comparator/PlanarP1/)."
+    - source: "planar.tex Theorem th:main, display main:tail, l.133-135: P(|T(0,z) - mu(z)| > C v^2 |z|^{1/3}) <= e^{-v}"
+      lean: "FPPCurvature.measure_abs_passageTime_sub_gt_le_of_useful"
+      module: "FPPFluctuations.Frozen.Curvature.MeasureAbsPassageTimeSubGtLeOfUseful"
+      status: "proved"
+      note: "Frozen root A-P2 (thm_planar_A-P2_v1; contract fpp.planar.A-P2), approved by Scott Armstrong (D-24), state SEALED. Comparator key PlanarP2 (lean/Comparator/PlanarP2/)."
+    - source: "planar.tex Theorem th:main, display main:shape, l.137-140: the slope cost g is C^2 with 0 < c <= g'' <= C and Hölder continuous g''"
+      lean: "FPPCurvature.contDiff_two_slopeCost_of_useful"
+      module: "FPPFluctuations.Frozen.Curvature.ContDiffTwoSlopeCostOfUseful"
+      status: "proved"
+      note: "Frozen root A-P3 (thm_planar_A-P3_v1; contract fpp.planar.A-P3), approved by Scott Armstrong (D-24), state SEALED. Comparator key PlanarP3 (lean/Comparator/PlanarP3/)."
+    - source: "planar.tex Theorem th:main, final sentence (l.141): the boundary of the limit shape has positive Hölder continuous curvature"
+      lean: "FPPCurvature.curvature_limitShape_pos_holder_of_useful"
+      module: "FPPFluctuations.Frozen.Curvature.CurvatureLimitShapePosHolderOfUseful"
+      status: "proved"
+      note: "Frozen root A-P4 (thm_planar_A-P4_v1; contract fpp.planar.A-P4), approved by Scott Armstrong (D-24), state SEALED. Comparator key PlanarP4 (lean/Comparator/PlanarP4/)."
+
+acknowledgements: >-
+  Scott Armstrong was supported by the European Research Council (ERC) under
+  the European Union's Horizon Europe research and innovation programme (grant
+  agreement No. 101200828). The mathematical results were obtained by Astra 6.3.
+  Built on Lean 4, Mathlib, Lake, the library FPP-variance (IsotropicVariance
+  and CurvatureVariance), the library FPP-Geodesics, and leanprover/comparator
+  with the NanoDa and con-ron kernels.
