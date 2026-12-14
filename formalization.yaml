@@ -52,6 +52,10 @@ project:
   funding:
     - "Scott Armstrong was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme, grant agreement No. 101200828."
 
+classification:
+  arxiv: ["math.PR", "math-ph"]
+  msc2020: ["60K35", "82B43", "60K37"]
+
 sources:
   - title: "Two sources and the fluctuation scale in planar first-passage percolation"
     type: "other"
