@@ -98,16 +98,16 @@ All drafts, earlier versions, SHA-256 hashes and Bitcoin timestamps are indexed 
 
 ## HQ — live status
 
-*Updated 2026-12-14 00:15 UTC (refreshed every few minutes).*
+*Updated 2026-12-14 00:17 UTC (refreshed every few minutes).*
 
-Four campaigns in this repository. Continuum: complete, all root theorems proved. Lattice: complete, all root theorems proved. Planar: complete, all four root theorems proved, merged into `main`. KPZ scaling limit: root statements audited twice (Opus PASS; Sol: repairs confirmed, readings for Scott); awaiting Scott's choice of the form of Theorem A (restated A-K3′ ≈270k lines, or full uniqueness chain ≈1.3M more); prerequisite libraries (≈130–230k Lean lines in six blocks: Fredholm determinants, field-space probability, Brownian motion, Airy/Tracy–Widom, TASEP formulas, TASEP→KPZ limit) planned, cross-audited and in proof; nothing frozen yet; prerequisite libraries (branch `landscape`): 91 of 136 packets landed, 4 provers running (00:15 UTC).
+Four campaigns in this repository. Continuum: complete, all root theorems proved. Lattice: complete, all root theorems proved. Planar: complete, all four root theorems proved, merged into `main`. KPZ scaling limit: root statements audited twice (Opus PASS; Sol: repairs confirmed, readings for Scott); awaiting Scott's choice of the form of Theorem A (restated A-K3′ ≈270k lines, or full uniqueness chain ≈1.3M more); prerequisite libraries (≈130–230k Lean lines in six blocks: Fredholm determinants, field-space probability, Brownian motion, Airy/Tracy–Widom, TASEP formulas, TASEP→KPZ limit) planned, cross-audited and in proof; nothing frozen yet; prerequisite libraries (branch `landscape`): 94 of 137 packets landed, 5 provers running (00:17 UTC).
 
 | Campaign | Source | Root theorems | Progress |
 |---|---|---|---|
 | **Continuum** (rotation-invariant planar FPP, `s^{1/3}` bound) | [`paper/growth.tex`](paper/growth.tex) | 4 frozen, all sealed | 40 of 40 nodes proved |
 | **Lattice** (i.i.d. planar FPP: shape C^{1,1/2+ε}, exponents 1/4+ε and 1/2−ε, curvature ⇒ n^{1/3} with 3/2 tails), started 2026-12-13 04:30 UTC | [`paper/lattice/`](paper/lattice/) (7 drafts, ≈116 pp) | 7 frozen (approved, D-17), all proved: [exact Lean](hq/LATTICE-ROOTS.md) | 71 of 71 nodes proved · 0 conditional · 0 landed, audit pending · 0 in progress — [details below](#lattice-campaign-started-2026-12-13) |
 | **Planar** (i.i.d. planar FPP, useful laws: n^{1/3} fluctuations, C² limit shape with positive curvature), started 2026-12-13 14:00 UTC, merged into `main` | `paper/planar/planar.tex` | 4 frozen (approved, D-24), all proved | 201 of 201 packets proved (landed and audited) · 0 landed, audit pending · 0 conditional (finishing packet pending) · 0 in progress · 0 not started · 1 optional packet not needed by any root (CU-SUPER), on hold |
-| **KPZ scaling limit** (convergence of lattice FPP to the directed landscape, reflected GUE Tracy–Widom one-point law; to be formalized unconditionally, D-K1) | [`landscape.tex`](research/archive/20261213T175129Z/landscape.tex) ([PDF](research/archive/20261213T175129Z/landscape.pdf)) | not yet frozen | root statements audited twice (Opus PASS; Sol: repairs confirmed, readings for Scott); awaiting Scott's choice of the form of Theorem A (restated A-K3′ ≈270k lines, or full uniqueness chain ≈1.3M more); prerequisite libraries (≈130–230k Lean lines in six blocks: Fredholm determinants, field-space probability, Brownian motion, Airy/Tracy–Widom, TASEP formulas, TASEP→KPZ limit) planned, cross-audited and in proof; nothing frozen yet; prerequisite libraries (branch `landscape`): 91 of 136 packets landed, 4 provers running (00:15 UTC) |
+| **KPZ scaling limit** (convergence of lattice FPP to the directed landscape, reflected GUE Tracy–Widom one-point law; to be formalized unconditionally, D-K1) | [`landscape.tex`](research/archive/20261213T175129Z/landscape.tex) ([PDF](research/archive/20261213T175129Z/landscape.pdf)) | not yet frozen | root statements audited twice (Opus PASS; Sol: repairs confirmed, readings for Scott); awaiting Scott's choice of the form of Theorem A (restated A-K3′ ≈270k lines, or full uniqueness chain ≈1.3M more); prerequisite libraries (≈130–230k Lean lines in six blocks: Fredholm determinants, field-space probability, Brownian motion, Airy/Tracy–Widom, TASEP formulas, TASEP→KPZ limit) planned, cross-audited and in proof; nothing frozen yet; prerequisite libraries (branch `landscape`): 94 of 137 packets landed, 5 provers running (00:17 UTC) |
 
 ![lattice progress](hq/progress-lattice.svg)
 
@@ -196,17 +196,20 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 
 | Job | Engine | Account | Running for |
 |---|---|---|---|
-| FREEZE-KIT | Sol high | codex-3 | 5 min |
-| KP2-HIT | Sol medium | codex-3 | 0 min |
-| KP2-SUPPORT | Sol medium | codex-3 | 6 min |
-| KP2-WEIGHT | Sol medium | codex-3 | 5 min |
-| KP5-ENCODE | Sol medium | codex-3 | 8 min |
-| audit-AUD-KL12 | Opus | claude-14 | 2 min |
+| FREEZE-KIT | Sol high | codex-3 | 7 min |
+| KP2-HIT | Sol medium | codex-3 | 2 min |
+| KP2-SUPPORT | Sol medium | codex-3 | 8 min |
+| KP3-CDF | Sol medium | codex-3 | 0 min |
+| KP3-LIMIT | Sol medium | codex-3 | 1 min |
+| KP5-ENCODE | Sol medium | codex-3 | 10 min |
 
 ### Recent landings
 
 | Time (UTC) | Packet | What |
 |---|---|---|
+| 00:17 | KP2-WEIGHT | Packet KP2-WEIGHT (Complex endpoint weight at deterministic grid hits) (2 theorems) |
+| 00:16 | KP3-TRACE | Packet KP3-TRACE (diagonal trace, positivity and left and right estimates) (4 theorems) |
+| 00:16 | KP5-MARGINAL | Packet KP5-MARGINAL (TASEP edge marginal and normalization of the signed mass) (2 theorems) |
 | 00:15 | KP3-COMPRESSION | Packet KP3-COMPRESSION (finite interval cell approximations) (7 theorems) |
 | 00:14 | KP2-GLUE | Packet KP2-GLUE (Unique two-sided Brownian probability at every diffusion and drift) (3 theorems) |
 | 00:13 | KP6-CLOCK | Packet KP6-CLOCK (common finite-box peak clocks and the KP5 prefix law) (3 theorems) |
@@ -215,13 +218,12 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | 00:11 | KP2-CONTACT | Packet KP2-CONTACT (Atomless compact-window minimum gap) (1 theorems) |
 | 00:09 | KP1-MOVING | Packet KP1-MOVING (Weak convergence of compact-uniform changing readouts) (1 theorems) |
 | 00:09 | KP4-ROWS | Packet KP4-ROWS (integration with one independent variable per matrix row) (1 theorems) |
-| 00:09 | KP1-MEANS | Packet KP1-MEANS (Uniform integrability and convergence of expectations) (2 theorems) |
-| 00:08 | KP6-PHASE | Packet KP6-PHASE (exact integer phases and their compact cubic limit) (2 theorems) |
 
 ### Audits
 
 | Audit | Verdict | Finished |
 |---|---|---|
+| audit-AUD-KL12 | PASS | 00:16 |
 | audit-AUD-KL11 | PASS | 00:11 |
 | audit-AUD-KL10 | PASS | 00:08 |
 | audit-AUD-KL9 | PASS | 00:01 |
@@ -229,7 +231,6 @@ Exact Lean text of every root and definition, with plain readings: [hq/LATTICE-R
 | audit-AUD-KL7 | PASS | 23:52 |
 | audit-AUD-KL6 | PASS | 23:41 |
 | audit-AUD-KL5 | PASS | 23:37 |
-| audit-AUD-KL4 | FAIL | 23:26 |
 
 ![Lean lines](hq/lines.svg)
 
