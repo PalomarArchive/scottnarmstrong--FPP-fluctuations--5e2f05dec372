@@ -1,6 +1,6 @@
 # HQ details
 
-*Updated 2026-12-14 11:27 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
+*Updated 2026-12-14 11:29 UTC.* Node registry: provisional list from the labelled results of `paper/growth.tex`; weights are estimated Lean lines.
 
 | Node | What | Source lines | Packets | Status |
 |---|---|---|---|---|
@@ -126,6 +126,7 @@
 
 | Time (UTC) | Commit | Packets |
 |---|---|---|
+| 2026-12-14 11:29 | `1d22244e2` | KM4-LENGTH, KM4-SLABS |
 | 2026-12-14 11:25 | `193362b48` | KM1-GRID |
 | 2026-12-14 11:21 | `3429afc55` | KM4-UPPER |
 | 2026-12-14 11:19 | `bb061ae3d` | KM4-LOWER |
@@ -702,6 +703,7 @@
 
 | Time (UTC) | Lines | Files |
 |---|---|---|
+| 2026-12-14 11:27 | 426,343 | 2648 |
 | 2026-12-14 11:25 | 426,343 | 2648 |
 | 2026-12-14 11:23 | 426,343 | 2648 |
 | 2026-12-14 11:21 | 426,343 | 2648 |
@@ -731,7 +733,6 @@
 | 2026-12-14 10:36 | 426,343 | 2648 |
 | 2026-12-14 10:34 | 426,343 | 2648 |
 | 2026-12-14 10:32 | 426,343 | 2648 |
-| 2026-12-14 10:30 | 426,343 | 2648 |
 
 ## Planar campaign packets (branch `planar`)
 
