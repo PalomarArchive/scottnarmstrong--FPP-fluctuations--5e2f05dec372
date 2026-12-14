@@ -857,6 +857,39 @@
         980039
       ],
       "historical_digest": false
+    },
+    {
+      "paper": "growth",
+      "version": 5,
+      "batch": "B34",
+      "pdf": "archive/20261214T084948Z/growth.pdf",
+      "tex": "archive/20261214T084948Z/growth.tex",
+      "pdf_sha256": "acd2280d67d15ca938f56c5b957f669808d32d355d33f54483c61d7255ca1dcf",
+      "tex_sha256": "88995da06908896457f0528805be86c7309733238531b7ff1d1978eefdbcb394",
+      "block_heights": [],
+      "historical_digest": false
+    },
+    {
+      "paper": "planar",
+      "version": 6,
+      "batch": "B35",
+      "pdf": "archive/20261214T084953Z/planar.pdf",
+      "tex": "archive/20261214T084953Z/planar.tex",
+      "pdf_sha256": "4f4b53107b1dcc95c240fc504569105956f3127543d0c299e4526e73991665d6",
+      "tex_sha256": "1c7dd68146b816c837f34629d0d4b36ddcc42389dad2b35bf89bd383eb3fe4e2",
+      "block_heights": [],
+      "historical_digest": false
+    },
+    {
+      "paper": "landscape",
+      "version": 4,
+      "batch": "B36",
+      "pdf": "archive/20261214T084954Z/landscape.pdf",
+      "tex": "archive/20261214T084954Z/landscape.tex",
+      "pdf_sha256": "b701064ef8638251b63ac8d3778e529445c3c5b087486cc71a40b01110a23d32",
+      "tex_sha256": "4e2b92123321ac73cda89415efd4c677e830a33b3383546ca1caa6ca2e11b3dd",
+      "block_heights": [],
+      "historical_digest": false
     }
   ],
   "batches": {
@@ -1225,6 +1258,33 @@
       "heights": [
         980039
       ]
+    },
+    "B34": {
+      "folder": "archive/20261214T084948Z",
+      "submitted_utc": "2026-12-14 08:49:48",
+      "manifest_sha256": "c26605feaed2cc6d01cc17c4df409abc9d7ae68cb9f59937ec0ec2ba37e8fbcc",
+      "last_check_utc": "2026-12-14T08:49:49+00:00",
+      "files": 3,
+      "confirmed": 0,
+      "heights": []
+    },
+    "B35": {
+      "folder": "archive/20261214T084953Z",
+      "submitted_utc": "2026-12-14 08:49:53",
+      "manifest_sha256": "cfd340deac214310cc32b743fcd9500a99be5fb14537b61ee10b2cf123b92321",
+      "last_check_utc": "2026-12-14T08:49:54+00:00",
+      "files": 3,
+      "confirmed": 0,
+      "heights": []
+    },
+    "B36": {
+      "folder": "archive/20261214T084954Z",
+      "submitted_utc": "2026-12-14 08:49:54",
+      "manifest_sha256": "b3f1de9f16c877f4bc741c546a76885000cba9880d2703a847c088d79ef144d4",
+      "last_check_utc": "2026-12-14T08:49:56+00:00",
+      "files": 3,
+      "confirmed": 0,
+      "heights": []
     }
   },
   "bitcoin_headers": {

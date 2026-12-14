@@ -4,7 +4,7 @@ The [catalogue](README.md) links to the full papers and source files. These are 
 
 ## The current lattice claim
 
-[Planar v5](archive/20261213T213238Z/planar.pdf) is the 132-page [literature revision](SOURCES.md). The [source file](archive/20261213T213238Z/planar.tex) retains the numbering of Planar v3. Under the useful-law condition below and a finite exponential moment it proposes uniform variance of order $|z|^{2/3}$, mean excess of order $|z|^{1/3}$ and positive Hölder continuous curvature. Page 1 gives the precise assumptions and conclusions. Section 22 states the response formula, Section 23 uses it to deduce the main theorem, and Sections 24–31 give the proposed proof of the formula. The [source map](PLANAR.md) locates the revisions to those sections for checking. The earlier [self-review](AUDIT.md) covers the predecessor papers through Exchange. Independent mathematical scrutiny is still needed.
+[Planar v6](archive/20261214T084953Z/planar.pdf) is the 133-page [literature revision](SOURCES.md). The [source file](archive/20261214T084953Z/planar.tex) retains the numbering of Planar v3. Under the useful-law condition below and a finite exponential moment it proposes uniform variance of order $|z|^{2/3}$, mean excess of order $|z|^{1/3}$ and positive Hölder continuous curvature. Page 1 gives the precise assumptions and conclusions. Section 22 states the response formula, Section 23 uses it to deduce the main theorem, and Sections 24–31 give the proposed proof of the formula. The [source map](PLANAR.md) locates the revisions to those sections for checking. The earlier [self-review](AUDIT.md) covers the predecessor papers through Exchange. Independent mathematical scrutiny is still needed.
 
 The scope of the law assumption is significant. For example, take weights 1 and 2, with mass at 1 strictly between the oriented threshold and one. The diagonal is inside a flat edge. The known upper estimate [recalled by Zhang, (1.11)](https://arxiv.org/pdf/math/0512537#page=5) and an elementary lower bound in Exchange Section 7.1 give order-one variance there. The proposed argument leaves out equality at the oriented threshold.
 
@@ -20,19 +20,19 @@ The archive preserves the originally stamped files. The following corrections co
 
 ## The scaling limit
 
-[From planar first-passage percolation to the directed landscape](archive/20261213T213243Z/landscape.pdf) is a separate 29-page manuscript. [Theorem A](archive/20261213T213243Z/landscape.tex#L125-L131) is conditional on the estimates enumerated in Section 7.1 from Planar v5. In particular it uses the comparison of a long tilted strip with Brownian boundary data at multiple starting sites. The [proof map](LANDSCAPE.md) separates these dependencies from the continuum criterion of Theorem B and the determinant martingales for the KPZ fixed point. The scaling is at fixed weight law.
+[From planar first-passage percolation to the directed landscape](archive/20261214T084954Z/landscape.pdf) is a separate 30-page manuscript. [Theorem A](archive/20261214T084954Z/landscape.tex#L125-L131) is conditional on the estimates enumerated in Section 7.1 from Planar v6. In particular it uses the comparison of a long tilted strip with Brownian boundary data at multiple starting sites. The [proof map](LANDSCAPE.md) separates these dependencies from the continuum criterion of Theorem B and the determinant martingales for the KPZ fixed point. The scaling is at fixed weight law.
 
 ## Planar isotropic scalar metric
 
 The starting point is [Armstrong and Bou-Rabee, Assumption A](https://github.com/nitromannitol/FPP-variance/blob/95ee324efc21343ba0149ef092418dffaf728ace/papers/IsotropicVariance.pdf) in dimension two. The density is bounded above and bounded away from zero. It is local in Gaussian white noise or Poisson noise and equivariant under translations and rotations.
 
-1. [Growth v4](archive/20261213T211224Z/growth.pdf) is the 29-page version of the proposed upper bound. The [source](archive/20261213T211224Z/growth.tex) retains the nine sections of the pinned version and includes four figures. Theorem A bounds deviations from $\mu s$ on the scale $s^{1/3}$ with a stretched exponential tail of exponent $3/2$. This includes the error in the mean.
+1. [Growth v5](archive/20261214T084948Z/growth.pdf) is the 29-page version of the proposed upper bound. The [source](archive/20261214T084948Z/growth.tex) retains the nine sections of the pinned version and includes four figures. Theorem A bounds deviations from $\mu s$ on the scale $s^{1/3}$ with a stretched exponential tail of exponent $3/2$. This includes the error in the mean.
 2. [Separating v2](archive/20261213T021053Z/separating.tex) uses the estimates in Growth and additionally assumes a favorable fixed crossing, denoted by (S). It proposes the matching lower variance bound. The upper bound allows a constant density.
 3. [Overlap v1](archive/20261213T021053Z/overlap.tex) uses the two preceding papers. It treats two copies with the first $i$ slabs shared and subsequent slabs independent. The claim concerns a **mean over slab indices**, at each fixed $K$ and then sufficiently large slab length depending on $K$. It applies to both entrances and exits at the specified cell scale.
 
 ### Reading Growth v2 for formalization
 
-The [pinned source](../paper/growth.tex) and [input map](../docs/INPUT-MAP.md) continue to use [Growth v2](archive/20261213T021053Z/growth.tex). The [comparison table](GROWTH.md) links to the corresponding passages in v3. The following order separates lemmas using a hypothetical sequence of bad scales from unconditional statements.
+The [pinned source](../paper/growth.tex) and [input map](../docs/INPUT-MAP.md) continue to use [Growth v2](archive/20261213T021053Z/growth.tex). The [comparison table](GROWTH.md) links to the corresponding passages in Growth v5. The following order separates lemmas using a hypothetical sequence of bad scales from unconditional statements.
 
 | Sections | Role | Point to check |
 |---|---|---|
