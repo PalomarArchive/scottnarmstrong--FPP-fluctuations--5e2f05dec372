@@ -3,37 +3,45 @@ version: "v0.4"
 
 project:
   name: "Fluctuations of order n^(1/3) and curvature of the limit shape in planar first-passage percolation"
-  description: >-
-    A Lean 4 / Mathlib formalization of three completed results on
-    first-passage percolation (FPP) in the plane, each taken from a pinned
-    research draft written by an AI research agent (Astra 6.3, in one session
-    on December 12-13, 2026). The three campaigns on main use the README's own
-    names. Continuum (rotation-invariant planar FPP, s^(1/3) bound): for
-    Gaussian white noise or a homogeneous Poisson process on R^2 and a density
-    that is a local function of the noise, bounded above and away from zero and
-    equivariant under translations and rotations (Assumption A of Armstrong
-    and Bou-Rabee), the passage time T_s over distance s satisfies E
-    exp[(|T_s - mu s| / (C s^(1/3)))^(3/2)] <= 2 for s >= 1, and in particular
-    Var T_s <= C s^(2/3); four root theorems (tail and variance bounds, for
-    white noise and for Poisson noise). Lattice (i.i.d. planar FPP: shape
-    C^{1,1/2+eps}, exponents 1/4+eps and 1/2-eps, curvature implies n^(1/3)
-    with 3/2 tails): for i.i.d. edge weights on Z^2 with an exponential moment
-    and mass below 1/2 at the minimum weight, the limit shape is
-    C^{1,1/2+eps}, c |z|^(1/4+eps) <= sd T(0,z) <= C |z|^(1/2-eps), the
-    variance is governed by the second differences of the time constant, and
-    in a direction with upper and lower curvature bounds the fluctuations are
-    of order n^(1/3) with tails of exponent 3/2; seven root theorems. Planar
-    (i.i.d. planar FPP, useful laws: n^(1/3) fluctuations, C^2 limit shape
-    with positive curvature): for i.i.d. weights with an exponential moment
-    whose law is useful (mass at the minimum weight below 1/2 if the minimum is
-    0, below the oriented percolation threshold otherwise), in every direction
-    sd T(0,z) and E T(0,z) - mu(z) are both of order |z|^(1/3),
-    P(|T(0,z) - mu(z)| > C v^2 |z|^(1/3)) <= e^(-v) for v >= 1, and the
-    boundary of the limit shape is C^2 with positive Hölder continuous
-    curvature; four root theorems. All 15 root theorems are proved in Lean
-    with no sorry and no custom axiom, and each has a Lean comparator
-    challenge over Mathlib alone (15 keys, all passing). The KPZ scaling limit
-    (the landscape paper) is not formalized on main.
+  description: |-
+    In first-passage percolation on the plane, each edge (or each region of the
+    plane) gets a random travel time, and T(x,y) is the quickest travel time
+    from x to y. Its mean grows linearly, E T(0,z) ~ mu(z), and the KPZ
+    prediction is that its random fluctuations are of order |z|^(1/3). This
+    repository proves results at that scale in Lean for three models; for
+    i.i.d. weights on Z^2 it proves the prediction in full, with matching
+    upper and lower bounds.
+
+    Main result (i.i.d. weights on Z^2). If the edge weights have an
+    exponential moment and their law is "useful" (an atom of mass below 1/2
+    at 0 if the smallest possible weight is 0, and otherwise an atom at the
+    smallest weight below the critical probability of oriented percolation),
+    then for every z != 0:
+      - c |z|^(2/3) <= Var T(0,z) <= C |z|^(2/3);
+      - c |z|^(1/3) <= E T(0,z) - mu(z) <= C |z|^(1/3);
+      - P(|T(0,z) - mu(z)| > C v^2 |z|^(1/3)) <= e^(-v) for v >= 1;
+      - the boundary of the limit shape is C^2 with positive, Hölder
+        continuous curvature.
+    Both the upper and the lower bounds hold, uniformly in the direction.
+
+    Lattice, conditional results. For weights with an exponential moment and
+    an atom of mass below 1/2 at the smallest weight: the limit shape is
+    C^(1,1/2+eps); c |z|^(1/4+eps) <= sd T(0,z) <= C |z|^(1/2-eps); the
+    fluctuation scale is determined by the second differences of the time
+    constant; and wherever the limit shape has upper and lower curvature
+    bounds, the fluctuations are of order n^(1/3) with tails of exponent 3/2.
+
+    Continuum, rotation-invariant model. For travel times given by a local
+    function of Gaussian white noise or of a Poisson process (Assumption A of
+    Armstrong and Bou-Rabee): E exp[(|T_s - mu s| / (C s^(1/3)))^(3/2)] <= 2
+    for s >= 1, so in particular Var T_s <= C s^(2/3).
+
+    All 15 main theorems are proved, with no sorry and no axioms beyond
+    Lean's standard three; each is also restated over Mathlib alone and
+    checked by the Lean comparator. The mathematics comes from research drafts
+    written by Astra 6.3 on December 12-13, 2026, and the formalization was
+    done by AI agents. Not yet formalized: the convergence of the fluctuations
+    to the KPZ directed landscape, which is in progress.
   authors:
     - "Scott Armstrong"
   responsible_maintainers:
