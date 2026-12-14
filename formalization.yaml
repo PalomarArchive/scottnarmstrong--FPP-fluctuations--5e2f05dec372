@@ -40,7 +40,7 @@ project:
     - "Scott Armstrong"
   affiliations:
     - "Scott Armstrong: CNRS and Laboratoire Jacques-Louis Lions, Sorbonne Université; Courant Institute School of Mathematics, Computing, and Data Science, New York University"
-  license: "unknown"   # no LICENSE file in the repository
+  license: "Apache-2.0"
   funding:
     - "Scott Armstrong was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme, grant agreement No. 101200828."
 
@@ -57,7 +57,7 @@ sources:
       Bou-Rabee, for white noise and for a Poisson process. Later versions
       (growth v4 is the latest in research/archive) keep the statements and
       numbering and are not formalized.
-    license: "unknown"
+    license: "Apache-2.0 (part of this repository)"
   - title: "Curvature and conditional crossings in planar first-passage percolation"
     type: "other"
     location: "paper/lattice/regularity.tex in this repository; SHA-256 efd07f9f7f52dc1aa1480f3f418c9001a15a0aef7a314dba2f393d2c5f434491"
@@ -67,7 +67,7 @@ sources:
       the roots A-L1D and A-L2D (Theorem main, (1.3) and (1.4)). Its
       hypotheses (U) and (S) are replaced by an exponential moment and
       F{tau_*} < 1/2; see fidelity.divergences.
-    license: "unknown"
+    license: "Apache-2.0 (part of this repository)"
   - title: "The fluctuation scale from a single second difference in planar first-passage percolation"
     type: "other"
     location: "paper/lattice/intrinsic.tex in this repository; SHA-256 12624760cf61540e337cf2fb86bc9d28f760578da326762679ca543fd9ffa53b"
@@ -78,7 +78,7 @@ sources:
       and, with aperture.tex, of A-L6D; it also defines the scale R(s,t),
       whose existence and uniqueness are the sealed theorems
       FPPLattice.scaleR_spec and FPPLattice.scaleR_unique.
-    license: "unknown"
+    license: "Apache-2.0 (part of this repository)"
   - title: "Endpoint penalties and fluctuations in planar lattice first-passage percolation"
     type: "other"
     location: "paper/lattice/aperture.tex in this repository; SHA-256 fbb41bf6815ba247f1155ef8d8d7e6032d5b4967918577d3e897c60f70779a3d"
@@ -87,7 +87,7 @@ sources:
       A research draft written by Astra 6.3; no arXiv identifier. Source of
       the root A-L5D (Theorem tails, with assumption (G)) and, with
       intrinsic.tex, of A-L6D.
-    license: "unknown"
+    license: "Apache-2.0 (part of this repository)"
   - title: "A power bound on the flatness of the shape in planar first-passage percolation"
     type: "other"
     location: "paper/lattice/power.tex in this repository; SHA-256 e20775ca29a735a2109d429fd6f1f5e0ce116546d89e94ba69175dcc342f68a0"
@@ -98,7 +98,7 @@ sources:
       (regularity, intrinsic, power, scales, corridors, lattice Sections
       2-7, aperture). No root states a result of it directly; the frozen
       roots cite only regularity.tex, intrinsic.tex and aperture.tex.
-    license: "unknown"
+    license: "Apache-2.0 (part of this repository)"
   - title: "A shape-dependent fluctuation bound for planar lattice first-passage percolation"
     type: "other"
     location: "paper/lattice/scales.tex in this repository; SHA-256 4aeaedfef0701b2e6cb54973d3b620043e5ed397cfc672c48e0f0c01b2afb55c"
@@ -107,7 +107,7 @@ sources:
       A research draft written by Astra 6.3; no arXiv identifier. One of the
       seven lattice drafts the README lists for the lattice campaign. No
       root states a result of it directly.
-    license: "unknown"
+    license: "Apache-2.0 (part of this repository)"
   - title: "Contacts without curvature in planar lattice first-passage percolation"
     type: "other"
     location: "paper/lattice/corridors.tex in this repository; SHA-256 b0de40bc7cb2474c488d145f85dd5ba3901310df62df84b8ec7b38e8e138f89b"
@@ -116,7 +116,7 @@ sources:
       A research draft written by Astra 6.3; no arXiv identifier. One of the
       seven lattice drafts the README lists for the lattice campaign. No
       root states a result of it directly.
-    license: "unknown"
+    license: "Apache-2.0 (part of this repository)"
   - title: "Competition and the fluctuation scale on the square lattice"
     type: "other"
     location: "paper/lattice/lattice.tex in this repository; SHA-256 fb267a37a68820b9f90c4a39e9427f15189ccf97d9fe0914ecc997d8a778cfb5"
@@ -125,7 +125,7 @@ sources:
       A research draft written by Astra 6.3; no arXiv identifier. One of the
       seven lattice drafts the README lists for the lattice campaign (its
       Sections 2-7). No root states a result of it directly.
-    license: "unknown"
+    license: "Apache-2.0 (part of this repository)"
   - title: "Fluctuations and curvature in planar first-passage percolation"
     type: "other"
     location: "paper/planar/planar.tex in this repository (planar v1, pinned 2026-12-13; SHA-256 25809666e4ecd82503370d23c3647f77abba34bf46365f1dd12e6b0ef9e2ee26)"
@@ -139,7 +139,7 @@ sources:
       (planar v5 is the latest in research/archive) keep the theorem
       statements and numbering and are not formalized. The README states that this draft had
       no independent review: the formalization is the check.
-    license: "unknown"
+    license: "Apache-2.0 (part of this repository)"
 
 related_formalizations:
   - id: "https://github.com/nitromannitol/FPP-variance"

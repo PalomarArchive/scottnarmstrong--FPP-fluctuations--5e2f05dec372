@@ -245,6 +245,11 @@ obtained by Astra 6.3 on December 12–13, 2026; the complete session transcript
 [`transcript/`](transcript/README.md). The autoformalization in Lean was also done by AI agents (OpenAI Codex
 and Anthropic Claude models), directed by Scott Armstrong.
 
+## License
+
+Apache-2.0 (see [`LICENSE`](LICENSE)). A machine-readable description of what is formalized is in
+[`formalization.yaml`](formalization.yaml).
+
 ## Author
 
 Scott Armstrong, CNRS and Laboratoire Jacques-Louis Lions, Sorbonne Université; Courant Institute School of
