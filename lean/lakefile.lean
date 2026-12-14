@@ -6,7 +6,6 @@ rotation-invariant first-passage percolation. Pinned source: `../paper/growth.te
 Policy: `../AGENTS.md`. Dependencies are pinned to exact commits and are read-only inputs. -/
 
 package «fpp_fluctuations» where
-  enableArtifactCache := true
   leanOptions := #[
     ⟨`autoImplicit, false⟩,
     ⟨`relaxedAutoImplicit, false⟩,
